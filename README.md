@@ -1,0 +1,1 @@
+Daedalus extension is needed to work in VS Code.
