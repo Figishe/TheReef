@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+        "label": "copy-scripts",
+        "type": "shell",
+        "command": "robocopy",
+        "args": [
+            "${workspaceFolder}/Scripts",
+            "C:/Program Files (x86)/Steam/steamapps/common/Gothic/_work/DATA/scripts",
+            "/E"
+        ],
+        "problemMatcher": []
+    },
+    {
+      "label": "copy-ini",
+      "type": "shell",
+      "command": "copy",
+      "args": [
+        "${workspaceFolder}/system/TheReef.ini",
+        "C:/Program Files (x86)/Steam/steamapps/common/Gothic/system/"
+      ]
+    },
+    {
+        "label": "Run Gothic Starter",
+        "type": "process",
+        "dependsOn": [
+            "copy-ini"
+        ],
+        "command": "C:/Program Files (x86)/Steam/steamapps/common/Gothic/System/GothicStarter_mod.exe",
+        "args": [
+            "-game:TheReef.ini",
+            "-parse"
+        ],
+        "options": {
+            "cwd": "C:/Program Files (x86)/Steam/steamapps/common/Gothic/System"
+        },
+        "problemMatcher": [],
+        "group": {
+            "kind": "build",
+            "isDefault": true
+        }
+    }
+]
+}
