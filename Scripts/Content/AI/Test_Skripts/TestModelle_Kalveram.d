@@ -164,72 +164,7 @@ INSTANCE Lester_Bugfixbook(C_Item)
 		Npc_RemoveInvItem (hero, Lester_Bugfixbook);
 		Wld_RemoveItem(Lester_Bugfixbook);
 	};
-/*
-FUNC VOID STARTUP_freeminecamp_37 ()
-{
-B_InitMonsterAttitudes ();//zum Monster initialisieren
 
-Wld_SetMobRoutine			(00,00, "FIREPLACE", 1);
-
-//----------------------Soeldner-------------------------------
-
-Wld_InsertNpc				( SLD_750_Soeldner, "FMC_ENTRANCE" );//Palisadenwache
-Wld_InsertNpc				( SLD_751_Soeldner, "FMC_ENTRANCE" );//Guard (am Eingang)	(evtl Pers)
-Wld_InsertNpc				( SLD_752_Soeldner, "FMC_ENTRANCE" );//PalisadenWache
-Wld_InsertNpc				( SLD_753_Baloro, "FMC_ENTRANCE" );//PalisadenWache
-Wld_InsertNpc				( SLD_754_Soeldner, "FMC_ENTRANCE" );//Guard	(am Eingang)	(evtl Pers)
-
-//Wld_InsertNpc				( SLD_755_Soeldner, "FMC_ENTRANCE" );//GuardPalisade
-Wld_InsertNpc				( SLD_756_Soeldner, "FMC_ENTRANCE" );//Guard
-//Wld_InsertNpc				( SLD_757_Soeldner, "FMC_ENTRANCE" );//GuardPalisade
-//Wld_InsertNpc				( SLD_758_Soeldner, "FMC_ENTRANCE" );//GuardPalisade
-Wld_InsertNpc				( SLD_759_Soeldner, "FMC_ENTRANCE" );//Guard(Tür zum Drehradhaus)		(evtl Pers)
-
-Wld_InsertNpc				( SLD_760_Soeldner, "FMC_ENTRANCE" );//Guard(Tür zum Drehradhaus)		(evtl Pers)
-Wld_InsertNpc				( SLD_761_Soeldner, "FMC_ENTRANCE" );//Guard(Mineneingang)			(gleiche wie Tor zum OCC)
-Wld_InsertNpc				( SLD_762_Soeldner, "FMC_ENTRANCE" );//Guard(Mineneingang				(gleiche wie Tor zum OCC)
-Wld_InsertNpc				( SLD_763_Soeldner, "FMC_ENTRANCE" );//Guard
-Wld_InsertNpc				( SLD_764_Soeldner, "FMC_ENTRANCE" );//Guard
-
-Wld_InsertNpc				( SLD_765_Soeldner, "FMC_ENTRANCE" );//Guard
-
-//-----------------------Schuerfer-------------------------------
-
-
-Wld_InsertNpc				( SFB_1030_Schuerfer, "FMC_ENTRANCE" );//Pickore
-Wld_InsertNpc				( SFB_1031_Schuerfer, "FMC_ENTRANCE" );//PickOre
-Wld_InsertNpc				( SFB_1032_Schuerfer, "FMC_ENTRANCE" );//Pickore
-Wld_InsertNpc				( SFB_1033_Schuerfer, "FMC_ENTRANCE" );//Pickore
-Wld_InsertNpc				( SFB_1034_Schuerfer, "FMC_ENTRANCE" );//Pickore
-
-Wld_InsertNpc				( SFB_1035_Schuerfer, "FMC_ENTRANCE" );//Pickore
-Wld_InsertNpc				( SFB_1036_Schuerfer, "FMC_ENTRANCE" );//Pickore
-Wld_InsertNpc				( SFB_1037_Swiney, "FMC_ENTRANCE" );//PickOre
-Wld_InsertNpc				( SFB_1038_Schuerfer, "FMC_ENTRANCE" );//PickOre
-Wld_InsertNpc				( SFB_1039_Schuerfer, "FMC_ENTRANCE" );//PickOre
-
-Wld_InsertNpc				( SFB_1040_Schuerfer, "FMC_ENTRANCE" );//SitAround
-Wld_InsertNpc				( SFB_1041_Schuerfer, "FMC_ENTRANCE" );//SitAround
-Wld_InsertNpc				( SFB_1042_Schuerfer, "FMC_ENTRANCE" );//StandAround
-Wld_InsertNpc				( SFB_1043_Schuerfer, "FMC_ENTRANCE" );//StandAround
-Wld_InsertNpc				( SFB_1044_Schuerfer, "FMC_ENTRANCE" );//StandAround
-
-//Wld_InsertNpc				( SFB_1045_Schuerfer, "FMC_ENTRANCE" );//noch frei
-
-//--------------------------Organisatoren--------------------------
-
-Wld_InsertNpc				( ORG_890_Organisator, "FMC_ENTRANCE" );//SitAround
-Wld_InsertNpc				( ORG_891_Organisator, "FMC_ENTRANCE" );//SitAround
-Wld_InsertNpc				( ORG_892_Organisator, "FMC_ENTRANCE" );//StandAround
-//Wld_InsertNpc				( ORG_893_Organisator, "FMC_ENTRANCE" );//noch frei
-//Wld_InsertNpc				( ORG_894_Organisator, "FMC_ENTRANCE" );//Noch frei
-
-//Wld_InsertNpc				( ORG_895_Organisator, "FMC_ENTRANCE" );//noch frei
-
-
-
-};
-*/
 instance STT_Test_Schatten (Npc_TestDefault)
 {
 	//-------- primary data --------

@@ -61,11 +61,6 @@ func void B_AssessSc ()
 {
 	PrintDebugNpc (PD_ZS_FRAME,	"B_AssessSc");
 	
-	//*********** Extra für Raeuberlager ************
-	if (self.npctype == NPCTYPE_ROGUE)
-	{
-		B_SetRoguesToHostile();
-	};
 	//***********************************************
 	
 	if (Npc_CanSeeNpcFreeLOS(self, other)

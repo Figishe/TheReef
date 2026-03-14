@@ -22,7 +22,7 @@ INSTANCE Thorus_Schwert (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	75;
 
-	owner 				= 	GRD_200_THORUS;
+
 	visual 				=	"ItMw_2H_Sword_01.3DS";
 
 	description			= name;
@@ -52,7 +52,7 @@ INSTANCE Innos_Zorn (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	90;
 
-	owner 				= 	EBR_100_GOMEZ;
+
 	visual 				=	"ItMw_2H_Sword_Heavy_03.3DS";
 
 	description			= name;
@@ -82,7 +82,7 @@ INSTANCE Scars_Schwert (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	70;
 
-	owner 				=   EBR_101_SCAR;
+
 	visual 				=	"ItMw_1H_Sword_Bastard_04.3DS";
 
 	description			= name;
@@ -113,7 +113,7 @@ INSTANCE Artos_Schwert (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	50;
 
-	owner 				= 	EBR_102_ARTO;
+
 	visual 				=	"ItMw_1H_Sword_Long_02.3DS";
 
 	description			= name;
@@ -143,7 +143,7 @@ INSTANCE Rabenrecht (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	55;
 
-	owner 				= 	EBR_105_RAVEN;
+
 	visual 				=	"ItMw_1H_Sword_Broad_04.3DS";
 
 	description			= name;
@@ -173,7 +173,7 @@ INSTANCE Prankenhieb (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	40;
 
-	owner 				= 	EBR_106_BARTHOLO;
+
 	visual 				=	"ItMw_1H_Sword_Long_05.3DS";
 
 	description			= name;
@@ -203,7 +203,7 @@ INSTANCE Diegos_Bogen (C_Item)
 	cond_atr[2]   		= ATR_DEXTERITY;
 	cond_value[2]  		= 45;
 
-	owner 				= PC_THIEF;
+
 	visual 				= "ItRwLongbow.mms";
 
 	description			= name;
@@ -265,7 +265,7 @@ INSTANCE Stab_des_Lichts (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	45;
 
-	owner 				=   GUR_1200_YBERION;
+
 	visual 				=	"ItMw_2H_Staff_03.3DS";
 
 	description			= name;
@@ -295,7 +295,7 @@ INSTANCE Kaloms_Schwert (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	55;
 
-	owner 				=   GUR_1201_CORKALOM;
+
 	visual 				=	"ItMw_1H_Sword_05.3DS";
 
 	description			= name;
@@ -325,7 +325,7 @@ INSTANCE Streitschlichter (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	40;
 
-	owner 				= 	PC_PSIONIC;
+
 	visual 				=	"ItMw_1H_Mace_War_02.3DS";
 
 	description			= name;
@@ -355,7 +355,7 @@ INSTANCE Roter_Wind (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	80;
 
-	owner 				= 	GUR_1202_CORANGAR;
+
 	visual 				=	"ItMw_2H_Sword_02.3DS";
 
 	description			= name;
@@ -385,7 +385,7 @@ INSTANCE Namibs_Keule (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	40;
 
-	owner 				= 	GUR_1204_BAALNAMIB;
+
 	visual 				=	"ItMw_1H_Mace_01.3DS";
 
 	description			= name;
@@ -415,7 +415,7 @@ INSTANCE Oruns_Keule (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	50;
 
-	owner 				= 	GUR_1209_BAALORUN;
+
 	visual 				=	"ItMw_1H_Mace_02.3DS";
 
 	description			= name;
@@ -445,7 +445,7 @@ INSTANCE Fortunos_Keule (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	15;
 
-	owner 				= 	NOV_1357_FORTUNO;
+
 	visual 				=	"ItMw_1H_Mace_03.3DS";
 
 	description			= name;
@@ -478,7 +478,7 @@ INSTANCE Lees_Axt (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	95;
 
-	owner 				= 	SLD_700_LEE;
+
 	visual 				=	"ItMw_2H_Axe_Heavy_01.3DS";
 
 	description			= name;
@@ -508,7 +508,7 @@ INSTANCE Oriks_Axt (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	90;
 
-	owner 				=   SLD_701_ORIK;
+
 	visual 				=	"ItMw_2H_Axe_Heavy_02.3DS";
 
 	description			= name;
@@ -538,7 +538,7 @@ INSTANCE Torlofs_Axt (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	85;
 
-	owner 				= 	SLD_737_TORLOF;
+
 	visual 				=	"ItMw_2H_Axe_Heavy_03.3DS";
 
 	description			= name;
@@ -568,7 +568,7 @@ INSTANCE Cords_Spalter (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	50;
 
-	owner 				= 	SLD_709_CORD;
+
 	visual 				=	"ItMw_1H_Axe_02.3DS";
 
 	description			= name;
@@ -598,7 +598,7 @@ INSTANCE Gorns_Rache (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	80;
 
-	owner 				=    PC_FIGHTER;
+
 	visual 				=	"ItMw_2H_Axe_Heavy_03.3DS";
 
 	description			= name;
@@ -628,7 +628,7 @@ INSTANCE Lares_Axt (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	45;
 
-	owner 				= 	ORG_801_LARES;
+
 	visual 				=	"ItMw_1H_Axe_02.3DS";
 
 	description			= name;
@@ -658,7 +658,7 @@ INSTANCE Wolfs_Bogen (C_Item)
 	cond_atr[2]   		= 	ATR_DEXTERITY;
 	cond_value[2]  		= 	35;
 
-	owner 				=   ORG_855_WOLF;
+
 	visual 				=	"ItRwLongbow.mms";
 
 	description			= name;
@@ -687,7 +687,7 @@ INSTANCE Silas_Axt (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	40;
 
-	owner 				=   ORG_841_SILAS;
+
 	visual 				=	"ItMw_1H_Axe_03.3DS";
 
 	description			= name;
@@ -717,7 +717,7 @@ INSTANCE Heerscherstab (C_Item)
 	cond_atr[2]   		= 	ATR_STRENGTH;
 	cond_value[2]  		= 	20;
 
-	owner 				=   BAU_900_RICELORD;
+
 	visual 				=	"ItMw_2H_Staff_02.3DS";
 
 	description			= name;

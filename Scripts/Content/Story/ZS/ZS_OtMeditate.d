@@ -72,17 +72,4 @@ func void B_OTMeditate_AssessMurder ()
 {
 	PrintDebugNpc	(PD_TA_FRAME,"B_OTMeditate_AssessMurder");
 	PrintGlobals	(PD_TA_DETAIL);
-
-	var int npcInstance;
-	npcInstance = Hlp_GetInstanceID(victim);
-	if	(npcInstance == GUR_1212_MadCorKalom)
-	{
-		B_FullStop			(self);
-		B_WhirlAround		(self, other);
-		Npc_SetPermAttitude (self, ATT_HOSTILE);
-		Npc_SetTarget		(self, other);
-		AI_StartState		(self,	ZS_Attack, 0 ,"");
-		
-		SLF_FIRE = TRUE;
-	};
 };

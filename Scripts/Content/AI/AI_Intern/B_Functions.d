@@ -423,20 +423,6 @@ func void B_KillNpc(var int npcInstance)
 	};
 };
 
-// Visualisierung: Schriftstück lesen -> 'self' zieht ein Stück Pergament aus der Tasche und wirft einen Blick drauf 
-func void B_UseFakeScroll ()
-{
-	if ( C_BodystateContains(self, BS_SIT) )
-	{
-		AI_StandUp		(self);
-		AI_TurnToNpc	(self,	hero);
-	};
-	CreateInvItem		(self,	Fakescroll);
-	AI_UseItemToState	(self,	Fakescroll,	1);
-	AI_Wait				(self,	3);
-	AI_UseItemToState	(self,	Fakescroll,	-1);
-};
-
 //////////////////////////////////////////////////////////////////////////
 //	B_ChangeGuild
 //	=============

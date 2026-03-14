@@ -69,20 +69,3 @@ INSTANCE Lurker	(Mst_Default_Lurker)
 	Set_Lurker_Visuals();
 	Npc_SetToFistMode(self);
 };
-
-
-/*************************************************************************
-**	DamLurker															**
-*************************************************************************/
-
-INSTANCE DamLurker(Mst_Default_Lurker)										
-{
-	name	=	"Ўныг у плотины";
-	ID 		=	MID_DAMLURKER;
-	level	=	20;
-
-	Set_Lurker_Visuals	();
-	Npc_SetToFistMode	(self);
-
-	CreateInvItem		(self,ItAt_DamLurker_01);
-};

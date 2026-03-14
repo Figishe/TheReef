@@ -210,7 +210,6 @@ INSTANCE JackalsSword (C_Item)
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
 	material 			=	MAT_METAL;
-	owner				= 	GRD_201_Jackal;
 
 	value 				=	27;
 	cond_atr[2]   		= ATR_STRENGTH;

@@ -31,11 +31,6 @@ func void B_AssessFighter()
 {
 	PrintDebugNpc			(PD_ZS_FRAME, "B_AssessFighter" );
 	
-	//*********** Extra für Raeuberlager ************
-	if (self.npctype == NPCTYPE_ROGUE)
-	{
-		B_SetRoguesToHostile();
-	};
 	//***********************************************
 	
 	//######## Ist Fighter ein MENSCH ? ########

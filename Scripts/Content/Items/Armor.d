@@ -329,7 +329,6 @@ INSTANCE EBR_ARMOR_H(C_Item)
 	wear 					=	WEAR_TORSO;
   	ownerGuild 				= 	GIL_EBR;
 
-	owner					=   EBR_100_GOMEZ;
 	visual 					=	"ebrh.3ds";
 	visual_change 			=	"Hum_EBRS_ARMOR.asc";
 	visual_skin 			=	0;

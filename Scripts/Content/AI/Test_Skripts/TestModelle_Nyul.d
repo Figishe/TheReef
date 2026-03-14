@@ -287,7 +287,6 @@ INSTANCE Nyul_21(NPC_DEFAULT)
 	CreateInvItems	(self,ItLsTorch,					30);
 	CreateInvItems	(self,ItMiNugget,					1000);
 	CreateInvItem 	(self,ItWrWorldmap);
-	CreateInvItem	(self,UluMulu);
 	
 	CreateInvItems	(self,ItFo_Potion_Mana_03, 			20);
 	CreateInvItems	(self,ItFo_Potion_Health_03, 		20);

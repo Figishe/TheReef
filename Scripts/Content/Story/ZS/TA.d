@@ -52,8 +52,6 @@ func void TA_WatchInExtremo		(var int start_h, var int start_m, var int stop_h, 
 
 
 func void TA_Ebr_HangAround		(var int start_h, var int start_m, var int stop_h, var int stop_m, VAR string waypoint)	{TA_Min		(self,	start_h,start_m, stop_h, stop_m,ZS_Ebr_HangAround ,		waypoint);};
-func void TA_TestHangAround		(var int start_h, var int start_m, var int stop_h, var int stop_m, VAR string waypoint)	{TA_Min		(self,	start_h,start_m, stop_h, stop_m,ZS_TestHangAround ,		waypoint);};
-func void TA_TestGotoWP			(var int start_h, var int start_m, var int stop_h, var int stop_m, VAR string waypoint)	{TA_Min		(self,	start_h,start_m, stop_h, stop_m,ZS_TestGotoWP ,			waypoint);};
 
 func void TA_Meditate			(var int start_h, var int start_m, var int stop_h, var int stop_m, VAR string waypoint)	{TA_Min		(self,	start_h,start_m, stop_h, stop_m,ZS_Meditate ,			waypoint);};
 func void TA_Speech				(var int start_h, var int start_m, var int stop_h, var int stop_m, VAR string waypoint)	{TA_Min		(self,	start_h,start_m, stop_h, stop_m,ZS_Speech	 ,			waypoint);};
@@ -103,12 +101,6 @@ func void TA_StayNeutral		(var int start_h, var int start_m, var int stop_h, var
 
 func void TA_Preach_YBerion		(var int start_h, var int start_m, var int stop_h, var int stop_m, VAR string waypoint)	{TA_Min		(self,	start_h,start_m, stop_h, stop_m,ZS_Preach_YBerion ,		waypoint);};
 func void TA_Drained_YBerion	(var int start_h, var int start_m, var int stop_h, var int stop_m, VAR string waypoint)	{TA_Min		(self,  start_h,start_m, stop_h, stop_m, ZS_Drained_YBerion,	waypoint);};
-
-
-// *********************************************
-//		SK: Neuer TA für den Orc in der FM
-// *********************************************
-func void TA_WaitForRescue	(var int start_h, var int start_m, var int stop_h, var int stop_m, VAR string waypoint)	{TA_Min		(self,  start_h,start_m, stop_h, stop_m, ZS_WaitForRescue,	waypoint);};
 
 
 // *********************************************

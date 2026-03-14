@@ -125,37 +125,3 @@ INSTANCE Zombie4	(Mst_Default_Zombie)
 	Set_Zombie4_Visuals();
 	Npc_SetToFistMode(self);
 };
-
-/*************************************************************************
-**	ZombieOrkHunter														**
-*************************************************************************/
-// SN: Endgegner vor Fokus 5 unter dem Steinkreis (Ende Kapitel 3)
-INSTANCE ZombieTheKeeper	(Mst_Default_Zombie)
-{
-	name	= "Стражник";
-	level	=	150;		// fьr XP!
-	ID 		= MID_THEKEEPER;
-
-	Set_Zombie4_Visuals();
-	Npc_SetToFistMode(self);
-
-	protection	[PROT_BLUNT]		=	150;
-	protection	[PROT_EDGE]			=	150;
-	protection	[PROT_FIRE]			=	9999;	//immun
-
-	senses_range					= 1000;
-
-	aivar[AIV_MM_Behaviour]			= HUNTER;
-	
-	aivar[AIV_MM_PercRange]			= 1000;
-	aivar[AIV_MM_DrohRange]			= 1000;
-	aivar[AIV_MM_AttackRange]		= 1000;
-	aivar[AIV_MM_DrohTime]			= 0;
-	aivar[AIV_MM_FollowTime]		= 10;
-	aivar[AIV_MM_FollowInWater] 	= FALSE;
-
-
-
-	CreateInvItem	(self,	ItMi_OrcTalisman);
-	CreateInvItem	(self,	ItKe_Focus5);
-};

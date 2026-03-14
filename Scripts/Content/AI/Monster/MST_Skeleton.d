@@ -188,34 +188,6 @@ INSTANCE SkeletonMage		(Mst_Default_Skeleton)
 
 
 /*************************************************************************
-**	Skeleton   Mage 	im Nebelturm									**
-*************************************************************************/
-
-INSTANCE SkeletonMage_fogtower		(Mst_Default_Skeleton)
-{
-	aivar[AIV_MM_REAL_ID]	= 	ID_SKELETONMAGE;
-	Set_SkeletonMage_Visuals();
-	name					=	"Маг скелетов из Башни туманов";
-	guild					=	GIL_DEMON;	// "fliegende" Gilde nцtig, damit es nicht Watet/Schwimmt/... !
-	level					=	50;
-	
-	protection	[PROT_BLUNT]		=	50;
-	protection	[PROT_EDGE]			=	80;
-	protection	[PROT_POINT]		=	50;
-	protection	[PROT_FIRE]			=	50;
-	protection	[PROT_FLY]			=	0;
-	protection	[PROT_MAGIC]		=	50;		
-
-
-	fight_tactic =			FAI_HUMAN_MAGE;
-
-	CreateInvItem			(self,	ItArRuneThunderbolt);
-	CreateInvItems			(self,	ItArScrollSummonSkeletons,	5);
-	CreateInvItem			(self,	theriddle1);
-};
-
-
-/*************************************************************************
 **	Summoned Skeleton    												**
 *************************************************************************/
 
