@@ -2,3 +2,5 @@
 *.vdf
 *.bak
 *.log
+*.venv
+*.wav
