@@ -4,3 +4,6 @@
 *.log
 *.venv
 *.wav
+*.ogg
+*.BIN
+*.CSL
