@@ -2,3 +2,4 @@ _intern\ParticleFXDef.d
 pfx\ParticleFXEngine.d
 pfx\PFX.d
 pfx\PFXMagic.d
+pfx\PFXMod.d

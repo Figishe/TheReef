@@ -1,0 +1,61 @@
+INSTANCE WAVE_FOAM_IMPACT (C_PARTICLEFX)
+{
+     ppsvalue = 40.;
+     ppsscalekeys_s = "1 0.2 0 0 0 0 0 0 0 0 0 0 0 0 0.4 0 0 0 0 0";
+     ppsfps = 1.5;
+     ppsislooping = 1;
+     shptype_s = "SPHERE";
+     shpfor_s = "OBJECT";
+     shpoffsetvec_s = "0 0 10";
+     shpisvolume = 1;
+     shpdim_s = "10";
+     shpscalefps = 10.;
+     dirmode_s = "RAND";
+     dirfor_s = "object";
+     diranglehead = 20.;
+     dirangleheadvar = 10.;
+     dirangleelev = 150.;
+     dirangleelevvar = 10.;
+     velavg = 1.5;
+     lsppartavg = 8000.;
+     flygravity_s = "0 -0.001 0";
+     visname_s = "SOAPFOAM.TGA";
+     visorientation_s = "NONE";
+     vistexcolorstart_s = "255 255 255";
+     vistexcolorend_s = "255 255 255";
+     vissizestart_s = "200 200";
+     vissizeendscale = 0.5;
+     visalphafunc_s = "BLEND";
+     visalphastart = 255.;
+};
+
+INSTANCE WAVE_FOAM_IMPACT_2 (C_PARTICLEFX)
+{
+     ppsvalue = 40.;
+     ppsscalekeys_s = "0 0 0 0 0 1 0.2 0 0 0 0 0 0 0 0 0 0 0 0 0.4";
+     ppsfps = 3.5;
+     ppsislooping = 1;
+     shptype_s = "SPHERE";
+     shpfor_s = "OBJECT";
+     shpoffsetvec_s = "0 0 10";
+     shpisvolume = 1;
+     shpdim_s = "10";
+     shpscalefps = 10.;
+     dirmode_s = "RAND";
+     dirfor_s = "object";
+     diranglehead = 20.;
+     dirangleheadvar = 10.;
+     dirangleelev = 150.;
+     dirangleelevvar = 10.;
+     velavg = 0.15;
+     lsppartavg = 8000.;
+     flygravity_s = "0 -0.0002 0";
+     visname_s = "SOAPFOAM.TGA";
+     visorientation_s = "NONE";
+     vistexcolorstart_s = "255 255 255";
+     vistexcolorend_s = "255 255 255";
+     vissizestart_s = "200 200";
+     vissizeendscale = 0.5;
+     visalphafunc_s = "BLEND";
+     visalphastart = 255.;
+};
