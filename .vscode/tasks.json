@@ -2,22 +2,23 @@
   "version": "2.0.0",
   "tasks": [
     {
-        "label": "copy-scripts",
-        "type": "shell",
-        "command": "robocopy",
-        "args": [
-            "${workspaceFolder}/Scripts",
-            "C:/Program Files (x86)/Steam/steamapps/common/Gothic/_work/DATA/scripts",
-            "/E"
-        ],
-        "problemMatcher": []
+      "label": "Link Gothic Data (PS)",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy", "Bypass",
+        "-Command",
+        "$gothic = \"C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gothic\\_work\\data\"; $proj = \"${workspaceFolder}\\Gothic\\_work\\data\"; Write-Host \"Linking scripts...\"; New-Item -ItemType Junction -Path \"$gothic\\scripts\" -Target \"$proj\\scripts\" -Force; Write-Host \"Linking meshes...\"; New-Item -ItemType Junction -Path \"$gothic\\Meshes\\TheReef\" -Target \"$proj\\Meshes\\TheReef\" -Force; Write-Host \"Linking textures...\"; New-Item -ItemType Junction -Path \"$gothic\\Textures\\TheReef\" -Target \"$proj\\Textures\\TheReef\" -Force; Write-Host \"Done.\""
+      ],
+      "problemMatcher": []
     },
     {
       "label": "copy-ini",
       "type": "shell",
       "command": "copy",
       "args": [
-        "${workspaceFolder}/system/TheReef.ini",
+        "${workspaceFolder}/Gothic/system/TheReef.ini",
         "C:/Program Files (x86)/Steam/steamapps/common/Gothic/system/"
       ]
     },
