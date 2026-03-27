@@ -5,6 +5,7 @@
 *.venv
 *.wav
 *.ogg
+*.mb
 OU.BIN
 OU.CSL
 _compiled
