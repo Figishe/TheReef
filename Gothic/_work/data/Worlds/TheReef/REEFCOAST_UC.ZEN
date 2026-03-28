@@ -3,7 +3,7 @@ ver 1
 zCArchiverGeneric
 ASCII
 saveGame 0
-date 27.3.2026 23:21:31
+date 28.3.2026 19:30:20
 user efimplotnikov
 END
 objects 30       
@@ -15,7 +15,7 @@ END
 		[% zCVobLevelCompo:zCVob 12289 1]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:-121620.594 -5334.04688 -117825.391 95465.8125 30164.9648 99389.3281 
+			bbox3DWS=rawFloat:-64972.082 -4334.56934 -28837.4219 50392.9648 30164.9609 72634.1719 
 			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
 			trafoOSToWSPos=vec3:0 0 0
 			vobName=string:LEVEL-VOB
