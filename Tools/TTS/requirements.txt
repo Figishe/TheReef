@@ -3,3 +3,5 @@ ipykernel
 torch 
 torchaudio
 qwen-tts
+pandas
+openpyxl
