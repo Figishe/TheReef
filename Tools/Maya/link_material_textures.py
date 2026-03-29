@@ -106,3 +106,4 @@ for mat in materials:
         
     else:
         print("! Unknown:", mat)
+print("Done linking textures")
