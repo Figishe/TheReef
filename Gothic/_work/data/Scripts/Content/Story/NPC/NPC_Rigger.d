@@ -1,0 +1,50 @@
+INSTANCE NPC_Rigger(NPC_DEFAULT)
+{
+	//-------- primary data --------
+	name			= "Канат";
+	Npctype			= NPCTYPE_FRIEND;
+	guild			= GIL_NONE;
+	level			= 999;
+	voice			= 5;
+	id			    = 102;
+	flags			= NPC_FLAG_IMMORTAL;
+
+	//--------- abilities --------
+	attribute[ATR_STRENGTH] 	=	45;
+	attribute[ATR_DEXTERITY] 	=	35;
+	attribute[ATR_MANA_MAX] 	=	50;
+	attribute[ATR_MANA] 		=	50;
+	attribute[ATR_HITPOINTS_MAX]=	220;
+	attribute[ATR_HITPOINTS] 	=	220;
+	
+	protection[PROT_FIRE]		=	1000;
+	
+	//-------- visuals --------
+	Mdl_SetVisual		(self,"HUMANS.MDS");
+	Mdl_ApplyOverlayMds	(self,"Humans_Relaxed.mds");
+	//				body mesh,				head mesh,				hairmesh,	face-tex,	hair-tex,	skin	
+	Mdl_SetVisualBody (self,"hum_body_Naked0",0,3,"Hum_Head_FatBald", 6, 1, ORG_ARMOR_L);
+
+    fight_tactic	=	FAI_HUMAN_STRONG;
+	
+	self.aivar[AIV_IMPORTANT] = TRUE;
+
+	//-------- talente --------
+		
+	Npc_SetTalentSkill (self, NPC_TALENT_1H,1);			
+	
+	//-------- inventory --------
+	EquipItem     (self, Streitschlichter);
+	CreateInvItem (self, ItFoSoup);
+	
+	//-------- ai --------
+	daily_routine	=	Rtn_start_102;
+	senses			=	SENSE_HEAR | SENSE_SEE |SENSE_SMELL;
+	senses_range	=	1500;
+};
+
+FUNC VOID Rtn_start_102 ()
+{	
+	TA_Stay			(00,00,	23,00,"LOCATION_19_01");    
+	TA_Stay			(23,00,	24,00,"LOCATION_19_01");     
+};	
