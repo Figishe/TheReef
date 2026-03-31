@@ -79,6 +79,6 @@ FUNC VOID DIA_Hermit_HerbsAsk_Info()
 {	
 	AI_Output(other, self, "DIA_HERMIT_HERBS_ASK_00_15"); //Есть у тебя трава, чтобы успокоить головную боль?
 	AI_Output(self, other, "DIA_HERMIT_HERBS_ASK_01_03"); //Есть, есть такие. На грядке-то погляди!
-	AI_Output(self, other, "DIA_HERMIT_HERBS_ASK_02_03"); //Бери, бери, чего ждёшь?
+	AI_Output(self, other, "DIA_HERMIT_HERBS_ASK_02_03"); //Бери, бери, чего ждешь?
 };
 
