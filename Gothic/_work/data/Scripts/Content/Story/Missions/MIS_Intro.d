@@ -26,7 +26,7 @@ FUNC VOID DIA_Baron_Criminal_Info()
 
     AI_TurnToNpc(Baron, Guard);
     AI_TurnToNpc(Guard, Baron);
-    
+
     AI_Output(Guard, SayToBaron, "DIA_BARON_CRIMINAL_00_06"); //Господин, я привел преступника по вашему приказу!
     AI_WaitTillEnd(Baron, Guard);
     AI_WaitTillEnd(Criminal, Guard);
@@ -51,6 +51,7 @@ FUNC VOID DIA_Baron_Criminal_Info()
     AI_Wait(Baron, 3);
 
     AI_TurnToNpc(Baron, Criminal);
+    AI_StopProcessInfos(self);
 };
 
 INSTANCE DIA_Baron_Intro (C_INFO)
@@ -79,7 +80,51 @@ FUNC VOID DIA_Baron_Intro_Info()
     AI_Output(self, other, "DIA_BARON_MISSION_INTRO_03_10"); //Так уж вышло, что мне нужна помощь опытных моряков. А кандидатов тут не так много. 
     AI_Output(self, other, "DIA_BARON_MISSION_INTRO_04_10"); //У меня к тебе предложение. Ты помогаешь мне провести лодку через рифы, а я - освобождаю тебя от обвинений.
     AI_Output(self, other, "DIA_BARON_MISSION_INTRO_05_10"); //Надеюсь, тебя устраивают такие условия?
-    // AI_Output(self, other, "DIA_BARON_MISSION_INTRO_06_10"); //Я могу считать это согласием?
-    // AI_Output(other, self, "DIA_BARON_MISSION_INTRO_07_15"); //Но зачем идти на лодке в шторм? Я всякое видал, но если есть возможность обождать на суше…
-    // AI_Output(self, other, "DIA_BARON_MISSION_INTRO_08_10"); //Возможности нет. Мы отправляемся прямо сейчас. Я объясню все детали на месте.
+    
+	Info_ClearChoices	(DIA_Baron_Intro);
+	
+	Info_AddChoice		(DIA_Baron_Intro,"(СОГЛАСИЕ) Не спешу оказаться на рудниках.",DIA_Baron_Intro_Accepted);
+    Info_AddChoice		(DIA_Baron_Intro,"(ОТКАЗ) Я предпочту отправиться на рудники.",DIA_Baron_Intro_Declined);
+    Info_AddChoice		(DIA_Baron_Intro,"Но зачем идти на лодке в шторм?",DIA_Baron_Intro_Storm);
+    Info_AddChoice		(DIA_Baron_Intro,"Лодку? Рифы? Мы охотимся на акул?",DIA_Baron_Intro_Hunt);
+
+};
+
+func void DIA_Baron_Intro_Hunt()
+{
+    AI_Output(other, self, "DIA_BARON_MISSION_INTRO_HUNT_00_15"); //Лодку? Рифы? Мы охотимся на акул?
+    AI_Output(self, other, "DIA_BARON_MISSION_INTRO_HUNT_01_10"); //Охота - это легенда для остальных. Моя истинная цель отличается. Мне нужно пройти через рифы. Как я понял, ты способен провести лодку даже в шторм.
+};
+
+func void DIA_Baron_Intro_Storm()
+{   
+    AI_Output(other, self, "DIA_BARON_MISSION_INTRO_STORM_00_15"); //Но зачем идти на лодке в шторм? Я всякое видал, но если есть возможность обождать на суше…
+    AI_Output(self, other, "DIA_BARON_MISSION_INTRO_STORM_01_10"); //Возможности нет. Мы отправляемся прямо сейчас. Я объясню все детали на месте.
+};
+
+func void DIA_Baron_Intro_Declined()
+{
+    AI_Output(other, self, "DIA_BARON_MISSION_DECLINED_00_15"); //Не то чтобы у меня было много вариантов… Но я предпочту отправиться на рудники.
+    AI_Output(self, other, "DIA_BARON_MISSION_DECLINED_01_10"); //Как жаль, что наше знакомство было таким коротким.
+    AI_Output(self, other, "DIA_BARON_MISSION_DECLINED_02_10"); //Я найду, кем тебя заменить. Но это уже совсем другая история.
+    PlayVideo ( "Credits.bik");
+	ExitGame();
+};
+
+func void DIA_Baron_Intro_Accepted()
+{
+    AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_00_15"); //Не то чтобы у меня было много вариантов… Не спешу оказаться на рудниках.
+    AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_01_10"); //Я могу считать это согласием?
+    AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_02_15"); //Да, я согласен.
+    AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_03_10"); //Вот, я отметил на карте нашу цель. Продумай маршрут.
+    
+    CreateInvItem (other, Fakescroll);
+    AI_UseItemToState (other, Fakescroll, 1);
+    AI_Wait (other, 3);
+    AI_UseItemToState (other, Fakescroll, -1);
+    Npc_RemoveInvItems(other,	Fakescroll,	1);
+
+    AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_04_15"); //Это будет непросто. Но я в жизни рисковал и сильнее.
+    AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_05_10"); //Тогда готовься, отчаливаем через десять минут.
+    AI_StopProcessInfos(self);
 };
