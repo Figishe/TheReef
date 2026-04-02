@@ -49,7 +49,7 @@ FUNC VOID DIA_Hermit_Hello_Info()
 	AI_Output(self, other, "DIA_HERMIT_INTRO_02_03"); //Ветер принес соль, а теперь принес и шаги... чужие шаги.
 	AI_Output(other, self, "DIA_HERMIT_INTRO_03_15"); //Эй, старик! Ты в порядке?
 	AI_Output(self, other, "DIA_HERMIT_INTRO_04_03"); //Слышу? Я слышу, как камни хрустят.
-	AI_Output(self, other, "DIA_HERMIT_INTRO_05_03"); //А ты… а что тебе надо?
+	AI_Output(self, other, "DIA_HERMIT_INTRO_05_03"); //А ты... а что тебе надо?
 	AI_Output(self, other, "DIA_HERMIT_INTRO_06_03"); //Всегда ведь что-то надо, да?
 };
 

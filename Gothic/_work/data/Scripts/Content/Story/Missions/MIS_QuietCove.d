@@ -16,7 +16,7 @@ FUNC INT DIA_Baron_ArrivalBoat_Condition()
 FUNC VOID DIA_Baron_ArrivalBoat_Info()
 {	
 	AI_Output(other, self, "DIA_BARON_ARRIVAL_BOAT_00_15"); //Вот и приплыли. Дальше морем не пройти — самоубийство.
-    AI_Output(self, other, "DIA_BARON_ARRIVAL_BOAT_01_10"); //Отсюда доберемся по суше. Здесь когда-то проходил торговый путь. Потом землетрясение внесло… коррективы. Дорога стала непроходима.
+    AI_Output(self, other, "DIA_BARON_ARRIVAL_BOAT_01_10"); //Отсюда доберемся по суше. Здесь когда-то проходил торговый путь. Потом землетрясение внесло... коррективы. Дорога стала непроходима.
     AI_Output(self, other, "DIA_BARON_ARRIVAL_BOAT_02_10"); //По крайней мере частично она должна была сохраниться. Нам надо выйти на нее — и двигаться на запад.
     AI_Output(other, self, "DIA_BARON_ARRIVAL_GOAL_00_15"); //В чем наша цель?
     AI_Output(self, other, "DIA_BARON_ARRIVAL_GOAL_01_10"); //Я ищу корабль, который потерпел крушение этой ночью. На нем перевозили ценный груз. Мне нужно вернуть его.

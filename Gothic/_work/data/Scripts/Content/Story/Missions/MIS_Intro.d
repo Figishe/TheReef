@@ -48,6 +48,8 @@ FUNC VOID DIA_Baron_Criminal_Info()
     AI_Output(Guard, SayToBaron, "DIA_BARON_CRIMINAL_07_06"); //Слушаюсь!
 
     // guard leaves
+    AI_SetWalkmode(Guard,	NPC_RUN);
+    Npc_ExchangeRoutine		(Guard, "leave"); 
     AI_Wait(Baron, 3);
 
     AI_TurnToNpc(Baron, Criminal);
@@ -98,13 +100,13 @@ func void DIA_Baron_Intro_Hunt()
 
 func void DIA_Baron_Intro_Storm()
 {   
-    AI_Output(other, self, "DIA_BARON_MISSION_INTRO_STORM_00_15"); //Но зачем идти на лодке в шторм? Я всякое видал, но если есть возможность обождать на суше…
+    AI_Output(other, self, "DIA_BARON_MISSION_INTRO_STORM_00_15"); //Но зачем идти на лодке в шторм? Я всякое видал, но если есть возможность обождать на суше...
     AI_Output(self, other, "DIA_BARON_MISSION_INTRO_STORM_01_10"); //Возможности нет. Мы отправляемся прямо сейчас. Я объясню все детали на месте.
 };
 
 func void DIA_Baron_Intro_Declined()
 {
-    AI_Output(other, self, "DIA_BARON_MISSION_DECLINED_00_15"); //Не то чтобы у меня было много вариантов… Но я предпочту отправиться на рудники.
+    AI_Output(other, self, "DIA_BARON_MISSION_DECLINED_00_15"); //Не то чтобы у меня было много вариантов... Но я предпочту отправиться на рудники.
     AI_Output(self, other, "DIA_BARON_MISSION_DECLINED_01_10"); //Как жаль, что наше знакомство было таким коротким.
     AI_Output(self, other, "DIA_BARON_MISSION_DECLINED_02_10"); //Я найду, кем тебя заменить. Но это уже совсем другая история.
     PlayVideo ( "Credits.bik");
@@ -113,7 +115,7 @@ func void DIA_Baron_Intro_Declined()
 
 func void DIA_Baron_Intro_Accepted()
 {
-    AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_00_15"); //Не то чтобы у меня было много вариантов… Не спешу оказаться на рудниках.
+    AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_00_15"); //Не то чтобы у меня было много вариантов... Не спешу оказаться на рудниках.
     AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_01_10"); //Я могу считать это согласием?
     AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_02_15"); //Да, я согласен.
     AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_03_10"); //Вот, я отметил на карте нашу цель. Продумай маршрут.

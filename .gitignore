@@ -15,3 +15,5 @@ World_Gothic1.fbx
 Tools/TTS/samples/
 *.blend
 *.blend1
+*.ZEN
+!*_UC.ZEN

@@ -60,5 +60,5 @@ INSTANCE DIA_CHAIN_Drop (C_INFO)
     condition   = DIA_CHAIN_Choice_Condition;
     information = DIA_CHAIN_Drop_Info;
     permanent   = FALSE;
-    description = "—бросить всЄ вниз";
+    description = "—бросить все вниз";
 };
