@@ -6,12 +6,15 @@
 *.wav
 *.ogg
 *.mb
+*.zip
 OU.BIN
 OU.CSL
 _compiled
 .mayaSwatches
 World_Island.fbx
 World_Gothic1.fbx
+World_ERZ.fbx
+OldCamp.fbx
 Tools/TTS/samples/
 *.blend
 *.blend1
