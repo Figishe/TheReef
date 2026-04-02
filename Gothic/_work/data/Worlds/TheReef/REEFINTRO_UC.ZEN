@@ -1,0 +1,115 @@
+ZenGin Archive
+ver 1
+zCArchiverGeneric
+ASCII
+saveGame 0
+date 2.4.2026 22:48:21
+user efimplotnikov
+END
+objects 11       
+END
+
+[% oCWorld:zCWorld 64513 0]
+	[VobTree % 0 0]
+		childs0=int:1
+		[% zCVobLevelCompo:zCVob 12289 1]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:-121620.586 -2434.28149 -117825.391 95465.8203 1620.05835 99389.3281 
+			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
+			trafoOSToWSPos=vec3:0 0 0
+			vobName=string:LEVEL-VOB
+			visual=string:REEFINTRO.3DS
+			showVisual=bool:0
+			visualCamAlign=enum:0
+			cdStatic=bool:0
+			cdDyn=bool:0
+			staticVob=bool:0
+			dynShadow=enum:0
+			[visual zCMesh 0 2]
+			[]
+			[ai % 0 0]
+			[]
+		[]
+		childs1=int:1
+		[% zCVobStartpoint:zCVob 12289 3]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:-2901.27344 489.263916 993.843689 -2901.27344 489.263916 993.843689 
+			trafoOSToWSRot=raw:0d2dac3e025b8d3ead7f663f76d219bfc3904c3f9ed0a8bcf1a439bfaab908bfc984de3e
+			trafoOSToWSPos=vec3:-2901.27344 489.263916 993.843689
+			vobName=string:
+			visual=string:
+			showVisual=bool:1
+			visualCamAlign=enum:0
+			cdStatic=bool:0
+			cdDyn=bool:0
+			staticVob=bool:0
+			dynShadow=enum:0
+			[visual % 0 0]
+			[]
+			[ai % 0 0]
+			[]
+		[]
+		childs2=int:0
+	[]
+	[WayNet % 0 0]
+		[% zCWayNet 0 4]
+			waynetVersion=int:1
+			numWaypoints=int:0
+			numWays=int:5
+			[wayl0 zCWaypoint 0 5]
+				wpName=string:WP_GUARD_ROOM_01
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-3014.99341 411.091003 80.8140564
+				direction=vec3:-0.681998014 0 0.731353343
+			[]
+			[wayr0 zCWaypoint 0 6]
+				wpName=string:WP_GUARD_ROOM_02
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-2550.53882 411.337341 192.448868
+				direction=vec3:-0.939692259 0 -0.342019796
+			[]
+			[wayl1 zCWaypoint 0 7]
+				wpName=string:WP_BALCONY_01
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-3094.2229 411.296936 363.079865
+				direction=vec3:0 0 1
+			[]
+			[wayr1 § 0 5]
+			[]
+			[wayl2 zCWaypoint 0 8]
+				wpName=string:WP_BALCONY_02
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-3103.58643 411.32077 883.430359
+				direction=vec3:0.390731245 0 0.920505404
+			[]
+			[wayr2 § 0 7]
+			[]
+			[wayl3 zCWaypoint 0 9]
+				wpName=string:WP_BALCONY_03
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-2902.90552 411.430664 1092.64954
+				direction=vec3:0.970296681 0 0.24192223
+			[]
+			[wayr3 § 0 8]
+			[]
+			[wayl4 zCWaypoint 0 10]
+				wpName=string:WP_BALCONY_04
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-2525.21362 411.414948 1085.70593
+				direction=vec3:-0.939693153 0 -0.342020214
+			[]
+			[wayr4 § 0 9]
+			[]
+		[]
+	[]
+	[EndMarker % 0 0]
+	[]
+[]
