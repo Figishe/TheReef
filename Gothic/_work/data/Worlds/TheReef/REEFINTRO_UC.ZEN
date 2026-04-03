@@ -3,7 +3,7 @@ ver 1
 zCArchiverGeneric
 ASCII
 saveGame 0
-date 3.4.2026 23:27:40
+date 4.4.2026 1:5:4
 user efimplotnikov
 END
 objects 31       
@@ -15,7 +15,7 @@ END
 		[% zCVobLevelCompo:zCVob 12289 1]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:-121620.586 -2434.28149 -117825.391 95465.8203 1620.05835 99389.3281 
+			bbox3DWS=rawFloat:-48428.2109 -3538.03711 -82875.1563 3603.44531 1620.05847 2061.27344 
 			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
 			trafoOSToWSPos=vec3:0 0 0
 			vobName=string:LEVEL-VOB
@@ -256,7 +256,7 @@ END
 			damageThreshold=float:0
 			fireDelaySec=float:0
 			levelName=string:REEFCOAST.ZEN
-			startVobName=string:
+			startVobName=string:CHAIN
 		[]
 		childs9=int:0
 	[]
