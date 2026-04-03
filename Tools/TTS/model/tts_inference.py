@@ -146,6 +146,7 @@ class TtsInference:
         df_repeated = pd.concat([df_fixed_line] * n_attempts, ignore_index=True)
         self.generate(df_repeated)
 
-    def generate_sections(self, df, section_re: str):
+    def generate_sections(self, df, section_re: str, n_attempts: int = 1):
         df_sections = df[df[SheetModel.SECTION].str.contains(section_re)]
-        self.generate(df_sections)
+        df_repeated = pd.concat([df_sections] * n_attempts, ignore_index=True)
+        self.generate(df_repeated)
