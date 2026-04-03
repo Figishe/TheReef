@@ -1,0 +1,146 @@
+import os
+
+import torch
+import soundfile as sf
+from qwen_tts import Qwen3TTSModel
+
+from tqdm import tqdm
+
+from model.sheet_model import SheetModel
+from model.file_utils import get_versioned_dir, get_versioned_file
+
+class TtsInference:
+
+    def __init__(self, model, path_to_samples: str, out_path: str):
+        self.model = model
+        self.path_to_samples = path_to_samples
+        self.out_path = out_path
+
+    BATCH_SIZE = 8
+
+    ref_cache = {}
+
+    def load_reference(self, speaker, mood):
+        base_path = f"{self.path_to_samples}/{speaker}/{mood}"
+        audio_path = base_path + ".WAV"
+        text_path = base_path + ".txt"
+
+        if not os.path.exists(audio_path):
+            raise FileNotFoundError(audio_path)
+
+        if not os.path.exists(text_path):
+            raise FileNotFoundError(text_path)
+
+        with open(text_path, "r", encoding="utf-8") as f:
+            ref_text = f.read().strip()
+
+        return audio_path, ref_text
+
+
+    def load_reference_cached(self, speaker, mood):
+        key = (speaker, mood)
+        ref_cache = self.ref_cache
+
+        if key in ref_cache:
+            return ref_cache[key]
+
+        try:
+            ref_cache[key] = self.load_reference(speaker, mood)
+        except:
+            # fallback
+            if mood != "neutral":
+                print(f"No reference for {speaker}/{mood}, fallback to neutral")
+                ref_cache[key] = self.load_reference(speaker, "neutral")
+            else:
+                raise Exception(f"No reference for {speaker}/{mood}")
+
+        return ref_cache[key]
+
+    def split_batches(self, df_group, batch_size):
+        for i in range(0, len(df_group), batch_size):
+            yield df_group.iloc[i:i+batch_size]
+
+
+    def generate_batch(self, texts, ref_audio, ref_text):
+        return self.model.generate_voice_clone(
+            text=texts,
+            language="Russian",
+            ref_audio=ref_audio,
+            ref_text=ref_text,
+        )
+
+
+    def save_batch(self, batch, wavs, sr, section_dirs, results):
+        for j, (_, row) in enumerate(batch.iterrows()):
+            section = row[SheetModel.SECTION]
+            vo_name = row[SheetModel.VO_NAME]
+            character = row[SheetModel.NPC]
+
+            dir_key = (character, section)
+            if dir_key not in section_dirs:
+                path = get_versioned_dir(f"{self.out_path}/{character}/{section}")
+                os.makedirs(path, exist_ok=True)
+                section_dirs[dir_key] = path
+
+            out_dir = section_dirs[dir_key]
+            out_path = os.path.join(out_dir, f"{vo_name}.wav")
+
+            try:
+                out_path = get_versioned_file(out_path)
+                sf.write(out_path, wavs[j], sr)
+                results.append(out_path)
+            except Exception as e:
+                print(f"\n?? Save failed {vo_name}: {e}")
+
+
+    def process_group(self, group, speaker, mood, section_dirs, results):
+        try:
+            ref_audio, ref_text = self.load_reference_cached(speaker, mood)
+        except Exception as e:
+            print(f"\n? Reference load failed [{speaker}/{mood}]: {e}")
+            return
+
+        for batch in self.split_batches(group, self.BATCH_SIZE):
+            texts = batch[SheetModel.LINE_TTS].tolist()
+
+            try:
+                wavs, sr = self.generate_batch(texts, ref_audio, ref_text)
+            except Exception as e:
+                print(f"\n? Batch failed [{speaker}/{mood}]: {e}")
+                continue
+
+            self.save_batch(batch, wavs, sr, section_dirs, results)
+
+
+    def generate(self, df):
+        df = df.sort_values(by=[SheetModel.SECTION, SheetModel.LINE_ID]).reset_index(drop=True)
+        df = df[df[SheetModel.APPROVED_VO].isna()]
+
+        section_dirs = {}
+        results = []
+
+        grouped = df.groupby([SheetModel.CHARACTER, SheetModel.MOOD])
+
+        with tqdm(total=len(grouped), desc="Voice groups") as pbar:
+            for (speaker, mood), group in grouped:
+                self.process_group(group, speaker, mood, section_dirs, results)
+                pbar.update(1)
+
+        return results
+
+    def generate_single(self, df, vo_name: str, text_override: str = None, mood_override: str = None, n_attempts: int = 8):
+        df_fixed_line = df[df[SheetModel.VO_NAME] == vo_name]
+        if text_override is not None:
+            df_fixed_line = df_fixed_line.copy()
+            df_fixed_line[SheetModel.LINE_TTS] = text_override
+
+        if mood_override is not None:
+            df_fixed_line = df_fixed_line.copy()
+            df_fixed_line[SheetModel.MOOD] = mood_override
+
+        df_repeated = pd.concat([df_fixed_line] * n_attempts, ignore_index=True)
+        self.generate(df_repeated)
+
+    def generate_sections(self, df, section_re: str):
+        df_sections = df[df[SheetModel.SECTION].str.contains(section_re)]
+        self.generate(df_sections)

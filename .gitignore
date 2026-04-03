@@ -20,3 +20,4 @@ Tools/TTS/samples/
 *.blend1
 *.ZEN
 !*_UC.ZEN
+__pycache__
