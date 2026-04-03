@@ -50,6 +50,7 @@ FUNC VOID DIA_Baron_Criminal_Info()
     // guard leaves
     AI_SetWalkmode(Guard,	NPC_RUN);
     Npc_ExchangeRoutine		(Guard, "leave"); 
+    AI_ContinueRoutine  (Guard);
     AI_Wait(Baron, 3);
 
     AI_TurnToNpc(Baron, Criminal);
