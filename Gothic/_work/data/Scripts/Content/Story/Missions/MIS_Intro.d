@@ -24,8 +24,14 @@ FUNC VOID DIA_Baron_Criminal_Info()
     VAR C_NPC Baron;		Baron = Hlp_GetNpc(NPC_Baron);
     VAR C_NPC Criminal;		Criminal = Hlp_GetNpc(PC_Hero);
 
+    Wld_SendTrigger ("DOOR_GUARD");
+
     AI_TurnToNpc(Baron, Guard);
     AI_TurnToNpc(Guard, Baron);
+
+    AI_GotoWP(Criminal, "BALCONY_HERO");
+    AI_WaitTillEnd(Guard, Criminal);
+    AI_WaitTillEnd(Baron, Criminal);
 
     AI_Output(Guard, SayToBaron, "DIA_BARON_CRIMINAL_00_06"); //Господин, я привел преступника по вашему приказу!
     AI_WaitTillEnd(Baron, Guard);
@@ -77,6 +83,7 @@ FUNC INT DIA_Baron_Intro_Condition()
 
 FUNC VOID DIA_Baron_Intro_Info()
 {	
+    Wld_SendTrigger ("DOOR_GUARD");
     AI_Output(self, other, "DIA_BARON_MISSION_INTRO_00_10"); //Как мне сообщил твой "приятель", ты - опытный боцман. И можешь провести лодку даже в шторм.
     AI_Output(other, self, "DIA_BARON_MISSION_INTRO_01_15"); //Пожалуй, так и есть. Правда, в кандалах тяжеловато управлять судном.
     AI_Output(self, other, "DIA_BARON_MISSION_INTRO_02_10"); //В твоем положении я бы не разбрасывался шутками. Впрочем, я могу облегчить твою участь.

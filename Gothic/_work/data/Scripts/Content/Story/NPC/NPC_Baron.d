@@ -41,7 +41,7 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	//-------- ai --------
 	daily_routine	=	Rtn_start_101;
 	senses			=	SENSE_HEAR | SENSE_SEE |SENSE_SMELL;
-	senses_range	=	1500;
+	senses_range	=	2000;
 };
 
 FUNC VOID Rtn_start_101 ()

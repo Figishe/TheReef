@@ -3,10 +3,10 @@ ver 1
 zCArchiverGeneric
 ASCII
 saveGame 0
-date 2.4.2026 23:24:58
+date 3.4.2026 9:59:46
 user efimplotnikov
 END
-objects 11       
+objects 21       
 END
 
 [% oCWorld:zCWorld 64513 0]
@@ -31,13 +31,133 @@ END
 			[ai % 0 0]
 			[]
 		[]
-		childs1=int:1
-		[% zCVobStartpoint:zCVob 12289 3]
+		childs1=int:6
+		[% zCVob 12289 3]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:-2755.20093 489.263916 997.786682 -2755.20093 489.263916 997.786682 
-			trafoOSToWSRot=raw:0d2dac3e025b8d3ead7f663f76d219bfc3904c3f9ed0a8bcf1a439bfaab908bfc984de3e
-			trafoOSToWSPos=vec3:-2755.20093 489.263916 997.786682
+			bbox3DWS=rawFloat:-3251.58374 287.608765 268.580444 -3170.89795 763.860901 309.970581 
+			trafoOSToWSRot=raw:89f88e3c0000000006f67f3f000000000000803f0000000006f67fbf0000000089f88e3c
+			trafoOSToWSPos=vec3:-3210.07788 197.60878 289.552551
+			vobName=string:
+			visual=string:OC_STABLE_PLANKS.3DS
+			showVisual=bool:1
+			visualCamAlign=enum:0
+			cdStatic=bool:1
+			cdDyn=bool:0
+			staticVob=bool:0
+			dynShadow=enum:0
+			[visual zCProgMeshProto 0 4]
+			[]
+			[ai % 0 0]
+			[]
+		[]
+		childs2=int:0
+		[% zCVob 12289 5]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:-3031.75732 350.406219 271.376709 -2951.07129 826.658325 312.766876 
+			trafoOSToWSRot=raw:a2f88e3c0000000019f67f3f000000000000803f0000000019f67fbf00000000a2f88e3c
+			trafoOSToWSPos=vec3:-2990.25146 260.406219 292.348846
+			vobName=string:
+			visual=string:OC_STABLE_PLANKS.3DS
+			showVisual=bool:1
+			visualCamAlign=enum:0
+			cdStatic=bool:1
+			cdDyn=bool:0
+			staticVob=bool:0
+			dynShadow=enum:0
+			[visual § 0 4]
+			[]
+			[ai % 0 0]
+			[]
+		[]
+		childs3=int:0
+		[% oCMobDoor:oCMobInter:oCMOB:zCVob 64513 6]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:329.414703 361.793823 -327.921906 411.395996 571.208679 -180.439117 
+			trafoOSToWSRot=raw:8eba773e00000000996578bf000000000000803f000000009965783f000000008eba773e
+			trafoOSToWSPos=vec3:385.060089 361.793823 -257.86319
+			vobName=string:
+			visual=string:DOOR_WOODEN.MDS
+			showVisual=bool:1
+			visualCamAlign=enum:0
+			cdStatic=bool:0
+			cdDyn=bool:0
+			staticVob=bool:0
+			dynShadow=enum:0
+			[visual zCModel 0 7]
+			[]
+			[ai % 0 0]
+			[]
+			focusName=string:
+			hitpoints=int:10
+			damage=int:0
+			moveable=bool:0
+			takeable=bool:0
+			focusOverride=bool:0
+			soundMaterial=enum:0
+			visualDestroyed=string:
+			owner=string:
+			ownerGuild=string:
+			isDestroyed=bool:0
+			stateNum=int:1
+			triggerTarget=string:
+			useWithItem=string:
+			conditionFunc=string:
+			onStateFunc=string:
+			rewind=bool:0
+			locked=bool:0
+			keyInstance=string:
+			pickLockStr=string:
+		[]
+		childs4=int:0
+		[% oCMobDoor:oCMobInter:oCMOB:zCVob 64513 8]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:-3170.72607 360.838348 278.428558 -3031.11621 570.253174 328.110626 
+			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
+			trafoOSToWSPos=vec3:-3100.94922 360.838348 288.159302
+			vobName=string:DOOR_GUARD
+			visual=string:DOOR_WOODEN.MDS
+			showVisual=bool:1
+			visualCamAlign=enum:0
+			cdStatic=bool:0
+			cdDyn=bool:0
+			staticVob=bool:0
+			dynShadow=enum:0
+			[visual zCModel 0 9]
+			[]
+			[ai % 0 0]
+			[]
+			focusName=string:
+			hitpoints=int:10
+			damage=int:0
+			moveable=bool:0
+			takeable=bool:0
+			focusOverride=bool:0
+			soundMaterial=enum:0
+			visualDestroyed=string:
+			owner=string:
+			ownerGuild=string:
+			isDestroyed=bool:0
+			stateNum=int:1
+			triggerTarget=string:
+			useWithItem=string:
+			conditionFunc=string:
+			onStateFunc=string:
+			rewind=bool:0
+			locked=bool:0
+			keyInstance=string:
+			pickLockStr=string:
+		[]
+		childs5=int:0
+		[% zCVobStartpoint:zCVob 12289 10]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:-3024.1189 489.263916 959.695679 -3024.1189 489.263916 959.695679 
+			trafoOSToWSRot=raw:def78bbda29976bfcbef843e325f7f3f3f418fbdfcd0493bf60c793ce2b7843e8338773f
+			trafoOSToWSPos=vec3:-3024.1189 489.263916 959.695679
 			vobName=string:
 			visual=string:
 			showVisual=bool:1
@@ -51,62 +171,115 @@ END
 			[ai % 0 0]
 			[]
 		[]
-		childs2=int:0
+		childs6=int:0
+		[% zCVobSound:zCVob 12289 11]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:-37765.5273 -34464.7109 -33773.5039 32234.4727 35535.2891 36226.4961 
+			trafoOSToWSRot=raw:4d9b06bde9ce363e58bf7bbf7e43a93d29257b3f4b8a333e44fc7e3fc0a69abd2e7d40bd
+			trafoOSToWSPos=vec3:-2765.52832 535.288818 1226.49609
+			vobName=string:OW_WINDHURRICANE
+			visual=string:
+			showVisual=bool:1
+			visualCamAlign=enum:0
+			cdStatic=bool:0
+			cdDyn=bool:0
+			staticVob=bool:0
+			dynShadow=enum:0
+			[visual % 0 0]
+			[]
+			[ai % 0 0]
+			[]
+			sndVolume=float:100
+			sndMode=enum:0
+			sndRandDelay=float:5
+			sndRandDelayVar=float:2
+			sndStartOn=bool:1
+			sndAmbient3D=bool:1
+			sndObstruction=bool:0
+			sndConeAngle=float:0
+			sndVolType=enum:0
+			sndRadius=float:35000
+			sndName=string:OW_WINDHURRICANE
+		[]
+		childs7=int:0
 	[]
 	[WayNet % 0 0]
-		[% zCWayNet 0 4]
+		[% zCWayNet 0 12]
 			waynetVersion=int:1
 			numWaypoints=int:0
-			numWays=int:5
-			[wayl0 zCWaypoint 0 5]
+			numWays=int:8
+			[wayl0 zCWaypoint 0 13]
 				wpName=string:WP_BALCONY_04
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-2525.21362 411.414948 1085.70593
+				position=vec3:-2704.60425 411.414948 990.011902
 				direction=vec3:-0.939693153 0 -0.342020214
 			[]
-			[wayr0 zCWaypoint 0 6]
+			[wayr0 zCWaypoint 0 14]
+				wpName=string:BALCONY_HERO
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-2873.08838 411.234772 986.248047
+				direction=vec3:0.838671148 0 0.544639528
+			[]
+			[wayl1 § 0 14]
+			[]
+			[wayr1 zCWaypoint 0 15]
 				wpName=string:WP_BALCONY_03
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-2687.83325 411.430664 1143.40308
+				position=vec3:-2866.82983 411.545746 1065.64917
 				direction=vec3:0.987689555 0 -0.156434223
 			[]
-			[wayl1 § 0 6]
-			[]
-			[wayr1 zCWaypoint 0 7]
-				wpName=string:WP_BALCONY_02
-				waterDepth=int:0
-				underWater=bool:0
-				position=vec3:-3103.58643 411.32077 883.430359
-				direction=vec3:0.390731245 0 0.920505404
-			[]
-			[wayl2 § 0 7]
-			[]
-			[wayr2 zCWaypoint 0 8]
-				wpName=string:WP_BALCONY_01
-				waterDepth=int:0
-				underWater=bool:0
-				position=vec3:-3094.2229 411.296936 363.079865
-				direction=vec3:0 0 1
-			[]
-			[wayl3 § 0 8]
-			[]
-			[wayr3 zCWaypoint 0 9]
+			[wayl2 zCWaypoint 0 16]
 				wpName=string:WP_GUARD_ROOM_01
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-3014.99341 411.091003 80.8140564
 				direction=vec3:-0.681998014 0 0.731353343
 			[]
-			[wayl4 § 0 9]
-			[]
-			[wayr4 zCWaypoint 0 10]
+			[wayr2 zCWaypoint 0 17]
 				wpName=string:WP_GUARD_ROOM_02
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-2550.53882 411.337341 192.448868
+				position=vec3:-2550.53882 411.337463 192.448868
 				direction=vec3:-0.939692259 0 -0.342019796
+			[]
+			[wayl3 zCWaypoint 0 18]
+				wpName=string:WP_BALCONY_01
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-3094.2229 411.296936 363.079865
+				direction=vec3:0 0 1
+			[]
+			[wayr3 § 0 16]
+			[]
+			[wayl4 zCWaypoint 0 19]
+				wpName=string:WP_BALCONY_02
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-3072.72192 411.329102 1047.85046
+				direction=vec3:0.390731245 0 0.920505404
+			[]
+			[wayr4 § 0 18]
+			[]
+			[wayl5 § 0 15]
+			[]
+			[wayr5 § 0 19]
+			[]
+			[wayl6 § 0 13]
+			[]
+			[wayr6 § 0 15]
+			[]
+			[wayl7 § 0 14]
+			[]
+			[wayr7 zCWaypoint 0 20]
+				wpName=string:BALCONY_HERO_START
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-2978.74634 411.073547 906.283386
+				direction=vec3:0.453990668 0 0.891007125
 			[]
 		[]
 	[]
