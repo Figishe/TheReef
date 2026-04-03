@@ -37,6 +37,7 @@ INSTANCE NPC_Guard(NPC_DEFAULT)
 	//-------- inventory --------
 	EquipItem     (self, Streitschlichter);
 	CreateInvItem (self, ItFoSoup);
+	CreateInvItem (self, ItKeGuard);
 	
 	//-------- ai --------
 	daily_routine	=	Rtn_start_100;

@@ -142,9 +142,9 @@ INSTANCE ItKeKey4(C_Item)
 };
 
 /******************************************************************************************/
-INSTANCE ItKeCavalorn01(C_Item)
+INSTANCE ItKeGuard(C_Item)
 {
-	name 				=	"Ключ Кавалорна";
+	name 				=	"Ключ от двери на балкон";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	0;

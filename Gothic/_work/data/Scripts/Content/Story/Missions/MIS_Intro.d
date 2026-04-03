@@ -1,6 +1,6 @@
 
 
-INSTANCE DIA_Baron_Criminal (C_INFO)
+instance DIA_Baron_Criminal (C_INFO)
 {
 	npc			= NPC_Baron;
 	nr			= 1;
@@ -10,19 +10,25 @@ INSTANCE DIA_Baron_Criminal (C_INFO)
 	important 	= 1;
 };                       
 
-FUNC INT DIA_Baron_Criminal_Condition()
+func int DIA_Baron_Criminal_Condition()
 {
 	return 1;
 };
 
-FUNC VOID DIA_Baron_Criminal_Info()
+func void DIA_Baron_Criminal_Info()
 {	
 
-    VAR C_NPC Guard;		Guard = Hlp_GetNpc(NPC_Guard);
-    VAR C_NPC SayToGuard;	SayToGuard = Hlp_GetNpc(PC_Hero);
-    VAR C_NPC SayToBaron;	SayToBaron = Hlp_GetNpc(PC_Hero);
-    VAR C_NPC Baron;		Baron = Hlp_GetNpc(NPC_Baron);
-    VAR C_NPC Criminal;		Criminal = Hlp_GetNpc(PC_Hero);
+    VAR C_NPC Guard;		
+    VAR C_NPC SayToGuard;	
+    VAR C_NPC SayToBaron;	
+    VAR C_NPC Baron;		
+    VAR C_NPC Criminal;		
+
+    Guard = Hlp_GetNpc(NPC_Guard);
+    SayToGuard = Hlp_GetNpc(PC_Hero);
+    SayToBaron = Hlp_GetNpc(PC_Hero);
+    Baron = Hlp_GetNpc(NPC_Baron);
+    Criminal = Hlp_GetNpc(PC_Hero);
 
     Wld_SendTrigger ("DOOR_GUARD");
 
@@ -37,7 +43,7 @@ FUNC VOID DIA_Baron_Criminal_Info()
     AI_WaitTillEnd(Baron, Guard);
     AI_WaitTillEnd(Criminal, Guard);
 
-    AI_Output(Criminal, Baron, "DIA_BARON_CRIMINAL_01_15"); //Дайте мне все объяснить! Я не преступник!
+    AI_Output(Criminal, Baron, "DIA_BARON_CRIMINAL_01_15"); //Я не преступник!
     AI_TurnToNpc(Baron, Criminal);
     AI_Output(Baron, Criminal, "DIA_BARON_CRIMINAL_02_10"); //Тишина! С тобой мы еще поговорим.
 
@@ -55,35 +61,23 @@ FUNC VOID DIA_Baron_Criminal_Info()
 
     // guard leaves
     AI_SetWalkmode(Guard,	NPC_RUN);
+    AI_GotoWP(Guard, "WP_GUARD_ROOM_01");
+    AI_UseMob (Guard, "DOOR", -1);
     Npc_ExchangeRoutine		(Guard, "leave"); 
     AI_ContinueRoutine  (Guard);
-    AI_Wait(Baron, 3);
 
     AI_TurnToNpc(Baron, Criminal);
-    AI_StopProcessInfos(self);
+    
+    Info_ClearChoices	(DIA_Baron_Criminal);
+    Info_AddChoice		(DIA_Baron_Criminal,"Дайте мне все объяснить! Я не преступник!",DIA_Baron_Intro);
 };
 
-INSTANCE DIA_Baron_Intro (C_INFO)
-{
-	npc			= NPC_Baron;
-	nr			= 1;
-	condition	= DIA_Baron_Intro_Condition;
-	information	= DIA_Baron_Intro_Info;
-	permanent	= 0;
-	important 	= 1;
-};                       
 
-FUNC INT DIA_Baron_Intro_Condition()
-{
-	if ( Npc_KnowsInfo(hero, DIA_Baron_Criminal))
-	{
-		return 1;
-	};
-};
-
-FUNC VOID DIA_Baron_Intro_Info()
+func void DIA_Baron_Intro()
 {	
-    Wld_SendTrigger ("DOOR_GUARD");
+    AI_Output(other, self, "DIA_BARON_CRIMINAL_08_15"); //Дайте мне все объяснить! Я не преступник!
+    AI_Output(self, other, "DIA_BARON_CRIMINAL_09_10"); //Мне плевать, что ты там натворил. Это не имеет значения.
+
     AI_Output(self, other, "DIA_BARON_MISSION_INTRO_00_10"); //Как мне сообщил твой "приятель", ты - опытный боцман. И можешь провести лодку даже в шторм.
     AI_Output(other, self, "DIA_BARON_MISSION_INTRO_01_15"); //Пожалуй, так и есть. Правда, в кандалах тяжеловато управлять судном.
     AI_Output(self, other, "DIA_BARON_MISSION_INTRO_02_10"); //В твоем положении я бы не разбрасывался шутками. Впрочем, я могу облегчить твою участь.
@@ -91,13 +85,20 @@ FUNC VOID DIA_Baron_Intro_Info()
     AI_Output(self, other, "DIA_BARON_MISSION_INTRO_04_10"); //У меня к тебе предложение. Ты помогаешь мне провести лодку через рифы, а я - освобождаю тебя от обвинений.
     AI_Output(self, other, "DIA_BARON_MISSION_INTRO_05_10"); //Надеюсь, тебя устраивают такие условия?
     
-	Info_ClearChoices	(DIA_Baron_Intro);
+	Info_ClearChoices	(DIA_Baron_Criminal);
 	
-	Info_AddChoice		(DIA_Baron_Intro,"(СОГЛАСИЕ) Не спешу оказаться на рудниках.",DIA_Baron_Intro_Accepted);
-    Info_AddChoice		(DIA_Baron_Intro,"(ОТКАЗ) Я предпочту отправиться на рудники.",DIA_Baron_Intro_Declined);
-    Info_AddChoice		(DIA_Baron_Intro,"Но зачем идти на лодке в шторм?",DIA_Baron_Intro_Storm);
-    Info_AddChoice		(DIA_Baron_Intro,"Лодку? Рифы? Мы охотимся на акул?",DIA_Baron_Intro_Hunt);
+	Info_AddChoice		(DIA_Baron_Criminal,"(СОГЛАСИЕ) Не спешу оказаться на рудниках.",DIA_Baron_Intro_Accepted);
+    Info_AddChoice		(DIA_Baron_Criminal,"(ОТКАЗ) Я предпочту отправиться на рудники.",DIA_Baron_Intro_Declined);
+    Info_AddChoice		(DIA_Baron_Criminal,"Но зачем идти на лодке в шторм?",DIA_Baron_Intro_Storm);
+    Info_AddChoice		(DIA_Baron_Criminal,"Лодку? Рифы? Мы охотимся на акул?",DIA_Baron_Intro_Hunt);
+    Info_AddChoice		(DIA_Baron_Criminal,"Мой приятель? О ком ты?",DIA_Baron_Intro_Rigger);
+};
 
+func void DIA_Baron_Intro_Rigger()
+{
+    AI_Output(other, self, "DIA_BARON_MISSION_INTRO_RIGGER_00_15"); //Мой приятель? О ком ты?
+    AI_Output(self, other, "DIA_BARON_MISSION_INTRO_RIGGER_01_10"); //Марсовой, канатчик. Он уже ждет у лодки. Именно он рекомендовал твою кандидатуру.
+    AI_Output(self, other, "DIA_BARON_MISSION_INTRO_RIGGER_02_10"); //Скажи ему спасибо. Если бы он не намекнул перехватить тебя у стражи - отправили бы на рудники. Времена сейчас такие, всем нелегко.
 };
 
 func void DIA_Baron_Intro_Hunt()
@@ -117,8 +118,14 @@ func void DIA_Baron_Intro_Declined()
     AI_Output(other, self, "DIA_BARON_MISSION_DECLINED_00_15"); //Не то чтобы у меня было много вариантов... Но я предпочту отправиться на рудники.
     AI_Output(self, other, "DIA_BARON_MISSION_DECLINED_01_10"); //Как жаль, что наше знакомство было таким коротким.
     AI_Output(self, other, "DIA_BARON_MISSION_DECLINED_02_10"); //Я найду, кем тебя заменить. Но это уже совсем другая история.
-    PlayVideo ( "Credits.bik");
-	ExitGame();
+    AI_StopProcessInfos(self);
+    AI_StartState(self, ZS_PlayCreditsAndExit, 1, "");
+};
+
+func void ZS_PlayCreditsAndExit()
+{
+    PlayVideo("Credits.bik");
+    ExitGame();
 };
 
 func void DIA_Baron_Intro_Accepted()
@@ -132,9 +139,46 @@ func void DIA_Baron_Intro_Accepted()
     AI_UseItemToState (other, Fakescroll, 1);
     AI_Wait (other, 3);
     AI_UseItemToState (other, Fakescroll, -1);
-    Npc_RemoveInvItems(other,	Fakescroll,	1);
 
     AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_04_15"); //Это будет непросто. Но я в жизни рисковал и сильнее.
-    AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_05_10"); //Тогда готовься, отчаливаем через десять минут.
+    AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_05_10"); //Тогда готовься, отчаливаем сейчас. Следуй за мной!
     AI_StopProcessInfos(self);
+};
+
+
+instance DIA_Rigger_Hello (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 1;
+	condition	= DIA_Rigger_Hello_Condition;
+	information	= DIA_Rigger_Hello_Info;
+	permanent	= 0;
+	important 	= 1;
+};                       
+
+func int DIA_Rigger_Hello_Condition()
+{
+	return 1;
+};
+
+func void ZS_GoToTheReefCoast()
+{
+    Wld_SendTrigger("TO_REEFCOAST_ZEN");
+};
+
+func void DIA_Rigger_Hello_Info()
+{
+    VAR C_NPC Baron;		Baron = Hlp_GetNpc(NPC_Baron);
+
+    AI_Output(hero, self, "DIA_BARON_RIGGER_HELLO_00_15"); //Канат! Так и знал, что это был ты.
+    AI_Output(self, hero, "DIA_BARON_RIGGER_HELLO_01_05"); //Конечно. Ты ведь мне должен за выпивку. Как ты отдашь долг, если будешь сидеть в темнице? Или того хуже - уплывешь на Хоринис.
+    AI_Output(self, hero, "DIA_BARON_RIGGER_HELLO_02_05"); //Лодка выдержит, я проверил. Ты сам-то готов?
+    AI_Output(hero, self, "DIA_BARON_RIGGER_HELLO_03_15"); //Все весьма сумбурно. Но не похоже, чтобы у меня был выбор.
+    AI_WaitTillEnd(Baron, hero);
+    AI_Output(Baron, hero, "DIA_BARON_RIGGER_HELLO_04_10"); //Хватит болтать! Спускайте лодку! За дело!
+    AI_WaitTillEnd(hero, Baron);
+    AI_Teleport(hero,"TO_REEFCOAST");
+
+    AI_StopProcessInfos(self);
+    AI_StartState(self, ZS_GoToTheReefCoast, 1, "");
 };
