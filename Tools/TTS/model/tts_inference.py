@@ -9,6 +9,8 @@ from tqdm import tqdm
 from model.sheet_model import SheetModel
 from model.file_utils import get_versioned_dir, get_versioned_file
 
+import pandas as pd
+
 class TtsInference:
 
     def __init__(self, model, path_to_samples: str, out_path: str):
@@ -114,7 +116,6 @@ class TtsInference:
 
     def generate(self, df):
         df = df.sort_values(by=[SheetModel.SECTION, SheetModel.LINE_ID]).reset_index(drop=True)
-        df = df[df[SheetModel.APPROVED_VO].isna()]
 
         section_dirs = {}
         results = []
@@ -127,6 +128,10 @@ class TtsInference:
                 pbar.update(1)
 
         return results
+
+    def generate_all_but_approved(self, df):
+        df = df[df[SheetModel.APPROVED_VO].isna()]
+        self.generate(df)
 
     def generate_single(self, df, vo_name: str, text_override: str = None, mood_override: str = None, n_attempts: int = 8):
         df_fixed_line = df[df[SheetModel.VO_NAME] == vo_name]
