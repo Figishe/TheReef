@@ -3,16 +3,16 @@ ver 1
 zCArchiverGeneric
 ASCII
 saveGame 0
-date 18.3.2026 21:11:31
+date 4.4.2026 23:32:41
 user efimplotnikov
 END
-objects 3        
+objects 4        
 END
 
 [% zCMaterial 17408 0]
 	name=string:RFODSEASHOREFOAM_FWD
 	matGroup=enum:0
-	color=color:43 43 43 254
+	color=color:86 86 86 254
 	smoothAngle=float:60
 	texture=string:RFODSEASHOREFOAM.TGA
 	texScale=string:512 1024
@@ -28,7 +28,7 @@ END
 [% zCMaterial 17408 1]
 	name=string:RFODSEASHOREFOAM_BWD
 	matGroup=enum:0
-	color=color:43 43 43 254
+	color=color:86 86 86 254
 	smoothAngle=float:60
 	texture=string:RFODSEASHOREFOAM.TGA
 	texScale=string:512 1024
@@ -44,7 +44,7 @@ END
 [% zCMaterial 17408 2]
 	name=string:RFODSEASHOREFOAM
 	matGroup=enum:0
-	color=color:43 43 43 255
+	color=color:86 86 86 255
 	smoothAngle=float:0
 	texture=string:RFODSEASHOREFOAM.TGA
 	texScale=string:512 512
@@ -54,6 +54,22 @@ END
 	noCollDet=bool:1
 	noLightmap=bool:0
 	lodDontCollapse=bool:1
+	detailObject=string:
+	defaultMapping=rawFloat:2.34375 2.34375 
+[]
+[% zCMaterial 17408 3]
+	name=string:RFODSEASTORMY
+	matGroup=enum:5
+	color=color:40 47 51 255
+	smoothAngle=float:60
+	texture=string:RFODSEASTORMY.TGA
+	texScale=string:256 256
+	texAniFPS=float:0
+	texAniMapMode=enum:1
+	texAniMapDir=string:0 4.9999999e-005
+	noCollDet=bool:0
+	noLightmap=bool:0
+	lodDontCollapse=bool:0
 	detailObject=string:
 	defaultMapping=rawFloat:2.34375 2.34375 
 []
