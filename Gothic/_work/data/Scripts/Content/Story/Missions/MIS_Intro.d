@@ -36,9 +36,9 @@ func void DIA_Baron_Criminal_Info()
     //AI_TurnToNpc(Guard, Baron);
 
     // Commented, breaks PC dialog interactions
-    // AI_GotoWP(Criminal, "BALCONY_HERO");
+    AI_GotoWP(Criminal, "BALCONY_HERO");
     // AI_StandUp(Criminal);
-    //AI_TurnToNpc(Criminal, Baron);
+    AI_TurnToNpc(Criminal, Baron);
     //AI_WaitTillEnd(Guard, Criminal);
     //AI_WaitTillEnd(Baron, Criminal);
 
