@@ -43,7 +43,6 @@ func void DIA_Baron_Criminal_Info()
     AI_Output(Guard, SayToBaron, "DIA_BARON_CRIMINAL_00_06"); //√осподин, € привел преступника по вашему приказу!
     AI_WaitTillEnd(Baron, Guard);
     AI_WaitTillEnd(Criminal, Guard);
-    //AI_Wait (Criminal, 2);
 
     AI_Output(Criminal, Baron, "DIA_BARON_CRIMINAL_01_15"); //я не преступник!
     AI_TurnToNpc(Baron, Criminal);
@@ -62,10 +61,10 @@ func void DIA_Baron_Criminal_Info()
     //AI_Output(Guard, SayToBaron, "DIA_BARON_CRIMINAL_07_06"); //—лушаюсь!
 
     // guard leaves
-    //AI_SetWalkmode(Guard,	NPC_RUN);
-    //AI_GotoWP(Guard, "WP_GUARD_ROOM_01");
-    //Npc_ExchangeRoutine		(Guard, "leave"); 
-    //AI_ContinueRoutine  (Guard);
+    AI_SetWalkmode(Guard,	NPC_RUN);
+    AI_GotoWP(Guard, "WP_GUARD_ROOM_01");
+    Npc_ExchangeRoutine		(Guard, "leave"); 
+    AI_ContinueRoutine  (Guard);
 
     AI_TurnToNpc(Baron, Criminal);
     
