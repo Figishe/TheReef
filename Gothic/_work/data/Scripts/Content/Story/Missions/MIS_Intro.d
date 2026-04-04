@@ -32,40 +32,42 @@ func void DIA_Baron_Criminal_Info()
 
     Wld_SendTrigger ("DOOR_GUARD");
 
-    AI_TurnToNpc(Baron, Guard);
-    AI_TurnToNpc(Guard, Baron);
+    //AI_TurnToNpc(Baron, Guard);
+    //AI_TurnToNpc(Guard, Baron);
 
-    AI_GotoWP(Criminal, "BALCONY_HERO");
-    AI_TurnToNpc(Criminal, Baron);
-    AI_WaitTillEnd(Guard, Criminal);
-    AI_WaitTillEnd(Baron, Criminal);
+    // Commented, breaks PC dialog interactions
+    // AI_GotoWP(Criminal, "BALCONY_HERO");
+    // AI_StandUp(Criminal);
+    //AI_TurnToNpc(Criminal, Baron);
+    //AI_WaitTillEnd(Guard, Criminal);
+    //AI_WaitTillEnd(Baron, Criminal);
 
-    AI_Output(Guard, SayToBaron, "DIA_BARON_CRIMINAL_00_06"); //Господин, я привел преступника по вашему приказу!
-    AI_WaitTillEnd(Baron, Guard);
-    AI_WaitTillEnd(Criminal, Guard);
+    //AI_Output(Guard, SayToBaron, "DIA_BARON_CRIMINAL_00_06"); //Господин, я привел преступника по вашему приказу!
+    //AI_WaitTillEnd(Baron, Guard);
+    // AI_WaitTillEnd(Criminal, Guard);
+    //AI_Wait (Criminal, 2);
 
     AI_Output(Criminal, Baron, "DIA_BARON_CRIMINAL_01_15"); //Я не преступник!
     AI_TurnToNpc(Baron, Criminal);
     AI_Output(Baron, Criminal, "DIA_BARON_CRIMINAL_02_10"); //Тишина! С тобой мы еще поговорим.
 
-    AI_TurnToNpc(Baron, Guard);
-    AI_Output(Baron, SayToGuard, "DIA_BARON_CRIMINAL_03_10"); //Капитану передай: штраф этого оборванца уплачен. Он искупит свою вину трудом.
+    //AI_TurnToNpc(Baron, Guard);
+    //AI_Output(Baron, SayToGuard, "DIA_BARON_CRIMINAL_03_10"); //Капитану передай: штраф этого оборванца уплачен. Он искупит свою вину трудом.
     AI_TurnToNpc(Baron, Criminal);
     AI_Output(Baron, Criminal, "DIA_BARON_CRIMINAL_04_10"); //Я как раз собираюсь на охоту. Кто-то же должен носить все тяжести.
-    AI_WaitTillEnd(Guard, Baron);
-    AI_Output(Guard, SayToBaron, "DIA_BARON_CRIMINAL_05_06"); //Но господин, капитан собирался отправить его с утренним конвоем на рудники!
-    AI_WaitTillEnd(Baron, Guard);
-    AI_TurnToNpc(Baron, Guard);
-    AI_Output(Baron, SayToGuard, "DIA_BARON_CRIMINAL_06_10"); //Я сказал - он идет со мной! Или капитан хочет оспорить мое слово? Свободен!
-    AI_WaitTillEnd(Guard, Baron);
-    AI_Output(Guard, SayToBaron, "DIA_BARON_CRIMINAL_07_06"); //Слушаюсь!
+    //AI_WaitTillEnd(Guard, Baron);
+    //AI_Output(Guard, SayToBaron, "DIA_BARON_CRIMINAL_05_06"); //Но господин, капитан собирался отправить его с утренним конвоем на рудники!
+    //AI_WaitTillEnd(Baron, Guard);
+    //AI_TurnToNpc(Baron, Guard);
+    //AI_Output(Baron, SayToGuard, "DIA_BARON_CRIMINAL_06_10"); //Я сказал - он идет со мной! Или капитан хочет оспорить мое слово? Свободен!
+    //AI_WaitTillEnd(Guard, Baron);
+    //AI_Output(Guard, SayToBaron, "DIA_BARON_CRIMINAL_07_06"); //Слушаюсь!
 
     // guard leaves
-    AI_SetWalkmode(Guard,	NPC_RUN);
-    AI_GotoWP(Guard, "WP_GUARD_ROOM_01");
-    AI_UseMob (Guard, "DOOR", -1);
-    Npc_ExchangeRoutine		(Guard, "leave"); 
-    AI_ContinueRoutine  (Guard);
+    //AI_SetWalkmode(Guard,	NPC_RUN);
+    //AI_GotoWP(Guard, "WP_GUARD_ROOM_01");
+    //Npc_ExchangeRoutine		(Guard, "leave"); 
+    //AI_ContinueRoutine  (Guard);
 
     AI_TurnToNpc(Baron, Criminal);
     
@@ -131,21 +133,23 @@ func void ZS_PlayCreditsAndExit()
 
 func void DIA_Baron_Intro_Accepted()
 {
+    Info_ClearChoices	(DIA_Baron_Criminal);
+
     AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_00_15"); //Не то чтобы у меня было много вариантов... Не спешу оказаться на рудниках.
     AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_01_10"); //Я могу считать это согласием?
     AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_02_15"); //Да, я согласен.
     AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_03_10"); //Вот, я отметил на карте нашу цель. Продумай маршрут.
     
-    CreateInvItem (other, Fakescroll);
-    AI_UseItemToState (other, Fakescroll, 1);
-    AI_Wait (other, 1);
-    AI_UseItemToState (other, Fakescroll, -1);
+    //CreateInvItem (other, Fakescroll);
+    //AI_UseItemToState (other, Fakescroll, 1);
+    //AI_Wait (other, 1);
+    //AI_UseItemToState (other, Fakescroll, -1);
 
     AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_04_15"); //Это будет непросто. Но я в жизни рисковал и сильнее.
     AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_05_10"); //Тогда готовься, отчаливаем сейчас. Следуй за мной!
     AI_StopProcessInfos(self);
+    
     Npc_ExchangeRoutine(self, "departure"); 
-    AI_ContinueRoutine(self);
 };
 
 instance DIA_Rigger_Hello (C_INFO)
@@ -156,16 +160,12 @@ instance DIA_Rigger_Hello (C_INFO)
 	information	= DIA_Rigger_Hello_Info;
 	permanent	= 0;
 	important 	= 1;
+    description = "Канат! Так и знал, что это был ты.";
 };                       
 
 func int DIA_Rigger_Hello_Condition()
 {
 	return 1;
-};
-
-func void ZS_GoToTheReefCoast()
-{
-    Wld_SendTrigger("TO_REEFCOAST_ZEN");
 };
 
 func void DIA_Rigger_Hello_Info()
@@ -188,11 +188,11 @@ func void DIA_Rigger_Hello_Info()
         AI_Output(self, hero, "DIA_BARON_RIGGER_HELLO_02_05"); //Лодка выдержит, я проверил. Ты сам-то готов?
         AI_Output(hero, self, "DIA_BARON_RIGGER_HELLO_03_15"); //Все весьма сумбурно. Но не похоже, чтобы у меня был выбор.
         AI_WaitTillEnd(Baron, hero);
+        AI_TurnToNpc(Baron, hero);
         AI_Output(Baron, hero, "DIA_BARON_RIGGER_HELLO_04_10"); //Хватит болтать! Спускайте лодку! За дело!
-        AI_WaitTillEnd(hero, Baron);
-        AI_Teleport(hero,"TO_REEFCOAST");
-
+        AI_Wait(hero, 4);
+        
         AI_StopProcessInfos(self);
-        AI_StartState(self, ZS_GoToTheReefCoast, 1, "");
+        AI_Teleport(hero,"TO_REEFCOAST"); 
     };
 };
