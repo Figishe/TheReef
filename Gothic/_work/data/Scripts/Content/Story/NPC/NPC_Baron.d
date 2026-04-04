@@ -47,8 +47,8 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 
 func void Rtn_start_101 ()
 {	
-	TA_Stay			(00,00,	23,00,"WP_BALCONY_04");    
-	TA_Stay			(23,00,	24,00,"WP_BALCONY_04");     
+	TA_Stand			(00,00,	23,00,"WP_BALCONY_04");    
+	TA_Stand			(23,00,	24,00,"WP_BALCONY_04");     
 };	
 
 func void Rtn_departure_101 ()

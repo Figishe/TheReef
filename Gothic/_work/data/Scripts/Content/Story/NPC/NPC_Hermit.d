@@ -47,6 +47,6 @@ INSTANCE NPC_Hermit(NPC_DEFAULT)
 
 FUNC VOID Rtn_start_103 ()
 {	
-	TA_Stay			(00,00,	23,00,"LOCATION_19_01");    
-	TA_Stay			(23,00,	24,00,"LOCATION_19_01");     
+	TA_Stand			(00,00,	23,00,"LOCATION_19_01");    
+	TA_Stand			(23,00,	24,00,"LOCATION_19_01");     
 };	

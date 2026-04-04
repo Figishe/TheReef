@@ -40,11 +40,11 @@ INSTANCE NPC_Rigger(NPC_DEFAULT)
 	//-------- ai --------
 	daily_routine	=	Rtn_start_102;
 	senses			=	SENSE_HEAR | SENSE_SEE |SENSE_SMELL;
-	senses_range	=	1500;
+	senses_range	=	2000;
 };
 
 FUNC VOID Rtn_start_102 ()
 {	
-	TA_Stay			(00,00,	23,00,"BAY_RIGGER");    
-	TA_Stay			(23,00,	24,00,"BAY_RIGGER");     
+	TA_GuardPassage			(00,00,	23,00,"BAY_RIGGER");    
+	TA_GuardPassage			(23,00,	24,00,"BAY_RIGGER");     
 };	
