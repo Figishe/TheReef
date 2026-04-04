@@ -48,17 +48,17 @@ func void DIA_Baron_Criminal_Info()
     AI_TurnToNpc(Baron, Criminal);
     AI_Output(Baron, Criminal, "DIA_BARON_CRIMINAL_02_10"); //Тишина! С тобой мы еще поговорим.
 
-    //AI_TurnToNpc(Baron, Guard);
-    //AI_Output(Baron, SayToGuard, "DIA_BARON_CRIMINAL_03_10"); //Капитану передай: штраф этого оборванца уплачен. Он искупит свою вину трудом.
+    AI_TurnToNpc(Baron, Guard);
+    AI_Output(Baron, SayToGuard, "DIA_BARON_CRIMINAL_03_10"); //Капитану передай: штраф этого оборванца уплачен. Он искупит свою вину трудом.
     AI_TurnToNpc(Baron, Criminal);
     AI_Output(Baron, Criminal, "DIA_BARON_CRIMINAL_04_10"); //Я как раз собираюсь на охоту. Кто-то же должен носить все тяжести.
-    //AI_WaitTillEnd(Guard, Baron);
-    //AI_Output(Guard, SayToBaron, "DIA_BARON_CRIMINAL_05_06"); //Но господин, капитан собирался отправить его с утренним конвоем на рудники!
-    //AI_WaitTillEnd(Baron, Guard);
-    //AI_TurnToNpc(Baron, Guard);
-    //AI_Output(Baron, SayToGuard, "DIA_BARON_CRIMINAL_06_10"); //Я сказал - он идет со мной! Или капитан хочет оспорить мое слово? Свободен!
-    //AI_WaitTillEnd(Guard, Baron);
-    //AI_Output(Guard, SayToBaron, "DIA_BARON_CRIMINAL_07_06"); //Слушаюсь!
+    AI_WaitTillEnd(Guard, Baron);
+    AI_Output(Guard, SayToBaron, "DIA_BARON_CRIMINAL_05_06"); //Но господин, капитан собирался отправить его с утренним конвоем на рудники!
+    AI_WaitTillEnd(Baron, Guard);
+    AI_TurnToNpc(Baron, Guard);
+    AI_Output(Baron, SayToGuard, "DIA_BARON_CRIMINAL_06_10"); //Я сказал - он идет со мной! Или капитан хочет оспорить мое слово? Свободен!
+    AI_WaitTillEnd(Guard, Baron);
+    AI_Output(Guard, SayToBaron, "DIA_BARON_CRIMINAL_07_06"); //Слушаюсь!
 
     // guard leaves
     AI_SetWalkmode(Guard,	NPC_RUN);
