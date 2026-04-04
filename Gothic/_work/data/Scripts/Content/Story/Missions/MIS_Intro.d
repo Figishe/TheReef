@@ -140,10 +140,10 @@ func void DIA_Baron_Intro_Accepted()
     AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_02_15"); //Да, я согласен.
     AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_03_10"); //Вот, я отметил на карте нашу цель. Продумай маршрут.
     
-    //CreateInvItem (other, Fakescroll);
-    //AI_UseItemToState (other, Fakescroll, 1);
-    //AI_Wait (other, 1);
-    //AI_UseItemToState (other, Fakescroll, -1);
+    CreateInvItem (other, Fakescroll);
+    AI_UseItemToState (other, Fakescroll, 1);
+    AI_Wait (other, 1);
+    AI_UseItemToState (other, Fakescroll, -1);
 
     AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_04_15"); //Это будет непросто. Но я в жизни рисковал и сильнее.
     AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_05_10"); //Тогда готовься, отчаливаем сейчас. Следуй за мной!
