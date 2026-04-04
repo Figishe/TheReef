@@ -172,12 +172,14 @@ func void DIA_Rigger_Hello_Info()
 {
     VAR C_NPC Baron;		Baron = Hlp_GetNpc(NPC_Baron);
 
-    if (Npc_GetDistToNpc(self, Baron) > 3000 || Npc_IsDead(Baron))
+    if (Npc_IsDead(Baron) || Npc_GetDistToNpc(self, Baron) > 3000)
     {
         AI_Output(other, self, "DIA_RIGGER_RIGGER_HELLO_NO_BARON_00_15"); //Канат! Так и знал, что это был ты.
         AI_Output(self, other, "DIA_RIGGER_RIGGER_HELLO_NO_BARON_01_05"); //Конечно. А где барон?
         AI_Output(other, self, "DIA_RIGGER_RIGGER_HELLO_NO_BARON_02_15"); //Барон? А зачем нам барон? Погнали на лодке кататься!
         AI_Output(self, other, "DIA_RIGGER_RIGGER_HELLO_NO_BARON_03_05"); //Погнали!
+        AI_StopProcessInfos(self);
+        AI_StartState(self, ZS_PlayCreditsAndExit, 1, "");
     }
     else
     {
