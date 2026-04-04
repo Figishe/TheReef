@@ -137,14 +137,21 @@ func void DIA_Baron_Intro_Accepted()
     
     CreateInvItem (other, Fakescroll);
     AI_UseItemToState (other, Fakescroll, 1);
-    AI_Wait (other, 3);
+    AI_Wait (other, 1);
     AI_UseItemToState (other, Fakescroll, -1);
 
     AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_04_15"); //Это будет непросто. Но я в жизни рисковал и сильнее.
     AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_05_10"); //Тогда готовься, отчаливаем сейчас. Следуй за мной!
     AI_StopProcessInfos(self);
+    AI_StartState(self, ZS_GoToTheBoat, 1, "");
 };
 
+func void ZS_GoToTheBoat()
+{
+    AI_SetWalkmode(self, NPC_RUN);
+    AI_GotoWP(self, "BAY_03"); 
+    Npc_ExchangeRoutine(self, "departure"); 
+};
 
 instance DIA_Rigger_Hello (C_INFO)
 {

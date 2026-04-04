@@ -22,7 +22,7 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	//-------- visuals --------
 	// 						animations
 	Mdl_SetVisual		(self,"HUMANS.MDS");
-	Mdl_ApplyOverlayMds	(self,"Humans_Arrogance.mds");
+	Mdl_ApplyOverlayMds	(self,"Humans_Militia.mds");
 	//			body mesh     ,bdytex,skin,head mesh     ,headtex,teethtex,ruestung	
 	Mdl_SetVisualBody (self,"hum_body_Naked0", 0, 1,"Hum_Head_FatBald", 79,  1, EBR_ARMOR_H2);
 
@@ -36,6 +36,7 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	
 	//-------- inventory --------
 	EquipItem     (self, Streitschlichter);
+	EquipItem     (self, ItRw_Crossbow_04);
 	CreateInvItem (self, ItFoSoup);
 	
 	//-------- ai --------
@@ -44,8 +45,15 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	senses_range	=	2000;
 };
 
-FUNC VOID Rtn_start_101 ()
+func void Rtn_start_101 ()
 {	
 	TA_Stay			(00,00,	23,00,"WP_BALCONY_04");    
 	TA_Stay			(23,00,	24,00,"WP_BALCONY_04");     
 };	
+
+func void Rtn_departure_101 ()
+{	
+	TA_Stay			(00,00,	23,00,"BAY_03");    
+	TA_Stay			(23,00,	24,00,"BAY_03");     
+};
+

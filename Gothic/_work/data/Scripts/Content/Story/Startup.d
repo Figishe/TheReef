@@ -32,6 +32,7 @@ FUNC VOID STARTUP_REEFINTRO ()
 {
 	Wld_InsertNpc(NPC_Guard,"WP_BALCONY_03");
 	Wld_InsertNpc(NPC_Baron,"WP_BALCONY_04");
+	Wld_InsertNpc(NPC_Rigger,"BAY_02");
 };
 
 FUNC VOID INIT_REEFINTRO ()	
