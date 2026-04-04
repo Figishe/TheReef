@@ -32,19 +32,17 @@ func void DIA_Baron_Criminal_Info()
 
     Wld_SendTrigger ("DOOR_GUARD");
 
-    //AI_TurnToNpc(Baron, Guard);
-    //AI_TurnToNpc(Guard, Baron);
+    AI_TurnToNpc(Baron, Guard);
+    AI_TurnToNpc(Guard, Baron);
 
-    // Commented, breaks PC dialog interactions
     AI_GotoWP(Criminal, "BALCONY_HERO");
-    // AI_StandUp(Criminal);
     AI_TurnToNpc(Criminal, Baron);
-    //AI_WaitTillEnd(Guard, Criminal);
-    //AI_WaitTillEnd(Baron, Criminal);
+    AI_WaitTillEnd(Guard, Criminal);
+    AI_WaitTillEnd(Baron, Criminal);
 
-    //AI_Output(Guard, SayToBaron, "DIA_BARON_CRIMINAL_00_06"); //Господин, я привел преступника по вашему приказу!
-    //AI_WaitTillEnd(Baron, Guard);
-    // AI_WaitTillEnd(Criminal, Guard);
+    AI_Output(Guard, SayToBaron, "DIA_BARON_CRIMINAL_00_06"); //Господин, я привел преступника по вашему приказу!
+    AI_WaitTillEnd(Baron, Guard);
+    AI_WaitTillEnd(Criminal, Guard);
     //AI_Wait (Criminal, 2);
 
     AI_Output(Criminal, Baron, "DIA_BARON_CRIMINAL_01_15"); //Я не преступник!
