@@ -36,6 +36,7 @@ func void DIA_Baron_Criminal_Info()
     AI_TurnToNpc(Guard, Baron);
 
     AI_GotoWP(Criminal, "BALCONY_HERO");
+    AI_TurnToNpc(Criminal, Baron);
     AI_WaitTillEnd(Guard, Criminal);
     AI_WaitTillEnd(Baron, Criminal);
 
@@ -143,14 +144,8 @@ func void DIA_Baron_Intro_Accepted()
     AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_04_15"); //Это будет непросто. Но я в жизни рисковал и сильнее.
     AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_05_10"); //Тогда готовься, отчаливаем сейчас. Следуй за мной!
     AI_StopProcessInfos(self);
-    AI_StartState(self, ZS_GoToTheBoat, 1, "");
-};
-
-func void ZS_GoToTheBoat()
-{
-    AI_SetWalkmode(self, NPC_RUN);
-    AI_GotoWP(self, "BAY_03"); 
     Npc_ExchangeRoutine(self, "departure"); 
+    AI_ContinueRoutine(self);
 };
 
 instance DIA_Rigger_Hello (C_INFO)
@@ -177,15 +172,25 @@ func void DIA_Rigger_Hello_Info()
 {
     VAR C_NPC Baron;		Baron = Hlp_GetNpc(NPC_Baron);
 
-    AI_Output(hero, self, "DIA_BARON_RIGGER_HELLO_00_15"); //Канат! Так и знал, что это был ты.
-    AI_Output(self, hero, "DIA_BARON_RIGGER_HELLO_01_05"); //Конечно. Ты ведь мне должен за выпивку. Как ты отдашь долг, если будешь сидеть в темнице? Или того хуже - уплывешь на Хоринис.
-    AI_Output(self, hero, "DIA_BARON_RIGGER_HELLO_02_05"); //Лодка выдержит, я проверил. Ты сам-то готов?
-    AI_Output(hero, self, "DIA_BARON_RIGGER_HELLO_03_15"); //Все весьма сумбурно. Но не похоже, чтобы у меня был выбор.
-    AI_WaitTillEnd(Baron, hero);
-    AI_Output(Baron, hero, "DIA_BARON_RIGGER_HELLO_04_10"); //Хватит болтать! Спускайте лодку! За дело!
-    AI_WaitTillEnd(hero, Baron);
-    AI_Teleport(hero,"TO_REEFCOAST");
+    if (Npc_GetDistToNpc(self, Baron) > 3000 || Npc_IsDead(Baron))
+    {
+        AI_Output(other, self, "DIA_RIGGER_RIGGER_HELLO_NO_BARON_00_15"); //Канат! Так и знал, что это был ты.
+        AI_Output(self, other, "DIA_RIGGER_RIGGER_HELLO_NO_BARON_01_05"); //Конечно. А где барон?
+        AI_Output(other, self, "DIA_RIGGER_RIGGER_HELLO_NO_BARON_02_15"); //Барон? А зачем нам барон? Погнали на лодке кататься!
+        AI_Output(self, other, "DIA_RIGGER_RIGGER_HELLO_NO_BARON_03_05"); //Погнали!
+    }
+    else
+    {
+        AI_Output(hero, self, "DIA_BARON_RIGGER_HELLO_00_15"); //Канат! Так и знал, что это был ты.
+        AI_Output(self, hero, "DIA_BARON_RIGGER_HELLO_01_05"); //Конечно. Ты ведь мне должен за выпивку. Как ты отдашь долг, если будешь сидеть в темнице? Или того хуже - уплывешь на Хоринис.
+        AI_Output(self, hero, "DIA_BARON_RIGGER_HELLO_02_05"); //Лодка выдержит, я проверил. Ты сам-то готов?
+        AI_Output(hero, self, "DIA_BARON_RIGGER_HELLO_03_15"); //Все весьма сумбурно. Но не похоже, чтобы у меня был выбор.
+        AI_WaitTillEnd(Baron, hero);
+        AI_Output(Baron, hero, "DIA_BARON_RIGGER_HELLO_04_10"); //Хватит болтать! Спускайте лодку! За дело!
+        AI_WaitTillEnd(hero, Baron);
+        AI_Teleport(hero,"TO_REEFCOAST");
 
-    AI_StopProcessInfos(self);
-    AI_StartState(self, ZS_GoToTheReefCoast, 1, "");
+        AI_StopProcessInfos(self);
+        AI_StartState(self, ZS_GoToTheReefCoast, 1, "");
+    };
 };

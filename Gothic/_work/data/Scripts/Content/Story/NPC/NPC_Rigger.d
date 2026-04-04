@@ -45,6 +45,6 @@ INSTANCE NPC_Rigger(NPC_DEFAULT)
 
 FUNC VOID Rtn_start_102 ()
 {	
-	TA_Stay			(00,00,	23,00,"LOCATION_19_01");    
-	TA_Stay			(23,00,	24,00,"LOCATION_19_01");     
+	TA_Stay			(00,00,	23,00,"BAY_RIGGER");    
+	TA_Stay			(23,00,	24,00,"BAY_RIGGER");     
 };	

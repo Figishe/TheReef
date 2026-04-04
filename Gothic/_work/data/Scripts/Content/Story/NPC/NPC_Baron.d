@@ -53,7 +53,7 @@ func void Rtn_start_101 ()
 
 func void Rtn_departure_101 ()
 {	
-	TA_Stay			(00,00,	23,00,"BAY_03");    
-	TA_Stay			(23,00,	24,00,"BAY_03");     
+	TA_GuidePC			(00,00,	23,00,"BAY_03");    
+	TA_GuidePC			(23,00,	24,00,"BAY_03");     
 };
 
