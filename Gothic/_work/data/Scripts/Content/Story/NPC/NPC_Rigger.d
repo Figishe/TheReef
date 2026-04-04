@@ -45,6 +45,6 @@ INSTANCE NPC_Rigger(NPC_DEFAULT)
 
 FUNC VOID Rtn_start_102 ()
 {	
-	TA_GuardPassage			(00,00,	23,00,"BAY_RIGGER");    
-	TA_GuardPassage			(23,00,	24,00,"BAY_RIGGER");     
+	TA_Stand			(00,00,	23,00,"BAY_RIGGER");    
+	TA_Stand			(23,00,	24,00,"BAY_RIGGER");     
 };	
