@@ -57,3 +57,9 @@ func void Rtn_departure_101 ()
 	TA_GuidePC			(23,00,	24,00,"BAY_03");     
 };
 
+func void Rtn_departure_stay_101 ()
+{	
+	TA_Stand			(00,00,	23,00,"BAY_03");    
+	TA_Stand			(23,00,	24,00,"BAY_03");     
+};
+

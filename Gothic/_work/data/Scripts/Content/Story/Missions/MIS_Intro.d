@@ -172,9 +172,16 @@ func int DIA_Rigger_Hello_Condition()
 
 func void DIA_Rigger_Hello_Info()
 {
-    VAR C_NPC Baron;		Baron = Hlp_GetNpc(NPC_Baron);
+    var int distToBaron;
+    var string debugMsg;
+    var C_NPC Baron;		Baron = Hlp_GetNpc(NPC_Baron);
+    distToBaron = Npc_GetDistToNpc(self, Baron);    
 
-    if (Npc_IsDead(Baron) || Npc_GetDistToNpc(self, Baron) > 3000)
+    debugMsg = ConcatStrings("Distance to Baron: ", IntToString(distToBaron));
+    PrintDebug(debugMsg);
+    // PrintScreen (debugMsg, -1, -1, "font_old_10_white.tga", 10);
+
+    if (Npc_IsDead(Baron) || distToBaron > 3000)
     {
         AI_Output(other, self, "DIA_RIGGER_RIGGER_HELLO_NO_BARON_00_15"); //Канат! Так и знал, что это был ты.
         AI_Output(self, other, "DIA_RIGGER_RIGGER_HELLO_NO_BARON_01_05"); //Конечно. А где барон?
@@ -185,6 +192,19 @@ func void DIA_Rigger_Hello_Info()
     }
     else
     {
+        if (distToBaron > 1000)
+        {
+            Npc_ExchangeRoutine(Baron, "departure_stay"); 
+            AI_WaitTillEnd(hero, Baron);
+            PrintDebug("Baron is too far away, force teleport!");
+            // PrintScreen ("Baron is too far away, force teleport!", -1, -1, "font_old_10_white.tga", 10);
+            Npc_ClearAIQueue(Baron);
+            AI_ContinueRoutine  (Baron);
+            AI_StandUpQuick(Baron);
+            AI_Teleport(Baron, "BAY_03");
+            //AI_GotoWP(Baron, "BAY_03");
+        };
+
         AI_Output(hero, self, "DIA_BARON_RIGGER_HELLO_00_15"); //Канат! Так и знал, что это был ты.
         AI_Output(self, hero, "DIA_BARON_RIGGER_HELLO_01_05"); //Конечно. Ты ведь мне должен за выпивку. Как ты отдашь долг, если будешь сидеть в темнице? Или того хуже - уплывешь на Хоринис.
         AI_Output(self, hero, "DIA_BARON_RIGGER_HELLO_02_05"); //Лодка выдержит, я проверил. Ты сам-то готов?
