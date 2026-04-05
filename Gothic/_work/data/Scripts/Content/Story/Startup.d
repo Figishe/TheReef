@@ -39,6 +39,7 @@ FUNC VOID INIT_REEFINTRO ()
 {
     B_InitMonsterAttitudes ();
 	B_InitGuildAttitudes();
+	Wld_SendTrigger ("WAVES");
 };
 
 
