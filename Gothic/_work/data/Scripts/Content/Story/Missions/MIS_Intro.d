@@ -130,6 +130,8 @@ func void ZS_PlayCreditsAndExit()
 
 func void DIA_Baron_Intro_Accepted()
 {
+    VAR C_NPC Guard;	Guard = Hlp_GetNpc(NPC_Guard);
+
     Info_ClearChoices	(DIA_Baron_Criminal);
 
     AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_00_15"); //Не то чтобы у меня было много вариантов... Не спешу оказаться на рудниках.
@@ -147,6 +149,9 @@ func void DIA_Baron_Intro_Accepted()
     AI_StopProcessInfos(self);
     
     Npc_ExchangeRoutine(self, "departure"); 
+    Wld_SendTrigger("DOOR_GUARD_MOVER"); // force lock the door behind
+    AI_Teleport(Guard, "WP_GUARD_ROOM_02");
+
 };
 
 instance DIA_Rigger_Hello (C_INFO)
@@ -187,7 +192,7 @@ func void DIA_Rigger_Hello_Info()
         AI_WaitTillEnd(Baron, hero);
         AI_TurnToNpc(Baron, hero);
         AI_Output(Baron, hero, "DIA_BARON_RIGGER_HELLO_04_10"); //Хватит болтать! Спускайте лодку! За дело!
-        AI_Wait(hero, 4);
+        AI_Wait(hero, 5);
         
         AI_StopProcessInfos(self);
         AI_Teleport(hero,"TO_REEFCOAST"); 
