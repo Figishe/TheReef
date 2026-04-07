@@ -10,8 +10,8 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	flags			= NPC_FLAG_IMMORTAL;
 
 	//--------- abilities --------
-	attribute[ATR_STRENGTH] 	=	45;
-	attribute[ATR_DEXTERITY] 	=	35;
+	attribute[ATR_STRENGTH] 	=	100;
+	attribute[ATR_DEXTERITY] 	=	100;
 	attribute[ATR_MANA_MAX] 	=	50;
 	attribute[ATR_MANA] 		=	50;
 	attribute[ATR_HITPOINTS_MAX]=	220;
@@ -80,5 +80,11 @@ func void Rtn_to_bridge_101 ()
 {	
 	TA_GuidePC			(00,00,	23,00,"BRIDGE_BARON");    
 	TA_GuidePC			(23,00,	24,00,"BRIDGE_BARON");     
+};
+
+func void Rtn_wait_bridge_repair_101 ()
+{	
+	TA_Stand			(00,00,	23,00,"BRIDGE_BARON");    
+	TA_Stand			(23,00,	24,00,"BRIDGE_BARON");     
 };
 

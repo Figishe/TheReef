@@ -4,6 +4,12 @@
 
 var int ArrivedToReefCoast;
 
+var int Dist_ReactBridgeDestroyed;
+var int Dist_ReactGoSeekPlanksOnCape;
+var int Dist_ReactGoSeekPlanksInBarn;
+var int Dist_ReactGoSeekPlanksInForest;
+var int Dist_ReactGoSeekPlanksInArrivalBay;
+
 const int DurstigeBauern = 10;
 
 var int SLF_FIRE;

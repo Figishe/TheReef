@@ -3,10 +3,10 @@ ver 1
 zCArchiverGeneric
 ASCII
 saveGame 0
-date 7.4.2026 20:27:19
+date 8.4.2026 0:7:42
 user efimplotnikov
 END
-objects 12       
+objects 16       
 END
 
 [% oCWorld:zCWorld 64513 0]
@@ -32,7 +32,27 @@ END
 			[]
 		[]
 		childs1=int:2
-		[% zCVobStartpoint:zCVob 12289 3]
+		[% zCVob 12289 3]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:-707.757202 -7144.79785 -1445.35559 1380.80713 158.551193 769.742798 
+			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
+			trafoOSToWSPos=vec3:349 -93 -321
+			vobName=string:
+			visual=string:WAVE_FOAM_IMPACT_2.pfx
+			showVisual=bool:1
+			visualCamAlign=enum:0
+			cdStatic=bool:0
+			cdDyn=bool:0
+			staticVob=bool:0
+			dynShadow=enum:0
+			[visual zCParticleFX 0 4]
+			[]
+			[ai % 0 0]
+			[]
+		[]
+		childs2=int:0
+		[% zCVobStartpoint:zCVob 12289 5]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:65 -119 62 65 -119 62 
@@ -51,77 +71,91 @@ END
 			[ai % 0 0]
 			[]
 		[]
-		childs2=int:0
-		[% zCVob 12289 4]
-			pack=int:0
-			presetName=string:
-			bbox3DWS=rawFloat:-382.273438 -2802.91577 -935.307617 1104.19556 -299.013306 228.210907 
-			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
-			trafoOSToWSPos=vec3:349 -93 -321
-			vobName=string:
-			visual=string:WAVE_FOAM_IMPACT_2.pfx
-			showVisual=bool:1
-			visualCamAlign=enum:0
-			cdStatic=bool:0
-			cdDyn=bool:0
-			staticVob=bool:0
-			dynShadow=enum:0
-			[visual zCParticleFX 0 5]
-			[]
-			[ai % 0 0]
-			[]
-		[]
 		childs3=int:0
 	[]
 	[WayNet % 0 0]
 		[% zCWayNet 0 6]
 			waynetVersion=int:1
-			numWaypoints=int:0
-			numWays=int:5
-			[wayl0 zCWaypoint 0 7]
+			numWaypoints=int:1
+			[waypoint0 zCWaypoint 0 7]
+				wpName=string:SEEK_PLANKS_ARRIVAL_BAY
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-240.580475 -35.9448547 -844.621399
+				direction=vec3:0 0 1
+			[]
+			numWays=int:8
+			[wayl0 zCWaypoint 0 8]
 				wpName=string:WP01
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-520.022217 0.256900787 -2094.76343
 				direction=vec3:0 0 1
 			[]
-			[wayr0 zCWaypoint 0 8]
-				wpName=string:BRIDGE_BARON
+			[wayr0 zCWaypoint 0 9]
+				wpName=string:SEEK_PLANKS_CAPE
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-839 0 -2835
-				direction=vec3:0.866025329 0 0.499999911
+				position=vec3:537 11 -2038
+				direction=vec3:0.866025209 0 -0.49999994
 			[]
-			[wayl1 zCWaypoint 0 9]
+			[wayl1 § 0 8]
+			[]
+			[wayr1 zCWaypoint 0 10]
+				wpName=string:SEEK_PLANKS_BARN
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-1862 338.880157 -498
+				direction=vec3:0 0 1
+			[]
+			[wayl2 zCWaypoint 0 11]
 				wpName=string:BRIDGE_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-789 0.256969452 -2991
 				direction=vec3:0 0 1
 			[]
-			[wayr1 § 0 8]
-			[]
-			[wayl2 zCWaypoint 0 10]
-				wpName=string:ARRIVAL_RIGGER
+			[wayr2 zCWaypoint 0 12]
+				wpName=string:SEEK_PLANKS_FOREST
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-59 -91.6579437 -69
-				direction=vec3:0.707106769 0 0.707106709
+				position=vec3:-1586.15552 142.167511 -2717.61426
+				direction=vec3:0 0 1
 			[]
-			[wayr2 § 0 7]
-			[]
-			[wayl3 zCWaypoint 0 11]
+			[wayl3 zCWaypoint 0 13]
 				wpName=string:ARRIVAL_BARON
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:65 -91.6579437 -72
 				direction=vec3:0 0 1
 			[]
-			[wayr3 § 0 7]
+			[wayr3 zCWaypoint 0 14]
+				wpName=string:ARRIVAL_RIGGER
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-59 -91.6579437 -69
+				direction=vec3:0.707106769 0 0.707106709
 			[]
-			[wayl4 § 0 11]
+			[wayl4 § 0 13]
 			[]
-			[wayr4 § 0 10]
+			[wayr4 § 0 8]
+			[]
+			[wayl5 § 0 14]
+			[]
+			[wayr5 § 0 8]
+			[]
+			[wayl6 § 0 11]
+			[]
+			[wayr6 zCWaypoint 0 15]
+				wpName=string:BRIDGE_BARON
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-839 0.256958008 -2835
+				direction=vec3:0.866025329 0 0.499999911
+			[]
+			[wayl7 § 0 8]
+			[]
+			[wayr7 § 0 15]
 			[]
 		[]
 	[]

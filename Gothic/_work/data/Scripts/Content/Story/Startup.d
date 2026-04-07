@@ -48,6 +48,12 @@ func void STARTUP_REEFCOAST ()
 {
 	ArrivedToReefCoast = TRUE;
 
+	Dist_ReactBridgeDestroyed = 1200;
+	Dist_ReactGoSeekPlanksOnCape = 1200;
+	Dist_ReactGoSeekPlanksInBarn = 1200;
+	Dist_ReactGoSeekPlanksInForest = 1200;
+	Dist_ReactGoSeekPlanksInArrivalBay = 1200;
+
 	Wld_SetTime(5,10);
 
 	var C_NPC Baron;		Baron = Hlp_GetNpc(NPC_Baron);
@@ -72,6 +78,11 @@ func void INIT_REEFCOAST ()
 func void STARTUP_TESTREEFCOAST ()	
 {
 	STARTUP_REEFCOAST();
+	Dist_ReactBridgeDestroyed = 200;
+	Dist_ReactGoSeekPlanksOnCape = 200;
+	Dist_ReactGoSeekPlanksInBarn = 200;
+	Dist_ReactGoSeekPlanksInForest = 200;
+	Dist_ReactGoSeekPlanksInArrivalBay = 200;
 };
 
 func void INIT_TESTREEFCOAST ()	
