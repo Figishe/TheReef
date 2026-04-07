@@ -1,0 +1,130 @@
+ZenGin Archive
+ver 1
+zCArchiverGeneric
+ASCII
+saveGame 0
+date 7.4.2026 20:27:19
+user efimplotnikov
+END
+objects 12       
+END
+
+[% oCWorld:zCWorld 64513 0]
+	[VobTree % 0 0]
+		childs0=int:1
+		[% zCVobLevelCompo:zCVob 12289 1]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:-4382.77393 -143.184784 -8080.57959 2915.6875 288.880219 2328.68896 
+			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
+			trafoOSToWSPos=vec3:0 0 0
+			vobName=string:LEVEL-VOB
+			visual=string:TESTREEFCOAST.3DS
+			showVisual=bool:0
+			visualCamAlign=enum:0
+			cdStatic=bool:0
+			cdDyn=bool:0
+			staticVob=bool:0
+			dynShadow=enum:0
+			[visual zCMesh 0 2]
+			[]
+			[ai % 0 0]
+			[]
+		[]
+		childs1=int:2
+		[% zCVobStartpoint:zCVob 12289 3]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:65 -119 62 65 -119 62 
+			trafoOSToWSRot=raw:f6ff7fbf00000000000000b3000000000000803f000000000000003300000000f6ff7fbf
+			trafoOSToWSPos=vec3:65 -119 62
+			vobName=string:
+			visual=string:
+			showVisual=bool:1
+			visualCamAlign=enum:0
+			cdStatic=bool:0
+			cdDyn=bool:0
+			staticVob=bool:0
+			dynShadow=enum:0
+			[visual % 0 0]
+			[]
+			[ai % 0 0]
+			[]
+		[]
+		childs2=int:0
+		[% zCVob 12289 4]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:-382.273438 -2802.91577 -935.307617 1104.19556 -299.013306 228.210907 
+			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
+			trafoOSToWSPos=vec3:349 -93 -321
+			vobName=string:
+			visual=string:WAVE_FOAM_IMPACT_2.pfx
+			showVisual=bool:1
+			visualCamAlign=enum:0
+			cdStatic=bool:0
+			cdDyn=bool:0
+			staticVob=bool:0
+			dynShadow=enum:0
+			[visual zCParticleFX 0 5]
+			[]
+			[ai % 0 0]
+			[]
+		[]
+		childs3=int:0
+	[]
+	[WayNet % 0 0]
+		[% zCWayNet 0 6]
+			waynetVersion=int:1
+			numWaypoints=int:0
+			numWays=int:5
+			[wayl0 zCWaypoint 0 7]
+				wpName=string:WP01
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-520.022217 0.256900787 -2094.76343
+				direction=vec3:0 0 1
+			[]
+			[wayr0 zCWaypoint 0 8]
+				wpName=string:BRIDGE_BARON
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-839 0 -2835
+				direction=vec3:0.866025329 0 0.499999911
+			[]
+			[wayl1 zCWaypoint 0 9]
+				wpName=string:BRIDGE_RIGGER
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-789 0.256969452 -2991
+				direction=vec3:0 0 1
+			[]
+			[wayr1 § 0 8]
+			[]
+			[wayl2 zCWaypoint 0 10]
+				wpName=string:ARRIVAL_RIGGER
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-59 -91.6579437 -69
+				direction=vec3:0.707106769 0 0.707106709
+			[]
+			[wayr2 § 0 7]
+			[]
+			[wayl3 zCWaypoint 0 11]
+				wpName=string:ARRIVAL_BARON
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:65 -91.6579437 -72
+				direction=vec3:0 0 1
+			[]
+			[wayr3 § 0 7]
+			[]
+			[wayl4 § 0 11]
+			[]
+			[wayr4 § 0 10]
+			[]
+		[]
+	[]
+	[EndMarker % 0 0]
+	[]
+[]

@@ -40,7 +40,14 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	CreateInvItem (self, ItFoSoup);
 	
 	//-------- ai --------
-	daily_routine	=	Rtn_start_101;
+	if (ArrivedToReefCoast == TRUE)
+    {
+        daily_routine = Rtn_arrival_101;
+    }
+    else
+    {
+        daily_routine = Rtn_start_101;
+    };
 	senses			=	SENSE_HEAR | SENSE_SEE |SENSE_SMELL;
 	senses_range	=	2000;
 };
@@ -61,5 +68,17 @@ func void Rtn_departure_stay_101 ()
 {	
 	TA_Stand			(00,00,	23,00,"BAY_03");    
 	TA_Stand			(23,00,	24,00,"BAY_03");     
+};
+
+func void Rtn_arrival_101 ()
+{	
+	TA_Stand			(00,00,	23,00,"ARRIVAL_BARON");    
+	TA_Stand			(23,00,	24,00,"ARRIVAL_BARON");     
+};
+
+func void Rtn_to_bridge_101 ()
+{	
+	TA_GuidePC			(00,00,	23,00,"BRIDGE_BARON");    
+	TA_GuidePC			(23,00,	24,00,"BRIDGE_BARON");     
 };
 

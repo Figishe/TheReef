@@ -2,7 +2,7 @@
 // Globalvariablen für Story
 // *************************
 
-const int ZivilAnquatschDist = 300;
+var int ArrivedToReefCoast;
 
 const int DurstigeBauern = 10;
 

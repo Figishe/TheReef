@@ -1,10 +1,10 @@
 //-------- eigentliche Startup des Spiels --------
-FUNC VOID INIT_WORLD ()
+func void INIT_WORLD ()
 {
     B_InitMonsterAttitudes ();
 };
 
-FUNC VOID STARTUP_WORLD ()
+func void STARTUP_WORLD ()
 {
 	//die folgende Zeile gilt nur, bis die INIT_...-Funktionen von Ulf unterstützt werden.
 	INIT_WORLD					();
@@ -28,7 +28,7 @@ FUNC VOID STARTUP_WORLD ()
 ********************************************************/		
 
 
-FUNC VOID STARTUP_REEFINTRO ()	
+func void STARTUP_REEFINTRO ()	
 {
 	Wld_SetTime(5,00);
 	Wld_InsertNpc(NPC_Guard,"WP_BALCONY_03");
@@ -36,7 +36,7 @@ FUNC VOID STARTUP_REEFINTRO ()
 	Wld_InsertNpc(NPC_Rigger,"BAY_RIGGER");
 };
 
-FUNC VOID INIT_REEFINTRO ()	
+func void INIT_REEFINTRO ()	
 {
     B_InitMonsterAttitudes ();
 	B_InitGuildAttitudes();
@@ -44,15 +44,39 @@ FUNC VOID INIT_REEFINTRO ()
 };
 
 
-FUNC VOID STARTUP_REEFCOAST ()	
+func void STARTUP_REEFCOAST ()	
 {
-	Wld_SetTime(5,20);
+	ArrivedToReefCoast = TRUE;
+
+	Wld_SetTime(5,10);
+
+	var C_NPC Baron;		Baron = Hlp_GetNpc(NPC_Baron);
+	var C_NPC Rigger;		Rigger = Hlp_GetNpc(NPC_Rigger);
+	
+	Wld_InsertNpc(NPC_Baron,"ARRIVAL_BARON");
+	Wld_InsertNpc(NPC_Rigger,"ARRIVAL_RIGGER");
+
+	Npc_ExchangeRoutine(Baron, "arrival"); 
+	Npc_ExchangeRoutine(Rigger, "arrival"); 
+
+	AI_ContinueRoutine(Baron);
+	AI_ContinueRoutine(Rigger);
 };
 
-FUNC VOID INIT_REEFCOAST ()	
+func void INIT_REEFCOAST ()	
 {
     B_InitMonsterAttitudes ();
 	B_InitGuildAttitudes();
+};
+
+func void STARTUP_TESTREEFCOAST ()	
+{
+	STARTUP_REEFCOAST();
+};
+
+func void INIT_TESTREEFCOAST ()	
+{
+    INIT_REEFCOAST();
 };
 
 

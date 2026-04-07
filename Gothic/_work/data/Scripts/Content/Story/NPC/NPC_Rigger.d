@@ -38,7 +38,14 @@ INSTANCE NPC_Rigger(NPC_DEFAULT)
 	CreateInvItem (self, ItFoSoup);
 	
 	//-------- ai --------
-	daily_routine	=	Rtn_start_102;
+	if (ArrivedToReefCoast == TRUE)
+    {
+        daily_routine = Rtn_arrival_102;
+    }
+    else
+    {
+        daily_routine = Rtn_start_102;
+    };
 	senses			=	SENSE_HEAR | SENSE_SEE |SENSE_SMELL;
 	senses_range	=	2000;
 };
@@ -47,4 +54,16 @@ FUNC VOID Rtn_start_102 ()
 {	
 	TA_Stand			(00,00,	23,00,"BAY_RIGGER");    
 	TA_Stand			(23,00,	24,00,"BAY_RIGGER");     
-};	
+};
+
+func void Rtn_arrival_102 ()
+{	
+	TA_Stand			(00,00,	23,00,"ARRIVAL_RIGGER");    
+	TA_Stand			(23,00,	24,00,"ARRIVAL_RIGGER");     
+};
+
+func void Rtn_to_bridge_102 ()
+{	
+	TA_GuidePC			(00,00,	23,00,"BRIDGE_RIGGER");    
+	TA_GuidePC			(23,00,	24,00,"BRIDGE_RIGGER");     
+};

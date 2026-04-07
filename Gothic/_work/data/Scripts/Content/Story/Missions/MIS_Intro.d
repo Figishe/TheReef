@@ -12,7 +12,7 @@ instance DIA_Baron_Criminal (C_INFO)
 
 func int DIA_Baron_Criminal_Condition()
 {
-	return 1;
+	return !ArrivedToReefCoast;
 };
 
 func void DIA_Baron_Criminal_Info()
@@ -167,7 +167,7 @@ instance DIA_Rigger_Hello (C_INFO)
 
 func int DIA_Rigger_Hello_Condition()
 {
-	return 1;
+	return !ArrivedToReefCoast;
 };
 
 func void DIA_Rigger_Hello_Info()
