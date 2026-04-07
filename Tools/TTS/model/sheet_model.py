@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 import os
+from collections import Counter
 
 class SheetModel:
 
@@ -45,9 +46,11 @@ class SheetModel:
         self.df = df
 
     def _get_section_speaker(self, chars):
-        unique = set(chars)
-        non_hero = [c for c in unique if c != 'HERO']
-        if non_hero:
-            return non_hero[0]
+        counter = Counter(chars)
+        counter.pop('HERO', None)
+        
+        if counter:
+            return counter.most_common(1)[0][0]
+        
         return 'HERO'
     
