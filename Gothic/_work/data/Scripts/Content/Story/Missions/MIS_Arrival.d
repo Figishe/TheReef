@@ -15,11 +15,21 @@ func int DIA_Baron_ArrivalBoat_Condition()
 
 func void DIA_Baron_ArrivalBoat_Info()
 {	
-	AI_Output(other, self, "DIA_BARON_ARRIVAL_BOAT_00_15"); //Вот и приплыли. Дальше морем не пройти - самоубийство.
-    AI_Output(self, other, "DIA_BARON_ARRIVAL_BOAT_01_10"); //Отсюда доберемся по суше. Здесь когда-то проходил торговый путь. Потом землетрясение внесло... коррективы. Дорога стала непроходима.
-    AI_Output(self, other, "DIA_BARON_ARRIVAL_BOAT_02_10"); //По крайней мере частично она должна была сохраниться. Нам надо выйти на нее - и двигаться на запад.
-    AI_Output(other, self, "DIA_BARON_ARRIVAL_GOAL_00_15"); //В чем наша цель?
-    AI_Output(self, other, "DIA_BARON_ARRIVAL_GOAL_01_10"); //Я ищу корабль, который потерпел крушение этой ночью. На нем перевозили ценный груз. Мне нужно вернуть его.
+	var C_NPC Baron;		Baron = Hlp_GetNpc(NPC_Baron);
+	var C_NPC Rigger;		Rigger = Hlp_GetNpc(NPC_Rigger);
+
+	AI_Output(hero, Baron, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Приплыли. Дальше морем не пройти - самоубийство.
+	AI_WaitTillEnd(Rigger, hero);
+	AI_TurnToNpc(Baron, Rigger);
+	AI_Output(Rigger, Baron, "DIA_BARON_ARRIVAL_GOAL_01_05"); //Так и что дальше? В чем наша цель?
+	AI_Output(Baron, hero, "DIA_BARON_ARRIVAL_GOAL_02_10"); //Я ищу корабль, который потерпел крушение. На нем перевозили ценный груз. Мне нужно вернуть его.
+	AI_TurnToNpc(Baron, hero);
+	AI_Output(hero, Baron, "DIA_BARON_ARRIVAL_GOAL_03_15"); //Корабль? А откуда ты знаешь, что он разбился здесь?
+	AI_Output(Baron, hero, "DIA_BARON_ARRIVAL_GOAL_04_10"); //У меня есть свои источники. А вам эти детали ни к чему. Ваша задача - помочь мне добраться до корабля раньше, чем до него доберутся мародеры.
+	AI_WaitTillEnd(Rigger, Baron);
+	AI_Output(Rigger, hero, "DIA_BARON_ARRIVAL_GOAL_05_05"); //Дальше у моря отвесные скалы. Но думаю, что я смогу спустить веревки к кораблю, если сможем подойти ближе.
+	AI_Output(Baron, hero, "DIA_BARON_ARRIVAL_GOAL_06_10"); //Отсюда доберемся по суше. Здесь когда-то проходил торговый путь. Потом землетрясение внесло... коррективы. Дорога стала непроходима.
+	AI_Output(Baron, hero, "DIA_BARON_ARRIVAL_GOAL_07_10"); //По крайней мере частично она должна была сохраниться. Нам надо выйти на нее - и двигаться на запад.
 };
 
 instance DIA_Baron_ArrivalWreck (C_INFO)
