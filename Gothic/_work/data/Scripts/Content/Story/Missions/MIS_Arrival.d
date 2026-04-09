@@ -18,7 +18,7 @@ func void DIA_Baron_ArrivalBoat_Info()
 	var C_NPC Baron;		Baron = Hlp_GetNpc(NPC_Baron);
 	var C_NPC Rigger;		Rigger = Hlp_GetNpc(NPC_Rigger);
 
-	AI_Output(hero, Baron, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Приплыли. Дальше морем не пройти - самоубийство.
+	AI_Output(hero, Baron, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
 	AI_WaitTillEnd(Rigger, hero);
 	AI_Output(Rigger, Baron, "DIA_BARON_ARRIVAL_GOAL_01_05"); //Так и что дальше? В чем наша цель?
 	AI_WaitTillEnd(Baron, Rigger);
