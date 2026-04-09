@@ -9,7 +9,7 @@
         "-NoProfile",
         "-ExecutionPolicy", "Bypass",
         "-Command",
-        "$gothic = \"C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gothic\\_work\\data\"; $proj = \"${workspaceFolder}\\Gothic\\_work\\data\"; Write-Host \"Linking scripts...\"; New-Item -ItemType Junction -Path \"$gothic\\scripts\" -Target \"$proj\\scripts\" -Force; Write-Host \"Linking meshes...\"; New-Item -ItemType Junction -Path \"$gothic\\Meshes\\TheReef\" -Target \"$proj\\Meshes\\TheReef\" -Force; Write-Host \"Linking textures...\"; New-Item -ItemType Junction -Path \"$gothic\\Textures\\TheReef\" -Target \"$proj\\Textures\\TheReef\" -Force;Write-Host \"Linking worlds...\"; New-Item -ItemType Junction -Path \"$gothic\\Worlds\\TheReef\" -Target \"$proj\\Worlds\\TheReef\" -Force; Write-Host \"Done.\""
+        "$gothic = \"C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gothic\\_work\\data\"; $proj = \"${workspaceFolder}\\Gothic\\_work\\data\"; Write-Host \"Linking scripts...\"; New-Item -ItemType Junction -Path \"$gothic\\Scripts\" -Target \"$proj\\Scripts\" -Force; Write-Host \"Linking meshes...\"; New-Item -ItemType Junction -Path \"$gothic\\Meshes\\TheReef\" -Target \"$proj\\Meshes\\TheReef\" -Force; Write-Host \"Linking textures...\"; New-Item -ItemType Junction -Path \"$gothic\\Textures\\TheReef\" -Target \"$proj\\Textures\\TheReef\" -Force;Write-Host \"Linking worlds...\"; New-Item -ItemType Junction -Path \"$gothic\\Worlds\\TheReef\" -Target \"$proj\\Worlds\\TheReef\" -Force; Write-Host \"Done.\""
       ],
       "problemMatcher": []
     },
@@ -23,10 +23,49 @@
       ]
     },
     {
+      "label": "copy-gmbt-config",
+      "type": "shell",
+      "command": "copy",
+      "args": [
+        "${workspaceFolder}/Gothic/_work/data/gmbt.yml",
+        "C:/Program Files (x86)/Steam/steamapps/common/Gothic/_work/data"
+      ]
+    },
+    {
+        "label": "fake-src-for-gmbt",
+        "type": "shell",
+        "command": "Copy-Item -Path 'Reef.src' -Destination 'Gothic.src' -Force",
+        "options": {
+            "cwd": "${workspaceFolder}/Gothic/_work/DATA/Scripts/Content"
+        },
+        "problemMatcher": []
+    },
+    {
+        "label": "build-OU",
+        "type": "process",
+        "dependsOn": [
+            "copy-gmbt-config",
+            "fake-src-for-gmbt",
+        ],
+        "command": "gmbt",
+        "args": [
+            "test",
+            "--merge=scripts",
+            "--noreparse",
+            "--world=WORLD.ZEN",
+            "--config=gmbt.yml"
+        ],
+        "options": {
+            "cwd": "C:/Program Files (x86)/Steam/steamapps/common/Gothic/_work/DATA"
+        },
+        "problemMatcher": []
+    },
+    {
         "label": "Run Gothic Starter",
         "type": "process",
         "dependsOn": [
-            "copy-ini"
+            "copy-ini",
+            "build-OU"
         ],
         "command": "C:/Program Files (x86)/Steam/steamapps/common/Gothic/System/GothicStarter_mod.exe",
         "args": [

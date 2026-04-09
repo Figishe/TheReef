@@ -1,0 +1,17 @@
+projectName: TheReef
+
+minimalVersion: v0.15
+
+gothicRoot: ..\..
+
+modFiles:
+  assets: []
+
+  defaultWorld: REEFINTRO.ZEN
+
+modVdf:
+  output:  ..\..\Data\ModVDF\TheReef.mod
+  comment: The Reef, made by Figishe
+  exclude:
+    - _work\Data\*
+  
