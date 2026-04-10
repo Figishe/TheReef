@@ -58,7 +58,11 @@
         "options": {
             "cwd": "C:/Program Files (x86)/Steam/steamapps/common/Gothic/_work/DATA"
         },
-        "problemMatcher": []
+        "problemMatcher": [],
+        "group": {
+            "kind": "build",
+            "isDefault": true
+        }
     },
     {
         "label": "Run Gothic Starter",
@@ -76,10 +80,6 @@
             "cwd": "C:/Program Files (x86)/Steam/steamapps/common/Gothic/System"
         },
         "problemMatcher": [],
-        "group": {
-            "kind": "build",
-            "isDefault": true
-        }
     }
 ]
 }
