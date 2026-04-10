@@ -28,10 +28,10 @@ func void DIA_Baron_ArrivalBoat_Info()
 	AI_Output(hero, Baron, "DIA_BARON_ARRIVAL_GOAL_03_15"); //Корабль? А откуда ты знаешь, что он разбился здесь?
 	AI_Output(Baron, hero, "DIA_BARON_ARRIVAL_GOAL_04_10"); //У меня есть свои источники. А вам эти детали ни к чему. Ваша задача - помочь мне добраться до корабля раньше, чем до него доберутся мародеры.
 	AI_WaitTillEnd(Rigger, Baron);
-	AI_Output(Rigger, hero, "DIA_BARON_ARRIVAL_GOAL_05_05"); //Дальше у моря отвесные скалы. Но думаю, что я смогу спустить веревки к кораблю, если сможем подойти ближе.
+	AI_Output(Rigger, hero, "DIA_BARON_ARRIVAL_GOAL_05_05"); //Дальше у моря отвесные скалы. Если корабль разбился под ними - придется спускаться по веревкам.
 	AI_WaitTillEnd(Baron, Rigger);
-	AI_Output(Baron, hero, "DIA_BARON_ARRIVAL_GOAL_06_10"); //Отсюда доберемся по суше. Здесь когда-то проходил торговый путь. Потом землетрясение внесло... коррективы. Дорога стала непроходима.
-	AI_Output(Baron, hero, "DIA_BARON_ARRIVAL_GOAL_07_10"); //По крайней мере частично она должна была сохраниться. Нам надо выйти на нее - и двигаться на запад.
+	AI_Output(self, hero, "DIA_BARON_ARRIVAL_GOAL_06_10"); //Отсюда пойдем по суше. Здесь когда-то проходил торговый путь. Потом землетрясение внесло... коррективы.
+	AI_Output(self, hero, "DIA_BARON_ARRIVAL_GOAL_07_10"); //По крайней мере частично старая дорога должна была сохраниться. Нам надо выйти на нее - и двигаться на запад.	
 };
 
 instance DIA_Baron_ArrivalWreck (C_INFO)
