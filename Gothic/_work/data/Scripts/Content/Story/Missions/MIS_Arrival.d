@@ -20,6 +20,7 @@ func void DIA_Baron_ArrivalBoat_Info()
 
 	AI_Output(hero, Baron, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
 	AI_WaitTillEnd(Rigger, hero);
+	AI_TurnToNpc(Rigger, Baron);
 	AI_Output(Rigger, Baron, "DIA_BARON_ARRIVAL_GOAL_01_05"); //Так и что дальше? В чем наша цель?
 	AI_WaitTillEnd(Baron, Rigger);
 	AI_TurnToNpc(Baron, Rigger);
@@ -119,6 +120,7 @@ func void DIA_Rigger_ArrivalRigger_Info()
 
 	AI_TurnToNpc(Baron, hero);
 	AI_WaitTillEnd(Baron, Rigger);
+	AI_Wait(Rigger, 0.5);
 	AI_TurnToNpc(Baron, Rigger);
 	AI_Output(Baron, hero, "DIA_RIGGER_ARRIVAL_RIGGER_05_10"); //Идёмте! От этих водорослей уже тошнит.
 	AI_WaitTillEnd(Rigger, Baron);

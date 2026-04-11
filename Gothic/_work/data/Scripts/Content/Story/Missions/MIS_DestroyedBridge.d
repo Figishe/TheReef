@@ -144,6 +144,6 @@ func void DIA_Rigger_GoSeekPlanksInArrivalBay_Info()
 {   
     AI_Output(self, other, "DIA_RIGGER_PLANKS_BOAT_00_05"); //Назад? Ты же не думаешь пустить лодку на доски?
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_BOAT_01_05"); //Дружище, я еще планирую вернуться отсюда!
-	AI_Output(other, self, "DIA_RIGGER_PLANKS_BOAT_02_15"); //Ты что! Я и подумать не мог. Так, осматриваюсь.
+	AI_Output(other, self, "DIA_RIGGER_PLANKS_BOAT_02_15"); //Ты что, я и подумать не мог! Просто осматриваюсь.
     AI_StopProcessInfos(self);
 };
