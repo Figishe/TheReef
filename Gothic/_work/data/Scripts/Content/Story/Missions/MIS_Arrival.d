@@ -108,6 +108,9 @@ func void DIA_Rigger_ArrivalRigger_Info()
 	var C_NPC Baron;		Baron = Hlp_GetNpc(NPC_Baron);
 	var C_NPC Rigger;		Rigger = Hlp_GetNpc(NPC_Rigger);
 
+	Npc_ExchangeRoutine(Baron, "to_bridge");  
+	Npc_ExchangeRoutine(Rigger, "to_bridge"); 
+
 	AI_Output(self, other, "DIA_RIGGER_ARRIVAL_RIGGER_00_05"); //Как тебе морская прогулка, а? Размялся?
 	AI_Output(other, self, "DIA_RIGGER_ARRIVAL_RIGGER_01_15"); //И не говори. Скажи спасибо, что мы еще не кормим рыб.
 	AI_Output(self, other, "DIA_RIGGER_ARRIVAL_RIGGER_02_05"); //Я в тебе и не сомневался. Стал бы я иначе рекомендовать именно ТЕБЯ Барону!
@@ -120,11 +123,6 @@ func void DIA_Rigger_ArrivalRigger_Info()
 	AI_Output(Baron, hero, "DIA_RIGGER_ARRIVAL_RIGGER_05_10"); //Идёмте! От этих водорослей уже тошнит.
 	AI_WaitTillEnd(Rigger, Baron);
 	AI_StopProcessInfos(self);
-	AI_StopProcessInfos(Baron);
-	
-	Npc_ExchangeRoutine(Baron, "to_bridge"); 
 	AI_ContinueRoutine(Baron);
-
-	Npc_ExchangeRoutine(Rigger, "to_bridge"); 
-	AI_ContinueRoutine(Rigger);
+	
 };
