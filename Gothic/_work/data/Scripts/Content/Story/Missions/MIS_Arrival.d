@@ -111,6 +111,8 @@ func void DIA_Rigger_ArrivalRigger_Info()
 
 	Npc_ExchangeRoutine(Baron, "to_bridge");  
 	Npc_ExchangeRoutine(Rigger, "to_bridge"); 
+	Baron.aivar[AIV_PARTYMEMBER] = TRUE;
+	Rigger.aivar[AIV_PARTYMEMBER] = TRUE;
 
 	AI_Output(self, other, "DIA_RIGGER_ARRIVAL_RIGGER_00_05"); //Как тебе морская прогулка, а? Размялся?
 	AI_Output(other, self, "DIA_RIGGER_ARRIVAL_RIGGER_01_15"); //И не говори. Скажи спасибо, что мы еще не кормим рыб.
@@ -120,7 +122,7 @@ func void DIA_Rigger_ArrivalRigger_Info()
 
 	AI_TurnToNpc(Baron, hero);
 	AI_WaitTillEnd(Baron, Rigger);
-	AI_Wait(Rigger, 0.5);
+	AI_Wait(Rigger, 1);
 	AI_TurnToNpc(Baron, Rigger);
 	AI_Output(Baron, hero, "DIA_RIGGER_ARRIVAL_RIGGER_05_10"); //Идёмте! От этих водорослей уже тошнит.
 	AI_WaitTillEnd(Rigger, Baron);

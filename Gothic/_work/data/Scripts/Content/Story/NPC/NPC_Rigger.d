@@ -73,3 +73,9 @@ func void Rtn_follow_seek_planks_102 ()
 	TA_FollowPC			(00,00,	23,00,"BRIDGE_RIGGER");    
 	TA_FollowPC			(23,00,	24,00,"BRIDGE_RIGGER");     
 };
+
+func void Rtn_wait_cape_grotto_entrance()
+{
+	TA_Stand			(00,00,	23,00,"SEEK_PLANKS_CAPE_GROTTO");    
+	TA_Stand			(23,00,	24,00,"SEEK_PLANKS_CAPE_GROTTO"); 
+};

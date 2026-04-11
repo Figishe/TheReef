@@ -79,10 +79,10 @@ func void STARTUP_TESTREEFCOAST ()
 {
 	STARTUP_REEFCOAST();
 	Dist_ReactBridgeDestroyed = 350;
-	Dist_ReactGoSeekPlanksOnCape = 350;
-	Dist_ReactGoSeekPlanksInBarn = 350;
-	Dist_ReactGoSeekPlanksInForest = 350;
-	Dist_ReactGoSeekPlanksInArrivalBay = 350;
+	Dist_ReactGoSeekPlanksOnCape = 500;
+	Dist_ReactGoSeekPlanksInBarn = 500;
+	Dist_ReactGoSeekPlanksInForest = 600;
+	Dist_ReactGoSeekPlanksInArrivalBay = 400;
 };
 
 func void INIT_TESTREEFCOAST ()	
