@@ -40,6 +40,7 @@ func void INIT_REEFINTRO ()
 {
     B_InitMonsterAttitudes ();
 	B_InitGuildAttitudes();
+	B_InitNpcGlobals();
 	Wld_SendTrigger ("WAVES");
 };
 
@@ -53,11 +54,9 @@ func void STARTUP_REEFCOAST ()
 	Dist_ReactGoSeekPlanksInBarn = 1200;
 	Dist_ReactGoSeekPlanksInForest = 1200;
 	Dist_ReactGoSeekPlanksInArrivalBay = 1200;
+	Dist_ReactGoSeekPlanksFarAway = 15000;
 
 	Wld_SetTime(5,10);
-
-	var C_NPC Baron;		Baron = Hlp_GetNpc(NPC_Baron);
-	var C_NPC Rigger;		Rigger = Hlp_GetNpc(NPC_Rigger);
 	
 	Wld_InsertNpc(NPC_Baron,"ARRIVAL_BARON");
 	Wld_InsertNpc(NPC_Rigger,"ARRIVAL_RIGGER");
@@ -73,6 +72,7 @@ func void INIT_REEFCOAST ()
 {
     B_InitMonsterAttitudes ();
 	B_InitGuildAttitudes();
+	B_InitNpcGlobals();
 };
 
 func void STARTUP_TESTREEFCOAST ()	
@@ -83,6 +83,7 @@ func void STARTUP_TESTREEFCOAST ()
 	Dist_ReactGoSeekPlanksInBarn = 500;
 	Dist_ReactGoSeekPlanksInForest = 600;
 	Dist_ReactGoSeekPlanksInArrivalBay = 400;
+	Dist_ReactGoSeekPlanksFarAway = 2500;
 };
 
 func void INIT_TESTREEFCOAST ()	

@@ -20,8 +20,7 @@ func void DIA_Baron_Criminal_Info()
 
     VAR C_NPC Guard;		
     VAR C_NPC SayToGuard;	
-    VAR C_NPC SayToBaron;	
-    VAR C_NPC Baron;		
+    VAR C_NPC SayToBaron;		
     VAR C_NPC Criminal;		
 
     Guard = Hlp_GetNpc(NPC_Guard);
@@ -174,7 +173,6 @@ func void DIA_Rigger_Hello_Info()
 {
     var int distToBaron;
     var string debugMsg;
-    var C_NPC Baron;		Baron = Hlp_GetNpc(NPC_Baron);
     distToBaron = Npc_GetDistToNpc(self, Baron);    
 
     debugMsg = ConcatStrings("Distance to Baron: ", IntToString(distToBaron));

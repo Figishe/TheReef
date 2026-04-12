@@ -15,9 +15,6 @@ func int DIA_Baron_ArrivalBoat_Condition()
 
 func void DIA_Baron_ArrivalBoat_Info()
 {	
-	var C_NPC Baron;		Baron = Hlp_GetNpc(NPC_Baron);
-	var C_NPC Rigger;		Rigger = Hlp_GetNpc(NPC_Rigger);
-
 	AI_Output(hero, Baron, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
 	AI_WaitTillEnd(Rigger, hero);
 	AI_TurnToNpc(Rigger, Baron);
@@ -106,9 +103,6 @@ func int DIA_Rigger_ArrivalRigger_Condition()
 
 func void DIA_Rigger_ArrivalRigger_Info()
 {	
-	var C_NPC Baron;		Baron = Hlp_GetNpc(NPC_Baron);
-	var C_NPC Rigger;		Rigger = Hlp_GetNpc(NPC_Rigger);
-
 	Npc_ExchangeRoutine(Baron, "to_bridge");  
 	Npc_ExchangeRoutine(Rigger, "to_bridge"); 
 	Baron.aivar[AIV_PARTYMEMBER] = TRUE;

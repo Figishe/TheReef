@@ -30,6 +30,22 @@ func int ZS_FollowPC_Loop()
 	PrintDebugNpc		(PD_TA_LOOP,	"ZS_FollowPC_Loop");
 	PrintGlobals		(PD_MST_DETAIL);
 
+	if (Hlp_GetInstanceID (self) == Hlp_GetInstanceID(Rigger))
+	{
+		if (C_Rigger_SearchPlanksTooFar(0))
+		{
+			PrintDebugNpc		(PD_TA_LOOP,	"C_Rigger_SearchPlanksTooFar");
+
+			if (Npc_GetStateTime(self) > 1)
+			{
+				AI_TurnToNpc(self, hero);
+				Npc_SetStateTime (self, 0);
+			};
+			
+			return LOOP_CONTINUE;
+		};
+	};
+
 	//-------- SC-Meister folgen ! --------
 	if (Npc_GetDistToNpc(self,hero) > HAI_DIST_FOLLOWPC)
 	{
@@ -60,7 +76,7 @@ func void ZS_FollowPC_End()
 func void B_FollowPC_AssessSC()
 {
 	PrintDebugNpc		(PD_TA_FRAME,	"B_FollowPC_AssessSC");
-	
+
 	if (Npc_GetDistToNpc(self,hero) < HAI_DIST_FOLLOWPC)
 	{
 		PrintDebugNpc	(PD_TA_CHECK,	"...SC-Meister jetzt nahe genug!");
@@ -76,4 +92,19 @@ func void B_FollowPC_AssessSC()
 		AI_StartState	(self,	ZS_Talk, 0, "");
 		return;
 	};
+
+	if (Hlp_GetInstanceID (self) == Hlp_GetInstanceID(Rigger))
+	{	
+		if (C_Rigger_SearchPlanksTooFar(0))
+		{
+			Npc_ClearAIQueue (self);
+			AI_StandUp (self);
+			
+			if (Npc_GetDistToNpc (self, hero) > PERC_DIST_DIALOG)
+			{
+				AI_Output (self, NULL, "DIA_RIGGER_PLANKS_TOO_FAR_ALERT_00_05");
+				return;
+			};
+		};
+	};	
 };
