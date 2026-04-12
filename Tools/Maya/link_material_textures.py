@@ -68,9 +68,10 @@ for mat in materials:
         frames = sorted(sequences[key])
 
         first_frame_path = frames[0][1]
+        tex_name = os.path.basename(first_frame_path).replace(".tga", "")
 
-        file_node = cmds.shadingNode("file", asTexture=True)
-        place_node = cmds.shadingNode("place2dTexture", asUtility=True)
+        file_node = cmds.shadingNode("file", asTexture=True, name=tex_name + "_file")
+        place_node = cmds.shadingNode("place2dTexture", asUtility=True, name=tex_name + "_place2d")
 
         cmds.connectAttr(place_node + ".outUV", file_node + ".uvCoord")
         cmds.connectAttr(place_node + ".outUvFilterSize", file_node + ".uvFilterSize")
@@ -91,9 +92,10 @@ for mat in materials:
     elif key in textures:
 
         tex_path = textures[key]
-
-        file_node = cmds.shadingNode("file", asTexture=True)
-        place_node = cmds.shadingNode("place2dTexture", asUtility=True)
+        tex_name = os.path.basename(tex_path).replace(".tga", "")
+        
+        file_node = cmds.shadingNode("file", asTexture=True, name=tex_name + "_file")
+        place_node = cmds.shadingNode("place2dTexture", asUtility=True, name=tex_name + "_place2d")
 
         cmds.connectAttr(place_node + ".outUV", file_node + ".uvCoord")
         cmds.connectAttr(place_node + ".outUvFilterSize", file_node + ".uvFilterSize")
