@@ -22,4 +22,4 @@ Tools/TTS/samples/
 *.ZEN
 !*_UC.ZEN
 __pycache__
-PrecreateAllOutputUnits.d
+Gothic.src
