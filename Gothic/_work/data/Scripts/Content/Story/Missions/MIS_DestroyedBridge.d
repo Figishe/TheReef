@@ -169,7 +169,12 @@ func int DIA_Rigger_PlanksAlreadyFound_Condition()
 		return FALSE;
 	}
 
-	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInCapeGrotto) || Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInBarn)
+	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInCapeGrotto) && PlanksFoundInGrotto
+	{
+		return FALSE;	
+	};
+
+	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInBarn) && PlanksFoundInBarn
 	{
 		return FALSE;	
 	};
@@ -312,8 +317,6 @@ func void DIA_Rigger_SearchPlanksTooFar_Info()
 
 	if (toofarLoc == PLANKS_TOOFAR_FOREST)
 	{
-		//self.aivar[AIV_PARTYMEMBER] = FALSE;
-		//Npc_ExchangeRoutine(self, "wait_near_forest");
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_00_05"); //Идем в лес? Ты уверен?
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_01_05"); //Мой топор, конечно, хорош, но эти столетние деревья мы не повалим, если ты об этом подумал.
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_02_05"); //А эти опавшие ветки... Они никуда не годятся. Это же труха! 
@@ -322,8 +325,6 @@ func void DIA_Rigger_SearchPlanksTooFar_Info()
 	}
 	else if (toofarLoc == PLANKS_TOOFAR_BAY)
 	{
-		//self.aivar[AIV_PARTYMEMBER] = FALSE;
-		//Npc_ExchangeRoutine(self, "wait_near_bay");
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_BOAT_00_05"); //Назад? Ты же не думаешь пустить лодку на доски?
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_BOAT_01_05"); //Дружище, я еще планирую вернуться отсюда!
 		AI_Output(other, self, "DIA_RIGGER_PLANKS_BOAT_02_15"); //Ты что, я и подумать не мог! Просто осматриваюсь.
