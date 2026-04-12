@@ -291,7 +291,7 @@ func int DIA_Rigger_SearchPlanksTooFar_Condition()
 
 	if (self.aivar[AIV_PARTYMEMBER] == TRUE)
 	{	
-		if (C_Rigger_SearchPlanksTooFar(0))
+		if (C_Rigger_SearchPlanksTooFar(-300))
 		{
 			if (Rigger_SearchPlanksTooFarComment == FALSE)
 			{
@@ -317,7 +317,7 @@ func void DIA_Rigger_SearchPlanksTooFar_Info()
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_00_05"); //Идем в лес? Ты уверен?
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_01_05"); //Мой топор, конечно, хорош, но эти столетние деревья мы не повалим, если ты об этом подумал.
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_02_05"); //А эти опавшие ветки... Они никуда не годятся. Это же труха! 
-		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_03_05"); //И черт его знает, кто водится в этом лесу. Давай оставим этот вариант напоследок. А сейчас пройдемся по побережью или вроде того.
+		AI_Output(self, hero, "DIA_RIGGER_PLANKS_FOREST_03_05"); //И черт его знает, кто водится в этом лесу. Давай оставим этот вариант напоследок. А сейчас пройдемся по побережью.
 		AI_StopProcessInfos(self);
 	}
 	else if (toofarLoc == PLANKS_TOOFAR_BAY)
@@ -329,7 +329,7 @@ func void DIA_Rigger_SearchPlanksTooFar_Info()
 		AI_Output(other, self, "DIA_RIGGER_PLANKS_BOAT_02_15"); //Ты что, я и подумать не мог! Просто осматриваюсь.
 		AI_StopProcessInfos(self);
 	}
-	else if (toofarLoc == PLANKS_TOOFAR_OTHER)
+	else
 	{
 		AI_Output(self, hero, "DIA_RIGGER_PLANKS_TOO_FAR_00_05"); //Постой! Кажется, мы зашли слишком далеко.
 		AI_Output(self, hero, "DIA_RIGGER_PLANKS_TOO_FAR_01_05"); //Думаю, нужно искать ближе.
