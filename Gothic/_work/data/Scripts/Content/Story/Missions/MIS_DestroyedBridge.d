@@ -221,8 +221,8 @@ func int DIA_Rigger_GoSeekPlanksInBarn_Condition()
 func void DIA_Rigger_GoSeekPlanksInBarn_Info()
 {	
 	Npc_ExchangeRoutine(self, "wait_near_barn");
-    AI_Output(self, other, "DIA_RIGGER_WATER_SPRING_00_05"); //Тут источник! Без пресной воды не останемся. И наконец-то я смою эту чертову соль с лица!
-	AI_Output(self, other, "DIA_RIGGER_WATER_SPRING_01_05"); //Загляни в сарай, есть там что?
+    AI_Output(self, other, "DIA_RIGGER_PLANKS_BARN_00_05"); //Тут источник! Без пресной воды не останемся. И наконец-то я смою эту чертову соль с лица!
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_BARN_01_05"); //Загляни в сарай, есть там что?
     AI_StopProcessInfos(self);
 };
 
