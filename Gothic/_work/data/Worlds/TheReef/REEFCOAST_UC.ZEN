@@ -3,10 +3,10 @@ ver 1
 zCArchiverGeneric
 ASCII
 saveGame 0
-date 6.4.2026 21:40:9
+date 13.4.2026 23:35:1
 user efimplotnikov
 END
-objects 31       
+objects 13       
 END
 
 [% oCWorld:zCWorld 64513 0]
@@ -15,7 +15,7 @@ END
 		[% zCVobLevelCompo:zCVob 12289 1]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:-354648.125 -9748.64844 -260849.813 370939.375 30164.9609 171996.875 
+			bbox3DWS=rawFloat:-140960.172 -9748.64844 -381862.469 248116.797 26709.4141 369359.719 
 			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
 			trafoOSToWSPos=vec3:0 0 0
 			vobName=string:LEVEL-VOB
@@ -31,13 +31,76 @@ END
 			[ai % 0 0]
 			[]
 		[]
-		childs1=int:16
-		[% zCVobStartpoint:zCVob 12289 3]
+		childs1=int:5
+		[% zCVobAnimate:zCVob 12289 3]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:31024 -2138 -256 31024 -2138 -256 
-			trafoOSToWSRot=raw:e64677bf00000000ea83843e000000000000803f00000000ea8384be00000000e64677bf
-			trafoOSToWSPos=vec3:31024 -2138 -256
+			bbox3DWS=rawFloat:9326.9043 -2596.37964 30893.334 12679.4521 -2382.30298 33355.4375 
+			trafoOSToWSRot=raw:fe18973e055e74bfe0e1293d9c3dd5bc29d6103d98c07f3fef8174bf838197be9e1e6cbc
+			trafoOSToWSPos=vec3:11201.8691 -2535.44409 31477.9258
+			vobName=string:
+			visual=string:COAST_WAVE_30M.MMS
+			showVisual=bool:1
+			visualCamAlign=enum:0
+			cdStatic=bool:0
+			cdDyn=bool:0
+			staticVob=bool:0
+			dynShadow=enum:0
+			[visual zCMorphMesh 0 4]
+			[]
+			[ai % 0 0]
+			[]
+			startOn=bool:1
+		[]
+		childs2=int:0
+		[% zCVobAnimate:zCVob 12289 5]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:6057.30908 -2537.72046 26593.3457 8776.33594 -2389.85083 30003.5313 
+			trafoOSToWSRot=raw:99fd693f949acebee0e1293d304233bdf4dc683b98c07f3fc27acebef33a6abf9e1e6cbc
+			trafoOSToWSPos=vec3:8034.68848 -2521.89917 28025.7168
+			vobName=string:
+			visual=string:COAST_WAVE_30M.MMS
+			showVisual=bool:1
+			visualCamAlign=enum:0
+			cdStatic=bool:0
+			cdDyn=bool:0
+			staticVob=bool:0
+			dynShadow=enum:0
+			[visual zCMorphMesh 0 6]
+			[]
+			[ai % 0 0]
+			[]
+			startOn=bool:1
+		[]
+		childs3=int:1
+		[% zCVobAnimate:zCVob 12289 7]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:7288.96973 -2536.05396 28992.002 10588.3838 -2347.21973 32265.375 
+			trafoOSToWSRot=raw:4141323f356f37bfe0e1293dffc020bd984aa13c98c07f3f787737bf298032bf9e1e6cbc
+			trafoOSToWSPos=vec3:9409.08789 -2496.69067 30143.7188
+			vobName=string:
+			visual=string:COAST_WAVE_30M.MMS
+			showVisual=bool:1
+			visualCamAlign=enum:0
+			cdStatic=bool:0
+			cdDyn=bool:0
+			staticVob=bool:0
+			dynShadow=enum:0
+			[visual zCMorphMesh 0 8]
+			[]
+			[ai % 0 0]
+			[]
+			startOn=bool:1
+		[]
+		childs4=int:0
+		[% zCVobStartpoint:zCVob 12289 9]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:5048.00098 -2042.81104 30600.1855 5048.00098 -2042.81104 30600.1855 
+			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
+			trafoOSToWSPos=vec3:5048.00098 -2042.81104 30600.1855
 			vobName=string:ARRIVAL_STARTPOINT
 			visual=string:
 			showVisual=bool:1
@@ -51,108 +114,14 @@ END
 			[ai % 0 0]
 			[]
 		[]
-		childs2=int:0
-		[% oCMobLadder:oCMobInter:oCMOB:zCVob 35585 4]
-			pack=int:0
-			presetName=string:
-			bbox3DWS=rawFloat:283.136658 -278.691223 1123.86389 327.118378 305.808777 1163.90906 
-			trafoOSToWSRot=raw:68734c3f0000000083101abf000000000000803f0000000083101a3f0000000069734c3f
-			trafoOSToWSPos=vec3:305.335144 9.3087616 1143.61096
-			vobName=string:
-			visual=string:OC_LOB_CHAIN.3DS
-			showVisual=bool:1
-			visualCamAlign=enum:0
-			cdStatic=bool:0
-			cdDyn=bool:0
-			staticVob=bool:0
-			dynShadow=enum:0
-			[visual zCProgMeshProto 0 5]
-			[]
-			[ai % 0 0]
-			[]
-			focusName=string:
-			hitpoints=int:10
-			damage=int:0
-			moveable=bool:0
-			takeable=bool:0
-			focusOverride=bool:0
-			soundMaterial=enum:0
-			visualDestroyed=string:
-			owner=string:
-			ownerGuild=string:
-			isDestroyed=bool:0
-			stateNum=int:0
-			triggerTarget=string:
-			useWithItem=string:
-			conditionFunc=string:
-			onStateFunc=string:
-			rewind=bool:0
-		[]
-		childs3=int:0
-		[% oCMobLadder:oCMobInter:oCMOB:zCVob 35585 6]
-			pack=int:0
-			presetName=string:
-			bbox3DWS=rawFloat:509.449615 24.8486595 1795.72974 653.650452 1108.41663 1952.64233 
-			trafoOSToWSRot=raw:19bb49bf83a999bd556f1cbf0000000086177e3f9b96f9bd0e9c1d3fa9adc4bd273a48bf
-			trafoOSToWSPos=vec3:622.648865 25.5736351 1926.40247
-			vobName=string:
-			visual=string:LADDER_10.ASC
-			showVisual=bool:1
-			visualCamAlign=enum:0
-			cdStatic=bool:0
-			cdDyn=bool:0
-			staticVob=bool:0
-			dynShadow=enum:0
-			[visual zCModel 0 7]
-			[]
-			[ai % 0 0]
-			[]
-			focusName=string:
-			hitpoints=int:10
-			damage=int:0
-			moveable=bool:0
-			takeable=bool:0
-			focusOverride=bool:0
-			soundMaterial=enum:0
-			visualDestroyed=string:
-			owner=string:
-			ownerGuild=string:
-			isDestroyed=bool:0
-			stateNum=int:0
-			triggerTarget=string:
-			useWithItem=string:
-			conditionFunc=string:
-			onStateFunc=string:
-			rewind=bool:0
-		[]
-		childs4=int:0
-		[% zCVob 12289 8]
-			pack=int:0
-			presetName=string:
-			bbox3DWS=rawFloat:124.118805 -296.927704 1029.91614 1133.07886 13.8082275 2051.15332 
-			trafoOSToWSRot=raw:24d531bf00000000ad26383f000000000000803f00000000ad2638bf0000000024d531bf
-			trafoOSToWSPos=vec3:763.580566 -261.802826 1373.74548
-			vobName=string:
-			visual=string:MIN_LOB_BRIDGE_4X4M.3DS
-			showVisual=bool:1
-			visualCamAlign=enum:0
-			cdStatic=bool:1
-			cdDyn=bool:0
-			staticVob=bool:0
-			dynShadow=enum:0
-			[visual zCProgMeshProto 0 9]
-			[]
-			[ai % 0 0]
-			[]
-		[]
 		childs5=int:0
-		[% zCMoverControler:zCVob 0 10]
+		[% zCZoneVobFarPlane:zCVob 12289 10]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:340.843506 1343.05872 871.303284 340.843506 1343.05872 871.303284 
-			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
-			trafoOSToWSPos=vec3:340.843506 1343.05872 871.303284
-			vobName=string:DROP
+			bbox3DWS=rawFloat:13693.501 1062.95654 -20201.4355 13698.5 1067.95654 -20196.4355 
+			trafoOSToWSRot=raw:03ab7fbf000000007288503d000000000000803f00000000728850bd0000000003ab7fbf
+			trafoOSToWSPos=vec3:13693.501 1062.95654 -20201.4355
+			vobName=string:
 			visual=string:
 			showVisual=bool:1
 			visualCamAlign=enum:0
@@ -164,540 +133,36 @@ END
 			[]
 			[ai % 0 0]
 			[]
-			triggerTarget=string:CHAIN
-			moverMessage=enum:0
-			gotoFixedKey=int:2
+			vobFarPlaneZ=float:20000
+			innerRangePerc=float:0.800000012
 		[]
 		childs6=int:0
-		[% zCMover:zCTrigger:zCVob 39936 11]
+		[% zCZoneZFog:zCVob 64704 11]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:484.632538 1292.70081 2002.00391 524.632568 1877.20081 2022.00391 
-			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
-			trafoOSToWSPos=vec3:504.632538 1580.70081 2011.65894
-			vobName=string:CHAIN
-			visual=string:OC_LOB_CHAIN.3DS
+			bbox3DWS=rawFloat:20884.375 1997.35718 12381.6172 21384.375 2497.35718 12881.6172 
+			trafoOSToWSRot=raw:695370bf000000002a67b03e000000000000803f000000002a67b0be00000000695370bf
+			trafoOSToWSPos=vec3:21134.375 2247.35718 12631.6172
+			vobName=string:
+			visual=string:
 			showVisual=bool:1
 			visualCamAlign=enum:0
 			cdStatic=bool:0
 			cdDyn=bool:0
-			staticVob=bool:1
+			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 5]
+			[visual % 0 0]
 			[]
 			[ai % 0 0]
 			[]
-			triggerTarget=string:
-			flags=raw:07
-			filterFlags=raw:39
-			respondToVobName=string:
-			numCanBeActivated=int:-1
-			retriggerWaitSec=float:0
-			damageThreshold=float:0
-			fireDelaySec=float:0
-			moverBehavior=enum:4
-			touchBlockerDamage=float:0
-			stayOpenTimeSec=float:2
-			moverLocked=bool:0
-			autoLinkEnabled=bool:0
-			numKeyframes=int:3
-			moveSpeed=float:0.300000012
-			posLerpType=enum:1
-			speedType=enum:0
-			keyframes=raw:f750fc436d96c5441675fb440000000000000000000000000000803ff750fc436d968c441675fb440000000000000000000000000000803ff750fc43eecd55421675fb44000000007ad388be000000007fb0763f
-			sfxOpenStart=string:
-			sfxOpenEnd=string:
-			sfxMoving=string:METAL_LOOP
-			sfxCloseStart=string:
-			sfxCloseEnd=string:
-			sfxLock=string:
-			sfxUnlock=string:
-			sfxUseLocked=string:
+			fogRangeCenter=float:150000
+			innerRangePerc=float:0.699999988
+			fogColor=color:0 0 120 255
 		[]
 		childs7=int:0
-		[% zCEarthquake:zCVob 12289 12]
-			pack=int:0
-			presetName=string:
-			bbox3DWS=rawFloat:860.593323 1124.70081 965.842651 860.593323 1124.70081 965.842651 
-			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
-			trafoOSToWSPos=vec3:860.593323 1124.70081 965.842651
-			vobName=string:
-			visual=string:
-			showVisual=bool:0
-			visualCamAlign=enum:0
-			cdStatic=bool:0
-			cdDyn=bool:0
-			staticVob=bool:1
-			dynShadow=enum:0
-			[visual % 0 0]
-			[]
-			[ai % 0 0]
-			[]
-			radius=float:200
-			timeSec=float:5
-			amplitudeCM=vec3:2 30 2
-		[]
-		childs8=int:0
-		[% oCTouchDamage:zCTouchDamage:zCVob 36865 13]
-			pack=int:0
-			presetName=string:
-			bbox3DWS=rawFloat:785.225891 1124.70081 982.443359 785.225891 1124.70081 982.443359 
-			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
-			trafoOSToWSPos=vec3:785.225891 1124.70081 982.443359
-			vobName=string:
-			visual=string:
-			showVisual=bool:1
-			visualCamAlign=enum:0
-			cdStatic=bool:0
-			cdDyn=bool:1
-			staticVob=bool:0
-			dynShadow=enum:0
-			[visual % 0 0]
-			[]
-			[ai % 0 0]
-			[]
-			damage=float:0
-			Barrier=bool:1
-			Blunt=bool:0
-			Edge=bool:0
-			Fire=bool:0
-			Fly=bool:0
-			Magic=bool:0
-			Point=bool:0
-			Fall=bool:0
-			damageRepeatDelaySec=float:0
-			damageVolDownScale=float:1
-			damageCollType=enum:1
-		[]
-		childs9=int:0
-		[% zCMoverControler:zCVob 0 14]
-			pack=int:0
-			presetName=string:
-			bbox3DWS=rawFloat:506.673096 1407.7998 1363.48071 506.673096 1407.7998 1363.48071 
-			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
-			trafoOSToWSPos=vec3:506.673096 1407.7998 1363.48071
-			vobName=string:LOWER
-			visual=string:
-			showVisual=bool:1
-			visualCamAlign=enum:0
-			cdStatic=bool:0
-			cdDyn=bool:0
-			staticVob=bool:0
-			dynShadow=enum:0
-			[visual % 0 0]
-			[]
-			[ai % 0 0]
-			[]
-			triggerTarget=string:CHAIN
-			moverMessage=enum:0
-			gotoFixedKey=int:1
-		[]
-		childs10=int:0
-		[% oCTriggerScript:zCTrigger:zCVob 24577 15]
-			pack=int:0
-			presetName=string:
-			bbox3DWS=rawFloat:979.626526 1096.86621 1003.71228 979.626526 1096.86621 1003.71228 
-			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
-			trafoOSToWSPos=vec3:979.626526 1096.86621 1003.71228
-			vobName=string:
-			visual=string:
-			showVisual=bool:1
-			visualCamAlign=enum:0
-			cdStatic=bool:0
-			cdDyn=bool:0
-			staticVob=bool:0
-			dynShadow=enum:0
-			[visual % 0 0]
-			[]
-			[ai % 0 0]
-			[]
-			triggerTarget=string:
-			flags=raw:07
-			filterFlags=raw:3f
-			respondToVobName=string:
-			numCanBeActivated=int:-1
-			retriggerWaitSec=float:0
-			damageThreshold=float:0
-			fireDelaySec=float:0
-			scriptFunc=string:
-		[]
-		childs11=int:0
-		[% oCMobWheel:oCMobInter:oCMOB:zCVob 35585 16]
-			pack=int:0
-			presetName=string:
-			bbox3DWS=rawFloat:56.165123 1281.85791 1501.32776 275.481476 1437.69849 1687.58911 
-			trafoOSToWSRot=raw:e9b0a6be000000009c0d723f000000000000803f000000009c0d72bf00000000e9b0a6be
-			trafoOSToWSPos=vec3:165.823105 1281.85791 1594.4585
-			vobName=string:CHAIN_WHEEL
-			visual=string:VWHEEL_1_OC.MDS
-			showVisual=bool:1
-			visualCamAlign=enum:0
-			cdStatic=bool:0
-			cdDyn=bool:0
-			staticVob=bool:0
-			dynShadow=enum:0
-			[visual zCModel 0 17]
-			[]
-			[ai % 0 0]
-			[]
-			focusName=string:
-			hitpoints=int:10
-			damage=int:0
-			moveable=bool:0
-			takeable=bool:0
-			focusOverride=bool:0
-			soundMaterial=enum:0
-			visualDestroyed=string:
-			owner=string:
-			ownerGuild=string:
-			isDestroyed=bool:0
-			stateNum=int:16
-			triggerTarget=string:
-			useWithItem=string:
-			conditionFunc=string:
-			onStateFunc=string:EVT_WINCH
-			rewind=bool:0
-		[]
-		childs12=int:0
-		[% zCCSCamera:zCVob 30720 18]
-			pack=int:0
-			presetName=string:
-			bbox3DWS=rawFloat:728.266052 1475.95984 1335.38062 728.266052 1475.95984 1335.38062 
-			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
-			trafoOSToWSPos=vec3:728.266052 1475.95984 1335.38062
-			vobName=string:CAM_CHAIN
-			visual=string:
-			showVisual=bool:1
-			visualCamAlign=enum:0
-			cdStatic=bool:0
-			cdDyn=bool:0
-			staticVob=bool:0
-			dynShadow=enum:0
-			[visual % 0 0]
-			[]
-			[ai % 0 0]
-			[]
-			camTrjFOR=enum:0
-			targetTrjFOR=enum:0
-			loopMode=enum:0
-			splLerpMode=enum:1
-			ignoreFORVobRotCam=bool:0
-			ignoreFORVobRotTarget=bool:0
-			adaptToSurroundings=bool:0
-			easeToFirstKey=bool:0
-			easeFromLastKey=bool:0
-			totalTime=float:2
-			autoCamFocusVobName=string:
-			autoCamPlayerMovable=bool:1
-			autoCamUntriggerOnLastKey=bool:0
-			autoCamUntriggerOnLastKeyDelay=float:0
-			numPos=int:2
-			numTargets=int:2
-			[% zCCamTrj_KeyFrame:zCVob 34560 19]
-				pack=int:0
-				presetName=string:
-				bbox3DWS=rawFloat:870.570251 1475.95984 1653.28296 870.570251 1475.95984 1653.28296 
-				trafoOSToWSRot=raw:85f3273f00000000ad3441bf000000000000803f00000000ad34413f0000000085f3273f
-				trafoOSToWSPos=vec3:870.570251 1475.95984 1653.28296
-				vobName=string:
-				visual=string:
-				showVisual=bool:0
-				visualCamAlign=enum:0
-				cdStatic=bool:0
-				cdDyn=bool:0
-				staticVob=bool:0
-				dynShadow=enum:0
-				[visual % 0 0]
-				[]
-				[ai % 0 0]
-				[]
-				time=float:0
-				angleRollDeg=float:0
-				camFOVScale=float:1
-				motionType=enum:1
-				motionTypeFOV=enum:1
-				motionTypeRoll=enum:1
-				motionTypeTimeScale=enum:1
-				tension=float:0
-				bias=float:0
-				continuity=float:0
-				timeScale=float:1
-				timeIsFixed=bool:0
-				originalPose=raw:85f3273f00000000ad3441bf7fa45944000000000000803f00000000b77eb844ad34413f0000000085f3273f0ea9ce440000000000000000000000000000803f
-			[]
-			[% zCCamTrj_KeyFrame:zCVob 34560 20]
-				pack=int:0
-				presetName=string:
-				bbox3DWS=rawFloat:1074.38965 335.592285 1478.72034 1074.38965 335.592285 1478.72034 
-				trafoOSToWSRot=raw:bf3e3e3f00000000254c2bbf000000000000803f00000000254c2b3f00000000bf3e3e3f
-				trafoOSToWSPos=vec3:1074.38965 335.592285 1478.72034
-				vobName=string:
-				visual=string:
-				showVisual=bool:0
-				visualCamAlign=enum:0
-				cdStatic=bool:0
-				cdDyn=bool:0
-				staticVob=bool:0
-				dynShadow=enum:0
-				[visual % 0 0]
-				[]
-				[ai % 0 0]
-				[]
-				time=float:2
-				angleRollDeg=float:0
-				camFOVScale=float:1
-				motionType=enum:1
-				motionTypeFOV=enum:1
-				motionTypeRoll=enum:1
-				motionTypeTimeScale=enum:1
-				tension=float:0
-				bias=float:0
-				continuity=float:0
-				timeScale=float:1
-				timeIsFixed=bool:0
-				originalPose=raw:bf3e3e3f00000000254c2bbf784c8644000000000000803f00000000d0cba743254c2b3f00000000bf3e3e3f0dd7b8440000000000000000000000000000803f
-			[]
-			[% zCCamTrj_KeyFrame:zCVob 34560 21]
-				pack=int:0
-				presetName=string:
-				bbox3DWS=rawFloat:437.148499 1367.526 2078.46729 437.148499 1367.526 2078.46729 
-				trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
-				trafoOSToWSPos=vec3:437.148499 1367.526 2078.46729
-				vobName=string:
-				visual=string:
-				showVisual=bool:0
-				visualCamAlign=enum:0
-				cdStatic=bool:0
-				cdDyn=bool:0
-				staticVob=bool:0
-				dynShadow=enum:0
-				[visual % 0 0]
-				[]
-				[ai % 0 0]
-				[]
-				time=float:0
-				angleRollDeg=float:0
-				camFOVScale=float:1
-				motionType=enum:1
-				motionTypeFOV=enum:1
-				motionTypeRoll=enum:1
-				motionTypeTimeScale=enum:1
-				tension=float:0
-				bias=float:0
-				continuity=float:0
-				timeScale=float:1
-				timeIsFixed=bool:0
-				originalPose=raw:0000803f00000000000000000293da43000000000000803f00000000d5f0aa4400000000000000000000803f7ae701450000000000000000000000000000803f
-			[]
-			[% zCCamTrj_KeyFrame:zCVob 34560 22]
-				pack=int:0
-				presetName=string:
-				bbox3DWS=rawFloat:520.575806 -36.3544502 1995.12134 520.575806 -36.3544502 1995.12134 
-				trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
-				trafoOSToWSPos=vec3:520.575806 -36.3544502 1995.12134
-				vobName=string:
-				visual=string:
-				showVisual=bool:0
-				visualCamAlign=enum:0
-				cdStatic=bool:0
-				cdDyn=bool:0
-				staticVob=bool:0
-				dynShadow=enum:0
-				[visual % 0 0]
-				[]
-				[ai % 0 0]
-				[]
-				time=float:2
-				angleRollDeg=float:0
-				camFOVScale=float:1
-				motionType=enum:1
-				motionTypeFOV=enum:1
-				motionTypeRoll=enum:1
-				motionTypeTimeScale=enum:1
-				tension=float:0
-				bias=float:0
-				continuity=float:0
-				timeScale=float:1
-				timeIsFixed=bool:0
-				originalPose=raw:0000803f0000000000000000da240244000000000000803f00000000f56a11c200000000000000000000803fe263f9440000000000000000000000000000803f
-			[]
-		[]
-		childs13=int:4
-		[% § 0 19]
-		[]
-		childs14=int:0
-		[% § 0 20]
-		[]
-		childs15=int:0
-		[% § 0 21]
-		[]
-		childs16=int:0
-		[% § 0 22]
-		[]
-		childs17=int:0
-		[% zCVob 12289 23]
-			pack=int:0
-			presetName=string:
-			bbox3DWS=rawFloat:23197.1016 1799.04309 -50614.1719 23197.1016 1799.04309 -50614.1719 
-			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
-			trafoOSToWSPos=vec3:23197.1016 1799.04309 -50614.1719
-			vobName=string:
-			visual=string:
-			showVisual=bool:1
-			visualCamAlign=enum:0
-			cdStatic=bool:0
-			cdDyn=bool:0
-			staticVob=bool:0
-			dynShadow=enum:0
-			[visual % 0 0]
-			[]
-			[ai % 0 0]
-			[]
-		[]
-		childs18=int:0
-		[% zCVob 12289 24]
-			pack=int:0
-			presetName=string:
-			bbox3DWS=rawFloat:-210.819962 696.812134 998.612244 634.608276 1007.5481 2073.06372 
-			trafoOSToWSRot=raw:2372e0be000000005717663f000000000000803f00000000571766bf000000002372e0be
-			trafoOSToWSPos=vec3:391.809937 731.937012 1418.92383
-			vobName=string:
-			visual=string:MIN_LOB_BRIDGE_4X4M.3DS
-			showVisual=bool:1
-			visualCamAlign=enum:0
-			cdStatic=bool:1
-			cdDyn=bool:1
-			staticVob=bool:1
-			dynShadow=enum:0
-			[visual § 0 9]
-			[]
-			[ai % 0 0]
-			[]
-		[]
-		childs19=int:0
-		[% zCMover:zCTrigger:zCVob 39936 25]
-			pack=int:0
-			presetName=string:
-			bbox3DWS=rawFloat:448.817627 20.3196602 1484.31238 448.817627 20.3196602 1484.31238 
-			trafoOSToWSRot=raw:cf03683f000000007461d83e000000800300803f000000007461d8be00000080cf03683f
-			trafoOSToWSPos=vec3:448.817627 20.3196602 1484.31238
-			vobName=string:LADDER
-			visual=string:
-			showVisual=bool:1
-			visualCamAlign=enum:0
-			cdStatic=bool:0
-			cdDyn=bool:0
-			staticVob=bool:1
-			dynShadow=enum:0
-			[visual % 0 0]
-			[]
-			[ai % 0 0]
-			[]
-			triggerTarget=string:
-			flags=raw:07
-			filterFlags=raw:39
-			respondToVobName=string:
-			numCanBeActivated=int:-1
-			retriggerWaitSec=float:0
-			damageThreshold=float:0
-			fireDelaySec=float:0
-			moverBehavior=enum:0
-			touchBlockerDamage=float:0
-			stayOpenTimeSec=float:2
-			moverLocked=bool:0
-			autoLinkEnabled=bool:0
-			numKeyframes=int:2
-			moveSpeed=float:10000
-			posLerpType=enum:1
-			speedType=enum:0
-			keyframes=raw:a868e043aa8ea241ff89b944000000005ea25dbe000000008cee793f97be1843aa8ea2417a46d344000000005ea25dbe000000008cee793f
-			sfxOpenStart=string:
-			sfxOpenEnd=string:
-			sfxMoving=string:
-			sfxCloseStart=string:
-			sfxCloseEnd=string:
-			sfxLock=string:
-			sfxUnlock=string:
-			sfxUseLocked=string:
-		[]
-		childs20=int:1
-		[% oCMobLadder:oCMobInter:oCMOB:zCVob 35585 26]
-			pack=int:0
-			presetName=string:
-			bbox3DWS=rawFloat:437.744934 43.7990036 1412.51453 475.689331 1134.11121 1481.73401 
-			trafoOSToWSRot=raw:020ec83e0000000044a66bbf000000000300803f0000000046a66b3f00000000ff0dc83e
-			trafoOSToWSPos=vec3:456.638794 43.830864 1446.89819
-			vobName=string:
-			visual=string:LADDER_10.ASC
-			showVisual=bool:1
-			visualCamAlign=enum:0
-			cdStatic=bool:0
-			cdDyn=bool:0
-			staticVob=bool:0
-			dynShadow=enum:0
-			[visual zCModel 0 27]
-			[]
-			[ai % 0 0]
-			[]
-			focusName=string:
-			hitpoints=int:10
-			damage=int:0
-			moveable=bool:0
-			takeable=bool:0
-			focusOverride=bool:0
-			soundMaterial=enum:0
-			visualDestroyed=string:
-			owner=string:
-			ownerGuild=string:
-			isDestroyed=bool:0
-			stateNum=int:0
-			triggerTarget=string:
-			useWithItem=string:
-			conditionFunc=string:
-			onStateFunc=string:
-			rewind=bool:0
-		[]
-		childs21=int:0
-		[% oCMobWheel:oCMobInter:oCMOB:zCVob 35585 28]
-			pack=int:0
-			presetName=string:
-			bbox3DWS=rawFloat:589.038025 -0.537128687 1519.45984 791.967529 155.303497 1745.69055 
-			trafoOSToWSRot=raw:0219643f000000006b71e83e000000000000803f000000006b71e8be000000000219643f
-			trafoOSToWSPos=vec3:690.502747 -0.537126064 1632.57495
-			vobName=string:CHAIN_WHEEL_LADDER
-			visual=string:VWHEEL_1_OC.MDS
-			showVisual=bool:1
-			visualCamAlign=enum:0
-			cdStatic=bool:0
-			cdDyn=bool:0
-			staticVob=bool:0
-			dynShadow=enum:0
-			[visual zCModel 0 29]
-			[]
-			[ai % 0 0]
-			[]
-			focusName=string:
-			hitpoints=int:10
-			damage=int:0
-			moveable=bool:0
-			takeable=bool:0
-			focusOverride=bool:0
-			soundMaterial=enum:0
-			visualDestroyed=string:
-			owner=string:
-			ownerGuild=string:
-			isDestroyed=bool:0
-			stateNum=int:16
-			triggerTarget=string:LADDER
-			useWithItem=string:
-			conditionFunc=string:
-			onStateFunc=string:
-			rewind=bool:0
-		[]
-		childs22=int:0
 	[]
 	[WayNet % 0 0]
-		[% zCWayNet 0 30]
+		[% zCWayNet 0 12]
 			waynetVersion=int:1
 			numWaypoints=int:0
 			numWays=int:0
