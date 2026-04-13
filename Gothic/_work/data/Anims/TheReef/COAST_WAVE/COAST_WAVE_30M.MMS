@@ -1,0 +1,5 @@
+morphMesh ("COAST_WAVE_30M")
+{
+	morphRef ("COAST_WAVE_30M.ASC")
+	morphAni ("S_NORMAL" 1 0.1 -1 0.1 L "COAST_WAVE_30M_LOOP.ASC" 1 120 SPD:24)
+}
