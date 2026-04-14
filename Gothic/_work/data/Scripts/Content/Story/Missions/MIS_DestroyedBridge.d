@@ -117,13 +117,13 @@ instance DIA_Rigger_PlanksFoundInGrotto(C_INFO)
 	nr			= 1;
 	condition	= DIA_Rigger_PlanksFoundInGrotto_Condition;
 	information	= DIA_Rigger_PlanksFoundInGrotto_Info;
-	permanent	= 0;
+	permanent	= 1;
 	important 	= 1;
 };                       
 
 func int DIA_Rigger_PlanksFoundInGrotto_Condition()
 {
-	return PlanksFoundInGrotto && Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInCapeGrotto);
+	return PlanksFoundInGrotto && !PlanksDelivered && Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInCapeGrotto);
 };
 
 func void DIA_Rigger_PlanksFoundInGrotto_Info()
@@ -138,73 +138,9 @@ func void DIA_Rigger_PlanksFoundInGrotto_GoDeliver()
 {
 	Info_ClearChoices	(DIA_Rigger_PlanksFoundInGrotto);
 	AI_Output(hero, self, "DIA_RIGGER_PLANKS_IN_GROTTO_03_15"); //Готов! Потащили.
+	AI_WaitTillEnd(self, hero);
+	AI_Wait(self, 0.3);
 	AI_StartState(self, ZS_DeliverPlanks, 1, "");
-};
-
-
-instance DIA_Rigger_PlanksAlreadyFound(C_INFO)
-{
-	npc			= NPC_Rigger;
-	nr			= 1;
-	condition	= DIA_Rigger_PlanksAlreadyFound_Condition;
-	information	= DIA_Rigger_PlanksAlreadyFound_Info;
-	permanent	= 0;
-	important 	= 1;
-};                       
-
-func int DIA_Rigger_PlanksAlreadyFound_Condition()
-{
-	if !Npc_KnowsInfo(hero, DIA_Rigger_ReachDestroyedBridge)
-	{
-		return FALSE;
-	}
-
-	if (PlanksDelivered)
-	{
-		return FALSE;
-	};
-
-	if !(PlanksFoundInGrotto || PlanksFoundInBarn)
-	{
-		return FALSE;
-	}
-
-	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInCapeGrotto) && PlanksFoundInGrotto
-	{
-		return FALSE;	
-	};
-
-	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInBarn) && PlanksFoundInBarn
-	{
-		return FALSE;	
-	};
-
-	return TRUE;
-};
-
-func void DIA_Rigger_PlanksAlreadyFound_Info()
-{	
-	AI_Output(hero, self, "DIA_RIGGER_PLANKS_ALREADY_FOUND_00_15"); //Я нашел, где взять доски.
-	AI_Output(self, hero, "DIA_RIGGER_PLANKS_ALREADY_FOUND_01_05"); //Да? Я уж подумал, что ты сбежал!
-	AI_Output(self, hero, "DIA_RIGGER_PLANKS_ALREADY_FOUND_02_05"); //Ладно, покажи, где они. И потащим к мосту.
-
-	Info_AddChoice		(DIA_Rigger_PlanksAlreadyFound,"(СЦЕНА) Тут недалеко. Давай заберем их.", DIA_Rigger_PlanksAlreadyFound_GoDeliver);
-};
-
-func void DIA_Rigger_PlanksAlreadyFound_GoDeliver()
-{
-	Info_ClearChoices	(DIA_Rigger_PlanksAlreadyFound);
-	AI_Output(hero, self, "DIA_RIGGER_PLANKS_ALREADY_FOUND_03_15"); //Тут недалеко. Давай заберем их.
-	AI_StartState(self, ZS_DeliverPlanks, 1, "");
-};
-
-func void ZS_DeliverPlanks()
-{
-    PlayVideo("deliver_planks.bik");
-	AI_StopProcessInfos(self);
-	AI_Teleport(self, "BRIDGE_RIGGER");
-	AI_Teleport(hero, "BRIDGE_RIGGER");
-	PlanksDelivered = TRUE;
 };
 
 
@@ -244,13 +180,13 @@ instance DIA_Rigger_PlanksFoundInBarn(C_INFO)
 	nr			= 1;
 	condition	= DIA_Rigger_PlanksFoundInBarn_Condition;
 	information	= DIA_Rigger_PlanksFoundInBarn_Info;
-	permanent	= 0;
+	permanent	= 1;
 	important 	= 1;
 };                       
 
 func int DIA_Rigger_PlanksFoundInBarn_Condition()
 {
-	return PlanksFoundInBarn && Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInBarn);
+	return PlanksFoundInBarn && !PlanksDelivered && Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInBarn);
 };
 
 func void DIA_Rigger_PlanksFoundInBarn_Info()
@@ -265,6 +201,8 @@ func void DIA_Rigger_PlanksFoundInBarn_GoDeliver()
 {
 	Info_ClearChoices	(DIA_Rigger_PlanksFoundInBarn);
 	AI_Output(hero, self, "DIA_RIGGER_PLANKS_IN_GROTTO_03_15"); //Готов! Потащили.
+	AI_WaitTillEnd(self, hero);
+	AI_Wait(self, 0.3);
 	AI_StartState(self, ZS_DeliverPlanks, 1, "");
 };
 
@@ -340,24 +278,120 @@ func void DIA_Rigger_SearchPlanksTooFar_Info()
 	Rigger_SearchPlanksTooFarComment = TRUE;
 };
 
+/*
+
+	--------- DELIVER ---------
+
+*/
+
+instance DIA_Rigger_PlanksAlreadyFound(C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 1;
+	condition	= DIA_Rigger_PlanksAlreadyFound_Condition;
+	information	= DIA_Rigger_PlanksAlreadyFound_Info;
+	permanent	= 1;
+	important 	= 1;
+};                       
+
+func int DIA_Rigger_PlanksAlreadyFound_Condition()
+{
+	if !Npc_KnowsInfo(hero, DIA_Rigger_ReachDestroyedBridge)
+	{
+		return FALSE;
+	}
+
+	if (PlanksDelivered)
+	{
+		return FALSE;
+	};
+
+	if !(PlanksFoundInGrotto || PlanksFoundInBarn)
+	{
+		return FALSE;
+	}
+
+	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInCapeGrotto) && PlanksFoundInGrotto
+	{
+		return FALSE;	
+	};
+
+	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInBarn) && PlanksFoundInBarn
+	{
+		return FALSE;	
+	};
+
+	return TRUE;
+};
+
+func void DIA_Rigger_PlanksAlreadyFound_Info()
+{	
+	AI_Output(hero, self, "DIA_RIGGER_PLANKS_ALREADY_FOUND_00_15"); //Я нашел, где взять доски.
+	AI_Output(self, hero, "DIA_RIGGER_PLANKS_ALREADY_FOUND_01_05"); //Да? Я уж подумал, что ты сбежал!
+	AI_Output(self, hero, "DIA_RIGGER_PLANKS_ALREADY_FOUND_02_05"); //Ладно, покажи, где они. И потащим к мосту.
+
+	Info_AddChoice		(DIA_Rigger_PlanksAlreadyFound,"(СЦЕНА) Тут недалеко. Давай заберем их.", DIA_Rigger_PlanksAlreadyFound_GoDeliver);
+};
+
+func void DIA_Rigger_PlanksAlreadyFound_GoDeliver()
+{
+	Info_ClearChoices	(DIA_Rigger_PlanksAlreadyFound);
+	AI_Output(hero, self, "DIA_RIGGER_PLANKS_ALREADY_FOUND_03_15"); //Тут недалеко. Давай заберем их.
+	AI_WaitTillEnd(self, hero);
+	AI_Wait(self, 0.3);
+	AI_StartState(self, ZS_DeliverPlanks, 1, "");
+};
+
+func void ZS_DeliverPlanks()
+{
+    PlayVideo("deliver_planks.bik");
+	AI_StopProcessInfos(self);
+	Npc_ExchangeRoutine(self, "repair_bridge");
+	AI_Teleport(self, "BRIDGE_RIGGER");
+	AI_Teleport(hero, "BRIDGE_RIGGER");
+	PlanksDelivered = TRUE;
+};
+
+
+instance DIA_Baron_PlanksDelivered(C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 1;
+	condition	= DIA_Baron_PlanksDelivered_Condition;
+	information	= DIA_Baron_PlanksDelivered_Info;
+	permanent	= 0;
+	important 	= 1;
+};  
+
+func int DIA_Baron_PlanksDelivered_Condition()
+{
+	return PlanksDelivered;
+};
+
+func void DIA_Baron_PlanksDelivered_Info()
+{	
+    AI_Output(self, other, "DIA_BARON_PLANKS_DELIVERED_00_10"); //Наконец-то!
+    AI_StopProcessInfos(self);
+};
+
+
 instance DIA_Rigger_PlanksDelivered(C_INFO)
 {
     npc          = NPC_Rigger;
     nr           = 1;
-    condition    = DIA_Rigger_DIA_Rigger_PlanksDelivered_Condition;
-    information  = DIA_Rigger_DIA_Rigger_PlanksDelivered_Info;
+    condition    = DIA_Rigger_PlanksDelivered_Condition;
+    information  = DIA_Rigger_PlanksDelivered_Info;
     permanent    = FALSE;
     important    = TRUE;
 };                       
 
-func int DIA_Rigger_DIA_Rigger_PlanksDelivered_Condition()
+func int DIA_Rigger_PlanksDelivered_Condition()
 {
     return PlanksDelivered;
 };
 
-func void DIA_Rigger_DIA_Rigger_PlanksDelivered_Info()
+func void DIA_Rigger_PlanksDelivered_Info()
 {   
-	Npc_ExchangeRoutine(self, "repair_bridge");
 	AI_Output(hero, self, "DIA_RIGGER_PLANKS_DELIVERED_00_15"); //Что дальше? Нужна помощь?
 	AI_Output(self, hero, "DIA_RIGGER_PLANKS_DELIVERED_01_05"); //Мне надо перелезть на другую сторону по скале и закрепить там веревки. Это займет время. 
 	AI_Output(self, hero, "DIA_RIGGER_PLANKS_DELIVERED_02_05"); //Тут вы наврятли чем-то поможете. Расслабьтесь. Полюбуйтесь пейзажем.
