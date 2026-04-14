@@ -85,7 +85,7 @@ func void STARTUP_TESTREEFCOAST ()
 	Dist_ReactGoSeekPlanksInForest = 600;
 	Dist_ReactGoSeekPlanksInArrivalBay = 400;
 	Dist_ReactGoSeekPlanksFarAway = 5000;
-	Dist_RiggerFarEnoughFromBaronForPrivate = 3000;
+	Dist_RiggerFarEnoughFromBaronForPrivate = 1500;
 };
 
 func void INIT_TESTREEFCOAST ()	
