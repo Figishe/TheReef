@@ -26,7 +26,7 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	//			body mesh     ,bdytex,skin,head mesh     ,headtex,teethtex,ruestung	
 	Mdl_SetVisualBody (self,"hum_body_Naked0", 0, 1,"Hum_Head_FatBald", 79,  1, EBR_ARMOR_H2);
 
-    fight_tactic	=	FAI_HUMAN_STRONG;
+    fight_tactic	=	FAI_HUMAN_RANGED;
 	
 	self.aivar[AIV_IMPORTANT] = TRUE;
 
@@ -88,3 +88,14 @@ func void Rtn_wait_bridge_repair_101 ()
 	TA_Stand			(23,00,	24,00,"BRIDGE_BARON");     
 };
 
+func void Rtn_hunt_101 ()
+{	
+	TA_GuidePC			(00,00,	23,00,"HUNT_MOLERAT_HOLE");    
+	TA_GuidePC			(23,00,	24,00,"HUNT_MOLERAT_HOLE");     
+};
+
+func void Rtn_molerat_hole_101 ()
+{	
+	TA_GuidePC			(00,00,	23,00,"HUNT_MOLERAT_HOLE_INSIDE");    
+	TA_GuidePC			(23,00,	24,00,"HUNT_MOLERAT_HOLE_INSIDE");     
+};

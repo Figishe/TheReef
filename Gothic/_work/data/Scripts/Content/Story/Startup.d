@@ -56,17 +56,14 @@ func void STARTUP_REEFCOAST ()
 	Dist_ReactGoSeekPlanksInArrivalBay = 1200;
 	Dist_ReactGoSeekPlanksFarAway = 15000;
 	Dist_RiggerFarEnoughFromBaronForPrivate = 10000;
+	Dist_WaypointClose = 300;
+	Dist_WaypointMid = 600;
+	Dist_WaypointFar = 1000;
 
 	Wld_SetTime(5,10);
 	
 	Wld_InsertNpc(NPC_Baron,"ARRIVAL_BARON");
 	Wld_InsertNpc(NPC_Rigger,"ARRIVAL_RIGGER");
-
-	Npc_ExchangeRoutine(Baron, "arrival"); 
-	Npc_ExchangeRoutine(Rigger, "arrival"); 
-
-	AI_ContinueRoutine(Baron);
-	AI_ContinueRoutine(Rigger);
 };
 
 func void INIT_REEFCOAST ()	

@@ -12,6 +12,10 @@ var int Dist_ReactGoSeekPlanksFarAway;
 var int Dist_ReactGoSeekPlanksInArrivalBay;
 var int Dist_RiggerFarEnoughFromBaronForPrivate;
 
+var int Dist_WaypointClose;
+var int Dist_WaypointMid;
+var int Dist_WaypointFar;
+
 const int DurstigeBauern = 10;
 
 var int SLF_FIRE;
