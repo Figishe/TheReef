@@ -10,6 +10,7 @@ var int Dist_ReactGoSeekPlanksInBarn;
 var int Dist_ReactGoSeekPlanksInForest;
 var int Dist_ReactGoSeekPlanksFarAway;
 var int Dist_ReactGoSeekPlanksInArrivalBay;
+var int Dist_RiggerFarEnoughFromBaronForPrivate;
 
 const int DurstigeBauern = 10;
 
