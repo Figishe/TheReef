@@ -6,6 +6,7 @@
 *.wav
 *.ogg
 *.zip
+*.mb
 OU.BIN
 OU.CSL
 _compiled
@@ -22,3 +23,4 @@ Tools/TTS/samples/
 !*_UC.ZEN
 __pycache__
 Gothic.src
+*.ASC
