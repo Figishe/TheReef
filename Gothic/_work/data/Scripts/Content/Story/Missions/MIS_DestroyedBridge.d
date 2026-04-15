@@ -56,6 +56,35 @@ func void DIA_Rigger_ReachDestroyedBridge_Info()
 	Rigger.aivar[AIV_PARTYMEMBER] = TRUE;
 };
 
+instance DIA_Rigger_PlanksIdeasWhere (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 1;
+	condition	= DIA_Rigger_PlanksIdeasWhere_Condition;
+	information	= DIA_Rigger_PlanksIdeasWhere_Info;
+	permanent	= 1;
+	important	= 0;
+};
+
+func int DIA_Rigger_PlanksIdeasWhere_Condition()
+{
+	if (PlanksFoundInBarn | PlanksFoundInGrotto | PlanksDelivered) { return FALSE; };
+	if !Npc_KnowsInfo(hero, DIA_Rigger_ReachDestroyedBridge) { return FALSE; };
+	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksOnCape) { return FALSE; };
+	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInCapeGrotto) { return FALSE; };
+	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInBarn) { return FALSE; };
+	return TRUE;
+};
+
+func void DIA_Rigger_PlanksIdeasWhere_Info()
+{
+	AI_Output(other, self, "DIA_RIGGER_PLANKS_IDEAS_WHERE_00_15"); //Где будем искать доски?
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_01_05"); //Даже не знаю.
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_02_05"); //На побережье шторм вынес бревна - но это не годится. Они вымокшие насквозь.
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_03_05"); //Веревки такой вес не выдержат. Нам бы что-то сухое.
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_04_05"); //Пойдем, пройдемся. По пути подумаем.
+};
+
 
 instance DIA_Rigger_GoSeekPlanksOnCape(C_INFO)
 {
@@ -258,7 +287,7 @@ func void DIA_Rigger_SearchPlanksTooFar_Info()
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_00_05"); //Идем в лес? Ты уверен?
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_01_05"); //Мой топор, конечно, хорош, но эти столетние деревья мы не повалим, если ты об этом подумал.
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_02_05"); //А эти опавшие ветки... Они никуда не годятся. Это же труха! 
-		AI_Output(self, hero, "DIA_RIGGER_PLANKS_FOREST_03_05"); //И черт его знает, кто водится в этом лесу. Давай оставим этот вариант напоследок. А сейчас пройдемся по побережью.
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_03_05"); //И черт его знает, кто водится в этом лесу. Давай оставим этот вариант напоследок. А сейчас пройдемся по побережью.
 		AI_StopProcessInfos(self);
 	}
 	else if (toofarLoc == PLANKS_TOOFAR_BAY)
@@ -266,12 +295,13 @@ func void DIA_Rigger_SearchPlanksTooFar_Info()
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_BOAT_00_05"); //Назад? Ты же не думаешь пустить лодку на доски?
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_BOAT_01_05"); //Дружище, я еще планирую вернуться отсюда!
 		AI_Output(other, self, "DIA_RIGGER_PLANKS_BOAT_02_15"); //Ты что, я и подумать не мог! Просто осматриваюсь.
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_BOAT_03_05"); //Ладно, как знаешь. Я тут подожду.
 		AI_StopProcessInfos(self);
 	}
 	else
 	{
-		AI_Output(self, hero, "DIA_RIGGER_PLANKS_TOO_FAR_00_05"); //Постой! Кажется, мы зашли слишком далеко.
-		AI_Output(self, hero, "DIA_RIGGER_PLANKS_TOO_FAR_01_05"); //Думаю, нужно искать ближе.
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_TOO_FAR_00_05"); //Постой! Кажется, мы зашли слишком далеко.
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_TOO_FAR_01_05"); //Думаю, нужно искать ближе.
 		AI_StopProcessInfos(self);
 	};
 
@@ -326,9 +356,9 @@ func int DIA_Rigger_PlanksAlreadyFound_Condition()
 
 func void DIA_Rigger_PlanksAlreadyFound_Info()
 {	
-	AI_Output(hero, self, "DIA_RIGGER_PLANKS_ALREADY_FOUND_00_15"); //Я нашел, где взять доски.
-	AI_Output(self, hero, "DIA_RIGGER_PLANKS_ALREADY_FOUND_01_05"); //Да? Я уж подумал, что ты сбежал!
-	AI_Output(self, hero, "DIA_RIGGER_PLANKS_ALREADY_FOUND_02_05"); //Ладно, покажи, где они. И потащим к мосту.
+	AI_Output(other, self, "DIA_RIGGER_PLANKS_ALREADY_FOUND_00_15"); //Я нашел, где взять доски.
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_ALREADY_FOUND_01_05"); //Да? Я уж подумал, что ты сбежал!
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_ALREADY_FOUND_02_05"); //Ладно, покажи, где они. И потащим к мосту.
 
 	Info_AddChoice		(DIA_Rigger_PlanksAlreadyFound,"(СЦЕНА) Тут недалеко. Давай заберем их.", DIA_Rigger_PlanksAlreadyFound_GoDeliver);
 };
@@ -336,8 +366,8 @@ func void DIA_Rigger_PlanksAlreadyFound_Info()
 func void DIA_Rigger_PlanksAlreadyFound_GoDeliver()
 {
 	Info_ClearChoices	(DIA_Rigger_PlanksAlreadyFound);
-	AI_Output(hero, self, "DIA_RIGGER_PLANKS_ALREADY_FOUND_03_15"); //Тут недалеко. Давай заберем их.
-	AI_WaitTillEnd(self, hero);
+	AI_Output(other, self, "DIA_RIGGER_PLANKS_ALREADY_FOUND_03_15"); //Тут недалеко. Давай заберем их.
+	AI_WaitTillEnd(self, other);
 	AI_Wait(self, 0.3);
 	AI_StartState(self, ZS_DeliverPlanks, 1, "");
 };
@@ -345,33 +375,13 @@ func void DIA_Rigger_PlanksAlreadyFound_GoDeliver()
 func void ZS_DeliverPlanks()
 {
     PlayVideo("deliver_planks.bik");
+	C_ZSInit();
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self, "repair_bridge");
 	AI_Teleport(self, "BRIDGE_RIGGER");
 	AI_Teleport(hero, "BRIDGE_RIGGER");
+	
 	PlanksDelivered = TRUE;
-};
-
-
-instance DIA_Baron_PlanksDelivered(C_INFO)
-{
-	npc			= NPC_Baron;
-	nr			= 1;
-	condition	= DIA_Baron_PlanksDelivered_Condition;
-	information	= DIA_Baron_PlanksDelivered_Info;
-	permanent	= 0;
-	important 	= 1;
-};  
-
-func int DIA_Baron_PlanksDelivered_Condition()
-{
-	return PlanksDelivered;
-};
-
-func void DIA_Baron_PlanksDelivered_Info()
-{	
-    AI_Output(self, other, "DIA_BARON_PLANKS_DELIVERED_00_10"); //Наконец-то!
-    AI_StopProcessInfos(self);
 };
 
 
@@ -392,9 +402,9 @@ func int DIA_Rigger_PlanksDelivered_Condition()
 
 func void DIA_Rigger_PlanksDelivered_Info()
 {   
-	AI_Output(hero, self, "DIA_RIGGER_PLANKS_DELIVERED_00_15"); //Что дальше? Нужна помощь?
-	AI_Output(self, hero, "DIA_RIGGER_PLANKS_DELIVERED_01_05"); //Мне надо перелезть на другую сторону по скале и закрепить там веревки. Это займет время. 
-	AI_Output(self, hero, "DIA_RIGGER_PLANKS_DELIVERED_02_05"); //Тут вы наврятли чем-то поможете. Расслабьтесь. Полюбуйтесь пейзажем.
+	AI_Output(other, self, "DIA_RIGGER_PLANKS_DELIVERED_00_15"); //Что дальше? Нужна помощь?
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_DELIVERED_01_05"); //Мне надо перелезть на другую сторону по скале и закрепить там веревки. Это займет время. 
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_DELIVERED_02_05"); //Тут вы наврятли чем-то поможете. Расслабьтесь. Полюбуйтесь пейзажем.
     self.aivar[AIV_PARTYMEMBER] = FALSE;
 	AI_StopProcessInfos(self);
 };
