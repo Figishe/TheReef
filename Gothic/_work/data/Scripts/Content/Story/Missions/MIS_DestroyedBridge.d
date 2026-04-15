@@ -1,6 +1,7 @@
 var int PlanksFoundInGrotto;
 var int PlanksFoundInBarn;
 var int PlanksDelivered;
+var int BridgeRepaired;
 
 instance DIA_Baron_ReachDestroyedBridge (C_INFO)
 {
@@ -64,6 +65,7 @@ instance DIA_Rigger_PlanksIdeasWhere (C_INFO)
 	information	= DIA_Rigger_PlanksIdeasWhere_Info;
 	permanent	= 1;
 	important	= 0;
+	description = "Где будем искать доски?";
 };
 
 func int DIA_Rigger_PlanksIdeasWhere_Condition()
@@ -407,4 +409,12 @@ func void DIA_Rigger_PlanksDelivered_Info()
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_DELIVERED_02_05"); //Тут вы наврятли чем-то поможете. Расслабьтесь. Полюбуйтесь пейзажем.
     self.aivar[AIV_PARTYMEMBER] = FALSE;
 	AI_StopProcessInfos(self);
+};
+
+func void TRIGGER_BRIDGE_REPAIED_BY_RIGGER()
+{
+	Wld_SendTrigger ("BRIDGE");
+	BridgeRepaired = TRUE;
+	Npc_ExchangeRoutine(Baron, "bridge_repaired");
+	Npc_ExchangeRoutine(Rigger, "bridge_repaired");
 };

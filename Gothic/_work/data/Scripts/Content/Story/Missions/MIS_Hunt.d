@@ -94,8 +94,8 @@ func void DIA_Baron_MoleratsDead_Info()
 	AI_Output(hero, self, "DIA_BARON_MOLERAT_HOLE_CLEARED_02_15"); //Конечно.
 	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_CLEARED_03_10"); //Тогда за дело. И тащи к мосту. А я пойду, посмотрю, как там твой приятель справляется.
     AI_StopProcessInfos(self);
-	Npc_ExchangeRoutine(self, "wait_bridge_repair");
 	self.aivar[AIV_PARTYMEMBER] = FALSE;
+	TRIGGER_BRIDGE_REPAIED_BY_RIGGER();
 };
 
 

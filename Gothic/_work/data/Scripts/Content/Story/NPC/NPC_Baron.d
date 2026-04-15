@@ -60,8 +60,8 @@ func void Rtn_start_101 ()
 
 func void Rtn_departure_101 ()
 {	
-	TA_GuidePC			(00,00,	23,00,"BAY_03");    
-	TA_GuidePC			(23,00,	24,00,"BAY_03");     
+	TA_GuidePC_Baron			(00,00,	23,00,"BAY_03");    
+	TA_GuidePC_Baron			(23,00,	24,00,"BAY_03");     
 };
 
 func void Rtn_departure_stay_101 ()
@@ -78,8 +78,8 @@ func void Rtn_arrival_101 ()
 
 func void Rtn_to_bridge_101 ()
 {	
-	TA_GuidePC			(00,00,	23,00,"BRIDGE_BARON");    
-	TA_GuidePC			(23,00,	24,00,"BRIDGE_BARON");     
+	TA_GuidePC_Baron			(00,00,	23,00,"BRIDGE_BARON");    
+	TA_GuidePC_Baron			(23,00,	24,00,"BRIDGE_BARON");     
 };
 
 func void Rtn_wait_bridge_repair_101 ()
@@ -90,12 +90,18 @@ func void Rtn_wait_bridge_repair_101 ()
 
 func void Rtn_hunt_101 ()
 {	
-	TA_GuidePC			(00,00,	23,00,"HUNT_MOLERAT_HOLE");    
-	TA_GuidePC			(23,00,	24,00,"HUNT_MOLERAT_HOLE");     
+	TA_GuidePC_Baron			(00,00,	23,00,"HUNT_MOLERAT_HOLE");    
+	TA_GuidePC_Baron			(23,00,	24,00,"HUNT_MOLERAT_HOLE");     
 };
 
 func void Rtn_molerat_hole_101 ()
 {	
-	TA_GuidePC			(00,00,	23,00,"HUNT_MOLERAT_HOLE_INSIDE");    
-	TA_GuidePC			(23,00,	24,00,"HUNT_MOLERAT_HOLE_INSIDE");     
+	TA_GuidePC_Baron			(00,00,	23,00,"HUNT_MOLERAT_HOLE_INSIDE");    
+	TA_GuidePC_Baron			(23,00,	24,00,"HUNT_MOLERAT_HOLE_INSIDE");     
+};
+
+func void Rtn_bridge_repaired_101 ()
+{	
+	TA_Stand			(00,00,	23,00,"BRIDGE_REPAIRED_BARON");    
+	TA_Stand			(23,00,	24,00,"BRIDGE_REPAIRED_BARON");     
 };

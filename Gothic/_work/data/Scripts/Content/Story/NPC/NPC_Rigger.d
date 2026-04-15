@@ -92,3 +92,9 @@ func void Rtn_repair_bridge_102()
 	TA_Stand			(00,00,	23,00,"BRIDGE_RIGGER");    
 	TA_Stand			(23,00,	24,00,"BRIDGE_RIGGER");    
 };
+
+func void Rtn_bridge_repaired_102 ()
+{	
+	TA_Stand			(00,00,	23,00,"BRIDGE_REPAIRED_RIGGER");    
+	TA_Stand			(23,00,	24,00,"BRIDGE_REPAIRED_RIGGER");     
+};
