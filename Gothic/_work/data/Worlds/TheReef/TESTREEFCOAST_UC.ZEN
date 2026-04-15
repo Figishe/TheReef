@@ -3,10 +3,10 @@ ver 1
 zCArchiverGeneric
 ASCII
 saveGame 0
-date 14.4.2026 23:4:10
+date 15.4.2026 20:6:10
 user efimplotnikov
 END
-objects 40       
+objects 45       
 END
 
 [% oCWorld:zCWorld 64513 0]
@@ -31,7 +31,7 @@ END
 			[ai % 0 0]
 			[]
 		[]
-		childs1=int:16
+		childs1=int:17
 		[% zCVobSpot:zCVob 12289 3]
 			pack=int:0
 			presetName=string:
@@ -374,119 +374,200 @@ END
 			startOn=bool:1
 		[]
 		childs17=int:0
+		[% zCMover:zCTrigger:zCVob 39936 27]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:-860.476196 -638.925232 -3527.64453 -427.606842 -527.482239 -3052.33862 
+			trafoOSToWSRot=raw:a3196abf590164bd153ccd3e866c813ced1d7c3f82f3303ed50bcfbe5c4c283ed95266bf
+			trafoOSToWSPos=vec3:-700.982727 -556.478577 -3291.05688
+			vobName=string:BRIDGE
+			visual=string:MIN_LOB_PLANKS_2X3M.3DS
+			showVisual=bool:1
+			visualCamAlign=enum:0
+			cdStatic=bool:0
+			cdDyn=bool:1
+			staticVob=bool:1
+			dynShadow=enum:0
+			[visual zCProgMeshProto 0 28]
+			[]
+			[ai % 0 0]
+			[]
+			triggerTarget=string:
+			flags=raw:07
+			filterFlags=raw:39
+			respondToVobName=string:
+			numCanBeActivated=int:-1
+			retriggerWaitSec=float:0
+			damageThreshold=float:0
+			fireDelaySec=float:0
+			moverBehavior=enum:0
+			touchBlockerDamage=float:0
+			stayOpenTimeSec=float:2
+			moverLocked=bool:0
+			autoLinkEnabled=bool:0
+			numKeyframes=int:2
+			moveSpeed=float:9000000
+			posLerpType=enum:0
+			speedType=enum:0
+			keyframes=raw:e53e2fc4a11e0bc4e9b04dc5c48e27bc187c793f0022b13d178653bee53e2fc4ab2dec41e9b04dc5c48e27bc187c793f0022b13d178653be
+			sfxOpenStart=string:
+			sfxOpenEnd=string:
+			sfxMoving=string:
+			sfxCloseStart=string:
+			sfxCloseEnd=string:
+			sfxLock=string:
+			sfxUnlock=string:
+			sfxUseLocked=string:
+		[]
+		childs18=int:0
 	[]
 	[WayNet % 0 0]
-		[% zCWayNet 0 27]
+		[% zCWayNet 0 29]
 			waynetVersion=int:1
 			numWaypoints=int:0
-			numWays=int:12
-			[wayl0 zCWaypoint 0 28]
+			numWays=int:17
+			[wayl0 zCWaypoint 0 30]
+				wpName=string:BRIDGE_REPAIRED_BARON
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-529.760803 107.795738 -3696.90869
+				direction=vec3:0 0 1
+			[]
+			[wayr0 zCWaypoint 0 31]
+				wpName=string:BRIDGE_RIGGER
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-789 6.25909042 -2991
+				direction=vec3:0 0 1
+			[]
+			[wayl1 zCWaypoint 0 32]
+				wpName=string:BRIDGE_REPAIRED_RIGGER
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-456.689728 123.706512 -3534.05298
+				direction=vec3:-0.761159897 0.203952238 0.615661502
+			[]
+			[wayr1 § 0 31]
+			[]
+			[wayl2 § 0 32]
+			[]
+			[wayr2 § 0 30]
+			[]
+			[wayl3 zCWaypoint 0 33]
 				wpName=string:HUNT_MOLERAT_HOLE
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-2961.75146 -93.1843872 -2980.80396
+				position=vec3:-2961.75146 -63.9841614 -2980.80396
 				direction=vec3:-0.992099345 0.104273811 0.0697565749
 			[]
-			[wayr0 zCWaypoint 0 29]
+			[wayr3 zCWaypoint 0 34]
 				wpName=string:HUNT_MOLERAT_HOLE_INSIDE
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-4386.34863 -93.1843872 -2675.64575
 				direction=vec3:0 0 1
 			[]
-			[wayl1 zCWaypoint 0 30]
+			[wayl4 zCWaypoint 0 35]
 				wpName=string:SEEK_PLANKS_FOREST
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-1651.65076 -72.2432251 -3030.14648
+				position=vec3:-2001.25769 -69.4890976 -3080.09033
 				direction=vec3:0 0 1
 			[]
-			[wayr1 § 0 28]
+			[wayr4 § 0 33]
 			[]
-			[wayl2 zCWaypoint 0 31]
+			[wayl5 zCWaypoint 0 36]
 				wpName=string:SEEK_PLANKS_CAPE
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:270 251.784363 -2003.00012
+				position=vec3:270 251.784348 -2003.00012
 				direction=vec3:0.734203219 0.318165123 0.599761724
 			[]
-			[wayr2 zCWaypoint 0 32]
+			[wayr5 zCWaypoint 0 37]
 				wpName=string:SEEK_PLANKS_CAPE_GROTTO
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1497 283.562469 -2060
 				direction=vec3:-5.96046448e-008 0 -0.999999702
 			[]
-			[wayl3 zCWaypoint 0 33]
+			[wayl6 zCWaypoint 0 38]
 				wpName=string:WP01
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-700 -42.9041443 -2334
+				position=vec3:-700 -42.9041519 -2334
 				direction=vec3:0 0 1
 			[]
-			[wayr3 § 0 31]
+			[wayr6 § 0 36]
 			[]
-			[wayl4 § 0 33]
+			[wayl7 § 0 38]
 			[]
-			[wayr4 zCWaypoint 0 34]
+			[wayr7 zCWaypoint 0 39]
 				wpName=string:SEEK_PLANKS_BARN
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-1277 277.676514 -977
 				direction=vec3:0 0 1
 			[]
-			[wayl5 zCWaypoint 0 35]
-				wpName=string:BRIDGE_RIGGER
-				waterDepth=int:0
-				underWater=bool:0
-				position=vec3:-789 6.25911331 -2991
-				direction=vec3:0 0 1
+			[wayl8 § 0 31]
 			[]
-			[wayr5 § 0 30]
+			[wayr8 § 0 35]
 			[]
-			[wayl6 zCWaypoint 0 36]
+			[wayl9 zCWaypoint 0 40]
 				wpName=string:ARRIVAL_BARON
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:95 -91.6578979 -117
 				direction=vec3:-0.499999702 0.224143863 0.836516261
 			[]
-			[wayr6 zCWaypoint 0 37]
+			[wayr9 zCWaypoint 0 41]
 				wpName=string:ARRIVAL_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:46 -91.6578979 -144
 				direction=vec3:0.258818924 0 0.965925217
 			[]
-			[wayl7 § 0 35]
+			[wayl10 § 0 31]
 			[]
-			[wayr7 zCWaypoint 0 38]
+			[wayr10 zCWaypoint 0 42]
 				wpName=string:BRIDGE_BARON
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-839 -1.17000198 -2835
+				position=vec3:-839 -1.17002487 -2835
 				direction=vec3:0.866025329 0 0.499999911
 			[]
-			[wayl8 § 0 33]
+			[wayl11 § 0 38]
 			[]
-			[wayr8 § 0 38]
+			[wayr11 § 0 42]
 			[]
-			[wayl9 § 0 37]
+			[wayl12 § 0 41]
 			[]
-			[wayr9 zCWaypoint 0 39]
+			[wayr12 zCWaypoint 0 43]
 				wpName=string:SEEK_PLANKS_ARRIVAL_BAY
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-150 -31.7809143 -904
 				direction=vec3:0 0 1
 			[]
-			[wayl10 § 0 36]
+			[wayl13 § 0 40]
 			[]
-			[wayr10 § 0 39]
+			[wayr13 § 0 43]
 			[]
-			[wayl11 § 0 33]
+			[wayl14 § 0 38]
 			[]
-			[wayr11 § 0 39]
+			[wayr14 § 0 43]
+			[]
+			[wayl15 § 0 34]
+			[]
+			[wayr15 zCWaypoint 0 44]
+				wpName=string:WP2432
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-4081.89746 -93.1844177 -2453.37939
+				direction=vec3:0 0 1
+			[]
+			[wayl16 § 0 33]
+			[]
+			[wayr16 § 0 44]
 			[]
 		[]
 	[]
