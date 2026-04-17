@@ -1,3 +1,6 @@
+var int Hunt_Butcher_Active;
+var int Hunt_Butcher_Done;
+
 instance Molerat_Hunt_1 (Mst_Default_Molerat) 
 {
 	Set_Molerat_Visuals();
@@ -71,6 +74,53 @@ func void DIA_Baron_MoleratHoleOutside_Info()
 	Npc_ExchangeRoutine(self, "molerat_hole");
 };
 
+instance Hunt_ButcherProxy (Npc_Default)
+{
+	//-------- primary data --------
+	
+	name =							"Освежеватель";
+	npctype =						npctype_Main;
+	guild =							GIL_NONE;      
+	level =							1000;
+	voice =							7;
+	id =							574;
+	
+	Mdl_SetVisual		(self,"HUMANS.MDS");
+	Mdl_ApplyOverlayMds	(self,"Humans_Tired.mds");
+	Mdl_SetVisualBody (self,"hum_body_Naked0",3,1,"Hum_Head_Pony", 109,  1, VLK_ARMOR_L);
+
+	Mdl_SetModelScale		(self, 0.001, 0.001, 0.001);
+	Mdl_SetModelFatness (self, 0);
+	
+	self.aivar[AIV_IMPORTANT] = TRUE;
+	self.aivar[AIV_INVINCIBLE] = TRUE;
+	
+	fight_tactic	=	FAI_HUMAN_COWARD;                           
+	senses = SENSE_SEE|SENSE_HEAR|SENSE_SMELL;// fьr DIREKTES ansprechen
+	daily_routine = Rtn_start_574;
+};
+
+FUNC VOID Rtn_start_574 ()
+{
+	TA_Stand	(23,00,06,00,"HUNT_MOLERAT_HOLE_INSIDE");
+	TA_Stand	(23,00,06,00,"HUNT_MOLERAT_HOLE_INSIDE");
+};
+
+func void Hunt_SpawnButcherProxy()
+{
+    var C_NPC proxy;
+
+    if (Hunt_Butcher_Done) { return; };
+    
+	molerat = Hlp_GetNpc(Molerat_Hunt_1);
+
+    Wld_InsertNpc(Hunt_ButcherProxy, "HUNT_MOLERAT_HOLE_INSIDE");
+	proxy = Hlp_GetNpc(Hunt_ButcherProxy);
+	AI_GotoNpc(proxy, molerat);
+	Npc_SetTarget(proxy, hero); 
+
+    Hunt_Butcher_Active = TRUE;
+};
 
 instance DIA_Baron_MoleratsDead (C_INFO)
 {
@@ -96,6 +146,52 @@ func void DIA_Baron_MoleratsDead_Info()
     AI_StopProcessInfos(self);
 	self.aivar[AIV_PARTYMEMBER] = FALSE;
 	TRIGGER_BRIDGE_REPAIED_BY_RIGGER();
+	Hunt_SpawnButcherProxy();
+};
+
+instance DIA_Hunt_Butcher (C_INFO)
+{
+    npc         = Hunt_ButcherProxy;
+    nr          = 1;
+    important   = TRUE;
+    condition   = DIA_Hunt_Butcher_Condition;
+    information = DIA_Hunt_Butcher_Info;
+    permanent   = FALSE;
+};
+
+func int DIA_Hunt_Butcher_Condition()
+{
+    var C_NPC proxy;
+
+    if (!Hunt_Butcher_Active) { return FALSE; };
+    if (Hunt_Butcher_Done)   { return FALSE; };
+
+    proxy = Hlp_GetNpc(Hunt_ButcherProxy);
+
+    if (!Hlp_IsValidNpc(proxy)) { return FALSE; };
+
+    return (Npc_GetDistToNpc(hero, proxy) < 2000);
+};
+
+func void DIA_Hunt_Butcher_Info()
+{
+    var C_NPC proxy;
+
+    proxy = Hlp_GetNpc(Hunt_ButcherProxy);
+
+    /// AI_PlayCutscene(hero, "CAM_BUTCHER");
+	Wld_SendTrigger("CAM_BUTCHER");
+    AI_PlayAni(hero, "T_STAND_2_S0");
+
+    AI_Output(hero, hero, "DIA_HERO_HUNT_BUTCHER_00_15"); //Бедная животина, отродясь тут людей не видала.
+    AI_Output(hero, hero, "DIA_HERO_HUNT_BUTCHER_01_15"); //Но мяско, да пожарить! 
+
+    CreateInvItems(hero, ItFoMuttonRaw, 2);
+
+    Hunt_Butcher_Done   = TRUE;
+    Hunt_Butcher_Active = FALSE;
+
+    AI_StopProcessInfos(hero);
 };
 
 
@@ -146,3 +242,4 @@ func void DIA_Baron_Crossbow_Info()
 	AI_Output(hero, self, "DIA_BARON_CROSSBOW_02_15"); //Можешь научить меня стрелять из арбалета?
 	AI_Output(self, hero, "DIA_BARON_CROSSBOW_03_10"); //Тебя? Не пойми неправильно, но ты еще вчера был под стражей. А с такой игрушкой можно наворотить дел.
 };
+
