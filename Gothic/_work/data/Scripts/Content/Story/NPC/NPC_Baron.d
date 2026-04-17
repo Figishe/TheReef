@@ -26,16 +26,18 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	//			body mesh     ,bdytex,skin,head mesh     ,headtex,teethtex,ruestung	
 	Mdl_SetVisualBody (self,"hum_body_Naked0", 0, 1,"Hum_Head_FatBald", 79,  1, EBR_ARMOR_H2);
 
-    fight_tactic	=	FAI_HUMAN_RANGED;
+    fight_tactic	=	FAI_HUMAN_MASTER;
 	
 	self.aivar[AIV_IMPORTANT] = TRUE;
 
 	//-------- talente --------
 		
-	Npc_SetTalentSkill (self, NPC_TALENT_1H,2);			
+	Npc_SetTalentSkill (self, NPC_TALENT_1H,2);
+	Npc_SetTalentSkill	(self, NPC_TALENT_CROSSBOW,1);			
 	
 	//-------- inventory --------
-	EquipItem     (self, Streitschlichter);
+	CreateInvItems(self,	ItAmBolt,	3000);
+	//EquipItem     (self, Streitschlichter);
 	EquipItem     (self, ItRw_Crossbow_04);
 	CreateInvItem (self, ItFoSoup);
 	
