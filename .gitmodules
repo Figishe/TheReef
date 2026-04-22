@@ -1,0 +1,6 @@
+[submodule "Gothic/_work/data/Scripts/Content/Ikarus"]
+	path = Gothic/_work/data/Scripts/Content/Ikarus
+	url = git@github.com:Lehona/Ikarus.git
+[submodule "Gothic/_work/data/Scripts/Content/LeGo"]
+	path = Gothic/_work/data/Scripts/Content/LeGo
+	url = https://github.com/Lehona/LeGo.git

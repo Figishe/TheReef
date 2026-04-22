@@ -1,3 +1,15 @@
+func void INIT_GLOBAL()
+{
+    MEM_InitAll();
+	LeGo_Init(
+        LeGo_HookEngine |
+        LeGo_View |
+        LeGo_FrameFunctions |
+        LeGo_Render |
+        LeGo_Gamestate
+    );
+};
+
 //-------- eigentliche Startup des Spiels --------
 func void INIT_WORLD ()
 {
@@ -38,6 +50,7 @@ func void STARTUP_REEFINTRO ()
 
 func void INIT_REEFINTRO ()	
 {
+	INIT_GLOBAL();
     B_InitMonsterAttitudes ();
 	B_InitGuildAttitudes();
 	B_InitNpcGlobals();
@@ -68,6 +81,7 @@ func void STARTUP_REEFCOAST ()
 
 func void INIT_REEFCOAST ()	
 {
+	INIT_GLOBAL();
     B_InitMonsterAttitudes ();
 	B_InitGuildAttitudes();
 	B_InitNpcGlobals();
