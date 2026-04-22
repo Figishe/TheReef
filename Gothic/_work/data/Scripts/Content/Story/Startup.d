@@ -8,6 +8,7 @@ func void INIT_GLOBAL()
         LeGo_Render |
         LeGo_Gamestate
     );
+	FreezeWorldTime();
 };
 
 //-------- eigentliche Startup des Spiels --------
