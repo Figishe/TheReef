@@ -55,6 +55,12 @@ for mat in materials:
     if "P:" in mat:
         continue
     
+    try:
+        cmds.setAttr(mat + ".specularColor", 0, 0, 0, type="double3")
+        cmds.setAttr(mat + ".reflectivity", 0)
+    except Exception:
+        pass
+    
     key = mat.lower()
     
     for prefix in NORMALIZE:
