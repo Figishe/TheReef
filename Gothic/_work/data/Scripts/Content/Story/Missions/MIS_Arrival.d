@@ -125,6 +125,32 @@ func void DIA_Rigger_ArrivalRigger_Info()
 	
 };
 
+var int Arrival_FirewaransObserved;
+
+func void TRIGGER_FIREWARAN_OBSERVE()
+{	
+	if (Arrival_FirewaransObserved || Npc_GetDistToWP(Baron, "ARRIVAL_FIREWARAN_OBSERVE") > 500)
+	{
+		return;
+	};
+
+	Arrival_FirewaransObserved = TRUE;
+
+	// PrintScreen ("TRIGGER_FIREWARAN_OBSERVE", -1, -1, _STR_FONT_ONSCREEN, 3);
+	Npc_ClearAIQueue(Rigger);
+	Npc_ClearAIQueue(Baron);
+	AI_StandUp(Rigger);
+	AI_StandUp(Baron);
+	AI_Output(Baron, NULL, "DIA_BARON_ARRIVAL_FIREWARANS_00_10"); //Не подходите к ящерицам!
+	AI_Wait(Baron, 1);
+	AI_Wait(Rigger, 2);
+	AI_TurnToNpc(Rigger, Baron);
+	AI_Output(Rigger, NULL, "DIA_BARON_ARRIVAL_FIREWARANS_01_05"); //Черт! Я-то не буду, но они сами подойдут!
+	AI_Wait(Rigger, 8);
+	AI_ContinueRoutine(Baron);
+	AI_ContinueRoutine(Rigger);
+};
+
 func void TRIGGER_DEAD_FISH()
 {
 	AI_Output(hero, NULL, "DIA_RIGGER_ARRIVAL_DEAD_FISH_00_15"); //Дохлые рыбы...

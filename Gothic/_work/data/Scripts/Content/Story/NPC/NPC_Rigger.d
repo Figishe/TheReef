@@ -64,8 +64,8 @@ func void Rtn_arrival_102 ()
 
 func void Rtn_to_bridge_102 ()
 {	
-	TA_GuidePC			(00,00,	23,00,"BRIDGE_RIGGER");    
-	TA_GuidePC			(23,00,	24,00,"BRIDGE_RIGGER");     
+	TA_FollowBaron			(00,00,	23,00,"BRIDGE_RIGGER");    
+	TA_FollowBaron			(23,00,	24,00,"BRIDGE_RIGGER");     
 };
 
 func void Rtn_follow_seek_planks_102 ()

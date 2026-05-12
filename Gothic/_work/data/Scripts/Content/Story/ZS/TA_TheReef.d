@@ -7,3 +7,8 @@ func void TA_GuidePC_Baron(var int start_h, var int start_m, var int stop_h, var
 {
     TA_Min(self, start_h,start_m, stop_h, stop_m, ZS_GuidePC_Baron, waypoint);
 };
+
+func void TA_FollowBaron(var int start_h, var int start_m, var int stop_h, var int stop_m, var string waypoint)	
+{
+    TA_Min(self, start_h,start_m, stop_h, stop_m, ZS_FollowBaron, waypoint);
+};

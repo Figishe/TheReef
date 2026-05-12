@@ -40,10 +40,10 @@ func void B_GuidePC_Baron_AssessPlayer ()
 {
 	PrintDebugNpc		(PD_TA_CHECK,	"B_GuidePC_Baron_AssessPlayer");
 	PrintGlobals		(PD_TA_CHECK);
-	
+
 	if (Npc_GetDistToNpc(self, hero) > PERC_DIST_DIALOG)
 	{
-		if (Npc_GetDistToWP(other, self.wp) < Npc_GetDistToWP(self, self.wp))
+		if (Npc_GetDistToWP(hero, self.wp) < Npc_GetDistToWP(self, self.wp))
 		{
 			PrintDebugNpc	(PD_TA_CHECK,	"...guided one advanced further, no wait!");
 			return;
@@ -57,6 +57,33 @@ func void B_GuidePC_Baron_AssessPlayer ()
 	else if (Npc_CanSeeNpc(self, hero))
 	{
 		B_AssessSC();
+	};
+};
+
+func void B_GuidePC_Baron_AssessEnemy()
+{
+	PrintDebugNpc			(PD_ZS_FRAME, "B_GuidePC_Baron_AssessEnemy" );
+	PrintGlobals			(PD_ZS_CHECK);
+	if (Npc_CanSeeNpcFreeLOS( self, other))
+	{
+		if (other.guild == GIL_WARAN)
+		{
+			PrintDebugNpc		(PD_ZS_CHECK,	"... 'enemy' ist Monster/Orc!" );
+	
+			if	(Npc_GetDistToNpc(self, other) < 2000)
+			&&	C_NpcIsDangerousMonster(self,other)
+			{
+				B_FullStop		(self);
+				AI_StartState	(self, ZS_AssessMonster, 0, "");
+				return;
+			};
+		}
+		else
+		{
+			B_AssessEnemy(); // default bhv
+			return; 
+		};
+
 	};
 };
 
@@ -84,7 +111,7 @@ func void ZS_GuidePC_Baron ()
 	PrintDebugNpc		(PD_TA_FRAME,	"ZS_GuidePC_Baron");
 	
 	//  Wahrnehmungen aktiv 
-	Npc_PercEnable  	(self, 	PERC_ASSESSENEMY		,	B_AssessEnemy				);
+	Npc_PercEnable  	(self, 	PERC_ASSESSENEMY		,	B_GuidePC_Baron_AssessEnemy			);
 	Npc_PercEnable  	(self, 	PERC_ASSESSPLAYER		,	B_GuidePC_Baron_AssessPlayer		);
 	Npc_SetPercTime		(self,	1);
 	self.senses_range	 = HAI_DIST_ASSESS_MONSTER;
