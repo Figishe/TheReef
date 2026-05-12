@@ -124,3 +124,18 @@ func void DIA_Rigger_ArrivalRigger_Info()
 	AI_ContinueRoutine(Baron);
 	
 };
+
+func void TRIGGER_DEAD_FISH()
+{
+	AI_Output(hero, NULL, "DIA_RIGGER_ARRIVAL_DEAD_FISH_00_15"); //Дохлые рыбы...
+
+	if (Npc_GetDistToNpc(Rigger, hero) < 1500)
+	{
+		Npc_ClearAIQueue(Rigger);
+		AI_StandUp(Rigger);
+		AI_TurnToNpc(Rigger, hero);
+		AI_Wait(Rigger, 1);
+		AI_Output(Rigger, NULL, "DIA_RIGGER_ARRIVAL_DEAD_FISH_01_05"); //Даже не верится. Вот это волна тут была!
+		AI_ContinueRoutine(Rigger);
+	};
+};
