@@ -8,6 +8,7 @@ func void INIT_GLOBAL()
         LeGo_Render |
         LeGo_Gamestate
     );
+	LogOnscreenEnabled = TRUE;  // Disable on release
 	FreezeWorldTime();
 };
 
@@ -79,9 +80,9 @@ func void STARTUP_REEFCOAST ()
 	Wld_InsertNpc(NPC_Baron,"ARRIVAL_BARON");
 	Wld_InsertNpc(NPC_Rigger,"ARRIVAL_RIGGER");
 
-	Wld_InsertNpc(Firewaran, "ARRIVAL_BEACH_04");
-	Wld_InsertNpc(Firewaran, "ARRIVAL_BEACH_04");
-	Wld_InsertNpc(Firewaran, "ARRIVAL_BEACH_04");
+	Wld_InsertNpc(Firewaran, "ARRIVAL_BEACH_05");
+	Wld_InsertNpc(Firewaran, "ARRIVAL_BEACH_05");
+	Wld_InsertNpc(Firewaran, "ARRIVAL_BEACH_05");
 
 	Wld_InsertNpc(BlackGobboMace, "ARRIVAL_PATH_02");
 	Wld_InsertNpc(BlackGobboMace, "ARRIVAL_PATH_02");
