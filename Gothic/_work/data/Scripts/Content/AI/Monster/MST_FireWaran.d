@@ -40,11 +40,11 @@ PROTOTYPE Mst_Default_FireWaran(C_Npc)
 
 	aivar[AIV_MM_Behaviour]		= PASSIVE;
 	
-	aivar[AIV_MM_PercRange]		= 1200;
-	aivar[AIV_MM_DrohRange]		= 1000;
-	aivar[AIV_MM_AttackRange]	= 700;
-	aivar[AIV_MM_DrohTime]		= 5;
-	aivar[AIV_MM_FollowTime]	= 10;
+	aivar[AIV_MM_PercRange]		= 1500;
+	aivar[AIV_MM_DrohRange]		= 1500;
+	aivar[AIV_MM_AttackRange]	= 1000;
+	aivar[AIV_MM_DrohTime]		= 1;
+	aivar[AIV_MM_FollowTime]	= 20;
 	aivar[AIV_MM_FollowInWater] = FALSE;
 //---------------------------------------------------
 	start_aistate				= ZS_MM_AllScheduler;
