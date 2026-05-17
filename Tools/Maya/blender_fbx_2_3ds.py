@@ -58,6 +58,7 @@ out_p = Path(OUT_3DS)
 parts_upper = [p.upper() for p in out_p.parts]
 
 if 'MESHES' in parts_upper:
+    print(f"Gothic folder detected, attempting to remove old compiled mesh")
     meshes_index = parts_upper.index('MESHES')
     meshes_dir = Path(*out_p.parts[:meshes_index+1])
     
@@ -70,6 +71,8 @@ if 'MESHES' in parts_upper:
                 print(f"Removed spacer mesh: {spacer_3ds}")
             except Exception as e:
                 raise RuntimeError(f"Failed to remove spacer mesh: {e}")
+        else:
+            print(f"Level ZEN compiled mesh {spacer_3ds} not found, skip deletion")
     else:
         compiled_mrm = meshes_dir / "_compiled" / f"{out_p.stem.upper()}.MRM"
         if compiled_mrm.is_file():
@@ -79,5 +82,9 @@ if 'MESHES' in parts_upper:
                 print(f"Removed compiled mesh: {compiled_mrm}")
             except Exception as e:
                 raise RuntimeError(f"Failed to remove compiled mesh: {e}")
+        else:
+            print(f"MRM compiled mesh {compiled_mrm} not found, skip deletion")
+else:
+    print(f"Not a gothic folder, skip searching for compiled meshes")
 
 print(f"Done: {OUT_3DS}")
