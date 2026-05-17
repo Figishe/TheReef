@@ -12,8 +12,8 @@ PROTOTYPE Mst_Default_FireWaran(C_Npc)
 	attribute	[ATR_STRENGTH]		=	80;
 	attribute	[ATR_DEXTERITY]		=	80;
 	
-	attribute	[ATR_HITPOINTS_MAX]	=	165;
-	attribute	[ATR_HITPOINTS]		=	165;
+	attribute	[ATR_HITPOINTS_MAX]	=	250;
+	attribute	[ATR_HITPOINTS]		=	250;
 
 	attribute	[ATR_MANA_MAX] 		=	0;
 	attribute	[ATR_MANA] 			=	0;
