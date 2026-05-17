@@ -157,14 +157,15 @@ func void TRIGGER_FIREWARAN_OBSERVE()
 
 func void TRIGGER_DEAD_FISH()
 {
+	Wld_SendTrigger("CAM_DEAD_FISH");
+	AI_Wait(hero, 1);
 	AI_Output(hero, NULL, "DIA_RIGGER_ARRIVAL_DEAD_FISH_00_15"); //Дохлые рыбы...
 
 	if (Npc_GetDistToNpc(Rigger, hero) < 1500)
 	{
 		Npc_ClearAIQueue(Rigger);
-		AI_StandUp(Rigger);
-		AI_TurnToNpc(Rigger, hero);
-		AI_Wait(Rigger, 1);
+		AI_GotoWP(Rigger, "ARRIVAL_RIGGER_OBSERVE_DEAD_FISH");
+		AI_WaitTillEnd(Rigger, Hero);
 		AI_Output(Rigger, NULL, "DIA_RIGGER_ARRIVAL_DEAD_FISH_01_05"); //Даже не верится. Вот это волна тут была!
 		AI_ContinueRoutine(Rigger);
 	};

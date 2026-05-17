@@ -3,7 +3,7 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	//-------- primary data --------
 	name			= "Барон";
 	Npctype			= NPCTYPE_FRIEND;
-	guild			= GIL_NONE;
+	guild			= GIL_EBR;
 	level			= 999;
 	voice			= 10;
 	id			    = 101;
@@ -38,7 +38,7 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	
 	//-------- inventory --------
 	CreateInvItems(self,	ItAmBolt,	3000);
-	//EquipItem     (self, Streitschlichter);
+	EquipItem     (self, Streitschlichter);
 	EquipItem     (self, ItRw_Crossbow_04);
 	CreateInvItem (self, ItFoSoup);
 	

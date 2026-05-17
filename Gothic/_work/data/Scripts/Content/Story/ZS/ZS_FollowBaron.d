@@ -29,7 +29,7 @@ func int ZS_FollowBaron_Loop()
 	PrintGlobals		(PD_MST_DETAIL);
 
 	//-------- SC-Meister folgen ! --------
-	if (Npc_GetDistToNpc(self,Baron) > HAI_DIST_FOLLOWPC)
+	if (Npc_GetDistToNpc(self,Baron) > 300)
 	{
 		if	!C_BodyStateContains(self, BS_SWIM)
 		{	
@@ -42,7 +42,7 @@ func int ZS_FollowBaron_Loop()
 		B_SmartTurnToNpc(self,	Baron);
 	};
 	
-	AI_Wait				(self,	1);
+	AI_Wait				(self,	0.1);
 	return				LOOP_CONTINUE;
 };
 

@@ -114,7 +114,7 @@ func void ZS_GuidePC_Baron ()
 	Npc_PercEnable  	(self, 	PERC_ASSESSENEMY		,	B_GuidePC_Baron_AssessEnemy			);
 	Npc_PercEnable  	(self, 	PERC_ASSESSPLAYER		,	B_GuidePC_Baron_AssessPlayer		);
 	Npc_SetPercTime		(self,	1);
-	self.senses_range	 = HAI_DIST_ASSESS_MONSTER;
+	self.senses_range	 = 3000;
 	self.senses			 = SENSE_SMELL|SENSE_SEE|SENSE_HEAR;
 	
 	// Wahrnehmungen passiv
