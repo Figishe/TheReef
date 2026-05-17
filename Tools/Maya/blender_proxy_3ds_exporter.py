@@ -1,6 +1,7 @@
 import maya.OpenMaya as om
 import maya.OpenMayaMPx as ompx
 import maya.cmds as cmds
+import maya.mel as mel
 import subprocess
 import os
 import tempfile
@@ -33,10 +34,17 @@ class Blender3dsTranslator(ompx.MPxFileTranslator):
         is_selection = (accessMode == ompx.MPxFileTranslator.kExportActiveAccessMode)
 
         try:
+            mel.eval("FBXPushSettings;")
+            
+            mel.eval('FBXProperty "Export|IncludeGrp|Animation" -v 0;')
+            mel.eval('FBXProperty "Export|IncludeGrp|CameraGrp|Camera" -v 0;')
+            mel.eval('FBXProperty "Export|IncludeGrp|LightGrp|Light" -v 0;')
+
             cmds.file(temp_fbx, force=True, options="v=0;", typ="FBX export", pr=True, 
                       es=is_selection, ea=not is_selection)
 
             blender_exe = r"C:\Program Files (x86)\Steam\steamapps\common\Blender\blender.exe"  
+            
             plugin_path = cmds.pluginInfo("blender_proxy_3ds_exporter", query=True, path=True)
             plugin_dir = os.path.dirname(plugin_path)
             blender_script = os.path.join(plugin_dir, "blender_fbx_2_3ds.py")
@@ -51,11 +59,12 @@ class Blender3dsTranslator(ompx.MPxFileTranslator):
             ]
             
             om.MGlobal.displayInfo(f"Launching Blender to convert {output_path}...")
+            
             result = subprocess.run(command, check=True, capture_output=True, text=True)
-
+            
             if result.stdout:
                 for line in result.stdout.splitlines():
-                    if line.strip():
+                    if line.strip():  
                         om.MGlobal.displayInfo(f"[Blender] {line.strip()}")
             
             if result.stderr:
@@ -64,16 +73,28 @@ class Blender3dsTranslator(ompx.MPxFileTranslator):
                         om.MGlobal.displayWarning(f"[Blender] {line.strip()}")
 
             if not os.path.exists(output_path):
-                error_msg = f"Blender script failed to create the file.\nBlender Output:\n{result.stdout}\n{result.stderr}"
+                error_msg = f"Blender script failed to create the file.\nCheck Script Editor for Blender logs."
                 raise RuntimeError(error_msg)
 
-            om.MGlobal.displayInfo("Completed")
+            om.MGlobal.displayInfo(f"Successfully exported: {output_path}")
 
+        except subprocess.CalledProcessError as e:
+            om.MGlobal.displayError("Blender process crashed!")
+            if e.stdout:
+                for line in e.stdout.splitlines():
+                    if line.strip(): om.MGlobal.displayInfo(f"[Blender] {line.strip()}")
+            if e.stderr:
+                for line in e.stderr.splitlines():
+                    if line.strip(): om.MGlobal.displayError(f"[Blender ERROR] {line.strip()}")
+            raise RuntimeError("Blender process failed. Check Script Editor.")
+            
         except Exception as e:
             om.MGlobal.displayError(f"3DS export error: {str(e)}")
             raise
             
         finally:
+            mel.eval("FBXPopSettings;")
+            
             if os.path.exists(temp_fbx):
                 try:
                     os.remove(temp_fbx)
