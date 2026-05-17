@@ -6,13 +6,13 @@ INSTANCE PC_Hero(NPC_DEFAULT)
 	name 			= "ß";
 	Npctype			= NPCTYPE_MAIN;
 	guild			= GIL_NONE;
-	level			= 0;
+	level			= 5;
 	voice			= 15;
 	id				= 0;
 	
 	//------------------------------
-	exp				= 0;
-	exp_next		= 500;
+	exp				= 2000;
+	exp_next		= 5000;
 	lp				= 0;
 	//------------------------------
 	
@@ -29,6 +29,9 @@ INSTANCE PC_Hero(NPC_DEFAULT)
 	Mdl_SetVisual		(self,"HUMANS.MDS");
 	//						Body-Mesh			Body-Tex	Skin-Color	Head-MMS    		Head-Tex	Teeth-Tex 	Armor-Tex
 	Mdl_SetVisualBody (self,"hum_body_Naked0",	4,			1,			"Hum_Head_Pony",	9, 			0,			-1);
+	
+	Npc_SetTalentValue(self, NPC_TALENT_PICKLOCK, -1);
+	CreateInvItem (self, ItKeLockpick);
 };
 
 
