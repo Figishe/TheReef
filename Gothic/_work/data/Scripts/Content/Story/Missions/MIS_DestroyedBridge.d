@@ -1,7 +1,30 @@
 var int PlanksFoundInGrotto;
 var int PlanksFoundInBarn;
 var int PlanksDelivered;
+var int BridgeSeen;
 var int BridgeRepaired;
+
+func void TRIGGER_DESTROYED_BRIDGE_APPROACH()
+{
+	if (BridgeSeen)
+	{
+		return;
+	};
+
+	LogOnscreen("TRIGGER_DESTROYED_BRIDGE_APPROACH");
+
+	if Npc_GetDistToWP(Baron, "DESTROYED_BRIDGE_APPROACH") > 800
+	{
+		return;
+	};
+
+	BridgeSeen = TRUE;
+
+	Npc_ClearAIQueue(Baron);
+	AI_StandUp(Baron);
+	AI_Output(Baron, NULL, "DIA_BARON_BRIDGE_APPROACH_00_10"); //Вижу впереди мост! К нему!
+	AI_ContinueRoutine(Baron);
+};
 
 instance DIA_Baron_ReachDestroyedBridge (C_INFO)
 {
