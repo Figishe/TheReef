@@ -89,9 +89,41 @@ func void STARTUP_REEFCOAST ()
 	Wld_InsertNpc(BlackGobboMace, "ARRIVAL_PATH_02");
 	Wld_InsertNpc(BlackGobboMace, "ARRIVAL_PATH_02");
 
-	Wld_InsertNpc(Lurker, "ARRIVAL_PATH_07");
-	Wld_InsertNpc(Lurker, "ARRIVAL_PATH_07");
+	Wld_InsertNpc(Bloodfly, "ARRIVAL_PATH_07");
+	Wld_InsertNpc(Bloodfly, "ARRIVAL_PATH_07");
+	Wld_InsertNpc(Bloodfly, "ARRIVAL_PATH_07");
+
+	Wld_InsertNpc(Bloodfly, "CAPE_PATH_07");
+	Wld_InsertNpc(Bloodfly, "CAPE_PATH_07");
+	Wld_InsertNpc(Bloodfly, "CAPE_PATH_07");
+
+	Wld_InsertNpc(Wolf, "CAPE_PATH_14");
+	Wld_InsertNpc(Wolf, "CAPE_PATH_14");
 	
+	Wld_InsertNpc(Waran, "ARRIVAL_PATH_17");
+	Wld_InsertNpc(Waran, "ARRIVAL_PATH_17");
+
+	Wld_InsertNpc(BlackGobboMace, "BRIDGE_01");
+	Wld_InsertNpc(BlackGobboMace, "BRIDGE_01");
+	Wld_InsertNpc(BlackGobboMace, "BRIDGE_01");
+	Wld_InsertNpc(BlackGobboMace, "BRIDGE_01");
+
+	Wld_InsertNpc(GreenGobboSword, "CAPE_PATH_27");
+	Wld_InsertNpc(GreenGobboClub, "CAPE_PATH_27");
+	Wld_InsertNpc(GreenGobboClub, "CAPE_PATH_27");
+	Wld_InsertNpc(GreenGobboClub, "CAPE_PATH_27");
+	Wld_InsertNpc(GreenGobboClub, "CAPE_PATH_27");
+
+	Wld_InsertNpc(Waran, "CAPE_PATH_32");
+	Wld_InsertNpc(Waran, "CAPE_PATH_32");
+	Wld_InsertNpc(Waran, "CAPE_PATH_32");
+
+	Wld_InsertNpc(Bloodfly, "CAPE_PATH_42");
+	Wld_InsertNpc(Bloodfly, "CAPE_PATH_42");
+	Wld_InsertNpc(Bloodfly, "CAPE_PATH_42");
+
+	Wld_InsertNpc(Minecrawler, "CAPE_GROTTO_05");
+
 };
 
 func void INIT_REEFCOAST ()	
