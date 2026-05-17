@@ -148,8 +148,8 @@ func void TRIGGER_FIREWARAN_OBSERVE()
 	AI_StandUp(Rigger);
 	AI_StandUp(Baron);
 	AI_Output(Baron, NULL, "DIA_BARON_ARRIVAL_FIREWARANS_00_10"); //Не подходите к ящерицам!
-	AI_WaitTillEnd(Rigger, Baron);
 	AI_TurnToNpc(Rigger, Baron);
+	AI_WaitTillEnd(Rigger, Baron);
 	AI_Output(Rigger, NULL, "DIA_BARON_ARRIVAL_FIREWARANS_01_05"); //Черт! Я-то не буду, но они сами подойдут!
 	AI_ContinueRoutine(Baron);
 	AI_ContinueRoutine(Rigger);
@@ -167,6 +167,20 @@ func void TRIGGER_DEAD_FISH()
 		AI_GotoWP(Rigger, "ARRIVAL_RIGGER_OBSERVE_DEAD_FISH");
 		AI_WaitTillEnd(Rigger, Hero);
 		AI_Output(Rigger, NULL, "DIA_RIGGER_ARRIVAL_DEAD_FISH_01_05"); //Даже не верится. Вот это волна тут была!
+		AI_ContinueRoutine(Rigger);
+	};
+};
+
+func void TRIGGER_DEAD_SHARK_OBSERVE()
+{
+	Wld_SendTrigger("CAM_DEAD_SHARK");
+	AI_Output(hero, NULL, "DIA_RIGGER_ARRIVAL_DEAD_SHARK_00_15"); //Ого! Вот это гадина морская!
+
+	if (Npc_GetDistToNpc(Rigger, hero) < 1500)
+	{
+		Npc_ClearAIQueue(Rigger);
+		AI_WaitTillEnd(Rigger, Hero);
+		AI_Output(Rigger, NULL, "DIA_RIGGER_ARRIVAL_DEAD_SHARK_01_05"); //Акула?
 		AI_ContinueRoutine(Rigger);
 	};
 };
