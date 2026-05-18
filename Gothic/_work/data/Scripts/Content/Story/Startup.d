@@ -69,7 +69,7 @@ func void STARTUP_REEFCOAST ()
 	Dist_ReactGoSeekPlanksInBarn = 1200;
 	Dist_ReactGoSeekPlanksInForest = 1200;
 	Dist_ReactGoSeekPlanksInArrivalBay = 1200;
-	Dist_ReactGoSeekPlanksFarAway = 23000;
+	Dist_ReactGoSeekPlanksFarAway = 22000;
 	Dist_RiggerFarEnoughFromBaronForPrivate = 10000;
 	Dist_WaypointClose = 300;
 	Dist_WaypointMid = 600;

@@ -68,10 +68,22 @@ func void Rtn_to_bridge_102 ()
 	TA_FollowBaron			(23,00,	24,00,"BRIDGE_RIGGER");     
 };
 
-func void Rtn_follow_seek_planks_102 ()
+func void Rtn_follow_seek_planks_BRIDGE_RIGGER_102 ()
 {	
 	TA_FollowPC_SearchPlanks	(00,00,	23,00,"BRIDGE_RIGGER");    
 	TA_FollowPC_SearchPlanks	(23,00,	24,00,"BRIDGE_RIGGER");     
+};
+
+func void Rtn_follow_seek_planks_SEEK_PLANKS_CAPE_102 ()
+{	
+	TA_FollowPC_SearchPlanks	(00,00,	23,00,"SEEK_PLANKS_CAPE");    
+	TA_FollowPC_SearchPlanks	(23,00,	24,00,"SEEK_PLANKS_CAPE");     
+};
+
+func void Rtn_follow_seek_planks_SEEK_PLANKS_OBSERVE_BARN_102 ()
+{	
+	TA_FollowPC_SearchPlanks	(00,00,	23,00,"SEEK_PLANKS_OBSERVE_BARN");    
+	TA_FollowPC_SearchPlanks	(23,00,	24,00,"SEEK_PLANKS_OBSERVE_BARN");     
 };
 
 func void Rtn_wait_cape_grotto_entrance_102()

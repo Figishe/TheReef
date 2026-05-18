@@ -74,7 +74,7 @@ func void DIA_Rigger_ReachDestroyedBridge_Info()
     AI_Output(Baron, hero, "DIA_RIGGER_BRIDGE_IDEA_02_10"); //Так найдите их! Сходите назад по дороге, может там что есть. Но не задерживайтесь!
     AI_StopProcessInfos(self);
     AI_StopProcessInfos(Baron);
-    Npc_ExchangeRoutine(Rigger, "follow_seek_planks");
+    Npc_ExchangeRoutine(Rigger, "follow_seek_planks_BRIDGE_RIGGER");
     Npc_ExchangeRoutine(Baron, "wait_bridge_repair");
 	Baron.aivar[AIV_PARTYMEMBER] = FALSE;
 	Rigger.aivar[AIV_PARTYMEMBER] = TRUE;
@@ -97,6 +97,7 @@ func int DIA_Rigger_PlanksIdeasWhere_Condition()
 	if !Npc_KnowsInfo(hero, DIA_Rigger_ReachDestroyedBridge) { return FALSE; };
 	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksOnCape) { return FALSE; };
 	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInCapeGrotto) { return FALSE; };
+	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksObserveBarn) { return FALSE; };
 	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInBarn) { return FALSE; };
 	return TRUE;
 };
@@ -110,6 +111,28 @@ func void DIA_Rigger_PlanksIdeasWhere_Info()
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_04_05"); //Пойдем, пройдемся. По пути подумаем.
 };
 
+instance DIA_Rigger_GoSeekPlanksObserveBarn(C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 1;
+	condition	= DIA_Rigger_GoSeekPlanksObserveBarn_Condition;
+	information	= DIA_Rigger_GoSeekPlanksObserveBarn_Info;
+	permanent	= 0;
+	important 	= 1;
+};                       
+
+func int DIA_Rigger_GoSeekPlanksObserveBarn_Condition()
+{
+	return ((Npc_GetDistToWP(self, "SEEK_PLANKS_OBSERVE_BARN") < Dist_ReactGoSeekPlanksInBarn) && Npc_KnowsInfo(hero, DIA_Rigger_ReachDestroyedBridge));
+};
+
+func void DIA_Rigger_GoSeekPlanksObserveBarn_Info()
+{	
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_OBSERVE_BARN_00_05"); //Там какая-то хижина, левее от дороги! Давай осмотрим ее.
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_OBSERVE_BARN_01_05"); //Никто уже не обидится, если мы украдем там доску-другую.
+	Npc_ExchangeRoutine(self, "follow_seek_planks_SEEK_PLANKS_OBSERVE_BARN");
+    AI_StopProcessInfos(self);
+};
 
 instance DIA_Rigger_GoSeekPlanksOnCape(C_INFO)
 {
@@ -131,6 +154,7 @@ func void DIA_Rigger_GoSeekPlanksOnCape_Info()
     AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_00_05"); //Идем на мыс? Хорошая идея.
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_01_05"); //Там есть сквозной грот. Я слышал байки о том, как там укрывался один пират.
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_02_05"); //Может, он оставил и нам подарок?
+	Npc_ExchangeRoutine(self, "follow_seek_planks_SEEK_PLANKS_CAPE");
     AI_StopProcessInfos(self);
 };
 

@@ -25,6 +25,21 @@ func int ZS_FollowPC_SearchPlanks_Loop()
 	PrintDebugNpc		(PD_TA_LOOP,	"ZS_FollowPC_SearchPlanks_Loop");
 	PrintGlobals		(PD_MST_DETAIL);
 
+	// Snap to WPs while following to simplify NPC search when unloaded
+	var int wpSnapDist; wpSnapDist = 2000;
+	if Npc_GetDistToWP(self, "SEEK_PLANKS_CAPE") < wpSnapDist
+	{
+		Npc_ExchangeRoutine(self, "seek_planks_SEEK_PLANKS_CAPE");
+	}
+	else if Npc_GetDistToWP(self, "BRIDGE_RIGGER") < wpSnapDist
+	{
+		Npc_ExchangeRoutine(self, "seek_planks_BRIDGE_RIGGER");
+	}
+	else if Npc_GetDistToWP(self, "SEEK_PLANKS_OBSERVE_BARN") < wpSnapDist
+	{
+		Npc_ExchangeRoutine(self, "seek_planks_SEEK_PLANKS_OBSERVE_BARN");
+	};
+
 	if (C_Rigger_SearchPlanksTooFar(-300))
 	{
 		PrintDebugNpc		(PD_TA_LOOP,	"C_Rigger_SearchPlanksTooFar");
