@@ -91,6 +91,12 @@ func void Rtn_wait_bridge_repair_101 ()
 	TA_Stand			(23,00,	24,00,"BRIDGE_BARON");     
 };
 
+func void Rtn_planks_delivered_101 ()
+{	
+	TA_Stand			(00,00,	23,00,"BRIDGE_BARON_PLANKS_DELIVERED");    
+	TA_Stand			(23,00,	24,00,"BRIDGE_BARON_PLANKS_DELIVERED");     
+};
+
 func void Rtn_hunt_101 ()
 {	
 	TA_GuidePC_Baron			(00,00,	23,00,"HUNT_MOLERAT_HOLE");    

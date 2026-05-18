@@ -54,7 +54,7 @@ func int ZS_FollowPC_SearchPlanks_Loop()
 	};
 
 	//-------- SC-Meister folgen ! --------
-	if (Npc_GetDistToNpc(self,hero) > HAI_DIST_FOLLOWPC)
+	if (Npc_GetDistToNpc(self,hero) > 300)
 	{
 		if	!C_BodyStateContains(self, BS_SWIM)
 		{	

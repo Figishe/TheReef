@@ -128,6 +128,7 @@ func int DIA_Rigger_GoSeekPlanksObserveBarn_Condition()
 
 func void DIA_Rigger_GoSeekPlanksObserveBarn_Info()
 {	
+	AI_GotoNpc(self, other);
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_OBSERVE_BARN_00_05"); //Там какая-то хижина, левее от дороги! Давай осмотрим ее.
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_OBSERVE_BARN_01_05"); //Никто уже не обидится, если мы украдем там доску-другую.
 	Npc_ExchangeRoutine(self, "follow_seek_planks_SEEK_PLANKS_OBSERVE_BARN");
@@ -151,6 +152,7 @@ func int DIA_Rigger_GoSeekPlanksOnCape_Condition()
 
 func void DIA_Rigger_GoSeekPlanksOnCape_Info()
 {	
+	AI_GotoNpc(self, other);
     AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_00_05"); //Идем на мыс? Хорошая идея.
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_01_05"); //Там есть сквозной грот. Я слышал байки о том, как там укрывался один пират.
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_02_05"); //Может, он оставил и нам подарок?
@@ -175,6 +177,7 @@ func int DIA_Rigger_GoSeekPlanksInCapeGrotto_Condition()
 
 func void DIA_Rigger_GoSeekPlanksInCapeGrotto_Info()
 {	
+	AI_GotoNpc(self, other);
 	AI_Output(self, hero, "DIA_RIGGER_CAPE_GROTTO_ENTER_00_05"); //Береги голову! А то, знаешь, камень сверху отвалится и убьет.
 	AI_Output(self, hero, "DIA_RIGGER_CAPE_GROTTO_ENTER_01_05"); //Не люблю я эти пещеры. Не дышится мне в них. То ли дело в шторм, да на мачте привязанным!
 	AI_Output(self, hero, "DIA_RIGGER_CAPE_GROTTO_ENTER_02_05"); //Я тут, пожалуй, подожду. Ты глянь, есть там чего или нет.
@@ -186,7 +189,11 @@ func void DIA_Rigger_GoSeekPlanksInCapeGrotto_Info()
 func void TRIGGER_GROTTO_PLANKS_FOUND()
 {
 	PlanksFoundInGrotto = TRUE;
-	AI_Output(hero, NULL, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_00_15"); //Обломки судна. На доски сгодится.
+	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksOnCape) {
+		AI_Output(hero, self, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_00_15"); //А тут и правда логово пирата! И есть доски.
+	} else {
+		AI_Output(hero, self, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_01_15"); //Тут есть доски. Интересно, чье это логово?	
+	};
 };
 
 instance DIA_Rigger_PlanksFoundInGrotto(C_INFO)
@@ -206,8 +213,16 @@ func int DIA_Rigger_PlanksFoundInGrotto_Condition()
 
 func void DIA_Rigger_PlanksFoundInGrotto_Info()
 {	
-	AI_Output(self, hero, "DIA_RIGGER_PLANKS_IN_GROTTO_00_05"); //Ну как?
-	AI_Output(hero, self, "DIA_RIGGER_PLANKS_IN_GROTTO_01_15"); //Там есть обломки судна с другой стороны. 
+	var C_ITEM armor;
+	armor = Npc_GetEquippedArmor(hero);
+
+	if Hlp_IsItem(armor, STT_ARMOR_M) {
+		AI_Output(self, hero, "DIA_RIGGER_GROTTO_ARMOR_FOUND_00_05"); //Вот это доспех! Байки про пиратов оказались правдой?
+	} else {
+		AI_Output(self, hero, "DIA_RIGGER_PLANKS_IN_GROTTO_00_05"); //Ну как?
+	};
+
+	AI_Output(hero, self, "DIA_RIGGER_PLANKS_IN_GROTTO_01_15"); //Там и правда скрывался пират. Остались ящики, бочки.
 	AI_Output(self, hero, "DIA_RIGGER_PLANKS_IN_GROTTO_02_05"); //Пойдет на доски. Готов тащить?
 	Info_AddChoice		(DIA_Rigger_PlanksFoundInGrotto,"(СЦЕНА) Готов! Потащили.", DIA_Rigger_PlanksFoundInGrotto_GoDeliver);
 };
@@ -240,6 +255,7 @@ func int DIA_Rigger_GoSeekPlanksInBarn_Condition()
 func void DIA_Rigger_GoSeekPlanksInBarn_Info()
 {	
 	Npc_ExchangeRoutine(self, "wait_near_barn");
+	AI_GotoNpc(self, other);
     AI_Output(self, other, "DIA_RIGGER_PLANKS_BARN_00_05"); //Тут источник! Без пресной воды не останемся. И наконец-то я смою эту чертову соль с лица!
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_BARN_01_05"); //Загляни в сарай, есть там что?
     AI_StopProcessInfos(self);
@@ -426,13 +442,47 @@ func void ZS_DeliverPlanks()
     PlayVideo("deliver_planks.bik");
 	C_ZSInit();
 	AI_StopProcessInfos(self);
-	Npc_ExchangeRoutine(self, "repair_bridge");
-	AI_Teleport(self, "BRIDGE_RIGGER");
+	Npc_ExchangeRoutine(Rigger, "repair_bridge");
+	Npc_ExchangeRoutine(Baron, "planks_delivered");
+	AI_Teleport(Rigger, "BRIDGE_RIGGER");
+	AI_Teleport(Baron, "BRIDGE_BARON_PLANKS_DELIVERED");
+	AI_TurnToNpc(Baron, hero);
 	AI_Teleport(hero, "BRIDGE_RIGGER");
 	
 	PlanksDelivered = TRUE;
 };
 
+instance DIA_Baron_PlanksFoundButNotDelivered (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 1;
+	condition	= DIA_Baron_PlanksFoundButNotDelivered_Condition;
+	information	= DIA_Baron_PlanksFoundButNotDelivered_Info;
+	permanent	= 0;
+	important	= 1;
+};
+
+func int DIA_Baron_PlanksFoundButNotDelivered_Condition()
+{
+	return (PlanksFoundInGrotto || PlanksFoundInBarn) && !PlanksDelivered;
+};
+
+func void DIA_Baron_PlanksFoundButNotDelivered_Info()
+{
+	AI_Output(self, other, "DIA_BARON_PLANKS_FOUND_BUT_NOT_DELIVERED_00_10"); //Чего вы там так долго?
+	AI_Output(hero, self, "DIA_BARON_PLANKS_FOUND_BUT_NOT_DELIVERED_01_15"); //Я нашел доски.
+	AI_Output(self, other, "DIA_BARON_PLANKS_FOUND_BUT_NOT_DELIVERED_02_10"); //Да? Тогда почему они еще не здесь?
+	Info_AddChoice(DIA_Baron_PlanksFoundButNotDelivered,"(СЦЕНА) Спокойно, все схвачено. Сейчас принесем.", DIA_Baron_PlanksFoundButNotDelivered_GoDeliver);
+};
+
+func void DIA_Baron_PlanksFoundButNotDelivered_GoDeliver()
+{
+	Info_ClearChoices	(DIA_Baron_PlanksFoundButNotDelivered);
+	AI_Output(hero, self, "DIA_BARON_PLANKS_FOUND_BUT_NOT_DELIVERED_03_15"); //Спокойно, все схвачено. Сейчас принесем.
+	AI_WaitTillEnd(self, hero);
+	AI_Wait(self, 0.3);
+	AI_StartState(self, ZS_DeliverPlanks, 1, "");
+};
 
 instance DIA_Rigger_PlanksDelivered(C_INFO)
 {
@@ -451,7 +501,7 @@ func int DIA_Rigger_PlanksDelivered_Condition()
 
 func void DIA_Rigger_PlanksDelivered_Info()
 {   
-	AI_Output(other, self, "DIA_RIGGER_PLANKS_DELIVERED_00_15"); //Что дальше? Нужна помощь?
+	AI_Output(other, self, "DIA_RIGGER_PLANKS_DELIVERED_00_15"); //Что дальше? Помощь нужна?
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_DELIVERED_01_05"); //Мне надо перелезть на другую сторону по скале и закрепить там веревки. Это займет время. 
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_DELIVERED_02_05"); //Тут вы наврятли чем-то поможете. Расслабьтесь. Полюбуйтесь пейзажем.
     self.aivar[AIV_PARTYMEMBER] = FALSE;
