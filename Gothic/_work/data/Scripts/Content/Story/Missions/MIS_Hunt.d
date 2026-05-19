@@ -73,50 +73,35 @@ func void DIA_Baron_MoleratHoleOutside_Info()
 	Npc_ExchangeRoutine(self, "molerat_hole");
 };
 
-instance Hunt_ButcherProxy (Npc_Default)
-{
-	//-------- primary data --------
-	
-	name =							"Освежевать";
-	npctype =						npctype_Main;
-	guild =							GIL_NONE;      
-	level =							1000;
-	voice =							7;
-	id =							104;
-	
-	Mdl_SetVisual		(self,"HUMANS.MDS");
-	Mdl_ApplyOverlayMds	(self,"Humans_Tired.mds");
-	Mdl_SetVisualBody (self,"hum_body_Naked0",3,1,"Hum_Head_Pony", 109,  1, VLK_ARMOR_L);
-
-	Mdl_SetModelScale		(self, 2, 2, 2);
-	Mdl_SetModelFatness (self, 0);
-	
-	self.aivar[AIV_IMPORTANT] = TRUE;
-	self.aivar[AIV_INVINCIBLE] = TRUE;
-	
-	fight_tactic	=	FAI_HUMAN_COWARD;                           
-	senses = SENSE_SEE|SENSE_HEAR|SENSE_SMELL;// fьr DIREKTES ansprechen
-	daily_routine = Rtn_start_104;
-};
-
-FUNC VOID Rtn_start_104 ()
-{
-	TA_Stand	(23,00,06,00,"HUNT_MOLERAT_HOLE_INSIDE");
-	TA_Stand	(23,00,06,00,"HUNT_MOLERAT_HOLE_INSIDE");
-};
 
 func void Hunt_SpawnButcherProxy()
 {
     var C_NPC proxy;
+    var C_NPC molerat;
 
     if (Hunt_Butcher_Done) { return; };
     
-	molerat = Hlp_GetNpc(Molerat_Hunt_1);
+    molerat = Hlp_GetNpc(Molerat_Hunt_1);
+    
+    var zCVob vobMolerat; vobMolerat = _^(MEM_InstToPtr(molerat));
 
-    Wld_InsertNpc(Hunt_ButcherProxy, "HUNT_MOLERAT_HOLE_INSIDE");
-	proxy = Hlp_GetNpc(Hunt_ButcherProxy);
-	AI_GotoNpc(proxy, molerat);
-	Npc_SetTarget(proxy, hero); 
+	// HACK: move WP to desired pos, spawn NPC there
+    var int wpPtr; wpPtr = GetWaypointPtrByName("HUNT_MOLERAT_BUTCHER"); 
+	if (wpPtr)
+	{
+		var zCWaypoint wp; wp = _^(wpPtr);
+    
+		var int origX; origX = wp.pos[0];
+		var int origY; origY = wp.pos[1];
+		var int origZ; origZ = wp.pos[2];
+		
+		wp.pos[0] = vobMolerat.trafoObjToWorld[3];
+		wp.pos[1] = vobMolerat.trafoObjToWorld[7];
+		wp.pos[2] = vobMolerat.trafoObjToWorld[11];
+	};
+    
+    Wld_InsertNpc(Hunt_ButcherProxy, wp.name); 
+    proxy = Hlp_GetNpc(Hunt_ButcherProxy);
 
     Hunt_Butcher_Active = TRUE;
 };
@@ -180,6 +165,7 @@ func void DIA_Hunt_Butcher_Info()
 
     /// AI_PlayCutscene(hero, "CAM_BUTCHER");
 	Wld_SendTrigger("CAM_BUTCHER");
+	AI_GotoNpc(hero, proxy);
     AI_PlayAni(hero, "T_STAND_2_S0");
 
     AI_Output(hero, hero, "DIA_HERO_HUNT_BUTCHER_00_15"); //Бедная животина, отродясь тут людей не видала.
