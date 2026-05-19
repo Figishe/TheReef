@@ -18,7 +18,7 @@ instance Molerat_Hunt_2 (Mst_Default_Molerat)
 instance DIA_Baron_GoHunt (C_INFO)
 {
 	npc			= NPC_Baron;
-	nr			= 1;
+	nr			= 2;
 	condition	= DIA_Baron_GoHunt_Condition;
 	information	= DIA_Baron_GoHunt_Info;
 	permanent	= 0;
@@ -38,14 +38,13 @@ func void DIA_Baron_GoHunt_Info()
 	AI_Output(self, hero, "DIA_BARON_GO_HUNT_03_10"); //Поможешь мне освежевать тушу.
 	AI_Output(hero, self, "DIA_BARON_GO_HUNT_04_15"); //Что ж, все лучше чем сидеть без дела.
 	AI_Output(self, hero, "DIA_BARON_GO_HUNT_05_10"); //Следуй за мной!
+	AI_StopProcessInfos(self);
 
 	Npc_ExchangeRoutine(self, "hunt");
     self.aivar[AIV_PARTYMEMBER] = TRUE;
 
 	Wld_InsertNpc(Molerat_Hunt_1, "FP_ROAM_HUNT_MOLERAT1");
 	Wld_InsertNpc(Molerat_Hunt_2, "FP_ROAM_HUNT_MOLERAT2");
-
-    AI_StopProcessInfos(self);
 };
 
 
@@ -78,18 +77,18 @@ instance Hunt_ButcherProxy (Npc_Default)
 {
 	//-------- primary data --------
 	
-	name =							"Освежеватель";
+	name =							"Освежевать";
 	npctype =						npctype_Main;
 	guild =							GIL_NONE;      
 	level =							1000;
 	voice =							7;
-	id =							574;
+	id =							104;
 	
 	Mdl_SetVisual		(self,"HUMANS.MDS");
 	Mdl_ApplyOverlayMds	(self,"Humans_Tired.mds");
 	Mdl_SetVisualBody (self,"hum_body_Naked0",3,1,"Hum_Head_Pony", 109,  1, VLK_ARMOR_L);
 
-	Mdl_SetModelScale		(self, 0.001, 0.001, 0.001);
+	Mdl_SetModelScale		(self, 2, 2, 2);
 	Mdl_SetModelFatness (self, 0);
 	
 	self.aivar[AIV_IMPORTANT] = TRUE;
@@ -97,10 +96,10 @@ instance Hunt_ButcherProxy (Npc_Default)
 	
 	fight_tactic	=	FAI_HUMAN_COWARD;                           
 	senses = SENSE_SEE|SENSE_HEAR|SENSE_SMELL;// fьr DIREKTES ansprechen
-	daily_routine = Rtn_start_574;
+	daily_routine = Rtn_start_104;
 };
 
-FUNC VOID Rtn_start_574 ()
+FUNC VOID Rtn_start_104 ()
 {
 	TA_Stand	(23,00,06,00,"HUNT_MOLERAT_HOLE_INSIDE");
 	TA_Stand	(23,00,06,00,"HUNT_MOLERAT_HOLE_INSIDE");
