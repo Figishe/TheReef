@@ -2,6 +2,7 @@
 ipykernel
 torch 
 torchaudio
-qwen-tts
+git+https://github.com/rekuenkdr/Qwen3-TTS-streaming.git
 pandas
 openpyxl
+sounddevice

@@ -10,6 +10,8 @@ from model.sheet_model import SheetModel
 from model.file_utils import get_versioned_dir, get_versioned_file
 
 import pandas as pd
+import sounddevice as sd
+import numpy as np
 
 class TtsInference:
 
@@ -153,3 +155,37 @@ class TtsInference:
         df_sections = df[df[SheetModel.SECTION].str.contains(section_re)]
         df_repeated = pd.concat([df_sections] * n_attempts, ignore_index=True)
         self.generate(df_repeated)
+
+    def stream_realtime_voice(self, text, ref_audio=None, ref_text=None, **kwargs):
+        samplerate = 24000 
+
+        ref_audio, ref_text = self.load_reference_cached("HERO", "neutral")
+        prompt = self.model.create_voice_clone_prompt(
+            ref_audio=ref_audio,
+            ref_text=ref_text,
+        )        
+
+        streaming_params = {
+            "emit_every_frames": 12,
+            "decode_window_frames": 80,
+            "first_chunk_emit_every": 5,
+            "first_chunk_decode_window": 48,
+            "first_chunk_frames": 48,
+        }
+        
+        streaming_params.update(kwargs)
+
+        stream = sd.OutputStream(samplerate=24000, channels=1, dtype='float32')
+        stream.start()
+
+        print("Start streaming...")
+        for chunk, sr in self.model.stream_generate_voice_clone(
+            text=text,
+            language="russian",
+            voice_clone_prompt=prompt,
+            **streaming_params
+        ):
+            stream.write(np.array(chunk, dtype='float32'))
+
+        stream.stop()
+        stream.close()
