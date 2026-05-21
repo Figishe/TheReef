@@ -23,6 +23,7 @@ INSTANCE NPC_Rigger(NPC_DEFAULT)
 	Mdl_SetVisual		(self,"HUMANS.MDS");
 	Mdl_ApplyOverlayMds	(self,"Humans_Relaxed.mds");
 	//				body mesh,				head mesh,				hairmesh,	face-tex,	hair-tex,	skin	
+	Mdl_SetModelScale		(self, 1.05, 1.05, 1.05);  // speedup follow TA
 	Mdl_SetVisualBody (self,"hum_body_Naked0",0, 1,"Hum_Head_FatBald", 39, 2, ORG_ARMOR_L);
 
     fight_tactic	=	FAI_HUMAN_STRONG;
