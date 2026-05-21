@@ -20,6 +20,6 @@ func void ZS_Dead ()
 	{
 		B_GiveDeathInv (); 	// für Monster
 	};
-	B_CheckDeadMissionNPCs ();
+	B_CheckDeadMissionNPCs (self);
 	B_Respawn (self); 	
 };

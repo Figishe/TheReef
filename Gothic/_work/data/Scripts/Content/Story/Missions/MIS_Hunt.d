@@ -15,6 +15,13 @@ instance Molerat_Hunt_2 (Mst_Default_Molerat)
 	CreateInvItems (self, ItFoMuttonRaw, 2);
 };
 
+instance Shadowbeast_Hunt	(Mst_Default_Shadowbeast)
+{
+	Set_Shadowbeast_Visuals();
+	Npc_SetToFistMode(self);
+	CreateInvItems (self,ItFoMuttonRaw,4);
+};
+
 instance DIA_Baron_GoHunt (C_INFO)
 {
 	npc			= NPC_Baron;
@@ -47,7 +54,28 @@ func void DIA_Baron_GoHunt_Info()
 	Wld_InsertNpc(Molerat_Hunt_2, "FP_ROAM_HUNT_MOLERAT2");
 };
 
+instance DIA_Baron_HuntShadowbeastDead (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 1;
+	condition	= DIA_Baron_HuntShadowbeastDead_Condition;
+	information	= DIA_Baron_HuntShadowbeastDead_Info;
+	permanent	= 0;
+	important	= 1;
+};
 
+func int DIA_Baron_HuntShadowbeastDead_Condition()
+{
+	return shadowbeastKilledNearBaron;
+};
+
+func void DIA_Baron_HuntShadowbeastDead_Info()
+{
+	AI_Output(self, other, "DIA_BARON_HUNT_SHADOWBEAST_DEAD_00_10"); //Ты с ума сошел? Эта тварь легко могла нас убить!
+	AI_Output(hero, self, "DIA_BARON_HUNT_SHADOWBEAST_DEAD_01_15"); //Но ведь не убила, да?
+	AI_Output(self, other, "DIA_BARON_HUNT_SHADOWBEAST_DEAD_02_10"); //Это невероятная удача. Без арбалета у нас не было бы ни единого шанса.
+	AI_StopProcessInfos(self);
+};
 
 instance DIA_Baron_MoleratHoleOutside (C_INFO)
 {
@@ -109,7 +137,7 @@ func void Hunt_SpawnButcherProxy()
 instance DIA_Baron_MoleratsDead (C_INFO)
 {
 	npc			= NPC_Baron;
-	nr			= 1;
+	nr			= 2;
 	condition	= DIA_Baron_MoleratsDead_Condition;
 	information	= DIA_Baron_MoleratsDead_Info;
 	permanent	= 0;

@@ -124,6 +124,29 @@ func void STARTUP_REEFCOAST ()
 
 	Wld_InsertNpc(Minecrawler, "CAPE_GROTTO_05");
 
+	Wld_InsertNpc(Wolf, "FOREST_22");
+	Wld_InsertNpc(Wolf, "FOREST_26");
+	Wld_InsertNpc(Wolf, "FOREST_22");
+
+	Wld_InsertNpc(Bloodfly, "PATH_FOREST_14");
+	Wld_InsertNpc(Bloodfly, "PATH_FOREST_14");
+	Wld_InsertNpc(Bloodfly, "PATH_FOREST_14");
+
+	Wld_InsertNpc(Wolf, "FOREST_13");
+	Wld_InsertNpc(Wolf, "FOREST_13");
+	Wld_InsertNpc(Wolf, "FOREST_13");
+	Wld_InsertNpc(Wolf, "FOREST_13");
+	Wld_InsertNpc(Wolf, "FOREST_13");
+
+	Wld_InsertNpc(Bloodfly, "FOREST_18");
+	Wld_InsertNpc(Bloodfly, "FOREST_18");
+	Wld_InsertNpc(Bloodfly, "FOREST_18");
+
+	Wld_InsertNpc(Bloodfly, "FOREST_08");
+	Wld_InsertNpc(Bloodfly, "FOREST_08");
+	Wld_InsertNpc(Bloodfly, "FOREST_08");
+
+	Wld_InsertNpc(Shadowbeast_Hunt, "FOREST_13");
 };
 
 func void INIT_REEFCOAST ()	
