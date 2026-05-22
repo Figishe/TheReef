@@ -17,12 +17,12 @@ INSTANCE PC_Hero(NPC_DEFAULT)
 	//------------------------------
 	
 	//--------- abilities --------
-	attribute[ATR_STRENGTH] 	=	10;     
-	attribute[ATR_DEXTERITY] 	=	10;     
-	attribute[ATR_MANA_MAX] 	=	5;
-	attribute[ATR_MANA] 		=	5;
-	attribute[ATR_HITPOINTS_MAX]=	40;    
-	attribute[ATR_HITPOINTS] 	=	40;    
+	attribute[ATR_STRENGTH] 	=	20;     
+	attribute[ATR_DEXTERITY] 	=	20;     
+	attribute[ATR_MANA_MAX] 	=	20;
+	attribute[ATR_MANA] 		=	20;
+	attribute[ATR_HITPOINTS_MAX]=	60;    
+	attribute[ATR_HITPOINTS] 	=	60;    
 	
 	//-------- visuals --------
 	// 						animations
