@@ -147,6 +147,15 @@ func void STARTUP_REEFCOAST ()
 	Wld_InsertNpc(Bloodfly, "FOREST_08");
 
 	Wld_InsertNpc(Shadowbeast_Hunt, "FOREST_13");
+
+	Wld_InsertNpc(Lurker, "FOREST_POND_01");
+	Wld_InsertNpc(Lurker, "FOREST_POND_01");
+	Wld_InsertNpc(Bloodfly, "FOREST_POND_02");
+	Wld_InsertNpc(Bloodfly, "FOREST_POND_02");
+	Wld_InsertNpc(Bloodfly, "FOREST_POND_02");
+	Wld_InsertNpc(Bloodfly, "FOREST_POND_02");
+	
+	Wld_InsertNpc(Lurker, "FOREST_POND_07");
 };
 
 func void INIT_REEFCOAST ()	
