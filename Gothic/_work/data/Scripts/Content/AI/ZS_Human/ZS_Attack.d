@@ -131,7 +131,37 @@ func int ZS_Attack_Loop()
 			countPursuitCycles = 0;
 		};
 	
-		//-------- Auswahl/Wechsel der richtigen Waffe --------
+		//-------- Ranged LOS check with delay --------
+        var int countLosDelay;
+        
+        if (Npc_IsInFightMode(self, FMODE_FAR) || Npc_IsInFightMode(self, FMODE_MAGIC))
+        {
+            if (!Npc_CanSeeNpcFreeLOS(self, other))
+            {
+                // Increment static delay counter (approx. 3-5 seconds depending on AI ticks)
+                countLosDelay = countLosDelay + 1; 
+                
+                if (countLosDelay > 5) 
+                {
+                    // Target has been hidden for too long.
+                    // Instead of forcing movement while aiming, we abort the current attack state.
+                    // The engine's native perception (AssessEnemy) will trigger again immediately 
+                    // if the enemy is still nearby, forcing the NPC to move normally and reposition.
+                    Npc_ClearAIQueue(self);
+                    B_FullStop(self);
+                    countLosDelay = 0;
+                    
+                    return LOOP_END;
+                };
+            }
+            else
+            {
+                // LOS restored, reset delay immediately
+                countLosDelay = 0;
+            };
+        };
+		
+        //-------- Auswahl/Wechsel der richtigen Waffe --------
 		PrintGlobals					(PD_ZS_DETAIL);
 		Npc_ClearAIQueue				(self);						// falls sich FAI-Moves schneller ansammeln, als sie abgearbeitet werden können.
 		B_SelectWeapon					(self,	other);	
