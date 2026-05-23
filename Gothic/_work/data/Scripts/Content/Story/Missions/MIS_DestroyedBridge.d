@@ -3,6 +3,7 @@ var int PlanksFoundInBarn;
 var int PlanksDelivered;
 var int BridgeSeen;
 var int BridgeRepaired;
+var int RopeBridgeObserved;
 
 func void TRIGGER_DESTROYED_BRIDGE_APPROACH()
 {
@@ -43,6 +44,8 @@ func int DIA_Baron_ReachDestroyedBridge_Condition()
 
 func void DIA_Baron_ReachDestroyedBridge_Info()
 {	
+	Wld_SendTrigger("CAM_DESTROYED_BRIDGE");
+	AI_Wait(self, 2);
 	AI_Output(self, other, "DIA_BARON_BRIDGE_DESTROYED_00_10"); //Черт! Ни метра не пройти по этой дороге.
     AI_Output(other, self, "DIA_BARON_BRIDGE_DESTROYED_01_15"); //Уверен, мы с Канатом что-нибудь придумаем.
     AI_StopProcessInfos(self);
@@ -448,6 +451,7 @@ func void ZS_DeliverPlanks()
 	AI_Teleport(Baron, "BRIDGE_BARON_PLANKS_DELIVERED");
 	AI_TurnToNpc(Baron, hero);
 	AI_Teleport(hero, "BRIDGE_RIGGER");
+	Wld_SetTime(6,00);
 	
 	PlanksDelivered = TRUE;
 };
@@ -514,4 +518,14 @@ func void TRIGGER_BRIDGE_REPAIED_BY_RIGGER()
 	BridgeRepaired = TRUE;
 	Npc_ExchangeRoutine(Baron, "bridge_repaired");
 	Npc_ExchangeRoutine(Rigger, "bridge_repaired");
+};
+
+func void TRIGGER_OBSERVE_ROPE_BRIDGE()
+{
+	if (!BridgeRepaired || RopeBridgeObserved) { return; };
+	LogOnscreen("TRIGGER_OBSERVE_ROPE_BRIDGE");
+	Wld_SendTrigger("CAM_ROPE_BRIDGE");
+	AI_Wait(hero, 5);
+	AI_Output(hero, self, "DIA_HERO_OBSERVE_ROPE_BRIDGE_00_15"); //Ну вот, пропустил все самое интересное.
+	RopeBridgeObserved = TRUE;
 };

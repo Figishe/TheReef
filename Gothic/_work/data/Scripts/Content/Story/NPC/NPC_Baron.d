@@ -111,6 +111,6 @@ func void Rtn_molerat_hole_101 ()
 
 func void Rtn_bridge_repaired_101 ()
 {	
-	TA_Stand			(00,00,	23,00,"BRIDGE_REPAIRED_BARON");    
-	TA_Stand			(23,00,	24,00,"BRIDGE_REPAIRED_BARON");     
+	TA_Smalltalk			(00,00,	23,00,"BRIDGE_REPAIRED_BARON");    
+	TA_Smalltalk			(23,00,	24,00,"BRIDGE_REPAIRED_BARON");     
 };

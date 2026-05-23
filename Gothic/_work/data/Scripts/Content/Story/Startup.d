@@ -103,10 +103,10 @@ func void STARTUP_REEFCOAST ()
 	Wld_InsertNpc(Waran, "ARRIVAL_PATH_17");
 	Wld_InsertNpc(Waran, "ARRIVAL_PATH_17");
 
-	Wld_InsertNpc(BlackGobboMace, "BRIDGE_01");
-	Wld_InsertNpc(BlackGobboMace, "BRIDGE_01");
-	Wld_InsertNpc(BlackGobboMace, "BRIDGE_01");
-	Wld_InsertNpc(BlackGobboMace, "BRIDGE_01");
+	Wld_InsertNpc(GreenGobboClub, "BARN_01");
+	Wld_InsertNpc(GreenGobboClub, "BARN_02");
+	Wld_InsertNpc(GreenGobboClub, "BARN_03");
+	Wld_InsertNpc(GreenGobboClub, "BARN_01");
 
 	Wld_InsertNpc(GreenGobboSword, "CAPE_PATH_27");
 	Wld_InsertNpc(GreenGobboClub, "CAPE_PATH_27");

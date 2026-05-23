@@ -191,7 +191,7 @@ func void DIA_Hunt_Butcher_Info()
 
     proxy = Hlp_GetNpc(Hunt_ButcherProxy);
 
-    /// AI_PlayCutscene(hero, "CAM_BUTCHER");
+    Wld_SetTime(6,30);
 	Wld_SendTrigger("CAM_BUTCHER");
 	AI_GotoNpc(hero, proxy);
     AI_PlayAni(hero, "T_STAND_2_S0");
