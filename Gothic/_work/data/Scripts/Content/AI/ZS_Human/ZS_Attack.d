@@ -16,7 +16,7 @@ func void ZS_Attack ()
 	Npc_GetTarget		(self);
 	B_WhirlAround		(self,	other);
 	B_SelectWeapon		(self,	other);
-    AI_SetWalkmode 		(self,	NPC_RUN);				// Walkmode für den Zustand
+    AI_SetWalkmode 		(self,	NPC_RUN);				// Walkmode for the state
 };
 
 func int ZS_Attack_Loop()
@@ -26,46 +26,46 @@ func int ZS_Attack_Loop()
 	Npc_GetTarget		(self);
 	PrintGlobals		(PD_ZS_DETAIL);
 		
-	//-------- Wenn Gegner Bewußtlos oder Tod... --------
+	//-------- If enemy is unconscious or dead... --------
 	if (C_NpcIsDown(other) || !Hlp_IsValidNpc(other))
 	{
-		PrintDebugNpc				(PD_ZS_CHECK,	"...Ziel ist kampf-unfähig oder ungültig!");
+		PrintDebugNpc				(PD_ZS_CHECK,	"...Target is incapacitated or invalid!");
 
-		Npc_PerceiveAll				(self);		// nötig, da Npc_GetNextTarget() auf der Liste der zuletzt Wahrgenommenen VOBs beruht
+		Npc_PerceiveAll				(self);		// necessary, because Npc_GetNextTarget() relies on the list of recently perceived VOBs
 		self.aivar[AIV_LASTTARGET] = Hlp_GetInstanceID(other);
-		if (Npc_GetNextTarget(self))			// Vorsicht: löscht 'other', wenn kein neues Ziel gefunden
+		if (Npc_GetNextTarget(self))			// Caution: deletes 'other' if no new target found
 		{
 			if	(Hlp_IsValidNpc(other)
 			&&	!C_NpcIsDown(other)
 			&&	Npc_CanSeeNpcFreeLOS(self,other)
-			&&	!C_OtherIsToleratedEnemy(self,other))	// sonst ignorierte Feinde nicht in die Auswahl mit aufnehmen
+			&&	!C_OtherIsToleratedEnemy(self,other))	// otherwise do not include ignored enemies in the selection
 			{
-				PrintDebugString	(PD_ZS_CHECK, "...neues Ziel gefunden: ", other.name);
+				PrintDebugString	(PD_ZS_CHECK, "...new target found: ", other.name);
 			}
 			else
 			{
-				PrintDebugNpc		(PD_ZS_CHECK, "...kein Neues Ziel vorhanden!");
+				PrintDebugNpc		(PD_ZS_CHECK, "...no new target available!");
 				return 				LOOP_END;
 			};
 		}
 		else
 		{
-			PrintDebugNpc			(PD_ZS_CHECK, "...KEIN neues Ziel gefunden!");
+			PrintDebugNpc			(PD_ZS_CHECK, "...NO new target found!");
 			return 					LOOP_END;
 		};
 	};
 
 	if (Npc_GetStateTime(self) > 2)
 	{
-		//-------- Nahkampfdistanz zu groß ? --------
+		//-------- Melee distance too large? --------
 		if ((!Npc_IsInFightMode(self, 	FMODE_FAR)	&&	!Npc_IsInFightMode(self,	FMODE_MAGIC))
 		&&	(!Npc_IsInFightMode(other,	FMODE_FAR)	&&	!Npc_IsInFightMode(other,	FMODE_MAGIC))	)
 		{
-			PrintDebugNpc		(PD_ZS_CHECK,	"...WEDER NSC noch Gegner führen Fernkampfwaffen!" );
+			PrintDebugNpc		(PD_ZS_CHECK,	"...NEITHER NPC nor enemy carry ranged weapons!" );
 		
 			if ( (Npc_GetDistToNpc(self, other)>HAI_DIST_ABORT_MELEE) && (self.aivar[AIV_LASTHITBYRANGEDWEAPON]==FALSE) )
 			{
-				PrintDebugNpc			(PD_ZS_CHECK,	"...Gegner außerhalb Nahkampfreichweite & letzter Treffer nicht durch Fernkampfwaffe!");
+				PrintDebugNpc			(PD_ZS_CHECK,	"...Enemy outside melee range & last hit not by a ranged weapon!");
 					
 				B_FullStop 				(self);
 				PrintGlobals			(PD_ZS_CHECK);
@@ -73,7 +73,7 @@ func int ZS_Attack_Loop()
 				{
 					B_AssessAndMemorize (NEWS_DEFEAT,NEWS_SOURCE_WITNESS, self, self, other);
 					
-					if (Npc_GetPermAttitude (self, other) != ATT_HOSTILE) //MH: sonst kommt SVM püntig!
+					if (Npc_GetPermAttitude (self, other) != ATT_HOSTILE) //MH: otherwise SVM triggers!
 					{
 						AI_PointAtNpc		(self,	other);
 						B_Say				(self,	other,	"$RUNCOWARD");	
@@ -84,21 +84,21 @@ func int ZS_Attack_Loop()
 			};
 		}
 	
-		//-------- Fernkampfdistanz zu groß ? --------
+		//-------- Ranged distance too large? --------
 		else
 		{	
-			PrintDebugNpc				(PD_ZS_CHECK,	"...entweder NSC oder Gegner FÜHREN Fernkampfwaffen!" );
+			PrintDebugNpc				(PD_ZS_CHECK,	"...either NPC or enemy CARRIES ranged weapons!" );
 		
 			if (Npc_GetDistToNpc(self, other) > HAI_DIST_ABORT_RANGED)
 			{
-				PrintDebugNpc			(PD_ZS_CHECK,	"...Gegner außerhalb Fernkampfreichweite!" );
+				PrintDebugNpc			(PD_ZS_CHECK,	"...Enemy outside ranged range!" );
 				B_FullStop 				(self);
 				return 					LOOP_END;
 			};
 		};	
 		
-		//-------- SC-Gegner rennt schon zu lange (davon) ? --------
-		var int countPursuitCycles;									// 2. Zähler neben StateTime für Verfolgungsabbruch nach  Zeit
+		//-------- Is player enemy running away for too long? --------
+		var int countPursuitCycles;									// 2nd counter next to StateTime for aborting pursuit after time
 		countPursuitCycles = countPursuitCycles + 1;	
 		if (Npc_IsPlayer(other)
 		&&	(C_BodyStateContains(other,BS_RUN) || C_BodyStateContains(other,BS_JUMP))
@@ -106,15 +106,15 @@ func int ZS_Attack_Loop()
 		&&	!Npc_IsInFightMode(self,FMODE_MAGIC)
 		&&	(C_GetAttackReason(self)!=AIV_AR_INTRUDER) )
 		{
-			if (countPursuitCycles > HAI_TIME_FOLLOW) 				// einige ZS_Attack_Loop's lang verfolgen
+			if (countPursuitCycles > HAI_TIME_FOLLOW) 				// pursue for a few ZS_Attack_Loops
 			{
-				PrintDebugNpc			(PD_ZS_CHECK, "...Gegner rennt schon zu lange weg!" );
+				PrintDebugNpc			(PD_ZS_CHECK, "...Enemy has been running away for too long!" );
 				B_FullStop 				(self);
 				if (C_NpcIsHuman(other))
 				{
 					B_AssessAndMemorize (NEWS_DEFEAT,NEWS_SOURCE_WITNESS, self, self, other);
 					
-					if (Npc_GetPermAttitude (self, other) != ATT_HOSTILE) //MH: sonst kommt SVM püntig!
+					if (Npc_GetPermAttitude (self, other) != ATT_HOSTILE) //MH: otherwise SVM triggers!
 					{
 						AI_PointAtNpc		(self,	other);
 						B_Say				(self,	other,	"$RUNCOWARD");	
@@ -161,16 +161,16 @@ func int ZS_Attack_Loop()
             };
         };
 		
-        //-------- Auswahl/Wechsel der richtigen Waffe --------
+        //-------- Selection/Change of the correct weapon --------
 		PrintGlobals					(PD_ZS_DETAIL);
-		Npc_ClearAIQueue				(self);						// falls sich FAI-Moves schneller ansammeln, als sie abgearbeitet werden können.
+		Npc_ClearAIQueue				(self);						// in case FAI moves accumulate faster than they can be processed.
 		B_SelectWeapon					(self,	other);	
-		AI_SetWalkmode 					(self,	NPC_RUN);			// falls durch den Waffenwechsel ein AI_Standup() passiert!
+		AI_SetWalkmode 					(self,	NPC_RUN);			// in case an AI_Standup() happens due to the weapon change!
 		Npc_SetStateTime				(self, 	0);
 	};
 
-	/* -------- eigentliches Anwerfen der FAI -------- */
-	if (other.aivar[AIV_INVINCIBLE]==FALSE) 					//MH: wird z.B. im Dialog auf True gesetzt, d.h. verfolgter SC kann sich unterhalten, ohne von aNSC angegriffen zu werden
+	/* -------- actually starting the FAI -------- */
+	if (other.aivar[AIV_INVINCIBLE]==FALSE) 					//MH: set to True during dialogue, i.e. pursued PC can talk without being attacked by NPC
 	{
 		AI_Attack			(self);
 	}
@@ -179,7 +179,7 @@ func int ZS_Attack_Loop()
 		AI_Wait				(self,	0.5);
 	};
 			
-	//-------- Flucht antreten? --------
+	//-------- Attempt flight? --------
 	if	(self.npctype==NPCTYPE_AMBIENT)
 	||	(self.npctype==NPCTYPE_OW_AMBIENT)
 	||	(self.npctype==NPCTYPE_MINE_AMBIENT)
@@ -214,14 +214,14 @@ func void ZS_Attack_End()
 {	
 	PrintDebugNpc			(PD_ZS_FRAME, "ZS_Attack_End" );		
 	
-	other = Hlp_GetNpc(self.aivar[AIV_LASTTARGET]);			//SN: 'other' wird durch ein erfolgloses Npc_GetNextTarget() manchmal gelöscht!
+	other = Hlp_GetNpc(self.aivar[AIV_LASTTARGET]);			//SN: 'other' is sometimes deleted by an unsuccessful Npc_GetNextTarget()!
 
 	PrintGlobals			(PD_ZS_CHECK);
 	
-	/* ---- Ist der Gegner "nur" bewußtlos...  ---- */
+	/* ---- Is the enemy "only" unconscious...  ---- */
 	if ( Npc_IsInState(other, ZS_Unconscious) && (self.fight_tactic != FAI_HUMAN_RANGED))
 	{
-		PrintDebugNpc		(PD_ZS_CHECK, "...Ziel bewußtlos/magisch schlafend und NSC kein purer Fernkämpfer!" );
+		PrintDebugNpc		(PD_ZS_CHECK, "...Target unconscious/magically sleeping and NPC is not a pure ranged fighter!" );
 
 		if (Npc_GetAttitude (self,	other) == ATT_FRIENDLY)
 		{
@@ -234,8 +234,8 @@ func void ZS_Attack_End()
 		if ((Npc_GetPermAttitude(self, other) == ATT_HOSTILE)
 		||	((C_GetAttackReason(self) == AIV_AR_INTRUDER) && Npc_HasNews(self, NEWS_DEFEAT,self, other)))
 		{
-		    // ---- ... wird er "gefinished" wenn er ein Feind oder Eindringling ist... ---- 
-			PrintDebugNpc	(PD_ZS_CHECK, "...Hostile/Intruder wird gefinished" );
+		    // ---- ... he will be "finished" if he is an enemy or intruder... ---- 
+			PrintDebugNpc	(PD_ZS_CHECK, "...Hostile/Intruder is being finished" );
 			B_FullStop		(self);
 			PrintGlobals	(PD_ZS_CHECK);
 			AI_FinishingMove(self,	other);						
@@ -243,13 +243,13 @@ func void ZS_Attack_End()
 		} 
 		else 
 		{
-			// ---- ... oder ihm geraten es nicht wieder zu versuchen ---- 
-			PrintDebugNpc	(PD_ZS_CHECK, "...Nicht hostile" );
+			// ---- ... or advised not to try that again ---- 
+			PrintDebugNpc	(PD_ZS_CHECK, "...Not hostile" );
 			B_Say			(self, other, "$NEVERTRYTHATAGAIN" );		
 		};		
 	};
 	
-	//-------- Nachbereitungen --------
+	//-------- Post-processing --------
 	B_RemoveWeapon			(self);
 	C_StopLookAt			(self);
 	B_ResetTempAttitude		(self);
@@ -259,52 +259,52 @@ func void ZS_Attack_End()
 		other.aivar[AIV_GUARDPASSAGE_STATUS] = AIV_GPS_FIRSTWARN;
 	};
 	
-	//-------- Plündern ! --------
+	//-------- Looting! --------
 	if (!C_NpcIsBoss(self) && C_NpcIsHuman(other) && (Npc_IsInState(other, ZS_Unconscious) || Npc_IsDead(other) || Npc_IsInState(other, ZS_MagicSleep)) ) 
 	{
 		if (self.fight_tactic != FAI_HUMAN_RANGED)
 		{
-			PrintDebugNpc	(PD_ZS_CHECK,	"...Plünderbedingungen erüllt!");
+			PrintDebugNpc	(PD_ZS_CHECK,	"...Looting conditions met!");
 			AI_StartState	(self, ZS_AssessBody, 1, "");
 			return;
 		};
 	};
 
-	//-------- Heilen ! --------
+	//-------- Healing! --------
 	AI_StartState			(self,	ZS_HealSelf,	1,	"");
 };
 
 //------------------------------------------------------------------------------------------------------
-// Die letzt Chance für einen Abbruch des Kampfes
+// The last chance to abort the fight
 //
-// Bedingung:
-//	- Angriffsgrund: Nichtbefolgen der Aufforderung "Waffe weg!"
-//	- NSC nocht nicht verletzt
+// Condition:
+//	- Reason for attack: Disobeying the request "Put weapon away!"
+//	- NPC not yet injured
 //------------------------------------------------------------------------------------------------------
 func void B_CombatRemoveWeapon ()
 {
 	PrintDebugNpc				(PD_ZS_FRAME, "B_CombatRemoveWeapon");
 	
-	if (Npc_WasInState(self,ZS_AssessFighter) || Npc_WasInState(self,ZS_AssessFighterWait))	// Angriffs-Grund das Nichtbefolgen des "Waffe weg"?...
+	if (Npc_WasInState(self,ZS_AssessFighter) || Npc_WasInState(self,ZS_AssessFighterWait))	// Attack reason is disobeying "Put weapon away"?...
 	{
-		PrintDebugNpc			(PD_ZS_CHECK,	"...Angriffsgrund: Waffe nicht weggesteckt!");
-		if (self.attribute[ATR_HITPOINTS]==self.attribute[ATR_HITPOINTS_MAX])				// ...und wurde der NSC noch nicht getroffen...
+		PrintDebugNpc			(PD_ZS_CHECK,	"...Attack reason: Weapon not put away!");
+		if (self.attribute[ATR_HITPOINTS]==self.attribute[ATR_HITPOINTS_MAX])				// ...and if the NPC has not been hit yet...
 		{
-			PrintDebugNpc		(PD_ZS_CHECK,	"...NSC unverletzt!");
+			PrintDebugNpc		(PD_ZS_CHECK,	"...NPC uninjured!");
 			B_FullStop			(self);
 			B_ResetTempAttitude	(self);	
-			B_AssessRemoveWeapon();															// ...dann bricht der NSC den Kampf gerade noch ab!
+			B_AssessRemoveWeapon();															// ...then the NPC barely aborts the fight!
 		};
 	};
 };	
 
 //------------------------------------------------------------------------------------------------------
-// Die letzt Chance für einen Abbruch des Kampfes
+// The last chance to abort the fight
 //
-// Bedingung:
-//	- Angriffsgrund: nicht schnell genug nach einer Warnung den Raum verlassen
-//	- NSC noch nicht verletzt
-//	- SC darf noch nichts geklaut haben
+// Condition:
+//	- Reason for attack: did not leave the room quickly enough after a warning
+//	- NPC not yet injured
+//	- PC must not have stolen anything yet
 //------------------------------------------------------------------------------------------------------
 func void B_CombatAssessEnterRoom ()
 {
@@ -312,24 +312,24 @@ func void B_CombatAssessEnterRoom ()
 	if (Wld_GetPlayerPortalGuild() == GIL_NONE
 	&&	!Npc_HasNews(self, NEWS_THEFT, other, self))
 	{
-		PrintDebugNpc			(PD_ZS_CHECK,	"...SC hat Raum des NSCs verlassen und noch nichts geklaut!");
+		PrintDebugNpc			(PD_ZS_CHECK,	"...PC has left the NPC's room and has not stolen anything yet!");
 
-		if (self.attribute[ATR_HITPOINTS]==self.attribute[ATR_HITPOINTS_MAX])				// ...und wurde der NSC noch nicht getroffen...
+		if (self.attribute[ATR_HITPOINTS]==self.attribute[ATR_HITPOINTS_MAX])				// ...and if the NPC has not been hit yet...
 		{
-			PrintDebugNpc		(PD_ZS_CHECK,	"...NSC unverletzt!");
+			PrintDebugNpc		(PD_ZS_CHECK,	"...NPC uninjured!");
 			B_FullStop			(self);
 			B_ResetTempAttitude	(self);	
-			B_AssessRemoveWeapon();															// ...dann bricht der NSC den Kampf gerade noch ab!
+			B_AssessRemoveWeapon();															// ...then the NPC barely aborts the fight!
 		};
 	};
 };
 
 //------------------------------------------------------------------------------------------------------
-// Der Spieler klaut während der Nsc Kämpft
+// The player steals while the NPC is fighting
 //
-// Bedingung:
-//	- Speieler beklaut mich
-//	- dadurch wird alles andere unwichtig
+// Condition:
+//	- Player steals from me
+//	- this makes everything else unimportant
 //	
 //------------------------------------------------------------------------------------------------------
 func void B_CombatCatchThief ()

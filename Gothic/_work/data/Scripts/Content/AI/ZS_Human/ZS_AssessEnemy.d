@@ -1,30 +1,30 @@
 //////////////////////////////////////////////////////////////////////////
 //	ZS_AssessEnemy
 //	==============
-//	Wird angesprungen durch:
+//	Is jumped to by:
 //
 //	- B_AssessEnemy
-//	- ZS_AssessWarn			(wenn hostile zu dem, vor dem gewarnt wurde)
-//	- ZS_CatchThief			(jetzt hostile zum Dieb)
-//	- ZS_ReactToDamage		(Angreifer ist ein Mensch)
-//	- ZS_Talk				(wenn hostile zum Ansprechenden)
+//	- ZS_AssessWarn			(if hostile to the one warned about)
+//	- ZS_CatchThief			(now hostile to the thief)
+//	- ZS_ReactToDamage		(attacker is a human)
+//	- ZS_Talk				(if hostile to the speaker)
 //
-//	Vorraussetzungen:
+//	Requirements:
 //
-//	- Enemy ist ein Mensch!
+//	- Enemy is a human!
 //
-//	Es passiert folgendes:
+//	The following happens:
 //
-//	1.	Ist der NSC stärkere Wache/Boss/Arbeiter		-> Angriff
-//	2.	Ist der NSC schwächere/besiegte Wache/Boss		-> Wachen rufen -> Angriff
-//	3.	Ist der NSC ein schwächerer/besiegter Arbeiter	-> Wachen rufen -> Flucht
+//	1.	If the NPC is a stronger guard/boss/worker		-> Attack
+//	2.	If the NPC is a weaker/defeated guard/boss		-> Call comrades -> Attack
+//	3.	If the NPC is a weaker/defeated worker			-> Call guards -> Flee
 //
 //////////////////////////////////////////////////////////////////////////
 //	ToDo
 //	----
-//	- Neuer Fall "Call Comrades" in ZS_AssessWarn einbauen!
-//	- ZS_AssessWarn: von ZS_ auf B_AssessEnemy umbauen!
-//	- ZS_CatchThief: von ZS_ auf B_AssessEnemy umbauen!
+//	- Integrate new case "Call Comrades" into ZS_AssessWarn!
+//	- ZS_AssessWarn: refactor from ZS_ to B_AssessEnemy!
+//	- ZS_CatchThief: refactor from ZS_ to B_AssessEnemy!
 //////////////////////////////////////////////////////////////////////////
 func void ZS_AssessEnemy ()
 {		
@@ -40,19 +40,19 @@ func void ZS_AssessEnemy ()
 	B_FullStop 				(self);
 	B_WhirlAround			(self,	other);
 	
-	//######## NSC ist WACHE oder BOSS ########
+	//######## NPC is GUARD or BOSS ########
 	if	C_NpcIsGuard(self)
 	||	C_NpcIsGuardArcher(self)
 	||	C_NpcIsBoss(self)
-	||	(self.npctype==NPCTYPE_FRIEND)	//solche dürfen niemals fliehen!
+	||	(self.npctype==NPCTYPE_FRIEND)	//these are never allowed to flee!
 	{
-		//---- NSC ruft zusätzlich Hilfe ! ----
+		//---- NPC additionally calls for help! ----
 		if (C_AmIWeaker(self,other) || (Npc_IsPlayer(other) && self.aivar[AIV_WASDEFEATEDBYSC]) )
 		{
 			B_CallComrades	();
 		};
 		
-		//---- NSC greift an ! ----
+		//---- NPC attacks! ----
 		if (Npc_IsPlayer(other))
 		{
 			B_DrawWeapon	(self,	other);
@@ -67,10 +67,10 @@ func void ZS_AssessEnemy ()
 		};
 	}
 	
-	//######## NSC ist WORKER ########
+	//######## NPC is WORKER ########
 	else
 	{
-		//---- Flucht ? ----
+		//---- Flee? ----
 		if ( (Npc_IsPlayer(other) && self.aivar[AIV_WASDEFEATEDBYSC]) || C_AmIWeaker(self,other) )
 		{
 			B_CallGuards	();
@@ -78,7 +78,7 @@ func void ZS_AssessEnemy ()
 			return;
 		}
 
-		//---- NSC kämpft ! ----
+		//---- NPC fights! ----
 		else 
 		{
 			if (Npc_IsPlayer(other))
@@ -96,7 +96,3 @@ func void ZS_AssessEnemy ()
 		};
 	};	
 };
-
-
-
-
