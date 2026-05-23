@@ -156,6 +156,25 @@ func void STARTUP_REEFCOAST ()
 	Wld_InsertNpc(Bloodfly, "FOREST_POND_02");
 	
 	Wld_InsertNpc(Lurker, "FOREST_POND_07");
+
+	Wld_InsertNpc(Waran, "ROAD_PATH_BACK_GROVE_17");
+	Wld_InsertNpc(Waran, "ROAD_PATH_BACK_GROVE_17");
+	Wld_InsertNpc(Waran, "ROAD_PATH_BACK_GROVE_17");
+
+	Wld_InsertNpc(Snapper, "ROAD_PATH_BACK_GROVE_04");
+	Wld_InsertNpc(Snapper, "ROAD_PATH_BACK_GROVE_04");
+	Wld_InsertNpc(Snapper, "ROAD_PATH_BACK_GROVE_04");
+
+	Wld_InsertNpc(Bloodfly, "ROAD_PATH_BACK_GROVE_02");
+	Wld_InsertNpc(Bloodfly, "ROAD_PATH_BACK_GROVE_02");
+	Wld_InsertNpc(Bloodfly, "ROAD_PATH_BACK_GROVE_02");
+
+	Wld_InsertNpc(GreenGobboClub, "ROAD_PATH_BACK_09");
+	Wld_InsertNpc(GreenGobboClub, "ROAD_PATH_BACK_09");
+	Wld_InsertNpc(GreenGobboClub, "ROAD_PATH_BACK_09");
+
+	Wld_InsertNpc(Wolf, "ROAD_PATH_BACK_GROVE_12");
+
 };
 
 func void INIT_REEFCOAST ()	
