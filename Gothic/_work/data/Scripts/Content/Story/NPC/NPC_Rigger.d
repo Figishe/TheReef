@@ -10,7 +10,7 @@ INSTANCE NPC_Rigger(NPC_DEFAULT)
 	flags			= NPC_FLAG_IMMORTAL;
 
 	//--------- abilities --------
-	attribute[ATR_STRENGTH] 	=	45;
+	attribute[ATR_STRENGTH] 	=	20;
 	attribute[ATR_DEXTERITY] 	=	35;
 	attribute[ATR_MANA_MAX] 	=	50;
 	attribute[ATR_MANA] 		=	50;
@@ -35,7 +35,7 @@ INSTANCE NPC_Rigger(NPC_DEFAULT)
 	Npc_SetTalentSkill (self, NPC_TALENT_1H,1);			
 	
 	//-------- inventory --------
-	EquipItem     (self, Streitschlichter);
+	EquipItem     (self, Fortunos_Keule);
 	CreateInvItem (self, ItFoSoup);
 	
 	//-------- ai --------
