@@ -33,7 +33,7 @@ func void B_GiveXP (var int add_xp)
 	};
 };
 
-func void B_DeathXP()
+func void B_DeathXP(var C_NPC killer)
 {
 	PrintDebugNpc		(PD_ZS_FRAME,	"B_DeathXP");
 	PrintGlobals		(PD_ZS_CHECK);
@@ -47,7 +47,14 @@ func void B_DeathXP()
 	else
 	{
 		PrintDebugNpc	(PD_ZS_CHECK,	"...Opfer ist entweder nicht bewuﬂtlos oder kein Mensch!");
-		B_GiveXP (self.level * XP_PER_LEVEL_DEAD);
+
+		var int xp; xp = self.level * XP_PER_LEVEL_DEAD;
+		if (killer != hero)
+		{
+			xp = xp / 2;
+		};
+
+		B_GiveXP (xp);
 	};
 };
 

@@ -24,7 +24,7 @@ func void B_MagicHurtNpc (var C_NPC attacker, var int damage)
 		||	(C_NpcIsHuman  (attacker) && attacker.aivar[AIV_PARTYMEMBER])
 		||	(C_NpcIsMonster(attacker) && attacker.aivar[AIV_MM_PARTYMEMBER])
 		{
-			B_DeathXP();	// vergibt XP an SC
+			B_DeathXP(attacker);	// vergibt XP an SC
 		};
 	};
 };

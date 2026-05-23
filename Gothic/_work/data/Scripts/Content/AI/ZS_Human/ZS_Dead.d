@@ -13,7 +13,7 @@ func void ZS_Dead ()
 	||	(C_NpcIsHuman  (other) && other.aivar[AIV_PARTYMEMBER])
 	||	(C_NpcIsMonster(other) && other.aivar[AIV_MM_PARTYMEMBER])
 	{
-		B_DeathXP();	// vergibt XP an SC
+		B_DeathXP(other);	// vergibt XP an SC
 	};
 	
 	if	C_NpcIsMonster(self)
