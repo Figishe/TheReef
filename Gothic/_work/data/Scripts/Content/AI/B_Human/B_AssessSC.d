@@ -66,9 +66,9 @@ func void B_AssessSc ()
 	if (Npc_CanSeeNpcFreeLOS(self, other)
 	&&	(Npc_GetDistToNpc	(self, other) < PERC_DIST_DIALOG) ) 		
 	{
-		PrintDebugNpc			(PD_ZS_CHECK,	"...SC sichtbar und in Dialogreichweite!");
+		PrintDebugNpc			(PD_ZS_CHECK,	"...SC visible and in dialog range!");
 
-		//----------- Übernommene NSCs werden von GateGuards geplättet!------------------
+		//----------- Possessed NPCs are crushed by GateGuards!------------------
 		var C_NPC her; 	her = Hlp_GetNpc(PC_Hero); 
 		var C_NPC rock; rock = Hlp_GetNpc(PC_Rockefeller);
 		
@@ -76,7 +76,7 @@ func void B_AssessSc ()
 			( (Hlp_GetInstanceID(her)!=Hlp_GetInstanceID(Hero))&&(Hlp_GetInstanceID(rock)!=Hlp_GetInstanceID(Hero)) )
 		&&	( Npc_IsInState(self,ZS_GuardPassage) ) 
 			)
-		//Npc_IsInState(other, ZS_Controlled) funzt nicht! 
+		//Npc_IsInState(other, ZS_Controlled) doesn't work!
 		{
 			if (Wld_GetGuildAttitude(self.guild,other.guild)!=ATT_FRIENDLY)
 			{
@@ -89,39 +89,39 @@ func void B_AssessSc ()
 			};
 		};
 				
-		//-------- Auf Vergabe von Infos & Missionen checken --------
+		//-------- Check for distribution of infos & missions --------
 		B_CheckForImportantInfo(self,other);
 		
-		//-------- SC im Kampfmodus ? --------
+		//-------- SC in combat mode ? --------
 		if (C_NpcIsInFightMode(other))
 		{
-			PrintDebugNpc			(PD_ZS_CHECK,	"...SC im Kampfmodus!");
+			PrintDebugNpc			(PD_ZS_CHECK,	"...SC in combat mode!");
 			B_AssessFighter			();
 			return;
 		};
 
-		//-------- Zum Spieler drehen --------
+		//-------- Turn to player --------
 		if (!C_BodyStateContains(other, BS_SNEAK))
 		{
-			PrintDebugNpc			(PD_ZS_CHECK,	"...SC schleicht NICHT!");
+			PrintDebugNpc			(PD_ZS_CHECK,	"...SC is NOT sneaking!");
 			if (Npc_GetDistToNpc(self,other)<HAI_DIST_OBSERVEINTRUDER)
 			{
-				PrintDebugNpc		(PD_ZS_CHECK,	"...SC in ObserveIntruder-Reichweite!");
+				PrintDebugNpc		(PD_ZS_CHECK,	"...SC in ObserveIntruder range!");
 				B_ObserveIntruder	();
 				return;
 			}
 			else
 			{
-				PrintDebugNpc		(PD_ZS_CHECK,	"...SC außerhalb ObserveIntruder-Reichweite!");
+				PrintDebugNpc		(PD_ZS_CHECK,	"...SC outside ObserveIntruder range!");
 			};
 		};
 
-		//-------- Auf Verkleidung checken --------
+		//-------- Check for disguise --------
 		B_CheckStolenEquipment	();
 
 	};
 
-	//-------- Durchgangswachen resetten ! --------
+	///-------- Reset gate guards ! --------
 	if ((hero.aivar[AIV_GUARDPASSAGE_STATUS] == AIV_GPS_FIRSTWARN)
 	||	(hero.aivar[AIV_GUARDPASSAGE_STATUS] == AIV_GPS_LASTWARN ))
 	{
