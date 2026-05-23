@@ -38,17 +38,14 @@ instance DIA_Baron_ArrivalWreck (C_INFO)
 	nr			= 1;
 	condition	= DIA_Baron_ArrivalWreck_Condition;
 	information	= DIA_Baron_ArrivalWreck_Info;
-	permanent	= 1;
+	permanent	= 0;
 	important 	= 0;
     description = "Откуда ты знаешь о крушении? Кто-то выжил?";
 };                       
 
 func int DIA_Baron_ArrivalWreck_Condition()
 {
-	if ( Npc_KnowsInfo(hero, DIA_Baron_ArrivalBoat))
-	{
-		return 1;
-	};
+	return Npc_KnowsInfo(hero, DIA_Baron_ArrivalBoat);
 };
 
 func void DIA_Baron_ArrivalWreck_Info()
@@ -63,17 +60,14 @@ instance DIA_Baron_ArrivalCargo (C_INFO)
 	nr			= 2;
 	condition	= DIA_Baron_ArrivalCargo_Condition;
 	information	= DIA_Baron_ArrivalCargo_Info;
-	permanent	= 1;
+	permanent	= 0;
 	important 	= 0;
     description = "Что за груз ты ищешь?";
 };                       
 
 func int DIA_Baron_ArrivalCargo_Condition()
 {
-	if ( Npc_KnowsInfo(hero, DIA_Baron_ArrivalBoat))
-	{
-		return 1;
-	};
+	return Npc_KnowsInfo(hero, DIA_Baron_ArrivalBoat);
 };
 
 func void DIA_Baron_ArrivalCargo_Info()
@@ -95,10 +89,7 @@ instance DIA_Rigger_ArrivalRigger (C_INFO)
 
 func int DIA_Rigger_ArrivalRigger_Condition()
 {
-	if ( Npc_KnowsInfo(hero, DIA_Baron_ArrivalBoat))
-	{
-		return 1;
-	};
+	return Npc_KnowsInfo(hero, DIA_Baron_ArrivalBoat);
 };
 
 func void DIA_Rigger_ArrivalRigger_Info()
