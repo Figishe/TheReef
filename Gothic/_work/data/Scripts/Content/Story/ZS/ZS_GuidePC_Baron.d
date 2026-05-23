@@ -129,17 +129,23 @@ func void ZS_GuidePC_Baron ()
 
 func int ZS_GuidePC_Baron_Loop ()
 {	
+	var int distToWpSelf;
+	var int distToWpHero;
+	var int heroAdvancedFurther;
+	distToWpSelf = Npc_GetDistToWP(self,self.wp);
+	distToWpHero = Npc_GetDistToWP(hero,self.wp);
+	heroAdvancedFurther = (distToWpSelf - distToWpHero > PERC_DIST_DIALOG);
+
 	PrintDebugNpc		(PD_TA_LOOP,	"ZS_GuidePC_Baron_Loop");
 	PrintGlobals		(PD_TA_CHECK);
 
-	//-------- Spieler zu weit entfernt ! --------
-	if (Npc_GetDistToNpc(self, hero) > PERC_DIST_DIALOG)
+	// --- Hero is stuck behind
+	if (Npc_GetDistToNpc(self, hero) > PERC_DIST_DIALOG && !heroAdvancedFurther)
 	{
-		B_GuidePC_AssessPlayer();
+		B_GuidePC_Baron_AssessPlayer();
 	}
-	
-	//-------- Ziel zu weit entfernt ! --------
-	else if (Npc_GetDistToWP(self,self.wp) > PERC_DIST_DIALOG)
+	// --- Goal not reached 
+	else if (distToWpSelf > PERC_DIST_DIALOG)
 	{
 		PrintDebugNpc	(PD_TA_CHECK,	"...Ziel noch zu weit entfernt!");
 		if	!C_BodyStateContains(self, BS_SWIM)
@@ -149,8 +155,7 @@ func int ZS_GuidePC_Baron_Loop ()
 		AI_StopLookAt	(self);
 		AI_GotoWP		(self,	self.wp);
 	}
-	
-	//-------- Ziel erreicht ! --------
+	// --- Goal reached
 	else
 	{
 		B_SmartTurnToNpc(self,	hero);
