@@ -451,6 +451,10 @@ func void ZS_DeliverPlanks()
 	AI_Teleport(Baron, "BRIDGE_BARON_PLANKS_DELIVERED");
 	AI_TurnToNpc(Baron, hero);
 	AI_Teleport(hero, "BRIDGE_RIGGER");
+	if PlanksFoundInBarn 
+	{
+		Wld_SendTrigger("BARN_PLANKS");
+	};
 	Wld_SetTime(6,00);
 	
 	PlanksDelivered = TRUE;
