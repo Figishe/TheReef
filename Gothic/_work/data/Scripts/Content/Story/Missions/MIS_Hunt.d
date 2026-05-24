@@ -52,6 +52,7 @@ func void DIA_Baron_GoHunt_Info()
 
 	Wld_InsertNpc(Molerat_Hunt_1, "FP_ROAM_HUNT_MOLERAT1");
 	Wld_InsertNpc(Molerat_Hunt_2, "FP_ROAM_HUNT_MOLERAT2");
+	Wld_InsertNpc(Shadowbeast_Hunt, "FOREST_13");
 };
 
 func void Hunt_SpawnButcherProxy(var C_NPC beast)
