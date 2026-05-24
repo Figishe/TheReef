@@ -275,7 +275,7 @@ func void TRIGGER_BARN_PLANKS_FOUND()
 instance DIA_Rigger_PlanksFoundInBarn(C_INFO)
 {
 	npc			= NPC_Rigger;
-	nr			= 1;
+	nr			= 2;
 	condition	= DIA_Rigger_PlanksFoundInBarn_Condition;
 	information	= DIA_Rigger_PlanksFoundInBarn_Info;
 	permanent	= 1;
