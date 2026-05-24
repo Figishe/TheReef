@@ -20,3 +20,4 @@ Tools/TTS/samples/
 __pycache__
 Gothic.src
 *.ASC
+*.csv
