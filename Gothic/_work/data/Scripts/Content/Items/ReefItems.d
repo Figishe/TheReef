@@ -142,36 +142,36 @@ func void UsePirateDiary()
 				Doc_SetPage 	( nDocID,  0, "Book_Brown_L.tga" ,	0 		); 
 				Doc_SetPage 	( nDocID,  1, "Book_Brown_R.tga" ,	0		);
 				
-				//1.Seite	
+				// --- 1.Seite (Левая страница) ---
 				Doc_SetFont 		( nDocID, -1, "font_15_book.tga"); 	// -1 -> all pages 
 				Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1);  //  0 -> margins are in pixels
-				Doc_PrintLine		( nDocID,  0,"День 23");
-				Doc_SetFont 		( nDocID, -1, "font_15_book.tga");
-				Doc_PrintLines	( nDocID,  0,"Я потерял счет времени.");
-				Doc_PrintLines	( nDocID,  0,"По моим расчетам, прошло около двадцати трех дней, с тех пор как орки поймали нас и заставили работать.");
-				Doc_PrintLines	( nDocID,  0,"Работаем до седьмого пота, а эти ублюдки не знают жалости. Проявишь слабость - умрешь.");
-				Doc_PrintLines	( nDocID,  0,"Я должен выбраться отсюда!!!");
+				Doc_PrintLine		( nDocID,  0,"День 1");
+				Doc_SetFont 		( nDocID, -1, "font_10_book.tga");
+				Doc_PrintLines	( nDocID,  0,"Сквозной грот на мысе - идеальное укрытие. Ветер воет здесь так, что заглушает любые звуки, а с утеса отлично видно море и берег.");
+				Doc_PrintLines	( nDocID,  0,"Если королевские ищейки сунутся сюда, я замечу их первым.");
 				Doc_PrintLine		( nDocID,  0,"");
-				Doc_SetFont 		( nDocID, -1, "font_15_book.tga"); 	// -1 -> all pages 
-				Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1);  //  0 -> margins are in pixels
-				Doc_PrintLine		( nDocID,  0,"День 28");
-				Doc_SetFont 		( nDocID, -1, "font_15_book.tga");
-				Doc_PrintLines	( nDocID,  0,"Нас заставляют рыть туннель дальше, все глубже в горы.");
-				Doc_PrintLines	( nDocID,  0,"Туннель и так уже огромен. Знать бы, для чего все это.");
+				
+				Doc_SetFont 		( nDocID, -1, "font_15_book.tga"); 
+				Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1);  
+				Doc_PrintLine		( nDocID,  0,"День 12");
+				Doc_SetFont 		( nDocID, -1, "font_10_book.tga");
+				Doc_PrintLines	( nDocID,  0,"Сегодня на мыс забрел разведчик. Вынюхивал что-то у скал. Пришлось перерезать ему глотку, пока он не поднял тревогу.");
+				Doc_PrintLines	( nDocID,  0,"Его доспех я снял и бросил в сундук. Отличная легкая броня, но мне она ни к чему - в ней меня примут за одного из этих армейских псов. Пусть полежит.");
 
-				//1.Seite	
-				Doc_SetFont 		( nDocID, -1, "font_15_book.tga"); 	// -1 -> all pages 
-				Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1); //  0 -> margins are in pixels
-				Doc_PrintLine		( nDocID,  1,"День 67");
-				Doc_SetFont 		( nDocID, -1, "font_15_book.tga");
-				Doc_PrintLines	( nDocID,  1,"Я слышал, что у орочьих шаманов нет сердец. Но если это так, как же они могут жить?");
-				Doc_PrintLines	( nDocID,  1,"Видел я и меч, которого так страшатся шаманы. Попадись он мне в руки, я бы покрошил их на куски.");
+				// --- 2.Seite (Правая страница) ---
+				Doc_SetFont 		( nDocID, -1, "font_15_book.tga"); 	
+				Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1); 
+				Doc_PrintLine		( nDocID,  1,"День 15");
+				Doc_SetFont 		( nDocID, -1, "font_10_book.tga");
+				Doc_PrintLines	( nDocID,  1,"Из-за этого проклятого сквозняка мне постоянно кажется, что в пещере кто-то шепчется. Прошлой ночью я слышал собачий лай. Разведчика точно ищут.");
 				Doc_PrintLine		( nDocID,  1,"");
-				Doc_SetFont 		( nDocID, -1, "font_15_book.tga"); 	// -1 -> all pages 
-				Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1);   //  0 -> margins are in pixels
-				Doc_PrintLine		( nDocID,  1,"День 78");
-				Doc_SetFont 		( nDocID, -1, "font_15_book.tga");
-				Doc_PrintLines	( nDocID,  1,"Меч лежит в комнате в передней части храма, но его охраняет шаман.");
-				Doc_PrintLines	( nDocID,  1,"Я собираюсь сбежать, но дневник свой оставлю здесь. Кто знает, может, однажды он пригодится кому-нибудь.");
+				
+				Doc_SetFont 		( nDocID, -1, "font_15_book.tga"); 	
+				Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1);   
+				Doc_PrintLine		( nDocID,  1,"");
+				Doc_SetFont 		( nDocID, -1, "font_10_book.tga");
+				Doc_PrintLines	( nDocID,  1,"Нужно уходить, пока они не прочесали весь мыс. Заберу золото, а сундук с броней оставлю в тайнике. Слишком тяжело тащить его по скалам в темноте.");
+				Doc_PrintLines	( nDocID,  1,"Если выживу - вернусь за ним. А если нет... что ж, пусть мой тайник достанется тому, кто окажется удачливее меня.");
+				
 				Doc_Show		( nDocID );
 };

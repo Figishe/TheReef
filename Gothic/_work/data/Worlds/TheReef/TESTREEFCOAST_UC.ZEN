@@ -109,7 +109,7 @@ END
 			easeToFirstKey=bool:0
 			easeFromLastKey=bool:0
 			totalTime=float:5
-			autoCamFocusVobName=string:CAM_BUTCHER_TARGET
+			autoCamFocusVobName=string:HUNT_MOLERAT_BUTCHER
 			autoCamPlayerMovable=bool:1
 			autoCamUntriggerOnLastKey=bool:1
 			autoCamUntriggerOnLastKeyDelay=float:0

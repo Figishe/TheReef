@@ -198,6 +198,12 @@ func void TRIGGER_GROTTO_PLANKS_FOUND()
 	} else {
 		AI_Output(hero, self, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_01_15"); //Тут есть доски. Интересно, чье это логово?	
 	};
+
+	Wld_InsertNpc(GreenGobboSword, "CAPE_GROTTO_UPPER_03");
+	Wld_InsertNpc(GreenGobboClub, "CAPE_GROTTO_UPPER_03");
+	Wld_InsertNpc(GreenGobboSword, "CAPE_GROTTO_UPPER_03");
+	Wld_InsertNpc(GreenGobboClub, "CAPE_GROTTO_UPPER_03");
+	Wld_InsertNpc(GreenGobboSword, "CAPE_GROTTO_UPPER_03");
 };
 
 instance DIA_Rigger_PlanksFoundInGrotto(C_INFO)
@@ -452,7 +458,7 @@ func void ZS_DeliverPlanks()
 	AI_Teleport(Rigger, "BRIDGE_REPAIR_RIGGER");
 	AI_Teleport(Baron, "BRIDGE_BARON_PLANKS_DELIVERED");
 	AI_TurnToNpc(Baron, hero);
-	AI_Teleport(hero, "BRIDGE_REPAIR_RIGGER");
+	AI_Teleport(hero, "BRIDGE_REPAIR_HERO");
 	if PlanksFoundInBarn 
 	{
 		Wld_SendTrigger("BARN_PLANKS");
