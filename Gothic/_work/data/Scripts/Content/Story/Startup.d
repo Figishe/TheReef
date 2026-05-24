@@ -64,7 +64,7 @@ func void STARTUP_REEFCOAST ()
 {
 	ArrivedToReefCoast = TRUE;
 
-	Dist_ReactBridgeDestroyed = 1200;
+	Dist_ReactBridgeDestroyed = 350;
 	Dist_ReactGoSeekPlanksOnCape = 1200;
 	Dist_ReactGoSeekPlanksInBarn = 1200;
 	Dist_ReactGoSeekPlanksInForest = 1200;
@@ -75,7 +75,7 @@ func void STARTUP_REEFCOAST ()
 	Dist_WaypointMid = 600;
 	Dist_WaypointFar = 1000;
 
-	SetWorldTimeFrozen(5,10);
+	Wld_SetTime(5,10);
 	
 	Wld_InsertNpc(NPC_Baron,"ARRIVAL_BARON");
 	Wld_InsertNpc(NPC_Rigger,"ARRIVAL_RIGGER");

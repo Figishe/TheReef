@@ -31,7 +31,7 @@ func int ZS_FollowPC_SearchPlanks_Loop()
 	{
 		Npc_ExchangeRoutine(self, "seek_planks_SEEK_PLANKS_CAPE");
 	}
-	else if Npc_GetDistToWP(self, "BRIDGE_RIGGER") < wpSnapDist
+	else if Npc_GetDistToWP(self, "BRIDGE") < wpSnapDist
 	{
 		Npc_ExchangeRoutine(self, "seek_planks_BRIDGE_RIGGER");
 	}

@@ -81,14 +81,14 @@ func void Rtn_arrival_101 ()
 
 func void Rtn_to_bridge_101 ()
 {	
-	TA_GuidePC_Baron			(00,00,	23,00,"BRIDGE_BARON");    
-	TA_GuidePC_Baron			(23,00,	24,00,"BRIDGE_BARON");     
+	TA_GuidePC_Baron			(00,00,	23,00,"BRIDGE_OBSERVE_BARON");    
+	TA_GuidePC_Baron			(23,00,	24,00,"BRIDGE_OBSERVE_BARON");     
 };
 
 func void Rtn_wait_bridge_repair_101 ()
 {	
-	TA_Stand			(00,00,	23,00,"BRIDGE_BARON");    
-	TA_Stand			(23,00,	24,00,"BRIDGE_BARON");     
+	TA_Stand			(00,00,	23,00,"BRIDGE_OBSERVE_BARON");    
+	TA_Stand			(23,00,	24,00,"BRIDGE_OBSERVE_BARON");     
 };
 
 func void Rtn_planks_delivered_101 ()

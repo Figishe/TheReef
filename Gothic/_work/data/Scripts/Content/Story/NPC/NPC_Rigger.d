@@ -65,14 +65,14 @@ func void Rtn_arrival_102 ()
 
 func void Rtn_to_bridge_102 ()
 {	
-	TA_FollowBaron			(00,00,	23,00,"BRIDGE_RIGGER");    
-	TA_FollowBaron			(23,00,	24,00,"BRIDGE_RIGGER");     
+	TA_FollowBaron			(00,00,	23,00,"BRIDGE_OBSERVE_RIGGER");    
+	TA_FollowBaron			(23,00,	24,00,"BRIDGE_OBSERVE_RIGGER");     
 };
 
 func void Rtn_follow_seek_planks_BRIDGE_RIGGER_102 ()
 {	
-	TA_FollowPC_SearchPlanks	(00,00,	23,00,"BRIDGE_RIGGER");    
-	TA_FollowPC_SearchPlanks	(23,00,	24,00,"BRIDGE_RIGGER");     
+	TA_FollowPC_SearchPlanks	(00,00,	23,00,"BRIDGE_OBSERVE_RIGGER");    
+	TA_FollowPC_SearchPlanks	(23,00,	24,00,"BRIDGE_OBSERVE_RIGGER");     
 };
 
 func void Rtn_follow_seek_planks_SEEK_PLANKS_CAPE_102 ()
@@ -102,8 +102,8 @@ func void Rtn_wait_near_barn_102()
 
 func void Rtn_repair_bridge_102()
 {
-	TA_Stand			(00,00,	23,00,"BRIDGE_RIGGER");    
-	TA_Stand			(23,00,	24,00,"BRIDGE_RIGGER");    
+	TA_Stand			(00,00,	23,00,"BRIDGE_REPAIR_RIGGER");    
+	TA_Stand			(23,00,	24,00,"BRIDGE_REPAIR_RIGGER");    
 };
 
 func void Rtn_bridge_repaired_102 ()

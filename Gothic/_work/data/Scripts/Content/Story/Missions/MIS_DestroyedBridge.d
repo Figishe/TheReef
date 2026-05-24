@@ -39,7 +39,7 @@ instance DIA_Baron_ReachDestroyedBridge (C_INFO)
 
 func int DIA_Baron_ReachDestroyedBridge_Condition()
 {
-	return (Npc_GetDistToWP(hero, "BRIDGE_BARON") < Dist_ReactBridgeDestroyed);
+	return (Npc_GetDistToWP(hero, "BRIDGE_OBSERVE_BARON") < Dist_ReactBridgeDestroyed);
 };
 
 func void DIA_Baron_ReachDestroyedBridge_Info()
@@ -67,7 +67,7 @@ instance DIA_Rigger_ReachDestroyedBridge(C_INFO)
 
 func int DIA_Rigger_ReachDestroyedBridge_Condition()
 {
-	return (Npc_GetDistToWP(hero, "BRIDGE_BARON") < Dist_ReactBridgeDestroyed && Npc_KnowsInfo(hero, DIA_Baron_ReachDestroyedBridge) && !PlanksDelivered);
+	return (Npc_GetDistToWP(hero, "BRIDGE_OBSERVE_BARON") < Dist_ReactBridgeDestroyed && Npc_KnowsInfo(hero, DIA_Baron_ReachDestroyedBridge) && !PlanksDelivered);
 };
 
 func void DIA_Rigger_ReachDestroyedBridge_Info()
@@ -449,10 +449,10 @@ func void ZS_DeliverPlanks()
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(Rigger, "repair_bridge");
 	Npc_ExchangeRoutine(Baron, "planks_delivered");
-	AI_Teleport(Rigger, "BRIDGE_RIGGER");
+	AI_Teleport(Rigger, "BRIDGE_REPAIR_RIGGER");
 	AI_Teleport(Baron, "BRIDGE_BARON_PLANKS_DELIVERED");
 	AI_TurnToNpc(Baron, hero);
-	AI_Teleport(hero, "BRIDGE_RIGGER");
+	AI_Teleport(hero, "BRIDGE_REPAIR_RIGGER");
 	if PlanksFoundInBarn 
 	{
 		Wld_SendTrigger("BARN_PLANKS");
@@ -519,7 +519,7 @@ func void DIA_Rigger_PlanksDelivered_Info()
 
 func void TRIGGER_BRIDGE_REPAIED_BY_RIGGER()
 {
-	Wld_SendTrigger ("BRIDGE");
+	Wld_SendTrigger ("BRIDGE_MOVER");
 	BridgeRepaired = TRUE;
 	Npc_ExchangeRoutine(Baron, "bridge_repaired");
 	Npc_ExchangeRoutine(Rigger, "bridge_repaired");
