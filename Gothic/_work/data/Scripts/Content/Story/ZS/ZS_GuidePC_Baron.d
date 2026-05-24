@@ -61,7 +61,7 @@ func void B_GuidePC_Baron_AssessPlayer ()
 	}
 	else if (Npc_CanSeeNpc(self, hero))
 	{
-		B_AssessSC();
+		B_CheckForImportantInfo(self, hero);
 	};
 };
 
