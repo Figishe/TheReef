@@ -54,6 +54,43 @@ func void DIA_Baron_GoHunt_Info()
 	Wld_InsertNpc(Molerat_Hunt_2, "FP_ROAM_HUNT_MOLERAT2");
 };
 
+func void Hunt_SpawnButcherProxy(var C_NPC beast)
+{
+    if (Hunt_Butcher_Done) { return; };
+    
+    var zCVob vobBeast; vobBeast = _^(MEM_InstToPtr(beast));
+
+	// HACK: move WP to desired pos, spawn NPC there
+    var int wpPtr; wpPtr = GetWaypointPtrByName("HUNT_MOLERAT_BUTCHER"); 
+	if (wpPtr)
+	{
+		var zCWaypoint wp; wp = _^(wpPtr);
+    
+		var int origX; origX = wp.pos[0];
+		var int origY; origY = wp.pos[1];
+		var int origZ; origZ = wp.pos[2];
+		
+		wp.pos[0] = vobBeast.trafoObjToWorld[3];
+		wp.pos[1] = vobBeast.trafoObjToWorld[7];
+		wp.pos[2] = vobBeast.trafoObjToWorld[11];
+	};
+    
+    Wld_InsertNpc(Hunt_ButcherProxy, wp.name); 
+
+    Hunt_Butcher_Active = TRUE;
+};
+
+func void DIA_Baron_ProceedButcher(var C_NPC beast)
+{
+	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_CLEARED_01_10"); //Освежевать туши сможешь?
+	AI_Output(hero, self, "DIA_BARON_MOLERAT_HOLE_CLEARED_02_15"); //Конечно.
+	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_CLEARED_03_10"); //Тогда за дело. И тащи к мосту. А я пойду, посмотрю, как там твой приятель справляется.
+    AI_StopProcessInfos(self);
+	self.aivar[AIV_PARTYMEMBER] = FALSE;
+	TRIGGER_BRIDGE_REPAIED_BY_RIGGER();
+	Hunt_SpawnButcherProxy(beast);
+};
+
 instance DIA_Baron_HuntShadowbeastDead (C_INFO)
 {
 	npc			= NPC_Baron;
@@ -74,7 +111,8 @@ func void DIA_Baron_HuntShadowbeastDead_Info()
 	AI_Output(self, other, "DIA_BARON_HUNT_SHADOWBEAST_DEAD_00_10"); //Ты с ума сошел? Эта тварь легко могла нас убить!
 	AI_Output(hero, self, "DIA_BARON_HUNT_SHADOWBEAST_DEAD_01_15"); //Но ведь не убила, да?
 	AI_Output(self, other, "DIA_BARON_HUNT_SHADOWBEAST_DEAD_02_10"); //Это невероятная удача. Без арбалета у нас не было бы ни единого шанса.
-	AI_StopProcessInfos(self);
+	var C_NPC shadowbeast; shadowbeast = Hlp_GetNpc(Shadowbeast_Hunt);
+	DIA_Baron_ProceedButcher(shadowbeast);
 };
 
 instance DIA_Baron_MoleratHoleOutside (C_INFO)
@@ -89,6 +127,7 @@ instance DIA_Baron_MoleratHoleOutside (C_INFO)
 
 func int DIA_Baron_MoleratHoleOutside_Condition()
 {
+	if Npc_KnowsInfo(hero, DIA_Baron_HuntShadowbeastDead) { return FALSE; };
 	return (Npc_GetDistToWP(hero, "HUNT_MOLERAT_HOLE") < Dist_WaypointMid);
 };
 
@@ -99,39 +138,6 @@ func void DIA_Baron_MoleratHoleOutside_Info()
 	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_02_10"); //С них можно добыть жир. Под пузом толстая прослойка. Пригодится, чтобы факела сделать.
     AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self, "molerat_hole");
-};
-
-
-func void Hunt_SpawnButcherProxy()
-{
-    var C_NPC proxy;
-    var C_NPC molerat;
-
-    if (Hunt_Butcher_Done) { return; };
-    
-    molerat = Hlp_GetNpc(Molerat_Hunt_1);
-    
-    var zCVob vobMolerat; vobMolerat = _^(MEM_InstToPtr(molerat));
-
-	// HACK: move WP to desired pos, spawn NPC there
-    var int wpPtr; wpPtr = GetWaypointPtrByName("HUNT_MOLERAT_BUTCHER"); 
-	if (wpPtr)
-	{
-		var zCWaypoint wp; wp = _^(wpPtr);
-    
-		var int origX; origX = wp.pos[0];
-		var int origY; origY = wp.pos[1];
-		var int origZ; origZ = wp.pos[2];
-		
-		wp.pos[0] = vobMolerat.trafoObjToWorld[3];
-		wp.pos[1] = vobMolerat.trafoObjToWorld[7];
-		wp.pos[2] = vobMolerat.trafoObjToWorld[11];
-	};
-    
-    Wld_InsertNpc(Hunt_ButcherProxy, wp.name); 
-    proxy = Hlp_GetNpc(Hunt_ButcherProxy);
-
-    Hunt_Butcher_Active = TRUE;
 };
 
 instance DIA_Baron_MoleratsDead (C_INFO)
@@ -146,33 +152,39 @@ instance DIA_Baron_MoleratsDead (C_INFO)
 
 func int DIA_Baron_MoleratsDead_Condition()
 {
+	if Npc_KnowsInfo(hero, DIA_Baron_HuntShadowbeastDead) { return FALSE; };
 	return (Npc_KnowsInfo(hero, DIA_Baron_MoleratHoleOutside) && Npc_IsDead(Molerat_Hunt_1) && Npc_IsDead(Molerat_Hunt_2));
 };
 
 func void DIA_Baron_MoleratsDead_Info()
 {	
 	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_CLEARED_00_10"); //Этой добычи нам хватит сполна.
-	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_CLEARED_01_10"); //Освежевать туши сможешь?
-	AI_Output(hero, self, "DIA_BARON_MOLERAT_HOLE_CLEARED_02_15"); //Конечно.
-	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_CLEARED_03_10"); //Тогда за дело. И тащи к мосту. А я пойду, посмотрю, как там твой приятель справляется.
-    AI_StopProcessInfos(self);
-	self.aivar[AIV_PARTYMEMBER] = FALSE;
-	TRIGGER_BRIDGE_REPAIED_BY_RIGGER();
-	Hunt_SpawnButcherProxy();
+	var C_NPC molerat; molerat = Hlp_GetNpc(Molerat_Hunt_1);
+	DIA_Baron_ProceedButcher(molerat);
 };
 
-instance DIA_Hunt_Butcher (C_INFO)
+func void FinishHunt()
+{
+	// TODO: move to ZS
+	//Wld_SetTime(6,30);
+    Hunt_Butcher_Done   = TRUE;
+    Hunt_Butcher_Active = FALSE;
+};
+
+instance DIA_Hunt_Butcher_Molerat (C_INFO)
 {
     npc         = Hunt_ButcherProxy;
     nr          = 1;
     important   = TRUE;
-    condition   = DIA_Hunt_Butcher_Condition;
-    information = DIA_Hunt_Butcher_Info;
+    condition   = DIA_Hunt_Butcher_Molerat_Condition;
+    information = DIA_Hunt_Butcher_Molerat_Info;
     permanent   = FALSE;
 };
 
-func int DIA_Hunt_Butcher_Condition()
+func int DIA_Hunt_Butcher_Molerat_Condition()
 {
+	if !Npc_KnowsInfo(hero, DIA_Baron_MoleratsDead) { return FALSE; };
+
     var C_NPC proxy;
 
     if (!Hunt_Butcher_Active) { return FALSE; };
@@ -185,26 +197,84 @@ func int DIA_Hunt_Butcher_Condition()
     return (Npc_GetDistToNpc(hero, proxy) < 2000);
 };
 
-func void DIA_Hunt_Butcher_Info()
+func void DIA_Hunt_Butcher_Molerat_Info()
 {
-    var C_NPC proxy;
+	// Wld_SendTrigger("CAM_BUTCHER");
+	AI_GotoNpc(hero, self);
+	AI_TurnToNpc(hero, self);
+    AI_PlayAni(hero, "T_PLUNDER");
 
-    proxy = Hlp_GetNpc(Hunt_ButcherProxy);
-
-    Wld_SetTime(6,30);
-	Wld_SendTrigger("CAM_BUTCHER");
-	AI_GotoNpc(hero, proxy);
-    AI_PlayAni(hero, "T_STAND_2_S0");
-
-    AI_Output(hero, hero, "DIA_HERO_HUNT_BUTCHER_00_15"); //Бедная животина, отродясь тут людей не видала.
-    AI_Output(hero, hero, "DIA_HERO_HUNT_BUTCHER_01_15"); //Но мяско, да пожарить! 
+    AI_Output(other, self, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_00_15"); //Бедная животина, отродясь тут людей не видала.
+    AI_Output(other, self, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_01_15"); //Но мяско, да пожарить! 
+	AI_PlayAni(other, "T_PLUNDER");
+	AI_Output(self, other, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_02_15"); //А ты, стало быть, людей повидал достаточно?
+	AI_Output(other, self, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_03_15"); //Чего?..
+	AI_Output(self, other, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_04_15"); //Ну так что? Стоило оно того?
+	AI_Output(other, self, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_05_15"); //Ты вообще сдох.
+	AI_PlayAni(other, "T_BORINGKICK");
+	AI_Output(self, other, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_06_15"); //Зато жил свободно. Грязно, голодно - но свободно.
+	AI_Output(self, other, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_07_15"); //А тобой командуют, как ручной шавкой. 
+	AI_Output(self, other, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_08_15"); //Один приказал - и ты уже роешься у меня в брюхе, пока он бережет свои чистые ручки.
+	AI_Output(other, self, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_09_15"); //Да что ты вообще можешь обо мне знать? Ты просто груда мяса и костей. Тварь без мозгов и сознания.
+	AI_PlayAni(other, "T_PLUNDER");
+	AI_Output(self, other, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_10_15"); //Ты - это я. Или я - это ты. Просто чуть позже... Приятного аппетита.
 
     CreateInvItems(hero, ItFoMuttonRaw, 2);
 
-    Hunt_Butcher_Done   = TRUE;
-    Hunt_Butcher_Active = FALSE;
+	FinishHunt();
+    AI_StopProcessInfos(self);
+};
 
-    AI_StopProcessInfos(hero);
+instance DIA_Shadowbeast_HuntButcherShadowbeast (C_INFO)
+{
+	npc			= Hunt_ButcherProxy;
+	nr			= 1;
+	condition	= DIA_Shadowbeast_HuntButcherShadowbeast_Condition;
+	information	= DIA_Shadowbeast_HuntButcherShadowbeast_Info;
+	permanent	= 0;
+	important	= 1;
+};
+
+func int DIA_Shadowbeast_HuntButcherShadowbeast_Condition()
+{
+	if !Npc_KnowsInfo(hero, DIA_Baron_HuntShadowbeastDead) { return FALSE; };
+
+    var C_NPC proxy;
+
+    if (!Hunt_Butcher_Active) { return FALSE; };
+    if (Hunt_Butcher_Done)   { return FALSE; };
+
+    proxy = Hlp_GetNpc(Hunt_ButcherProxy);
+
+    if (!Hlp_IsValidNpc(proxy)) { return FALSE; };
+
+    return (Npc_GetDistToNpc(hero, proxy) < 2000);
+};
+
+func void DIA_Shadowbeast_HuntButcherShadowbeast_Info()
+{
+	AI_GotoNpc(hero, self);
+	AI_TurnToNpc(hero, self);
+	AI_Output(hero, self, "DIA_SHADOWBEAST_HUNT_BUTCHER_SHADOWBEAST_00_15"); //Вот же громадина... Скольких ты тут порвал?
+	AI_PlayAni(hero, "T_SEARCH");
+	AI_Output(self, hero, "DIA_SHADOWBEAST_HUNT_BUTCHER_SHADOWBEAST_01_00"); //Меньше, чем ты думаешь.
+	AI_Output(hero, self, "DIA_SHADOWBEAST_HUNT_BUTCHER_SHADOWBEAST_02_15"); //Чего?..
+	AI_Output(self, hero, "DIA_SHADOWBEAST_HUNT_BUTCHER_SHADOWBEAST_03_00"); //Не смотри так. Смерть иногда делает существ разговорчивее.
+	AI_PlayAni(hero, "T_PLUNDER");
+	AI_Output(hero, self, "DIA_SHADOWBEAST_HUNT_BUTCHER_SHADOWBEAST_04_15"); //Для забитого зверя ты слишком дружелюбен.
+	AI_Output(self, hero, "DIA_SHADOWBEAST_HUNT_BUTCHER_SHADOWBEAST_05_00"); //Ты победил. Да и смерть - не худшее, что случается с хищником.
+	AI_Output(hero, self, "DIA_SHADOWBEAST_HUNT_BUTCHER_SHADOWBEAST_06_15"); //И что же может быть хуже смерти?
+	AI_PlayAni(hero, "T_PLUNDER");
+	AI_Output(self, hero, "DIA_SHADOWBEAST_HUNT_BUTCHER_SHADOWBEAST_07_00"); //Жить без собственной воли. Убивать по чужому приказу. 
+	AI_Output(self, hero, "DIA_SHADOWBEAST_HUNT_BUTCHER_SHADOWBEAST_08_00"); //И однажды понять, что от тебя самого ничего не осталось.
+	AI_PlayAni (hero, "R_SCRATCHHEAD");
+	AI_Output(self, hero, "DIA_SHADOWBEAST_HUNT_BUTCHER_SHADOWBEAST_10_00"); //Ладно... Забирай мясо, шкуру, трофеи.
+	AI_PlayAni(hero, "T_PLUNDER");
+	
+	CreateInvItems(hero, ItFoMuttonRaw, 2);
+
+	FinishHunt();
+    AI_StopProcessInfos(self);
 };
 
 
