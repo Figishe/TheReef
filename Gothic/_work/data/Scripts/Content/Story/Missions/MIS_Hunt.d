@@ -169,6 +169,8 @@ func void ZS_ButcherDone()
 	SetWorldTimeFrozen(6,30);
     Hunt_Butcher_Done   = TRUE;
     Hunt_Butcher_Active = FALSE;
+	C_ZSInit();
+	AI_StopProcessInfos(self);
 };
 
 instance DIA_Hunt_Butcher_Molerat (C_INFO)
@@ -219,7 +221,6 @@ func void DIA_Hunt_Butcher_Molerat_Info()
 	AI_PlayAni(other, "T_PLUNDER");
 	AI_Output(self, other, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_10_15"); //Ты - это я. Или я - это ты. Просто чуть позже... Приятного аппетита.
 
-    AI_StopProcessInfos(self);
 	AI_StartState(self, ZS_ButcherDone, 1, "");
 };
 
@@ -270,7 +271,6 @@ func void DIA_Shadowbeast_HuntButcherShadowbeast_Info()
 	AI_PlayAni(hero, "T_PLUNDER");
 	AI_Output(self, other, "DIA_SHADOWBEAST_HUNT_BUTCHER_SHADOWBEAST_11_00"); //Удачи тебе, человек. В ваших землях она нужна куда больше, чем в наших.
 
-    AI_StopProcessInfos(self);
 	AI_StartState(self, ZS_ButcherDone, 1, "");
 };
 
