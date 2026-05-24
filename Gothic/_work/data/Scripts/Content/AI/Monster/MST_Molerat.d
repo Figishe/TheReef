@@ -69,7 +69,7 @@ INSTANCE Molerat	(Mst_Default_Molerat)
 	Set_Molerat_Visuals();
 	Npc_SetToFistMode(self);
 	
-	CreateInvItems (self, ItFoMuttonRaw, 2);
+	CreateInvItems (self, ItFoMoleratMeatRaw, 1);
 };
 
 
@@ -100,5 +100,5 @@ INSTANCE YMolerat	(Mst_Default_Molerat)
 
 	Npc_SetToFistMode(self);
 
-	CreateInvItems (self, ItFoMuttonRaw, 1);
+	CreateInvItems (self, ItFoMoleratMeatRaw, 1);
 };

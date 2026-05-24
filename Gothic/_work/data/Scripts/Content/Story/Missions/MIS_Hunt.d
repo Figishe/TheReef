@@ -5,21 +5,21 @@ instance Molerat_Hunt_1 (Mst_Default_Molerat)
 {
 	Set_Molerat_Visuals();
 	Npc_SetToFistMode(self);
-	CreateInvItems (self, ItFoMuttonRaw, 2);
+	CreateInvItems (self, ItFoMoleratMeatRaw, 3);
 };
 
 instance Molerat_Hunt_2 (Mst_Default_Molerat) 
 {
 	Set_Molerat_Visuals();
 	Npc_SetToFistMode(self);
-	CreateInvItems (self, ItFoMuttonRaw, 2);
+	CreateInvItems (self, ItFoMoleratMeatRaw, 3);
 };
 
 instance Shadowbeast_Hunt	(Mst_Default_Shadowbeast)
 {
 	Set_Shadowbeast_Visuals();
 	Npc_SetToFistMode(self);
-	CreateInvItems (self,ItFoMuttonRaw,4);
+	CreateInvItems (self,ItFoShadowbeastMeatRaw,6);
 };
 
 instance DIA_Baron_GoHunt (C_INFO)
@@ -219,8 +219,6 @@ func void DIA_Hunt_Butcher_Molerat_Info()
 	AI_PlayAni(other, "T_PLUNDER");
 	AI_Output(self, other, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_10_15"); //Ты - это я. Или я - это ты. Просто чуть позже... Приятного аппетита.
 
-    CreateInvItems(hero, ItFoMuttonRaw, 2);
-
     AI_StopProcessInfos(self);
 	AI_StartState(self, ZS_ButcherDone, 1, "");
 };
@@ -271,8 +269,6 @@ func void DIA_Shadowbeast_HuntButcherShadowbeast_Info()
 	AI_Output(self, hero, "DIA_SHADOWBEAST_HUNT_BUTCHER_SHADOWBEAST_10_00"); //Ладно... Забирай мясо, шкуру, трофеи.
 	AI_PlayAni(hero, "T_PLUNDER");
 	AI_Output(self, other, "DIA_SHADOWBEAST_HUNT_BUTCHER_SHADOWBEAST_11_00"); //Удачи тебе, человек. В ваших землях она нужна куда больше, чем в наших.
-	
-	CreateInvItems(hero, ItFoMuttonRaw, 2);
 
     AI_StopProcessInfos(self);
 	AI_StartState(self, ZS_ButcherDone, 1, "");
@@ -302,3 +298,51 @@ func void DIA_Baron_Jerky_Info()
 	AI_Output(self, hero, "DIA_BARON_JERKY_02_10"); //А вяленое мясо оставим на крайний случай. Кто знает, управимся ли до заката.
 };
 
+instance DIA_Baron_HuntFinallyMeat (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 1;
+	condition	= DIA_Baron_HuntFinallyMeat_Condition;
+	information	= DIA_Baron_HuntFinallyMeat_Info;
+	permanent	= 0;
+	important	= 1;
+};
+
+func int DIA_Baron_HuntFinallyMeat_Condition()
+{
+	return Hunt_Butcher_Done;
+};
+
+func void DIA_Baron_HuntFinallyMeat_Info()
+{
+	var int moleratMeat; moleratMeat = Npc_HasItems(other, ItFoMoleratMeatRaw);
+	var int shadowbeastMeat; shadowbeastMeat = Npc_HasItems(other, ItFoShadowbeastMeatRaw);
+	var int carriedMeat; carriedMeat = moleratMeat + shadowbeastMeat;
+
+	if carriedMeat > 5
+	{
+		AI_Output(self, other, "DIA_BARON_HUNT_FINALLY_MEAT_00_10"); //Где ты пропадал? Нам надо двигаться дальше.
+		AI_Output(hero, self, "DIA_BARON_HUNT_FINALLY_MEAT_01_15"); //Да вот, несу мясо.
+		AI_Output(self, other, "DIA_BARON_HUNT_FINALLY_MEAT_02_10"); //Отлично. Давай сюда. Позже разведем костер.
+	} 
+	else if carriedMeat > 0
+	{
+		AI_Output(self, other, "DIA_BARON_HUNT_FINALLY_LOW_MEAT_00_10"); //Где ты пропадал? И где добыча?
+		AI_Output(hero, self, "DIA_BARON_HUNT_FINALLY_LOW_MEAT_01_15"); //Это все мясо, что я донес.
+		AI_Output(self, other, "DIA_BARON_HUNT_FINALLY_LOW_MEAT_02_10"); //Да уж, негусто. Волкам все оставил?
+		AI_Output(self, other, "DIA_BARON_HUNT_FINALLY_LOW_MEAT_03_10"); //Ладно, неважно. Мы не пировать сюда пришли.	
+	}
+	else
+	{
+		AI_Output(self, other, "DIA_BARON_HUNT_FINALLY_NO_MEAT_00_10"); //Где ты пропадал? И где добыча?
+		AI_Output(hero, self, "DIA_BARON_HUNT_FINALLY_NO_MEAT_01_15"); //Я съел все мясо...
+		AI_Output(self, other, "DIA_BARON_HUNT_FINALLY_NO_MEAT_02_10"); //Ты дурак? Сырое?
+		AI_Output(hero, self, "DIA_BARON_HUNT_FINALLY_NO_MEAT_03_15"); //А что? Сковородки у нас все равно нет.
+		AI_Output(self, other, "DIA_BARON_HUNT_FINALLY_NO_MEAT_04_10"); //Ты меня удивляешь. Следующего зверя будешь сам добывать.
+	};	
+
+	B_GiveInvItems(other, self, ItFoMoleratMeatRaw, moleratMeat);
+	B_GiveInvItems(other, self, ItFoShadowbeastMeatRaw, shadowbeastMeat);
+	
+	AI_StopProcessInfos(self);
+};

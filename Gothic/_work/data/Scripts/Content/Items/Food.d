@@ -51,6 +51,17 @@ const int	Value_Dunkelkraut	=	17;		const int	Mana_Dunkelkraut	=	20;
 const int	Value_Steimwurzel	=	20;		const int	Mana_Steinwurzel	=	25;
 const int	Value_Drachenwurzel	=	23;		const int	Mana_Drachenwurzel	=	30;
 
+const int   Strength_UP_S = 1;
+const int   Strength_UP_M = 2;
+const int   Strength_UP_L = 5;
+
+const int   Dexterity_UP_S = 1;
+const int   Dexterity_UP_M = 2;
+const int   Dexterity_UP_L = 5;
+
+const int   Mana_UP_S = 2;
+const int   Mana_UP_M = 3;
+const int   Mana_UP_L = 7;
 
 /*******************************************************************************************
 **	Essbares				                                          					**
@@ -504,13 +515,13 @@ INSTANCE ItFo_Plants_Flameberry_01(C_Item)
 	scemeName			=	"FOOD";
 
 	description			= name;
-	TEXT[1]				= NAME_Bonus_HP;				COUNT[1]	= HP_Flammendorn;
+	TEXT[1]				= NAME_Bonus_Dex;				COUNT[1]	= Dexterity_UP_S;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Flammendorn;
 };
 
 		func void Useflame ()
 		{
-			Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_Flammendorn);
+			B_RaiseAttribute(ATR_DEXTERITY, Dexterity_UP_S);
 			PrintDebugNpc 		(PD_ITEM_MOBSI, "Ich esse Flammendorn");
 		};
 		
@@ -558,13 +569,13 @@ INSTANCE ItFo_Plants_Velayis_01(C_Item)
 	scemeName			=	"FOOD";
 
 	description			= name;
-	TEXT[1]				= NAME_Bonus_HP;				COUNT[1]	= HP_Velayis;
+	TEXT[1]				= NAME_Bonus_Dex;				COUNT[1]	= Dexterity_UP_M;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Velayis;
 };
 
 		func void UseVelayis ()
 		{			
-			Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_Velayis);
+			B_RaiseAttribute(ATR_DEXTERITY, Dexterity_UP_M);
 			PrintDebugNpc 		(PD_ITEM_MOBSI, "Ich esse Velayis");
 		};
 
@@ -584,13 +595,14 @@ INSTANCE ItFo_Plants_mountainmoos_01(C_Item)
 	scemeName			=	"FOOD";
 
 	description			= name;
-	TEXT[1]				= NAME_Bonus_HP;				COUNT[1]	= HP_Bergmoos;
+	TEXT[1]				= NAME_Bonus_Str;				COUNT[1]	= Strength_UP_S;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Bergmoos;
 };
 
 		func void Usemoos ()
 		{
-			Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_Bergmoos);
+
+			B_RaiseAttribute(ATR_STRENGTH, Strength_UP_S);
 			PrintDebugNpc 		(PD_ITEM_MOBSI, "Ich esse Moos");
 		};
 		
@@ -610,13 +622,13 @@ INSTANCE ItFo_Plants_mountainmoos_02(C_Item)
 	scemeName			=	"FOOD";
 
 	description			= name;
-	TEXT[1]				= NAME_Bonus_HP;				COUNT[1]	= HP_Grabmoos;
+	TEXT[1]				= NAME_Bonus_Str;				COUNT[1]	= Strength_UP_M;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Grabmoos;
 };
 
 		func void Usemoos2 ()
 		{
-			Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_Grabmoos);
+			B_RaiseAttribute(ATR_STRENGTH, Strength_UP_M);
 			PrintDebugNpc 		(PD_ITEM_MOBSI, "Ich esse GrabMoos");
 		};
 
@@ -981,13 +993,14 @@ INSTANCE ItFo_Plants_Stoneroot_01(C_Item)
 	scemeName			=	"FOOD";
 
 	description			= name;
-	TEXT[1]				= NAME_Bonus_Mana;				COUNT[1]	= Mana_Steinwurzel;
+	TEXT[1]				= NAME_Bonus_ManaMax;			COUNT[1]	= Mana_UP_S;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Steimwurzel;
 };
 
 		func void Useroot ()
 		{
-			Npc_ChangeAttribute	(self,	ATR_MANA,	Mana_Steinwurzel);
+			B_RaiseAttribute(ATR_MANA_MAX, Mana_UP_S);
+			Npc_ChangeAttribute(self, ATR_MANA, Mana_UP_S);
 			PrintDebugNpc 		(PD_ITEM_MOBSI, "Ich esse Steinwurzel");
 		}; 
 		
@@ -1007,13 +1020,14 @@ INSTANCE ItFo_Plants_Stoneroot_02(C_Item)
 	scemeName			=	"FOOD";
 
 	description			= name;
-	TEXT[1]				= NAME_Bonus_Mana;				COUNT[1]	= Mana_Drachenwurzel;
+	TEXT[1]				= NAME_Bonus_ManaMax;			COUNT[1]	= Mana_UP_M;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Drachenwurzel;
 };
 
 		func void Useroot2 ()
 		{
-			Npc_ChangeAttribute	(self,	ATR_MANA,	Mana_Drachenwurzel);
+			B_RaiseAttribute(ATR_MANA_MAX, Mana_UP_M);
+			Npc_ChangeAttribute(self, ATR_MANA, Mana_UP_M);
 			PrintDebugNpc 		(PD_ITEM_MOBSI, "Ich esse Drachenwurzel");
 		}; 
 		  

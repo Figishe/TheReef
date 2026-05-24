@@ -69,5 +69,5 @@ INSTANCE Shadowbeast	(Mst_Default_Shadowbeast)
 {
 	Set_Shadowbeast_Visuals();
 	Npc_SetToFistMode(self);
-	CreateInvItems (self,ItFoMuttonRaw,4);
+	CreateInvItems (self,ItFoShadowbeastMeatRaw,4);
 };

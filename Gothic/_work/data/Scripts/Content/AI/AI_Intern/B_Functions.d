@@ -530,6 +530,12 @@ func void B_GiveInvItems(var C_NPC giver, var C_NPC taker, var int itemInstance,
 {
 	PrintDebugNpc	(PD_ZS_DETAIL,	"B_GiveInvItems");
 
+	if amount <= 0
+	{
+		PrintDebugNpc	(PD_ZS_DETAIL,	"...skip, non-positive amount");
+		return;
+	};
+
 	//-------- Gegenstand übertragen --------
 	Npc_RemoveInvItems	(giver,	itemInstance,	amount);
 	CreateInvItems		(taker,	itemInstance,	amount);
