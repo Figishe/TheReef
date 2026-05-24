@@ -75,7 +75,7 @@ func void STARTUP_REEFCOAST ()
 	Dist_WaypointMid = 600;
 	Dist_WaypointFar = 1000;
 
-	Wld_SetTime(5,10);
+	SetWorldTimeFrozen(5,10);
 	
 	Wld_InsertNpc(NPC_Baron,"ARRIVAL_BARON");
 	Wld_InsertNpc(NPC_Rigger,"ARRIVAL_RIGGER");
