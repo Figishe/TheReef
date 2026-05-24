@@ -163,10 +163,9 @@ func void DIA_Baron_MoleratsDead_Info()
 	DIA_Baron_ProceedButcher(molerat);
 };
 
-func void FinishHunt()
+func void ZS_ButcherDone()
 {
-	// TODO: move to ZS
-	//Wld_SetTime(6,30);
+	SetWorldTimeFrozen(6,30);
     Hunt_Butcher_Done   = TRUE;
     Hunt_Butcher_Active = FALSE;
 };
@@ -194,7 +193,7 @@ func int DIA_Hunt_Butcher_Molerat_Condition()
 
     if (!Hlp_IsValidNpc(proxy)) { return FALSE; };
 
-    return (Npc_GetDistToNpc(hero, proxy) < 2000);
+    return (Npc_GetDistToNpc(hero, proxy) < 500);
 };
 
 func void DIA_Hunt_Butcher_Molerat_Info()
@@ -221,8 +220,8 @@ func void DIA_Hunt_Butcher_Molerat_Info()
 
     CreateInvItems(hero, ItFoMuttonRaw, 2);
 
-	FinishHunt();
     AI_StopProcessInfos(self);
+	AI_StartState(self, ZS_ButcherDone, 1, "");
 };
 
 instance DIA_Shadowbeast_HuntButcherShadowbeast (C_INFO)
@@ -248,7 +247,7 @@ func int DIA_Shadowbeast_HuntButcherShadowbeast_Condition()
 
     if (!Hlp_IsValidNpc(proxy)) { return FALSE; };
 
-    return (Npc_GetDistToNpc(hero, proxy) < 2000);
+    return (Npc_GetDistToNpc(hero, proxy) < 500);
 };
 
 func void DIA_Shadowbeast_HuntButcherShadowbeast_Info()
@@ -270,11 +269,12 @@ func void DIA_Shadowbeast_HuntButcherShadowbeast_Info()
 	AI_PlayAni (hero, "R_SCRATCHHEAD");
 	AI_Output(self, hero, "DIA_SHADOWBEAST_HUNT_BUTCHER_SHADOWBEAST_10_00"); //Ладно... Забирай мясо, шкуру, трофеи.
 	AI_PlayAni(hero, "T_PLUNDER");
+	AI_Output(self, other, "DIA_SHADOWBEAST_HUNT_BUTCHER_SHADOWBEAST_11_00"); //Удачи тебе, человек. В ваших землях она нужна куда больше, чем в наших.
 	
 	CreateInvItems(hero, ItFoMuttonRaw, 2);
 
-	FinishHunt();
     AI_StopProcessInfos(self);
+	AI_StartState(self, ZS_ButcherDone, 1, "");
 };
 
 

@@ -165,6 +165,7 @@ func int ZS_GuidePC_Baron_Loop ()
 	else
 	{
 		B_SmartTurnToNpc(self,	hero);
+		B_GuidePC_Baron_AssessPlayer();
 	};
 
 	AI_Wait				(self,	1);		

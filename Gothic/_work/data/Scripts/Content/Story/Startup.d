@@ -44,7 +44,7 @@ func void STARTUP_WORLD ()
 
 func void STARTUP_REEFINTRO ()	
 {
-	Wld_SetTime(5,00);
+	SetWorldTimeFrozen(5,00);
 	Wld_InsertNpc(NPC_Guard,"WP_BALCONY_03");
 	Wld_InsertNpc(NPC_Baron,"WP_BALCONY_04");
 	Wld_InsertNpc(NPC_Rigger,"BAY_RIGGER");
