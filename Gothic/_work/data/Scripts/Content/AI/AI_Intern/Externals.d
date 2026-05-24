@@ -2,881 +2,876 @@
 
 
 // *******************************************************************************************
-// ***                                       PRINT                                         ***
+// *** PRINT                                         ***
 // *******************************************************************************************
 
 FUNC VOID Print 				( VAR STRING s0 ) { };
-// Ausgabebefehl, der Text ins Game schreibt (wie OutputunitTexte)
+// Output command that writes text into the game (like OutputunitTexts)
 FUNC VOID PrintMulti 			( VAR STRING s0, VAR STRING s1, VAR STRING s2, VAR STRING s3, VAR STRING s4 ) { };
-// Printbefehl, der aus den angegebenen Strings einen Auswählt und auf den Bildschirm schreibt
+// Print command that selects one of the specified strings and writes it to the screen
 FUNC VOID PrintDebug			(VAR STRING s)	 { };
-// Printausgabe, die nur bei eingeschaltetem Debugmodus (Alt+D) im Spy/logfile ausgegeben wird
+// Print output that is only output in the Spy/logfile when debug mode (Alt+D) is enabled
 func VOID PrintScreen           (var INT dialogNr, VAR STRING msg, VAR INT posx, VAR INT posy, VAR STRING font, VAR INT timeSec) { };
-// Gibt den Text 'msg' auf dem Bildschrim aus und benutzt dabei den Font 'font'.
-// Die Position ist für jede Koordinate eine Zahl zwischen 0 und 99 und gibt die prozentuale Position an.
-// Der Ursprung befindet sich oben links (also 0% X und 0% Y)
+// Outputs the text 'msg' on the screen using the font 'font'.
+// The position is a number between 0 and 99 for each coordinate and specifies the percentage position.
+// The origin is at the top left (i.e. 0% X and 0% Y)
 
 // *******************************************************************************************
-// ***                                          MISC                                       ***
+// *** MISC                                       ***
 // *******************************************************************************************
 
 FUNC INT 	Hlp_Random 			( VAR INT n0 ) { return 0; };
-// erzeugt einen Zufallswert (wobei n0 Obergrenze : [0..n0-1] ) Rückgabewert integer 
+// generates a random value (where n0 is the upper limit: [0..n0-1]) return value integer 
 FUNC INT    Hlp_StrCmp			(VAR STRING s1, VAR STRING s2) { return 0; };
-// Hilfsfunktion um zwei Strings miteinander zu vergleichen liefert bei Gleichheit eins zurück
+// Helper function to compare two strings with each other; returns one if they are equal
 FUNC INT  	Hlp_IsValidNpc			(VAR C_NPC self)					{ return 0; };
-// Prüfe ob NSC-Instanz gültig und initialisiert ist. True/False
+// Check if NPC instance is valid and initialized. True/False
 FUNC INT  	Hlp_IsValidItem			(VAR C_ITEM item)					{ return 0; };
-// Prüfe ob Item-Instanz gültig und initialisiert ist True/False
+// Check if item instance is valid and initialized. True/False
 // -------------------------------------------------------------------------------------------
 FUNC INT 	Hlp_IsItem 				(VAR C_Item item, VAR INT instanceName)
-// Prüft, ob der Gegenstand 'item' den Instanznamen 'instanceName' trägt. Will man z.B. testen,
-// ob die globale Variable item Pfeile sind (ItMuArrow) ruft man Hlp_IsItem(item,ItMuArrow) auf.
-// Gribt bei Gleichheit TRUE, sonst FALSE zurück.
+// Checks whether the item 'item' has the instance name 'instanceName'. If you want to test, for example,
+// whether the global variable item is arrows (ItMuArrow), you call Hlp_IsItem(item,ItMuArrow).
+// Returns TRUE if equal, otherwise FALSE.
 FUNC C_NPC 	Hlp_GetNpc				(VAR INT instanceName) { };
-// Ermittle einen NSC über den Instanznamen. Dieser kann einer Variablen zugewiesen werden und ist somit gezielt verfügbar
+// Determine an NPC via the instance name. This can be assigned to a variable and is thus specifically available
 FUNC INT 	Hlp_GetInstanceID 		( VAR C_NPC npc ) { return 0; };
-// liefert die interne ID ( nicht Var aus der Instanz) zurück, um z.B. other mit self vergleichen zu können ( integer Vergleich)
+// returns the internal ID (not the Var from the instance) in order to be able to compare other with self, for example (integer comparison)
 FUNC INT 	Hlp_GetInstanceID 		( VAR C_ITEM item ) { return 0; };
-// liefert die interne ID ( nicht Var aus der Instanz) zurück, um zwei items miteinander vergleichen zu können ( integer Vergleich)
+// returns the internal ID (not the Var from the instance) in order to be able to compare two items with each other (integer comparison)
 // *******************************************************************************************
-// ***                                      WARTEN / ZEIT                                  ***
+// *** WAIT / TIME                                    ***
 // *******************************************************************************************
 
 FUNC VOID 	AI_Wait 			( VAR C_NPC n0, VAR float n1 ) { };
-// Character wird für n1 Sekunden in einen Wait-Zustand versetzt, 
-// d.h. er tut nichts, aber Treffer etc.(passive Wahrnehmung) werden registriert
+// Character is placed in a wait state for n1 seconds, 
+// i.e. he does nothing, but hits etc. (passive perception) are registered
 
 FUNC INT	Npc_GetStateTime		(VAR C_NPC self) { return 0; };
-// Liefert Anzahl Sekunden, wie lange der NSC sich in diesem Zustand im "Loop" befindet.
+// Returns the number of seconds the NPC has been in the "loop" of this state.
 FUNC VOID	Npc_SetStateTime		(VAR C_NPC self, VAR INT seconds) { };
-// _Setzt_ Anzahl Sekunden, wie lange der NSC sich in diesem Zustand im "Loop" befindet. 
-//--> Das ist dann über Npc_GetStateTime abfragbar.
+// _Sets_ the number of seconds the NPC is in the "loop" of this state. 
+//--> This can then be queried via Npc_GetStateTime.
 
 FUNC INT	Wld_GetDay			() {};
-// Liefert den aktuellen Tag zurück (Zähler), hierbei ist der StartTag (Gamestart) = 0.
+// Returns the current day (counter), where the start day (game start) = 0.
 FUNC INT    Wld_IsTime			(VAR INT hour1, VAR INT min1, VAR INT hour2, VAR INT min2) { return 0; };
-// Liefert "1" wenn aktuelle Weltzeit zwischen den beiden angegebenen Zeiten liegt (von - bis)
+// Returns "1" if the current world time is between the two specified times (from - to)
 
 
 
 // *******************************************************************************************
-// ***                                       NSC-STEUERUNG                                 ***
+// *** NPC CONTROL                                   ***
 // *******************************************************************************************
 
-// --------------------------------------- NSC EINFUEGEN -------------------------------------
+// --------------------------------------- INSERT NPC -------------------------------------
 FUNC VOID 	Wld_InsertNpc				(VAR INT npcInstance, VAR STRING spawnPoint) 		{ };
-// Füge NSC in Welt ein. Wobei SPawnpoint entweder ein WP oder ein FP sein darf.
+// Insert NPC into the world. Where spawnPoint can be either a WP or an FP.
 func void 	Wld_InsertNpcAndRespawn (VAR INT instance, VAR STRING spawnPoint, VAR FLOAT spawnDelay)
-// Füge NSC in Welt ein. Wobei SPawnpoint entweder ein WP oder ein FP sein darf. Stirbt dieser NSC wird
-// nach "spawnDelay"-Sekunden ein neuer NSC am Spawnpoint erzeugt.
+// Insert NPC into the world. Where spawnPoint can be either a WP or an FP. If this NPC dies,
+// a new NPC is created at the spawnPoint after "spawnDelay" seconds.
 
-// ------------------------------------- ANIMATIONEN SPIELEN ---------------------------------
+// ------------------------------------- PLAY ANIMATIONS ---------------------------------
 
-FUNC VOID 	AI_PlayAni 				(VAR C_NPC n0, VAR STRING s0 ) { };
-// Npc-Instanz spielt die angegebene Animation ab
+FUNC VOID 	AI_PlayAni 				(var C_NPC n0, VAR STRING s0 ) { };
+// NPC instance plays the specified animation
 FUNC VOID	AI_StandUp				(VAR C_NPC self) {};
-// - Ist der Nsc in einem Animatinsstate, wird die passende Rücktransition abgespielt.
-// - Benutzt der NSC gerade ein MOBSI, poppt er ins stehen.	
+// - If the NPC is in an animation state, the matching backward transition is played.
+// - If the NPC is currently using a MOBSI, he pops into standing.	
 func void	AI_StandUpQuick 		(VAR C_NPC self)
-// Wie AI_StandUp(), jedoch werden keine Rücktransitionen abgespielt, sondern auch dort wird
-// sofort in den Grundzustand "gepoppt". Wichtig für sehr eilige Situationen!
+// Like AI_StandUp(), but no backward transitions are played; instead, it immediately
+// "pops" into the basic state. Important for very urgent situations!
 FUNC VOID 	AI_Quicklook			(VAR C_NPC self, VAR C_NPC other) { };
-// NSC kurz ( 2 sec) anschauen ( nur Kopf bewegt sich )
+// Look at NPC briefly (2 sec) (only the head moves)
 FUNC VOID 	AI_LookAt				(VAR C_NPC self, VAR STRING name) { };
-// Schaue auf einen Wegpunkt (Wegpunktname angeben) oder auf ein anderes Objekt (Vobname angeben)
+// Look at a waypoint (specify waypoint name) or another object (specify vob name)
 FUNC VOID 	AI_LookAtNpc			(VAR C_NPC self, VAR C_NPC other) { };
-// Schaue zu einem NSC
+// Look at an NPC
 FUNC VOID 	AI_StopLookAt			(VAR C_NPC self) { };
-// wieder geradeaus schauen
+// Look straight ahead again
 FUNC VOID 	AI_PointAt				(VAR C_NPC self, VAR STRING name) { };
-// Zeige auf einen Wegpunkt (Wegpunktname angeben) oder auf ein anderes Objekt (Vobname angeben)
+// Point at a waypoint (specify waypoint name) or another object (specify vob name)
 FUNC VOID 	AI_PointAtNpc			(VAR C_NPC self, VAR C_NPC other) { };
-// Zeige auf einen NSC
+// Point at an NPC
 FUNC VOID 	AI_StopPointAt			(VAR C_NPC self) { };
-// nicht mehr auf etwas zeigen
+// Stop pointing at something
 
-// ------------------------------------- NSC NIMMT / LEGT WEG -------------------------------
+// ------------------------------------- NPC TAKES / PUTS AWAY -------------------------------
 FUNC VOID 	AI_TakeItem				(VAR C_NPC self, VAR C_ITEM item) {};
-// der Npc nimmt mit dieser Funktion die globale Item-Instanz auf 
+// the NPC picks up the global item instance with this function 
 FUNC VOID	AI_DropItem				(VAR C_NPC self, VAR INT itemid) {};
-// Item(itemid) wird auf den Boden fallen gelassen
+// Item(itemid) is dropped onto the ground
 
 // ------------------------------------------- USE ITEM -------------------------------------
 FUNC VOID 	AI_UseItem				(VAR C_NPC self, VAR INT itemInstance) { };
-// Item bis zum Ende benutzen
+// Use item until the end
 FUNC VOID 	AI_UseItemToState		(VAR C_NPC self, VAR INT itemInstance, VAR INT state) 	{ };
-// Item benutzen bis zum angegebenen State
+// Use item up to the specified state
 
-// ---------------------------------------- NSC BENUTZT MOB ---------------------------------
+// ---------------------------------------- NPC USES MOB ---------------------------------
 
 FUNC INT	AI_UseMob				(VAR C_NPC self, VAR STRING schemeName, VAR INT targetState) { return 0; };
-// Benutze Mob mit angegebenen Schema-Namen bis zum Zustand "targetState". Wird diese Funktion aufgerufen
-// und der angegebene 'targetState' ist bereits vorhanden, läuft der NSC zwar trotzdem zum MOB, tut dann aber nichts
+// Use MOB with the specified scheme name up to the state "targetState". If this function is called
+// and the specified 'targetState' already exists, the NPC still walks to the MOB but then does nothing
 FUNC INT  	Wld_IsMobAvailable		(VAR C_NPC self, VAR STRING schemeName) {};
-// Sucht sich ein Mobsi im Umkreis von 10m und liefert TRUE falls gefunden. MOB wird nur zurückgeliefert, wenn es nicht besetzt ist.
+// Looks for a MOBSI within a 10m radius and returns TRUE if found. MOB is only returned if it is not occupied.
 func int	Wld_GetMobState			(var C_NPC self, var string schemeName );
-// Liefert den State zum nächsten Mob mit 'schemeName' zurück bzw. '-1' wenn kein solches Mob gefunden wurde 
+// Returns the state of the nearest MOB with 'schemeName', or '-1' if no such MOB was found 
 
-// -------------------------------------------- GEHEN ----------------------------------------
+// -------------------------------------------- MOVEMENT ----------------------------------------
 
 FUNC VOID 	AI_SetWalkmode 			(VAR C_NPC n, VAR INT n0 ) { };
-// gibt an mit welchem Walkmode Run etc der Character durch das Level läuft
-//NPC_RUN			: Rennen
-//NPC_WALK			: Gehen
-//NPC_SNEAK			: Schleichen
-//NPC_RUN_WEAPON	: Rennen mit gezogener Waffe
-//NPC_WALK_WEAPON	: Gehen mit gezogener Waffe
-//NPC_SNEAK_WEAPON	: Schleichen mit gezogener Waffe
+// specifies which walkmode (Run etc.) the character uses to walk through the level
+//NPC_RUN			: Running
+//NPC_WALK			: Walking
+//NPC_SNEAK			: Sneaking
+//NPC_RUN_WEAPON	: Running with drawn weapon
+//NPC_WALK_WEAPON	: Walking with drawn weapon
+//NPC_SNEAK_WEAPON	: Sneaking with drawn weapon
 // -------------------------------------------------------------------------------------------
 FUNC VOID 	AI_GotoWP 				(VAR C_NPC n0, VAR STRING s0 ) { };
-// Npc-Instanz läuft zum namentlich angegeben Waypoint
+// NPC instance walks to the specified waypoint name
 FUNC VOID 	AI_GotoFP				(VAR C_NPC self, VAR STRING fpName) {};
-// Sucht sich einen Freepoint im Umkreis von 20m vom NSC, bewegt sich dorthin und richtet sich entsprechend aus.
-// Suchkriterium wie bei Wld_IsFPAvailable()
+// Looks for a freepoint within a 20m radius of the NPC, moves there, and aligns itself accordingly.
+// Search criterion same as Wld_IsFPAvailable()
 FUNC VOID AI_GotoNextFP 			(var C_NPC self, VAR STRING fpName ) { };
-//wie AI_GotoFP() allerdings Suchkriterium wie bei Wld_IsNextFPAvailable()
+// like AI_GotoFP() but search criterion same as Wld_IsNextFPAvailable()
 FUNC VOID 	AI_GotoNpc				(VAR C_NPC self, VAR C_NPC other) {};
-// "self" geht zu "other"
+// "self" goes to "other"
 FUNC VOID 	AI_GotoItem				(VAR C_NPC self, VAR C_ITEM item) {};
-// "self" geht zu "item"
+// "self" goes to "item"
 FUNC VOID 	AI_GotoSound 			(VAR C_NPC n0 ) { };
-// Npc läuft zum Sound
+// NPC walks to the sound
 func void AI_Teleport				(var C_NPC self, var string waypoint);
-// teleportiert den NSC zur angegebenene Location
+// teleports the NPC to the specified location
 
 // -------------------------------------------------------------------------------------------
 FUNC STRING Npc_GetNearestWP		(VAR C_NPC self) { return ""; };
-// liefert den Namen des am nächsten gelegenen Waypoints zurück
+// returns the name of the nearest waypoint
 FUNC string	Npc_GetNextWP			(VAR C_NPC self) {return ""; };
-// Liefert den zweitnahesten WP vom NSC zurück
+// Returns the second closest WP from the NPC
 // -------------------------------------------------------------------------------------------
 FUNC INT  Wld_IsFPAvailable			(VAR C_NPC self, VAR STRING fpName) {};
-// Sucht einen Freepoint im Umkreis von 20m vom NSC und liefert TRUE falls vorhanden und frei ('self' zählt als Blockierer nicht!) und sichtbar 
+// Looks for a freepoint within a 20m radius of the NPC and returns TRUE if available and free ('self' does not count as a blocker!) and visible 
 func int  Wld_IsNextFPAvailable     (var C_NPC self, VAR STRING fpName)
-//  wie Wld_IsFPAvailable(), aber es wird immer der nahegelegenste genommen und 'self' zählt als Blockierer!
+// like Wld_IsFPAvailable(), but the closest one is always taken and 'self' counts as a blocker!
 FUNC INT  Npc_IsOnFP				(VAR C_NPC self, VAR STRING name)
-// Abfrage darauf, ob der Nsc auf einem Freepoint mit name Teilstring steht
+// Query whether the NPC is standing on a freepoint with name as a substring
 FUNC INT  Npc_IsWayBlocked			(VAR C_NPC self) {};
-// Liefert "1", falls Weg von NSC durch Hindernis versperrt ist.
+// Returns "1" if the NPC's path is blocked by an obstacle.
 
-// -------------------------------- DREHEN / AUSRICHTEN -------------------------------------
+// -------------------------------- ROTATE / ALIGN -------------------------------------
 
 FUNC VOID 	AI_TurnToNpc 			(VAR C_NPC n0, VAR C_NPC n1 ) { };
-// drehe Dich zum angegeben (zweiten) Npc um
+// turn towards the specified (second) NPC
 FUNC VOID 	AI_TurnAway 			(VAR C_NPC n0, VAR C_NPC n1 ) { };
-//Der NSC "self" dreht dem NSC "other" den Rücken zu.
+// The NPC "self" turns his back to the NPC "other".
 FUNC VOID	AI_WhirlAround			(VAR C_NPC self, VAR C_NPC other) {};
-// schnelle Drehung zu other
+// fast turn to other
 FUNC VOID 	AI_TurnToSound			(VAR C_NPC self) { };
-// Charakter dreht sich zur Geräuschquelle
+// Character turns to the sound source
 FUNC VOID   AI_AlignToWP			(VAR C_NPC self) { };
-// richtet den Nsc am Waypoint aus (im Spacer gesetzte Pfeilrichtung)
+// aligns the NPC at the waypoint (arrow direction set in Spacer)
 FUNC VOID 	AI_Dodge 				(var C_NPC npc ) { };
-// Der Nsc weicht ein Stück nach hinten aus
+// The NPC dodges back a bit
 
 // ----------------------------------- OVERLAY-MDS -------------------------------------------
 
 FUNC VOID 	Mdl_ApplyOverlayMds 	(var C_NPC n0, VAR STRING s1 ) { };
-// mit diesem Befehl werden Animationen auf einem höheren Layer gestartet 
-// (z.B. hat der Zombie ein Overlay über die normalen Human-Animationen)
+// with this command, animations are started on a higher layer 
+// (e.g. the zombie has an overlay over the normal human animations)
 FUNC VOID 	Mdl_RemoveOverlayMDS	(VAR C_NPC self, VAR STRING overlayName) {};
-// Entferne ein Overlay-MDS
+// Remove an overlay MDS
 func VOID	Mdl_ApplyOverlayMDSTimed	(VAR C_NPC self, VAR STRING overlayname, VAR FLOAT timeTicks );
-// Overlay-MDS wird gestartet und automatisch nach der angegebenen Zeit abgeschaltet
+// Overlay MDS is started and automatically turned off after the specified time
 
 // ----------------------------------- RANDOM-ANIS -------------------------------------------
 
 FUNC VOID 	Mdl_ApplyRandomAni 		(VAR C_NPC n0, VAR STRING s1, VAR STRING s2 ) { };
-// Fügt Zufallsanimationen (am Kopf kratzen, an den Sack packen etc (s2)) für bestimmte Animationszustände (s1) ein
+// Inserts random animations (scratching head, grabbing balls etc. (s2)) for specific animation states (s1)
 FUNC VOID 	Mdl_ApplyRandomAniFreq 	(VAR C_NPC n0, VAR STRING s1, VAR FLOAT f2 ) { };
-// hiermit kann die Frequenz betimmt werden, wie oft die für den Animationszustand (s1) deklarierten Randomanis abgespielt werden
+// this can determine the frequency of how often the random anis declared for the animation state (s1) are played
 
 // ----------------------------------- FACE-ANIS ----------------------------------------------
 
 FUNC VOID	Mdl_StartFaceAni	(VAR C_NPC self, VAR STRING name, VAR FLOAT intensity, VAR FLOAT holdTime) {};
-// Starte Gesichtsanimation // intensity 1 = 100% // holdTime -1 = forever
+// Start face animation // intensity 1 = 100% // holdTime -1 = forever
 FUNC VOID	Mdl_ApplyRandomFaceAni	(VAR C_NPC self, VAR STRING name, VAR FLOAT timeMin, VAR FLOAT timeMinVar, VAR FLOAT timeMax, VAR FLOAT timeMaxVar, VAR FLOAT probMin) {};
-// Starte zufällige Gesichtsanimation
+// Start random face animation
 // Mdl_ApplyRandomFaceAni ( self, ANINAME, minTime, minTimeVar, maxTime, maxTimeVar, probMin)
-// minTime  = Minimum an Zeit nachdem Ani startet (in Sekunden)
-// maxTime  = Maximum an Zeit nachdem Ani startet (in Sekunden)
-// minTimeVar = Abweichung von minTime (in Sekunden)
-// maxTimeVar = Abweichung von maxTime (in Sekunden)
-// probMin  = Wahrscheinlichkeit [0..1] ob obere oder untere Grenze der Abweichung benutzt wird
+// minTime  = Minimum time before ani starts (in seconds)
+// maxTime  = Maximum time before ani starts (in seconds)
+// minTimeVar = Deviation from minTime (in seconds)
+// maxTimeVar = Deviation from maxTime (in seconds)
+// probMin  = Probability [0..1] whether the upper or lower limit of the deviation is used
 
 // --------------------------------------- BODYSTATES ----------------------------------------
 
 FUNC INT  	Npc_GetBodyState			(VAR C_NPC self)					{ return 0; };
-// Ermittle BodyState ( Liefert BS_-Konstanten )
-// !!! VORSICHT !!!: Diese Funktion gibt den Bodystate mit allen eventuellen
-// ver-oderten Modifiern wie "brennend". Besser 'C_BodyStateContains(self,bodystate)' benutzen
+// Determine BodyState (returns BS_ constants)
+// !!! CAUTION !!!: This function returns the bodystate with all possible
+// OR-ed modifiers like "burning". Better use 'C_BodyStateContains(self,bodystate)'
 FUNC INT 	Npc_HasBodyFlag				(VAR C_NPC self, VAR INT bodyFlag) 			{};
-// Liefert >0, falls BodyFlag gesetzt ist.
+// Returns >0 if BodyFlag is set.
 func VOID AI_PlayAniBS ( VAR C_NPC npc, VAR STRING aniname, VAR INT bodystate ) { };
-// Beim Abspielen einer Ani mit diesem Befehl kann ein Bodystate angemeldet werden
+// When playing an ani with this command, a bodystate can be registered
 
 // *******************************************************************************************
-// ***                                       KAMPF                                         ***
+// *** COMBAT                                        ***
 // *******************************************************************************************
 
-// --------------------------------------- KAMPFMODUS ----------------------------------------
+// --------------------------------------- COMBAT MODE ----------------------------------------
 
 FUNC VOID 	Npc_SetToFistMode 		(VAR C_NPC self ) { };
-// Setzt den NSC beim Start in den Faustkampfmodus (zB.Monster)
+// Sets the NPC to fist fight mode at start (e.g. monster)
 FUNC VOID 	Npc_SetToFightMode 		(VAR C_NPC self, VAR INT weapon ) { };
-// Setzt den NSC beim Start in den der Waffe entsprechenden Kampfmodus (Waffe wird erzeugt)
+// Sets the NPC to the combat mode corresponding to the weapon at start (weapon is generated)
 FUNC INT	Npc_IsInFightMode		(VAR C_NPC self, VAR INT fmode)	  { return 0; };
-// liefert eins zurück, wenn der Charakter im angegebenen Fightmode (z.B. FMODE_MAGIC) ist
+// returns one if the character is in the specified fightmode (e.g. FMODE_MAGIC)
 
 // ----------------------------------------- WEAPONS -----------------------------------------
 
 FUNC VOID 	AI_DrawWeapon 				(VAR C_NPC n0 ) { };
-// Equipte Waffe wird gezogen
+// Equipped weapon is drawn
 FUNC VOID 	AI_ReadyMeleeWeapon			(VAR C_NPC self) {};
-// Ziehe equippte Nahkampfwaffe
+// Draw equipped melee weapon
 FUNC VOID 	AI_ReadyRangedWeapon		(var C_NPC self) {};
-// Ziehe equippte Fernkampfwaffe
+// Draw equipped ranged weapon
 FUNC VOID 	AI_RemoveWeapon 			(VAR C_NPC n0 ) { };
-// Gezogene Waffe wird weggesteckt
+// Drawn weapon is sheathed
 // -------------------------------------------------------------------------------------------
 FUNC C_Item Npc_GetReadiedWeapon		(VAR C_NPC n0 ) { };
-// Liefert die gezogene Waffe des NSCs.
+// Returns the drawn weapon of the NPC.
 // -------------------------------------------------------------------------------------------
 FUNC INT  	Npc_HasReadiedWeapon		(VAR C_NPC self) { return 0; };
-// gibt eins zurück, wenn die Waffe schon in der Hand ist
+// returns one if the weapon is already in hand
 FUNC INT  	Npc_HasReadiedMeleeWeapon 	(VAR C_NPC self) { return 0; };
-// Nahkampfwaffe in der Hand
+// Melee weapon in hand
 FUNC INT  	Npc_HasReadiedRangedWeapon	(VAR C_NPC self) { return 0; };
-// Fernkampfwaffe in der Hand
+// Ranged weapon in hand
 FUNC INT	Npc_HasRangedWeaponWithAmmo	(VAR C_NPC npc)
-// Gibt TRUE zurück, wenn 'npc' irgendeine Fernkampfwaffe im Inventory oder in der Hand hat UND
-// dazu auch passende Munition vorhanden ist. Sonst FALSE.
+// Returns TRUE if 'npc' has any ranged weapon in inventory or in hand AND
+// matching ammo is also available. Otherwise FALSE.
 
-// ----------------------------------------- ANGRIFF -----------------------------------------
+// ----------------------------------------- ATTACK -----------------------------------------
 FUNC INT  	Npc_GetTarget				(VAR C_NPC self)
-// Befüllt 'other' mit dem aktuellen Ziel. Das aktuelle Ziel wird intern gespeichert, wird 
-// durch Npc_SetTarget() bzw. Npc_GetNextTarget() gesetzt.
-// - return:	aktuelles Ziel gespeichert 	-> TRUE
-//				kein Ziel gespeichert		-> FALSE
+// Fills 'other' with the current target. The current target is stored internally, set
+// by Npc_SetTarget() or Npc_GetNextTarget().
+// - return:	current target stored       -> TRUE
+//				no target stored            -> FALSE
 FUNC INT 	Npc_GetNextTarget 			(var C_NPC self ) 
-// Aktive Suche nach einem Gegner. Wird ein Gegner gefunden, so wird er als internes Ziel
-// übernommen und in 'other' geschrieben, wenn kein Gegner gefunden wurde wird das
-// interne Ziel gelöscht und 'other' ungültig gemacht.
-// Kriterien:	1. gesetzter Gegner, der nicht tot/bewußtlos ist wird genommen...
-//				2. ...dann der nächstbeste aNSC demgegenüber 'self' HOSTILE ist (auch weder tot noch bewußtlos)
-// - return:	neues Ziel gefunden	-> TRUE
-//				kein Ziel gefunden	-> FALSE
-// VORSICHT:	Beruht auf der aktuellsten VOB-Liste, die durch aktive Wahrnehmungen oder durch
-//				Npc_PerceiveAll() erstellt wurde. Wird diese Funktion in einem Zustand ohne aktive
-//				Wahrnehmungen benutzt, muß vorher ein Npc_PerceiveAll() aufgerufen werden
+// Active search for an enemy. If an enemy is found, it is taken as the internal target
+// and written into 'other'; if no enemy was found, the internal target
+// is cleared and 'other' is made invalid.
+// Criteria:	1. set enemy who is not dead/unconscious is taken...
+//				2. ...then the next best NPC to whom 'self' is HOSTILE (also neither dead nor unconscious)
+// - return:	new target found    -> TRUE
+//				no target found     -> FALSE
+// CAUTION:	Based on the most recent VOB list created by active perceptions or by
+//				Npc_PerceiveAll(). If this function is used in a state without active
+//				perceptions, an Npc_PerceiveAll() must be called beforehand
 FUNC INT 	Npc_IsNextTargetAvailable 	(var C_NPC self )
-// Sucht genauso wie Npc_GetNextTarget nach einem neuen Ziel, überschreibt aber weder
-// das interne Ziel, noch 'other'
-// - return:	neues Ziel gefunden	-> TRUE
-//				kein Ziel gefunden	-> FALSE
-// VORSICHT:	Beruht auf der aktuellsten VOB-Liste, die durch aktive Wahrnehmungen oder durch
-//				Npc_PerceiveAll() erstellt wurde. Wird diese Funktion in einem Zustand ohne aktive
-//				Wahrnehmungen benutzt, muß vorher ein Npc_PerceiveAll() aufgerufen werden
+// Searches for a new target exactly like Npc_GetNextTarget, but overrides neither
+// the internal target nor 'other'
+// - return:	new target found    -> TRUE
+//				no target found     -> FALSE
+// CAUTION:	Based on the most recent VOB list created by active perceptions or by
+//				Npc_PerceiveAll(). If this function is used in a state without active
+//				perceptions, an Npc_PerceiveAll() must be called beforehand
 FUNC VOID 	Npc_SetTarget 				(var C_NPC self, VAR C_NPC other )
-// Gibt dem Nsc 'self' das interne Ziel 'other'. --> Nur wenn per GetTarget auch der other "geholt" wird ist er vorhanden, da hier interne Variablen, die in den Skripten nicht vorhanden sind verwendet werden
+// Gives the NPC 'self' the internal target 'other'. --> Only if 'other' is also fetched via GetTarget is it available, since internal variables that do not exist in the scripts are used here
 FUNC VOID 	AI_Attack					(VAR C_NPC self)
-// Startet Kampf AI (sollte in der ZS_Attack-Loop stehen)
-// Es wird das interne Ziel verwendet, das mit Npc_SetTarget() oder Npc_GetNextTarget() gesetzt
-// wurde.
+// Starts combat AI (should be in the ZS_Attack loop)
+// The internal target set with Npc_SetTarget() or Npc_GetNextTarget() is used.
 FUNC VOID 	AI_FinishingMove 			(var C_NPC self, VAR C_NPC other )
-// Führt den logischen Finishing Move inklusive Anis aus den Skripten heraus aus
+// Executes the logical finishing move including animations from within the scripts
 func void	AI_Defend					(var C_NPC self)
-// Der Befehl ist als Overlay-Message implementiert. Das heisst, dass er neben anderen Nachrichten 
-// aktiv bleibt. Er wird erst beendet, wenn der NPC eine Parade (ausgeloest durch die Attacke eines
-// anderen NPCs) durchgefuert hat.
-
-
-
-
+// The command is implemented as an overlay message. This means that it remains active alongside other
+// messages. It only ends when the NPC has performed a parry (triggered by the attack of
+// another NPC).
 
 func void	AI_Flee						(var C_NPC self) {};
-// Der Befehl muss, wie AI_Attack(), in der ZS-Loop regelmaessig aufgerufen werden und setzt voraus, dass
-// vorher mit Npc_SetTarget( self, <var c_npc enemy> ) ein Gegner gesetzt wurde, vor dem der Npc fliehen soll.
+// The command, like AI_Attack(), must be called regularly in the ZS loop and requires that
+// an enemy was previously set with Npc_SetTarget( self, <var c_npc enemy> ) from whom the NPC should flee.
 func void  	AI_AimAt					(VAR C_NPC attacker, VAR C_NPC target )	{};
-// NPC zielt mit Fernkampfwaffe auf Target-NPC
+// NPC aims at target NPC with a ranged weapon
 func void 	AI_ShootAt					(VAR C_NPC attacker, VAR C_NPC target )	{ };
-// NPC feuert mit Fernkampfwaffe auf Target-NPC
+// NPC fires a ranged weapon at target NPC
 func void	AI_StopAim					(VAR C_NPC attacker )	{ };
-// NPC beendet vorher gestartetes Zielen mit Fernkampfwaffe.
-// ------------------------------------- SONSTIGE CHECKS ------------------------------------
+// NPC ends previously started aiming with a ranged weapon.
+// ------------------------------------- OTHER CHECKS ------------------------------------
 
 func INT  	Npc_AreWeStronger			(VAR C_NPC self, VAR C_NPC other)			{ return 0; };
-// ermittelt den stärkeren Nsc, 
-//Wenn die Summe der Level aller NPCs (human, Monster), die zu mir feindlich sind und die zu <other> freundlich sind
-//MEHR ALS DOPPELT SO HOCH ist (x  > 2*y), wie die Summe der Level aller Leute, die zu mir freundlich sind, und die
-//zu <other> feindlich sind, dann NEIN,
-//sonst JA (= wir SIND stärker, nicht echt, aber ab doppelter Gegnerstärke zu fliehen ist früh genug, sonst kommen 
-//die Jungs aus dem Rennen nicht mehr raus 
-//Beachten:
-//1) Monster können feindlich zu beiden Menschen sein --> egal, zählen auf beiden Seiten
-//2) Jemand, der z.B. zu mir freundlich und zu <other> feindlich ist, wird demnach doppelt gewertet --> ok so
+// determines the stronger NPC, 
+// If the sum of the levels of all NPCs (human, monster) that are hostile to me and friendly to <other>
+// is MORE THAN TWICE AS HIGH (x > 2*y) as the sum of the levels of all people who are friendly to me and
+// hostile to <other>, then NO,
+// otherwise YES (= we ARE stronger, not really, but fleeing from double the enemy strength is early enough, otherwise
+// the guys won't get out of the race anymore)
+// Note:
+// 1) Monsters can be hostile to both humans --> doesn't matter, they count on both sides
+// 2) Someone who is e.g. friendly to me and hostile to <other> is therefore counted twice --> ok that way
 func INT	Npc_IsAiming				(VAR C_NPC self, VAR C_NPC other) { return 0; };
-// liefert eins zurück, wenn der zweite Character auf den ersten zielt (Fernkampfwaffen und Zauber)
+// returns one if the second character aims at the first (ranged weapons and spells)
 
 
 
 // *******************************************************************************************
-// ***                                       ITEMS                                         ***
+// *** ITEMS                                         ***
 // *******************************************************************************************
 
-// ------------------------------------ ITEMS IN DER WELT ------------------------------------
+// ------------------------------------ ITEMS IN THE WORLD ------------------------------------
 FUNC VOID 	Wld_InsertItem				(VAR INT itemInstance, VAR STRING spawnPoint) 		{ };
-// Füge Item in Welt ein entweder an einem WP oder einem FP
-// Vorsicht, funktioniert nicht, Items werden immer im Mittelpunkt der Welt inserted
+// Insert item into the world either at a WP or an FP
+// Caution, does not work, items are always inserted at the center of the world
 FUNC VOID	AI_LookForItem				(VAR C_NPC self, VAR INT instance) {};
-// gibt die Möglichkeit nach bestimmten Items zu suchen (z.B.:Das goldene Schwert der Zerstörung, wenn vorhanden)
+// gives the opportunity to search for specific items (e.g.: The Golden Sword of Destruction, if available)
 func INT  	Wld_RemoveItem          	(VAR C_ITEM item)		{ };
-// Hiermit wird das angegebene Item aus der Welt entfernt und gelöscht
+// This removes the specified item from the world and deletes it
 
 // ---------------------------------------- INVENTORY ----------------------------------------
 FUNC VOID 	CreateInvItem 				(VAR C_NPC n0, VAR INT n1 ) { };
-//  gibt der angegebenen Instanz (self oder other) ein Item ins Inventory
+// gives an item to the specified instance (self or other) into the inventory
 FUNC VOID 	CreateInvItems 				(VAR C_NPC n0, VAR INT n1, VAR INT n2 ) { };
-// wie vorherige Funktion, nur das Multi-Items (z.B.: 100 Pfeile) ins Inventory kreiert werden
+// like previous function, only that multi-items (e.g.: 100 arrows) are created in the inventory
 FUNC C_Item Npc_GetInvItem				(VAR C_NPC self, VAR INT itemInstance) 	{};
-// Ermittle ItemInstanz aus Inventory
+// Determine item instance from inventory
 FUNC INT	Npc_HasItems				(VAR C_NPC n0, VAR INT itemInstance) { return 0; };
-// Liefert "1", wenn NSC die angegebene Anzahl von Items besitzt.-> NpcHasItem ist damit obsolete
+// Returns "1" if the NPC possesses the specified amount of items. -> NpcHasItem is thus obsolete
 func INT  	Npc_GetInvItemBySlot    	(VAR C_NPC self, VAR INT category, VAR INT slotNr)
-// Mit diesem Befehl läßt sich nachsehen, ob in einem bestimmten Slot einer bestimmten Kategorie ein item vorhanden ist
-// ist das der Fall, wird dieses Item in die globale Variable item geschrieben
-// gibt jetzt die Anzahl zurueck, wenn das Item stackable ist
-//. Den Transfer machst Du dann per Npc_RemoveInvItems() und Npc_CreateInvItems().
+// This command lets you check if an item is present in a specific slot of a specific category
+// if that is the case, this item is written to the global variable item
+// now returns the amount if the item is stackable
+// . You then do the transfer via Npc_RemoveInvItems() and Npc_CreateInvItems().
 func void 	Npc_RemoveInvItem			(VAR C_NPC owner, VAR int itemInstance )	{};
-// das angegebene Item wird aus dem Inventory des NSCs entfernt und gelöscht
+// the specified item is removed from the NPC's inventory and deleted
 func void	Npc_RemoveInvItems			(VAR C_NPC owner, VAR int itemInstance, VAR INT amount )	{ };
-// das angegebene Anzahl des Multi-Items wird aus dem Inventory des NSCs entfernt und gelöscht
+// the specified amount of multi-items is removed from the NPC's inventory and deleted
 
-// ------------------------------------------ TRUHEN ----------------------------------------- 
+// ------------------------------------------ CHESTS ----------------------------------------- 
 FUNC VOID 	Mob_CreateItems				(VAR STRING mobName, VAR INT itemInstance, VAR INT amount) {};
-// Erzeuge "amount" Items der Instanz "itemInstance" in oCMobContainer mit angegebenen Vobnamen.
+// Create "amount" items of instance "itemInstance" in oCMobContainer with specified vob name.
 FUNC INT  	Mob_HasItems				(var STRING mobName, VAR INT itemInstance ) { return 0; };
-// Liefere Anzahl der Items der Instanz "itemInstance" in oCMobContainer mit angegebenen Vobnamen
+// Return amount of items of instance "itemInstance" in oCMobContainer with specified vob name
 
-// ------------------------------------ EQUIPPEN / UNEQUIPPEN --------------------------------
+// ------------------------------------ EQUIP / UNEQUIP --------------------------------
 FUNC VOID 	EquipItem 					(VAR C_NPC n0, VAR INT n1 ) { };
-// gibt dem Nsc direkt das angegebene Item an den Gürtel
+// puts the specified item directly on the NPC's belt
 FUNC VOID 	AI_EquipBestMeleeWeapon		(VAR C_NPC self) {};
-// sucht im Inventory nach der besten Nahkampfwaffe und hängt sie an den Gürtel
+// searches the inventory for the best melee weapon and equips it to the belt
 FUNC VOID 	AI_EquipBestRangedWeapon	(VAR C_NPC self) {};
-// sucht im Inventory nach der besten Fernkampfwaffe und ploppt sie auf den Rücken der Instanz
+// searches the inventory for the best ranged weapon and pops it onto the back of the instance
 FUNC VOID 	AI_EquipBestArmor			(VAR C_NPC self) {};
-// Wunder, Wunder hier wird die beste im Inventory vorhandene Rüstung angezogen
+// Wonder of wonders, here the best armor available in the inventory is equipped
 FUNC VOID 	AI_UnequipWeapons			(VAR C_NPC self) {};
-// Unequippe alle Waffen
+// Unequip all weapons
 FUNC VOID 	AI_UnequipArmor				(VAR C_NPC self) {};
-// Unequippe aktuelle Rüstung
+// Unequip current armor
 func void	AI_EquipArmor				(VAR C_NPC owner, VAR C_ITEM armor_from_owners_inventory )
-// Ziehe die angebene Rüstung dem NSC "owner" an, diese muss sich in seinem Inventory befinden.
+// Equip the specified armor on the NPC "owner", this must be in his inventory.
 // -------------------------------------------------------------------------------------------
 FUNC C_Item Npc_GetEquippedMeleeWeapon 	(VAR C_NPC n0 ) { };
-// Liefert die gegurtete Nahkampfwaffe des NSCs.
+// Returns the equipped melee weapon of the NPC.
 FUNC C_Item Npc_GetEquippedRangedWeapon (VAR C_NPC n0 ) { };
-// Liefert die gegurtete Fernkampfwaffe des NSCs.
+// Returns the equipped ranged weapon of the NPC.
 FUNC C_Item Npc_GetEquippedArmor 		(VAR C_NPC n0 ) { };
-// Liefert die angelegte Rüstung des NSCs.
+// Returns the equipped armor of the NPC.
 // -------------------------------------------------------------------------------------------
 FUNC INT  	Npc_HasEquippedWeapon		(VAR C_NPC self) { return 0; };
-// gibt eins zurück, wenn die abgefragte Instanz (self oder other) eine Waffe sichtbar mit sich rumträgt
+// returns one if the queried instance (self or other) visibly carries a weapon
 FUNC INT  	Npc_HasEquippedMeleeWeapon	(VAR C_NPC self) { return 0; };
-// gibt eins zurück, wenn eine Nahkampfwaffe Equipped ist
+// returns one if a melee weapon is equipped
 FUNC INT  	Npc_HasEquippedRangedWeapon	(VAR C_NPC self) { return 0; };
-// Fernkampwaffe auf dem Rücken True/False
+// Ranged weapon on the back True/False
 FUNC INT  	Npc_HasEquippedArmor		(VAR C_NPC self) { return 0; };
-// Armor angezogen True/False
+// Armor equipped True/False
 
-// ------------------------------------------- BESITZ ---------------------------------------
+// ------------------------------------------- OWNERSHIP ---------------------------------------
 FUNC INT  	Npc_OwnedByNpc				(VAR C_ITEM item, VAR C_NPC npc) { return 0; };
-// Liefert "1", wenn dem NSC das Item gehört ( persönliches Besitzflag )
+// Returns "1" if the item belongs to the NPC (personal ownership flag)
 FUNC INT  	Npc_OwnedByGuild			(VAR C_ITEM item, VAR int guild) { return 0; };
-// Liefert "1", wenn der angegebenen Gilde das Item gehört ( Gildenbesitz )
+// Returns "1" if the item belongs to the specified guild (guild ownership)
 FUNC INT 	Npc_IsDetectedMobOwnedByNpc	(var C_NPC user, VAR C_NPC owner ) { return 0; };
-// Liefert >0, falls "owner" der Besitzer des vom "user" benutzten Mob ist.
-// VORSICHT: Diese Funktion ist nur in Verbindung mit PERC_MOVEMOB erlaubt !!!
+// Returns >0 if "owner" is the owner of the MOB used by "user".
+// CAUTION: This function is only allowed in connection with PERC_MOVEMOB !!!
 FUNC INT 	Npc_IsDetectedMobOwnedByGuild(var C_NPC user, VAR INT ownerguild ) { return 0; };
-//Liefert >0, falls "ownerguild" der Besitzer des vom "user" benutzten Mob ist.
-// VORSICHT: Diese Funktion ist nur in Verbindung mit PERC_MOVEMOB erlaubt !!!
+// Returns >0 if "ownerguild" is the owner of the MOB used by "user".
+// CAUTION: This function is only allowed in connection with PERC_MOVEMOB !!!
 // ------------------------------------------ TRADE -----------------------------------------
 FUNC VOID 	Npc_GiveItem 				(VAR C_NPC n0, VAR C_ITEM n1, VAR C_NPC n2 ) { };
-//Der NSC "self" gibt den NSC "other" den angegebenen Gegenstand "item". Der Gegenstand wandert sofort ins Inventory des anderen.
+// The NPC "self" gives the NPC "other" the specified item "item". The item immediately moves into the other's inventory.
 FUNC INT 	Npc_StartItemReactModules	(VAR C_NPC self, VAR C_NPC other, VAR C_ITEM item) { return 0; };
-// Prüfe alle ItemReact-Module von "self" auf Gegenstand "item" von Geber "other" und starte passende Reaction-Funktion 
-//liefert True beim finden eines Moduls
+// Check all ItemReact modules of "self" for item "item" from giver "other" and start matching reaction function 
+// returns True upon finding a module
 FUNC INT  	Npc_HasOffered				(VAR C_NPC self, VAR C_NPC other, VAR INT itemInstance) { return 0; };
-//Bietet Spieler dem NSC einen Gegenstand übers Trade-Modul an ? True/False
+// Does the player offer the NPC an item via the trade module? True/False
 
 // ---------------------------------------- MAPS & DOCS -------------------------------------
 FUNC VOID 	Doc_Open					(VAR STRING picName ) {};
-// Öffnet ein Dokument mit dem Bild "picName" als Hintergrund
+// Opens a document with the image "picName" as background
 FUNC VOID 	Doc_Font					(VAR STRING fontName ) {};
-// Benutzt den angegebenen Font für nachfolgende "Doc_Print"s.
+// Uses the specified font for subsequent "Doc_Print"s.
 FUNC VOID 	Doc_Print					(VAR STRING text ) {};
-// Angegebener Text wird in das aktuelle (vorher mit Doc_Open geöffnete) Dokument geschrieben
+// Specified text is written into the current document (previously opened with Doc_Open)
 FUNC VOID 	Doc_MapCoordinates			(VAR STRING levelName, VAR FLOAT gamex1, VAR FLOAT gamey1, VAR FLOAT pixelx1, VAR FLOAT pixely1, VAR FLOAT gamex2, VAR FLOAT gamey2, VAR FLOAT pixelx2, VAR FLOAT pixely2) {};
-// Karte initialisieren : levelName = Name des Levels (.ZEN) aus dem die Karte einen Ausschnitt zeigt 
-// gamex1,gamey1 : Koordinaten im Spiel (linke obere Ecke der Karte) 
-// pixelx1,pixely1 : PixelKoordinaten linke obere Ecke // der Rest : alles nochmal für die rechte untere Ecke
+// Initialize map: levelName = Name of the level (.ZEN) from which the map shows a section 
+// gamex1,gamey1 : Coordinates in the game (top-left corner of the map) 
+// pixelx1,pixely1 : Pixel coordinates top-left corner // the rest: all over again for the bottom-right corner
 
 
 
 // *******************************************************************************************
-// ***                                     DIALOGE                                         ***
+// *** DIALOGUES                                       ***
 // *******************************************************************************************
 
 FUNC VOID	AI_Output					(VAR C_NPC self, VAR C_NPC target, VAR STRING outputName) {};
-// Cutscene mit entsprechender Id wird abgenudelt
+// Cutscene with corresponding ID is played out
 FUNC VOID	AI_OutputSVM				(VAR C_NPC self, VAR C_NPC target, VAR STRING svmname) {};
-// Outputbefehl um Svms abzuspielen
+// Output command to play SVMs
 FUNC VOID	AI_OutputSVM_Overlay		(VAR C_NPC self, VAR C_NPC target, VAR STRING svmname) {};
-// wie AI_OutputSVM, wartet jedoch NICHT mit der Ausführung des nächsten AI_...-Befehls, bis
-// das SVM zuende gespielt wird. (Für Kommentare kurz vor und während dem Kampf!)
+// like AI_OutputSVM, but does NOT wait with the execution of the next AI_... command until
+// the SVM finishes playing. (For comments shortly before and during combat!)
 FUNC VOID	AI_WaitTillEnd				(VAR C_NPC self, VAR C_NPC other) {};
-// 'self' wartet bis 'other' seinen laufenden AI-Befehl zu Ende gespielt hat (funzt allerdings nicht bei AI-Overlays!)
+// 'self' waits until 'other' has finished playing its current AI command (does not work with AI overlays though!)
 // -------------------------------------------------------------------------------------------
 FUNC VOID 	AI_Ask 						(VAR C_NPC self, VAR FUNC anserYes, VAR FUNC answerNo ) { };
-// die angegeben Instanz (self), gibt eine Frage aus und verweist auf die selbst zu definierenden Funktionen, 
-// die für die Fälle Spieler sagt ja (Daumen nach oben) und Spieler sagt nein (Daumen unten) vorhanden sein müssen
+// the specified instance (self) outputs a question and points to functions to be defined by yourself, 
+// which must be present for the cases player says yes (thumbs up) and player says no (thumbs down)
 FUNC VOID 	AI_AskText              	(VAR C_NPC self, VAR FUNC funcYes, VAR FUNC funcNo, VAR STRING strYes, VAR STRING strNo);
-// wie AI_Ask, nur das außer den Funktionen auch noch Strings für die Antworten Ja/Nein mit angegeben werden können
+// like AI_Ask, only that in addition to the functions, strings for the answers Yes/No can also be specified
 FUNC VOID 	AI_WaitForQuestion			(var C_NPC self, VAR FUNC scriptFunc) { };
-// NSC wartet 20 Sekunden, wird er in dieser Zeit vom Spieler angesprochen, wird die angegebene SkriptFunktion ausgeführt.
+// NPC waits 20 seconds, if he is spoken to by the player during this time, the specified script function is executed.
 // -------------------------------------------------------------------------------------------
 FUNC VOID 	Npc_SetRefuseTalk			(VAR C_NPC self, VAR INT timeSec) { };
-// Dialog Refuse Counter aus "x" Sekunden setzen
+// Set dialog refuse counter to "x" seconds
 FUNC INT  	Npc_RefuseTalk				(VAR C_NPC self) { return 0; };
-// Abfrage ob Dialog-Refuse Counter noch aktiv ist True/False
+// Query whether dialog refuse counter is still active True/False
 
 
 
 // *******************************************************************************************
-// ***                                        NEWS                                         ***
+// *** NEWS                                         ***
 // *******************************************************************************************
 
 FUNC VOID	Npc_MemoryEntry				(VAR C_NPC self, VAR INT source, VAR C_NPC offender, VAR INT newsid, VAR C_NPC victim) { };
-// mit dieser Funktion wird eine NSC bezogene News geschrieben newsid		:	News ID source >	0	:	"gossip", ansonsten	"witness",
-// self:	NSC, bei dem News eingespeist werden soll, other:	Täter victim :	Opfer
+// with this function an NPC-related news is written newsid: News ID source > 0: "gossip", otherwise "witness",
+// self: NPC where news should be fed in, other: offender victim: victim
 FUNC VOID	Npc_MemoryEntryGuild		(VAR C_NPC self, VAR INT source, VAR C_NPC offender, VAR INT newsid, VAR C_NPC victimguild) { };
-// wie MemoryEntry nur, das die Memory für die ganze Gilde kreiert wird
+// like MemoryEntry only that the memory is created for the entire guild
 FUNC INT    Npc_HasNews					(VAR C_NPC self, VAR INT newsID, VAR C_NPC offender, VAR C_NPC victim)	{};
-// Liefert Newsnummer>0 (für weitere Referenzen) falls entsprechende News vorhanden.
-// Nicht benötigte Parameter können mit "NULL" leergelassen werden
+// Returns news number > 0 (for further references) if corresponding news exists.
+// Unused parameters can be left blank with "NULL"
 FUNC INT    Npc_IsNewsGossip			(VAR C_NPC self, VAR INT newsNumber) {};
-// Liefert >0, falls News "Gossip" ist
+// Returns >0 if news is "Gossip"
 FUNC C_NPC  Npc_GetNewsWitness			(VAR C_NPC self, VAR INT newsNumber) {};
-// Ermittle Zeuge der News und gibt eine INstanz der Klasse C_Npc zurück
+// Determine witness of the news and returns an instance of the class C_Npc
 FUNC C_NPC  Npc_GetNewsVictim			(VAR C_NPC self, VAR INT newsNumber) {};
-// Ermittle Opfer der News und gibt eine INstanz der Klasse C_Npc zurück
+// Determine victim of the news and returns an instance of the class C_Npc
 FUNC C_NPC 	Npc_GetNewsOffender 		(VAR C_NPC self, VAR INT newsNumber ) { return 0; };
-// Ermittelt Täter der News und gibt eine INstanz der Klasse C_Npc zurück
+// Determines offender of the news and returns an instance of the class C_Npc
 
 // *******************************************************************************************
-// ***                                     MISSIONS                                        ***
+// *** MISSIONS                                        ***
 // *******************************************************************************************
 
 FUNC INT 	Npc_IsDead 					(VAR C_NPC n0 ) { return 0; };
-// Funktion liefert einen Wert zurück, falls Dead true ist
+// Function returns a value if dead is true
 FUNC INT	Npc_KnowsInfo 				(VAR C_NPC self, VAR INT infoInstance) { return 0; };
-// Liefert TRUE, wenn der angegebene Spieler die Info schon einmal erhalten hat.
-// VORSICHT: auch wenn eine permanente Info schon einmal dem Spieler erzählt wurde, so gibt diese Funktion trotzdem FALSE zurück!
+// Returns TRUE if the specified player has already received the info once.
+// CAUTION: even if permanent info has already been told to the player once, this function still returns FALSE!
 FUNC INT  	Npc_CheckInfo				(VAR C_NPC npc, var int important) { return 0; };
-// Überprüft,ob der NSC gültige Infos für den Spieler hat und startet diese gegebenenfalls (Returnwert "1").
+// Checks if the NPC has valid infos for the player and starts them if necessary (return value "1").
 FUNC INT  	NPC_GiveInfo				(VAR C_NPC npc, VAR INT important) { return 0; };
-// Überprüft,ob der NSC eine (!) gültige Info für den Spieler hat und startet diese gegebenenfalls (Returnwert "1").
+// Checks if the NPC has one (!) valid info for the player and starts it if necessary (return value "1").
 FUNC INT  	Npc_CheckAvailableMission	(VAR C_NPC npc, VAR INT missionState, VAR INT important) { return 0; };
-// Prüfe ob zwischen dem NSC eine aktuelle Mission (AVAILABLE,RUNNING) besteht und vergleiche den Status mit den angegebenen. 
-// Falls dieser identisch ist, wird "1" geliefert.
+// Check if a current mission (AVAILABLE, RUNNING) exists with the NPC and compare the status with the specified ones. 
+// If it is identical, "1" is returned.
 FUNC INT  	Npc_CheckRunningMission		(VAR C_NPC npc, VAR INT important) { return 0; };
-// Überprueft ob zwischen dem NSC und dem Spieler eine laufende Mission besteht und startet den entsprechenden Skriptblock. 
-// (Returnwert 1 : Mission aktiv)
+// Checks if a running mission exists between the NPC and the player and starts the corresponding script block. 
+// (Return value 1: mission active)
 FUNC INT  	Npc_CheckOfferMission		(VAR C_NPC npc, VAR INT important) { return 0; };
-// Überprueft ob der NSC dem Spieler einen Auftrag anbieten kann, wenn ja, wird der Offer-Block gestartet und "1" zurückgeliefert.
+// Checks if the NPC can offer a quest to the player, if so, the offer block is started and "1" is returned.
 FUNC VOID 	Mis_SetStatus				(VAR INT missionName, VAR INT newStatus ) {};
-// Setzt den Status einer Mission ( Bezogen auf den Spieler ) -> RUNNING, SUCCESS, FAILED etc. )
+// Sets the status of a mission (related to the player) -> RUNNING, SUCCESS, FAILED etc.)
 FUNC INT  	Mis_GetStatus				(VAR INT missionName ) { return 0; };
-// Liefert aktuellen Status einer Mission zurück ( Bezogen auf den Spieler ) -> RUNNING, SUCCESS, FAILED etc.
+// Returns current status of a mission (related to the player) -> RUNNING, SUCCESS, FAILED etc.
 FUNC INT  	Mis_OnTime					(VAR INT missionName ) { return 0; };
-// Liefert TRUE, wenn sich Spieler noch innerhalb des Zeitlimits für diese Mission befindet
+// Returns TRUE if the player is still within the time limit for this mission
 func void	AI_StopProcessInfos			(var C_NPC npc)
-// Der DialogModus wird beendet (Multiple Choice-Dialog)
+// The dialogue mode is ended (multiple choice dialogue)
 
 
 // *******************************************************************************************
-// ***                                     PLAYER                                          ***
+// *** PLAYER                                          ***
 // *******************************************************************************************
 
 FUNC INT	Npc_IsPlayer				(VAR C_NPC player)			{ return 0; };
-// liefert eins zurück, wenn der geprüfte Charakter der Spieler himself ist
+// returns one if the checked character is the player himself
 FUNC INT	Wld_DetectPlayer			(VAR C_NPC self) { return 0; };
-// liefert eins zurück, wenn der Player in der Nähe ist
+// returns one if the player is nearby
 FUNC INT	Npc_HasDetectedNpc			(VAR C_NPC self, VAR C_NPC other) { return 0; };
-// liefert eins zurück, wenn der Spieler in Sinnesreichweite und entdeckt ist                                     // SPIELER ???
+// returns one if the player is in sensory range and detected                                     // PLAYER ???
 
 
 
 // *******************************************************************************************
-// ***                                  ENTFERNUNGEN                                       ***
+// *** DISTANCES                                       ***
 // *******************************************************************************************
 
 FUNC INT	Npc_IsNear					(VAR C_NPC self, VAR C_NPC  other)	{ return 0; };
-// liefert eins zurück, wenn geprüfte Instanz sich im Bereich von drei Metern zur prüfenden Instanz befindet
+// returns one if the checked instance is within a range of three meters to the checking instance
 FUNC INT  	Npc_GetDistToNpc			(VAR C_NPC npc1, VAR C_NPC npc2) { return 0; };
-// Liefert Entfernung ( ín cm ! ) zwischend den beiden NSCs
+// Returns distance (in cm!) between the two NPCs
 FUNC INT	Npc_GetDistToWP				(VAR C_NPC self, VAR STRING wpName)
-// liefert die Entfernung vom NSC 'self' zum angegebenen Waypoint in cm
+// returns the distance from the NPC 'self' to the specified waypoint in cm
 FUNC INT  	Npc_GetDistToItem			(VAR C_NPC npc, VAR C_ITEM item) { return 0; };
-// Liefert Entfernung ( ín cm ! ) zwischend NSC und Gegenstand
+// Returns distance (in cm!) between NPC and item
 FUNC INT  	Npc_GetDistToPlayer			(VAR C_NPC npc1) { return 0; };
-// Liefert Entfernung ( ín cm ! ) zwischend den beiden NSCs
+// Returns distance (in cm!) between the two NPCs
 FUNC INT  	Snd_GetDistToSource			(VAR C_NPC self) { return 0; };
-// Liefert Entfernung ( in cm ! ) zum letzten logischen Sound
+// Returns distance (in cm!) to the last logical sound
 
 
 
 // *******************************************************************************************
-// ***                             GILDEN / ATTITUEDEN / KENNE SC                          ***
+// *** GUILDS / ATTITUDES / KNOWS PC                         ***
 // *******************************************************************************************
 
 FUNC INT    Npc_GetTrueGuild			(VAR C_NPC npc)  { return 0; };
-// liefert immer!!! die wahre Gilde zurück, ignoriert also auch ohne die Regeln die Verkleidung
+// always returns!!! the true guild, thus ignoring the disguise even without rules
 FUNC VOID	Npc_SetAttitude				(VAR C_NPC self, VAR INT att) { };
-//  setzt die permanente Attitüde auf einen festen Wert
+// sets the permanent attitude to a fixed value
 FUNC VOID	Npc_SetTempAttitude			(VAR C_NPC self, VAR INT att) { };
-//   setzt die temporäre Attitüde auf einen Wert (att)
+// sets the temporary attitude to a value (att)
 FUNC INT	Npc_GetAttitude				(VAR C_NPC self, VAR C_NPC other) { return 0; };
-// Gibt die Attitüde von self zu other zurück (temp. / perm. / Gilden )
+// Returns the attitude from self to other (temp. / perm. / guild)
 FUNC INT  	Npc_SetTrueGuild			(var C_NPC npc, VAR INT guildID)  { };
-// Setzt die wahre Gilde des NSCs
+// Sets the true guild of the NPC
 FUNC VOID 	Wld_SetGuildAttitude		(var INT guild1, VAR INT attitude, VAR INT guild2) { };
-// Setze Gildenattitude neu
-FUNC INT  	Wld_GetGuildAttitude		(var INT guild1, VAR INT guild2) { return 0; };
-// Ermittle Gildenattitude
+// Set guild attitude anew
+FUNC INT  	Wld_GetGuildAttitude		(var INT guild1, var INT guild2) { return 0; };
+// Determine guild attitude
 FUNC INT  	Npc_GetPermAttitude			(var C_NPC self, VAR C_NPC other) {};
-// Ermittle die permanente Attitude von "self" zu "other"
+// Determine the permanent attitude from "self" to "other"
 FUNC VOID 	Wld_ExchangeGuildAttitudes	(VAR STRING name) 					{ };
-// Tausche Gilden-AttitudenTabelle aus.
+// Exchange guild attitude table.
 FUNC INT 	Npc_GetGuildAttitude 		(VAR C_NPC npc, VAR C_NPC npc ) { return 0; };
-// Ermittelt die Gildenattitüde von zwei Nsc´s direkt im Gegensatz zu Wld_GetGuildAttitude
+// Determines the guild attitude of two NPCs directly in contrast to Wld_GetGuildAttitude
 // -------------------------------------------------------------------------------------------
 FUNC VOID 	Npc_SetKnowsPlayer			(var C_NPC self, VAR C_NPC player) { };
-// NSC kennt SC
+// NPC knows PC
 FUNC INT  	Npc_KnowsPlayer				(VAR C_NPC self, VAR C_NPC player) { return 0; };
-// Kennt der NSC den Spieler? True/False
+// Does the NPC know the player? True/False
 
 
 
 // *******************************************************************************************
-// ***                                     	   TA / ZS                                     ***
+// *** TA / ZS                                     ***
 // *******************************************************************************************
 
 // ---------------------------------------------- ZS -----------------------------------------
 FUNC VOID	AI_StartState				(VAR C_NPC self, VAR FUNC what, VAR INT stateBehaviour, VAR STRING wpName) {};
-// Versetzt den Nsc aus den Skripten heraus in den entsprechenden ZS (what), 
-// stateBehaviour sagt : "0"-aktuellen Zustand abbrechen "1"-aktuellen Zustand erst ordnungsgemäß beenden (End-Funktion aufrufen) ).
-FUNC VOID 	Npc_ClearAIQueue 			(var C_NPC self ) { };
-// hiermit werden alle Befehle mit sofortiger Wirkung aus der AI_Queue rausgeworfen
+// Places the NPC from within the scripts into the corresponding ZS (what), 
+// stateBehaviour says: "0" - abort current state, "1" - end current state properly first (call End function).
+FUNC VOID 	Npc_ClearAIQueue 			(var C_NPC self) { };
+// with this, all commands are removed from the AI_Queue with immediate effect
 FUNC VOID   AI_SetNpcsToState			(var C_NPC self, VAR FUNC aiStateFunc, VAR INT radius) 	{};
-// Setze alle NSCs im Umkreis von x cm in entsprechenden AI-Zustand
-// VORSICHT: Diese Funktion ist Buggy, wird aber derzeit auch NICHT verwendet!
-// -> FINGER WEG!!! (SN)
+// Set all NPCs within a radius of x cm into the corresponding AI state
+// CAUTION: This function is buggy, but is currently NOT used anyway!
+// -> HANDS OFF!!! (SN)
 // -------------------------------------------------------------------------------------------
 FUNC INT	Npc_IsInState				(VAR C_NPC self, VAR FUNC state) { return 0; };
-// Abfrage auf den aktuellen Zustand einer Spielfigur True/False
+// Query for the current state of a character True/False
 FUNC INT	Npc_WasInState				(VAR C_NPC self, VAR FUNC state) { return 0; };
-// Abfrage auf den vorherigen Zustand einer Spielfigur True/False
+// Query for the previous state of a character True/False
 
 // ---------------------------------------------- TA -----------------------------------------
 FUNC VOID	TA							(var c_npc self, var int start_h, var int stop_h, VAR func state, VAR string waypoint) { };
-// Mit _(Zustandsname) wird ein neuer Tagesablauf generiert, siehe TA.d
+// A new daily routine is generated with _(state_name), see TA.d
 FUNC VOID 	TA_Min						(var c_npc self, var int start_h, var int start_m, var int stop_h, var int stop_m, VAR func state, VAR string waypoint) { };
-// Tagesablaufpunkt minutengenau angeben
+// Specify daily routine point to the minute
 FUNC VOID 	AI_ContinueRoutine			(var C_NPC self) 					{ };
-// Setze Tagesablauf fort
-// Enthält Standup
+// Continue daily routine
+// Contains Standup
 // -------------------------------------------------------------------------------------------
 FUNC INT	Npc_IsInRoutine				(VAR C_NPC self, VAR FUNC state) { return 0; };
-// Check ob der angegebene Zustand der aktuelle TA des NSCs ist. True/FAlse
+// Check if the specified state is the current daily routine (TA) of the NPC. True/False
 FUNC VOID 	Npc_ExchangeRoutine			(VAR C_NPC self, VAR STRING routineName ) {};
-// Tausche meherere Tagesabläufe aus
+// Exchange multiple daily routines
 
-// ------------------------------------- OBJEKT-TAs ------------------------------------------
+// ------------------------------------- OBJECT TAs ------------------------------------------
 FUNC VOID 	Wld_SetObjectRoutine		(var INT hour1, VAR INT min1, VAR STRING objName, VAR INT state) { };
-// _Ein_ Objekt mit diesem _Vobnamen_ wird getriggert
+// _One_ object with this _vob name_ is triggered
 FUNC VOID 	Wld_SetMobRoutine			(var INT hour1, VAR INT min1, VAR STRING objName, VAR INT state) { };
-// _Alle_ Mobs mit diesem _Schemanamen_ werden getriggert.
+// _All_ MOBs with this _scheme name_ are triggered.
 
-// ------------------------------------- Overlay-TAs -----------------------------------------
+// ------------------------------------- Overlay TAs -----------------------------------------
 FUNC VOID 	Rtn_Exchange				(VAR STRING oldRoutine, VAR STRING newRoutine ) {};
-// Tausche aktuellen Tagesablauf des NSC "self" gegen angegebenen aus 
-// (Name wird automatisch mit "RTN_" am Anfang und NSC-Skript-ID am Ende ergänzt)
+// Exchange current daily routine of the NPC "self" for the specified one 
+// (Name is automatically supplemented with "RTN_" at the beginning and NPC script ID at the end)
 FUNC VOID 	TA_BeginOverlay				(VAR C_NPC self ) {};
-// Melde einen Overlay-Tagesablauf an
+// Register an overlay daily routine
 FUNC VOID 	TA_EndOverlay				(VAR C_NPC self ) {};
-// Beende einen Overlay-Tagesablauf 
+// End an overlay daily routine 
 FUNC VOID 	TA_RemoveOverlay			(VAR C_NPC self ) {};
-// Entferne aktiven TA-Overlay
+// Remove active TA overlay
 
 
 
 // *******************************************************************************************
-// ***                                       SCALING                                       ***
+// *** SCALING                                       ***
 // *******************************************************************************************
 
 FUNC VOID	Mdl_SetModelScale			(VAR C_NPC self, VAR FLOAT x, VAR FLOAT y, VAR FLOAT z) {}; 
-// zum skalieren des Meshes (Breite,Höhe,Tiefe) 1 = 100%, also Normalgröße!
+// to scale the mesh (width, height, depth) 1 = 100%, so normal size!
 func VOID 	Mdl_SetModelFatness			(var C_NPC self, VAR FLOAT fatness) 	{};
-// Setzt Model-Z-Skalierung
+// Sets model Z scaling
 
 
 
 // *******************************************************************************************
-// ***                                      ATTRIBUTE                                      ***
+// *** ATTRIBUTES                                      ***
 // *******************************************************************************************
 
 FUNC VOID	Npc_ChangeAttribute			(var C_NPC self, VAR INT atr, VAR INT value) {};
-// ändert den Wert des Attributs (atr) um (value) Einheiten.
+// changes the value of the attribute (atr) by (value) units.
 
 
 
 // *******************************************************************************************
-// ***                                       TALENTE                                       ***
+// *** TALENTS                                       ***
 // *******************************************************************************************
 
 FUNC INT 	Npc_HasTalent				(VAR C_NPC self, VAR INT tal) 		{ return 0; };
-// liefert eins zurück, wenn der geprüfte Charakter das Talent tal hat
+// returns one if the checked character has the talent tal
 FUNC INT 	Npc_HasFightTalent			(VAR C_NPC self, VAR INT tal) 		{ return 0; };
-// Spezialabfrage auf Kampftalente (z.B. 1hSword) ansonsten wie Npc_HasTalent 
+// Special query for combat talents (e.g. 1hSword) otherwise like Npc_HasTalent 
 
 
 
 // *******************************************************************************************
-// ***                                        MAGIE                                        ***
+// *** MAGIC                                        ***
 // *******************************************************************************************
 
 FUNC VOID	Npc_CreateSpell				(VAR C_NPC self, VAR INT spellnr) {};
-// NSc bekommt Zauberspruch zugewiesen kann diesen aber noch nicht gebrauchen 
-// (erscheint ausgegraut im Auswahlkranz)
+// NPC gets spell assigned but cannot use it yet 
+// (appears grayed out in the selection wheel)
 FUNC VOID	Npc_LearnSpell				(VAR C_NPC self, VAR INT spellnr) {};
-// Was könnte das wohl heißen ? Ich glaube damit kann man den (spellnr) Zauber zuweisen
+// What could that mean? I think you can assign the (spellnr) spell with this
 FUNC VOID	Npc_SetTeleportPos			(VAR C_NPC self) {};
-// Magie/Zauberstein Teleport Spruch : letzte Position des NSCs merken, zwecks späteren dahinbeamens.
+// Magic/Teleport Rune spell: remember the NPC's last position for later teleporting back.
 FUNC INT	Npc_GetActiveSpell			(var C_NPC self) { return 0; };
-// liefert den Zauber zurück, der auf der Hand ist (self oder other)
-// liefert -1 zurück, wenn kein Zauber auf der Hand ist
+// returns the spell that is ready in hand (self or other)
+// returns -1 if no spell is ready in hand
 FUNC INT	Npc_GetActiveSpellCat		(VAR C_NPC self) { return 0; };
-// Unterscheidet zwischen den drei Kategorien (Spell_Bad, Spell_neutral,Spell_Good) Spellkat ist Rückgabewert
+// Distinguishes between the three categories (Spell_Bad, Spell_neutral, Spell_Good) spell category is the return value
 FUNC INT 	Npc_SetActiveSpellInfo 		(VAR C_NPC npc, VAR INT i1 ) { return 0; };
-// Hier kann ein Wert für den Zauberspruch gesetzt werden. Was dieser Wert bewirkt, haengt allein von der Nutzung im
-// Skript ab. Das Programm  benutzt diesen nicht.
+// A value for the spell can be set here. What this value does depends entirely on the usage in the
+// script. The program does not use it.
 FUNC INT	Npc_GetActiveSpellLevel		(VAR C_NPC self)
-// liefert den Spell-Level des Zaubers zurück, der auf der Hand ist 
+// returns the spell level of the spell that is ready in hand 
 
 func VOID 	AI_ReadySpell  				(VAR C_NPC self, VAR INT spellID, VAR INT investMana);
-// Lasse zauberspruch auf Hand erscheinen.
+// Let spell appear in hand.
 func VOID 	AI_UnreadySpell				(VAR C_NPC self);
-// lasse zauberspruch aus Hand verschwinden
+// let spell disappear from hand
 func INT  	Npc_HasSpell   				(VAR C_NPC self, VAR INT spellID);
-// Kann der NSC den angegebenen Zauberspruch benutzen ?
+// Can the NPC use the specified spell?
 
 
 // *******************************************************************************************
-// ***                                   WAHRNEHMUNGEN                                     ***
+// *** PERCEPTIONS                                     ***
 // *******************************************************************************************
 
 FUNC VOID	Npc_PercEnable				(VAR C_NPC self, VAR INT percID, VAR FUNC function) { }; 
-// Aktiviere Perception
+// Enable perception
 FUNC VOID 	Npc_PercDisable				(VAR C_NPC self, VAR INT percID) { }; 
-// Deaktiviere Perception
+// Disable perception
 FUNC VOID 	Npc_SetPercTime				(VAR C_NPC self, VAR FLOAT seconds)			{ };
-// Setze Zeitdelta für aktive Wahrnehmungen, alle Zeitdelta-Sekunden wird  WN gesendet 
+// Set time delta for active perceptions, every time delta seconds a perception is sent 
 // -------------------------------------------------------------------------------------------
 FUNC VOID 	Perc_SetRange				(VAR INT percID, VAR INT range)				{ };
-// Setze Reichweite fuer eine passive Wahrnehmung int cm
+// Set range for a passive perception in cm
 FUNC VOID 	Npc_SendPassivePerc 		( VAR C_NPC npc1, VAR INT Perc_type, VAR C_NPC npc2, VAR C_NPC npc3 ) { };
-// Sende eine passive Wahrnehmung aus.Npc1 = wer schickt Npc2 = Opfer, Npc3 = Täter
+// Send out a passive perception. Npc1 = who sends, Npc2 = victim, Npc3 = offender
 FUNC VOID   Npc_SendSinglePerc			(VAR C_NPC self, VAR C_NPC target, VAR INT percID) 	{};
-// verschicke Wahrnehmung an einzelnen NSC
+// send perception to a single NPC
 // --------------------------------------------------------------------------------------------
 FUNC VOID 	Npc_PerceiveAll				(VAR C_NPC self) 		  {};
-// Nimm alle Objekte in Wahrnehmungsreichweite wahr, die dann mit WLD_DetectNpc und Wld_DetectItem auswertbar sind
+// Perceive all objects within perception range, which can then be evaluated with Wld_DetectNpc and Wld_DetectItem
 FUNC INT   	Wld_DetectNpc   			(VAR C_NPC self, VAR INT instance, VAR func aiState, VAR INT guild) { return 0; };
-// Diese Methode initilisiert die globale Skriptvariable "other" mit einem NSC, den "self" beim letzten Warnehmungscheck wargenommen hat.
-// instance      = Name der zu suchenden Instanz							( "-1" angeben, wenn Instanzname unwichtig )
-// guild         = Der zu suchende NSC muss Mitglied dieser Gilde sein		( "-1" angeben, wenn Gilde unwichtig )
-// aiState       = Der AI-Zustandsname, in dem sich der NSC befinden soll	( NOFUNC angeben, wenn AI-State unwichtig )
-// Wenn die Methode einen entsprechenden NSC gefunden hat, liefert diese "1" und 'other' ist initialisiert
-// ansonsten wird "0" geliefert und "other" wird nicht verändert.
+// This method initializes the global script variable "other" with an NPC that "self" perceived during the last perception check.
+// instance      = Name of the instance to search for                      ( specify "-1" if instance name is unimportant )
+// guild         = The NPC to search for must be a member of this guild    ( specify "-1" if guild is unimportant )
+// aiState       = The AI state name in which the NPC should be located    ( specify NOFUNC if AI state is unimportant )
+// If the method has found a corresponding NPC, it returns "1" and 'other' is initialized
+// otherwise "0" is returned and "other" is not changed.
 VAR INT 	Wld_DetectNpcEx ( VAR C_NPC self, VAR INT npcInstance, VAR FUNC aiState, VAR INT guild, VAR INT detectPlayer)
-// Wie Wld_DetectNpc(). Zusätzlich kann per detectPlayer=0 der Spieler ignoriert werden.
+// Like Wld_DetectNpc(). Additionally, the player can be ignored via detectPlayer=0.
 FUNC INT 	Wld_DetectItem				(VAR C_NPC self, VAR INT flags) { return 0; };
-// liefert eins zurück, wenn ein Item mit dem Entsprechende Flag (z.B.ITEM_KAT_FOOD )gefunden wurde
-// Globale Variable 'item' wird mit dem gefundenen Gegenstand initialisiert
-FUNC STRING Npc_GetDetectedMob 			(var C_NPC self ) { return 0; };
-// liefert den Schemanamen des Mobsi zurück, das der Nsc entdeckt hat. Schemaname ist das String-Kürzel des Mobs, daß im Visualnamen vor dem ersten "_"-Zeichen steht, also z.B. "DOOR" wenn der Visualname "DOOR_OCR__135" ist.
-// VORSICHT: Diese Funktion ist nur in Verbindung mit PERC_MOVEMOB erlaubt !!!
-// WORKAROUND: zur Zeit werden hiermit nur Tür-MOBSIs zurückgegeben, dies soll aber wieder zurückgebaut werden
+// returns one if an item with the corresponding flag (e.g. ITEM_KAT_FOOD) was found
+// Global variable 'item' is initialized with the found object
+FUNC STRING Npc_GetDetectedMob 			(var C_NPC self) { return 0; };
+// returns the scheme name of the MOBSI that the NPC discovered. Scheme name is the string abbreviation of the MOB that stands in the visual name before the first "_" character, e.g. "DOOR" if the visual name is "DOOR_OCR__135".
+// CAUTION: This function is only allowed in connection with PERC_MOVEMOB !!!
+// WORKAROUND: currently only door MOBSIs are returned here, but this is to be reverted again
 // --------------------------------------------------------------------------------------------
 FUNC INT  	Npc_CanSeeNpc				(VAR C_NPC npc1, VAR C_NPC npc2) { return 0; };
-// Prueft ob Npc1 den Npc2 sehen kann ( ein Ray wird gecastet -> Bitte sparsam einsetzen ) True/False Blickwinkelabhängig (+,-100°)+LOS von der Hüfte aus
+// Checks if Npc1 can see Npc2 (a ray is cast -> please use sparingly) True/False field of view dependent (+,-100°) + LOS from the hip
 FUNC INT  	Npc_CanSeeNpcFreeLOS		(VAR C_NPC self, VAR C_NPC other) 	{};
-// Prüft ob NSC anderen NSC sehen kann, ohne dabei den Winkel zu berücksichtigen (nur LineOfSight-Check)
+// Checks if an NPC can see another NPC without taking the angle into account (LineOfSight check only)
 FUNC INT  	Npc_CanSeeItem				(VAR C_NPC npc1, VAR C_ITEM item) { return 0; };
-// Prueft ob Npc1 den Gegenstand sehen kann ( ein Ray wird gecastet -> Bitte sparsam einsetzen ) True/False
+// Checks if Npc1 can see the item (a ray is cast -> please use sparingly) True/False
 FUNC INT  	Npc_CanSeeSource			(VAR C_NPC self) { return 0; };
-// Checkt, ob NSC die Soundquelle sehen kann True/False
+// Checks if NPC can see the sound source True/False
 
 
 
 // *******************************************************************************************
-// ***                                    CUTSCENES                                        ***
+// *** CUTSCENES                                        ***
 // *******************************************************************************************
 
 FUNC VOID   TA_CS 						(VAR C_NPC self, VAR STRING csName, VAR STRING roleName) {};
-// Cutscene an den zuletzt angegebenen Tagesablaufpunkt hängen
-// csName	: Name der Cutscene ( der Name des "CS" - Files )
-// roleName : Die Rolle die der NSC dabei übernehmen soll.
+// Attach cutscene to the last specified daily routine point
+// csName	: Name of the cutscene (the name of the "CS" file)
+// roleName : The role that the NPC should take on.
 FUNC VOID   AI_PlayCutscene				(VAR C_NPC self, VAR STRING csName) {};
-// Eine Cutscene aus den Scripten heraus starten
+// Start a cutscene from within the scripts
 FUNC INT    Hlp_CutscenePlayed			(VAR STRING csName) { return 0; };
-// Abfrage, ob Cutscene schon gespielt wurde (0 = Nein / 1 = Ja)
-FUNC INT 	Npc_IsInCutscene 			(var C_NPC self ) { return 0; };
-// liefert eins zurück, wenn der entsprechende Nsc in einer Cutscene ist
+// Query whether cutscene has already been played (0 = No / 1 = Yes)
+FUNC INT 	Npc_IsInCutscene 			(var C_NPC self) { return 0; };
+// returns one if the corresponding NPC is in a cutscene
 
 
 // *******************************************************************************************
-// ***                                      SOUND                                          ***
+// *** SOUND                                          ***
 // *******************************************************************************************
 
 FUNC VOID 	Snd_Play 					(VAR STRING s0 ) { };
-// spielt einen Sound ab
+// plays a sound
 FUNC VOID 	Snd_Play3D 					(VAR C_NPC n0, VAR STRING s1 ) { };
-// spielt einen 3D-Sound ab.
+// plays a 3D sound.
 // -------------------------------------------------------------------------------------------
 FUNC INT  	Snd_IsSourceNpc				(VAR C_NPC self) { return 0; };
-// Check, ob Quelle des letzten Sound NPC war (Return >0) und setzt "other" auf diesen NPC
+// Check if source of the last sound was an NPC (Return >0) and sets "other" to this NPC
 FUNC INT  	Snd_IsSourceItem			(var C_NPC self) { return 0; };
-// Check, ob Quelle des letzten Sound Item war (Return >0) und setzt "item" auf diesen Gegenstand
+// Check if source of the last sound was an item (Return >0) and sets "item" to this object
 
 
 // *******************************************************************************************
-// ***                                       PORTALRÄUME                                   ***
+// *** PORTAL ROOMS                                  ***
 // *******************************************************************************************
 FUNC VOID 	Wld_AssignRoomToGuild 		( VAR STRING s0, VAR INT guild ) { };
-// Ordnet den Raum: 's0' der Gilde 'guild' zu
+// Assigns the room: 's0' to the guild 'guild'
 func VOID 	Wld_AssignRoomToNpc 		( VAR STRING s0, VAR C_NPC roomowner ) { };
-// Ordnet den Raum: 's0' dem  speziellen Nsc 'roomowner' zu
+// Assigns the room: 's0' to the specific NPC 'roomowner'
 FUNC C_NPC 	Wld_GetPlayerPortalOwner 	()
-// liefert den NSC des aktiven Raums, in dem sich der SC gerade befindet, zurück
-// - wenn der SC 'draußen' ist, dann ist der Rückgabe-Npc 'notValid'
-// - wenn der aktive Raum besitzerlos ist, dann ist der Rückgabe-Npc 'notValid'
+// returns the NPC of the active room where the PC currently is located
+// - if the PC is 'outside', then the returned NPC is 'notValid'
+// - if the active room has no owner, then the returned NPC is 'notValid'
 FUNC INT 	Wld_GetPlayerPortalGuild 	() 
-// liefert Gilde des aktiven Raums, in dem sich der SC gerade befindet, zurück
-// - wenn der SC 'draußen' ist, dann wird GIL_NONE zurückgegeben
-// - wenn der aktive Raum gildenlos ist, dann wird GIL_NONE zurückgeliefert
+// returns the guild of the active room where the PC currently is located
+// - if the PC is 'outside', then GIL_NONE is returned
+// - if the active room has no guild, then GIL_NONE is returned
 FUNC C_NPC 	Wld_GetFormerPlayerPortalOwner ()
-// liefert den NSC des Raums, in dem sich der SC vor dem letzten "Raumwechsel" befunden hat, zurück
-// Raumwechsel ist dabei: Außen->Raum1, Raum1->Raum2, -> Raum1->Außen
-// - wenn der SC 'draußen' ist, dann ist der Rückgabe-Npc 'notValid'
-// - wenn der aktive Raum besitzerlos ist, dann ist der Rückgabe-Npc 'notValid'
+// returns the NPC of the room where the PC was before the last "room change"
+// Room change is: Outside->Room1, Room1->Room2, Room1->Outside
+// - if the PC is 'outside', then the returned NPC is 'notValid'
+// - if the active room has no owner, then the returned NPC is 'notValid'
 FUNC INT 	Wld_GetFormerPlayerPortalGuild ()
-// liefert den NSC des Raums, in dem sich der SC vor dem letzten "Raumwechsel" befunden hat, zurück
-// Raumwechsel ist dabei: Außen->Raum1, Raum1->Raum2, -> Raum1->Außen
-// - wenn der SC 'draußen' ist, dann wird GIL_NONE zurückgegeben
-// - wenn der aktive Raum gildenlos ist, dann wird GIL_NONE zurückgeliefert
+// returns the NPC of the room where the PC was before the last "room change"
+// Room change is: Outside->Room1, Room1->Room2, Room1->Outside
+// - if the PC is 'outside', then GIL_NONE is returned
+// - if the active room has no guild, then GIL_NONE is returned
 FUNC int 	Npc_IsPlayerInMyRoom ( VAR C_NPC npc )
-// gibt TRUE zurück, wenn sich SC im Raum des 'npc' oder seiner Gilde befindet, sonst FALSE
+// returns TRUE if PC is in the room of 'npc' or his guild, otherwise FALSE
 FUNC int 	Npc_WasPlayerInMyRoom ( VAR C_NPC npc )
-// gibt TRUE zurück, wenn sich SC vor dem letzten Raumwechsel im Raum des 'npc' oder seiner Gilde befindet, sonst FALSE
-// Raumwechsel ist dabei: Außen->Raum1, Raum1->Raum2, -> Raum1->Außen
+// returns TRUE if PC was in the room of 'npc' or his guild before the last room change, otherwise FALSE
+// Room change is: Outside->Room1, Room1->Room2, Room1->Outside
 
 
 
 // *******************************************************************************************
-// ***                               sonstige Hilfsfunktionen                              ***
+// *** other helper functions                                ***
 // *******************************************************************************************
 func string	IntToString			( var int x) 	{ };
-// !!!Funktion überträgt eine Integer variable in eine Stringvariable (Rückgabewert : string)???
+// converts an integer variable to a string variable (return value: string)
 
 func int	FloatToInt			( var float x)	{ };
-// !!! konvertiert einen float in einen int, hier wäre es noch ganz schön zu wissen, wie mit dem float umgesprungen wird --> schneiden oder runden ???
+// converts a float to an int (truncates or rounds)
 
 func float	IntToFloat			( var int x)	{ };
-// !!! wie float to int, nur daß ein integer in float umgewandelt wird ???
+// converts an integer to a float
 func string ConcatStrings		(var string str1, var string str2)
-// !!!Erzeugt eine Kopie von dem ersten angegebenen String, hängt den zweiten an diesen an und gibt den neuen String zurück ???
+// Creates a copy of the first specified string, appends the second to it, and returns the new string
  
 
-//Die folgenden Methoden geben den Text nur unter bestimmten zusätzlichen Bedingungen aus. Für die Methoden mit dem Suffix Inst trifft dies zu, wenn die Instanz von der die Debug-Methode aufgerufen wird, zum Debuggen aktiviert wurde. Die Methoden mit dem Suffix Ch geben den Text nur aus, wenn der angegebene Channel zum Debuggen aktiviert wurde.
+// The following methods only output the text under certain additional conditions. For methods with the suffix Inst, this applies if the instance from which the debug method is called has been activated for debugging. Methods with the suffix Ch only output the text if the specified channel has been activated for debugging.
 
 func void PrintDebugInst		(String text) 	{ };
-// !!! gibt nur den Debugtext der eingeschalteten (SetDebugFocus --> siehe Intranetpage Erweitertes Skript-Debugging) Instanz aus ???
+// outputs only the debug text of the enabled instance
 func void PrintDebugInstCh		(int ch, String text)	{ };
-// !!! gibt nur in einem bestimmten channel liegende Debuginfos einer Instanz aus ???
+// outputs only the debug info of an instance lying in a specific channel
 func void PrintDebugCh			(int ch, String text)	{ };
-// gibt nur den Text eines bestimmten Channels wieder, unabhängig von der Instanz ???
+// outputs only the text of a specific channel, regardless of the instance
 
 // *******************************************************************************************
-// ***                               Log-Entries (ab v1.01)                                ***
+// *** Log Entries (from v1.01)                              ***
 // *******************************************************************************************
 func void Log_CreateTopic( VAR STRING name, VAR INT section )
-//	Der Befehl fügt unter der Sektion 'section' ein neues Topic mit Namen 'name' ein.
-//	Sollte bereits ein Topic dieses Names in irgendeiner Sektion existieren, wird das Topic nicht hinzugefügt.
+//	The command inserts a new topic named 'name' under the section 'section'.
+//	If a topic with this name already exists in any section, the topic is not added.
 //
-//	Parameter:
-//	- name      Eine eindeutige Zeichenkette, die sowohl zur Identifikation als auch zur Anzeige des Topics verwendet wird. 
-//	- section	Eine, in der Constants.d definierte Konstante, die besagt, in welcher Sektion das Topic angezeigt werden soll.
-//				Die Konstante kann folgende Werte annehmen: 
+//	Parameters:
+//	- name      A unique string used for both identification and display of the topic. 
+//	- section	A constant defined in Constants.d that specifies in which section the topic should be displayed.
+//				The constant can take the following values: 
 //					- LOG_MISSION
 //					- LOG_NOTE 
  
 func void Log_SetTopicStatus( VAR STRING name, VAR INT status )
-//	Der Befehl ändert den Status des Topics 'name' in 'status'.
-//	Er sollte nur für Topics verwendet werden, die für die Sektion LOG_MISSION erzeugt wurden.
+//	The command changes the status of the topic 'name' to 'status'.
+//	It should only be used for topics created for the LOG_MISSION section.
 //
-//	Parameter:
-//	- name      Diejenige Zeichenkette, die bei der Erstellung des Topics per Log_CreateTopic() angegeben wurde. 
-//	- status	Eine, in der Constants.d definierte Konstante, die besagt, unter welchem Status die Mission dargestellt werden soll.
-//				Folgende Werte sind möglich: 
+//	Parameters:
+//	- name      The string specified when creating the topic via Log_CreateTopic(). 
+//	- status	A constant defined in Constants.d that specifies under which status the mission should be displayed.
+//				The following values are possible: 
 //					- LOG_RUNNING 
 //					- LOG_SUCCESS 
 //					- LOG_FAILED 
 //					- LOG_OBSOLETE 
  
 func void Log_AddEntry( VAR STRING topic, VAR STRING entry )
-//	Der Befehl fügt dem Topics topic ein neues Entrz namens entry hinzu. Wie auch bei der Erzeugung von Topics dient hier der
-//	Name sowohl zur Identifikation als auch zur Anzeige und muss somit eindeutig sein. Doppelte Einträge werden auch hier ignoriert.
+//	The command adds a new entry named entry to the topic. Just like with the creation of topics, here the
+//	name serves both for identification and display and must therefore be unique. Duplicate entries are ignored here as well.
 //
-//	Parameter
-//	topic       Diejenige Zeichenkette, die bei der Erstellung des Topics per Log_CreateTopic() angegeben wurde. 
-//	entry		Eine eindeutige Zeichenkette, die sowohl zur Identifikation als auch zur Anzeige des Eintrags verwendet wird. 
+//	Parameters
+//	topic       The string specified when creating the topic via Log_CreateTopic(). 
+//	entry		A unique string used for both identification and display of the entry. 
 
 
 
 // *******************************************************************************************
-// ***                               Docs (ab v1.01)		                               ***
+// *** Docs (from v1.01)		                               ***
 // *******************************************************************************************
 func int	Doc_Create		()
-// erstellet ein Dokument und liefert ein Handle zurück, daß für alle weiteren Doc_...-Befehle nötig ist
+// creates a document and returns a handle required for all subsequent Doc_... commands
 func void	Doc_SetPages 	(var int handle, var int pages)
-// setzt die Anzahl der Seiten dieses Dokuments. Bei mehr als zwei Seiten wird versucht ALLE
-// Seiten auf den Bildschrim zu bekommen	
+// sets the number of pages of this document. For more than two pages, an attempt is made to get ALL
+// pages onto the screen	
 func void	Doc_SetPage 	(var int handle, var int page, var string pageimage , 0?)	
-// setzt für die Seite 'page' die Grafik-Datei 'pageimage'. Diese muß im TGA-Format vorliegen und 
-// z.B. "aufgeschlagenesBuch_links.tga"  heißen
-// wird bei 'page' -1 übergeben, so bezieht sich der Befehl auf ALLE Seiten des Dokuments
+// sets the graphic file 'pageimage' for the page 'page'. This must be in TGA format and
+// be named e.g. "openedBook_left.tga"
+// if -1 is passed for 'page', the command refers to ALL pages of the document
 func void	Doc_SetFont		(var int handle, var int page, var string fontname) 	
-// setzt den Font für die angegebene Seite 'page' oder für das ganze Dokument ('page':-1)
-// Fontname z.B. "Scrolls.tga"
+// sets the font for the specified page 'page' or for the entire document ('page':-1)
+// Font name e.g. "Scrolls.tga"
 func void	Doc_SetMargins	(var int handle, var int page, var int leftMargin, var int topMargin, var int rightMargin, var int bottomMargin, 1?); 
-// setzt die Ränder (gerechnet vom Rand der TGA-Datei, die in Doc_SetPage() gesetzt wird). Die Ränder sind in Pixeln angegeben.
+// sets the margins (calculated from the edge of the TGA file set in Doc_SetPage()). The margins are specified in pixels.
 func void	Doc_PrintLine	(var int handle, var int page, var string text)
-// Gibt Text für die Seite 'page' an. Der Text wird NICHT umgebrochen 
+// Specifies text for page 'page'. The text WILL NOT wrap 
 func void	Doc_PrintLines	(var int handle, var int page, var string text)
-// Gibt Text für die Seite 'page' an. Der Text WIRD umgebrochen, falls er nicht auf die in Doc_SetPage() angegebene Grafik passt.
+// Specifies text for page 'page'. The text WILL wrap if it does not fit the graphic specified in Doc_SetPage().
 func void	Doc_Show	   	(var int handle)
- // nachdem das Dokument mit den obenstehenden Befehlen befüllt und formatiert wurde, wird es hiermit nun auf den Bildschirm geschrieben!            
+// after the document has been filled and formatted with the above commands, it is now written to the screen with this!            
