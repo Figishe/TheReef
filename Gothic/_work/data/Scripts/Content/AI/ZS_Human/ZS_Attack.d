@@ -17,6 +17,11 @@ func void ZS_Attack ()
 	B_WhirlAround		(self,	other);
 	B_SelectWeapon		(self,	other);
     AI_SetWalkmode 		(self,	NPC_RUN);				// Walkmode for the state
+
+	if C_GetAttackReason(self) == AIV_AR_NONE
+	{
+		B_SetAttackReason		(self,	AIV_AR_DEFAULT);
+	};
 };
 
 func int ZS_Attack_Loop()
@@ -141,9 +146,9 @@ func int ZS_Attack_Loop()
                 // Increment static delay counter (approx. 3-5 seconds depending on AI ticks)
                 countLosDelay = countLosDelay + 1; 
                 
-                if (countLosDelay > 5) 
+                if (countLosDelay > 3) 
                 {
-                    // Target has been hidden for too long.
+					PrintDebugNpc			(PD_ZS_CHECK, "...Enemy has been hidden for too long!" );
                     // Instead of forcing movement while aiming, we abort the current attack state.
                     // The engine's native perception (AssessEnemy) will trigger again immediately 
                     // if the enemy is still nearby, forcing the NPC to move normally and reposition.

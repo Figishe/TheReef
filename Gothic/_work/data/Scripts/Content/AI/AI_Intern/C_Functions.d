@@ -804,6 +804,26 @@ func int C_GetAttackReason(var C_NPC slf)
 func int C_OtherIsToleratedEnemy(var C_NPC slf, var C_NPC oth)
 {
 	PrintDebugNpc			(PD_ZS_DETAIL,	"C_OtherIsToleratedEnemy");
+
+	if C_NpcIsMonster(oth)
+	{
+		if C_GetAttackReason(oth) != AIV_AR_NONE
+		{
+			PrintDebugNpc			(PD_ZS_DETAIL, "Aggressive monster... false!");
+			return FALSE;
+		}
+		else if Npc_GetDistToNpc(slf, oth) > HAI_DIST_ATTACK_MONSTER
+		{
+			PrintDebugNpc			(PD_ZS_DETAIL, "Non-aggressive monster is too far... true!");
+			return TRUE;
+		}
+		else
+		{
+			PrintDebugNpc			(PD_ZS_DETAIL, "Non-aggressive monster is too close... false!");
+			return FALSE;
+		};
+	};
+
 	PrintDebugNpc			(PD_ZS_DETAIL, "...false!");
 	return 					FALSE;
 };

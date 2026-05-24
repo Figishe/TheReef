@@ -52,7 +52,7 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
         daily_routine = Rtn_start_101;
     };
 	senses			=	SENSE_HEAR | SENSE_SEE |SENSE_SMELL;
-	senses_range	=	5000;
+	senses_range	=	HAI_DIST_RANGED;
 };
 
 func void Rtn_start_101 ()

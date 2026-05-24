@@ -8,6 +8,11 @@ func void B_GuidePC_Baron_SayHurryUp()
 		hurryPhraseVariant = 0;
 	};
 
+	if Hlp_Random(100) > 25 // %
+	{
+		return;
+	};
+
 	if (hurryPhraseVariant == 0)
 	{
 		AI_Output (self, NULL, "DIA_BARON_BARON_HURRY_UP_00_10"); //Давай сюда!
@@ -49,7 +54,7 @@ func void B_GuidePC_Baron_AssessPlayer ()
 			return;
 		};
 
-		PrintDebugNpc	(PD_TA_CHECK,	"...Spieler zu weit entfernt!");
+		PrintDebugNpc	(PD_TA_CHECK,	"...hurry up!");
 		B_FullStop		(self);
 		B_SmartTurnToNpc(self,	hero);
 		B_GuidePC_Baron_SayHurryUp();
@@ -118,6 +123,7 @@ func void ZS_GuidePC_Baron ()
 	self.senses			 = SENSE_SMELL|SENSE_SEE|SENSE_HEAR;
 	
 	// Wahrnehmungen passiv
+	Npc_PercEnable  	(self, 	PERC_ASSESSWARN			, 	B_AssessWarn 		 	 	);
 	Npc_PercEnable  	(self,	PERC_ASSESSDAMAGE		,	ZS_ReactToDamage			);
 	Npc_PercEnable  	(self, 	PERC_ASSESSMAGIC		,	B_AssessMagic				);
 	Npc_PercEnable  	(self, 	PERC_ASSESSMURDER		,	ZS_AssessMurder				);

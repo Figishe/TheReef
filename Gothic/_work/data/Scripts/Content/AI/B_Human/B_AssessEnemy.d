@@ -85,15 +85,23 @@ func void B_AssessEnemy()
 		//######## ...dann muﬂ der Enemy ein MONSTER sein ########
 		else
 		{
-			PrintDebugNpc		(PD_ZS_CHECK,	"... 'enemy' ist Monster/Orc!" );
+			PrintDebugNpc		(PD_ZS_CHECK,	"... 'enemy' is Monster/Orc!" );
 	
-			if	(Npc_GetDistToNpc(self, other) < HAI_DIST_ASSESS_MONSTER)
-			&&	C_NpcIsDangerousMonster(self,other)
+			if !C_NpcIsDangerousMonster(self,other)
 			{
-				B_FullStop		(self);
-				AI_StartState	(self, ZS_AssessMonster, 0, "");
+				PrintDebugNpc		(PD_ZS_CHECK,	"... 'monster is not dangerous");
 				return;
 			};
+
+			if C_OtherIsToleratedEnemy(self, other)
+			{
+				PrintDebugNpc		(PD_ZS_CHECK,	"... 'monster is tolerated");
+				return;
+			};
+
+			PrintDebugNpc		(PD_ZS_CHECK,	"... 'monster is not tolerated!");
+			B_FullStop		(self);
+			AI_StartState	(self, ZS_AssessMonster, 0, "");
 		};
 	};
 };

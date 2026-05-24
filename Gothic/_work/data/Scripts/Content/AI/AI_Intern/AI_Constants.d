@@ -58,6 +58,7 @@ const int 	AIV_DONTUSEMOB					= 34; // Sonst wird immer wieder der komplette Sta
 const int	AIV_ATTACKREASON				= 35;	// SN: Grund des Angriffs
 const int		AIV_AR_NONE				= 0;
 const int		AIV_AR_INTRUDER			= 1;
+const int		AIV_AR_DEFAULT			= 2;
 
 const int	AIV_PARTYMEMBER					= 36;	//SN: (begleitet den Spieler - für XP-Vergabe)
 const int	AIV_SPECIALCOMBATDAMAGEREACTION	= 37;	//SN: verzweigt bei erlittenen Treffern in ein spezielles Reaktionsmodul

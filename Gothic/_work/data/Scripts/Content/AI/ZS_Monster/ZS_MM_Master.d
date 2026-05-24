@@ -216,6 +216,7 @@ func int ZS_MM_AssessEnemy_loop()
 			{
 				AI_TurnToNpc 	(self,other);			
 				AI_PlayAni		(self, "T_WARN");
+				B_SetAttackReason		(self,	AIV_AR_DEFAULT);
 				
 				Npc_SendPassivePerc	(self, PERC_ASSESSWARN, other, self); // Opfer, Täter
 			};
@@ -334,6 +335,11 @@ func void B_MM_ReactToCombatDamage ()
 func void ZS_MM_Attack ()
 {
 	PrintDebugNpc		(PD_MST_FRAME, "ZS_MM_Attack");
+
+	if C_GetAttackReason(self) == AIV_AR_NONE
+	{
+		B_SetAttackReason		(self,	AIV_AR_DEFAULT);
+	};
 
 	//-------- Monster-Mages --------
 	PrintGlobals	(PD_MST_DETAIL);
