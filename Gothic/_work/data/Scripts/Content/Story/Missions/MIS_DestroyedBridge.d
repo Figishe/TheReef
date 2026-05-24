@@ -220,7 +220,7 @@ func void DIA_Rigger_PlanksFoundInGrotto_Info()
 	var C_ITEM armor;
 	armor = Npc_GetEquippedArmor(hero);
 
-	if Hlp_IsItem(armor, STT_ARMOR_M) {
+	if Hlp_IsItem(armor, RF_ARMOR_GROTTO) {
 		AI_Output(self, hero, "DIA_RIGGER_GROTTO_ARMOR_FOUND_00_05"); //Вот это доспех! Байки про пиратов оказались правдой?
 	} else {
 		AI_Output(self, hero, "DIA_RIGGER_PLANKS_IN_GROTTO_00_05"); //Ну как?

@@ -14,7 +14,7 @@ func int DIA_Rigger_GrottoArmorFoundAlone_Condition()
 
 	var C_ITEM armor;
 	armor = Npc_GetEquippedArmor(hero);
-	return Hlp_IsItem(armor, STT_ARMOR_M);
+	return Hlp_IsItem(armor, RF_ARMOR_GROTTO);
 };
 
 func void DIA_Rigger_GrottoArmorFoundAlone_Info()
@@ -39,7 +39,7 @@ func int DIA_Baron_GrottoArmorStatus_Condition()
 {
 	var C_ITEM armor;
 	armor = Npc_GetEquippedArmor(hero);
-	return Hlp_IsItem(armor, STT_ARMOR_M);
+	return Hlp_IsItem(armor, RF_ARMOR_GROTTO);
 };
 
 func void DIA_Baron_GrottoArmorStatus_Info()
