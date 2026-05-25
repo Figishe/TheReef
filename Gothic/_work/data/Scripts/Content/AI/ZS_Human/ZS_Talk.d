@@ -141,6 +141,7 @@ FUNC INT ZS_Talk_Loop ()
 FUNC VOID ZS_Talk_End ()
 {
     PrintDebugNpc(PD_ZS_FRAME,"ZS_Talk_End");
+	other.aivar[AIV_IMPORTANT] = FALSE;
 };
 
 

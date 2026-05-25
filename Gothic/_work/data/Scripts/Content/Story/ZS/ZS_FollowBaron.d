@@ -68,7 +68,6 @@ func void B_FollowBaron_AssessSC()
 	if (Npc_CheckInfo(self,1))
 	{
 		PrintDebugNpc	(PD_TA_CHECK,	"...wichtige Info zu vergeben!");
-		hero.aivar		[AIV_IMPORTANT] = TRUE; // Dialog KOMMT aufgrund einer Important-Info zustande
 		B_FullStop		(other);
 		B_FullStop		(self);
 		AI_StartState	(self,	ZS_Talk, 0, "");

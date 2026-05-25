@@ -28,6 +28,7 @@ func void B_AssessTalk ()
     else
     {
         Npc_SetPercTime ( self, 3);
+		PrintDebugNpc   (PD_ZS_FRAME,   "Reset AIV_INVINCIBLE, AIV_IMPORTANT");
         self.aivar[AIV_INVINCIBLE] = FALSE;
         hero.aivar[AIV_INVINCIBLE] = FALSE;
         hero.aivar[AIV_IMPORTANT]  = FALSE;     // Dialogue DOES NOT occur due to an important info
