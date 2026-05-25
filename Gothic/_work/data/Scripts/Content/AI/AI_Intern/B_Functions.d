@@ -589,74 +589,74 @@ func void B_GiveInvItems(var C_NPC giver, var C_NPC taker, var int itemInstance,
 
 
 //////////////////////////////////////////////////////////////////////////
-//	B_CheckForImportantInfo
-//	=======================
-//	Startet eine Important-Info wenn:
-//	- der NSC eine solche Info parat hat
-//	- der SC in keinem unpäßlichen Bodystate ist
-//	- der SC gerade ein Mensch ist
-//	- der SC nicht gerade spricht
+//  B_CheckForImportantInfo
+//  =======================
+//  Starts an important info if:
+//  - the NPC has such info ready
+//  - the PC is not in an unsuitable bodystate
+//  - the PC is currently a human
+//  - the PC is not currently speaking
 //////////////////////////////////////////////////////////////////////////
 func int B_CheckForImportantInfo (var C_NPC slf, var C_NPC oth)
 {
-	PrintDebugNpc	(PD_ZS_FRAME,	"B_CheckForImportantInfo");
+    PrintDebugNpc   (PD_ZS_FRAME,   "B_CheckForImportantInfo");
 
-	//-------- Auf Vergabe von Infos & Missionen checken --------
-	if 	(	(oth.aivar[AIV_INVINCIBLE] == FALSE)
-	&&		C_NpcIsHuman(oth)	)	//SC könnte verwandelt sein 
-	{
-		PrintDebugNpc	(PD_ZS_CHECK,	"...SC spricht nicht!");
-		
-		//----------- SC ist ein HumanControlled-Npc ---------------
-		var C_NPC her; 	her = Hlp_GetNpc(PC_Hero); 
-		var C_NPC rock; rock = Hlp_GetNpc(PC_Rockefeller);
-		
-		if ( (Hlp_GetInstanceID(her)!=Hlp_GetInstanceID(Hero))&&(Hlp_GetInstanceID(rock)!=Hlp_GetInstanceID(Hero)) ) 
-		{	
-			return FALSE;
-		};
-			
-		if	Npc_CheckInfo(slf,1)
-		{
-			PrintDebugNpc	(PD_ZS_CHECK,	"...wichtige Info zu vergeben!");
-			//if	(!C_BodyStateContains(oth,BS_JUMP))
-			//||	Npc_IsInState(slf, ZS_GuardPassage)
-			//||	Npc_WasInState(slf,ZS_GuardPassage)
-			//{
-				PrintDebugNpc	(PD_ZS_CHECK,	"...SC springt nicht oder NSC ist Durchgangswache!");
-				if  (!C_BodyStateContains(oth,BS_FALL))
-				{
-					PrintDebugNpc	(PD_ZS_CHECK,	"...fällt nicht!");
-					if	(!C_BodyStateContains(oth,BS_SWIM))
-					{
-						PrintDebugNpc	(PD_ZS_CHECK,	"...schwimmt nicht!");
-						if (!C_BodyStateContains(oth,BS_DIVE))
-						{
-							PrintDebugNpc	(PD_ZS_CHECK,	"...taucht nicht!");
-							hero.aivar		[AIV_IMPORTANT] = TRUE; // Dialog KOMMT aufgrund einer Important-Info zustande
-							B_FullStop		(oth);
-							
-							if (C_BodystateContains(slf, BS_SIT)) || (!Npc_CanSeeNpc(self, hero))
-							{
-								Npc_ClearAIQueue(slf);
-								AI_StandUp(slf);
-							}
-							else
-							{
-								B_FullStop		(slf);
-							};
-														
-							AI_StartState	(slf, ZS_Talk, 0, "");
-							Npc_PercDisable	(slf,	PERC_ASSESSFIGHTER);
-							return			TRUE;
-						};
-					};
-				};
-			//};
-		};
-	};
-	
-	return FALSE;
+    //-------- Check for assignment of infos & missions --------
+    if  (   (oth.aivar[AIV_IMPORTANT] == FALSE)
+    &&      C_NpcIsHuman(oth)   )   //PC could be transformed 
+    {
+        PrintDebugNpc   (PD_ZS_CHECK,   "...PC is not speaking!");
+        
+        //----------- PC is a HumanControlled-NPC ---------------
+        var C_NPC her;  her = Hlp_GetNpc(PC_Hero); 
+        var C_NPC rock; rock = Hlp_GetNpc(PC_Rockefeller);
+        
+        if ( (Hlp_GetInstanceID(her)!=Hlp_GetInstanceID(Hero))&&(Hlp_GetInstanceID(rock)!=Hlp_GetInstanceID(Hero)) ) 
+        {   
+            return FALSE;
+        };
+            
+        if  Npc_CheckInfo(slf,1)
+        {
+            PrintDebugNpc   (PD_ZS_CHECK,   "...important info to give!");
+            //if    (!C_BodyStateContains(oth,BS_JUMP))
+            //||    Npc_IsInState(slf, ZS_GuardPassage)
+            //||    Npc_WasInState(slf,ZS_GuardPassage)
+            //{
+                PrintDebugNpc   (PD_ZS_CHECK,   "...PC is not jumping or NPC is passage guard!");
+                if  (!C_BodyStateContains(oth,BS_FALL))
+                {
+                    PrintDebugNpc   (PD_ZS_CHECK,   "...is not falling!");
+                    if  (!C_BodyStateContains(oth,BS_SWIM))
+                    {
+                        PrintDebugNpc   (PD_ZS_CHECK,   "...is not swimming!");
+                        if (!C_BodyStateContains(oth,BS_DIVE))
+                        {
+                            PrintDebugNpc   (PD_ZS_CHECK,   "...is not diving!");
+                            hero.aivar      [AIV_IMPORTANT] = TRUE; // Dialogue OCCURS due to an important info
+                            B_FullStop      (oth);
+                            
+                            if (C_BodystateContains(slf, BS_SIT)) || (!Npc_CanSeeNpc(self, hero))
+                            {
+                                Npc_ClearAIQueue(slf);
+                                AI_StandUp(slf);
+                            }
+                            else
+                            {
+                                B_FullStop      (slf);
+                            };
+                                                                        
+                            AI_StartState   (slf, ZS_Talk, 0, "");
+                            Npc_PercDisable (slf,   PERC_ASSESSFIGHTER);
+                            return          TRUE;
+                        };
+                    };
+                };
+            //};
+        };
+    };
+    
+    return FALSE;
 };
 
 //////////////////////////////////////////////////////////////////////////
