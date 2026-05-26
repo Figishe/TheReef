@@ -45,7 +45,7 @@ func int DIA_Baron_ReachDestroyedBridge_Condition()
 func void DIA_Baron_ReachDestroyedBridge_Info()
 {	
 	Wld_SendTrigger("CAM_DESTROYED_BRIDGE");
-	AI_Wait(self, 2);
+	AI_Wait(self, 3);
 	AI_Output(self, other, "DIA_BARON_BRIDGE_DESTROYED_00_10"); //Черт! Ни метра не пройти по этой дороге.
 	AI_WaitTillEnd(hero, Baron);
     AI_Output(other, self, "DIA_BARON_BRIDGE_DESTROYED_01_15"); //Уверен, мы с Канатом что-нибудь придумаем.
