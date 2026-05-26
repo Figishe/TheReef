@@ -42,17 +42,80 @@ func int DIA_Baron_ReachDestroyedBridge_Condition()
 	return (Npc_GetDistToWP(hero, "BRIDGE_OBSERVE_BARON") < Dist_ReactBridgeDestroyed);
 };
 
+var int DestroyedBridge_IdeasProposed;
+
 func void DIA_Baron_ReachDestroyedBridge_Info()
 {	
-	Wld_SendTrigger("CAM_DESTROYED_BRIDGE");
-	AI_Wait(self, 3);
-	AI_Output(self, other, "DIA_BARON_BRIDGE_DESTROYED_00_10"); //Черт! Ни метра не пройти по этой дороге.
-	AI_WaitTillEnd(hero, Baron);
-    AI_Output(other, self, "DIA_BARON_BRIDGE_DESTROYED_01_15"); //Уверен, мы с Канатом что-нибудь придумаем.
 	Npc_ExchangeRoutine(Baron, "wait_bridge_repair");
-    AI_StopProcessInfos(self);
+
+	Wld_SendTrigger("CAM_DESTROYED_BRIDGE");
+	AI_Wait(Baron, 3);
+	AI_Output(Baron, hero, "DIA_BARON_BRIDGE_DESTROYED_00_10"); //Черт! Ни метра не пройти по этой дороге.
+	AI_WaitTillEnd(Rigger, Baron);
+	AI_Output(Rigger, Baron, "DIA_BARON_BRIDGE_DESTROYED_01_05"); //И давно этот мост обвалился?
+	AI_TurnToNpc(Baron, Rigger);
+	AI_WaitTillEnd(Baron, Rigger);
+	AI_Output(Baron, Rigger, "DIA_BARON_BRIDGE_DESTROYED_02_10"); //А какая разница? Давайте думать, как быть дальше.
+	AI_WaitTillEnd(Rigger, Baron);
+	AI_TurnToNpc(Rigger, hero);
+	AI_TurnToNpc(hero, Rigger);
+	AI_Output(Rigger, hero, "DIA_BARON_BRIDGE_DESTROYED_03_05"); //Может, вернемся к лодке да пройдем еще немного морем?
+	AI_Output(hero, Rigger, "DIA_BARON_BRIDGE_DESTROYED_04_15"); //Ты видишь эти скалы? Там даже негде причалить!
+	AI_WaitTillEnd(Baron, hero);
+	AI_TurnToNpc(Baron, hero);
+	AI_Output(Baron, hero, "DIA_BARON_BRIDGE_DESTROYED_05_10"); //Значит, морем не пройти. Ваши идеи?
+	
+	Info_ClearChoices	(DIA_Baron_ReachDestroyedBridge);
+	
+	DestroyedBridge_IdeasProposed = 0;
+	Info_AddChoice		(DIA_Baron_ReachDestroyedBridge,"Может, ущелье получится обойти?",DIA_Baron_BridgeDestroyedIdea1);
+    Info_AddChoice		(DIA_Baron_ReachDestroyedBridge,"Может, перекинем бревно на ту сторону?",DIA_Baron_BridgeDestroyedIdea2);
+    Info_AddChoice		(DIA_Baron_ReachDestroyedBridge,"Канат, может, придумаешь что-то с веревками?",DIA_Baron_BridgeDestroyedIdea3);
+
 };
 
+func void DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea()
+{
+	DestroyedBridge_IdeasProposed += 1;
+
+	if DestroyedBridge_IdeasProposed >= 2
+	{
+		Info_ClearChoices	(DIA_Baron_ReachDestroyedBridge);
+		AI_TurnToNpc(Baron, Rigger);
+		AI_TurnToNpc(Rigger, Baron);
+		AI_Output(Baron, Rigger, "DIA_BARON_BRIDGE_DESTROYED_IDEA3_01_10"); //Вот ты же хваленый канатчик! Так используй свои веревки!
+		AI_StopProcessInfos(Baron);
+	};
+};
+
+func void DIA_Baron_BridgeDestroyedIdea1()
+{
+	AI_Output(hero, Baron, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_00_15"); //Может, ущелье получится обойти?
+	AI_Output(Baron, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_01_10"); //Сильно сомневаюсь. Посмотри на карту.
+	CreateInvItem (hero, Fakescroll);
+    AI_UseItemToState (hero, Fakescroll, 1);
+    AI_Wait (hero, 1);
+    AI_UseItemToState (hero, Fakescroll, -1);
+	AI_Output(hero, Baron, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_02_15"); //На карте здесь единственный путь. 
+	AI_Output(Baron, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_03_10"); //Видишь? Если бы его можно было обойти - тут бы вообще не строили мост.
+	DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea();
+};
+
+func void DIA_Baron_BridgeDestroyedIdea2()
+{
+	AI_Output(hero, Baron, "DIA_BARON_BRIDGE_DESTROYED_IDEA2_00_15"); //Может, перекинем бревно на ту сторону?
+	AI_Output(Baron, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA2_01_10"); //Не представляю, как это возможно.
+	AI_Output(Baron, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA2_02_10"); //Оно же просто сорвется в ущелье.
+	DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea();
+};
+
+func void DIA_Baron_BridgeDestroyedIdea3()
+{
+	AI_TurnToNpc(hero, Rigger);
+	AI_TurnToNpc(Rigger, hero);
+	AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA3_00_15"); //Канат, может, придумаешь что-то с веревками?
+	AI_StopProcessInfos(Baron);
+};
 
 
 instance DIA_Rigger_ReachDestroyedBridge(C_INFO)
