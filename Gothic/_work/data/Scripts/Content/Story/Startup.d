@@ -6,7 +6,8 @@ func void INIT_GLOBAL()
         LeGo_View |
         LeGo_FrameFunctions |
         LeGo_Render |
-        LeGo_Gamestate
+        LeGo_Gamestate |
+		LeGo_Trialoge
     );
 	LogOnscreenEnabled = TRUE;  // Disable on release
 	FreezeWorldTime();
@@ -68,7 +69,7 @@ func void STARTUP_REEFCOAST ()
 	Dist_ReactGoSeekPlanksOnCape = 1200;
 	Dist_ReactGoSeekPlanksInBarn = 1200;
 	Dist_ReactGoSeekPlanksInForest = 1200;
-	Dist_ReactGoSeekPlanksInArrivalBay = 1200;
+	Dist_ReactGoSeekPlanksInArrivalBay = 700;
 	Dist_ReactGoSeekPlanksFarAway = 22000;
 	Dist_RiggerFarEnoughFromBaronForPrivate = 10000;
 	Dist_WaypointClose = 300;
