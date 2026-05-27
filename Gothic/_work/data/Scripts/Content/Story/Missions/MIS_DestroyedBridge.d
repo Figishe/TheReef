@@ -77,9 +77,9 @@ func void DIA_Baron_ReachDestroyedBridge_Info()
     Info_ClearChoices   (DIA_Baron_ReachDestroyedBridge);
     
     DestroyedBridge_IdeasProposed = 0;
-    Info_AddChoice      (DIA_Baron_ReachDestroyedBridge,"Может, ущелье получится обойти?",DIA_Baron_BridgeDestroyedIdea1);
-    Info_AddChoice      (DIA_Baron_ReachDestroyedBridge,"Может, перекинем бревно на ту сторону?",DIA_Baron_BridgeDestroyedIdea2);
     Info_AddChoice      (DIA_Baron_ReachDestroyedBridge,"Канат, может, придумаешь что-то с веревками?",DIA_Baron_BridgeDestroyedIdea3);
+	Info_AddChoice      (DIA_Baron_ReachDestroyedBridge,"Может, ущелье получится обойти?",DIA_Baron_BridgeDestroyedIdea1);
+    Info_AddChoice      (DIA_Baron_ReachDestroyedBridge,"Может, перекинем бревно на ту сторону?",DIA_Baron_BridgeDestroyedIdea2);
 };
 
 func void DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea()
