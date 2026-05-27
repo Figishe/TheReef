@@ -23,7 +23,6 @@ INSTANCE NPC_Rigger(NPC_DEFAULT)
 	Mdl_SetVisual		(self,"HUMANS.MDS");
 	Mdl_ApplyOverlayMds	(self,"Humans_Relaxed.mds");
 	//				body mesh,				head mesh,				hairmesh,	face-tex,	hair-tex,	skin	
-	Mdl_SetModelScale		(self, 1.05, 1.05, 1.05);  // speedup follow TA
 	Mdl_SetVisualBody (self,"hum_body_Naked0",0, 1,"Hum_Head_FatBald", 39, 2, ORG_ARMOR_L);
 
     fight_tactic	=	FAI_HUMAN_STRONG;
@@ -67,6 +66,12 @@ func void Rtn_to_bridge_102 ()
 {	
 	TA_FollowBaron			(00,00,	23,00,"BRIDGE_OBSERVE_RIGGER");    
 	TA_FollowBaron			(23,00,	24,00,"BRIDGE_OBSERVE_RIGGER");     
+};
+
+func void Rtn_observe_bridge_102 ()
+{	
+	TA_Stand			(00,00,	23,00,"BRIDGE_OBSERVE_RIGGER");    
+	TA_Stand			(23,00,	24,00,"BRIDGE_OBSERVE_RIGGER");     
 };
 
 func void Rtn_follow_seek_planks_BRIDGE_RIGGER_102 ()

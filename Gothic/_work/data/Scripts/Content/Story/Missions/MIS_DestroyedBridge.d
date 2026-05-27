@@ -39,27 +39,34 @@ instance DIA_Baron_ReachDestroyedBridge (C_INFO)
 
 func int DIA_Baron_ReachDestroyedBridge_Condition()
 {
-	return (Npc_GetDistToWP(hero, "BRIDGE_OBSERVE_BARON") < Dist_ReactBridgeDestroyed);
+	return (Npc_GetDistToWP(Baron, "BRIDGE_OBSERVE_BARON") < Dist_ReactBridgeDestroyed);
 };
 
 var int DestroyedBridge_IdeasProposed;
 
 func void DIA_Baron_ReachDestroyedBridge_Info()
 {	
-	Npc_ExchangeRoutine(Baron, "wait_bridge_repair");
+	var C_NPC SayToRigger; SayToRigger = Hlp_GetNpc(NPC_Rigger);	 
+    var C_NPC SayToBaron; SayToBaron = Hlp_GetNpc(NPC_Baron);  
+	
+	Npc_ExchangeRoutine(Rigger, "observe_bridge");
 
 	Wld_SendTrigger("CAM_DESTROYED_BRIDGE");
-	AI_Wait(Baron, 3);
+	AI_GotoWP(Baron, "BRIDGE_OBSERVE_BARON");
+	AI_AlignToWP(Baron);
+	
+	AI_Wait(Baron, 2);
+
 	AI_Output(Baron, hero, "DIA_BARON_BRIDGE_DESTROYED_00_10"); //Черт! Ни метра не пройти по этой дороге.
 	AI_WaitTillEnd(Rigger, Baron);
-	AI_Output(Rigger, Baron, "DIA_BARON_BRIDGE_DESTROYED_01_05"); //И давно этот мост обвалился?
-	AI_TurnToNpc(Baron, Rigger);
+	AI_WaitTillEnd(hero, Baron);
+	AI_Output(Rigger, SayToBaron, "DIA_BARON_BRIDGE_DESTROYED_01_05"); //И давно этот мост обвалился?
 	AI_WaitTillEnd(Baron, Rigger);
-	AI_Output(Baron, Rigger, "DIA_BARON_BRIDGE_DESTROYED_02_10"); //А какая разница? Давайте думать, как быть дальше.
+	AI_Output(Baron, SayToRigger, "DIA_BARON_BRIDGE_DESTROYED_02_10"); //А какая разница? Давайте думать, как быть дальше.
 	AI_WaitTillEnd(Rigger, Baron);
-	AI_TurnToNpc(Rigger, hero);
 	AI_TurnToNpc(hero, Rigger);
 	AI_Output(Rigger, hero, "DIA_BARON_BRIDGE_DESTROYED_03_05"); //Может, вернемся к лодке да пройдем еще немного морем?
+	AI_WaitTillEnd(hero, Rigger);
 	AI_Output(hero, Rigger, "DIA_BARON_BRIDGE_DESTROYED_04_15"); //Ты видишь эти скалы? Там даже негде причалить!
 	AI_WaitTillEnd(Baron, hero);
 	AI_TurnToNpc(Baron, hero);
@@ -76,6 +83,7 @@ func void DIA_Baron_ReachDestroyedBridge_Info()
 
 func void DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea()
 {
+	VAR C_NPC SayToRigger; SayToRigger = Hlp_GetNpc(PC_Hero);
 	DestroyedBridge_IdeasProposed += 1;
 
 	if DestroyedBridge_IdeasProposed >= 2
@@ -83,7 +91,7 @@ func void DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea()
 		Info_ClearChoices	(DIA_Baron_ReachDestroyedBridge);
 		AI_TurnToNpc(Baron, Rigger);
 		AI_TurnToNpc(Rigger, Baron);
-		AI_Output(Baron, Rigger, "DIA_BARON_BRIDGE_DESTROYED_IDEA3_01_10"); //Вот ты же хваленый канатчик! Так используй свои веревки!
+		AI_Output(Baron, SayToRigger, "DIA_BARON_BRIDGE_DESTROYED_IDEA3_01_10"); //Вот ты же хваленый канатчик! Так используй свои веревки!
 		AI_StopProcessInfos(Baron);
 	};
 };
@@ -143,6 +151,7 @@ func void DIA_Rigger_ReachDestroyedBridge_Info()
     AI_StopProcessInfos(self);
     AI_StopProcessInfos(Baron);
     Npc_ExchangeRoutine(Rigger, "follow_seek_planks_BRIDGE_RIGGER");
+	Npc_ExchangeRoutine(Baron, "wait_bridge_repair");
 	Baron.aivar[AIV_PARTYMEMBER] = FALSE;
 	Rigger.aivar[AIV_PARTYMEMBER] = TRUE;
 };
