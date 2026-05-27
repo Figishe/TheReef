@@ -45,107 +45,76 @@ func int DIA_Baron_ReachDestroyedBridge_Condition()
 var int DestroyedBridge_IdeasProposed;
 
 func void DIA_Baron_ReachDestroyedBridge_Info()
-{   
-    Npc_ExchangeRoutine(Baron, "wait_bridge_repair");
+{	
+	Npc_ExchangeRoutine(Baron, "wait_bridge_repair");
 
-    // 1. Приглашаем Риггера и стартуем триалог. Барон уже является self.
-    TRIA_Invite(Rigger);
-    TRIA_Start();
+	Wld_SendTrigger("CAM_DESTROYED_BRIDGE");
+	AI_Wait(Baron, 3);
+	AI_Output(Baron, hero, "DIA_BARON_BRIDGE_DESTROYED_00_10"); //Черт! Ни метра не пройти по этой дороге.
+	AI_WaitTillEnd(Rigger, Baron);
+	AI_Output(Rigger, Baron, "DIA_BARON_BRIDGE_DESTROYED_01_05"); //И давно этот мост обвалился?
+	AI_TurnToNpc(Baron, Rigger);
+	AI_WaitTillEnd(Baron, Rigger);
+	AI_Output(Baron, Rigger, "DIA_BARON_BRIDGE_DESTROYED_02_10"); //А какая разница? Давайте думать, как быть дальше.
+	AI_WaitTillEnd(Rigger, Baron);
+	AI_TurnToNpc(Rigger, hero);
+	AI_TurnToNpc(hero, Rigger);
+	AI_Output(Rigger, hero, "DIA_BARON_BRIDGE_DESTROYED_03_05"); //Может, вернемся к лодке да пройдем еще немного морем?
+	AI_Output(hero, Rigger, "DIA_BARON_BRIDGE_DESTROYED_04_15"); //Ты видишь эти скалы? Там даже негде причалить!
+	AI_WaitTillEnd(Baron, hero);
+	AI_TurnToNpc(Baron, hero);
+	AI_Output(Baron, hero, "DIA_BARON_BRIDGE_DESTROYED_05_10"); //Значит, морем не пройти. Ваши идеи?
+	
+	Info_ClearChoices	(DIA_Baron_ReachDestroyedBridge);
+	
+	DestroyedBridge_IdeasProposed = 0;
+	Info_AddChoice		(DIA_Baron_ReachDestroyedBridge,"Может, ущелье получится обойти?",DIA_Baron_BridgeDestroyedIdea1);
+    Info_AddChoice		(DIA_Baron_ReachDestroyedBridge,"Может, перекинем бревно на ту сторону?",DIA_Baron_BridgeDestroyedIdea2);
+    Info_AddChoice		(DIA_Baron_ReachDestroyedBridge,"Канат, может, придумаешь что-то с веревками?",DIA_Baron_BridgeDestroyedIdea3);
 
-    // 2. Включаем камеру средствами TRIA (она сама отключится при TRIA_Finish)
-    TRIA_Cam("CAM_DESTROYED_BRIDGE");
-    
-    AI_Wait(self, 3);
-    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_00_10"); //Черт! Ни метра не пройти по этой дороге.
-    
-    // 3. Передаем слово Риггеру. Теперь self = Rigger.
-    TRIA_Next(Rigger); 
-    AI_TurnToNpc(self, Baron);
-    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_01_05"); //И давно этот мост обвалился?
-    
-    // 4. Передаем слово Барону. Теперь self = Baron.
-    TRIA_Next(Baron);
-    AI_TurnToNpc(self, Rigger);
-    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_02_10"); //А какая разница? Давайте думать, как быть дальше.
-    
-    // 5. Снова Риггер.
-    TRIA_Next(Rigger);
-    AI_TurnToNpc(self, hero);
-    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_03_05"); //Может, вернемся к лодке да пройдем еще немного морем?
-    
-    // Герой отвечает Риггеру (поскольку self сейчас Риггер)
-    AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_04_15"); //Ты видишь эти скалы? Там даже негде причалить!
-    
-    // 6. Возвращаем фокус на Барона для начала выбора.
-    TRIA_Next(Baron);
-    AI_TurnToNpc(self, hero);
-    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_05_10"); //Значит, морем не пройти. Ваши идеи?
-    
-    Info_ClearChoices   (DIA_Baron_ReachDestroyedBridge);
-    
-    DestroyedBridge_IdeasProposed = 0;
-    Info_AddChoice      (DIA_Baron_ReachDestroyedBridge,"Может, ущелье получится обойти?",DIA_Baron_BridgeDestroyedIdea1);
-    Info_AddChoice      (DIA_Baron_ReachDestroyedBridge,"Может, перекинем бревно на ту сторону?",DIA_Baron_BridgeDestroyedIdea2);
-    Info_AddChoice      (DIA_Baron_ReachDestroyedBridge,"Канат, может, придумаешь что-то с веревками?",DIA_Baron_BridgeDestroyedIdea3);
 };
 
 func void DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea()
 {
-    DestroyedBridge_IdeasProposed += 1;
+	DestroyedBridge_IdeasProposed += 1;
 
-    // Обязательные круглые скобки для if в Daedalus
-    if (DestroyedBridge_IdeasProposed >= 2)
-    {
-        Info_ClearChoices (DIA_Baron_ReachDestroyedBridge);
-        
-        // self здесь по-прежнему Барон (из Idea1 и Idea2)
-        AI_TurnToNpc(self, Rigger);
-        AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA3_01_10"); //Вот ты же хваленый канатчик! Так используй свои веревки!
-        
-        // Завершаем триалог перед выходом из разговора
-        TRIA_Finish();
-        AI_StopProcessInfos(Baron);
-    };
+	if DestroyedBridge_IdeasProposed >= 2
+	{
+		Info_ClearChoices	(DIA_Baron_ReachDestroyedBridge);
+		AI_TurnToNpc(Baron, Rigger);
+		AI_TurnToNpc(Rigger, Baron);
+		AI_Output(Baron, Rigger, "DIA_BARON_BRIDGE_DESTROYED_IDEA3_01_10"); //Вот ты же хваленый канатчик! Так используй свои веревки!
+		AI_StopProcessInfos(Baron);
+	};
 };
 
 func void DIA_Baron_BridgeDestroyedIdea1()
 {
-    // В этот момент self = Baron
-    AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_00_15"); //Может, ущелье получится обойти?
-    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_01_10"); //Сильно сомневаюсь. Посмотри на карту.
-    
-    CreateInvItem (hero, Fakescroll);
+	AI_Output(hero, Baron, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_00_15"); //Может, ущелье получится обойти?
+	AI_Output(Baron, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_01_10"); //Сильно сомневаюсь. Посмотри на карту.
+	CreateInvItem (hero, Fakescroll);
     AI_UseItemToState (hero, Fakescroll, 1);
     AI_Wait (hero, 1);
     AI_UseItemToState (hero, Fakescroll, -1);
-    
-    AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_02_15"); //На карте здесь единственный путь. 
-    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_03_10"); //Видишь? Если бы его можно было обойти - тут бы вообще не строили мост.
-    
-    DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea();
+	AI_Output(hero, Baron, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_02_15"); //На карте здесь единственный путь. 
+	AI_Output(Baron, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_03_10"); //Видишь? Если бы его можно было обойти - тут бы вообще не строили мост.
+	DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea();
 };
 
 func void DIA_Baron_BridgeDestroyedIdea2()
 {
-    // В этот момент self = Baron
-    AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA2_00_15"); //Может, перекинем бревно на ту сторону?
-    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA2_01_10"); //Не представляю, как это возможно.
-    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA2_02_10"); //Оно же просто сорвется в ущелье.
-    
-    DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea();
+	AI_Output(hero, Baron, "DIA_BARON_BRIDGE_DESTROYED_IDEA2_00_15"); //Может, перекинем бревно на ту сторону?
+	AI_Output(Baron, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA2_01_10"); //Не представляю, как это возможно.
+	AI_Output(Baron, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA2_02_10"); //Оно же просто сорвется в ущелье.
+	DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea();
 };
 
 func void DIA_Baron_BridgeDestroyedIdea3()
 {
-    // Герой обращается к Риггеру, поэтому переключаем фокус
-    TRIA_Next(Rigger);
-    AI_TurnToNpc(hero, self);
-    
-    AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA3_00_15"); //Канат, может, придумаешь что-то с веревками?
-    
-    // Обязательно завершаем триалог перед закрытием диалога
-    TRIA_Finish();
-    AI_StopProcessInfos(Baron);
+	AI_TurnToNpc(hero, Rigger);
+	AI_TurnToNpc(Rigger, hero);
+	AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA3_00_15"); //Канат, может, придумаешь что-то с веревками?
+	AI_StopProcessInfos(Baron);
 };
 
 
