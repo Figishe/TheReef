@@ -57,7 +57,7 @@ func void DIA_Baron_ReachDestroyedBridge_Info()
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_00_10"); //Черт! Ни метра не пройти по этой дороге.
     
     TRIA_Next(Rigger);
-    AI_TurnToNpc(self, Baron);
+    AI_TurnToNpc(Rigger, Baron);
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_01_05"); //И давно этот мост обвалился?
     
     TRIA_Next(Baron);
