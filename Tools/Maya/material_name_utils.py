@@ -76,6 +76,48 @@ def duplicate_base_name(material_name):
     return None
 
 
+def mesh_stem_from_material_name(material_name):
+    material_name = strip_maya_artifacts(material_name)
+    match = MAYA_DUPLICATE_SUFFIX.match(material_name)
+    if match:
+        return normalize_texture_key(match.group(1))
+    return None
+
+
+def read_pml_material_texture_map(path):
+    result = {}
+    material_name = None
+    texture_name = None
+
+    with open(path, "r", encoding="latin1") as f:
+        for line in f:
+            line = line.strip()
+
+            if line.startswith("[% zCMaterial"):
+                material_name = None
+                texture_name = None
+                continue
+
+            if line == "[]":
+                if material_name and texture_name:
+                    texture_key = normalize_texture_key(texture_name.rsplit(".", 1)[0])
+                    result[normalize_texture_key(material_name)] = texture_key
+                material_name = None
+                texture_name = None
+                continue
+
+            if line.startswith("name=string:"):
+                material_name = line.split(":", 1)[1]
+            elif line.startswith("texture=string:"):
+                texture_name = line.split(":", 1)[1]
+
+    if material_name and texture_name:
+        texture_key = normalize_texture_key(texture_name.rsplit(".", 1)[0])
+        result[normalize_texture_key(material_name)] = texture_key
+
+    return result
+
+
 def read_3ds_material_texture_map(path):
     with open(path, "rb") as f:
         data = f.read()

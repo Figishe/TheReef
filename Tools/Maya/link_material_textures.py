@@ -7,7 +7,12 @@ script_dir = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals
 if script_dir not in sys.path:
     sys.path.insert(0, script_dir)
 try:
-    from material_name_utils import material_texture_keys, read_3ds_material_texture_map
+    from material_name_utils import (
+        material_texture_keys,
+        mesh_stem_from_material_name,
+        read_3ds_material_texture_map,
+        read_pml_material_texture_map,
+    )
 except ImportError:
     NORMALIZE = {
         "owodwatstand": "owodwat",
@@ -46,6 +51,46 @@ except ImportError:
                 keys.append(key)
 
         return keys
+
+    def mesh_stem_from_material_name(material_name):
+        material_name = strip_maya_artifacts(material_name)
+        match = MAYA_DUPLICATE_SUFFIX.match(material_name)
+        if match:
+            return normalize_texture_key(match.group(1))
+        return None
+
+    def read_pml_material_texture_map(path):
+        result = {}
+        material_name = None
+        texture_name = None
+
+        with open(path, "r", encoding="latin1") as f:
+            for line in f:
+                line = line.strip()
+
+                if line.startswith("[% zCMaterial"):
+                    material_name = None
+                    texture_name = None
+                    continue
+
+                if line == "[]":
+                    if material_name and texture_name:
+                        texture_key = normalize_texture_key(texture_name.rsplit(".", 1)[0])
+                        result[normalize_texture_key(material_name)] = texture_key
+                    material_name = None
+                    texture_name = None
+                    continue
+
+                if line.startswith("name=string:"):
+                    material_name = line.split(":", 1)[1]
+                elif line.startswith("texture=string:"):
+                    texture_name = line.split(":", 1)[1]
+
+        if material_name and texture_name:
+            texture_key = normalize_texture_key(texture_name.rsplit(".", 1)[0])
+            result[normalize_texture_key(material_name)] = texture_key
+
+        return result
 
     def read_zstring(data):
         end = data.find(b"\0")
@@ -104,6 +149,7 @@ except ImportError:
 
 texture_folder = "C:/Program Files (x86)/Steam/steamapps/common/Gothic/_work/DATA/TEXTURES"
 mesh_folder = os.path.join(os.path.dirname(texture_folder), "MESHES")
+material_library_folder = "C:/Program Files (x86)/Steam/steamapps/common/Gothic/_work/Tools/data"
 
 print("Scanning textures...")
 
@@ -142,22 +188,34 @@ for root, dirs, files in os.walk(texture_folder):
 print("Static textures:", len(textures))
 print("Animated textures:", len(sequences))
 
-mesh_material_textures = {}
+material_library_textures = {}
 
-if os.path.isdir(mesh_folder):
-    print("Scanning mesh material texture maps...")
-    for root, dirs, files in os.walk(mesh_folder):
+if os.path.isdir(material_library_folder):
+    print("Scanning material library...")
+    for root, dirs, files in os.walk(material_library_folder):
         for f in files:
-            if not f.lower().endswith(".3ds"):
+            if not f.lower().endswith(".pml"):
                 continue
 
             path = os.path.join(root, f)
             try:
-                mesh_material_textures.update(read_3ds_material_texture_map(path))
+                material_library_textures.update(read_pml_material_texture_map(path))
             except Exception as e:
-                print("! Skipped 3DS material map:", path, e)
+                print("! Skipped PML material map:", path, e)
 
-print("Mesh material texture maps:", len(mesh_material_textures))
+print("Material library maps:", len(material_library_textures))
+
+mesh_paths = {}
+mesh_material_textures = {}
+
+if os.path.isdir(mesh_folder):
+    print("Indexing meshes...")
+    for root, dirs, files in os.walk(mesh_folder):
+        for f in files:
+            if f.lower().endswith(".3ds"):
+                mesh_paths[os.path.splitext(f)[0].lower()] = os.path.join(root, f)
+
+print("Indexed meshes:", len(mesh_paths))
 
 materials = cmds.ls(materials=True)
 
@@ -174,11 +232,30 @@ for mat in materials:
     
     keys = []
     for key in material_texture_keys(mat):
+        mapped_key = material_library_textures.get(key)
+        if mapped_key and mapped_key not in keys:
+            keys.append(mapped_key)
+
         mapped_key = mesh_material_textures.get(key)
         if mapped_key and mapped_key not in keys:
             keys.append(mapped_key)
         if key not in keys:
             keys.append(key)
+
+    mesh_stem = mesh_stem_from_material_name(mat)
+    if mesh_stem and mesh_stem in mesh_paths:
+        mesh_map_loaded = False
+        for key in material_texture_keys(mat):
+            if key not in mesh_material_textures and not mesh_map_loaded:
+                try:
+                    mesh_material_textures.update(read_3ds_material_texture_map(mesh_paths[mesh_stem]))
+                except Exception as e:
+                    print("! Skipped 3DS material map:", mesh_paths[mesh_stem], e)
+                mesh_map_loaded = True
+
+            mapped_key = mesh_material_textures.get(key)
+            if mapped_key and mapped_key not in keys:
+                keys.insert(0, mapped_key)
 
     key = None
     for candidate in keys:

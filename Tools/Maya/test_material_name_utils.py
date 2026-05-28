@@ -6,7 +6,9 @@ from Tools.Maya.material_name_utils import (
     duplicate_base_name,
     material_texture_key,
     material_texture_keys,
+    mesh_stem_from_material_name,
     read_3ds_material_texture_map,
+    read_pml_material_texture_map,
 )
 
 
@@ -62,6 +64,31 @@ class MaterialNameUtilsTests(unittest.TestCase):
                 read_3ds_material_texture_map(str(path)),
                 {"ow_lob_tree_v9_1": "mowobark03"},
             )
+
+    def test_reads_pml_material_texture_map(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "NATUR.PML"
+            path.write_text(
+                "\n".join([
+                    "ZenGin Archive",
+                    "[% zCMaterial 17408 0]",
+                    "\tname=string:OWODFLGRASSMI4",
+                    "\ttexture=string:OWODFLGRASSMI.TGA",
+                    "[]",
+                ]),
+                encoding="latin1",
+            )
+
+            self.assertEqual(
+                read_pml_material_texture_map(str(path)),
+                {"owodflgrassmi4": "owodflgrassmi"},
+            )
+
+    def test_mesh_stem_from_material_name_uses_duplicate_slot(self):
+        self.assertEqual(mesh_stem_from_material_name("OW_LOB_TREE_V9_1"), "ow_lob_tree_v9")
+
+    def test_mesh_stem_from_material_name_ignores_non_slot_material(self):
+        self.assertIsNone(mesh_stem_from_material_name("OWODFLGRASSMI"))
 
 
 def zstring(value):
