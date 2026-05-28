@@ -2,10 +2,10 @@
     "files.encoding": "windows1251",
     "files.autoGuessEncoding": true,
     "files.associations": {
-        "*.d": "d",
-        "*.src": "d"
+        "*.d": "daedalus",
+        "*.src": "daedalus"
     },
-    "[d]": {
+    "[daedalus]": {
         "files.encoding": "windows1251"
     },
     "[markdown]": {
