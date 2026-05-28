@@ -1,16 +1,27 @@
+var int InitGlobalDone;
+
 func void INIT_GLOBAL()
 {
+    if (InitGlobalDone) {
+        PrintDebug("INIT_GLOBAL repeated call skipped.");
+        return;
+    };
+
+    InitGlobalDone = TRUE;
+
     MEM_InitAll();
-	LeGo_Init(
+
+    LeGo_Init(
         LeGo_HookEngine |
         LeGo_View |
         LeGo_FrameFunctions |
         LeGo_Render |
         LeGo_Gamestate |
-		LeGo_Trialoge
+        LeGo_Trialoge
     );
-	LogOnscreenEnabled = TRUE;  // Disable on release
-	FreezeWorldTime();
+
+    LogOnscreenEnabled = TRUE;  // Disable on release
+    FreezeWorldTime();
 };
 
 //-------- eigentliche Startup des Spiels --------
@@ -21,7 +32,7 @@ func void INIT_WORLD ()
 
 func void STARTUP_WORLD ()
 {
-	//die folgende Zeile gilt nur, bis die INIT_...-Funktionen von Ulf unterstützt werden.
+	//die folgende Zeile gilt nur, bis die INIT_...-Funktionen von Ulf unterstï¿½tzt werden.
 	INIT_WORLD					();
 	// Intro cinematic was here
 };
@@ -190,7 +201,7 @@ func void STARTUP_TESTREEFCOAST ()
 	Dist_ReactBridgeDestroyed = 350;
 	Dist_ReactGoSeekPlanksOnCape = 500;
 	Dist_ReactGoSeekPlanksInBarn = 500;
-	Dist_ReactGoSeekPlanksInForest = 600;
+	Dist_ReactGoSeekPlanksInForest = 400;
 	Dist_ReactGoSeekPlanksInArrivalBay = 400;
 	Dist_ReactGoSeekPlanksFarAway = 5000;
 	Dist_RiggerFarEnoughFromBaronForPrivate = 1500;
@@ -217,3 +228,6 @@ func void INIT_TESTREEFCOAST ()
 *												          *
 *												          *
 **********************************************************/
+
+
+
