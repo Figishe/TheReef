@@ -63,16 +63,18 @@ func void DIA_Baron_ReachDestroyedBridge_Info()
     TRIA_Next(Baron);
     AI_TurnToNpc(self, Rigger);
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_02_10"); //А какая разница? Давайте думать, как быть дальше.
+	AI_TurnToNpc(Baron, hero);
     
     TRIA_Next(Rigger);
     AI_TurnToNpc(self, hero);
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_03_05"); //Может, вернемся к лодке да пройдем еще немного морем?
     
+	AI_TurnToNpc(hero, Rigger);
     AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_04_15"); //Ты видишь эти скалы? Там даже негде причалить!
     
     TRIA_Next(Baron);
-    AI_TurnToNpc(self, hero);
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_05_10"); //Значит, морем не пройти. Ваши идеи?
+	AI_TurnToNpc(hero, Baron);
     
     Info_ClearChoices   (DIA_Baron_ReachDestroyedBridge);
     
