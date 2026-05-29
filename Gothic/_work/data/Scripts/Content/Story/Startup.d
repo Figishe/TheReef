@@ -1,13 +1,6 @@
-var int InitGlobalDone;
-
 func void INIT_GLOBAL()
 {
-    if (InitGlobalDone) {
-        PrintDebug("INIT_GLOBAL repeated call skipped.");
-        return;
-    };
-
-    InitGlobalDone = TRUE;
+	PrintDebug("INIT_GLOBAL");
 
     MEM_InitAll();
 
