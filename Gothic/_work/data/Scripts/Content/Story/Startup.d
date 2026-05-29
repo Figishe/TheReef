@@ -70,6 +70,7 @@ func void STARTUP_REEFCOAST ()
 	ArrivedToReefCoast = TRUE;
 
 	Dist_ReactBridgeDestroyed = 350;
+	Dist_ReactRoadRockslide = 500;
 	Dist_ReactGoSeekPlanksOnCape = 1200;
 	Dist_ReactGoSeekPlanksInBarn = 1200;
 	Dist_ReactGoSeekPlanksInForest = 1200;
@@ -192,6 +193,7 @@ func void STARTUP_TESTREEFCOAST ()
 {
 	STARTUP_REEFCOAST();
 	Dist_ReactBridgeDestroyed = 350;
+	Dist_ReactRoadRockslide = 400;
 	Dist_ReactGoSeekPlanksOnCape = 500;
 	Dist_ReactGoSeekPlanksInBarn = 500;
 	Dist_ReactGoSeekPlanksInForest = 400;

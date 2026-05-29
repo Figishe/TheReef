@@ -623,3 +623,61 @@ func void TRIGGER_OBSERVE_ROPE_BRIDGE()
 	AI_Output(hero, self, "DIA_HERO_OBSERVE_ROPE_BRIDGE_00_15"); //Ну вот, пропустил все самое интересное.
 	RopeBridgeObserved = TRUE;
 };
+
+instance DIA_Baron_BridgeOvercome (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 2;
+	condition	= DIA_Baron_BridgeOvercome_Condition;
+	information	= DIA_Baron_BridgeOvercome_Info;
+	permanent	= 0;
+	important	= 1;
+};
+
+func int DIA_Baron_BridgeOvercome_Condition()
+{
+	if (!BridgeRepaired)
+	{
+		return FALSE;
+	};
+
+	if (!Hunt_Butcher_Done)
+	{
+		return FALSE;
+	};
+
+	return (Npc_GetDistToWP(Baron, "BRIDGE_REPAIRED_BARON") < Dist_WaypointMid);
+};
+
+func void DIA_Baron_BridgeOvercome_Info()
+{
+    TRIA_Invite(Rigger);
+    TRIA_Start();
+
+    AI_TurnToNpc(Rigger, Baron);
+    AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_00_10"); //Не расслабляйтесь! Мы еще не на месте.
+    AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_01_10"); //Еще непонятно, насколько сложным будет спуск к кораблю.
+    
+    TRIA_Next(Rigger);
+    //AI_TurnToNpc(other, Rigger);
+    AI_Output(other, self, "DIA_BARON_BRIDGE_OVERCOME_02_15"); //Надеюсь, у нас еще достаточно веревки.
+    AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_03_05"); //Часть веревки и правда ушла на мост. Но у меня еще достаточно.
+    
+    TRIA_Next(Baron);
+    AI_TurnToNpc(other, Baron);
+    AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_04_10"); //Лучше бы ее не расходовать каждые сто метров.
+
+    TRIA_Next(Rigger);
+    AI_TurnToNpc(Rigger, Baron);
+    AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_05_05"); //А что я тут сделаю? Не я же этот мост обвалил!
+
+    TRIA_Next(Baron);
+    AI_TurnToNpc(Baron, other);
+    AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_06_10"); //Идем дальше! Впереди подъем.
+
+    Npc_ExchangeRoutine(Baron, "road_rockslide");
+    Npc_ExchangeRoutine(Rigger, "road_rockslide");
+
+    TRIA_Finish();
+    AI_StopProcessInfos(self);
+};

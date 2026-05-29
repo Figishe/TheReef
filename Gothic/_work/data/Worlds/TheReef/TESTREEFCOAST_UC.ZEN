@@ -3,10 +3,10 @@ ver 1
 zCArchiverGeneric
 ASCII
 saveGame 0
-date 29.5.2026 0:20:15
+date 29.5.2026 20:45:26
 user efimplotnikov
 END
-objects 65       
+objects 66       
 END
 
 [% oCWorld:zCWorld 64513 0]
@@ -15,7 +15,7 @@ END
 		[% zCVobLevelCompo:zCVob 12289 1]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:-7632.19238 -886.770447 -9941.84766 5424.80176 288.880188 5907.25488 
+			bbox3DWS=rawFloat:-7632.19238 -886.770386 -9941.84766 5424.80176 528.562622 5907.25488 
 			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
 			trafoOSToWSPos=vec3:0 0 0
 			vobName=string:LEVEL-VOB
@@ -353,7 +353,7 @@ END
 		[% zCVob 12289 22]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:-530.389648 -3865.99341 -1096.09399 1230.28223 119.96479 570.35498 
+			bbox3DWS=rawFloat:148 -294 -522 550 108 -120 
 			trafoOSToWSRot=raw:09f346bf251b213f00000000251b21bf09f346bf0000000000000000000000000000803f
 			trafoOSToWSPos=vec3:349 -93 -321
 			vobName=string:
@@ -740,227 +740,236 @@ END
 		[% zCWayNet 0 43]
 			waynetVersion=int:1
 			numWaypoints=int:0
-			numWays=int:29
+			numWays=int:30
 			[wayl0 zCWaypoint 0 44]
+				wpName=string:BRIDGE_REPAIRED_BARON
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-529.760803 128.435425 -3696.90869
+				direction=vec3:0 0 1
+			[]
+			[wayr0 zCWaypoint 0 45]
+				wpName=string:ROAD_ROCKSLIDE_BARON
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-328.964264 215.782593 -4730.80176
+				direction=vec3:0.190808982 0 0.981626034
+			[]
+			[wayl1 zCWaypoint 0 46]
 				wpName=string:WP2432
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-3092.24487 -164.851028 -2453.47339
 				direction=vec3:0 0 1
 			[]
-			[wayr0 zCWaypoint 0 45]
+			[wayr1 zCWaypoint 0 47]
 				wpName=string:HUNT_MOLERAT_BUTCHER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-2870.96216 -165.781326 -2324.51318
+				position=vec3:-2870.96216 -165.781311 -2324.51318
 				direction=vec3:-0.156434536 0 -0.987687886
 			[]
-			[wayl1 zCWaypoint 0 46]
+			[wayl2 zCWaypoint 0 48]
 				wpName=string:WP01
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-833.612671 -32.1496582 -2197.302
+				position=vec3:-833.612671 -22.9370575 -2197.302
 				direction=vec3:0 0 1
 			[]
-			[wayr1 zCWaypoint 0 47]
+			[wayr2 zCWaypoint 0 49]
 				wpName=string:BRIDGE_OBSERVE_BARON
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-646.225769 11.5815163 -3034.18799
+				position=vec3:-646.225769 8.65854263 -3034.18799
 				direction=vec3:0.838670433 0 -0.544639111
 			[]
-			[wayl2 zCWaypoint 0 48]
+			[wayl3 zCWaypoint 0 50]
 				wpName=string:BRIDGE_OBSERVE_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-601.773254 2.6836853 -2977.26025
+				position=vec3:-601.773254 -0.953575134 -2977.26025
 				direction=vec3:0.190808922 0 -0.981627226
 			[]
-			[wayr2 § 0 46]
+			[wayr3 § 0 48]
 			[]
-			[wayl3 § 0 48]
+			[wayl4 § 0 50]
 			[]
-			[wayr3 zCWaypoint 0 49]
+			[wayr4 zCWaypoint 0 51]
 				wpName=string:BRIDGE_BARON
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-839 -1.17001724 -2835
+				position=vec3:-839 1.82638168 -2835
 				direction=vec3:0.866025329 0 0.499999911
 			[]
-			[wayl4 § 0 47]
+			[wayl5 § 0 49]
 			[]
-			[wayr4 § 0 49]
+			[wayr5 § 0 51]
 			[]
-			[wayl5 § 0 47]
+			[wayl6 § 0 49]
 			[]
-			[wayr5 zCWaypoint 0 50]
+			[wayr6 zCWaypoint 0 52]
 				wpName=string:BRIDGE_REPAIR_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-789 6.25910568 -2991
+				position=vec3:-789 10.2479706 -2991
 				direction=vec3:0 0 1
 			[]
-			[wayl6 § 0 47]
+			[wayl7 § 0 49]
 			[]
-			[wayr6 § 0 48]
+			[wayr7 § 0 50]
 			[]
-			[wayl7 zCWaypoint 0 51]
+			[wayl8 zCWaypoint 0 53]
 				wpName=string:SEEK_PLANKS_BARN
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-1277 277.676514 -977
 				direction=vec3:0 0 1
 			[]
-			[wayr7 zCWaypoint 0 52]
+			[wayr8 zCWaypoint 0 54]
 				wpName=string:TOT
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-865.523987 271.253174 -590.911377
 				direction=vec3:0 0 1
 			[]
-			[wayl8 zCWaypoint 0 53]
+			[wayl9 zCWaypoint 0 55]
 				wpName=string:HUNT_MOLERAT_HOLE_INSIDE
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-3210.62573 -52.050499 -3005.51514
+				position=vec3:-3210.62573 -52.0505066 -3005.51514
 				direction=vec3:0 0 1
 			[]
-			[wayr8 § 0 44]
+			[wayr9 § 0 46]
 			[]
-			[wayl9 § 0 46]
+			[wayl10 § 0 48]
 			[]
-			[wayr9 zCWaypoint 0 54]
+			[wayr10 zCWaypoint 0 56]
 				wpName=string:SEEK_PLANKS_ARRIVAL_BAY
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-150 -95.3257751 -904
 				direction=vec3:0 0 1
 			[]
-			[wayl10 zCWaypoint 0 55]
+			[wayl11 zCWaypoint 0 57]
 				wpName=string:ARRIVAL_BARON
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:95 -136.465927 -117
 				direction=vec3:-0.499999702 0.224143863 0.836516261
 			[]
-			[wayr10 § 0 54]
+			[wayr11 § 0 56]
 			[]
-			[wayl11 zCWaypoint 0 56]
+			[wayl12 zCWaypoint 0 58]
 				wpName=string:ARRIVAL_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:46 -147.176117 -144
 				direction=vec3:0.258818924 0 0.965925217
 			[]
-			[wayr11 § 0 54]
+			[wayr12 § 0 56]
 			[]
-			[wayl12 § 0 46]
+			[wayl13 § 0 48]
 			[]
-			[wayr12 § 0 49]
+			[wayr13 § 0 51]
 			[]
-			[wayl13 § 0 50]
+			[wayl14 § 0 52]
 			[]
-			[wayr13 § 0 49]
+			[wayr14 § 0 51]
 			[]
-			[wayl14 § 0 55]
+			[wayl15 § 0 57]
 			[]
-			[wayr14 § 0 56]
+			[wayr15 § 0 58]
 			[]
-			[wayl15 § 0 50]
+			[wayl16 § 0 52]
 			[]
-			[wayr15 zCWaypoint 0 57]
+			[wayr16 zCWaypoint 0 59]
 				wpName=string:SEEK_PLANKS_FOREST
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-1710.85718 -45.411644 -3023.3291
+				position=vec3:-1710.85718 -45.4115906 -3023.3291
 				direction=vec3:-0.98162663 0 -0.190808699
 			[]
-			[wayl16 § 0 46]
+			[wayl17 § 0 48]
 			[]
-			[wayr16 § 0 51]
+			[wayr17 § 0 53]
 			[]
-			[wayl17 § 0 46]
+			[wayl18 § 0 48]
 			[]
-			[wayr17 zCWaypoint 0 58]
+			[wayr18 zCWaypoint 0 60]
 				wpName=string:SEEK_PLANKS_CAPE
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:270 251.784348 -2003.00012
+				position=vec3:270 251.784363 -2003.00012
 				direction=vec3:0.734203219 0.318165123 0.599761724
 			[]
-			[wayl18 § 0 58]
+			[wayl19 § 0 60]
 			[]
-			[wayr18 zCWaypoint 0 59]
+			[wayr19 zCWaypoint 0 61]
 				wpName=string:SEEK_PLANKS_CAPE_GROTTO
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1497 283.562469 -2060
 				direction=vec3:-5.96046448e-008 0 -0.999999702
 			[]
-			[wayl19 § 0 57]
+			[wayl20 § 0 59]
 			[]
-			[wayr19 zCWaypoint 0 60]
+			[wayr20 zCWaypoint 0 62]
 				wpName=string:HUNT_MOLERAT_HOLE
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-2334.20679 -55.190506 -3193.9978
 				direction=vec3:-0.992099345 0.104273811 0.0697565749
 			[]
-			[wayl20 § 0 60]
+			[wayl21 § 0 62]
 			[]
-			[wayr20 § 0 53]
+			[wayr21 § 0 55]
 			[]
-			[wayl21 zCWaypoint 0 61]
+			[wayl22 zCWaypoint 0 63]
 				wpName=string:BRIDGE_REPAIRED_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-456.689728 123.706512 -3534.05298
+				position=vec3:-456.689728 109.158432 -3534.05298
 				direction=vec3:-0.761159897 0.203952238 0.615661502
 			[]
-			[wayr21 zCWaypoint 0 62]
-				wpName=string:BRIDGE_REPAIRED_BARON
-				waterDepth=int:0
-				underWater=bool:0
-				position=vec3:-529.760803 153.962341 -3696.90869
-				direction=vec3:0 0 1
+			[wayr22 § 0 44]
 			[]
-			[wayl22 § 0 61]
+			[wayl23 § 0 63]
 			[]
-			[wayr22 § 0 50]
+			[wayr23 § 0 52]
 			[]
-			[wayl23 § 0 62]
+			[wayl24 § 0 44]
 			[]
-			[wayr23 § 0 50]
+			[wayr24 § 0 52]
 			[]
-			[wayl24 § 0 47]
+			[wayl25 § 0 49]
 			[]
-			[wayr24 zCWaypoint 0 63]
+			[wayr25 zCWaypoint 0 64]
 				wpName=string:BRIDGE_REPAIR_HERO
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-725.217285 10.9229431 -3037.51904
+				position=vec3:-725.217285 9.11247253 -3037.51904
 				direction=vec3:0 0 1
 			[]
-			[wayl25 § 0 63]
+			[wayl26 § 0 64]
 			[]
-			[wayr25 § 0 50]
+			[wayr26 § 0 52]
 			[]
-			[wayl26 § 0 50]
+			[wayl27 § 0 52]
 			[]
-			[wayr26 zCWaypoint 0 64]
+			[wayr27 zCWaypoint 0 65]
 				wpName=string:BRIDGE_BARON_PLANKS_DELIVERED
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-893.445618 15.0916748 -2926.54565
+				position=vec3:-893.445618 15.0916672 -2926.54565
 				direction=vec3:0.999987006 0.000139233496 0.00511091202
 			[]
-			[wayl27 § 0 49]
+			[wayl28 § 0 51]
 			[]
-			[wayr27 § 0 64]
+			[wayr28 § 0 65]
 			[]
-			[wayl28 § 0 57]
+			[wayl29 § 0 59]
 			[]
-			[wayr28 § 0 64]
+			[wayr29 § 0 65]
 			[]
 		[]
 	[]

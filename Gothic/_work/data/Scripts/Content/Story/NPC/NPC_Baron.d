@@ -114,3 +114,16 @@ func void Rtn_bridge_repaired_101 ()
 	TA_Smalltalk			(00,00,	23,00,"BRIDGE_REPAIRED_BARON");    
 	TA_Smalltalk			(23,00,	24,00,"BRIDGE_REPAIRED_BARON");     
 };
+
+func void Rtn_road_rockslide_101 ()
+{	
+	TA_GuidePC_Baron			(00,00,	23,00,"ROAD_ROCKSLIDE_BARON");    
+	TA_GuidePC_Baron			(23,00,	24,00,"ROAD_ROCKSLIDE_BARON");     
+};
+
+func void Rtn_road_rockslide_headache_101 ()
+{	
+	TA_Stand			(00,00,	23,00,"ROAD_ROCKSLIDE_BARON");    
+	TA_Stand			(23,00,	24,00,"ROAD_ROCKSLIDE_BARON");     
+};
+

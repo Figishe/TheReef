@@ -116,3 +116,15 @@ func void Rtn_bridge_repaired_102 ()
 	TA_Smalltalk			(00,00,	23,00,"BRIDGE_REPAIRED_RIGGER");    
 	TA_Smalltalk			(23,00,	24,00,"BRIDGE_REPAIRED_RIGGER");     
 };
+
+func void Rtn_road_rockslide_102 ()
+{
+	TA_FollowBaron			(00,00,	23,00,"ROAD_ROCKSLIDE_RIGGER");    
+	TA_FollowBaron			(23,00,	24,00,"ROAD_ROCKSLIDE_RIGGER");     
+};
+
+func void Rtn_road_rockslide_guide_102 ()
+{
+	TA_GuidePC			(00,00,	23,00,"BRIDGE_REPAIR_RIGGER");    
+	TA_GuidePC			(23,00,	24,00,"BRIDGE_REPAIR_RIGGER");     
+};

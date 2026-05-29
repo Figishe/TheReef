@@ -5,6 +5,7 @@
 var int ArrivedToReefCoast;
 
 var int Dist_ReactBridgeDestroyed;
+var int Dist_ReactRoadRockslide;
 var int Dist_ReactGoSeekPlanksOnCape;
 var int Dist_ReactGoSeekPlanksInBarn;
 var int Dist_ReactGoSeekPlanksInForest;
