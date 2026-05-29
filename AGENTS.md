@@ -4,9 +4,7 @@ This file is a working guide for AI/code agents in this repository.
 
 ## Project Snapshot
 
-- TheReef is a Gothic 1 mod.
-- `README.md` says the project uses the Unified Snowball Gothic 1 classic scripts
-  as a base: `https://github.com/VaanaCZ/gothic-1-classic-scripts`.
+- TheReef is a Gothic 1 mod based on ZenGin engine and Unified Snowball Gothic 1 classic scripts
 - `Obsidian/` contains design, story, quest, world, character, and technical notes.
 - `Gothic/_work/data/` mirrors Gothic `_work/data` content used by the game.
 - Ikarus and LeGo script extensions used.
@@ -52,7 +50,7 @@ Local machine paths in tasks currently assume:
   file.
 - Dialogue `instance ... (C_INFO)` blocks pair `condition` and
   `information` functions with matching names.
-- Output lines use stable IDs such as `DIA_RIGGER_PLANKS_IN_BARN_00_05`.
+- Dialogue phrases use OutputUnit UID's to link with the voiceover wav file, while subtitle text is taken from the code line comment `//` so text should be placed there. Example: `AI_Output(hero, self, "DIA_BARON_JERKY_00_15"); //А что не так с вяленым мясом?`
 - Some files contain Russian dialogue/comments; preserve existing encoding and do
   not mass-reformat.
 - When adding scripts, ensure they are reachable through `Reef.src` or an included
