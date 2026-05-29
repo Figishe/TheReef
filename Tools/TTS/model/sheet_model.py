@@ -21,6 +21,8 @@ class SheetModel:
         'HERO': 15,
         'RIGGER': 5,
         'GUARD': 6,
+        'MOLERAT': 15,
+        'SHADOWBEAST': 0,
     }
 
     def __init__(self, path: str):
