@@ -25,34 +25,13 @@ This file is a working guide for AI/code agents in this repository.
 
 ## Setup And Build Notes
 
-From `README.md` and `.vscode/tasks.json`:
-
-- Install GMDK: `https://github.com/PhoenixTales/gothic-devkit`.
-- Initialize submodules with `git submodule update --init --recursive`.
-- Run VSCode task `Link Gothic Data (PS)` to create junctions from the Steam Gothic
-  install into this repository's `Gothic/_work/data` folders.
-- Launch Spacer with `-game:TheReef.ini -zreparse`.
-- Compile `REEFINTRO_UC.ZEN` and `REEFCOAST_UC.ZEN` in Spacer, then save without
-  the `_UC` suffix.
-- Compile OutputUnits via Spacer or the configured GMBT flow.
-- VSCode task `Run Gothic Starter` depends on `copy-ini` and `build-OU`.
-
-Local machine paths in tasks currently assume:
-
-- Gothic install: `C:/Program Files (x86)/Steam/steamapps/common/Gothic`
-- Gothic data: `C:/Program Files (x86)/Steam/steamapps/common/Gothic/_work/DATA`
+Read `README.md` if needed, but mostly you don't, user does it by hand.
 
 ## Script Conventions To Preserve
 
 - Gothic script files use Daedalus-style `.d` code and `.src` source lists.
-- Prefer following nearby mission/dialogue patterns before introducing new helpers.
-- Keep mission state in explicit `var int` flags when that matches the surrounding
-  file.
-- Dialogue `instance ... (C_INFO)` blocks pair `condition` and
-  `information` functions with matching names.
-- Dialogue phrases use OutputUnit UID's to link with the voiceover wav file, while subtitle text is taken from the code line comment `//` so text should be placed there. Example: `AI_Output(hero, self, "DIA_BARON_JERKY_00_15"); //А что не так с вяленым мясом?`
-- Some files contain Russian dialogue/comments; preserve existing encoding and do
-  not mass-reformat.
+- `.d` files are encoded Win-1251 to preserve cyrillic texts
+- Prefer following nearby script patterns before introducing new helpers.
 - When adding scripts, ensure they are reachable through `Reef.src` or an included
   wildcard path.
 
@@ -65,18 +44,6 @@ Local machine paths in tasks currently assume:
 - When story and script disagree, point out the mismatch instead of silently
   choosing one.
 - Keep Russian naming and tone consistent with nearby notes/dialogue.
-
-## Verification
-
-There is no single confirmed automated test command yet.
-
-Useful checks before claiming script work is complete:
-
-- Search for newly referenced dialogue IDs, NPC names, item names, waypoint names,
-  and routine names.
-- Check that changed files are included by `Reef.src`.
-- For tooling changes under `Tools/`, run the narrow script or notebook-related
-  check that matches the changed file.
 
 ## Repository Hygiene
 

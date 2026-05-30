@@ -1,4 +1,4 @@
-Xlsx files is originated at Google Sheets for easier access across devices. When dialogues are ready to be implemented, xlsx is downloaded from google and placed here.
+Xlsx file is originated at Google Sheets for easier access across devices. When dialogues are ready to be implemented, xlsx is downloaded from google manually and placed here.
 
 Table header description:
 - speaker: NPC who says a phrase (without NPC_ prefix)
