@@ -128,3 +128,15 @@ func void Rtn_road_rockslide_guide_102 ()
 	TA_GuidePC			(00,00,	23,00,"BRIDGE_REPAIR_RIGGER");    
 	TA_GuidePC			(23,00,	24,00,"BRIDGE_REPAIR_RIGGER");     
 };
+
+func void Rtn_slope_approach_102 ()
+{
+	TA_GuidePC			(00,00,	23,00,"SLOPE_APPROACH_RIGGER");    
+	TA_GuidePC			(23,00,	24,00,"SLOPE_APPROACH_RIGGER");     
+};
+
+func void Rtn_slope_below_102 ()
+{
+	TA_RiggerWaitBelow			(00,00,	23,00,"SLOPE_RIGGER_BELOW");    
+	TA_RiggerWaitBelow			(23,00,	24,00,"SLOPE_RIGGER_BELOW");     
+};

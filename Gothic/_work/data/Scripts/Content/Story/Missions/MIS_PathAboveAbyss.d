@@ -1,4 +1,7 @@
 var int RiggerFoolBaronAnswered;
+var int PathAboveAbyssRiggerDown;
+var int PathAboveAbyssHeroDown;
+
 
 
 instance DIA_Baron_RoadRockslideObserve (C_INFO)
@@ -55,7 +58,7 @@ func void DIA_Baron_RoadRockslideIdeasFinish()
 	AI_StopProcessInfos(Rigger);
 	AI_Output(Baron, hero, "DIA_BARON_ROAD_ROCKSLIDE_IDEAS_END_00_10"); //Только без героизма! Я не хочу, чтобы один из вас сорвался в пропасть.
 
-	Npc_ExchangeRoutine(Rigger, "road_rockslide_guide");
+	Npc_ExchangeRoutine(Rigger, "slope_approach");
 };
 
 func void DIA_Baron_RoadRockslideIdeasPath()
@@ -146,4 +149,79 @@ func void DIA_Rigger_FoolBaronDecline()
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_DECLINE_02_05"); //Ведь твоя синица - это лишь слово барона.
 	RiggerFoolBaronAnswered = TRUE;
 	AI_StopProcessInfos(Rigger);
+};
+
+instance DIA_Rigger_SlopeApproach (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 2;
+	condition	= DIA_Rigger_SlopeApproach_Condition;
+	information	= DIA_Rigger_SlopeApproach_Info;
+	permanent	= 0;
+	important	= 1;
+};
+
+func int DIA_Rigger_SlopeApproach_Condition()
+{
+	if (!Npc_KnowsInfo(hero, DIA_Baron_RoadRockslideObserve))
+	{
+		return FALSE;
+	};
+
+
+	return (Npc_GetDistToWP(hero, "SLOPE_APPROACH_RIGGER") < Dist_WaypointMid);
+};
+
+func void DIA_Rigger_SlopeApproach_Info()
+{
+	AI_Output(self, other, "DIA_RIGGER_SLOPE_APPROACH_00_05"); //Впереди довольно покато!
+	AI_Output(self, other, "DIA_RIGGER_SLOPE_APPROACH_01_05"); //Эта осыпь, кажется, наш единственный вариант. Вижу, там снизу можно пробраться дальше.
+	AI_Output(hero, self, "DIA_RIGGER_SLOPE_APPROACH_02_15"); //Как бы тут не сорваться со скалы.
+	AI_Output(self, other, "DIA_RIGGER_SLOPE_APPROACH_03_05"); //Не боись, не сорвемся! Тут даже веревка не нужна.
+	AI_Output(self, other, "DIA_RIGGER_SLOPE_APPROACH_04_05"); //Давай я спущусь первым, а снизу тебя подстрахую.
+	Npc_ExchangeRoutine(self, "slope_below");
+	AI_StopProcessInfos(self);
+};
+
+func void TRIGGER_SLOPE_RIGGER()
+{
+	if (PathAboveAbyssRiggerDown)
+	{
+		return;
+	};
+
+	PathAboveAbyssRiggerDown = TRUE;
+
+	Npc_ClearAIQueue(Rigger);
+	
+	if (PathAboveAbyssHeroDown) {
+		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_RIGGER_SECOND_00_05"); //Берегись камней!
+	} else {
+		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_RIGGER_FIRST_00_05"); //Айда! С ветерком!
+	};
+
+	Npc_ExchangeRoutine(Rigger, "slope_below");
+};
+
+func void TRIGGER_SLOPE_HERO()
+{
+	if (!Npc_KnowsInfo(hero, DIA_Rigger_SlopeApproach))
+	{
+		return;
+	};
+
+	if (PathAboveAbyssHeroDown)
+	{
+		return;
+	};
+
+	PathAboveAbyssHeroDown = TRUE;
+
+	if (!PathAboveAbyssRiggerDown)
+	{
+		Npc_ClearAIQueue(Rigger);
+		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_HERO_FIRST_00_05"); //Это ты смело! Подожди меня!
+	};
+
+	Npc_ExchangeRoutine(Rigger, "slope_below");
 };
