@@ -88,7 +88,9 @@ func void DIA_Baron_ProceedButcher(var C_NPC beast)
 	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_CLEARED_03_10"); //Тогда за дело. И тащи к мосту. А я пойду, посмотрю, как там твой приятель справляется.
     AI_StopProcessInfos(self);
 	self.aivar[AIV_PARTYMEMBER] = FALSE;
-	TRIGGER_BRIDGE_REPAIED_BY_RIGGER();
+	B_TriggerBridgeRepairedByRigger();
+	Npc_ExchangeRoutine(Baron, "bridge_repaired");
+	Npc_ExchangeRoutine(Rigger, "bridge_repaired");
 	Hunt_SpawnButcherProxy(beast);
 };
 
@@ -471,7 +473,7 @@ func void MIS_Debug_Enter_HuntDone()
     MIS_Debug_PrepareActors();
     Npc_ExchangeRoutine(Baron, "bridge_repaired");
     Npc_ExchangeRoutine(Rigger, "bridge_repaired");
-    AI_Teleport(hero, "BRIDGE_REPAIRED_BARON");
+    AI_Teleport(hero, "BRIDGE_01");
     AI_Teleport(Baron, "BRIDGE_REPAIRED_BARON");
     AI_Teleport(Rigger, "BRIDGE_REPAIRED_RIGGER");
 };

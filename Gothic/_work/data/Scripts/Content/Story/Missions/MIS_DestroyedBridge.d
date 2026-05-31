@@ -5,6 +5,7 @@ var int PlanksDelivered;
 var int BridgeSeen;
 var int BridgeRepaired;
 var int RopeBridgeObserved;
+var int RopeBridgeEarthquakeTriggered;
 
 func void TRIGGER_DESTROYED_BRIDGE_APPROACH()
 {
@@ -622,12 +623,10 @@ func void DIA_Rigger_PlanksDelivered_Info()
 	AI_StopProcessInfos(self);
 };
 
-func void TRIGGER_BRIDGE_REPAIED_BY_RIGGER()
+func void B_TriggerBridgeRepairedByRigger()
 {
 	Wld_SendTrigger ("BRIDGE_MOVER");
 	BridgeRepaired = TRUE;
-	Npc_ExchangeRoutine(Baron, "bridge_repaired");
-	Npc_ExchangeRoutine(Rigger, "bridge_repaired");
 };
 
 func void TRIGGER_OBSERVE_ROPE_BRIDGE()
@@ -698,6 +697,14 @@ func void DIA_Baron_BridgeOvercome_Info()
     AI_StopProcessInfos(self);
 };
 
+func void TRIGGER_STEP_ON_ROPE_BRIDGE()
+{
+	if RopeBridgeEarthquakeTriggered { return; };
+	RopeBridgeEarthquakeTriggered = TRUE;
+	AI_OutputSVM_Overlay(hero, NULL, "$Kurwa");
+	AI_PlayAni(hero, "T_STUMBLE");
+};
+
 // ------------------ Debug -------------------
 
 func void MIS_Debug_Clear_DestroyedBridge()
@@ -723,6 +730,7 @@ func void MIS_Debug_Clear_DestroyedBridge()
     BridgeSeen = FALSE;
     BridgeRepaired = FALSE;
     RopeBridgeObserved = FALSE;
+	RopeBridgeEarthquakeTriggered = FALSE;
     DestroyedBridge_IdeasProposed = 0;
     Rigger_SearchPlanksTooFarComment = FALSE;
 };
@@ -782,6 +790,8 @@ func void MIS_Debug_Finish_DestroyedBridge()
     {
         MIS_Debug_Finish_DestroyedBridge_Barn();
     };
+
+	B_TriggerBridgeRepairedByRigger();
 };
 
 func void MIS_Debug_Enter_DestroyedBridge()

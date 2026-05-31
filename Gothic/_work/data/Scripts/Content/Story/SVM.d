@@ -226,7 +226,9 @@ CLASS C_SVM
 	var string PickBroke;				
 	var string NeedKey;					
 	var string NoMorePicks;				
-	var string InvFull;					
+	var string InvFull;
+
+	var string Kurwa;					
 
 };
 
@@ -675,6 +677,8 @@ INSTANCE SVM_15	(C_SVM)		//	PLAYER	trocken,ernst
 	NeedKey					= 	"SVM_15_NeedKey"					;// Для этого мне нужен ключ...
 	NoMorePicks				= 	"SVM_15_NoMorePicks"				;// Костяных ключей больше нет...
 	InvFull					= 	"SVM_15_InvFull"					;// Я не могу нести еще больше.
+
+	Kurwa					=	"SVM_15_KURWA"						;//Черт!
 };
 
 //////////////////////////////////////////
