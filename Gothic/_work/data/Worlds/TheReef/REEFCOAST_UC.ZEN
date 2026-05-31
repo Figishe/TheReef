@@ -3,10 +3,10 @@ ver 1
 zCArchiverGeneric
 ASCII
 saveGame 0
-date 28.5.2026 11:33:12
+date 30.5.2026 16:31:0
 user efimplotnikov
 END
-objects 1100     
+objects 1101     
 END
 
 [% oCWorld:zCWorld 64513 0]
@@ -15,7 +15,7 @@ END
 		[% zCVobLevelCompo:zCVob 12289 1]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:-140960.156 -9748.64844 -381862.469 248116.781 26709.4141 369359.719 
+			bbox3DWS=rawFloat:-161599.781 -29034.6875 -381862.469 248116.781 37408 369359.719 
 			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
 			trafoOSToWSPos=vec3:0 0 0
 			vobName=string:LEVEL-VOB
@@ -1141,7 +1141,7 @@ END
 		[% zCVob 12289 62]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:-19054.4043 2550.33301 3865.66309 -17466.7324 3807.16943 5473.70166 
+			bbox3DWS=rawFloat:-18692.377 2695.20825 4211.53711 -17730.377 3657.20825 5173.53711 
 			trafoOSToWSRot=raw:0000803f0000000000000000000000001dde693fc93fd03e00000000c93fd0be1dde693f
 			trafoOSToWSPos=vec3:-18211.377 3176.20825 4692.53711
 			vobName=string:
@@ -3826,7 +3826,7 @@ END
 		[% zCVob 12289 163]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:-7807.41455 4254 3610.78589 -7686.78467 4356 3731.64624 
+			bbox3DWS=rawFloat:-11583.1709 4222.63818 2836.80859 -4292.65381 4356 7787.87549 
 			trafoOSToWSRot=raw:30a67f3f000000003a5e56bd000000000000803f000000003a5e563d000000002fa67f3f
 			trafoOSToWSPos=vec3:-7737.78467 4305 3680.64624
 			vobName=string:
@@ -3846,7 +3846,7 @@ END
 		[% zCVob 12289 165]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:-12214.0039 5132.89209 2406.51758 -12114.0039 5232.89209 2506.51758 
+			bbox3DWS=rawFloat:-10550 5131 4418 -10448 5233 4520 
 			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
 			trafoOSToWSPos=vec3:-10499 5182 4469
 			vobName=string:
@@ -9104,7 +9104,7 @@ END
 			flags=raw:07
 			filterFlags=raw:1f
 			respondToVobName=string:
-			numCanBeActivated=int:1
+			numCanBeActivated=int:-1
 			retriggerWaitSec=float:0
 			damageThreshold=float:0
 			fireDelaySec=float:0
@@ -9133,7 +9133,7 @@ END
 			flags=raw:07
 			filterFlags=raw:1f
 			respondToVobName=string:
-			numCanBeActivated=int:1
+			numCanBeActivated=int:-1
 			retriggerWaitSec=float:0
 			damageThreshold=float:0
 			fireDelaySec=float:0
@@ -9395,7 +9395,7 @@ END
 			flags=raw:07
 			filterFlags=raw:1f
 			respondToVobName=string:
-			numCanBeActivated=int:1
+			numCanBeActivated=int:-1
 			retriggerWaitSec=float:0
 			damageThreshold=float:0
 			fireDelaySec=float:0
@@ -10926,7 +10926,7 @@ END
 			flags=raw:07
 			filterFlags=raw:1f
 			respondToVobName=string:
-			numCanBeActivated=int:1
+			numCanBeActivated=int:-1
 			retriggerWaitSec=float:0
 			damageThreshold=float:0
 			fireDelaySec=float:0
@@ -13961,7 +13961,7 @@ END
 		[% zCVob 12289 729]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:-11463.2773 4250.16455 1964.0022 -11363.2773 4350.16455 2064.0022 
+			bbox3DWS=rawFloat:-9356.50781 4248.34326 5314.69531 -9254.50781 4350.34326 5416.69531 
 			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
 			trafoOSToWSPos=vec3:-9305.50781 4299.34326 5365.69531
 			vobName=string:
@@ -14001,7 +14001,7 @@ END
 		[% zCVob 12289 732]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:-13739.1914 4849.38916 6077.61768 -13639.1914 4949.38916 6177.61768 
+			bbox3DWS=rawFloat:-9139.12109 4457.39941 5870.83008 -9037.12109 4559.39941 5972.83008 
 			trafoOSToWSRot=raw:73ff7f3f8801693bad8606bb000000000000003fd7b35d3fa986863b65b35dbf74ffff3e
 			trafoOSToWSPos=vec3:-9088.12109 4508.39941 5921.83008
 			vobName=string:
@@ -14021,7 +14021,7 @@ END
 		[% zCVob 12289 734]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:-10509.1133 4534.81104 5725.02246 -9087.13965 5266.68945 6687.3877 
+			bbox3DWS=rawFloat:-9189.13965 4534.81104 5725.02246 -9087.13965 4636.81104 5827.02246 
 			trafoOSToWSRot=raw:7bff7f3fbcac193be08353bb00000000bd1b4f3f1879163f3bb9823bc97816bf511b4f3f
 			trafoOSToWSPos=vec3:-9138.13965 4585.81104 5776.02246
 			vobName=string:
@@ -16961,15 +16961,22 @@ END
 	[WayNet % 0 0]
 		[% zCWayNet 0 881]
 			waynetVersion=int:1
-			numWaypoints=int:2
+			numWaypoints=int:3
 			[waypoint0 zCWaypoint 0 882]
+				wpName=string:CAMP
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:14152.3838 1344.47754 -21649.8164
+				direction=vec3:0.446724325 0.00386743434 -0.894662559
+			[]
+			[waypoint1 zCWaypoint 0 883]
 				wpName=string:CAPE_PATH_37
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23330.4824 619.68988 9302.32324
 				direction=vec3:0 0 1
 			[]
-			[waypoint1 zCWaypoint 0 883]
+			[waypoint2 zCWaypoint 0 884]
 				wpName=string:PIRATE
 				waterDepth=int:0
 				underWater=bool:0
@@ -16977,2161 +16984,2161 @@ END
 				direction=vec3:0.939692378 0 -0.342020035
 			[]
 			numWays=int:269
-			[wayl0 zCWaypoint 0 884]
+			[wayl0 zCWaypoint 0 885]
 				wpName=string:FOREST_10
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-11945.9473 4599.29053 5473.19873
+				position=vec3:-11945.9473 4601.10059 5473.19873
 				direction=vec3:-0.996194363 0 0.0871557817
 			[]
-			[wayr0 zCWaypoint 0 885]
+			[wayr0 zCWaypoint 0 886]
 				wpName=string:PATH_FOREST_16
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-12269.7744 4426.97949 4347.61328
+				position=vec3:-12269.7744 4416.59863 4347.61328
 				direction=vec3:-0.79672581 0.587785244 -0.140484154
 			[]
-			[wayl1 zCWaypoint 0 886]
+			[wayl1 zCWaypoint 0 887]
 				wpName=string:FOREST_23
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-13194.1943 4286.27295 4026.79199
 				direction=vec3:0 0 1
 			[]
-			[wayr1 § 0 885]
+			[wayr1 § 0 886]
 			[]
-			[wayl2 zCWaypoint 0 887]
+			[wayl2 zCWaypoint 0 888]
 				wpName=string:PATH_FOREST_15
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-11677.2461 4085.28955 4439.82031
 				direction=vec3:-0.98162663 0 -0.190808699
 			[]
-			[wayr2 zCWaypoint 0 888]
+			[wayr2 zCWaypoint 0 889]
 				wpName=string:HUNT_MOLERAT_HOLE
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-10934.5254 3734.43774 4560.62549
 				direction=vec3:-0.499999434 0 0.866024971
 			[]
-			[wayl3 § 0 887]
+			[wayl3 § 0 888]
 			[]
-			[wayr3 § 0 885]
+			[wayr3 § 0 886]
 			[]
-			[wayl4 zCWaypoint 0 889]
+			[wayl4 zCWaypoint 0 890]
 				wpName=string:BRIDGE_03
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:362.340179 1871.20508 -105.273941
 				direction=vec3:0 0 1
 			[]
-			[wayr4 zCWaypoint 0 890]
+			[wayr4 zCWaypoint 0 891]
 				wpName=string:BRIDGE_REPAIR_HERO
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:220.303452 1871.65833 -165.197647
 				direction=vec3:0 0 1
 			[]
-			[wayl5 zCWaypoint 0 891]
+			[wayl5 zCWaypoint 0 892]
 				wpName=string:BRIDGE_REPAIR_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:159.768021 1869.31506 -65.3447571
 				direction=vec3:0.568162024 0.0230063908 -0.822597325
 			[]
-			[wayr5 § 0 890]
+			[wayr5 § 0 891]
 			[]
-			[wayl6 zCWaypoint 0 892]
+			[wayl6 zCWaypoint 0 893]
 				wpName=string:SEEK_PLANKS_CAPE_GROTTO
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:18837.293 -661.335022 8415.39355
+				position=vec3:18837.293 -661.3349 8415.39355
 				direction=vec3:-0.731353223 0 0.681998312
 			[]
-			[wayr6 zCWaypoint 0 893]
+			[wayr6 zCWaypoint 0 894]
 				wpName=string:CAPE_GROTTO_UPPER_03
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:19324.7891 -192.721436 8731.27051
+				position=vec3:19324.7891 -192.721252 8731.27051
 				direction=vec3:-0.831739664 -0.0954722315 -0.54689306
 			[]
-			[wayl7 zCWaypoint 0 894]
+			[wayl7 zCWaypoint 0 895]
 				wpName=string:CAPE_PATH_47
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:19262.4121 -583.076965 8249.7832
+				position=vec3:19262.4121 -583.076843 8249.7832
 				direction=vec3:0 0 1
 			[]
-			[wayr7 § 0 893]
+			[wayr7 § 0 894]
 			[]
-			[wayl8 zCWaypoint 0 895]
+			[wayl8 zCWaypoint 0 896]
 				wpName=string:CAPE_GROTTO_UPPER_01
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:19264.8301 -134.584732 9147.61426
+				position=vec3:19264.8301 -134.584915 9147.61426
 				direction=vec3:-0.342020035 0 -0.93969214
 			[]
-			[wayr8 § 0 893]
+			[wayr8 § 0 894]
 			[]
-			[wayl9 zCWaypoint 0 896]
+			[wayl9 zCWaypoint 0 897]
 				wpName=string:CAPE_GROTTO_UPPER_02
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:19014.8633 -244.853516 8942.58301
+				position=vec3:19014.8633 -244.853333 8942.58301
 				direction=vec3:-0.173648164 0 -0.984807312
 			[]
-			[wayr9 § 0 893]
+			[wayr9 § 0 894]
 			[]
-			[wayl10 § 0 896]
+			[wayl10 § 0 897]
 			[]
-			[wayr10 § 0 895]
+			[wayr10 § 0 896]
 			[]
-			[wayl11 zCWaypoint 0 897]
+			[wayl11 zCWaypoint 0 898]
 				wpName=string:BRIDGE_OBSERVE_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:886.101929 1555.25964 352.731964
 				direction=vec3:-0.57357657 0 -0.819152117
 			[]
-			[wayr11 zCWaypoint 0 898]
+			[wayr11 zCWaypoint 0 899]
 				wpName=string:BRIDGE_01
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-65.8780899 1649.78784 1001.38208
 				direction=vec3:0 0 1
 			[]
-			[wayl12 zCWaypoint 0 899]
+			[wayl12 zCWaypoint 0 900]
 				wpName=string:ARRIVAL_PATH_23
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:553.308228 1534.96777 1516.55737
 				direction=vec3:0 0 1
 			[]
-			[wayr12 § 0 897]
+			[wayr12 § 0 898]
 			[]
-			[wayl13 zCWaypoint 0 900]
+			[wayl13 zCWaypoint 0 901]
 				wpName=string:BRIDGE_OBSERVE_BARON
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1092.10962 1529.00952 348.61319
 				direction=vec3:-0.139172837 0 0.990267336
 			[]
-			[wayr13 § 0 897]
+			[wayr13 § 0 898]
 			[]
-			[wayl14 zCWaypoint 0 901]
+			[wayl14 zCWaypoint 0 902]
 				wpName=string:FOREST_POND_07
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-17838.3477 3261.52222 4947.47266
 				direction=vec3:0 0 1
 			[]
-			[wayr14 zCWaypoint 0 902]
+			[wayr14 zCWaypoint 0 903]
 				wpName=string:FOREST_POND_08
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-18439.5234 3356.69995 5772.38086
 				direction=vec3:0 0 1
 			[]
-			[wayl15 zCWaypoint 0 903]
+			[wayl15 zCWaypoint 0 904]
 				wpName=string:FOREST_POND_02
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-16721.502 3361.58716 3987.9375
+				position=vec3:-16721.502 3361.58765 3987.9375
 				direction=vec3:-0.984807253 0 -0.17364797
 			[]
-			[wayr15 § 0 901]
+			[wayr15 § 0 902]
 			[]
-			[wayl16 zCWaypoint 0 904]
+			[wayl16 zCWaypoint 0 905]
 				wpName=string:FOREST_POND_06
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-15891.1094 3363.98364 188.289368
 				direction=vec3:0 0 1
 			[]
-			[wayr16 zCWaypoint 0 905]
+			[wayr16 zCWaypoint 0 906]
 				wpName=string:FOREST_POND_03
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-16502.7813 3498.59546 1564.58472
 				direction=vec3:0 0 1
 			[]
-			[wayl17 zCWaypoint 0 906]
+			[wayl17 zCWaypoint 0 907]
 				wpName=string:FOREST_POND_04
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-17268.6387 3328.73804 1156.09961
 				direction=vec3:0 0 1
 			[]
-			[wayr17 § 0 905]
+			[wayr17 § 0 906]
 			[]
-			[wayl18 § 0 906]
+			[wayl18 § 0 907]
 			[]
-			[wayr18 § 0 904]
+			[wayr18 § 0 905]
 			[]
-			[wayl19 zCWaypoint 0 907]
+			[wayl19 zCWaypoint 0 908]
 				wpName=string:FOREST_POND_05
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-17037.4688 3364.2959 2042.7782
 				direction=vec3:0 0 1
 			[]
-			[wayr19 zCWaypoint 0 908]
+			[wayr19 zCWaypoint 0 909]
 				wpName=string:FOREST_POND_01
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-16546.9395 3463.45947 2754.42749
 				direction=vec3:-0.939691961 0 0.342020035
 			[]
-			[wayl20 § 0 907]
+			[wayl20 § 0 908]
 			[]
-			[wayr20 § 0 906]
+			[wayr20 § 0 907]
 			[]
-			[wayl21 § 0 905]
+			[wayl21 § 0 906]
 			[]
-			[wayr21 § 0 907]
+			[wayr21 § 0 908]
 			[]
-			[wayl22 zCWaypoint 0 909]
+			[wayl22 zCWaypoint 0 910]
 				wpName=string:FOREST_TO_POND_04
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-15670.5566 3724.29053 1900.40137
 				direction=vec3:-0.990267515 0 -0.139172822
 			[]
-			[wayr22 § 0 905]
+			[wayr22 § 0 906]
 			[]
-			[wayl23 § 0 909]
+			[wayl23 § 0 910]
 			[]
-			[wayr23 § 0 908]
+			[wayr23 § 0 909]
 			[]
-			[wayl24 § 0 905]
+			[wayl24 § 0 906]
 			[]
-			[wayr24 § 0 908]
+			[wayr24 § 0 909]
 			[]
-			[wayl25 § 0 908]
+			[wayl25 § 0 909]
 			[]
-			[wayr25 § 0 903]
+			[wayr25 § 0 904]
 			[]
-			[wayl26 zCWaypoint 0 910]
+			[wayl26 zCWaypoint 0 911]
 				wpName=string:FOREST_TO_POND_02
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-14570.5732 4106.28125 2157.52759
 				direction=vec3:-0.866024971 0 -0.499999672
 			[]
-			[wayr26 zCWaypoint 0 911]
+			[wayr26 zCWaypoint 0 912]
 				wpName=string:FOREST_TO_POND_06
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-14810.1533 3918.86548 1800.354
 				direction=vec3:-0.78649205 -0.0672850013 0.613920033
 			[]
-			[wayl27 § 0 911]
+			[wayl27 § 0 912]
 			[]
-			[wayr27 zCWaypoint 0 912]
+			[wayr27 zCWaypoint 0 913]
 				wpName=string:FOREST_TO_POND_03
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-15184.498 3877.12866 2078.3335
 				direction=vec3:-0.984807134 0 0.173648193
 			[]
-			[wayl28 § 0 911]
+			[wayl28 § 0 912]
 			[]
-			[wayr28 zCWaypoint 0 913]
+			[wayr28 zCWaypoint 0 914]
 				wpName=string:FOREST_TO_POND_05
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-13543.1768 4219.14258 1903.36145
 				direction=vec3:-0.984807253 0 -0.17364797
 			[]
-			[wayl29 § 0 913]
+			[wayl29 § 0 914]
 			[]
-			[wayr29 zCWaypoint 0 914]
+			[wayr29 zCWaypoint 0 915]
 				wpName=string:FOREST_TO_POND_01
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-14194.9229 4244.18213 2492.89722
 				direction=vec3:-0.76604408 0 -0.642787218
 			[]
-			[wayl30 zCWaypoint 0 915]
+			[wayl30 zCWaypoint 0 916]
 				wpName=string:FOREST_16
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-12636.2412 4346.27588 2642.02271
 				direction=vec3:0 0 1
 			[]
-			[wayr30 § 0 913]
+			[wayr30 § 0 914]
 			[]
-			[wayl31 § 0 914]
+			[wayl31 § 0 915]
 			[]
-			[wayr31 zCWaypoint 0 916]
+			[wayr31 zCWaypoint 0 917]
 				wpName=string:FOREST_14
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-14164.9131 4204.39258 3487.52881
 				direction=vec3:0 0 1
 			[]
-			[wayl32 § 0 914]
+			[wayl32 § 0 915]
 			[]
-			[wayr32 zCWaypoint 0 917]
+			[wayr32 zCWaypoint 0 918]
 				wpName=string:FOREST_15
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-13658.1885 4303.96973 2846.63818
 				direction=vec3:0 0 1
 			[]
-			[wayl33 § 0 914]
+			[wayl33 § 0 915]
 			[]
-			[wayr33 § 0 910]
+			[wayr33 § 0 911]
 			[]
-			[wayl34 § 0 912]
+			[wayl34 § 0 913]
 			[]
-			[wayr34 § 0 910]
+			[wayr34 § 0 911]
 			[]
-			[wayl35 § 0 912]
+			[wayl35 § 0 913]
 			[]
-			[wayr35 § 0 909]
+			[wayr35 § 0 910]
 			[]
-			[wayl36 zCWaypoint 0 918]
+			[wayl36 zCWaypoint 0 919]
 				wpName=string:HUNT_MOLERAT_BUTCHER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-12255.4883 3752.35303 5358.95459
 				direction=vec3:0.898794055 0 0.438371181
 			[]
-			[wayr36 zCWaypoint 0 919]
+			[wayr36 zCWaypoint 0 920]
 				wpName=string:HUNT_MOLERAT_HOLE_INSIDE
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-12082.5947 3767.44971 5499.04834
 				direction=vec3:0.898794055 0 -0.438371062
 			[]
-			[wayl37 zCWaypoint 0 920]
+			[wayl37 zCWaypoint 0 921]
 				wpName=string:SEEK_PLANKS_OBSERVE_BARN
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-3615.69971 1788.84814 14496.4355
 				direction=vec3:0 0 1
 			[]
-			[wayr37 zCWaypoint 0 921]
+			[wayr37 zCWaypoint 0 922]
 				wpName=string:ROAD_PATH_BACK_12
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-3749.05469 1848.24133 15491.6484
 				direction=vec3:0 0 1
 			[]
-			[wayl38 zCWaypoint 0 922]
+			[wayl38 zCWaypoint 0 923]
 				wpName=string:ROAD_PATH_BACK_11
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-3503.47876 1762.33472 13871.2568
 				direction=vec3:0 0 1
 			[]
-			[wayr38 § 0 920]
+			[wayr38 § 0 921]
 			[]
-			[wayl39 zCWaypoint 0 923]
+			[wayl39 zCWaypoint 0 924]
 				wpName=string:PATH_FOREST_10
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-7337.125 3227.98389 3824.50244
 				direction=vec3:0 0 1
 			[]
-			[wayr39 zCWaypoint 0 924]
+			[wayr39 zCWaypoint 0 925]
 				wpName=string:PATH_FOREST_11
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-8218.19629 3404.60034 3978.09717
 				direction=vec3:0 0 1
 			[]
-			[wayl40 zCWaypoint 0 925]
+			[wayl40 zCWaypoint 0 926]
 				wpName=string:ARRIVAL_PATH_19
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1776.98315 879.325073 6579.2002
 				direction=vec3:0.104528368 0 -0.994521737
 			[]
-			[wayr40 zCWaypoint 0 926]
+			[wayr40 zCWaypoint 0 927]
 				wpName=string:DESTROYED_BRIDGE_APPROACH
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1934.08484 881.258911 6472.05127
 				direction=vec3:0 0 1
 			[]
-			[wayl41 zCWaypoint 0 927]
+			[wayl41 zCWaypoint 0 928]
 				wpName=string:ARRIVAL_BEACH_09
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:5085.73828 -982.314941 24517.8828
 				direction=vec3:-0.544638991 0 -0.838670254
 			[]
-			[wayr41 zCWaypoint 0 928]
+			[wayr41 zCWaypoint 0 929]
 				wpName=string:ARRIVAL_RIGGER_OBSERVE_DEAD_FISH
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:5031.76367 -1104.20068 24946.9902
 				direction=vec3:0.156434432 0 -0.987688541
 			[]
-			[wayl42 zCWaypoint 0 929]
+			[wayl42 zCWaypoint 0 930]
 				wpName=string:CAPE_PATH_49
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:18427.7559 -835.758179 9320.9873
+				position=vec3:18427.7559 -835.758057 9320.9873
 				direction=vec3:-0.96126163 0 -0.27563715
 			[]
-			[wayr42 zCWaypoint 0 930]
+			[wayr42 zCWaypoint 0 931]
 				wpName=string:CAPE_GROTTO_01
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:18126.4941 -1149.39331 9270.66406
+				position=vec3:18126.4941 -1149.39307 9270.66406
 				direction=vec3:0 0 1
 			[]
-			[wayl43 zCWaypoint 0 931]
+			[wayl43 zCWaypoint 0 932]
 				wpName=string:CAPE_GROTTO_02
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:17543.416 -1453.13281 9558.76172
 				direction=vec3:0 0 1
 			[]
-			[wayr43 § 0 930]
+			[wayr43 § 0 931]
 			[]
-			[wayl44 § 0 931]
+			[wayl44 § 0 932]
 			[]
-			[wayr44 zCWaypoint 0 932]
+			[wayr44 zCWaypoint 0 933]
 				wpName=string:CAPE_GROTTO_03
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:16890.1602 -1656.20886 10086.9727
 				direction=vec3:-9.61146172e-030 0.9993909 0.034899503
 			[]
-			[wayl45 zCWaypoint 0 933]
+			[wayl45 zCWaypoint 0 934]
 				wpName=string:CAPE_GROTTO_04
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:16862.1738 -1573.02539 10428.6211
 				direction=vec3:0.438371301 0 0.898794591
 			[]
-			[wayr45 § 0 932]
+			[wayr45 § 0 933]
 			[]
-			[wayl46 § 0 933]
+			[wayl46 § 0 934]
 			[]
-			[wayr46 zCWaypoint 0 934]
+			[wayr46 zCWaypoint 0 935]
 				wpName=string:CAPE_GROTTO_05
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:17800.8828 -1548.9021 11132.3154
+				position=vec3:17800.8828 -1548.90186 11132.3154
 				direction=vec3:0 0 1
 			[]
-			[wayl47 § 0 934]
+			[wayl47 § 0 935]
 			[]
-			[wayr47 zCWaypoint 0 935]
+			[wayr47 zCWaypoint 0 936]
 				wpName=string:CAPE_GROTTO_06
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:18646.2168 -1398.18628 11058.3438
 				direction=vec3:0 0 1
 			[]
-			[wayl48 zCWaypoint 0 936]
+			[wayl48 zCWaypoint 0 937]
 				wpName=string:CAPE_PATH_48
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:18748.459 -721.103882 8967.2334
+				position=vec3:18748.459 -721.104004 8967.2334
 				direction=vec3:-0.772803903 -0.0585996211 0.631932318
 			[]
-			[wayr48 § 0 929]
+			[wayr48 § 0 930]
 			[]
-			[wayl49 § 0 892]
+			[wayl49 § 0 893]
 			[]
-			[wayr49 § 0 936]
+			[wayr49 § 0 937]
 			[]
-			[wayl50 zCWaypoint 0 937]
+			[wayl50 zCWaypoint 0 938]
 				wpName=string:ROAD_PATH_BACK_09
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-2554.44873 1768.83398 11033.2637
 				direction=vec3:0 0 1
 			[]
-			[wayr50 zCWaypoint 0 938]
+			[wayr50 zCWaypoint 0 939]
 				wpName=string:ROAD_PATH_BACK_10
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-2995.78711 1768.52551 12196.1191
 				direction=vec3:0 0 1
 			[]
-			[wayl51 zCWaypoint 0 939]
+			[wayl51 zCWaypoint 0 940]
 				wpName=string:CAPE_PATH_08
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:6427.0874 179.674179 4601.04541
+				position=vec3:6427.0874 179.67421 4601.04541
 				direction=vec3:0 0 1
 			[]
-			[wayr51 zCWaypoint 0 940]
+			[wayr51 zCWaypoint 0 941]
 				wpName=string:CAPE_PATH_07
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:5591.89063 499.876709 4839.02295
 				direction=vec3:0 0 1
 			[]
-			[wayl52 § 0 939]
+			[wayl52 § 0 940]
 			[]
-			[wayr52 zCWaypoint 0 941]
+			[wayr52 zCWaypoint 0 942]
 				wpName=string:CAPE_PATH_09
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:6891.23926 29.3436451 4939.65479
+				position=vec3:6891.23926 29.3437176 4939.65479
 				direction=vec3:0 0 1
 			[]
-			[wayl53 zCWaypoint 0 942]
+			[wayl53 zCWaypoint 0 943]
 				wpName=string:CAPE_PATH_10
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:6936.48242 -167.932098 6002.4043
 				direction=vec3:0 0 1
 			[]
-			[wayr53 § 0 941]
+			[wayr53 § 0 942]
 			[]
-			[wayl54 § 0 942]
+			[wayl54 § 0 943]
 			[]
-			[wayr54 zCWaypoint 0 943]
+			[wayr54 zCWaypoint 0 944]
 				wpName=string:CAPE_PATH_11
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:6674.65918 -299.907806 6843.82324
+				position=vec3:6674.65918 -299.907867 6843.82324
 				direction=vec3:0 0 1
 			[]
-			[wayl55 zCWaypoint 0 944]
+			[wayl55 zCWaypoint 0 945]
 				wpName=string:CAPE_PATH_12
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:6178.45703 -427.960602 7687.20117
 				direction=vec3:0 0 1
 			[]
-			[wayr55 § 0 943]
+			[wayr55 § 0 944]
 			[]
-			[wayl56 § 0 944]
+			[wayl56 § 0 945]
 			[]
-			[wayr56 zCWaypoint 0 945]
+			[wayr56 zCWaypoint 0 946]
 				wpName=string:CAPE_PATH_13
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:6197.2334 -558.61554 8316.71484
 				direction=vec3:0 0 1
 			[]
-			[wayl57 zCWaypoint 0 946]
+			[wayl57 zCWaypoint 0 947]
 				wpName=string:CAPE_PATH_14
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:6637.28564 -671.013977 9001.35449
 				direction=vec3:0 0 1
 			[]
-			[wayr57 § 0 945]
+			[wayr57 § 0 946]
 			[]
-			[wayl58 § 0 946]
+			[wayl58 § 0 947]
 			[]
-			[wayr58 zCWaypoint 0 947]
+			[wayr58 zCWaypoint 0 948]
 				wpName=string:SEEK_PLANKS_CAPE
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:7514.29736 -655.405823 9436.43945
 				direction=vec3:0.84598273 -0.0591568686 0.529919386
 			[]
-			[wayl59 § 0 946]
+			[wayl59 § 0 947]
 			[]
-			[wayr59 zCWaypoint 0 948]
+			[wayr59 zCWaypoint 0 949]
 				wpName=string:CAPE_PATH_15
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:7570.87061 -674.919617 9772.53418
 				direction=vec3:0 0 1
 			[]
-			[wayl60 § 0 947]
+			[wayl60 § 0 948]
 			[]
-			[wayr60 § 0 948]
+			[wayr60 § 0 949]
 			[]
-			[wayl61 zCWaypoint 0 949]
+			[wayl61 zCWaypoint 0 950]
 				wpName=string:CAPE_PATH_16
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:8572.77832 -720.17334 10499.6416
 				direction=vec3:0 0 1
 			[]
-			[wayr61 § 0 948]
+			[wayr61 § 0 949]
 			[]
-			[wayl62 § 0 949]
+			[wayl62 § 0 950]
 			[]
-			[wayr62 zCWaypoint 0 950]
+			[wayr62 zCWaypoint 0 951]
 				wpName=string:CAPE_PATH_17
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:9149.11328 -835.454956 10951.001
 				direction=vec3:0 0 1
 			[]
-			[wayl63 zCWaypoint 0 951]
+			[wayl63 zCWaypoint 0 952]
 				wpName=string:CAPE_PATH_18
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:10228.376 -1033.19812 11186.1963
 				direction=vec3:0 0 1
 			[]
-			[wayr63 § 0 950]
+			[wayr63 § 0 951]
 			[]
-			[wayl64 § 0 951]
+			[wayl64 § 0 952]
 			[]
-			[wayr64 zCWaypoint 0 952]
+			[wayr64 zCWaypoint 0 953]
 				wpName=string:CAPE_PATH_19
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:11466.7061 -999.771362 11327.7822
 				direction=vec3:0 0 1
 			[]
-			[wayl65 zCWaypoint 0 953]
+			[wayl65 zCWaypoint 0 954]
 				wpName=string:CAPE_PATH_20
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:13120.5684 -481.456665 11446.083
 				direction=vec3:0 0 1
 			[]
-			[wayr65 § 0 952]
+			[wayr65 § 0 953]
 			[]
-			[wayl66 § 0 953]
+			[wayl66 § 0 954]
 			[]
-			[wayr66 zCWaypoint 0 954]
+			[wayr66 zCWaypoint 0 955]
 				wpName=string:CAPE_PATH_21
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:14230.8818 -55.8509064 11400.2949
+				position=vec3:14230.8818 -55.851059 11400.2949
 				direction=vec3:0 0 1
 			[]
-			[wayl67 zCWaypoint 0 955]
+			[wayl67 zCWaypoint 0 956]
 				wpName=string:CAPE_PATH_22
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:15546.8545 199.650513 11256.8564
+				position=vec3:15546.8545 199.650421 11256.8564
 				direction=vec3:0 0 1
 			[]
-			[wayr67 § 0 954]
+			[wayr67 § 0 955]
 			[]
-			[wayl68 § 0 955]
+			[wayl68 § 0 956]
 			[]
-			[wayr68 zCWaypoint 0 956]
+			[wayr68 zCWaypoint 0 957]
 				wpName=string:CAPE_PATH_23
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:16586.1895 452.291962 11168.8652
+				position=vec3:16586.1895 452.291901 11168.8652
 				direction=vec3:0 0 1
 			[]
-			[wayl69 zCWaypoint 0 957]
+			[wayl69 zCWaypoint 0 958]
 				wpName=string:CAPE_PATH_24
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:17370.8438 730.053406 11126.4053
 				direction=vec3:0 0 1
 			[]
-			[wayr69 § 0 956]
+			[wayr69 § 0 957]
 			[]
-			[wayl70 § 0 957]
+			[wayl70 § 0 958]
 			[]
-			[wayr70 zCWaypoint 0 958]
+			[wayr70 zCWaypoint 0 959]
 				wpName=string:CAPE_PATH_25
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:18163.1055 885.635132 11101.9883
 				direction=vec3:0 0 1
 			[]
-			[wayl71 zCWaypoint 0 959]
+			[wayl71 zCWaypoint 0 960]
 				wpName=string:CAPE_PATH_26
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:19227.25 984.595337 11221.7432
 				direction=vec3:0 0 1
 			[]
-			[wayr71 § 0 958]
+			[wayr71 § 0 959]
 			[]
-			[wayl72 § 0 959]
+			[wayl72 § 0 960]
 			[]
-			[wayr72 zCWaypoint 0 960]
+			[wayr72 zCWaypoint 0 961]
 				wpName=string:CAPE_PATH_27
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:20248.7344 974.551025 11312.7393
 				direction=vec3:0 0 1
 			[]
-			[wayl73 zCWaypoint 0 961]
+			[wayl73 zCWaypoint 0 962]
 				wpName=string:CAPE_PATH_28
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:21255.3711 1138.3208 11418.4043
 				direction=vec3:0 0 1
 			[]
-			[wayr73 § 0 960]
+			[wayr73 § 0 961]
 			[]
-			[wayl74 § 0 961]
+			[wayl74 § 0 962]
 			[]
-			[wayr74 zCWaypoint 0 962]
+			[wayr74 zCWaypoint 0 963]
 				wpName=string:CAPE_PATH_29
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:22015.7852 1244.45044 11854.9521
 				direction=vec3:0 0 1
 			[]
-			[wayl75 zCWaypoint 0 963]
+			[wayl75 zCWaypoint 0 964]
 				wpName=string:CAPE_PATH_30
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:22669.3066 1316.49487 12219.7246
 				direction=vec3:0 0 1
 			[]
-			[wayr75 § 0 962]
+			[wayr75 § 0 963]
 			[]
-			[wayl76 § 0 963]
+			[wayl76 § 0 964]
 			[]
-			[wayr76 zCWaypoint 0 964]
+			[wayr76 zCWaypoint 0 965]
 				wpName=string:CAPE_PATH_31
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:23334.6699 1197.93994 12216.165
+				position=vec3:23334.6699 1197.94019 12216.165
 				direction=vec3:0 0 1
 			[]
-			[wayl77 zCWaypoint 0 965]
+			[wayl77 zCWaypoint 0 966]
 				wpName=string:CAPE_PATH_32
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23676.9492 1064.83179 11759.7646
 				direction=vec3:0 0 1
 			[]
-			[wayr77 § 0 964]
+			[wayr77 § 0 965]
 			[]
-			[wayl78 § 0 965]
+			[wayl78 § 0 966]
 			[]
-			[wayr78 zCWaypoint 0 966]
+			[wayr78 zCWaypoint 0 967]
 				wpName=string:CAPE_PATH_33
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23730.9863 971.355286 11324.0352
 				direction=vec3:0 0 1
 			[]
-			[wayl79 § 0 966]
+			[wayl79 § 0 967]
 			[]
-			[wayr79 zCWaypoint 0 967]
+			[wayr79 zCWaypoint 0 968]
 				wpName=string:CAPE_PATH_34
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:23592.0391 934.487915 10879.1191
+				position=vec3:23592.0391 934.488281 10879.1191
 				direction=vec3:0 0 1
 			[]
-			[wayl80 zCWaypoint 0 968]
+			[wayl80 zCWaypoint 0 969]
 				wpName=string:CAPE_PATH_35
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:23061.2227 782.014221 10328.7021
+				position=vec3:23061.2227 782.014343 10328.7021
 				direction=vec3:0 0 1
 			[]
-			[wayr80 § 0 967]
+			[wayr80 § 0 968]
 			[]
-			[wayl81 § 0 968]
+			[wayl81 § 0 969]
 			[]
-			[wayr81 zCWaypoint 0 969]
+			[wayr81 zCWaypoint 0 970]
 				wpName=string:CAPE_PATH_36
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23135.918 698.159485 9758.02832
 				direction=vec3:0 0 1
 			[]
-			[wayl82 zCWaypoint 0 970]
+			[wayl82 zCWaypoint 0 971]
 				wpName=string:CAPE_PATH_38
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:23269.8457 528.732788 8951.16211
+				position=vec3:23269.8457 528.732971 8951.16211
 				direction=vec3:0 0 1
 			[]
-			[wayr82 § 0 969]
+			[wayr82 § 0 970]
 			[]
-			[wayl83 § 0 970]
+			[wayl83 § 0 971]
 			[]
-			[wayr83 zCWaypoint 0 971]
+			[wayr83 zCWaypoint 0 972]
 				wpName=string:CAPE_PATH_39
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:22836.6914 413.472351 8709.53516
+				position=vec3:22836.6914 413.47229 8709.53516
 				direction=vec3:0 0 1
 			[]
-			[wayl84 § 0 971]
+			[wayl84 § 0 972]
 			[]
-			[wayr84 zCWaypoint 0 972]
+			[wayr84 zCWaypoint 0 973]
 				wpName=string:CAPE_PATH_40
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:22146.5586 323.474579 8615.27344
+				position=vec3:22146.5586 323.474518 8615.27344
 				direction=vec3:0 0 1
 			[]
-			[wayl85 zCWaypoint 0 973]
+			[wayl85 zCWaypoint 0 974]
 				wpName=string:CAPE_PATH_41
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:21774.2852 232.790009 8864.49707
+				position=vec3:21774.2852 232.789948 8864.49707
 				direction=vec3:0 0 1
 			[]
-			[wayr85 § 0 972]
+			[wayr85 § 0 973]
 			[]
-			[wayl86 § 0 973]
+			[wayl86 § 0 974]
 			[]
-			[wayr86 zCWaypoint 0 974]
+			[wayr86 zCWaypoint 0 975]
 				wpName=string:CAPE_PATH_42
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:21359.4023 46.732132 8884.78223
+				position=vec3:21359.4023 46.7320557 8884.78223
 				direction=vec3:0 0 1
 			[]
-			[wayl87 zCWaypoint 0 975]
+			[wayl87 zCWaypoint 0 976]
 				wpName=string:CAPE_PATH_43
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:20929.2891 -150.754318 8795.31934
+				position=vec3:20929.2891 -150.754166 8795.31934
 				direction=vec3:0 0 1
 			[]
-			[wayr87 § 0 974]
+			[wayr87 § 0 975]
 			[]
-			[wayl88 § 0 975]
+			[wayl88 § 0 976]
 			[]
-			[wayr88 zCWaypoint 0 976]
+			[wayr88 zCWaypoint 0 977]
 				wpName=string:CAPE_PATH_45
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:20286.6035 -361.887268 8092.93018
+				position=vec3:20286.6035 -361.887238 8092.93018
 				direction=vec3:0 0 1
 			[]
-			[wayl89 zCWaypoint 0 977]
+			[wayl89 zCWaypoint 0 978]
 				wpName=string:CAPE_PATH_44
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:20683.2793 -256.775543 8608.27148
+				position=vec3:20683.2793 -256.775726 8608.27148
 				direction=vec3:0 0 1
 			[]
-			[wayr89 § 0 976]
+			[wayr89 § 0 977]
 			[]
-			[wayl90 zCWaypoint 0 978]
+			[wayl90 zCWaypoint 0 979]
 				wpName=string:CAPE_PATH_46
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:19847.4785 -436.698914 8070.32227
 				direction=vec3:0.00313493097 0.275637358 0.961256504
 			[]
-			[wayr90 § 0 976]
+			[wayr90 § 0 977]
 			[]
-			[wayl91 § 0 978]
+			[wayl91 § 0 979]
 			[]
-			[wayr91 § 0 894]
+			[wayr91 § 0 895]
 			[]
-			[wayl92 § 0 892]
+			[wayl92 § 0 893]
 			[]
-			[wayr92 § 0 894]
+			[wayr92 § 0 895]
 			[]
-			[wayl93 zCWaypoint 0 979]
+			[wayl93 zCWaypoint 0 980]
 				wpName=string:CAPE_PATH_06
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:4310.59668 1002.03345 5549.83105
 				direction=vec3:0 0 1
 			[]
-			[wayr93 § 0 940]
+			[wayr93 § 0 941]
 			[]
-			[wayl94 § 0 979]
+			[wayl94 § 0 980]
 			[]
-			[wayr94 zCWaypoint 0 980]
+			[wayr94 zCWaypoint 0 981]
 				wpName=string:CAPE_PATH_05
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3941.802 1142.92053 5615.07178
 				direction=vec3:0 0 1
 			[]
-			[wayl95 zCWaypoint 0 981]
+			[wayl95 zCWaypoint 0 982]
 				wpName=string:CAPE_PATH_04
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:3029.69287 1342.3938 5254.31934
+				position=vec3:3029.69287 1342.39404 5254.31934
 				direction=vec3:0 0 1
 			[]
-			[wayr95 § 0 980]
+			[wayr95 § 0 981]
 			[]
-			[wayl96 zCWaypoint 0 982]
+			[wayl96 zCWaypoint 0 983]
 				wpName=string:CAPE_PATH_03
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:2636.54517 1442.65527 3718.28516
 				direction=vec3:0 0 1
 			[]
-			[wayr96 § 0 981]
+			[wayr96 § 0 982]
 			[]
-			[wayl97 zCWaypoint 0 983]
+			[wayl97 zCWaypoint 0 984]
 				wpName=string:CAPE_PATH_02
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:2040.23877 1434.47217 2400.802
 				direction=vec3:0 0 1
 			[]
-			[wayr97 § 0 982]
+			[wayr97 § 0 983]
 			[]
-			[wayl98 zCWaypoint 0 984]
+			[wayl98 zCWaypoint 0 985]
 				wpName=string:CAPE_PATH_01
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1284.32715 1403.63977 1634.8374
 				direction=vec3:0.943966866 0.115904257 0.309017003
 			[]
-			[wayr98 § 0 983]
+			[wayr98 § 0 984]
 			[]
-			[wayl99 § 0 900]
+			[wayl99 § 0 901]
 			[]
-			[wayr99 § 0 984]
+			[wayr99 § 0 985]
 			[]
-			[wayl100 § 0 919]
+			[wayl100 § 0 920]
 			[]
-			[wayr100 § 0 888]
+			[wayr100 § 0 889]
 			[]
-			[wayl101 zCWaypoint 0 985]
+			[wayl101 zCWaypoint 0 986]
 				wpName=string:ARRIVAL_PATH_14
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:4243.56592 -701.175598 11647.2109
+				position=vec3:4243.56592 -701.243774 11647.2109
 				direction=vec3:-0.0523360968 0 -0.998629332
 			[]
-			[wayr101 zCWaypoint 0 986]
+			[wayr101 zCWaypoint 0 987]
 				wpName=string:SEEK_PLANKS_ARRIVAL_BAY
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:4150.57861 -766.641174 12483.665
 				direction=vec3:0 0 1
 			[]
-			[wayl102 zCWaypoint 0 987]
+			[wayl102 zCWaypoint 0 988]
 				wpName=string:ARRIVAL_PATH_13
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3811.67944 -809.746887 12857.0195
 				direction=vec3:0.515037775 0 -0.857167125
 			[]
-			[wayr102 § 0 986]
+			[wayr102 § 0 987]
 			[]
-			[wayl103 zCWaypoint 0 988]
+			[wayl103 zCWaypoint 0 989]
 				wpName=string:ARRIVAL_BARON
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:9621.23633 -2286.44556 34435.7969
+				position=vec3:9621.23633 -2286.4458 34435.7969
 				direction=vec3:0.656058669 0 0.754708827
 			[]
-			[wayr103 zCWaypoint 0 989]
+			[wayr103 zCWaypoint 0 990]
 				wpName=string:ARRIVAL_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:9852.67969 -2262.34253 34386.875
 				direction=vec3:-0.999999881 0 1.34110451e-007
 			[]
-			[wayl104 zCWaypoint 0 990]
+			[wayl104 zCWaypoint 0 991]
 				wpName=string:ARRIVAL_PATH_22
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:769.259155 1464.09436 1977.57446
 				direction=vec3:-0.406736612 0 -0.913545191
 			[]
-			[wayr104 § 0 899]
+			[wayr104 § 0 900]
 			[]
-			[wayl105 § 0 990]
+			[wayl105 § 0 991]
 			[]
-			[wayr105 zCWaypoint 0 991]
+			[wayr105 zCWaypoint 0 992]
 				wpName=string:ARRIVAL_PATH_21
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1343.9375 1134.05688 3531.21802
 				direction=vec3:0 0 1
 			[]
-			[wayl106 § 0 899]
+			[wayl106 § 0 900]
 			[]
-			[wayr106 § 0 900]
+			[wayr106 § 0 901]
 			[]
-			[wayl107 zCWaypoint 0 992]
+			[wayl107 zCWaypoint 0 993]
 				wpName=string:ARRIVAL_PATH_20
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1629.21204 1009.23364 4918.61914
 				direction=vec3:-5.96046448e-008 0 -0.999999583
 			[]
-			[wayr107 § 0 991]
+			[wayr107 § 0 992]
 			[]
-			[wayl108 § 0 992]
+			[wayl108 § 0 993]
 			[]
-			[wayr108 § 0 925]
+			[wayr108 § 0 926]
 			[]
-			[wayl109 zCWaypoint 0 993]
+			[wayl109 zCWaypoint 0 994]
 				wpName=string:ARRIVAL_PATH_18
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:2018.63428 728.547729 7361.78271
+				position=vec3:2018.63428 728.547607 7361.78271
 				direction=vec3:-0.681998253 0 -0.731353223
 			[]
-			[wayr109 § 0 925]
+			[wayr109 § 0 926]
 			[]
-			[wayl110 § 0 993]
+			[wayl110 § 0 994]
 			[]
-			[wayr110 zCWaypoint 0 994]
+			[wayr110 zCWaypoint 0 995]
 				wpName=string:ARRIVAL_PATH_17
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:2780.79907 410.85379 8106.00244
+				position=vec3:2780.79907 410.853729 8106.00244
 				direction=vec3:-0.578501582 0.275637358 -0.767697036
 			[]
-			[wayl111 zCWaypoint 0 995]
+			[wayl111 zCWaypoint 0 996]
 				wpName=string:ARRIVAL_PATH_16
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:3829.25952 -226.591553 9688.89355
+				position=vec3:3829.25952 -226.591675 9688.89355
 				direction=vec3:-0.499999791 0 -0.866024971
 			[]
-			[wayr111 § 0 994]
+			[wayr111 § 0 995]
 			[]
-			[wayl112 § 0 995]
+			[wayl112 § 0 996]
 			[]
-			[wayr112 zCWaypoint 0 996]
+			[wayr112 zCWaypoint 0 997]
 				wpName=string:ARRIVAL_PATH_15
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:4154.24951 -528.872498 10548.9678
+				position=vec3:4154.24951 -537.654724 10548.9678
 				direction=vec3:-0.173648164 0 -0.984807312
 			[]
-			[wayl113 § 0 985]
+			[wayl113 § 0 986]
 			[]
-			[wayr113 § 0 996]
+			[wayr113 § 0 997]
 			[]
-			[wayl114 § 0 985]
+			[wayl114 § 0 986]
 			[]
-			[wayr114 § 0 987]
+			[wayr114 § 0 988]
 			[]
-			[wayl115 zCWaypoint 0 997]
+			[wayl115 zCWaypoint 0 998]
 				wpName=string:ARRIVAL_PATH_12
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3278.95093 -896.644287 13747.8672
 				direction=vec3:0.455611885 -0.109906644 -0.883367658
 			[]
-			[wayr115 § 0 987]
+			[wayr115 § 0 988]
 			[]
-			[wayl116 § 0 997]
+			[wayl116 § 0 998]
 			[]
-			[wayr116 zCWaypoint 0 998]
+			[wayr116 zCWaypoint 0 999]
 				wpName=string:ARRIVAL_PATH_11
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:2845.46997 -864.432434 14644.6699
 				direction=vec3:0.515038073 0 -0.857167125
 			[]
-			[wayl117 zCWaypoint 0 999]
+			[wayl117 zCWaypoint 0 1000]
 				wpName=string:ARRIVAL_PATH_10
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:2769.75684 -808.220886 15337.5303
 				direction=vec3:0.534079254 -0.277722687 -0.798516273
 			[]
-			[wayr117 § 0 998]
+			[wayr117 § 0 999]
 			[]
-			[wayl118 § 0 999]
+			[wayl118 § 0 1000]
 			[]
-			[wayr118 zCWaypoint 0 1000]
+			[wayr118 zCWaypoint 0 1001]
 				wpName=string:ARRIVAL_PATH_09
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:2469.67017 -719.662659 16297.9902
+				position=vec3:2469.67017 -719.662537 16297.9902
 				direction=vec3:0.422618181 0 -0.906307697
 			[]
-			[wayl119 zCWaypoint 0 1001]
+			[wayl119 zCWaypoint 0 1002]
 				wpName=string:ARRIVAL_PATH_08
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:2179.56982 -775.5625 17920.2461
+				position=vec3:2179.56982 -790.881775 17920.2461
 				direction=vec3:0.017452281 0 -0.999847829
 			[]
-			[wayr119 § 0 1000]
+			[wayr119 § 0 1001]
 			[]
-			[wayl120 § 0 1001]
+			[wayl120 § 0 1002]
 			[]
-			[wayr120 zCWaypoint 0 1002]
+			[wayr120 zCWaypoint 0 1003]
 				wpName=string:ARRIVAL_PATH_07
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1707.02759 -761.487549 18750.0547
 				direction=vec3:0.499999881 0 -0.866025329
 			[]
-			[wayl121 zCWaypoint 0 1003]
+			[wayl121 zCWaypoint 0 1004]
 				wpName=string:ARRIVAL_PATH_06
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1781.31787 -741.789429 19644.3359
 				direction=vec3:0.0871553421 0 -0.996193647
 			[]
-			[wayr121 § 0 1002]
+			[wayr121 § 0 1003]
 			[]
-			[wayl122 § 0 1003]
+			[wayl122 § 0 1004]
 			[]
-			[wayr122 zCWaypoint 0 1004]
+			[wayr122 zCWaypoint 0 1005]
 				wpName=string:ARRIVAL_PATH_05
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:2055.81958 -679.182922 20400.1504
+				position=vec3:2055.81958 -679.183105 20400.1504
 				direction=vec3:-0.406736612 0 -0.913545191
 			[]
-			[wayl123 zCWaypoint 0 1005]
+			[wayl123 zCWaypoint 0 1006]
 				wpName=string:ARRIVAL_PATH_04
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:2565.15918 -623.143188 21146.2539
 				direction=vec3:-0.642787576 0 -0.766044199
 			[]
-			[wayr123 § 0 1004]
+			[wayr123 § 0 1005]
 			[]
-			[wayl124 § 0 1005]
+			[wayl124 § 0 1006]
 			[]
-			[wayr124 zCWaypoint 0 1006]
+			[wayr124 zCWaypoint 0 1007]
 				wpName=string:ARRIVAL_PATH_03
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3055.76294 -789.684448 21832.7129
 				direction=vec3:-0.754709363 0 -0.656058669
 			[]
-			[wayl125 zCWaypoint 0 1007]
+			[wayl125 zCWaypoint 0 1008]
 				wpName=string:ARRIVAL_PATH_02
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:3702.77881 -865.319824 22614.9414
+				position=vec3:3702.77881 -865.319763 22614.9414
 				direction=vec3:-0.559192836 0 -0.82903713
 			[]
-			[wayr125 § 0 1006]
+			[wayr125 § 0 1007]
 			[]
-			[wayl126 § 0 1007]
+			[wayl126 § 0 1008]
 			[]
-			[wayr126 zCWaypoint 0 1008]
+			[wayr126 zCWaypoint 0 1009]
 				wpName=string:ARRIVAL_PATH_01
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:4176.96924 -809.366699 23399.5918
 				direction=vec3:-0.484809518 0 -0.874619246
 			[]
-			[wayl127 zCWaypoint 0 1009]
+			[wayl127 zCWaypoint 0 1010]
 				wpName=string:ARRIVAL_BEACH_10
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:4387.64893 -675.455811 23653.416
 				direction=vec3:-0.798635483 0 -0.601814926
 			[]
-			[wayr127 § 0 1008]
+			[wayr127 § 0 1009]
 			[]
-			[wayl128 zCWaypoint 0 1010]
+			[wayl128 zCWaypoint 0 1011]
 				wpName=string:ARRIVAL_BEACH_08
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:5034.15576 -1360.6062 25667.6777
 				direction=vec3:0.121868834 0 -0.992545187
 			[]
-			[wayr128 zCWaypoint 0 1011]
+			[wayr128 zCWaypoint 0 1012]
 				wpName=string:ARRIVAL_BEACH_07
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:5375.37061 -1835.87183 27188.6563
+				position=vec3:5375.37061 -1835.87207 27188.6563
 				direction=vec3:-0.371572196 0.406736642 -0.834564626
 			[]
-			[wayl129 zCWaypoint 0 1012]
+			[wayl129 zCWaypoint 0 1013]
 				wpName=string:ARRIVAL_BEACH_06
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:5772.54102 -2206.90698 28545.2148
+				position=vec3:5772.54102 -2206.90649 28545.2148
 				direction=vec3:-0.258819044 0 -0.965925634
 			[]
-			[wayr129 § 0 1011]
+			[wayr129 § 0 1012]
 			[]
-			[wayl130 § 0 1012]
+			[wayl130 § 0 1013]
 			[]
-			[wayr130 zCWaypoint 0 1013]
+			[wayr130 zCWaypoint 0 1014]
 				wpName=string:ARRIVAL_BEACH_05
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:5690.16699 -2212.7876 30193.6406
 				direction=vec3:-0.390731037 2.13162821e-014 -0.920503795
 			[]
-			[wayl131 zCWaypoint 0 1014]
+			[wayl131 zCWaypoint 0 1015]
 				wpName=string:ARRIVAL_BEACH_04
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:6094.92627 -2232.12939 31035.5527
 				direction=vec3:-5.96046448e-008 0 -0.999999583
 			[]
-			[wayr131 § 0 1013]
+			[wayr131 § 0 1014]
 			[]
-			[wayl132 § 0 1014]
+			[wayl132 § 0 1015]
 			[]
-			[wayr132 zCWaypoint 0 1015]
+			[wayr132 zCWaypoint 0 1016]
 				wpName=string:ARRIVAL_BEACH_03
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:6566.56934 -2235.9502 31427.0098
 				direction=vec3:-0.639415383 0.0465297848 -0.767450511
 			[]
-			[wayl133 zCWaypoint 0 1016]
+			[wayl133 zCWaypoint 0 1017]
 				wpName=string:ARRIVAL_BEACH_02
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:8590.22266 -2260.41382 32667.8379
 				direction=vec3:-0.754709303 0 -0.656058609
 			[]
-			[wayr133 zCWaypoint 0 1017]
+			[wayr133 zCWaypoint 0 1018]
 				wpName=string:ARRIVAL_BEACH_01
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:9585.98438 -2268.9978 33843.3398
 				direction=vec3:-0.601814866 0 -0.798635244
 			[]
-			[wayl134 § 0 989]
+			[wayl134 § 0 990]
 			[]
-			[wayr134 § 0 1017]
+			[wayr134 § 0 1018]
 			[]
-			[wayl135 § 0 988]
+			[wayl135 § 0 989]
 			[]
-			[wayr135 § 0 1017]
+			[wayr135 § 0 1018]
 			[]
-			[wayl136 § 0 1015]
+			[wayl136 § 0 1016]
 			[]
-			[wayr136 zCWaypoint 0 1018]
+			[wayr136 zCWaypoint 0 1019]
 				wpName=string:ARRIVAL_FIREWARAN_OBSERVE
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:7596.74756 -2266.14233 31793.9082
 				direction=vec3:-0.996892035 0.0377293937 0.0691643655
 			[]
-			[wayl137 § 0 1016]
+			[wayl137 § 0 1017]
 			[]
-			[wayr137 § 0 1018]
+			[wayr137 § 0 1019]
 			[]
-			[wayl138 zCWaypoint 0 1019]
+			[wayl138 zCWaypoint 0 1020]
 				wpName=string:ROAD_PATH_BACK_22
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-9102.4834 3608.79443 19172.1113
 				direction=vec3:0 0 1
 			[]
-			[wayr138 zCWaypoint 0 1020]
+			[wayr138 zCWaypoint 0 1021]
 				wpName=string:SEEK_PLANKS_BARN
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-9190.67871 3617.58838 18528.2246
 				direction=vec3:-0.984807491 0 -0.173648074
 			[]
-			[wayl139 § 0 1019]
+			[wayl139 § 0 1020]
 			[]
-			[wayr139 zCWaypoint 0 1021]
+			[wayr139 zCWaypoint 0 1022]
 				wpName=string:ROAD_PATH_BACK_21
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-9288.14063 3598.89697 20022.2656
 				direction=vec3:0 0 1
 			[]
-			[wayl140 zCWaypoint 0 1022]
+			[wayl140 zCWaypoint 0 1023]
 				wpName=string:ROAD_PATH_BACK_20
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-8559.37305 3403.0769 20172.1953
+				position=vec3:-8559.37305 3403.07666 20172.1953
 				direction=vec3:0 0 1
 			[]
-			[wayr140 § 0 1021]
+			[wayr140 § 0 1022]
 			[]
-			[wayl141 § 0 1022]
+			[wayl141 § 0 1023]
 			[]
-			[wayr141 zCWaypoint 0 1023]
+			[wayr141 zCWaypoint 0 1024]
 				wpName=string:ROAD_PATH_BACK_19
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-7443.49316 3139.66553 20376.2422
 				direction=vec3:0 0 1
 			[]
-			[wayl142 zCWaypoint 0 1024]
+			[wayl142 zCWaypoint 0 1025]
 				wpName=string:ROAD_PATH_BACK_18
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-6639.42041 2858.88843 20517.416
 				direction=vec3:0 0 1
 			[]
-			[wayr142 § 0 1023]
+			[wayr142 § 0 1024]
 			[]
-			[wayl143 § 0 1024]
+			[wayl143 § 0 1025]
 			[]
-			[wayr143 zCWaypoint 0 1025]
+			[wayr143 zCWaypoint 0 1026]
 				wpName=string:ROAD_PATH_BACK_17
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-5715.146 2603.11841 20349.9102
 				direction=vec3:0 0 1
 			[]
-			[wayl144 zCWaypoint 0 1026]
+			[wayl144 zCWaypoint 0 1027]
 				wpName=string:ROAD_PATH_BACK_16
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-4833.43213 2348.91772 20086.5508
 				direction=vec3:0 0 1
 			[]
-			[wayr144 § 0 1025]
+			[wayr144 § 0 1026]
 			[]
-			[wayl145 § 0 1026]
+			[wayl145 § 0 1027]
 			[]
-			[wayr145 zCWaypoint 0 1027]
+			[wayr145 zCWaypoint 0 1028]
 				wpName=string:ROAD_PATH_BACK_15
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-4037.56519 2203.40063 19309.7559
 				direction=vec3:0 0 1
 			[]
-			[wayl146 zCWaypoint 0 1028]
+			[wayl146 zCWaypoint 0 1029]
 				wpName=string:ROAD_PATH_BACK_14
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-3866.10181 2132.48608 18438.5234
 				direction=vec3:0 0 1
 			[]
-			[wayr146 § 0 1027]
+			[wayr146 § 0 1028]
 			[]
-			[wayl147 § 0 1028]
+			[wayl147 § 0 1029]
 			[]
-			[wayr147 zCWaypoint 0 1029]
+			[wayr147 zCWaypoint 0 1030]
 				wpName=string:ROAD_PATH_BACK_13
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-3876.82813 1898.35632 16852.4746
 				direction=vec3:0 0 1
 			[]
-			[wayl148 § 0 921]
+			[wayl148 § 0 922]
 			[]
-			[wayr148 § 0 1029]
+			[wayr148 § 0 1030]
 			[]
-			[wayl149 § 0 938]
+			[wayl149 § 0 939]
 			[]
-			[wayr149 § 0 922]
+			[wayr149 § 0 923]
 			[]
-			[wayl150 § 0 937]
+			[wayl150 § 0 938]
 			[]
-			[wayr150 zCWaypoint 0 1030]
+			[wayr150 zCWaypoint 0 1031]
 				wpName=string:ROAD_PATH_BACK_08
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-1870.01599 1761.27588 10000.1182
 				direction=vec3:0 0 1
 			[]
-			[wayl151 zCWaypoint 0 1031]
+			[wayl151 zCWaypoint 0 1032]
 				wpName=string:ROAD_PATH_BACK_07
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-1199.18469 1871.51648 9142.97461
 				direction=vec3:0 0 1
 			[]
-			[wayr151 § 0 1030]
+			[wayr151 § 0 1031]
 			[]
-			[wayl152 § 0 1031]
+			[wayl152 § 0 1032]
 			[]
-			[wayr152 zCWaypoint 0 1032]
+			[wayr152 zCWaypoint 0 1033]
 				wpName=string:ROAD_PATH_BACK_06
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-748.68634 1969.48059 8318.32227
 				direction=vec3:0 0 1
 			[]
-			[wayl153 zCWaypoint 0 1033]
+			[wayl153 zCWaypoint 0 1034]
 				wpName=string:ROAD_PATH_BACK_05
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-469.089996 2021.19775 7256.21631
 				direction=vec3:0 0 0.99999994
 			[]
-			[wayr153 § 0 1032]
+			[wayr153 § 0 1033]
 			[]
-			[wayl154 § 0 1033]
+			[wayl154 § 0 1034]
 			[]
-			[wayr154 zCWaypoint 0 1034]
+			[wayr154 zCWaypoint 0 1035]
 				wpName=string:ROAD_PATH_BACK_04
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-147.615295 1959.78516 5400.88477
 				direction=vec3:0 0 1
 			[]
-			[wayl155 zCWaypoint 0 1035]
+			[wayl155 zCWaypoint 0 1036]
 				wpName=string:ROAD_PATH_BACK_03
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:287.014893 1728.61792 4024.08179
 				direction=vec3:0 0 0.99999994
 			[]
-			[wayr155 § 0 1034]
+			[wayr155 § 0 1035]
 			[]
-			[wayl156 § 0 1035]
+			[wayl156 § 0 1036]
 			[]
-			[wayr156 zCWaypoint 0 1036]
+			[wayr156 zCWaypoint 0 1037]
 				wpName=string:ROAD_PATH_BACK_02
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:211.480774 1563.47754 2818.23413
 				direction=vec3:0 0 1
 			[]
-			[wayl157 zCWaypoint 0 1037]
+			[wayl157 zCWaypoint 0 1038]
 				wpName=string:ROAD_PATH_BACK_01
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:70.3976059 1590.23193 1741.39478
 				direction=vec3:0 0 1
 			[]
-			[wayr157 § 0 1036]
+			[wayr157 § 0 1037]
 			[]
-			[wayl158 § 0 899]
+			[wayl158 § 0 900]
 			[]
-			[wayr158 § 0 1037]
+			[wayr158 § 0 1038]
 			[]
-			[wayl159 § 0 1036]
+			[wayl159 § 0 1037]
 			[]
-			[wayr159 § 0 990]
+			[wayr159 § 0 991]
 			[]
-			[wayl160 § 0 1037]
+			[wayl160 § 0 1038]
 			[]
-			[wayr160 § 0 990]
+			[wayr160 § 0 991]
 			[]
-			[wayl161 § 0 990]
+			[wayl161 § 0 991]
 			[]
-			[wayr161 § 0 984]
+			[wayr161 § 0 985]
 			[]
-			[wayl162 § 0 888]
+			[wayl162 § 0 889]
 			[]
-			[wayr162 zCWaypoint 0 1038]
+			[wayr162 zCWaypoint 0 1039]
 				wpName=string:PATH_FOREST_14
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-10813.291 3686.29102 4459.42139
 				direction=vec3:0 0 1
 			[]
-			[wayl163 zCWaypoint 0 1039]
+			[wayl163 zCWaypoint 0 1040]
 				wpName=string:PATH_FOREST_13
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-10188.752 3633.38916 4231.00146
 				direction=vec3:0 0 1
 			[]
-			[wayr163 § 0 1038]
+			[wayr163 § 0 1039]
 			[]
-			[wayl164 § 0 1039]
+			[wayl164 § 0 1040]
 			[]
-			[wayr164 zCWaypoint 0 1040]
+			[wayr164 zCWaypoint 0 1041]
 				wpName=string:PATH_FOREST_12
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-9237.28125 3473.34839 4015.59277
 				direction=vec3:0 0 1
 			[]
-			[wayl165 § 0 924]
+			[wayl165 § 0 925]
 			[]
-			[wayr165 § 0 1040]
+			[wayr165 § 0 1041]
 			[]
-			[wayl166 § 0 923]
+			[wayl166 § 0 924]
 			[]
-			[wayr166 zCWaypoint 0 1041]
+			[wayr166 zCWaypoint 0 1042]
 				wpName=string:PATH_FOREST_09
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-6382.43311 3290.70874 3630.78125
 				direction=vec3:0 0 1
 			[]
-			[wayl167 zCWaypoint 0 1042]
+			[wayl167 zCWaypoint 0 1043]
 				wpName=string:PATH_FOREST_08
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-5638.50293 3243.7937 3404.01514
 				direction=vec3:0 0 1
 			[]
-			[wayr167 § 0 1041]
+			[wayr167 § 0 1042]
 			[]
-			[wayl168 § 0 1042]
+			[wayl168 § 0 1043]
 			[]
-			[wayr168 zCWaypoint 0 1043]
+			[wayr168 zCWaypoint 0 1044]
 				wpName=string:PATH_FOREST_07
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-4603.83545 3201.48584 3068.5022
 				direction=vec3:0 0 1
 			[]
-			[wayl169 zCWaypoint 0 1044]
+			[wayl169 zCWaypoint 0 1045]
 				wpName=string:PATH_FOREST_06
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-3759.47778 3086.21191 2622.34717
 				direction=vec3:0 0 1
 			[]
-			[wayr169 § 0 1043]
+			[wayr169 § 0 1044]
 			[]
-			[wayl170 § 0 1044]
+			[wayl170 § 0 1045]
 			[]
-			[wayr170 zCWaypoint 0 1045]
+			[wayr170 zCWaypoint 0 1046]
 				wpName=string:SEEK_PLANKS_FOREST
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-3307.37256 2867.7439 2084.82422
 				direction=vec3:0 0 1
 			[]
-			[wayl171 zCWaypoint 0 1046]
+			[wayl171 zCWaypoint 0 1047]
 				wpName=string:PATH_FOREST_05
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-3245.96875 2802.43164 1888.94995
 				direction=vec3:0 0 1
 			[]
-			[wayr171 § 0 1045]
+			[wayr171 § 0 1046]
 			[]
-			[wayl172 § 0 1046]
+			[wayl172 § 0 1047]
 			[]
-			[wayr172 zCWaypoint 0 1047]
+			[wayr172 zCWaypoint 0 1048]
 				wpName=string:PATH_FOREST_04
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-2696.27271 2445.09253 1270.52209
 				direction=vec3:0 0 1
 			[]
-			[wayl173 zCWaypoint 0 1048]
+			[wayl173 zCWaypoint 0 1049]
 				wpName=string:PATH_FOREST_03
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-2126.69995 2158.94946 1049.54541
 				direction=vec3:0 0 1
 			[]
-			[wayr173 § 0 1047]
+			[wayr173 § 0 1048]
 			[]
-			[wayl174 § 0 1048]
+			[wayl174 § 0 1049]
 			[]
-			[wayr174 zCWaypoint 0 1049]
+			[wayr174 zCWaypoint 0 1050]
 				wpName=string:PATH_FOREST_02
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-1386.78491 1929.42676 1131.50647
 				direction=vec3:0 0 1
 			[]
-			[wayl175 zCWaypoint 0 1050]
+			[wayl175 zCWaypoint 0 1051]
 				wpName=string:PATH_FOREST_01
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-463.893036 1701.6687 1284.71851
 				direction=vec3:0 0 1
 			[]
-			[wayr175 § 0 1049]
+			[wayr175 § 0 1050]
 			[]
-			[wayl176 § 0 1050]
+			[wayl176 § 0 1051]
 			[]
-			[wayr176 § 0 1037]
+			[wayr176 § 0 1038]
 			[]
-			[wayl177 § 0 1050]
+			[wayl177 § 0 1051]
 			[]
-			[wayr177 § 0 899]
+			[wayr177 § 0 900]
 			[]
-			[wayl178 zCWaypoint 0 1051]
+			[wayl178 zCWaypoint 0 1052]
 				wpName=string:BRIDGE_REPAIRED_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1574.62634 1829.31921 -2134.61792
 				direction=vec3:-0.990267515 0 -0.139172822
 			[]
-			[wayr178 zCWaypoint 0 1052]
+			[wayr178 zCWaypoint 0 1053]
 				wpName=string:BRIDGE_05
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1065.69556 1665.18262 -1858.20142
 				direction=vec3:0 0 1
 			[]
-			[wayl179 zCWaypoint 0 1053]
+			[wayl179 zCWaypoint 0 1054]
 				wpName=string:BRIDGE_04
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:649.30481 1812.41113 -1374.41528
 				direction=vec3:0 0 1
 			[]
-			[wayr179 § 0 1052]
+			[wayr179 § 0 1053]
 			[]
-			[wayl180 § 0 1053]
+			[wayl180 § 0 1054]
 			[]
-			[wayr180 § 0 889]
+			[wayr180 § 0 890]
 			[]
-			[wayl181 zCWaypoint 0 1054]
+			[wayl181 zCWaypoint 0 1055]
 				wpName=string:BRIDGE
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:73 1798.80823 342
 				direction=vec3:0.37460649 0 -0.927183688
 			[]
-			[wayr181 § 0 889]
+			[wayr181 § 0 890]
 			[]
-			[wayl182 § 0 1054]
+			[wayl182 § 0 1055]
 			[]
-			[wayr182 § 0 898]
+			[wayr182 § 0 899]
 			[]
-			[wayl183 § 0 1050]
+			[wayl183 § 0 1051]
 			[]
-			[wayr183 § 0 898]
+			[wayr183 § 0 899]
 			[]
-			[wayl184 § 0 1051]
+			[wayl184 § 0 1052]
 			[]
-			[wayr184 zCWaypoint 0 1055]
+			[wayr184 zCWaypoint 0 1056]
 				wpName=string:BRIDGE_REPAIRED_BARON
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1468.20007 1854.22803 -2297.00391
 				direction=vec3:0 0 1
 			[]
-			[wayl185 § 0 1052]
+			[wayl185 § 0 1053]
 			[]
-			[wayr185 § 0 1055]
+			[wayr185 § 0 1056]
 			[]
-			[wayl186 § 0 900]
+			[wayl186 § 0 901]
 			[]
-			[wayr186 § 0 990]
+			[wayr186 § 0 991]
 			[]
-			[wayl187 § 0 891]
+			[wayl187 § 0 892]
 			[]
-			[wayr187 § 0 1054]
+			[wayr187 § 0 1055]
 			[]
-			[wayl188 § 0 891]
+			[wayl188 § 0 892]
 			[]
-			[wayr188 § 0 889]
+			[wayr188 § 0 890]
 			[]
-			[wayl189 § 0 899]
+			[wayl189 § 0 900]
 			[]
-			[wayr189 § 0 898]
+			[wayr189 § 0 899]
 			[]
-			[wayl190 § 0 899]
+			[wayl190 § 0 900]
 			[]
-			[wayr190 § 0 984]
+			[wayr190 § 0 985]
 			[]
-			[wayl191 § 0 889]
+			[wayl191 § 0 890]
 			[]
-			[wayr191 zCWaypoint 0 1056]
+			[wayr191 zCWaypoint 0 1057]
 				wpName=string:BRIDGE_BARON_PLANKS_DELIVERED
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:263.014404 1841.12109 116.833603
 				direction=vec3:-0.987956166 -0.113494173 0.105169937
 			[]
-			[wayl192 § 0 1054]
+			[wayl192 § 0 1055]
 			[]
-			[wayr192 § 0 1056]
+			[wayr192 § 0 1057]
 			[]
-			[wayl193 § 0 1056]
+			[wayl193 § 0 1057]
 			[]
-			[wayr193 § 0 891]
+			[wayr193 § 0 892]
 			[]
-			[wayl194 zCWaypoint 0 1057]
+			[wayl194 zCWaypoint 0 1058]
 				wpName=string:FOREST_01
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-5514.36328 3193.72656 2614.79443
 				direction=vec3:-0.681998253 -0.0127639482 -0.731241584
 			[]
-			[wayr194 zCWaypoint 0 1058]
+			[wayr194 zCWaypoint 0 1059]
 				wpName=string:FOREST_02
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-6259.51514 3534.96533 2087.75806
 				direction=vec3:0 0 1
 			[]
-			[wayl195 § 0 1057]
+			[wayl195 § 0 1058]
 			[]
-			[wayr195 § 0 1043]
+			[wayr195 § 0 1044]
 			[]
-			[wayl196 § 0 1042]
+			[wayl196 § 0 1043]
 			[]
-			[wayr196 § 0 1057]
+			[wayr196 § 0 1058]
 			[]
-			[wayl197 § 0 1058]
+			[wayl197 § 0 1059]
 			[]
-			[wayr197 zCWaypoint 0 1059]
+			[wayr197 zCWaypoint 0 1060]
 				wpName=string:FOREST_03
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-7249.0166 3768.17212 2400.7793
 				direction=vec3:0 0 1
 			[]
-			[wayl198 § 0 1043]
+			[wayl198 § 0 1044]
 			[]
-			[wayr198 zCWaypoint 0 1060]
+			[wayr198 zCWaypoint 0 1061]
 				wpName=string:FOREST_04
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-4579.20068 3409.1731 3940.39868
 				direction=vec3:0 0 1
 			[]
-			[wayl199 § 0 1060]
+			[wayl199 § 0 1061]
 			[]
-			[wayr199 § 0 1042]
+			[wayr199 § 0 1043]
 			[]
-			[wayl200 § 0 1060]
+			[wayl200 § 0 1061]
 			[]
-			[wayr200 zCWaypoint 0 1061]
+			[wayr200 zCWaypoint 0 1062]
 				wpName=string:FOREST_05
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-5032.75049 3921.64868 4922.31787
 				direction=vec3:0 0 1
 			[]
-			[wayl201 § 0 1059]
+			[wayl201 § 0 1060]
 			[]
-			[wayr201 zCWaypoint 0 1062]
+			[wayr201 zCWaypoint 0 1063]
 				wpName=string:FOREST_21
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-7854.88477 3779.08838 2508.51172
 				direction=vec3:0 0 1
 			[]
-			[wayl202 zCWaypoint 0 1063]
+			[wayl202 zCWaypoint 0 1064]
 				wpName=string:FOREST_20
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-8254.30469 3698.53784 1756.74707
 				direction=vec3:0 0.406736642 0.91354543
 			[]
-			[wayr202 § 0 1062]
+			[wayr202 § 0 1063]
 			[]
-			[wayl203 zCWaypoint 0 1064]
+			[wayl203 zCWaypoint 0 1065]
 				wpName=string:FOREST_19
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-9285.63086 3700.14429 1135.89819
 				direction=vec3:0 0 1
 			[]
-			[wayr203 § 0 1063]
+			[wayr203 § 0 1064]
 			[]
-			[wayl204 § 0 1064]
+			[wayl204 § 0 1065]
 			[]
-			[wayr204 zCWaypoint 0 1065]
+			[wayr204 zCWaypoint 0 1066]
 				wpName=string:FOREST_18
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-10202.8164 4009.86523 2065.37622
 				direction=vec3:0 0 1
 			[]
-			[wayl205 zCWaypoint 0 1066]
+			[wayl205 zCWaypoint 0 1067]
 				wpName=string:FOREST_17
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-11439.0459 4326.15918 2583.03442
 				direction=vec3:0 0 1
 			[]
-			[wayr205 § 0 1065]
+			[wayr205 § 0 1066]
 			[]
-			[wayl206 § 0 915]
+			[wayl206 § 0 916]
 			[]
-			[wayr206 § 0 917]
+			[wayr206 § 0 918]
 			[]
-			[wayl207 § 0 916]
+			[wayl207 § 0 917]
 			[]
-			[wayr207 § 0 917]
+			[wayr207 § 0 918]
 			[]
-			[wayl208 § 0 916]
+			[wayl208 § 0 917]
 			[]
-			[wayr208 zCWaypoint 0 1067]
+			[wayr208 zCWaypoint 0 1068]
 				wpName=string:FOREST_13
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-14786.9883 4583.88623 4706.24219
 				direction=vec3:0 0 1
 			[]
-			[wayl209 zCWaypoint 0 1068]
+			[wayl209 zCWaypoint 0 1069]
 				wpName=string:FOREST_12
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-14116.6758 4637.57178 5201.55859
 				direction=vec3:0 0 1
 			[]
-			[wayr209 § 0 1067]
+			[wayr209 § 0 1068]
 			[]
-			[wayl210 § 0 1068]
+			[wayl210 § 0 1069]
 			[]
-			[wayr210 zCWaypoint 0 1069]
+			[wayr210 zCWaypoint 0 1070]
 				wpName=string:FOREST_11
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-12641.6611 4610.3833 5210.08594
 				direction=vec3:0 0 1
 			[]
-			[wayl211 § 0 884]
+			[wayl211 § 0 885]
 			[]
-			[wayr211 § 0 1069]
+			[wayr211 § 0 1070]
 			[]
-			[wayl212 § 0 884]
+			[wayl212 § 0 885]
 			[]
-			[wayr212 zCWaypoint 0 1070]
+			[wayr212 zCWaypoint 0 1071]
 				wpName=string:FOREST_09
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-10454.1406 4472.16113 5390.40479
 				direction=vec3:0 0 1
 			[]
-			[wayl213 zCWaypoint 0 1071]
+			[wayl213 zCWaypoint 0 1072]
 				wpName=string:FOREST_08
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-9226.97754 4334.47412 5319.37598
 				direction=vec3:0 0 1
 			[]
-			[wayr213 § 0 1070]
+			[wayr213 § 0 1071]
 			[]
-			[wayl214 zCWaypoint 0 1072]
+			[wayl214 zCWaypoint 0 1073]
 				wpName=string:FOREST_07
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-7965.05078 4449.62891 5342.9165
 				direction=vec3:0 0 1
 			[]
-			[wayr214 § 0 1071]
+			[wayr214 § 0 1072]
 			[]
-			[wayl215 § 0 1072]
+			[wayl215 § 0 1073]
 			[]
-			[wayr215 zCWaypoint 0 1073]
+			[wayr215 zCWaypoint 0 1074]
 				wpName=string:FOREST_06
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-6404.29102 4129.6499 4966.38379
 				direction=vec3:0 0 1
 			[]
-			[wayl216 § 0 1061]
+			[wayl216 § 0 1062]
 			[]
-			[wayr216 § 0 1073]
+			[wayr216 § 0 1074]
 			[]
-			[wayl217 § 0 1062]
+			[wayl217 § 0 1063]
 			[]
-			[wayr217 zCWaypoint 0 1074]
+			[wayr217 zCWaypoint 0 1075]
 				wpName=string:FOREST_22
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-8287.0459 3798.89819 2866.7334
 				direction=vec3:0 0 1
 			[]
-			[wayl218 § 0 924]
+			[wayl218 § 0 925]
 			[]
-			[wayr218 § 0 1074]
+			[wayr218 § 0 1075]
 			[]
-			[wayl219 § 0 1040]
+			[wayl219 § 0 1041]
 			[]
-			[wayr219 § 0 1074]
+			[wayr219 § 0 1075]
 			[]
-			[wayl220 § 0 1069]
+			[wayl220 § 0 1070]
 			[]
-			[wayr220 § 0 886]
+			[wayr220 § 0 887]
 			[]
-			[wayl221 § 0 916]
+			[wayl221 § 0 917]
 			[]
-			[wayr221 § 0 886]
+			[wayr221 § 0 887]
 			[]
-			[wayl222 § 0 915]
+			[wayl222 § 0 916]
 			[]
-			[wayr222 § 0 1066]
+			[wayr222 § 0 1067]
 			[]
-			[wayl223 § 0 1066]
+			[wayl223 § 0 1067]
 			[]
-			[wayr223 zCWaypoint 0 1075]
+			[wayr223 zCWaypoint 0 1076]
 				wpName=string:FOREST_25
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-10620.9873 4106.63672 3342.54053
 				direction=vec3:0 0 1
 			[]
-			[wayl224 § 0 1075]
+			[wayl224 § 0 1076]
 			[]
-			[wayr224 zCWaypoint 0 1076]
+			[wayr224 zCWaypoint 0 1077]
 				wpName=string:FOREST_26
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-10045.127 3909.04736 3498.1709
 				direction=vec3:0 0 1
 			[]
-			[wayl225 § 0 1076]
+			[wayl225 § 0 1077]
 			[]
-			[wayr225 zCWaypoint 0 1077]
+			[wayr225 zCWaypoint 0 1078]
 				wpName=string:FOREST_27
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-9011.96973 3773.69531 3162.52612
 				direction=vec3:0 0 0.99999994
 			[]
-			[wayl226 § 0 1074]
+			[wayl226 § 0 1075]
 			[]
-			[wayr226 § 0 1077]
+			[wayr226 § 0 1078]
 			[]
-			[wayl227 zCWaypoint 0 1078]
+			[wayl227 zCWaypoint 0 1079]
 				wpName=string:BARN
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-9104.77637 3661.52148 17386.416
 				direction=vec3:-0.995055854 0.0982576609 0.0146312984
 			[]
-			[wayr227 zCWaypoint 0 1079]
+			[wayr227 zCWaypoint 0 1080]
 				wpName=string:BARN_01
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-9644.97363 3681.90308 17365.6172
 				direction=vec3:-0.993767381 0.0869435444 -0.0697566271
 			[]
-			[wayl228 § 0 1078]
+			[wayl228 § 0 1079]
 			[]
-			[wayr228 zCWaypoint 0 1080]
+			[wayr228 zCWaypoint 0 1081]
 				wpName=string:BARN_02
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-8793.48242 3632.38306 17674.3516
 				direction=vec3:-0.121869385 0 -0.992545903
 			[]
-			[wayl229 § 0 1080]
+			[wayl229 § 0 1081]
 			[]
-			[wayr229 zCWaypoint 0 1081]
+			[wayr229 zCWaypoint 0 1082]
 				wpName=string:BARN_03
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-8856.99609 3553.62109 18229.1855
 				direction=vec3:0.121869177 0 -0.992546022
 			[]
-			[wayl230 § 0 1019]
+			[wayl230 § 0 1020]
 			[]
-			[wayr230 § 0 1081]
+			[wayr230 § 0 1082]
 			[]
-			[wayl231 § 0 1020]
+			[wayl231 § 0 1021]
 			[]
-			[wayr231 § 0 1081]
+			[wayr231 § 0 1082]
 			[]
-			[wayl232 zCWaypoint 0 1082]
+			[wayl232 zCWaypoint 0 1083]
 				wpName=string:ROAD_PATH_BACK_GROVE_04
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:2126.41528 1070.27209 12658.9746
 				direction=vec3:0.707106829 0 0.707106829
 			[]
-			[wayr232 zCWaypoint 0 1083]
+			[wayr232 zCWaypoint 0 1084]
 				wpName=string:ROAD_PATH_BACK_GROVE_05
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1528.59998 1206.93054 13217.4912
 				direction=vec3:-0.999846995 0 0.0174525082
 			[]
-			[wayl233 § 0 1082]
+			[wayl233 § 0 1083]
 			[]
-			[wayr233 zCWaypoint 0 1084]
+			[wayr233 zCWaypoint 0 1085]
 				wpName=string:ROAD_PATH_BACK_GROVE_03
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1185.68091 1280.5155 12294.5801
 				direction=vec3:0.819152117 0 0.57357651
 			[]
-			[wayl234 zCWaypoint 0 1085]
+			[wayl234 zCWaypoint 0 1086]
 				wpName=string:ROAD_PATH_BACK_GROVE_02
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-49.722084 1408.20398 11769.999
 				direction=vec3:0.309017062 0 0.951056957
 			[]
-			[wayr234 § 0 1084]
+			[wayr234 § 0 1085]
 			[]
-			[wayl235 § 0 1085]
+			[wayl235 § 0 1086]
 			[]
-			[wayr235 zCWaypoint 0 1086]
+			[wayr235 zCWaypoint 0 1087]
 				wpName=string:ROAD_PATH_BACK_GROVE_01
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-626.491943 1484.50024 10966.498
+				position=vec3:-626.491943 1484.5 10966.498
 				direction=vec3:-0.0603373386 0.342020094 0.93775332
 			[]
-			[wayl236 § 0 1030]
+			[wayl236 § 0 1031]
 			[]
-			[wayr236 § 0 1086]
+			[wayr236 § 0 1087]
 			[]
-			[wayl237 § 0 1031]
+			[wayl237 § 0 1032]
 			[]
-			[wayr237 § 0 1086]
+			[wayr237 § 0 1087]
 			[]
-			[wayl238 zCWaypoint 0 1087]
+			[wayl238 zCWaypoint 0 1088]
 				wpName=string:ROAD_PATH_BACK_GROVE_06
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:545.128296 1313.22998 13297.9971
 				direction=vec3:-0.997563779 0 0.0697566196
 			[]
-			[wayr238 zCWaypoint 0 1088]
+			[wayr238 zCWaypoint 0 1089]
 				wpName=string:ROAD_PATH_BACK_GROVE_07
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-627.453735 1255.75671 13959.9053
 				direction=vec3:0 0 1
 			[]
-			[wayl239 § 0 1087]
+			[wayl239 § 0 1088]
 			[]
-			[wayr239 § 0 1084]
+			[wayr239 § 0 1085]
 			[]
-			[wayl240 § 0 1087]
+			[wayl240 § 0 1088]
 			[]
-			[wayr240 § 0 1083]
+			[wayr240 § 0 1084]
 			[]
-			[wayl241 § 0 1085]
+			[wayl241 § 0 1086]
 			[]
-			[wayr241 § 0 1087]
+			[wayr241 § 0 1088]
 			[]
-			[wayl242 § 0 1085]
+			[wayl242 § 0 1086]
 			[]
-			[wayr242 zCWaypoint 0 1089]
+			[wayr242 zCWaypoint 0 1090]
 				wpName=string:ROAD_PATH_BACK_GROVE_08
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-254.351837 1417.64771 13095.041
+				position=vec3:-254.351837 1417.64746 13095.041
 				direction=vec3:0.984807611 0 0.173648193
 			[]
-			[wayl243 § 0 1088]
+			[wayl243 § 0 1089]
 			[]
-			[wayr243 § 0 1089]
+			[wayr243 § 0 1090]
 			[]
-			[wayl244 § 0 1088]
+			[wayl244 § 0 1089]
 			[]
-			[wayr244 zCWaypoint 0 1090]
+			[wayr244 zCWaypoint 0 1091]
 				wpName=string:ROAD_PATH_BACK_GROVE_09
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-1061.76453 1565.65405 12801.4629
 				direction=vec3:0.121869177 0 -0.992546022
 			[]
-			[wayl245 § 0 1089]
+			[wayl245 § 0 1090]
 			[]
-			[wayr245 § 0 1090]
+			[wayr245 § 0 1091]
 			[]
-			[wayl246 § 0 1090]
+			[wayl246 § 0 1091]
 			[]
-			[wayr246 § 0 937]
+			[wayr246 § 0 938]
 			[]
-			[wayl247 § 0 1090]
+			[wayl247 § 0 1091]
 			[]
-			[wayr247 § 0 1086]
+			[wayr247 § 0 1087]
 			[]
-			[wayl248 § 0 1086]
+			[wayl248 § 0 1087]
 			[]
-			[wayr248 § 0 937]
+			[wayr248 § 0 938]
 			[]
-			[wayl249 § 0 922]
+			[wayl249 § 0 923]
 			[]
-			[wayr249 zCWaypoint 0 1091]
+			[wayr249 zCWaypoint 0 1092]
 				wpName=string:ROAD_PATH_BACK_GROVE_11
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-2455.13574 1794.30591 14699.3564
 				direction=vec3:0 0 1
 			[]
-			[wayl250 § 0 938]
+			[wayl250 § 0 939]
 			[]
-			[wayr250 § 0 1091]
+			[wayr250 § 0 1092]
 			[]
-			[wayl251 § 0 920]
+			[wayl251 § 0 921]
 			[]
-			[wayr251 § 0 1091]
+			[wayr251 § 0 1092]
 			[]
-			[wayl252 § 0 922]
+			[wayl252 § 0 923]
 			[]
-			[wayr252 zCWaypoint 0 1092]
+			[wayr252 zCWaypoint 0 1093]
 				wpName=string:ROAD_PATH_BACK_GROVE_12
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-4376.21045 1936.38293 12694.8584
 				direction=vec3:0 0 1
 			[]
-			[wayl253 § 0 1092]
+			[wayl253 § 0 1093]
 			[]
-			[wayr253 zCWaypoint 0 1093]
+			[wayr253 zCWaypoint 0 1094]
 				wpName=string:ROAD_PATH_BACK_GROVE_13
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-5432.80176 2025.13489 14208.0723
 				direction=vec3:0 0 1
 			[]
-			[wayl254 § 0 922]
+			[wayl254 § 0 923]
 			[]
-			[wayr254 § 0 1093]
+			[wayr254 § 0 1094]
 			[]
-			[wayl255 § 0 920]
+			[wayl255 § 0 921]
 			[]
-			[wayr255 § 0 1093]
+			[wayr255 § 0 1094]
 			[]
-			[wayl256 § 0 921]
+			[wayl256 § 0 922]
 			[]
-			[wayr256 zCWaypoint 0 1094]
+			[wayr256 zCWaypoint 0 1095]
 				wpName=string:ROAD_PATH_BACK_GROVE_14
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-4764.43701 1849.38452 15573.3154
 				direction=vec3:0 0 1
 			[]
-			[wayl257 § 0 1093]
+			[wayl257 § 0 1094]
 			[]
-			[wayr257 § 0 1094]
+			[wayr257 § 0 1095]
 			[]
-			[wayl258 § 0 1094]
+			[wayl258 § 0 1095]
 			[]
-			[wayr258 § 0 1029]
+			[wayr258 § 0 1030]
 			[]
-			[wayl259 § 0 1029]
+			[wayl259 § 0 1030]
 			[]
-			[wayr259 zCWaypoint 0 1095]
+			[wayr259 zCWaypoint 0 1096]
 				wpName=string:ROAD_PATH_BACK_GROVE_15
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-2381.78931 1835.20959 16701.0625
 				direction=vec3:0 0 1
 			[]
-			[wayl260 § 0 921]
+			[wayl260 § 0 922]
 			[]
-			[wayr260 § 0 1095]
+			[wayr260 § 0 1096]
 			[]
-			[wayl261 § 0 1095]
+			[wayl261 § 0 1096]
 			[]
-			[wayr261 zCWaypoint 0 1096]
+			[wayr261 zCWaypoint 0 1097]
 				wpName=string:ROAD_PATH_BACK_GROVE_16
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-1704.28381 1653.10767 16286.0645
+				position=vec3:-1704.28381 1653.10815 16286.0645
 				direction=vec3:0.857167006 0 -0.515037894
 			[]
-			[wayl262 § 0 1096]
+			[wayl262 § 0 1097]
 			[]
-			[wayr262 zCWaypoint 0 1097]
-				wpName=string:ROAD_PATH_BACK_GROVE_17
-				waterDepth=int:0
-				underWater=bool:0
-				position=vec3:-1070.80164 1280.31335 14846.374
-				direction=vec3:0.990267932 0 0.139173031
-			[]
-			[wayl263 § 0 1088]
-			[]
-			[wayr263 § 0 1097]
-			[]
-			[wayl264 § 0 1097]
-			[]
-			[wayr264 zCWaypoint 0 1098]
+			[wayr262 zCWaypoint 0 1098]
 				wpName=string:ROAD_PATH_BACK_GROVE_17
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-639.282776 1564.27197 16566.5781
 				direction=vec3:0 0 1
 			[]
-			[wayl265 § 0 1096]
+			[wayl263 § 0 1098]
 			[]
-			[wayr265 § 0 1098]
-			[]
-			[wayl266 § 0 1098]
-			[]
-			[wayr266 zCWaypoint 0 1099]
+			[wayr263 zCWaypoint 0 1099]
 				wpName=string:ROAD_PATH_BACK_GROVE_19
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:209.857391 1414.25366 17012.582
 				direction=vec3:0 0 1
 			[]
-			[wayl267 § 0 1009]
+			[wayl264 § 0 1010]
 			[]
-			[wayr267 § 0 927]
+			[wayr264 § 0 928]
 			[]
-			[wayl268 § 0 1010]
+			[wayl265 § 0 1011]
 			[]
-			[wayr268 § 0 928]
+			[wayr265 § 0 929]
+			[]
+			[wayl266 § 0 1089]
+			[]
+			[wayr266 zCWaypoint 0 1100]
+				wpName=string:ROAD_PATH_BACK_GROVE_18
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-1143.74829 1336.43372 14961.1367
+				direction=vec3:0 0 1
+			[]
+			[wayl267 § 0 1097]
+			[]
+			[wayr267 § 0 1100]
+			[]
+			[wayl268 § 0 1098]
+			[]
+			[wayr268 § 0 1100]
 			[]
 		[]
 	[]
