@@ -47,7 +47,7 @@ func void DIA_Baron_GrottoArmorStatus_Info()
 	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_00_10"); //Этот доспех. Где ты нашел его?
 	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_01_10"); //Вы же искали доски. Кого вы там ограбили?
 	AI_Output(hero, self, "DIA_BARON_GROTTO_ARMOR_STATUS_02_15"); //Я нашел пиратский тайник. И там в сундуке был этот доспех.
-	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_03_10"); //Неплохая находка, хотя тебе и не по статусу носить их. 
+	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_03_10"); //Неплохая находка, хотя тебе и не по статусу носить их.
 	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_04_10"); //Впрочем, мы не в городе. Отложим формальности, сейчас важно другое.
 	AI_StopProcessInfos(self);
 };
@@ -94,4 +94,24 @@ func void DIA_Rigger_BarnArmorStatusBraggart()
 	AI_Output(self, other, "DIA_RIGGER_BARN_ARMOR_STATUS_BRAGGART_01_05"); //Ага, давай, не зазнавайся!
 	Info_ClearChoices	(DIA_Rigger_BarnArmorStatus);
 	AI_StopProcessInfos(self);
+};
+
+// ------------------ Debug -------------------
+
+func void MIS_Debug_Finish_FoundArmorGrotto()
+{
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_GrottoArmorFoundAlone, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_GrottoArmorStatus, TRUE);
+};
+
+func void MIS_Debug_Finish_FoundArmorBarn()
+{
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_BarnArmorStatus, TRUE);
+};
+
+func void MIS_Debug_Clear_FoundArmor()
+{
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_GrottoArmorFoundAlone, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_GrottoArmorStatus, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_BarnArmorStatus, FALSE);
 };

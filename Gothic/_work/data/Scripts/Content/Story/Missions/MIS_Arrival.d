@@ -6,7 +6,7 @@ instance DIA_Baron_ArrivalBoat (C_INFO)
 	information	= DIA_Baron_ArrivalBoat_Info;
 	permanent	= 0;
 	important 	= 1;
-};                       
+};
 
 func int DIA_Baron_ArrivalBoat_Condition()
 {
@@ -14,7 +14,7 @@ func int DIA_Baron_ArrivalBoat_Condition()
 };
 
 func void DIA_Baron_ArrivalBoat_Info()
-{	
+{
 	AI_Output(hero, Baron, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
 	AI_WaitTillEnd(Rigger, hero);
 	AI_TurnToNpc(Rigger, Baron);
@@ -41,7 +41,7 @@ instance DIA_Baron_ArrivalWreck (C_INFO)
 	permanent	= 0;
 	important 	= 0;
     description = "Откуда ты знаешь о крушении? Кто-то выжил?";
-};                       
+};
 
 func int DIA_Baron_ArrivalWreck_Condition()
 {
@@ -49,7 +49,7 @@ func int DIA_Baron_ArrivalWreck_Condition()
 };
 
 func void DIA_Baron_ArrivalWreck_Info()
-{	
+{
 	AI_Output(other, self, "DIA_BARON_ARRIVAL_WRECK_00_15"); //Откуда ты знаешь о крушении? Кто-то выжил?
     AI_Output(self, other, "DIA_BARON_ARRIVAL_WRECK_01_10"); //У меня есть свои источники. А вам эти детали ни к чему. Ваша задача - помочь мне добраться до корабля раньше, чем до него доберутся мародеры.
 };
@@ -63,7 +63,7 @@ instance DIA_Baron_ArrivalCargo (C_INFO)
 	permanent	= 0;
 	important 	= 0;
     description = "Что за груз ты ищешь?";
-};                       
+};
 
 func int DIA_Baron_ArrivalCargo_Condition()
 {
@@ -71,7 +71,7 @@ func int DIA_Baron_ArrivalCargo_Condition()
 };
 
 func void DIA_Baron_ArrivalCargo_Info()
-{	
+{
 	AI_Output(other, self, "DIA_BARON_ARRIVAL_CARGO_00_15"); //Что за груз ты ищешь?
     AI_Output(self, other, "DIA_BARON_ARRIVAL_CARGO_01_10"); //Вы сами увидите, когда мы доберемся до корабля. Не хочу забивать вам голову такими нюансами.
     AI_Output(self, other, "DIA_BARON_ARRIVAL_CARGO_02_10"); //Сейчас главная задача - найти сам корабль. Остальное обсудим позже.
@@ -85,7 +85,7 @@ instance DIA_Rigger_ArrivalRigger (C_INFO)
 	information	= DIA_Rigger_ArrivalRigger_Info;
 	permanent	= 0;
 	important 	= 1;
-};                       
+};
 
 func int DIA_Rigger_ArrivalRigger_Condition()
 {
@@ -93,9 +93,9 @@ func int DIA_Rigger_ArrivalRigger_Condition()
 };
 
 func void DIA_Rigger_ArrivalRigger_Info()
-{	
-	Npc_ExchangeRoutine(Baron, "to_bridge");  
-	Npc_ExchangeRoutine(Rigger, "to_bridge"); 
+{
+	Npc_ExchangeRoutine(Baron, "to_bridge");
+	Npc_ExchangeRoutine(Rigger, "to_bridge");
 	Baron.aivar[AIV_PARTYMEMBER] = TRUE;
 	Rigger.aivar[AIV_PARTYMEMBER] = TRUE;
 
@@ -113,7 +113,7 @@ func void DIA_Rigger_ArrivalRigger_Info()
 	AI_WaitTillEnd(Rigger, Baron);
 	AI_StopProcessInfos(self);
 	AI_ContinueRoutine(Baron);
-	
+
 };
 
 var int Arrival_FirewaransObserved;
@@ -121,7 +121,7 @@ var int Arrival_DeadFishObserved;
 var int Arrival_DeadSharkObserved;
 
 func void TRIGGER_FIREWARAN_OBSERVE()
-{	
+{
 	if (Arrival_FirewaransObserved)
 	{
 		return;
@@ -190,4 +190,39 @@ func void TRIGGER_DEAD_SHARK_OBSERVE()
 		AI_Output(Rigger, NULL, "DIA_RIGGER_ARRIVAL_DEAD_SHARK_01_05"); //Акула?
 		AI_ContinueRoutine(Rigger);
 	};
+};
+
+// ------------------ Debug -------------------
+
+func void MIS_Debug_Clear_Arrival()
+{
+    MIS_Debug_SetKnowsInfo(DIA_Baron_ArrivalBoat, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_ArrivalWreck, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_ArrivalCargo, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_ArrivalRigger, FALSE);
+
+    Arrival_FirewaransObserved = FALSE;
+    Arrival_DeadFishObserved = FALSE;
+    Arrival_DeadSharkObserved = FALSE;
+};
+
+func void MIS_Debug_Finish_Arrival()
+{
+    MIS_Debug_Finish_Intro();
+
+    Arrival_FirewaransObserved = TRUE;
+    MIS_Debug_SetKnowsInfo(DIA_Baron_ArrivalBoat, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_ArrivalWreck, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_ArrivalCargo, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_ArrivalRigger, TRUE);
+};
+
+func void MIS_Debug_Enter_Arrival()
+{
+    MIS_Debug_PrepareActors();
+    Npc_ExchangeRoutine(Baron, "arrival");
+    Npc_ExchangeRoutine(Rigger, "arrival");
+    AI_Teleport(hero, "TO_REEFCOAST");
+    AI_Teleport(Baron, "ARRIVAL_BARON");
+    AI_Teleport(Rigger, "ARRIVAL_RIGGER");
 };

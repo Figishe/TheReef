@@ -36,7 +36,7 @@ instance DIA_Baron_ReachDestroyedBridge (C_INFO)
 	information	= DIA_Baron_ReachDestroyedBridge_Info;
 	permanent	= 0;
 	important 	= 1;
-};                       
+};
 
 func int DIA_Baron_ReachDestroyedBridge_Condition()
 {
@@ -46,39 +46,39 @@ func int DIA_Baron_ReachDestroyedBridge_Condition()
 var int DestroyedBridge_IdeasProposed;
 
 func void DIA_Baron_ReachDestroyedBridge_Info()
-{   
+{
     Npc_ExchangeRoutine(Rigger, "observe_bridge");
 
     TRIA_Invite(Rigger);
     TRIA_Start();
 
     Wld_SendTrigger("CAM_DESTROYED_BRIDGE");
-    
+
     AI_Wait(self, 2);
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_00_10"); //Черт! Ни метра не пройти по этой дороге.
-    
+
     TRIA_Next(Rigger);
     AI_TurnToNpc(Rigger, Baron);
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_01_05"); //И давно этот мост обвалился?
-    
+
     TRIA_Next(Baron);
     AI_TurnToNpc(self, Rigger);
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_02_10"); //А какая разница? Давайте думать, как быть дальше.
 	AI_TurnToNpc(Baron, hero);
-    
+
     TRIA_Next(Rigger);
     AI_TurnToNpc(self, hero);
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_03_05"); //Может, вернемся к лодке да пройдем еще немного морем?
-    
+
 	AI_TurnToNpc(hero, Rigger);
     AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_04_15"); //Ты видишь эти скалы? Там даже негде причалить!
-    
+
     TRIA_Next(Baron);
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_05_10"); //Значит, морем не пройти. Ваши идеи?
 	AI_TurnToNpc(hero, Baron);
-    
+
     Info_ClearChoices   (DIA_Baron_ReachDestroyedBridge);
-    
+
     DestroyedBridge_IdeasProposed = 0;
     Info_AddChoice      (DIA_Baron_ReachDestroyedBridge,"Канат, может, придумаешь что-то с веревками?",DIA_Baron_BridgeDestroyedIdea3);
 	Info_AddChoice      (DIA_Baron_ReachDestroyedBridge,"Может, ущелье получится обойти?",DIA_Baron_BridgeDestroyedIdea1);
@@ -92,10 +92,10 @@ func void DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea()
     if (DestroyedBridge_IdeasProposed >= 2)
     {
         Info_ClearChoices (DIA_Baron_ReachDestroyedBridge);
-        
+
         AI_TurnToNpc(self, Rigger);
         AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA3_01_10"); //Вот ты же хваленый канатчик! Так используй свои веревки!
-        
+
         TRIA_Finish();
         AI_StopProcessInfos(self);
     };
@@ -105,15 +105,15 @@ func void DIA_Baron_BridgeDestroyedIdea1()
 {
     AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_00_15"); //Может, ущелье получится обойти?
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_01_10"); //Сильно сомневаюсь. Посмотри на карту.
-    
+
     CreateInvItem (hero, Fakescroll);
     AI_UseItemToState (hero, Fakescroll, 1);
     AI_Wait (hero, 1);
     AI_UseItemToState (hero, Fakescroll, -1);
-    
-    AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_02_15"); //На карте здесь единственный путь. 
+
+    AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_02_15"); //На карте здесь единственный путь.
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_03_10"); //Видишь? Если бы его можно было обойти - тут бы вообще не строили мост.
-    
+
     DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea();
 };
 
@@ -122,7 +122,7 @@ func void DIA_Baron_BridgeDestroyedIdea2()
     AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA2_00_15"); //Может, перекинем бревно на ту сторону?
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA2_01_10"); //Не представляю, как это возможно.
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA2_02_10"); //Оно же просто сорвется в ущелье.
-    
+
     DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea();
 };
 
@@ -130,9 +130,9 @@ func void DIA_Baron_BridgeDestroyedIdea3()
 {
     TRIA_Next(Rigger);
     AI_TurnToNpc(hero, self);
-    
+
     AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA3_00_15"); //Канат, может, придумаешь что-то с веревками?
-    
+
     TRIA_Finish();
     AI_StopProcessInfos(Baron);
 };
@@ -146,7 +146,7 @@ instance DIA_Rigger_ReachDestroyedBridge(C_INFO)
 	information	= DIA_Rigger_ReachDestroyedBridge_Info;
 	permanent	= 0;
 	important 	= 1;
-};                       
+};
 
 func int DIA_Rigger_ReachDestroyedBridge_Condition()
 {
@@ -154,7 +154,7 @@ func int DIA_Rigger_ReachDestroyedBridge_Condition()
 };
 
 func void DIA_Rigger_ReachDestroyedBridge_Info()
-{	
+{
 	AI_Output(Rigger, hero, "DIA_RIGGER_BRIDGE_IDEA_00_05"); //Думаю, я могу соорудить тут что-то вроде веревочного моста.
 	AI_Output(Rigger, hero, "DIA_RIGGER_BRIDGE_IDEA_01_05"); //Веревки у нас достаточно. Правда вот доски придется поискать.
     AI_TurnToNpc(Baron, Rigger);
@@ -207,7 +207,7 @@ instance DIA_Rigger_GoSeekPlanksObserveBarn(C_INFO)
 	information	= DIA_Rigger_GoSeekPlanksObserveBarn_Info;
 	permanent	= 0;
 	important 	= 1;
-};                       
+};
 
 func int DIA_Rigger_GoSeekPlanksObserveBarn_Condition()
 {
@@ -215,7 +215,7 @@ func int DIA_Rigger_GoSeekPlanksObserveBarn_Condition()
 };
 
 func void DIA_Rigger_GoSeekPlanksObserveBarn_Info()
-{	
+{
 	AI_GotoNpc(self, other);
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_OBSERVE_BARN_00_05"); //Там какая-то хижина, левее от дороги! Давай осмотрим ее.
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_OBSERVE_BARN_01_05"); //Никто уже не обидится, если мы украдем там доску-другую.
@@ -231,7 +231,7 @@ instance DIA_Rigger_GoSeekPlanksOnCape(C_INFO)
 	information	= DIA_Rigger_GoSeekPlanksOnCape_Info;
 	permanent	= 0;
 	important 	= 1;
-};                       
+};
 
 func int DIA_Rigger_GoSeekPlanksOnCape_Condition()
 {
@@ -239,7 +239,7 @@ func int DIA_Rigger_GoSeekPlanksOnCape_Condition()
 };
 
 func void DIA_Rigger_GoSeekPlanksOnCape_Info()
-{	
+{
 	AI_GotoNpc(self, other);
     AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_00_05"); //Идем на мыс? Хорошая идея.
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_01_05"); //Там есть сквозной грот. Я слышал байки о том, как там укрывался один пират.
@@ -256,7 +256,7 @@ instance DIA_Rigger_GoSeekPlanksInCapeGrotto(C_INFO)
 	information	= DIA_Rigger_GoSeekPlanksInCapeGrotto_Info;
 	permanent	= 0;
 	important 	= 1;
-};                       
+};
 
 func int DIA_Rigger_GoSeekPlanksInCapeGrotto_Condition()
 {
@@ -264,7 +264,7 @@ func int DIA_Rigger_GoSeekPlanksInCapeGrotto_Condition()
 };
 
 func void DIA_Rigger_GoSeekPlanksInCapeGrotto_Info()
-{	
+{
 	AI_GotoNpc(self, other);
 	AI_Output(self, hero, "DIA_RIGGER_CAPE_GROTTO_ENTER_00_05"); //Береги голову! А то, знаешь, камень сверху отвалится и убьет.
 	AI_Output(self, hero, "DIA_RIGGER_CAPE_GROTTO_ENTER_01_05"); //Не люблю я эти пещеры. Не дышится мне в них. То ли дело в шторм, да на мачте привязанным!
@@ -286,7 +286,7 @@ func void TRIGGER_GROTTO_PLANKS_FOUND()
 	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksOnCape) {
 		AI_Output(hero, self, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_00_15"); //А тут и правда логово пирата! И есть доски.
 	} else {
-		AI_Output(hero, self, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_01_15"); //Тут есть доски. Интересно, чье это логово?	
+		AI_Output(hero, self, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_01_15"); //Тут есть доски. Интересно, чье это логово?
 	};
 
 	if (!GrottoPlanksAmbushSpawned)
@@ -308,7 +308,7 @@ instance DIA_Rigger_PlanksFoundInGrotto(C_INFO)
 	information	= DIA_Rigger_PlanksFoundInGrotto_Info;
 	permanent	= 1;
 	important 	= 1;
-};                       
+};
 
 func int DIA_Rigger_PlanksFoundInGrotto_Condition()
 {
@@ -316,7 +316,7 @@ func int DIA_Rigger_PlanksFoundInGrotto_Condition()
 };
 
 func void DIA_Rigger_PlanksFoundInGrotto_Info()
-{	
+{
 	var C_ITEM armor;
 	armor = Npc_GetEquippedArmor(hero);
 
@@ -349,7 +349,7 @@ instance DIA_Rigger_GoSeekPlanksInBarn(C_INFO)
 	information	= DIA_Rigger_GoSeekPlanksInBarn_Info;
 	permanent	= 0;
 	important 	= 1;
-};  
+};
 
 func int DIA_Rigger_GoSeekPlanksInBarn_Condition()
 {
@@ -357,7 +357,7 @@ func int DIA_Rigger_GoSeekPlanksInBarn_Condition()
 };
 
 func void DIA_Rigger_GoSeekPlanksInBarn_Info()
-{	
+{
 	Npc_ExchangeRoutine(self, "wait_near_barn");
 	AI_GotoNpc(self, other);
     AI_Output(self, other, "DIA_RIGGER_PLANKS_BARN_00_05"); //Тут источник! Без пресной воды не останемся. И наконец-то я смою эту чертову соль с лица!
@@ -385,7 +385,7 @@ instance DIA_Rigger_PlanksFoundInBarn(C_INFO)
 	information	= DIA_Rigger_PlanksFoundInBarn_Info;
 	permanent	= 1;
 	important 	= 1;
-};                       
+};
 
 func int DIA_Rigger_PlanksFoundInBarn_Condition()
 {
@@ -393,9 +393,9 @@ func int DIA_Rigger_PlanksFoundInBarn_Condition()
 };
 
 func void DIA_Rigger_PlanksFoundInBarn_Info()
-{	
+{
 	AI_Output(self, hero, "DIA_RIGGER_PLANKS_IN_BARN_00_05"); //Ну что там?
-	AI_Output(hero, self, "DIA_RIGGER_PLANKS_IN_BARN_01_15"); //То что нужно. Старые ящики, бочки. 
+	AI_Output(hero, self, "DIA_RIGGER_PLANKS_IN_BARN_01_15"); //То что нужно. Старые ящики, бочки.
 	AI_Output(self, hero, "DIA_RIGGER_PLANKS_IN_BARN_02_05"); //Пойдет на доски. Готов тащить?
 	Info_AddChoice		(DIA_Rigger_PlanksFoundInBarn,"(СЦЕНА) Готов! Потащили.", DIA_Rigger_PlanksFoundInBarn_GoDeliver);
 };
@@ -410,18 +410,18 @@ func void DIA_Rigger_PlanksFoundInBarn_GoDeliver()
 };
 
 var int Rigger_SearchPlanksTooFarComment;
-                  
+
 
 
 instance DIA_Rigger_SearchPlanksTooFar(C_INFO)
 {
     npc          = NPC_Rigger;
-    nr           = 1; 
+    nr           = 1;
     condition    = DIA_Rigger_SearchPlanksTooFar_Condition;
     information  = DIA_Rigger_SearchPlanksTooFar_Info;
     permanent    = TRUE;
     important    = TRUE;
-};                       
+};
 
 func int DIA_Rigger_SearchPlanksTooFar_Condition()
 {
@@ -436,7 +436,7 @@ func int DIA_Rigger_SearchPlanksTooFar_Condition()
 	}
 
 	if (self.aivar[AIV_PARTYMEMBER] == TRUE)
-	{	
+	{
 		if (C_Rigger_SearchPlanksTooFar(-300))
 		{
 			if (Rigger_SearchPlanksTooFarComment == FALSE)
@@ -452,7 +452,7 @@ func int DIA_Rigger_SearchPlanksTooFar_Condition()
 };
 
 func void DIA_Rigger_SearchPlanksTooFar_Info()
-{   
+{
 	var int toofarLoc;
 	toofarLoc = C_Rigger_SearchPlanksTooFar(500);
 
@@ -460,7 +460,7 @@ func void DIA_Rigger_SearchPlanksTooFar_Info()
 	{
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_00_05"); //Идем в лес? Ты уверен?
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_01_05"); //Мой топор, конечно, хорош, но эти столетние деревья мы не повалим, если ты об этом подумал.
-		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_02_05"); //А эти опавшие ветки... Они никуда не годятся. Это же труха! 
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_02_05"); //А эти опавшие ветки... Они никуда не годятся. Это же труха!
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_03_05"); //И черт его знает, кто водится в этом лесу. Давай оставим этот вариант напоследок. А сейчас пройдемся по побережью.
 		AI_StopProcessInfos(self);
 	}
@@ -496,7 +496,7 @@ instance DIA_Rigger_PlanksAlreadyFound(C_INFO)
 	information	= DIA_Rigger_PlanksAlreadyFound_Info;
 	permanent	= 1;
 	important 	= 1;
-};                       
+};
 
 func int DIA_Rigger_PlanksAlreadyFound_Condition()
 {
@@ -517,19 +517,19 @@ func int DIA_Rigger_PlanksAlreadyFound_Condition()
 
 	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInCapeGrotto) && PlanksFoundInGrotto
 	{
-		return FALSE;	
+		return FALSE;
 	};
 
 	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInBarn) && PlanksFoundInBarn
 	{
-		return FALSE;	
+		return FALSE;
 	};
 
 	return TRUE;
 };
 
 func void DIA_Rigger_PlanksAlreadyFound_Info()
-{	
+{
 	AI_Output(other, self, "DIA_RIGGER_PLANKS_ALREADY_FOUND_00_15"); //Я нашел, где взять доски.
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_ALREADY_FOUND_01_05"); //Да? Я уж подумал, что ты сбежал!
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_ALREADY_FOUND_02_05"); //Ладно, покажи, где они. И потащим к мосту.
@@ -558,11 +558,11 @@ func void ZS_DeliverPlanks()
 	AI_Teleport(Baron, "BRIDGE_BARON_PLANKS_DELIVERED");
 	AI_TurnToNpc(Baron, hero);
 	AI_Teleport(hero, "BRIDGE_REPAIR_HERO");
-	if PlanksFoundInBarn 
+	if PlanksFoundInBarn
 	{
 		Wld_SendTrigger("BARN_PLANKS");
 	};
-	
+
 	PlanksDelivered = TRUE;
 };
 
@@ -606,7 +606,7 @@ instance DIA_Rigger_PlanksDelivered(C_INFO)
     information  = DIA_Rigger_PlanksDelivered_Info;
     permanent    = FALSE;
     important    = TRUE;
-};                       
+};
 
 func int DIA_Rigger_PlanksDelivered_Condition()
 {
@@ -614,9 +614,9 @@ func int DIA_Rigger_PlanksDelivered_Condition()
 };
 
 func void DIA_Rigger_PlanksDelivered_Info()
-{   
+{
 	AI_Output(other, self, "DIA_RIGGER_PLANKS_DELIVERED_00_15"); //Что дальше? Помощь нужна?
-	AI_Output(self, other, "DIA_RIGGER_PLANKS_DELIVERED_01_05"); //Мне надо перелезть на другую сторону по скале и закрепить там веревки. Это займет время. 
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_DELIVERED_01_05"); //Мне надо перелезть на другую сторону по скале и закрепить там веревки. Это займет время.
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_DELIVERED_02_05"); //Тут вы наврятли чем-то поможете. Расслабьтесь. Полюбуйтесь пейзажем.
     self.aivar[AIV_PARTYMEMBER] = FALSE;
 	AI_StopProcessInfos(self);
@@ -673,12 +673,12 @@ func void DIA_Baron_BridgeOvercome_Info()
     AI_TurnToNpc(Rigger, Baron);
     AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_00_10"); //Не расслабляйтесь! Мы еще не на месте.
     AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_01_10"); //Еще непонятно, насколько сложным будет спуск к кораблю.
-    
+
     TRIA_Next(Rigger);
     //AI_TurnToNpc(other, Rigger);
     AI_Output(other, self, "DIA_BARON_BRIDGE_OVERCOME_02_15"); //Надеюсь, у нас еще достаточно веревки.
     AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_03_05"); //Часть веревки и правда ушла на мост. Но у меня еще достаточно.
-    
+
     TRIA_Next(Baron);
     AI_TurnToNpc(other, Baron);
     AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_04_10"); //Лучше бы ее не расходовать каждые сто метров.
@@ -696,4 +696,131 @@ func void DIA_Baron_BridgeOvercome_Info()
 
     TRIA_Finish();
     AI_StopProcessInfos(self);
+};
+
+// ------------------ Debug -------------------
+
+func void MIS_Debug_Clear_DestroyedBridge()
+{
+    MIS_Debug_SetKnowsInfo(DIA_Baron_ReachDestroyedBridge, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_ReachDestroyedBridge, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksIdeasWhere, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksObserveBarn, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksOnCape, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksInCapeGrotto, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksFoundInGrotto, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksInBarn, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksFoundInBarn, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_SearchPlanksTooFar, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksAlreadyFound, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_PlanksFoundButNotDelivered, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksDelivered, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_BridgeOvercome, FALSE);
+
+    PlanksFoundInGrotto = FALSE;
+    PlanksFoundInBarn = FALSE;
+    PlanksDelivered = FALSE;
+    BridgeSeen = FALSE;
+    BridgeRepaired = FALSE;
+    RopeBridgeObserved = FALSE;
+    DestroyedBridge_IdeasProposed = 0;
+    Rigger_SearchPlanksTooFarComment = FALSE;
+};
+
+func void MIS_Debug_Finish_BridgeReached()
+{
+    MIS_Debug_Finish_Arrival();
+
+    BridgeSeen = TRUE;
+    DestroyedBridge_IdeasProposed = 3;
+    MIS_Debug_SetKnowsInfo(DIA_Baron_ReachDestroyedBridge, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_ReachDestroyedBridge, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksIdeasWhere, TRUE);
+};
+
+func void MIS_Debug_Finish_DestroyedBridge_Barn()
+{
+    MIS_Debug_Finish_BridgeReached();
+
+    PlanksFoundInBarn = TRUE;
+    PlanksFoundInGrotto = FALSE;
+    PlanksDelivered = TRUE;
+
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksOnCape, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksInCapeGrotto, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksFoundInGrotto, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksObserveBarn, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksInBarn, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksFoundInBarn, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksDelivered, TRUE);
+};
+
+func void MIS_Debug_Finish_DestroyedBridge_Grotto()
+{
+    MIS_Debug_Finish_BridgeReached();
+
+    PlanksFoundInGrotto = TRUE;
+    PlanksFoundInBarn = FALSE;
+    PlanksDelivered = TRUE;
+
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksObserveBarn, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksInBarn, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksFoundInBarn, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksOnCape, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksInCapeGrotto, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksFoundInGrotto, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksDelivered, TRUE);
+};
+
+func void MIS_Debug_Finish_DestroyedBridge()
+{
+    if (MIS_DebugOutcome_DestroyedBridge == MIS_DBG_OUTCOME_GROTTO)
+    {
+        MIS_Debug_Finish_DestroyedBridge_Grotto();
+    }
+    else
+    {
+        MIS_Debug_Finish_DestroyedBridge_Barn();
+    };
+};
+
+func void MIS_Debug_Finish_BridgeOvercome()
+{
+    MIS_Debug_Finish_Hunt();
+
+    MIS_Debug_SetKnowsInfo(DIA_Baron_HuntFinallyMeat, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_BridgeOvercome, TRUE);
+};
+
+func void MIS_Debug_Enter_DestroyedBridge()
+{
+    MIS_Debug_PrepareActors();
+    Baron.aivar[AIV_PARTYMEMBER] = TRUE;
+    Rigger.aivar[AIV_PARTYMEMBER] = TRUE;
+    Npc_ExchangeRoutine(Baron, "to_bridge");
+    Npc_ExchangeRoutine(Rigger, "to_bridge");
+    AI_Teleport(hero, "BRIDGE_OBSERVE_BARON");
+    AI_Teleport(Baron, "BRIDGE_OBSERVE_BARON");
+    AI_Teleport(Rigger, "BRIDGE_OBSERVE_RIGGER");
+};
+
+func void MIS_Debug_Enter_Planks()
+{
+    MIS_Debug_PrepareActors();
+    MIS_Debug_Finish_BridgeReached();
+    Npc_ExchangeRoutine(Baron, "wait_bridge_repair");
+    Npc_ExchangeRoutine(Rigger, "follow_seek_planks_SEEK_PLANKS_OBSERVE_BARN");
+    AI_Teleport(hero, "SEEK_PLANKS_OBSERVE_BARN");
+    AI_Teleport(Baron, "BRIDGE_WAIT_BARON");
+    AI_Teleport(Rigger, "SEEK_PLANKS_OBSERVE_BARN");
+};
+
+func void MIS_Debug_Enter_BridgeDone()
+{
+    MIS_Debug_PrepareActors();
+    Npc_ExchangeRoutine(Baron, "planks_delivered");
+    Npc_ExchangeRoutine(Rigger, "repair_bridge");
+    AI_Teleport(hero, "BRIDGE_REPAIR_HERO");
+    AI_Teleport(Baron, "BRIDGE_BARON_PLANKS_DELIVERED");
+    AI_Teleport(Rigger, "BRIDGE_REPAIR_RIGGER");
 };

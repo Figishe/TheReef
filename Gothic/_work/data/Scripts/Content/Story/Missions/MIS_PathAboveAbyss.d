@@ -1,4 +1,3 @@
-var int RiggerFoolBaronAnswered;
 var int PathAboveAbyssRiggerDown;
 var int PathAboveAbyssHeroDown;
 
@@ -94,63 +93,6 @@ func void DIA_Baron_RoadRockslideIdeasClimb()
 	DIA_Baron_RoadRockslideIdeasFinish();
 };
 
-instance DIA_Rigger_FoolBaron (C_INFO)
-{
-	npc			= NPC_Rigger;
-	nr			= 1;
-	condition	= DIA_Rigger_FoolBaron_Condition;
-	information	= DIA_Rigger_FoolBaron_Info;
-	permanent	= 0;
-	important	= 1;
-};
-
-func int DIA_Rigger_FoolBaron_Condition()
-{
-	if (!Npc_KnowsInfo(hero, DIA_Baron_RoadRockslideObserve))
-	{
-		return FALSE;
-	};
-
-	if (Npc_GetDistToNpc(Rigger, Baron) < Dist_RiggerFarEnoughFromBaronForPrivate)
-	{
-		return FALSE;
-	};
-
-	return TRUE;
-};
-
-func void DIA_Rigger_FoolBaron_Info()
-{
-	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_00_05"); //Слушай, приятель, мне все меньше нравится, как Барон ведет это дело.
-	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_01_05"); //Он знает больше, чем говорит. А мы лезем первыми, пока он там сзади со своим арбалетом наготове.
-	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_02_05"); //Мы и вдвоем доберемся до корабля и заберем все! Зачем он нам?
-	AI_Output(hero, Rigger, "DIA_RIGGER_FOOL_BARON_03_15"); //Если ты не понял, он обещал мне свободу. Я не хотел бы остаток жизни провести в шахте, если план сорвется.
-	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_04_05"); //Свободу? Так ты уже не под стражей! Бери свою долю да и все!
-	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_05_05"); //Зачем тебе пустые обещания? Думаешь, ему есть до тебя дело? Думаешь, тебя не отправят на рудники, когда ты перестанешь быть нужен?
-
-	Info_ClearChoices(DIA_Rigger_FoolBaron);
-	Info_AddChoice(DIA_Rigger_FoolBaron, "(СОГЛАСИЕ) Может, ты и прав.", DIA_Rigger_FoolBaronAgree);
-	Info_AddChoice(DIA_Rigger_FoolBaron, "(НЕЙТРАЛИТЕТ) Я предпочту синицу в руках.", DIA_Rigger_FoolBaronDecline);
-};
-
-func void DIA_Rigger_FoolBaronAgree()
-{
-	Info_ClearChoices(DIA_Rigger_FoolBaron);
-	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_AGREE_01_05"); //Я рад, что мы понимаем друг друга.
-	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_AGREE_02_05"); //Не будем делать резких движений. Кто знает? Может, никакого корабля и вовсе нет?
-	AI_StopProcessInfos(Rigger);
-};
-
-func void DIA_Rigger_FoolBaronDecline()
-{
-	Info_ClearChoices(DIA_Rigger_FoolBaron);
-	AI_Output(hero, Rigger, "DIA_RIGGER_FOOL_BARON_DECLINE_00_15"); //Я предпочту синицу в руках.
-	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_DECLINE_01_05"); //Ладно, я понял твою позицию. Но ты поразмысли над моими словами.
-	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_DECLINE_02_05"); //Ведь твоя синица - это лишь слово барона.
-	RiggerFoolBaronAnswered = TRUE;
-	AI_StopProcessInfos(Rigger);
-};
-
 instance DIA_Rigger_SlopeApproach (C_INFO)
 {
 	npc			= NPC_Rigger;
@@ -193,7 +135,7 @@ func void TRIGGER_SLOPE_RIGGER()
 	PathAboveAbyssRiggerDown = TRUE;
 
 	Npc_ClearAIQueue(Rigger);
-	
+
 	if (PathAboveAbyssHeroDown) {
 		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_RIGGER_SECOND_00_05"); //Берегись камней!
 	} else {
@@ -224,4 +166,60 @@ func void TRIGGER_SLOPE_HERO()
 	};
 
 	Npc_ExchangeRoutine(Rigger, "slope_below");
+};
+
+// Story debug hooks
+func void MIS_Debug_Clear_PathAboveAbyss()
+{
+    MIS_Debug_SetKnowsInfo(DIA_Baron_RoadRockslideObserve, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_SlopeApproach, FALSE);
+
+    PathAboveAbyssRiggerDown = FALSE;
+    PathAboveAbyssHeroDown = FALSE;
+};
+
+func void MIS_Debug_Finish_RoadRockslide()
+{
+    MIS_Debug_Finish_BridgeOvercome();
+
+    MIS_Debug_SetKnowsInfo(DIA_Baron_RoadRockslideObserve, TRUE);
+};
+
+func void MIS_Debug_Finish_Slope()
+{
+    MIS_Debug_Finish_RoadRockslide();
+
+    PathAboveAbyssRiggerDown = TRUE;
+    PathAboveAbyssHeroDown = TRUE;
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_SlopeApproach, TRUE);
+};
+
+func void MIS_Debug_Enter_RoadRockslide()
+{
+    MIS_Debug_PrepareActors();
+    Npc_ExchangeRoutine(Baron, "road_rockslide");
+    Npc_ExchangeRoutine(Rigger, "road_rockslide");
+    AI_Teleport(hero, "ROAD_ROCKSLIDE_BARON");
+    AI_Teleport(Baron, "ROAD_ROCKSLIDE_BARON");
+    AI_Teleport(Rigger, "ROAD_ROCKSLIDE_RIGGER");
+};
+
+func void MIS_Debug_Enter_Slope()
+{
+    MIS_Debug_PrepareActors();
+    Npc_ExchangeRoutine(Baron, "road_rockslide_headache");
+    Npc_ExchangeRoutine(Rigger, "slope_approach");
+    AI_Teleport(hero, "SLOPE_APPROACH_RIGGER");
+    AI_Teleport(Baron, "ROAD_ROCKSLIDE_BARON");
+    AI_Teleport(Rigger, "SLOPE_APPROACH_RIGGER");
+};
+
+func void MIS_Debug_Enter_SlopeDone()
+{
+    MIS_Debug_PrepareActors();
+    Npc_ExchangeRoutine(Baron, "road_rockslide_headache");
+    Npc_ExchangeRoutine(Rigger, "slope_below");
+    AI_Teleport(hero, "SLOPE_RIGGER_BELOW");
+    AI_Teleport(Baron, "ROAD_ROCKSLIDE_BARON");
+    AI_Teleport(Rigger, "SLOPE_RIGGER_BELOW");
 };

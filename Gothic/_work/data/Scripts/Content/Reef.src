@@ -20,6 +20,7 @@ THEREEF\Waypoints.D
 
 STORY\STORY_GLOBALS.D
 STORY\NPC_Globals.D
+THEREEF\StoryDebugRuntime.D
 STORY\LOG_CONSTANTS.D
 STORY\B\B_CheckDeadMissionNPCs.D
 
