@@ -10,8 +10,10 @@ func void INIT_GLOBAL()
         LeGo_FrameFunctions |
         LeGo_Render |
         LeGo_Gamestate |
-        LeGo_Trialoge
+        LeGo_Trialoge |
+		LeGo_ConsoleCommands
     );
+	CC_Register(CC_GotoMission, "goto mission", "Apply TheReef story debug stage");
 
     LogOnscreenEnabled = TRUE;  // Disable on release
     FreezeWorldTime();

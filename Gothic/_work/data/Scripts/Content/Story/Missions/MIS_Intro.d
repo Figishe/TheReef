@@ -8,7 +8,7 @@ instance DIA_Baron_Criminal (C_INFO)
 	information	= DIA_Baron_Criminal_Info;
 	permanent	= 0;
 	important 	= 1;
-};                       
+};
 
 func int DIA_Baron_Criminal_Condition()
 {
@@ -16,12 +16,12 @@ func int DIA_Baron_Criminal_Condition()
 };
 
 func void DIA_Baron_Criminal_Info()
-{	
+{
 
-    VAR C_NPC Guard;		
-    VAR C_NPC SayToGuard;	
-    VAR C_NPC SayToBaron;		
-    VAR C_NPC Criminal;		
+    VAR C_NPC Guard;
+    VAR C_NPC SayToGuard;
+    VAR C_NPC SayToBaron;
+    VAR C_NPC Criminal;
 
     Guard = Hlp_GetNpc(NPC_Guard);
     SayToGuard = Hlp_GetNpc(PC_Hero);
@@ -62,30 +62,30 @@ func void DIA_Baron_Criminal_Info()
     // guard leaves
     AI_SetWalkmode(Guard,	NPC_RUN);
     AI_GotoWP(Guard, "WP_GUARD_ROOM_01");
-    Npc_ExchangeRoutine		(Guard, "leave"); 
+    Npc_ExchangeRoutine		(Guard, "leave");
     AI_ContinueRoutine  (Guard);
 
     AI_TurnToNpc(Baron, Criminal);
-    
+
     Info_ClearChoices	(DIA_Baron_Criminal);
     Info_AddChoice		(DIA_Baron_Criminal,"Дайте мне все объяснить! Я не преступник!",DIA_Baron_Intro);
 };
 
 
 func void DIA_Baron_Intro()
-{	
+{
     AI_Output(other, self, "DIA_BARON_CRIMINAL_08_15"); //Дайте мне все объяснить! Я не преступник!
     AI_Output(self, other, "DIA_BARON_CRIMINAL_09_10"); //Мне плевать, что ты там натворил. Это не имеет значения.
 
     AI_Output(self, other, "DIA_BARON_MISSION_INTRO_00_10"); //Как мне сообщил твой "приятель", ты - опытный боцман. И можешь провести лодку даже в шторм.
     AI_Output(other, self, "DIA_BARON_MISSION_INTRO_01_15"); //Пожалуй, так и есть. Правда, в кандалах тяжеловато управлять судном.
     AI_Output(self, other, "DIA_BARON_MISSION_INTRO_02_10"); //В твоем положении я бы не разбрасывался шутками. Впрочем, я могу облегчить твою участь.
-    AI_Output(self, other, "DIA_BARON_MISSION_INTRO_03_10"); //Так уж вышло, что мне нужна помощь опытных моряков. А кандидатов тут не так много. 
+    AI_Output(self, other, "DIA_BARON_MISSION_INTRO_03_10"); //Так уж вышло, что мне нужна помощь опытных моряков. А кандидатов тут не так много.
     AI_Output(self, other, "DIA_BARON_MISSION_INTRO_04_10"); //У меня к тебе предложение. Ты помогаешь мне провести лодку через рифы, а я - освобождаю тебя от обвинений.
     AI_Output(self, other, "DIA_BARON_MISSION_INTRO_05_10"); //Надеюсь, тебя устраивают такие условия?
-    
+
 	Info_ClearChoices	(DIA_Baron_Criminal);
-	
+
 	Info_AddChoice		(DIA_Baron_Criminal,"(СОГЛАСИЕ) Не спешу оказаться на рудниках.",DIA_Baron_Intro_Accepted);
     Info_AddChoice		(DIA_Baron_Criminal,"(ОТКАЗ) Я предпочту отправиться на рудники.",DIA_Baron_Intro_Declined);
     Info_AddChoice		(DIA_Baron_Criminal,"Но зачем идти на лодке в шторм?",DIA_Baron_Intro_Storm);
@@ -107,7 +107,7 @@ func void DIA_Baron_Intro_Hunt()
 };
 
 func void DIA_Baron_Intro_Storm()
-{   
+{
     AI_Output(other, self, "DIA_BARON_MISSION_INTRO_STORM_00_15"); //Но зачем идти на лодке в шторм? Я всякое видал, но если есть возможность обождать на суше...
     AI_Output(self, other, "DIA_BARON_MISSION_INTRO_STORM_01_10"); //Возможности нет. Мы отправляемся прямо сейчас. Я объясню все детали на месте.
 };
@@ -137,7 +137,7 @@ func void DIA_Baron_Intro_Accepted()
     AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_01_10"); //Я могу считать это согласием?
     AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_02_15"); //Да, я согласен.
     AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_03_10"); //Вот, я отметил на карте нашу цель. Продумай маршрут.
-    
+
     CreateInvItem (other, Fakescroll);
     AI_UseItemToState (other, Fakescroll, 1);
     AI_Wait (other, 1);
@@ -146,8 +146,8 @@ func void DIA_Baron_Intro_Accepted()
     AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_04_15"); //Это будет непросто. Но я в жизни рисковал и сильнее.
     AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_05_10"); //Тогда готовься, отчаливаем сейчас. Следуй за мной!
     AI_StopProcessInfos(self);
-    
-    Npc_ExchangeRoutine(self, "departure"); 
+
+    Npc_ExchangeRoutine(self, "departure");
     Wld_SendTrigger("DOOR_GUARD_MOVER"); // force lock the door behind
     AI_Teleport(Guard, "WP_GUARD_ROOM_02");
 
@@ -162,7 +162,7 @@ instance DIA_Rigger_Hello (C_INFO)
 	permanent	= 0;
 	important 	= 1;
     description = "Канат! Так и знал, что это был ты.";
-};                       
+};
 
 func int DIA_Rigger_Hello_Condition()
 {
@@ -173,7 +173,7 @@ func void DIA_Rigger_Hello_Info()
 {
     var int distToBaron;
     var string debugMsg;
-    distToBaron = Npc_GetDistToNpc(self, Baron);    
+    distToBaron = Npc_GetDistToNpc(self, Baron);
 
     debugMsg = ConcatStrings("Distance to Baron: ", IntToString(distToBaron));
     PrintDebug(debugMsg);
@@ -192,7 +192,7 @@ func void DIA_Rigger_Hello_Info()
     {
         if (distToBaron > 1000)
         {
-            Npc_ExchangeRoutine(Baron, "departure_stay"); 
+            Npc_ExchangeRoutine(Baron, "departure_stay");
             AI_WaitTillEnd(hero, Baron);
             PrintDebug("Baron is too far away, force teleport!");
             // PrintScreen ("Baron is too far away, force teleport!", -1, -1, "font_old_10_white.tga", 10);
@@ -211,8 +211,41 @@ func void DIA_Rigger_Hello_Info()
         AI_TurnToNpc(Baron, hero);
         AI_Output(Baron, hero, "DIA_BARON_RIGGER_HELLO_04_10"); //Хватит болтать! Спускайте лодку! За дело!
         AI_Wait(hero, 5);
-        
+
         AI_StopProcessInfos(self);
-        AI_Teleport(hero,"TO_REEFCOAST"); 
+        AI_Teleport(hero,"TO_REEFCOAST");
     };
+};
+
+// ------------------ Debug -------------------
+
+func void MIS_Debug_Clear_Intro()
+{
+    MIS_Debug_SetKnowsInfo(DIA_Baron_Criminal, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_Hello, FALSE);
+
+    ArrivedToReefCoast = FALSE;
+};
+
+func void MIS_Debug_Finish_Intro()
+{
+    ArrivedToReefCoast = TRUE;
+    MIS_Debug_SetKnowsInfo(DIA_Baron_Criminal, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_Hello, TRUE);
+};
+
+func void MIS_Debug_Enter_Start()
+{
+    MIS_Debug_PrepareActors();
+    AI_Teleport(hero, "BALCONY_HERO");
+    AI_Teleport(Baron, "WP_BALCONY_04");
+    AI_Teleport(Rigger, "BAY_RIGGER");
+};
+
+func void MIS_Debug_Enter_Intro()
+{
+    MIS_Debug_PrepareActors();
+    AI_Teleport(hero, "BALCONY_HERO");
+    AI_Teleport(Baron, "WP_BALCONY_04");
+    AI_Teleport(Rigger, "BAY_RIGGER");
 };

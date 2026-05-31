@@ -14,10 +14,13 @@ AI\AI_INTERN\B_FUNCTIONS.D
 AI\AI_INTERN\PRINTATTITUDES.D
 AI\AI_INTERN\BALANCING.D
 
-THEREEF\*.D
+THEREEF\LogOnscreen.D
+THEREEF\offsets_G1.D
+THEREEF\Waypoints.D
 
 STORY\STORY_GLOBALS.D
 STORY\NPC_Globals.D
+THEREEF\StoryDebugRuntime.D
 STORY\LOG_CONSTANTS.D
 STORY\B\B_CheckDeadMissionNPCs.D
 
@@ -162,9 +165,16 @@ AI\ORC\TESTORCSLAVE.D
 
 STORY\WorldTime.D
 STORY\NPC\*.D
+
+STORY\Missions\MIS_Intro.D
+STORY\Missions\MIS_Arrival.D
+STORY\Missions\MIS_RiggersGreed.D
+STORY\Missions\MIS_DestroyedBridge.D
+STORY\Missions\MIS_Hunt.D
+STORY\Missions\MIS_PathAboveAbyss.D
 STORY\Missions\*.D
 STORY\Dialogues\*.D
-
+THEREEF\StoryDebug.D
 STORY\STARTUP.D
 
 _INTERN\G_FUNCTIONS.SRC
