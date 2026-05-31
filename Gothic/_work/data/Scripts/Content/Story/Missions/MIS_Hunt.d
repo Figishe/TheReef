@@ -426,10 +426,10 @@ func void MIS_Debug_Enter_Hunt()
 {
     MIS_Debug_PrepareActors();
     Baron.aivar[AIV_PARTYMEMBER] = TRUE;
-    Npc_ExchangeRoutine(Baron, "hunt");
+    Npc_ExchangeRoutine(Baron, "planks_delivered");
     Npc_ExchangeRoutine(Rigger, "repair_bridge");
-    AI_Teleport(hero, "HUNT_MOLERAT_HOLE");
-    AI_Teleport(Baron, "HUNT_MOLERAT_HOLE");
+    AI_Teleport(hero, "BRIDGE_BARON_PLANKS_DELIVERED");
+    AI_Teleport(Baron, "BRIDGE_BARON_PLANKS_DELIVERED");
     AI_Teleport(Rigger, "BRIDGE_REPAIR_RIGGER");
 };
 
