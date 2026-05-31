@@ -422,9 +422,42 @@ func void MIS_Debug_Finish_BridgeOvercome()
     MIS_Debug_SetKnowsInfo(DIA_Baron_BridgeOvercome, TRUE);
 };
 
+func void MIS_Debug_Enter_Hunt_Shadowbeast()
+{
+    BridgeRepaired = FALSE;
+    RopeBridgeObserved = FALSE;
+    Hunt_Butcher_Active = FALSE;
+    Hunt_Butcher_Done = FALSE;
+    shadowbeastKilledNearBaron = FALSE;
+
+    MIS_Debug_SetKnowsInfo(DIA_Baron_GoHunt, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_HuntShadowbeastDead, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_MoleratHoleOutside, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_MoleratsDead, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Hunt_Butcher_Molerat, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Shadowbeast_HuntButcherShadowbeast, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_HuntFinallyMeat, FALSE);
+
+    Wld_InsertNpc(Shadowbeast_Hunt, "HUNT_MOLERAT_HOLE");
+
+    Baron.aivar[AIV_PARTYMEMBER] = TRUE;
+    Npc_ExchangeRoutine(Baron, "hunt");
+    Npc_ExchangeRoutine(Rigger, "repair_bridge");
+    AI_Teleport(hero, "HUNT_MOLERAT_HOLE");
+    AI_Teleport(Baron, "HUNT_MOLERAT_HOLE");
+    AI_Teleport(Rigger, "BRIDGE_REPAIR_RIGGER");
+};
+
 func void MIS_Debug_Enter_Hunt()
 {
     MIS_Debug_PrepareActors();
+
+    if (MIS_DebugOutcome_Hunt == MIS_DBG_OUTCOME_SHADOWBEAST)
+    {
+        MIS_Debug_Enter_Hunt_Shadowbeast();
+        return;
+    };
+
     Baron.aivar[AIV_PARTYMEMBER] = TRUE;
     Npc_ExchangeRoutine(Baron, "planks_delivered");
     Npc_ExchangeRoutine(Rigger, "repair_bridge");
