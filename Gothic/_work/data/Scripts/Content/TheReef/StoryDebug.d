@@ -283,7 +283,7 @@ func int MIS_Debug_ApplyOptional(var string name)
     return FALSE;
 };
 
-func string CC_Story(var string param)
+func string CC_GotoMission(var string param)
 {
     var string command;
     var string arg;
