@@ -128,6 +128,7 @@ instance DIA_Baron_MoleratHoleOutside (C_INFO)
 
 func int DIA_Baron_MoleratHoleOutside_Condition()
 {
+	if !Npc_KnowsInfo(hero, DIA_Baron_GoHunt) { return FALSE; };
 	if Npc_KnowsInfo(hero, DIA_Baron_HuntShadowbeastDead) { return FALSE; };
 	return (Npc_GetDistToWP(hero, "HUNT_MOLERAT_HOLE") < Dist_WaypointMid);
 };
