@@ -165,6 +165,13 @@ AI\ORC\TESTORCSLAVE.D
 
 STORY\WorldTime.D
 STORY\NPC\*.D
+
+STORY\Missions\MIS_Intro.D
+STORY\Missions\MIS_Arrival.D
+STORY\Missions\MIS_RiggersGreed.D
+STORY\Missions\MIS_DestroyedBridge.D
+STORY\Missions\MIS_Hunt.D
+STORY\Missions\MIS_PathAboveAbyss.D
 STORY\Missions\*.D
 STORY\Dialogues\*.D
 THEREEF\StoryDebug.D

@@ -784,14 +784,6 @@ func void MIS_Debug_Finish_DestroyedBridge()
     };
 };
 
-func void MIS_Debug_Finish_BridgeOvercome()
-{
-    MIS_Debug_Finish_Hunt();
-
-    MIS_Debug_SetKnowsInfo(DIA_Baron_HuntFinallyMeat, TRUE);
-    MIS_Debug_SetKnowsInfo(DIA_Baron_BridgeOvercome, TRUE);
-};
-
 func void MIS_Debug_Enter_DestroyedBridge()
 {
     MIS_Debug_PrepareActors();

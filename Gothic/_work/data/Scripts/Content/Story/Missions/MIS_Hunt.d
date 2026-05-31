@@ -413,6 +413,14 @@ func void MIS_Debug_Finish_Hunt()
     };
 };
 
+func void MIS_Debug_Finish_BridgeOvercome()
+{
+    MIS_Debug_Finish_Hunt();
+
+    MIS_Debug_SetKnowsInfo(DIA_Baron_HuntFinallyMeat, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_BridgeOvercome, TRUE);
+};
+
 func void MIS_Debug_Enter_Hunt()
 {
     MIS_Debug_PrepareActors();
