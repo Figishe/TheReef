@@ -1,15 +1,3 @@
-CLASS MIS_StoryDebugStage
-{
-    VAR STRING id;
-    VAR FUNC clear;          // remove facts for canonical reset
-    VAR FUNC finish;         // set only story completion facts
-    VAR FUNC enter;          // set scene/routines to continue from here
-};
-
-
-func void MIS_Debug_NoOp()
-{
-};
 
 func void MIS_Debug_ResetStory()
 {
@@ -342,68 +330,4 @@ func string CC_Story(var string param)
     };
 
     return ConcatStrings("Unknown story stage: ", command);
-};
-
-instance MIS_STAGE_START(MIS_StoryDebugStage)
-{
-    id = "START";
-    clear = MIS_Debug_ResetStory;
-    finish = MIS_Debug_NoOp;
-    enter = MIS_Debug_Enter_Start;
-};
-
-instance MIS_STAGE_INTRO(MIS_StoryDebugStage)
-{
-    id = "INTRO";
-    clear = MIS_Debug_Clear_Intro;
-    finish = MIS_Debug_Finish_Intro;
-    enter = MIS_Debug_Enter_Intro;
-};
-
-instance MIS_STAGE_ARRIVAL(MIS_StoryDebugStage)
-{
-    id = "ARRIVAL";
-    clear = MIS_Debug_Clear_Arrival;
-    finish = MIS_Debug_Finish_Arrival;
-    enter = MIS_Debug_Enter_Arrival;
-};
-
-instance MIS_STAGE_BRIDGE(MIS_StoryDebugStage)
-{
-    id = "BRIDGE";
-    clear = MIS_Debug_Clear_DestroyedBridge;
-    finish = MIS_Debug_Finish_BridgeReached;
-    enter = MIS_Debug_Enter_DestroyedBridge;
-};
-
-instance MIS_STAGE_PLANKS(MIS_StoryDebugStage)
-{
-    id = "PLANKS";
-    clear = MIS_Debug_Clear_DestroyedBridge;
-    finish = MIS_Debug_Finish_DestroyedBridge;
-    enter = MIS_Debug_Enter_Planks;
-};
-
-instance MIS_STAGE_HUNT(MIS_StoryDebugStage)
-{
-    id = "HUNT";
-    clear = MIS_Debug_Clear_Hunt;
-    finish = MIS_Debug_Finish_Hunt;
-    enter = MIS_Debug_Enter_Hunt;
-};
-
-instance MIS_STAGE_ROAD(MIS_StoryDebugStage)
-{
-    id = "ROAD";
-    clear = MIS_Debug_Clear_PathAboveAbyss;
-    finish = MIS_Debug_Finish_RoadRockslide;
-    enter = MIS_Debug_Enter_RoadRockslide;
-};
-
-instance MIS_STAGE_SLOPE(MIS_StoryDebugStage)
-{
-    id = "SLOPE";
-    clear = MIS_Debug_Clear_PathAboveAbyss;
-    finish = MIS_Debug_Finish_Slope;
-    enter = MIS_Debug_Enter_Slope;
 };
