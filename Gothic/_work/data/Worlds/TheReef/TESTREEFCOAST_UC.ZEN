@@ -152,7 +152,7 @@ END
 			flags=raw:07
 			filterFlags=raw:13
 			respondToVobName=string:
-			numCanBeActivated=int:1
+			numCanBeActivated=int:-1
 			retriggerWaitSec=float:0
 			damageThreshold=float:0
 			fireDelaySec=float:0
@@ -448,7 +448,7 @@ END
 			flags=raw:07
 			filterFlags=raw:13
 			respondToVobName=string:
-			numCanBeActivated=int:1
+			numCanBeActivated=int:-1
 			retriggerWaitSec=float:0
 			damageThreshold=float:0
 			fireDelaySec=float:0
@@ -517,7 +517,7 @@ END
 			flags=raw:07
 			filterFlags=raw:13
 			respondToVobName=string:
-			numCanBeActivated=int:1
+			numCanBeActivated=int:-1
 			retriggerWaitSec=float:0
 			damageThreshold=float:0
 			fireDelaySec=float:0

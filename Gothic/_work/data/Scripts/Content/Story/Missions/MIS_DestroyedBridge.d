@@ -1,5 +1,6 @@
 var int PlanksFoundInGrotto;
 var int PlanksFoundInBarn;
+var int GrottoPlanksAmbushSpawned;
 var int PlanksDelivered;
 var int BridgeSeen;
 var int BridgeRepaired;
@@ -275,18 +276,28 @@ func void DIA_Rigger_GoSeekPlanksInCapeGrotto_Info()
 
 func void TRIGGER_GROTTO_PLANKS_FOUND()
 {
+	if (PlanksFoundInGrotto)
+	{
+		return;
+	};
+
 	PlanksFoundInGrotto = TRUE;
+
 	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksOnCape) {
 		AI_Output(hero, self, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_00_15"); //А тут и правда логово пирата! И есть доски.
 	} else {
 		AI_Output(hero, self, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_01_15"); //Тут есть доски. Интересно, чье это логово?	
 	};
 
-	Wld_InsertNpc(GreenGobboSword, "CAPE_GROTTO_UPPER_03");
-	Wld_InsertNpc(GreenGobboClub, "CAPE_GROTTO_UPPER_03");
-	Wld_InsertNpc(GreenGobboSword, "CAPE_GROTTO_UPPER_03");
-	Wld_InsertNpc(GreenGobboClub, "CAPE_GROTTO_UPPER_03");
-	Wld_InsertNpc(GreenGobboSword, "CAPE_GROTTO_UPPER_03");
+	if (!GrottoPlanksAmbushSpawned)
+	{
+		GrottoPlanksAmbushSpawned = TRUE;
+		Wld_InsertNpc(GreenGobboSword, "CAPE_GROTTO_UPPER_03");
+		Wld_InsertNpc(GreenGobboClub, "CAPE_GROTTO_UPPER_03");
+		Wld_InsertNpc(GreenGobboSword, "CAPE_GROTTO_UPPER_03");
+		Wld_InsertNpc(GreenGobboClub, "CAPE_GROTTO_UPPER_03");
+		Wld_InsertNpc(GreenGobboSword, "CAPE_GROTTO_UPPER_03");
+	};
 };
 
 instance DIA_Rigger_PlanksFoundInGrotto(C_INFO)
@@ -356,6 +367,11 @@ func void DIA_Rigger_GoSeekPlanksInBarn_Info()
 
 func void TRIGGER_BARN_PLANKS_FOUND()
 {
+	if (PlanksFoundInBarn)
+	{
+		return;
+	};
+
 	PlanksFoundInBarn = TRUE;
 	AI_Output(hero, NULL, "DIA_HERO_BARN_PLANKS_FOUND_00_15"); //Бочки и ящики. На доски сгодится.
 };

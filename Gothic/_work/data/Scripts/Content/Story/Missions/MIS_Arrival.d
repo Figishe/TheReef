@@ -117,6 +117,8 @@ func void DIA_Rigger_ArrivalRigger_Info()
 };
 
 var int Arrival_FirewaransObserved;
+var int Arrival_DeadFishObserved;
+var int Arrival_DeadSharkObserved;
 
 func void TRIGGER_FIREWARAN_OBSERVE()
 {	
@@ -148,6 +150,13 @@ func void TRIGGER_FIREWARAN_OBSERVE()
 
 func void TRIGGER_DEAD_FISH()
 {
+	if (Arrival_DeadFishObserved)
+	{
+		return;
+	};
+
+	Arrival_DeadFishObserved = TRUE;
+
 	Wld_SendTrigger("CAM_DEAD_FISH");
 	AI_Wait(hero, 1);
 	AI_Output(hero, NULL, "DIA_RIGGER_ARRIVAL_DEAD_FISH_00_15"); //Дохлые рыбы...
@@ -164,6 +173,13 @@ func void TRIGGER_DEAD_FISH()
 
 func void TRIGGER_DEAD_SHARK_OBSERVE()
 {
+	if (Arrival_DeadSharkObserved)
+	{
+		return;
+	};
+
+	Arrival_DeadSharkObserved = TRUE;
+
 	Wld_SendTrigger("CAM_DEAD_SHARK");
 	AI_Output(hero, NULL, "DIA_RIGGER_ARRIVAL_DEAD_SHARK_00_15"); //Ого! Вот это гадина морская!
 

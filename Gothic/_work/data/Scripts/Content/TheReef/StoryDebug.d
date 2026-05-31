@@ -86,6 +86,8 @@ func void MIS_Debug_Clear_Intro()
 func void MIS_Debug_Clear_Arrival()
 {
     Arrival_FirewaransObserved = FALSE;
+    Arrival_DeadFishObserved = FALSE;
+    Arrival_DeadSharkObserved = FALSE;
 };
 
 func void MIS_Debug_Clear_RiggersGreed()
