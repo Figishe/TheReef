@@ -14,6 +14,7 @@ func void INIT_GLOBAL()
 		LeGo_ConsoleCommands
     );
 	CC_Register(CC_GotoMission, "goto mission", "Apply TheReef story debug stage");
+	CC_Register(CC_GotoTime, "goto time", "Apply TheReef world time (frozen)");
 
     LogOnscreenEnabled = TRUE;  // Disable on release
     FreezeWorldTime();
