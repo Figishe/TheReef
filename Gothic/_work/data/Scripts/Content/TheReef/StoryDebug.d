@@ -68,12 +68,6 @@ func int MIS_Debug_FinishBeforeStage(var string stage)
         return TRUE;
     };
 
-    if (Hlp_StrCmp(stage, "SLOPE_DONE"))
-    {
-        MIS_Debug_Finish_Slope();
-        return TRUE;
-    };
-
     return FALSE;
 };
 
@@ -117,12 +111,6 @@ func int MIS_Debug_FinishUpTo(var string stage)
     if ((Hlp_StrCmp(stage, "ROAD")) || (Hlp_StrCmp(stage, "ROAD_ROCKSLIDE")))
     {
         MIS_Debug_Finish_RoadRockslide();
-        return TRUE;
-    };
-
-    if ((Hlp_StrCmp(stage, "SLOPE")) || (Hlp_StrCmp(stage, "SLOPE_DONE")))
-    {
-        MIS_Debug_Finish_Slope();
         return TRUE;
     };
 

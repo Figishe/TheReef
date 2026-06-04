@@ -4,6 +4,16 @@
 
 var int ArrivedToReefCoast;
 
+const int MIS_INACTIVE = 0;
+const int MIS_ACTIVE = 1;
+const int MIS_COMPLETED = 2;
+const int MIS_FAILED = 3;
+
+var int MIS_Arrival_status;
+var int MIS_DestroyedBridge_status;
+var int MIS_Hunt_status;
+var int MIS_PathAboveAbyss_status;
+
 var int Dist_ReactBridgeDestroyed;
 var int Dist_ReactRoadRockslide;
 var int Dist_ReactGoSeekPlanksOnCape;

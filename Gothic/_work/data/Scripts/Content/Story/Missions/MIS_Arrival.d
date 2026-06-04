@@ -94,6 +94,7 @@ func int DIA_Rigger_ArrivalRigger_Condition()
 
 func void DIA_Rigger_ArrivalRigger_Info()
 {
+	MIS_Arrival_status = MIS_ACTIVE;
 	Npc_ExchangeRoutine(Baron, "to_bridge");
 	Npc_ExchangeRoutine(Rigger, "to_bridge");
 	Baron.aivar[AIV_PARTYMEMBER] = TRUE;
@@ -114,6 +115,54 @@ func void DIA_Rigger_ArrivalRigger_Info()
 	AI_StopProcessInfos(self);
 	AI_ContinueRoutine(Baron);
 
+};
+
+instance DIA_Rigger_ArrivalStatus (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 99;
+	condition	= DIA_Rigger_ArrivalStatus_Condition;
+	information	= DIA_Rigger_ArrivalStatus_Info;
+	permanent	= TRUE;
+	important	= FALSE;
+	description = "Ну что?";
+};
+
+func int DIA_Rigger_ArrivalStatus_Condition()
+{
+	return (MIS_Arrival_status == MIS_ACTIVE);
+};
+
+func void DIA_Rigger_ArrivalStatus_Info()
+{
+	AI_Output(hero, self, "DIA_HERO_ASK_RIGGER_STATUS_00_15"); //Ну что?
+	AI_Output(self, hero, "DIA_RIGGER_ARRIVAL_STATUS_FOLLOW_00_05"); //Идем за Бароном!
+	AI_StopProcessInfos(self);
+};
+
+instance DIA_Baron_ArrivalStatus (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 99;
+	condition	= DIA_Baron_ArrivalStatus_Condition;
+	information	= DIA_Baron_ArrivalStatus_Info;
+	permanent	= TRUE;
+	important	= FALSE;
+	description = "Каков план?";
+};
+
+func int DIA_Baron_ArrivalStatus_Condition()
+{
+	if (MIS_Arrival_status != MIS_ACTIVE) { return FALSE; };
+	if (!Npc_KnowsInfo(hero, DIA_Rigger_ArrivalRigger)) { return FALSE; };
+	return TRUE;
+};
+
+func void DIA_Baron_ArrivalStatus_Info()
+{
+	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	AI_Output(self, hero, "DIA_RIGGER_ARRIVAL_STATUS_FOLLOW_01_10"); //Идем! Нам нужно выйти на дорогу.
+	AI_StopProcessInfos(self);
 };
 
 var int Arrival_FirewaransObserved;
@@ -200,6 +249,7 @@ func void MIS_Debug_Clear_Arrival()
     MIS_Debug_SetKnowsInfo(DIA_Baron_ArrivalWreck, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_ArrivalCargo, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_ArrivalRigger, FALSE);
+    MIS_Arrival_status = MIS_INACTIVE;
 
     Arrival_FirewaransObserved = FALSE;
     Arrival_DeadFishObserved = FALSE;
@@ -215,6 +265,7 @@ func void MIS_Debug_Finish_Arrival()
     MIS_Debug_SetKnowsInfo(DIA_Baron_ArrivalWreck, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_ArrivalCargo, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_ArrivalRigger, TRUE);
+    MIS_Arrival_status = MIS_COMPLETED;
 };
 
 func void MIS_Debug_Enter_Arrival()

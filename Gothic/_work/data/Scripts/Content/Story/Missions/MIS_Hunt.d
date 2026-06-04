@@ -47,12 +47,68 @@ func void DIA_Baron_GoHunt_Info()
 	AI_Output(self, hero, "DIA_BARON_GO_HUNT_05_10"); //Следуй за мной!
 	AI_StopProcessInfos(self);
 
+	MIS_Hunt_status = MIS_ACTIVE;
+
 	Npc_ExchangeRoutine(self, "hunt");
     self.aivar[AIV_PARTYMEMBER] = TRUE;
 
 	Wld_InsertNpc(Molerat_Hunt_1, "FP_ROAM_HUNT_MOLERAT1");
 	Wld_InsertNpc(Molerat_Hunt_2, "FP_ROAM_HUNT_MOLERAT2");
 	Wld_InsertNpc(Shadowbeast_Hunt, "FOREST_13");
+};
+
+instance DIA_Baron_HuntStatus (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 99;
+	condition	= DIA_Baron_HuntStatus_Condition;
+	information	= DIA_Baron_HuntStatus_Info;
+	permanent	= TRUE;
+	important	= FALSE;
+	description = "Каков план?";
+};
+
+func int DIA_Baron_HuntStatus_Condition()
+{
+	if (MIS_Hunt_status != MIS_ACTIVE) { return FALSE; };
+	if (Hunt_Butcher_Done) { return FALSE; };
+	return TRUE;
+};
+
+func void DIA_Baron_HuntStatus_Info()
+{
+	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	if (Hunt_Butcher_Active)
+	{
+		AI_Output(self, hero, "DIA_BARON_HUNT_STATUS_BUTCH_00_10"); //Разделай тушу и тащи к мосту.
+	}
+	else
+	{
+		AI_Output(self, hero, "DIA_BARON_HUNT_STATUS_FOLLOW_00_10"); //Надо добыть зверя. Идем.
+	};
+};
+
+instance DIA_Rigger_HuntStatus (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 99;
+	condition	= DIA_Rigger_HuntStatus_Condition;
+	information	= DIA_Rigger_HuntStatus_Info;
+	permanent	= TRUE;
+	important	= FALSE;
+	description = "Ну что?";
+};
+
+func int DIA_Rigger_HuntStatus_Condition()
+{
+	if (MIS_Hunt_status != MIS_ACTIVE) { return FALSE; };
+	return TRUE;
+};
+
+func void DIA_Rigger_HuntStatus_Info()
+{
+	AI_Output(hero, self, "DIA_HERO_ASK_RIGGER_STATUS_00_15"); //Ну что?
+	AI_Output(self, hero, "DIA_BARON_HUNT_STATUS_FOLLOW_01_05"); //Идите на охоту. А я пока перелезу на ту сторону и закреплю веревки.
 };
 
 func void Hunt_SpawnButcherProxy(var C_NPC beast)
@@ -347,6 +403,8 @@ func void DIA_Baron_HuntFinallyMeat_Info()
 	B_GiveInvItems(other, self, ItFoMoleratMeatRaw, moleratMeat);
 	B_GiveInvItems(other, self, ItFoShadowbeastMeatRaw, shadowbeastMeat);
 
+	MIS_Hunt_status = MIS_COMPLETED;
+
 	AI_StopProcessInfos(self);
 };
 
@@ -354,6 +412,7 @@ func void DIA_Baron_HuntFinallyMeat_Info()
 
 func void MIS_Debug_Clear_Hunt()
 {
+    MIS_Hunt_status = MIS_INACTIVE;
     MIS_Debug_SetKnowsInfo(DIA_Baron_GoHunt, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_HuntShadowbeastDead, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_MoleratHoleOutside, FALSE);
@@ -371,6 +430,7 @@ func void MIS_Debug_Clear_Hunt()
 func void MIS_Debug_Finish_Hunt_Molerat()
 {
     MIS_Debug_Finish_DestroyedBridge();
+    MIS_Hunt_status = MIS_ACTIVE;
 
     BridgeRepaired = TRUE;
     RopeBridgeObserved = TRUE;
@@ -389,6 +449,7 @@ func void MIS_Debug_Finish_Hunt_Molerat()
 func void MIS_Debug_Finish_Hunt_Shadowbeast()
 {
     MIS_Debug_Finish_DestroyedBridge();
+    MIS_Hunt_status = MIS_ACTIVE;
 
     BridgeRepaired = TRUE;
     RopeBridgeObserved = TRUE;
@@ -421,6 +482,8 @@ func void MIS_Debug_Finish_BridgeOvercome()
     MIS_Debug_Finish_Hunt();
 
     MIS_Debug_SetKnowsInfo(DIA_Baron_HuntFinallyMeat, TRUE);
+    MIS_Hunt_status = MIS_COMPLETED;
+    MIS_PathAboveAbyss_status = MIS_ACTIVE;
     MIS_Debug_SetKnowsInfo(DIA_Baron_BridgeOvercome, TRUE);
 };
 

@@ -48,6 +48,9 @@ var int DestroyedBridge_IdeasProposed;
 
 func void DIA_Baron_ReachDestroyedBridge_Info()
 {
+    MIS_Arrival_status = MIS_COMPLETED;
+    MIS_DestroyedBridge_status = MIS_ACTIVE;
+
     Npc_ExchangeRoutine(Rigger, "observe_bridge");
 
     TRIA_Invite(Rigger);
@@ -198,6 +201,69 @@ func void DIA_Rigger_PlanksIdeasWhere_Info()
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_02_05"); //На побережье шторм вынес бревна - но это не годится. Они вымокшие насквозь.
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_03_05"); //Веревки такой вес не выдержат. Нам бы что-то сухое.
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_04_05"); //Пойдем, пройдемся. По пути подумаем.
+};
+
+instance DIA_Rigger_DestroyedBridgeStatus (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 99;
+	condition	= DIA_Rigger_DestroyedBridgeStatus_Condition;
+	information	= DIA_Rigger_DestroyedBridgeStatus_Info;
+	permanent	= TRUE;
+	important	= FALSE;
+	description = "Ну что?";
+};
+
+func int DIA_Rigger_DestroyedBridgeStatus_Condition()
+{
+	if (MIS_DestroyedBridge_status != MIS_ACTIVE) { return FALSE; };
+	if (MIS_Hunt_status == MIS_ACTIVE) { return FALSE; };
+	return TRUE;
+};
+
+func void DIA_Rigger_DestroyedBridgeStatus_Info()
+{
+	AI_Output(hero, self, "DIA_HERO_ASK_RIGGER_STATUS_00_15"); //Ну что?
+	if (PlanksDelivered)
+	{
+		AI_Output(self, hero, "DIA_RIGGER_PLANKS_DELIVERED_01_05"); //Мне надо перелезть на другую сторону по скале и закрепить там веревки. Это займет время.
+	}
+	else if (Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInCapeGrotto))
+	{
+		AI_Output(self, hero, "DIA_RIGGER_DESTROYED_BRIDGE_STATUS_BARN_00_05"); //Я в грот не полезу! Если хочешь, можешь осмотреть его сам.
+	}
+	else if (Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInBarn))
+	{
+		AI_Output(self, hero, "DIA_RIGGER_DESTROYED_BRIDGE_STATUS_GROTTO_00_05"); //Осмотри сарай, я пока умоюсь.
+	}
+	else
+	{
+		AI_Output(self, hero, "DIA_RIGGER_DESTROYED_BRIDGE_STATUS_SEARCH_00_05"); //Надо где-то найти доски. Идем.
+	};
+};
+
+instance DIA_Baron_DestroyedBridgeStatus (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 99;
+	condition	= DIA_Baron_DestroyedBridgeStatus_Condition;
+	information	= DIA_Baron_DestroyedBridgeStatus_Info;
+	permanent	= TRUE;
+	important	= FALSE;
+	description = "Каков план?";
+};
+
+func int DIA_Baron_DestroyedBridgeStatus_Condition()
+{
+	if (MIS_DestroyedBridge_status != MIS_ACTIVE) { return FALSE; };
+	if (MIS_Hunt_status == MIS_ACTIVE) { return FALSE; };
+	return TRUE;
+};
+
+func void DIA_Baron_DestroyedBridgeStatus_Info()
+{
+	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	AI_Output(self, hero, "DIA_RIGGER_DESTROYED_BRIDGE_STATUS_SEARCH_01_10"); //Вам нужно найти материалы на веревочный мост.
 };
 
 instance DIA_Rigger_GoSeekPlanksObserveBarn(C_INFO)
@@ -411,7 +477,6 @@ func void DIA_Rigger_PlanksFoundInBarn_GoDeliver()
 };
 
 var int Rigger_SearchPlanksTooFarComment;
-
 
 
 instance DIA_Rigger_SearchPlanksTooFar(C_INFO)
@@ -666,6 +731,9 @@ func int DIA_Baron_BridgeOvercome_Condition()
 
 func void DIA_Baron_BridgeOvercome_Info()
 {
+    MIS_DestroyedBridge_status = MIS_COMPLETED;
+    MIS_PathAboveAbyss_status = MIS_ACTIVE;
+
     TRIA_Invite(Rigger);
     TRIA_Start();
 
@@ -709,6 +777,7 @@ func void TRIGGER_STEP_ON_ROPE_BRIDGE()
 
 func void MIS_Debug_Clear_DestroyedBridge()
 {
+    MIS_DestroyedBridge_status = MIS_INACTIVE;
     MIS_Debug_SetKnowsInfo(DIA_Baron_ReachDestroyedBridge, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_ReachDestroyedBridge, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksIdeasWhere, FALSE);
@@ -738,6 +807,8 @@ func void MIS_Debug_Clear_DestroyedBridge()
 func void MIS_Debug_Finish_BridgeReached()
 {
     MIS_Debug_Finish_Arrival();
+    MIS_Arrival_status = MIS_COMPLETED;
+    MIS_DestroyedBridge_status = MIS_ACTIVE;
 
     BridgeSeen = TRUE;
     DestroyedBridge_IdeasProposed = 3;
@@ -753,6 +824,7 @@ func void MIS_Debug_Finish_DestroyedBridge_Barn()
     PlanksFoundInBarn = TRUE;
     PlanksFoundInGrotto = FALSE;
     PlanksDelivered = TRUE;
+	MIS_DestroyedBridge_status = MIS_COMPLETED;
 
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksOnCape, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksInCapeGrotto, FALSE);
@@ -770,6 +842,7 @@ func void MIS_Debug_Finish_DestroyedBridge_Grotto()
     PlanksFoundInGrotto = TRUE;
     PlanksFoundInBarn = FALSE;
     PlanksDelivered = TRUE;
+	MIS_DestroyedBridge_status = MIS_COMPLETED;
 
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksObserveBarn, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksInBarn, FALSE);
@@ -792,6 +865,7 @@ func void MIS_Debug_Finish_DestroyedBridge()
     };
 
 	B_TriggerBridgeRepairedByRigger();
+	MIS_DestroyedBridge_status = MIS_COMPLETED;
 };
 
 func void MIS_Debug_Enter_DestroyedBridge()

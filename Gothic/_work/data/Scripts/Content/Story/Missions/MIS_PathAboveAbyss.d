@@ -2,6 +2,62 @@ var int PathAboveAbyssRiggerDown;
 var int PathAboveAbyssHeroDown;
 
 
+instance DIA_Baron_AboveTheAbyssStatus (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 99;
+	condition	= DIA_Baron_AboveTheAbyssStatus_Condition;
+	information	= DIA_Baron_AboveTheAbyssStatus_Info;
+	permanent	= TRUE;
+	important	= FALSE;
+	description = "Каков план?";
+};
+
+func int DIA_Baron_AboveTheAbyssStatus_Condition()
+{
+	return (MIS_PathAboveAbyss_status == MIS_ACTIVE);
+};
+
+func void DIA_Baron_AboveTheAbyssStatus_Info()
+{
+	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	if (Npc_KnowsInfo(hero, DIA_Baron_RoadRockslideObserve)) {
+		AI_Output(self, hero, "DIA_RIGGER_ABOVE_THE_ABYSS_STATUS_DETOUR_00_10"); //Ищите обходной путь. Я пока отдохну тут.
+	} else {
+		AI_Output(self, hero, "DIA_BARON_ABOVE_THE_ABYSS_STATUS_ROAD_00_10"); //Идем дальше по дороге.
+	};
+	AI_StopProcessInfos(self);
+};
+
+instance DIA_Rigger_AboveTheAbyssStatus (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 99;
+	condition	= DIA_Rigger_AboveTheAbyssStatus_Condition;
+	information	= DIA_Rigger_AboveTheAbyssStatus_Info;
+	permanent	= TRUE;
+	important	= FALSE;
+	description = "Ну что?";
+};
+
+func int DIA_Rigger_AboveTheAbyssStatus_Condition()
+{
+	return (MIS_PathAboveAbyss_status == MIS_ACTIVE);
+};
+
+func void DIA_Rigger_AboveTheAbyssStatus_Info()
+{
+	AI_Output(hero, self, "DIA_HERO_ASK_RIGGER_STATUS_00_15"); //Ну что?
+	if (!Npc_KnowsInfo(hero, DIA_Baron_RoadRockslideObserve))
+	{
+		AI_Output(self, hero, "DIA_BARON_ABOVE_THE_ABYSS_STATUS_ROAD_01_05"); //Идем вверх по дороге.
+	} else if (!PathAboveAbyssRiggerDown) {
+		AI_Output(self, hero, "DIA_RIGGER_ABOVE_THE_ABYSS_STATUS_DETOUR_01_05"); //Нужно поискать обход завала. Пойдем.
+	} else {
+		AI_Output(self, hero, "DIA_RIGGER_ABOVE_THE_ABYSS_STATUS_DETOUR_02_05"); //Идем дальше. Нам нужно обогнуть эту скалу.
+	};
+	AI_StopProcessInfos(self);
+};
 
 instance DIA_Baron_RoadRockslideObserve (C_INFO)
 {
@@ -168,9 +224,11 @@ func void TRIGGER_SLOPE_HERO()
 	Npc_ExchangeRoutine(Rigger, "slope_below");
 };
 
-// Story debug hooks
+// ------------------ Debug -------------------
+
 func void MIS_Debug_Clear_PathAboveAbyss()
 {
+    MIS_PathAboveAbyss_status = MIS_INACTIVE;
     MIS_Debug_SetKnowsInfo(DIA_Baron_RoadRockslideObserve, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_SlopeApproach, FALSE);
 
@@ -181,17 +239,9 @@ func void MIS_Debug_Clear_PathAboveAbyss()
 func void MIS_Debug_Finish_RoadRockslide()
 {
     MIS_Debug_Finish_BridgeOvercome();
+    MIS_PathAboveAbyss_status = MIS_ACTIVE;
 
     MIS_Debug_SetKnowsInfo(DIA_Baron_RoadRockslideObserve, TRUE);
-};
-
-func void MIS_Debug_Finish_Slope()
-{
-    MIS_Debug_Finish_RoadRockslide();
-
-    PathAboveAbyssRiggerDown = TRUE;
-    PathAboveAbyssHeroDown = TRUE;
-    MIS_Debug_SetKnowsInfo(DIA_Rigger_SlopeApproach, TRUE);
 };
 
 func void MIS_Debug_Enter_RoadRockslide()
