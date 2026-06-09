@@ -3,11 +3,16 @@ import unittest
 from pathlib import Path
 
 from Tools.Maya.material_name_utils import (
+    choose_canonical_material_name,
     duplicate_base_name,
+    invert_material_texture_map,
+    material_name_candidates,
     material_texture_key,
     material_texture_keys,
     mesh_stem_from_material_name,
+    normalize_texture_key,
     read_3ds_material_texture_map,
+    read_pml_material_texture_data,
     read_pml_material_texture_map,
 )
 
@@ -33,6 +38,15 @@ class MaterialNameUtilsTests(unittest.TestCase):
 
     def test_texture_key_applies_legacy_water_alias_after_suffix_strip(self):
         self.assertEqual(material_texture_key("OWODWATSEA_1"), "owodwat")
+
+    def test_texture_key_strips_animation_frame(self):
+        self.assertEqual(normalize_texture_key("Fire_Complete_A12.tga"), "fire_complete")
+
+    def test_material_candidates_strip_maya_numbered_material_suffix(self):
+        self.assertEqual(
+            material_name_candidates("OWODFLGRASSMI13MATERIAL"),
+            ["OWODFLGRASSMI13MATERIAL", "OWODFLGRASSMI"],
+        )
 
     def test_duplicate_base_name_prefers_underscore_suffix(self):
         self.assertEqual(duplicate_base_name("OW_LOB_TREE_V9_1"), "OW_LOB_TREE_V9")
@@ -83,6 +97,83 @@ class MaterialNameUtilsTests(unittest.TestCase):
                 read_pml_material_texture_map(str(path)),
                 {"owodflgrassmi4": "owodflgrassmi"},
             )
+
+            material_map, display_names = read_pml_material_texture_data(str(path))
+            self.assertEqual(material_map, {"owodflgrassmi4": "owodflgrassmi"})
+            self.assertEqual(display_names, {"owodflgrassmi4": "OWODFLGRASSMI4"})
+
+    def test_canonical_name_prefers_exact_texture_name_from_pml(self):
+        material_map = {
+            "owodflgrassmi": "owodflgrassmi",
+            "owodflgrassmi4": "owodflgrassmi",
+        }
+        display_names = {
+            "owodflgrassmi": "OWODFLGRASSMI",
+            "owodflgrassmi4": "OWODFLGRASSMI4",
+        }
+
+        self.assertEqual(
+            choose_canonical_material_name(
+                "OWODFLGRASSMI13MATERIAL",
+                "OwOdFlGrassMi.TGA",
+                material_map,
+                invert_material_texture_map(material_map, display_names),
+                {"owodflgrassmi": "OwOdFlGrassMi"},
+            ),
+            ("OWODFLGRASSMI", "existing-pml-name"),
+        )
+
+    def test_canonical_name_preserves_explicit_pml_variant(self):
+        material_map = {
+            "owodflgrassmi": "owodflgrassmi",
+            "owodflgrassmi4": "owodflgrassmi",
+        }
+        display_names = {
+            "owodflgrassmi": "OWODFLGRASSMI",
+            "owodflgrassmi4": "OWODFLGRASSMI4",
+        }
+
+        self.assertEqual(
+            choose_canonical_material_name(
+                "OWODFLGRASSMI4",
+                "OwOdFlGrassMi.TGA",
+                material_map,
+                invert_material_texture_map(material_map, display_names),
+            ),
+            ("OWODFLGRASSMI4", "existing-pml-name"),
+        )
+
+    def test_canonical_name_stops_on_ambiguous_pml_variants(self):
+        material_map = {
+            "foam_fwd": "foam",
+            "foam_bwd": "foam",
+        }
+        display_names = {
+            "foam_fwd": "FOAM_FWD",
+            "foam_bwd": "FOAM_BWD",
+        }
+
+        self.assertEqual(
+            choose_canonical_material_name(
+                "foam7Material",
+                "Foam.tga",
+                material_map,
+                invert_material_texture_map(material_map, display_names),
+            ),
+            (None, "ambiguous-pml-match"),
+        )
+
+    def test_canonical_name_uses_animation_base_name(self):
+        self.assertEqual(
+            choose_canonical_material_name(
+                "Fire_Complete2Material",
+                "Fire_Complete_A0.tga",
+                {},
+                {},
+                {"fire_complete": "Fire_Complete"},
+            ),
+            ("Fire_Complete", "texture-name"),
+        )
 
     def test_mesh_stem_from_material_name_uses_duplicate_slot(self):
         self.assertEqual(mesh_stem_from_material_name("OW_LOB_TREE_V9_1"), "ow_lob_tree_v9")

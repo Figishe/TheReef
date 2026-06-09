@@ -1,83 +1,108 @@
-# Maya Material Texture Workflow
+# Maya Material Normalization Workflow
 
-This folder contains helper scripts for Maya workflow
+`normalize_scene_materials.py` is the single Maya entry point for repairing
+Gothic materials and texture nodes in the current scene.
 
-## Scripts
+It replaces the old `link_material_textures.py` and
+`merge_material_duplicates.py` scripts.
 
-- `link_material_textures.py` scans Gothic texture sources and connects matching
-  `.tga` files to Maya materials
-- `merge_material_duplicates.py` reassigns faces from obvious duplicate Maya
-  materials back to an existing base material, then deletes
-  unused nodes
+## Why This Is Needed
 
-**Scripts can be opened via Maya Script Editor.**
-
-When Script Editor executes a file, Maya runs the text as console code and does
-not provide a reliable `__file__`. Because of that, the main scripts try to
-import `material_name_utils.py`, but also include fallback copies of the small
-helper functions they need.
-
-## Texture Linking Order
-
-`link_material_textures.py` resolves a Maya material to a texture key:
-
-1. Scan `.tga` files under `Gothic/_work/DATA/TEXTURES`
-2. Scan Gothic material library `.PML` files under `Gothic/_work/Tools/data`
-3. Index `.3ds` mesh names under `Gothic/_work/DATA/MESHES`
-4. For each Maya material, build candidate material keys.
-5. Prefer a `PML` material-name-to-texture mapping when one exists.
-6. If the material looks like a mesh material slot, parse only that
-   matching `.3ds` file to find the material slot's texture filename. Example: `OW_LOB_TREE_V9_1` implies `OW_LOB_TREE_V9.3DS`
-7. Fall back to direct material-name-to-`.tga` matching.
-
-## Name Cleanup Rules
-
-Material names are normalized before lookup:
-
-- Case is ignored.
-- `pasted__` prefixes are removed.
-- Maya file-material artifacts such as `OwOdFlGrassMi_fileMaterial` and
-  `OwOdFlGrassMi_file3Material` become `OwOdFlGrassMi`.
-- Duplicate suffixes like `OW_LOB_TREE_V9_1` produce two candidates:
-  `ow_lob_tree_v9_1` first, then `ow_lob_tree_v9`.
-- Water animation/material variants are aliased to `owodwat`:
-  `owodwatstand`, `owodwatstop`, `owodwatfast`, `owodwatsea`.
-
-## Why PML And 3DS Are Both Used
-
-Spacer material libraries (`.PML`) are the cheapest and clearest source for many
-bindings, such as:
+Maya adds numeric suffixes when materials and file nodes are recreated:
 
 ```text
-OWODFLGRASSMI4 -> OWODFLGRASSMI.TGA
-MOWOBARK03 -> MOWOBARK03.TGA
-MOWOTREETOP01 -> MOWOTREETOP01.TGA
+OWODFLGRASSMIMATERIAL
+OWODFLGRASSMI13MATERIAL
+
+OwOdFlGrassMi
+OwOdFlGrassMi13
 ```
 
-However, mesh-local material slot names are not always present in `PML`. For
-example, `OW_LOB_TREE_V9.3DS` contains local material slots like:
+The resulting `.3ds` can still reference the correct TGA, but Spacer receives
+the wrong material name. It then cannot reuse the matching material-library
+settings, which can result in the default stone sound or other wrong material
+properties.
 
-```text
-OW_LOB_TREE_V9_1 -> MOWOTREETOP01.TGA
-OW_LOB_TREE_V9_2 -> MOWOBARK03.TGA
-```
+## Running The Script
 
-That slot-to-texture relationship lives inside the `.3ds` file, so the linker
-uses lazy `.3ds` parsing only for these cases.
+1. Open `normalize_scene_materials.py` in Maya Script Editor.
+2. Keep `PREVIEW_ONLY = True` and execute the script.
+3. Review the `MERGE`, `RENAME`, `RELINK`, `CLEANUP`, and `SKIPPED` lines.
+4. Change `PREVIEW_ONLY = False` and execute it again.
+5. Inspect the scene and save it manually.
 
-## Duplicate Merge Behavior
+Apply mode is wrapped in one Maya undo chunk. The script never saves the scene.
 
-`merge_material_duplicates.py` uses the same cleanup rules to find a base
-material:
+If the repository is not under `~/Projects/TheReef`, set the
+`THEREEF_MAYA_TOOLS` environment variable to the repository's `Tools/Maya`
+folder. This is only needed when Maya Script Editor executes the file without
+providing `__file__`.
 
-- `pasted__OWODFLGRASSMI` can merge into `OWODFLGRASSMI`.
-- `OwOdFlGrassMi_fileMaterial` can merge into `OwOdFlGrassMi`.
-- `OW_LOB_TREE_V9_1` can merge into `OW_LOB_TREE_V9` if that base material exists.
+## Source Of Truth
+
+The script indexes:
+
+- `.tga` files under the installed Gothic `_work/DATA/TEXTURES`
+- `.pml` material libraries under `_work/Tools/data`
+- `.3ds` files under `_work/DATA/MESHES` for legacy mesh-slot lookup
+
+Texture filename matching is case-insensitive, but the original filename case
+is retained for Maya node names and paths.
+
+Animated textures such as `Fire_Complete_A0.tga` and
+`Fire_Complete_A1.tga` are treated as one `Fire_Complete` sequence.
+
+## Canonical Material Names
+
+The diffuse TGA is the primary identity of a scene material.
+
+The canonical name is selected in this order:
+
+1. Preserve the current name when it is an exact PML material-to-texture match.
+2. Remove Maya artifacts such as `pasted__`, `_fileMaterial`, and numbered
+   endings such as `13MATERIAL`, then preserve the cleaned name if it matches
+   PML.
+3. Prefer a PML material whose name exactly matches the TGA basename.
+4. Use the only PML material mapped to the TGA when that mapping is unique.
+5. Use the TGA basename when no PML material exists.
+
+The script does not guess when several distinct PML materials use the same TGA.
+For example, scrolling variants such as `RFODSEASHOREFOAM_FWD` and
+`RFODSEASHOREFOAM_BWD` remain separate unless the current material name already
+identifies the intended variant.
+
+Intentional semantic exceptions are listed in `MATERIAL_NAME_OVERRIDES`. For
+example, `RfOdWaForests` reuses `OW_W_PORTALFORESTS.TGA` for distant tree
+trunks, but remains a regular material and must not inherit the portal material
+name.
+
+## Merge And Cleanup
+
+Materials that resolve to the same canonical name are merged:
+
+- all shading-engine assignments, including face assignments, move to one
+  material;
+- the surviving material receives the exact canonical name;
+- materials sharing the same TGA reuse one file node;
+- missing file nodes and `place2dTexture` nodes are created only when needed;
+- obsolete file and placement nodes are deleted only after they have no
+  remaining downstream connections.
+
+The script does not run Maya's global `deleteUnusedNodes` command.
+
+Referenced and namespaced materials, unsupported shaders, unresolved textures,
+ambiguous paths, and ambiguous PML mappings are reported and skipped.
 
 ## Verification
 
-Tests could be run with Maya Python:
+Run the pure name-resolution tests:
 
 ```powershell
 & 'C:\Program Files\Autodesk\Maya2026\bin\mayapy.exe' -m unittest Tools.Maya.test_material_name_utils
+```
+
+Run the temporary Maya-scene integration test:
+
+```powershell
+& 'C:\Program Files\Autodesk\Maya2026\bin\mayapy.exe' -m unittest Tools.Maya.test_normalize_scene_materials_maya
 ```
