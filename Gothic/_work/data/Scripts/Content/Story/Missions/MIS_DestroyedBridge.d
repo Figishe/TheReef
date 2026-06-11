@@ -732,7 +732,7 @@ func int DIA_Baron_BridgeOvercome_Condition()
 func void DIA_Baron_BridgeOvercome_Info()
 {
     MIS_DestroyedBridge_status = MIS_COMPLETED;
-    MIS_PathAboveAbyss_status = MIS_ACTIVE;
+    MIS_Detour_status = MIS_ACTIVE;
 
     TRIA_Invite(Rigger);
     TRIA_Start();

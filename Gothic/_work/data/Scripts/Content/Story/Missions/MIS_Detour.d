@@ -1,5 +1,5 @@
-var int PathAboveAbyssRiggerDown;
-var int PathAboveAbyssHeroDown;
+var int DetourRiggerDown;
+var int DetourHeroDown;
 
 
 instance DIA_Baron_AboveTheAbyssStatus (C_INFO)
@@ -15,7 +15,7 @@ instance DIA_Baron_AboveTheAbyssStatus (C_INFO)
 
 func int DIA_Baron_AboveTheAbyssStatus_Condition()
 {
-	return (MIS_PathAboveAbyss_status == MIS_ACTIVE);
+	return (MIS_Detour_status == MIS_ACTIVE);
 };
 
 func void DIA_Baron_AboveTheAbyssStatus_Info()
@@ -42,7 +42,7 @@ instance DIA_Rigger_AboveTheAbyssStatus (C_INFO)
 
 func int DIA_Rigger_AboveTheAbyssStatus_Condition()
 {
-	return (MIS_PathAboveAbyss_status == MIS_ACTIVE);
+	return (MIS_Detour_status == MIS_ACTIVE);
 };
 
 func void DIA_Rigger_AboveTheAbyssStatus_Info()
@@ -51,7 +51,7 @@ func void DIA_Rigger_AboveTheAbyssStatus_Info()
 	if (!Npc_KnowsInfo(hero, DIA_Baron_RoadRockslideObserve))
 	{
 		AI_Output(self, hero, "DIA_BARON_ABOVE_THE_ABYSS_STATUS_ROAD_01_05"); //Идем вверх по дороге.
-	} else if (!PathAboveAbyssRiggerDown) {
+	} else if (!DetourRiggerDown) {
 		AI_Output(self, hero, "DIA_RIGGER_ABOVE_THE_ABYSS_STATUS_DETOUR_01_05"); //Нужно поискать обход завала. Пойдем.
 	} else {
 		AI_Output(self, hero, "DIA_RIGGER_ABOVE_THE_ABYSS_STATUS_DETOUR_02_05"); //Идем дальше. Нам нужно обогнуть эту скалу.
@@ -183,16 +183,16 @@ func void DIA_Rigger_SlopeApproach_Info()
 
 func void TRIGGER_SLOPE_RIGGER()
 {
-	if (PathAboveAbyssRiggerDown)
+	if (DetourRiggerDown)
 	{
 		return;
 	};
 
-	PathAboveAbyssRiggerDown = TRUE;
+	DetourRiggerDown = TRUE;
 
 	Npc_ClearAIQueue(Rigger);
 
-	if (PathAboveAbyssHeroDown) {
+	if (DetourHeroDown) {
 		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_RIGGER_SECOND_00_05"); //Берегись камней!
 	} else {
 		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_RIGGER_FIRST_00_05"); //Айда! С ветерком!
@@ -208,14 +208,14 @@ func void TRIGGER_SLOPE_HERO()
 		return;
 	};
 
-	if (PathAboveAbyssHeroDown)
+	if (DetourHeroDown)
 	{
 		return;
 	};
 
-	PathAboveAbyssHeroDown = TRUE;
+	DetourHeroDown = TRUE;
 
-	if (!PathAboveAbyssRiggerDown)
+	if (!DetourRiggerDown)
 	{
 		Npc_ClearAIQueue(Rigger);
 		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_HERO_FIRST_00_05"); //Это ты смело! Подожди меня!
@@ -226,20 +226,20 @@ func void TRIGGER_SLOPE_HERO()
 
 // ------------------ Debug -------------------
 
-func void MIS_Debug_Clear_PathAboveAbyss()
+func void MIS_Debug_Clear_Detour()
 {
-    MIS_PathAboveAbyss_status = MIS_INACTIVE;
+    MIS_Detour_status = MIS_INACTIVE;
     MIS_Debug_SetKnowsInfo(DIA_Baron_RoadRockslideObserve, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_SlopeApproach, FALSE);
 
-    PathAboveAbyssRiggerDown = FALSE;
-    PathAboveAbyssHeroDown = FALSE;
+    DetourRiggerDown = FALSE;
+    DetourHeroDown = FALSE;
 };
 
 func void MIS_Debug_Finish_RoadRockslide()
 {
     MIS_Debug_Finish_BridgeOvercome();
-    MIS_PathAboveAbyss_status = MIS_ACTIVE;
+    MIS_Detour_status = MIS_ACTIVE;
 
     MIS_Debug_SetKnowsInfo(DIA_Baron_RoadRockslideObserve, TRUE);
 };

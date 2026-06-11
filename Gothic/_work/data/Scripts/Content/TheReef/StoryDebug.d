@@ -9,7 +9,7 @@ func void MIS_Debug_ResetStory()
     MIS_Debug_Clear_RiggersGreed();
     MIS_Debug_Clear_DestroyedBridge();
     MIS_Debug_Clear_Hunt();
-    MIS_Debug_Clear_PathAboveAbyss();
+    MIS_Debug_Clear_Detour();
     MIS_Debug_Clear_FoundArmor();
 };
 

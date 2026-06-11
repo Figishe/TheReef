@@ -483,7 +483,7 @@ func void MIS_Debug_Finish_BridgeOvercome()
 
     MIS_Debug_SetKnowsInfo(DIA_Baron_HuntFinallyMeat, TRUE);
     MIS_Hunt_status = MIS_COMPLETED;
-    MIS_PathAboveAbyss_status = MIS_ACTIVE;
+    MIS_Detour_status = MIS_ACTIVE;
     MIS_Debug_SetKnowsInfo(DIA_Baron_BridgeOvercome, TRUE);
 };
 

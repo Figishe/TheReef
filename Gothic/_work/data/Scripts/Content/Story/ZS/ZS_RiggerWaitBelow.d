@@ -55,7 +55,7 @@ func int ZS_RiggerWaitBelow_Loop()
 	{
 		B_SmartTurnToNpc(self, hero);
 
-		if (!PathAboveAbyssHeroDown)
+		if (!DetourHeroDown)
 		&& (Npc_GetDistToNpc(self, hero) > PERC_DIST_DIALOG)
 		&& (Npc_GetStateTime(self) >= self.aivar[AIV_ITEMFREQ])
 		{
