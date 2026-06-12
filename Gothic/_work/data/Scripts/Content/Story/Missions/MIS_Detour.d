@@ -1,5 +1,9 @@
 var int DetourRiggerDown;
 var int DetourHeroDown;
+var int DetourCampSearchStarted;
+var int DetourCampObserved;
+var int DetourCampPrepared;
+var int DetourCampBenchChoiceActive;
 
 
 instance DIA_Baron_AboveTheAbyssStatus (C_INFO)
@@ -198,7 +202,14 @@ func void TRIGGER_SLOPE_RIGGER()
 		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_RIGGER_FIRST_00_05"); //Айда! С ветерком!
 	};
 
-	Npc_ExchangeRoutine(Rigger, "slope_below");
+	if (DetourHeroDown)
+	{
+		Npc_ExchangeRoutine(Rigger, "detour_ship_observe");
+	}
+	else
+	{
+		Npc_ExchangeRoutine(Rigger, "slope_below");
+	};
 };
 
 func void TRIGGER_SLOPE_HERO()
@@ -221,7 +232,151 @@ func void TRIGGER_SLOPE_HERO()
 		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_HERO_FIRST_00_05"); //Это ты смело! Подожди меня!
 	};
 
-	Npc_ExchangeRoutine(Rigger, "slope_below");
+	if (DetourRiggerDown)
+	{
+		Npc_ExchangeRoutine(Rigger, "detour_ship_observe");
+	}
+	else
+	{
+		Npc_ExchangeRoutine(Rigger, "slope_below");
+	};
+};
+
+
+func void StartDetourChapterTwo()
+{
+	B_Kapitelwechsel(2);
+	StartDetourCampSearch();
+};
+
+instance DIA_Rigger_WreckFirstImpression (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 3;
+	condition	= DIA_Rigger_WreckFirstImpression_Condition;
+	information	= DIA_Rigger_WreckFirstImpression_Info;
+	permanent	= FALSE;
+	important	= TRUE;
+};
+
+func int DIA_Rigger_WreckFirstImpression_Condition()
+{
+	if ((!DetourHeroDown) || (!DetourRiggerDown) || (DetourCampSearchStarted))
+	{
+		return FALSE;
+	};
+
+	return ((Npc_GetDistToWP(hero, "DETOUR_SHIP_OBSERVE_RIGGER") < Dist_WaypointMid)
+		&& (Npc_GetDistToWP(Rigger, "DETOUR_SHIP_OBSERVE_RIGGER") < Dist_WaypointMid));
+};
+
+func void DIA_Rigger_WreckFirstImpression_Info()
+{
+	AI_Output(self, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_00_05"); //Чёрт! Как такое возможно?
+	AI_Output(hero, self, "DIA_HERO_WRECK_FIRST_IMPRESSION_01_15"); //Это определённо корабль, который мы ищем.
+	AI_Output(self, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_02_05"); //Да тут пол сотни метров! Это невозможно!
+	AI_Output(self, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_03_05"); //Шторм конечно был, но чтобы так! Это что за волна такая?
+	AI_Output(self, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_04_05"); //Это будет сложнее, чем я думал. Я сгоняю назад за бароном. У меня появились к нему некоторые вопросы.
+	AI_Output(self, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_05_05"); //Ты тут осмотрись пока, ладно? Нам точно понадобится место, где разбить лагерь.
+	AI_StopProcessInfos(self);
+	AI_Function(self, StartDetourChapterTwo);
+};
+
+
+func void StartDetourCampSearch()
+{
+	if (DetourCampSearchStarted)
+	{
+		return;
+	};
+
+	DetourCampSearchStarted = TRUE;
+
+	Npc_ClearAIQueue(Rigger);
+	Npc_ExchangeRoutine(Rigger, "detour_return_for_baron");
+};
+
+func void PrepareDetourCamp()
+{
+	if ((!DetourCampSearchStarted) || (DetourCampPrepared))
+	{
+		return;
+	};
+
+	DetourCampPrepared = TRUE;
+
+	StartWorldTimeTransition(16, 30, 16, 42);
+	Npc_ExchangeRoutine(Baron, "detour_camp_arrival");
+	Npc_ExchangeRoutine(Rigger, "detour_camp_arrival");
+};
+
+func void FinishDetour()
+{
+	// Called by the first Baron dialogue in the assembled camp.
+};
+
+func void TRIGGER_DETOUR_CAMP_OBSERVE()
+{
+	if ((!DetourCampSearchStarted) || (DetourCampObserved) || (DetourCampPrepared))
+	{
+		return;
+	};
+
+	DetourCampObserved = TRUE;
+
+	AI_Output(hero, NULL, "DIA_HERO_DETOUR_CAMP_OBSERVE_00_15"); //Под навесом можно разбить лагерь. Канат увидит его с тропы. Можно подождать их на скамейке.
+};
+
+func void TRIGGER_DETOUR_RAIN()
+{
+	if ((!DetourCampSearchStarted) || (DetourCampPrepared))
+	{
+		return;
+	};
+
+	PrepareDetourCamp();
+	AI_Output(hero, NULL, "DIA_HERO_DETOUR_RAIN_00_15"); //Погода портится. Надеюсь, остальные уже добрались.
+};
+
+func int DETOUR_WAIT_S1()
+{
+	if ((!DetourCampSearchStarted) || (!DetourCampObserved) || (DetourCampPrepared))
+	{
+		return FALSE;
+	};
+
+	DetourCampBenchChoiceActive = TRUE;
+
+	var C_NPC her; her = Hlp_GetNpc(PC_Hero);
+
+	if (Hlp_GetInstanceID(self) == Hlp_GetInstanceID(her))
+	{
+		Ai_ProcessInfos(her);
+	};
+
+	return TRUE;
+};
+
+func int DIA_Detour_WaitForOthers_Condition()
+{
+	return DetourCampBenchChoiceActive;
+};
+
+func void DIA_Detour_WaitForOthers_Info()
+{
+	DetourCampBenchChoiceActive = FALSE;
+	AI_StopProcessInfos(self);
+	PrepareDetourCamp();
+};
+
+instance DIA_Detour_WaitForOthers (C_INFO)
+{
+	npc			= PC_Hero;
+	nr			= 1;
+	condition	= DIA_Detour_WaitForOthers_Condition;
+	information	= DIA_Detour_WaitForOthers_Info;
+	permanent	= FALSE;
+	description	= "Сесть и дождаться остальных";
 };
 
 // ------------------ Debug -------------------
@@ -231,9 +386,14 @@ func void MIS_Debug_Clear_Detour()
     MIS_Detour_status = MIS_INACTIVE;
     MIS_Debug_SetKnowsInfo(DIA_Baron_RoadRockslideObserve, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_SlopeApproach, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_WreckFirstImpression, FALSE);
 
     DetourRiggerDown = FALSE;
     DetourHeroDown = FALSE;
+    DetourCampSearchStarted = FALSE;
+    DetourCampObserved = FALSE;
+    DetourCampPrepared = FALSE;
+    DetourCampBenchChoiceActive = FALSE;
 };
 
 func void MIS_Debug_Finish_RoadRockslide()
@@ -242,6 +402,26 @@ func void MIS_Debug_Finish_RoadRockslide()
     MIS_Detour_status = MIS_ACTIVE;
 
     MIS_Debug_SetKnowsInfo(DIA_Baron_RoadRockslideObserve, TRUE);
+};
+
+func void MIS_Debug_Finish_Detour()
+{
+    MIS_Debug_Finish_RoadRockslide();
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_SlopeApproach, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_WreckFirstImpression, TRUE);
+
+    DetourRiggerDown = TRUE;
+    DetourHeroDown = TRUE;
+    DetourCampSearchStarted = TRUE;
+    DetourCampObserved = TRUE;
+    DetourCampPrepared = TRUE;
+    DetourCampBenchChoiceActive = FALSE;
+
+    MIS_Detour_status = MIS_COMPLETED;
+    Kapitel = 2;
+    SetWorldTimeFrozen(16, 42);
+    Npc_ExchangeRoutine(Baron, "detour_camp_arrival");
+    Npc_ExchangeRoutine(Rigger, "detour_camp_arrival");
 };
 
 func void MIS_Debug_Enter_RoadRockslide()

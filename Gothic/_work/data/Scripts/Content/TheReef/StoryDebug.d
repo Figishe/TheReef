@@ -114,6 +114,12 @@ func int MIS_Debug_FinishUpTo(var string stage)
         return TRUE;
     };
 
+    if (Hlp_StrCmp(stage, "DETOUR"))
+    {
+        MIS_Debug_Finish_Detour();
+        return TRUE;
+    };
+
     return FALSE;
 };
 

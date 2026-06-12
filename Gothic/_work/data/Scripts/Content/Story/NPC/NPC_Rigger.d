@@ -140,3 +140,22 @@ func void Rtn_slope_below_102 ()
 	TA_RiggerWaitBelow			(00,00,	23,00,"SLOPE_RIGGER_BELOW");    
 	TA_RiggerWaitBelow			(23,00,	24,00,"SLOPE_RIGGER_BELOW");     
 };
+
+func void Rtn_detour_ship_observe_102 ()
+{
+	TA_GuidePC			(00,00,	23,00,"DETOUR_SHIP_OBSERVE_RIGGER");
+	TA_GuidePC			(23,00,	24,00,"DETOUR_SHIP_OBSERVE_RIGGER");
+};
+
+func void Rtn_detour_return_for_baron_102 ()
+{
+	TA_Stand			(00,00,	23,00,"ROAD_ROCKSLIDE_RIGGER");
+	TA_Stand			(23,00,	24,00,"ROAD_ROCKSLIDE_RIGGER");
+};
+
+func void Rtn_detour_camp_arrival_102 ()
+{
+	TA_Stand			(00,00,	16,33,"ROAD_ROCKSLIDE_RIGGER");
+	TA_Stand			(16,33,	23,00,"DETOUR_CAMP_RIGGER");
+	TA_Stand			(23,00,	24,00,"DETOUR_CAMP_RIGGER");
+};

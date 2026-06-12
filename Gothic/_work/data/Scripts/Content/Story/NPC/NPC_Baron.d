@@ -127,3 +127,9 @@ func void Rtn_road_rockslide_headache_101 ()
 	TA_Stand			(23,00,	24,00,"ROAD_ROCKSLIDE_BARON");     
 };
 
+func void Rtn_detour_camp_arrival_101 ()
+{
+	TA_Stand			(00,00,	16,33,"ROAD_ROCKSLIDE_BARON");
+	TA_Stand			(16,33,	23,00,"DETOUR_CAMP_BARON");
+	TA_Stand			(23,00,	24,00,"DETOUR_CAMP_BARON");
+};

@@ -11,6 +11,7 @@ FUNC VOID PrintMulti 			( VAR STRING s0, VAR STRING s1, VAR STRING s2, VAR STRIN
 // Print command that selects one of the specified strings and writes it to the screen
 FUNC VOID PrintDebug			(VAR STRING s)	 { };
 // Print output that is only output in the Spy/logfile when debug mode (Alt+D) is enabled
+func void IntroduceChapter (var string chapterTitle, var string chapterText, var string chapterTexture, var string chapterSound, var int waitTime) { };
 func VOID PrintScreen           (var INT dialogNr, VAR STRING msg, VAR INT posx, VAR INT posy, VAR STRING font, VAR INT timeSec) { };
 // Outputs the text 'msg' on the screen using the font 'font'.
 // The position is a number between 0 and 99 for each coordinate and specifies the percentage position.
