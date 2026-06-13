@@ -26,10 +26,18 @@ class FallbackCall:
 class Diagnostics:
     def __init__(self) -> None:
         self._fallback_calls: list[FallbackCall] = []
+        self._messages: list[str] = []
 
     @property
     def fallback_calls(self) -> tuple[FallbackCall, ...]:
         return tuple(self._fallback_calls)
+
+    @property
+    def messages(self) -> tuple[str, ...]:
+        return tuple(self._messages)
+
+    def record(self, message: str) -> None:
+        self._messages.append(message)
 
     def record_fallback(
         self,

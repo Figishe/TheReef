@@ -13,6 +13,12 @@ class _InventorySlot:
     count: int
 
 
+@dataclass(slots=True)
+class _TemplateLoadout:
+    inventory: dict[int, _InventorySlot] = field(default_factory=dict)
+    equipped_armor: RuntimeObject | None = None
+
+
 @dataclass(slots=True, eq=False)
 class Entity:
     id: int
@@ -29,6 +35,7 @@ class World:
         self.waynet = waynet
         self._entities: list[Entity] = []
         self._next_entity_id = 1
+        self._template_loadouts: dict[int, _TemplateLoadout] = {}
 
     @property
     def entities(self) -> tuple[Entity, ...]:
@@ -40,6 +47,13 @@ class World:
             template,
             self.waynet.position(waypoint),
         )
+        loadout = self._template_loadouts.get(id(template))
+        if loadout is not None:
+            entity._inventory = {
+                key: _InventorySlot(slot.template, slot.count)
+                for key, slot in loadout.inventory.items()
+            }
+            entity._equipped_armor = loadout.equipped_armor
         self._next_entity_id += 1
         self._entities.append(entity)
         return entity
@@ -60,6 +74,19 @@ class World:
             ),
             None,
         )
+
+    def lookup_any_npc(self, template: RuntimeObject) -> Entity | None:
+        return next(
+            (
+                entity
+                for entity in self._entities
+                if entity.template is template
+            ),
+            None,
+        )
+
+    def contains(self, entity: Entity) -> bool:
+        return any(candidate is entity for candidate in self._entities)
 
     def move_to_waypoint(self, entity: Entity, waypoint: str) -> None:
         self._require_entity(entity)
@@ -135,8 +162,44 @@ class World:
         self._require_entity(entity)
         return entity._equipped_armor
 
+    def add_template_items(
+        self,
+        npc_template: RuntimeObject,
+        item_template: RuntimeObject,
+        count: int,
+    ) -> None:
+        _require_positive_count(count)
+        loadout = self._template_loadouts.setdefault(
+            id(npc_template), _TemplateLoadout()
+        )
+        key = id(item_template)
+        slot = loadout.inventory.get(key)
+        if slot is None:
+            loadout.inventory[key] = _InventorySlot(item_template, count)
+        else:
+            slot.count += count
+
+    def template_item_count(
+        self, npc_template: RuntimeObject, item_template: RuntimeObject
+    ) -> int:
+        loadout = self._template_loadouts.get(id(npc_template))
+        if loadout is None:
+            return 0
+        slot = loadout.inventory.get(id(item_template))
+        return slot.count if slot is not None else 0
+
+    def equip_template_armor(
+        self,
+        npc_template: RuntimeObject,
+        item_template: RuntimeObject | None,
+    ) -> None:
+        loadout = self._template_loadouts.setdefault(
+            id(npc_template), _TemplateLoadout()
+        )
+        loadout.equipped_armor = item_template
+
     def _require_entity(self, entity: Entity) -> None:
-        if not any(candidate is entity for candidate in self._entities):
+        if not self.contains(entity):
             raise ValueError(f"entity {entity.id} does not belong to this world")
 
 
