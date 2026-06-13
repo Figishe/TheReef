@@ -133,3 +133,10 @@ func void Rtn_detour_camp_arrival_101 ()
 	TA_Stand			(16,33,	23,00,"DETOUR_CAMP_BARON");
 	TA_Stand			(23,00,	24,00,"DETOUR_CAMP_BARON");
 };
+
+
+func void Rtn_headache_camp_101 ()
+{
+	TA_Stand			(00,00,	23,00,"DETOUR_CAMP_BARON");
+	TA_Stand			(23,00,	24,00,"DETOUR_CAMP_BARON");
+};

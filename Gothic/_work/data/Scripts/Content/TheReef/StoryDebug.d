@@ -10,6 +10,7 @@ func void MIS_Debug_ResetStory()
     MIS_Debug_Clear_DestroyedBridge();
     MIS_Debug_Clear_Hunt();
     MIS_Debug_Clear_Detour();
+    MIS_Debug_Clear_Headache();
     MIS_Debug_Clear_FoundArmor();
 };
 
@@ -68,6 +69,24 @@ func int MIS_Debug_FinishBeforeStage(var string stage)
         return TRUE;
     };
 
+    if (Hlp_StrCmp(stage, "WRECK"))
+    {
+        MIS_Debug_Finish_RoadRockslide();
+        return TRUE;
+    };
+
+    if ((Hlp_StrCmp(stage, "CAMP")) || (Hlp_StrCmp(stage, "CAMP_REACHED")))
+    {
+        MIS_Debug_Finish_WreckReached();
+        return TRUE;
+    };
+
+    if (Hlp_StrCmp(stage, "HEADACHE"))
+    {
+        MIS_Debug_Finish_Detour();
+        return TRUE;
+    };
+
     return FALSE;
 };
 
@@ -117,6 +136,24 @@ func int MIS_Debug_FinishUpTo(var string stage)
     if (Hlp_StrCmp(stage, "DETOUR"))
     {
         MIS_Debug_Finish_Detour();
+        return TRUE;
+    };
+
+    if (Hlp_StrCmp(stage, "WRECK"))
+    {
+        MIS_Debug_Finish_WreckReached();
+        return TRUE;
+    };
+
+    if ((Hlp_StrCmp(stage, "CAMP")) || (Hlp_StrCmp(stage, "CAMP_REACHED")))
+    {
+        MIS_Debug_Finish_Detour();
+        return TRUE;
+    };
+
+    if (Hlp_StrCmp(stage, "HEADACHE"))
+    {
+        MIS_Debug_Finish_Headache();
         return TRUE;
     };
 
@@ -188,6 +225,24 @@ func int MIS_Debug_EnterStage(var string stage)
     if (Hlp_StrCmp(stage, "SLOPE_DONE"))
     {
         MIS_Debug_Enter_SlopeDone();
+        return TRUE;
+    };
+
+    if (Hlp_StrCmp(stage, "WRECK"))
+    {
+        MIS_Debug_Enter_Wreck();
+        return TRUE;
+    };
+
+    if ((Hlp_StrCmp(stage, "CAMP")) || (Hlp_StrCmp(stage, "CAMP_REACHED")))
+    {
+        MIS_Debug_Enter_CampReached();
+        return TRUE;
+    };
+
+    if (Hlp_StrCmp(stage, "HEADACHE"))
+    {
+        MIS_Debug_Enter_Headache();
         return TRUE;
     };
 

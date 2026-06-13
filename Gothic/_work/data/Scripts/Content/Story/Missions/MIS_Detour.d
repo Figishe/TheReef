@@ -272,15 +272,19 @@ func int DIA_Rigger_WreckFirstImpression_Condition()
 
 func void DIA_Rigger_WreckFirstImpression_Info()
 {
-	AI_Output(self, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_00_05"); //Чёрт! Как такое возможно?
-	AI_Output(hero, self, "DIA_HERO_WRECK_FIRST_IMPRESSION_01_15"); //Это определённо корабль, который мы ищем.
-	AI_Output(self, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_02_05"); //Да тут пол сотни метров! Это невозможно!
-	AI_Output(self, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_03_05"); //Шторм конечно был, но чтобы так! Это что за волна такая?
-	AI_Output(self, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_04_05"); //Это будет сложнее, чем я думал. Я сгоняю назад за бароном. У меня появились к нему некоторые вопросы.
-	AI_Output(self, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_05_05"); //Ты тут осмотрись пока, ладно? Нам точно понадобится место, где разбить лагерь.
+	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_00_05"); //Черт! Это он? 
+	AI_Output(hero, Rigger, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_01_15"); //Такое ни с чем не спутаешь.
+	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_02_05"); //Да тут пол сотни метров! Это невозможно!
+	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_03_05"); //Шторм конечно был, но чтобы так! Это что за волна такая?
+	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_04_05"); //Добраться до груза будет сложнее, чем я думал.
+	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_05_05"); //Я вернусь назад за бароном. У меня появились к нему некоторые вопросы.
+	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_06_05"); //Ты пока пройди вперед, ладно? Погода портится. Нам точно понадобится место для лагеря с крышей над головой.
+	AI_Output(hero, Rigger, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_07_15"); //Хорошо, я поищу, где разбить лагерь.
 	AI_StopProcessInfos(self);
 	AI_Function(self, StartDetourChapterTwo);
 };
+
+
 
 
 func void StartDetourCampSearch()
@@ -312,7 +316,11 @@ func void PrepareDetourCamp()
 
 func void FinishDetour()
 {
-	// Called by the first Baron dialogue in the assembled camp.
+	MIS_Detour_status = MIS_COMPLETED;
+	MIS_Headache_status = MIS_ACTIVE;
+
+	Npc_ExchangeRoutine(Baron, "headache_camp");
+	Npc_ExchangeRoutine(Rigger, "reef_level0");
 };
 
 func void TRIGGER_DETOUR_CAMP_OBSERVE()
@@ -404,7 +412,7 @@ func void MIS_Debug_Finish_RoadRockslide()
     MIS_Debug_SetKnowsInfo(DIA_Baron_RoadRockslideObserve, TRUE);
 };
 
-func void MIS_Debug_Finish_Detour()
+func void MIS_Debug_Finish_WreckReached()
 {
     MIS_Debug_Finish_RoadRockslide();
     MIS_Debug_SetKnowsInfo(DIA_Rigger_SlopeApproach, TRUE);
@@ -413,15 +421,26 @@ func void MIS_Debug_Finish_Detour()
     DetourRiggerDown = TRUE;
     DetourHeroDown = TRUE;
     DetourCampSearchStarted = TRUE;
-    DetourCampObserved = TRUE;
-    DetourCampPrepared = TRUE;
+    DetourCampObserved = FALSE;
+    DetourCampPrepared = FALSE;
     DetourCampBenchChoiceActive = FALSE;
 
-    MIS_Detour_status = MIS_COMPLETED;
     Kapitel = 2;
+};
+
+func void MIS_Debug_Finish_Detour()
+{
+    MIS_Debug_Finish_WreckReached();
+    MIS_Debug_SetKnowsInfo(DIA_Baron_CampReached, TRUE);
+
+    DetourCampObserved = TRUE;
+    DetourCampPrepared = TRUE;
+
+    MIS_Detour_status = MIS_COMPLETED;
+    MIS_Headache_status = MIS_ACTIVE;
     SetWorldTimeFrozen(16, 42);
-    Npc_ExchangeRoutine(Baron, "detour_camp_arrival");
-    Npc_ExchangeRoutine(Rigger, "detour_camp_arrival");
+    Npc_ExchangeRoutine(Baron, "headache_camp");
+    Npc_ExchangeRoutine(Rigger, "reef_level0");
 };
 
 func void MIS_Debug_Enter_RoadRockslide()
@@ -452,4 +471,17 @@ func void MIS_Debug_Enter_SlopeDone()
     AI_Teleport(hero, "SLOPE_RIGGER_BELOW");
     AI_Teleport(Baron, "ROAD_ROCKSLIDE_BARON");
     AI_Teleport(Rigger, "SLOPE_RIGGER_BELOW");
+};
+
+func void MIS_Debug_Enter_Wreck()
+{
+    MIS_Debug_PrepareActors();
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_SlopeApproach, TRUE);
+    DetourRiggerDown = TRUE;
+    DetourHeroDown = TRUE;
+    Npc_ExchangeRoutine(Baron, "road_rockslide_headache");
+    Npc_ExchangeRoutine(Rigger, "detour_ship_observe");
+    AI_Teleport(hero, "DETOUR_SHIP_OBSERVE_RIGGER");
+    AI_Teleport(Baron, "ROAD_ROCKSLIDE_BARON");
+    AI_Teleport(Rigger, "DETOUR_SHIP_OBSERVE_RIGGER");
 };

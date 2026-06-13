@@ -159,3 +159,10 @@ func void Rtn_detour_camp_arrival_102 ()
 	TA_Stand			(16,33,	23,00,"DETOUR_CAMP_RIGGER");
 	TA_Stand			(23,00,	24,00,"DETOUR_CAMP_RIGGER");
 };
+
+
+func void Rtn_reef_level0_102 ()
+{
+	TA_Stand			(00,00,	23,00,"REEF_LEVEL0_RIGGER");
+	TA_Stand			(23,00,	24,00,"REEF_LEVEL0_RIGGER");
+};

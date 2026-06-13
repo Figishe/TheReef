@@ -69,10 +69,12 @@ INSTANCE DIA_Hermit_HerbsAsk (C_INFO)
 
 FUNC INT DIA_Hermit_HerbsAsk_Condition()
 {
-	if (Npc_KnowsInfo(hero,DIA_Hermit_Hello))
+	if ((MIS_Headache_status == MIS_ACTIVE) && (Npc_KnowsInfo(hero, DIA_Hermit_Hello)))
 	{
-		return 1;
+		return TRUE;
 	};
+
+	return FALSE;
 };
 
 FUNC VOID DIA_Hermit_HerbsAsk_Info()
