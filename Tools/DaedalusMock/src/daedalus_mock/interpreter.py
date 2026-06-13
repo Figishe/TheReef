@@ -6,7 +6,7 @@ from typing import Callable, Mapping
 from daedalus_mock import ast
 from daedalus_mock.linker import LinkedProgram
 from daedalus_mock.symbols import Symbol, SymbolKind
-from daedalus_mock.values import TypeSpec, default_value
+from daedalus_mock.values import RuntimeObject, TypeSpec, default_value
 
 
 class InterpreterError(RuntimeError):
@@ -44,6 +44,14 @@ class _Frame:
     parameters: dict[str, _Cell]
     bindings: dict[str, _Cell]
     locals: dict[str, _Cell]
+    initializer: RuntimeObject | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class _FieldLayout:
+    name: str
+    type: TypeSpec
+    size: ast.Expression | None
 
 
 class _ReturnSignal(Exception):
@@ -68,11 +76,26 @@ class Interpreter:
             for name, function in (host_functions or {}).items()
         }
         self._globals: dict[str, _Cell] = {}
+        self._layouts: dict[str, tuple[_FieldLayout, ...]] = {}
+        self._instances: dict[str, RuntimeObject] = {}
         self._persistent_locals: dict[tuple[str, str], _Cell] = {}
         self._active_functions: set[str] = set()
         self._call_depth = 0
         self._instructions = 0
         self._initialize_globals()
+
+    def get_instance(self, name: str) -> RuntimeObject:
+        try:
+            return self._instances[name.casefold()]
+        except KeyError as error:
+            raise InterpreterError(f"unknown instance {name!r}") from error
+
+    def instances(self, type_name: str | None = None) -> tuple[RuntimeObject, ...]:
+        instances = tuple(self._instances.values())
+        if type_name is None:
+            return instances
+        key = type_name.casefold()
+        return tuple(instance for instance in instances if instance.type.key == key)
 
     def get_global(self, name: str) -> object:
         try:
@@ -106,6 +129,10 @@ class Interpreter:
             self._call_depth -= 1
 
     def _initialize_globals(self) -> None:
+        for symbol in self.program.symbols:
+            if symbol.kind is SymbolKind.EXTERNAL_DATA:
+                self._globals[symbol.key] = _Cell(default_value(symbol.type))
+
         for module in self.program.modules:
             for declaration in module.declarations:
                 if isinstance(declaration, ast.ConstDecl):
@@ -122,11 +149,93 @@ class Interpreter:
                 elif isinstance(declaration, ast.InstanceDecl):
                     for name in declaration.names:
                         self._globals[name.casefold()] = _Cell(None)
+        self._build_class_layouts()
+        self._allocate_external_objects()
+        self._allocate_instances()
+        self._initialize_instances()
+
+    def _build_class_layouts(self) -> None:
+        for module in self.program.modules:
+            for declaration in module.declarations:
+                if not isinstance(declaration, ast.ClassDecl):
+                    continue
+                fields: list[_FieldLayout] = []
+                for field_declaration in declaration.fields:
+                    type_spec = TypeSpec(field_declaration.type.name)
+                    fields.extend(
+                        _FieldLayout(variable.name, type_spec, variable.size)
+                        for variable in field_declaration.variables
+                    )
+                self._layouts[declaration.name.casefold()] = tuple(fields)
+
+    def _allocate_external_objects(self) -> None:
         for symbol in self.program.symbols:
-            if symbol.kind is SymbolKind.EXTERNAL_DATA:
-                self._globals.setdefault(
-                    symbol.key, _Cell(default_value(symbol.type))
+            if (
+                symbol.kind is SymbolKind.EXTERNAL_DATA
+                and symbol.type.key in self._layouts
+            ):
+                self._globals[symbol.key].value = self._new_runtime_object(
+                    symbol.name, symbol.type
                 )
+
+    def _allocate_instances(self) -> None:
+        for symbol in self.program.symbols:
+            if symbol.kind is not SymbolKind.INSTANCE:
+                continue
+            instance = self._new_runtime_object(symbol.name, symbol.type)
+            self._instances[symbol.key] = instance
+            self._globals[symbol.key].value = instance
+
+    def _new_runtime_object(
+        self, name: str, type_spec: TypeSpec
+    ) -> RuntimeObject:
+        fields = {
+            field.name: self._declaration_default(field.type, field.size, None)
+            for field in self._layouts.get(type_spec.key, ())
+        }
+        return RuntimeObject.create(name, type_spec, fields)
+
+    def _initialize_instances(self) -> None:
+        for module in self.program.modules:
+            for declaration in module.declarations:
+                if not isinstance(declaration, ast.InstanceDecl):
+                    continue
+                for name in declaration.names:
+                    symbol = self.program.symbols[name]
+                    instance = self._instances[symbol.key]
+                    for prototype in self._prototype_chain(symbol):
+                        prototype_declaration = prototype.declaration
+                        assert isinstance(prototype_declaration, ast.PrototypeDecl)
+                        self._execute_initializer(
+                            prototype, prototype_declaration.body, instance
+                        )
+                    self._execute_initializer(symbol, declaration.body, instance)
+
+    @staticmethod
+    def _prototype_chain(symbol: Symbol) -> tuple[Symbol, ...]:
+        chain: list[Symbol] = []
+        parent = symbol.parent
+        while parent is not None:
+            if (
+                parent.kind is SymbolKind.PROTOTYPE
+                and isinstance(parent.declaration, ast.PrototypeDecl)
+            ):
+                chain.append(parent)
+            parent = parent.parent
+        chain.reverse()
+        return tuple(chain)
+
+    def _execute_initializer(
+        self, owner: Symbol, body: ast.Block, instance: RuntimeObject
+    ) -> None:
+        frame = _Frame(
+            owner,
+            {},
+            {"self": _Cell(instance)},
+            {},
+            initializer=instance,
+        )
+        self._execute_block(body, frame)
 
     def _declaration_default(
         self,
@@ -319,7 +428,15 @@ class Interpreter:
                 self._evaluate(argument, frame)
                 for argument in expression.arguments
             )
-            return self._invoke(function, arguments, {})
+            bindings = (
+                {
+                    name: cell.value
+                    for name, cell in frame.bindings.items()
+                }
+                if frame is not None
+                else {}
+            )
+            return self._invoke(function, arguments, bindings)
         raise InterpreterError(f"unsupported expression {type(expression).__name__}")
 
     def _name_value(self, name: str, frame: _Frame | None) -> object:
@@ -330,6 +447,9 @@ class Interpreter:
                     return scope[key].value
         if key in self._globals:
             return self._globals[key].value
+        if frame is not None and frame.initializer is not None:
+            if frame.initializer.has_field(name):
+                return frame.initializer[name]
         symbol = self.program.symbols.get(name)
         if symbol is not None and symbol.kind in (
             SymbolKind.FUNCTION,
@@ -343,6 +463,14 @@ class Interpreter:
         self, expression: ast.Expression, frame: _Frame | None
     ) -> _Reference:
         if isinstance(expression, ast.Name):
+            if (
+                frame is not None
+                and frame.initializer is not None
+                and frame.initializer.has_field(expression.value)
+            ):
+                return self._member_reference(
+                    frame.initializer, expression.value
+                )
             cell = self._find_cell(expression.value, frame)
             return _Reference(lambda: cell.value, cell.set)
         if isinstance(expression, ast.Member):
@@ -369,6 +497,15 @@ class Interpreter:
             raise InterpreterError(f"unknown assignment target {name!r}") from error
 
     def _member_reference(self, owner: object, name: str) -> _Reference:
+        if isinstance(owner, RuntimeObject):
+            if not owner.has_field(name):
+                raise InterpreterError(
+                    f"{owner.type.name} has no field {name!r}"
+                )
+            return _Reference(
+                lambda: owner[name],
+                lambda value: owner.__setitem__(name, value),
+            )
         if isinstance(owner, dict):
             key = next(
                 (

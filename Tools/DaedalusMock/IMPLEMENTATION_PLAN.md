@@ -465,7 +465,7 @@ Expected: the current corpus links with zero unresolved data symbols.
 - [ ] Bind `self` to the instance during initialization.
 - [ ] Support `C_NPC`, `C_ITEM`, and `C_INFO` fields used by current scripts.
 - [ ] Store function-valued fields as callable references.
-- [ ] Verify all 52 current `C_INFO` instances materialize with `npc`,
+- [ ] Verify all 53 current `C_INFO` instances materialize with `npc`,
   `condition`, and `information` references.
 
 ### Task 7: Add builtin dispatch, diagnostics, and fallback warnings
