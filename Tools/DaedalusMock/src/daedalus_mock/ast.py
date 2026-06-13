@@ -158,6 +158,7 @@ class Index:
 class Call:
     function: Expression
     arguments: tuple[Expression, ...]
+    span: SourceSpan
 
 
 Declaration: TypeAlias = (

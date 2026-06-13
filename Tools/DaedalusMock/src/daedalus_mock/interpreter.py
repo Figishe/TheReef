@@ -4,6 +4,8 @@ from dataclasses import dataclass
 from typing import Callable, Mapping
 
 from daedalus_mock import ast
+from daedalus_mock.builtins import BuiltinRegistry, default_builtin_registry
+from daedalus_mock.diagnostics import SourceLocation
 from daedalus_mock.linker import LinkedProgram
 from daedalus_mock.symbols import Symbol, SymbolKind
 from daedalus_mock.values import RuntimeObject, TypeSpec, default_value
@@ -66,15 +68,17 @@ class Interpreter:
         *,
         max_instructions: int = 100_000,
         host_functions: Mapping[str, Callable[..., object]] | None = None,
+        builtin_registry: BuiltinRegistry | None = None,
     ) -> None:
         if max_instructions <= 0:
             raise ValueError("max_instructions must be positive")
         self.program = program
         self.max_instructions = max_instructions
-        self.host_functions = {
-            name.casefold(): function
-            for name, function in (host_functions or {}).items()
-        }
+        self.builtin_registry = builtin_registry or default_builtin_registry()
+        for name, function in (host_functions or {}).items():
+            self.builtin_registry.register(name, function)
+        self.diagnostics = self.builtin_registry.diagnostics
+        self.events = self.builtin_registry.events
         self._globals: dict[str, _Cell] = {}
         self._layouts: dict[str, tuple[_FieldLayout, ...]] = {}
         self._instances: dict[str, RuntimeObject] = {}
@@ -124,7 +128,7 @@ class Interpreter:
             self._instructions = 0
         self._call_depth += 1
         try:
-            return self._invoke(symbol, arguments, bindings or {})
+            return self._invoke(symbol, arguments, bindings or {}, None)
         finally:
             self._call_depth -= 1
 
@@ -255,15 +259,13 @@ class Interpreter:
         symbol: Symbol,
         arguments: tuple[object, ...],
         bindings: Mapping[str, object],
+        source: SourceLocation | None,
     ) -> object:
         if symbol.kind in (
             SymbolKind.EXTERNAL_FUNCTION,
             SymbolKind.FALLBACK_FUNCTION,
         ):
-            host_function = self.host_functions.get(symbol.key)
-            if host_function is not None:
-                return host_function(*arguments)
-            return default_value(symbol.type)
+            return self.builtin_registry.dispatch(symbol, arguments, source)
         if symbol.kind is not SymbolKind.FUNCTION:
             raise InterpreterError(f"{symbol.name!r} is not callable")
 
@@ -436,7 +438,16 @@ class Interpreter:
                 if frame is not None
                 else {}
             )
-            return self._invoke(function, arguments, bindings)
+            return self._invoke(
+                function,
+                arguments,
+                bindings,
+                SourceLocation(
+                    expression.span.path,
+                    expression.span.line,
+                    expression.span.column,
+                ),
+            )
         raise InterpreterError(f"unsupported expression {type(expression).__name__}")
 
     def _name_value(self, name: str, frame: _Frame | None) -> object:

@@ -205,10 +205,13 @@ class _AstBuilder(Transformer):
     def arguments(self, *values: ast.Expression) -> tuple[ast.Expression, ...]:
         return tuple(values)
 
+    @v_args(meta=True, inline=True)
     def call_part(
-        self, arguments: tuple[ast.Expression, ...] | None = None
+        self,
+        meta: Any,
+        arguments: tuple[ast.Expression, ...] | None = None,
     ) -> tuple[str, Any]:
-        return ("call", arguments or ())
+        return ("call", (arguments or (), _span(meta, self.path)))
 
     def member_part(self, name: Token) -> tuple[str, Any]:
         return ("member", str(name))
@@ -219,7 +222,8 @@ class _AstBuilder(Transformer):
     def postfix(self, value: ast.Expression, *parts: tuple[str, Any]) -> ast.Expression:
         for kind, payload in parts:
             if kind == "call":
-                value = ast.Call(value, payload)
+                arguments, span = payload
+                value = ast.Call(value, arguments, span)
             elif kind == "member":
                 value = ast.Member(value, payload)
             else:

@@ -1,5 +1,7 @@
 from pathlib import Path
+import warnings
 
+from daedalus_mock.builtins import UnimplementedBuiltinWarning
 from daedalus_mock.interpreter import Interpreter
 from daedalus_mock.linker import ExternalSymbols, Linker, load_external_symbols
 from daedalus_mock.parser import parse_document, parse_source
@@ -126,7 +128,9 @@ def test_thereef_manifest_materializes_all_dialogue_infos() -> None:
         project_dir / "config" / "external_symbols.toml"
     )
 
-    interpreter = Interpreter(Linker(externals).link(modules))
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UnimplementedBuiltinWarning)
+        interpreter = Interpreter(Linker(externals).link(modules))
     infos = interpreter.instances("C_INFO")
 
     assert len(infos) == 53
