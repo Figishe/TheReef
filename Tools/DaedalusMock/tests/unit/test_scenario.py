@@ -4,9 +4,14 @@ import pytest
 
 from daedalus_mock import TheReefGame
 from daedalus_mock.dialogue import DialogueEngine
+from daedalus_mock.linker import ExternalSymbols
+from daedalus_mock.values import TypeSpec
 
 
 FIXTURE_DIR = Path(__file__).parents[1] / "fixtures" / "scenario"
+EXTERNALS = ExternalSymbols(
+    data=(("ExternalItem", TypeSpec("C_ITEM")),)
+)
 
 
 def _new_game() -> TheReefGame:
@@ -14,6 +19,7 @@ def _new_game() -> TheReefGame:
         "TESTWORLD",
         manifest=FIXTURE_DIR / "manifest.toml",
         waynet=FIXTURE_DIR / "testworld_waynet.json",
+        external_symbols=EXTERNALS,
         hero_waypoint="HERO",
     )
 
@@ -55,11 +61,11 @@ def test_setup_api_controls_flags_npcs_items_and_death() -> None:
 
     game.script.set_int("scenario_flag", 7)
     game.world.place_npc("NPC_Baron", "FAR")
-    game.world.give_item("NPC_Baron", "ItFo_Test", 2)
+    game.world.give_item("NPC_Baron", "ExternalItem", 2)
 
     assert game.script.int("scenario_flag") == 7
     assert game.npc("NPC_Baron").position == (1000.0, 0.0, 0.0)
-    assert game.world.item_count("NPC_Baron", "ItFo_Test") == 2
+    assert game.world.item_count("NPC_Baron", "ExternalItem") == 2
 
     game.world.kill("NPC_Baron")
 
@@ -74,12 +80,14 @@ def test_new_games_do_not_share_script_world_or_dialogue_state() -> None:
         "TESTWORLD",
         manifest=FIXTURE_DIR / "manifest.toml",
         waynet=FIXTURE_DIR / "testworld_waynet.json",
+        external_symbols=EXTERNALS,
         hero_waypoint="HERO",
     )
     second = TheReefGame.new_game(
         "TESTWORLD",
         manifest=FIXTURE_DIR / "manifest.toml",
         waynet=FIXTURE_DIR / "testworld_waynet.json",
+        external_symbols=EXTERNALS,
         hero_waypoint="HERO",
     )
 

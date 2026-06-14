@@ -228,7 +228,9 @@ class GothicRuntime:
 
     def begin_dialogue(self, npc: Entity) -> None:
         if not self.world.contains(npc):
-            raise ValueError(f"entity {npc.id} does not belong to this world")
+            raise ValueError(
+                f"entity {npc.entity_id} does not belong to this world"
+            )
         self.dialogue_npc = npc
         self.dialogue_active = True
 
@@ -512,6 +514,8 @@ def _transfer_items(
     item: RuntimeObject,
     count: int,
 ) -> None:
+    if count == 0:
+        return
     source_entity = runtime._require_entity(source)
     target_entity = runtime._require_entity(target)
     runtime.world.remove_items(source_entity, item, count)

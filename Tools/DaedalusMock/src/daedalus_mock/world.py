@@ -21,13 +21,32 @@ class _TemplateLoadout:
 
 @dataclass(slots=True, eq=False)
 class Entity:
-    id: int
+    entity_id: int
     template: RuntimeObject
     position: tuple[float, float, float]
     routine: str | None = None
     alive: bool = True
     _inventory: dict[int, _InventorySlot] = field(default_factory=dict)
     _equipped_armor: RuntimeObject | None = None
+
+    def __getattr__(self, name: str) -> object:
+        template = object.__getattribute__(self, "template")
+        if template.has_field(name):
+            return template[name]
+        raise AttributeError(
+            f"{type(self).__name__!s} object has no attribute {name!r}"
+        )
+
+    def __setattr__(self, name: str, value: object) -> None:
+        try:
+            template = object.__getattribute__(self, "template")
+        except AttributeError:
+            object.__setattr__(self, name, value)
+            return
+        if name not in type(self).__slots__ and template.has_field(name):
+            template[name] = value
+            return
+        object.__setattr__(self, name, value)
 
 
 class World:
@@ -200,7 +219,9 @@ class World:
 
     def _require_entity(self, entity: Entity) -> None:
         if not self.contains(entity):
-            raise ValueError(f"entity {entity.id} does not belong to this world")
+            raise ValueError(
+                f"entity {entity.entity_id} does not belong to this world"
+            )
 
 
 def _require_positive_count(count: int) -> None:

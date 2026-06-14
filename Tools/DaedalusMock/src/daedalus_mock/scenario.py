@@ -57,7 +57,7 @@ class WorldCommands:
         self._game = game
 
     def place_npc(self, npc: str, waypoint: str) -> NpcSnapshot:
-        template = self._game.interpreter.get_instance(npc)
+        template = self._game.template(npc)
         entity = self._game.runtime.world.lookup_any_npc(template)
         if entity is None:
             entity = self._game.runtime.world.insert_npc(template, waypoint)
@@ -70,12 +70,12 @@ class WorldCommands:
         entity = self._game.entity(npc)
         if not entity.alive:
             raise ValueError(f"NPC {npc!r} is not alive")
-        template = self._game.interpreter.get_instance(item)
+        template = self._game.template(item)
         self._game.runtime.world.add_items(entity, template, count)
 
     def item_count(self, npc: str, item: str) -> int:
         entity = self._game.entity(npc)
-        template = self._game.interpreter.get_instance(item)
+        template = self._game.template(item)
         return self._game.runtime.world.item_count(entity, template)
 
     def kill(self, npc: str) -> NpcSnapshot:
@@ -189,6 +189,20 @@ class TheReefGame:
                 return entity
         raise ValueError(f"NPC {name!r} is not spawned")
 
+    def template(self, name: str) -> RuntimeObject:
+        try:
+            return self.interpreter.get_instance(name)
+        except InterpreterError:
+            try:
+                value = self.interpreter.get_global(name)
+            except InterpreterError as error:
+                raise ValueError(f"unknown template {name!r}") from error
+        if isinstance(value, Entity):
+            return value.template
+        if isinstance(value, RuntimeObject):
+            return value
+        raise ValueError(f"global {name!r} is not an object template")
+
     def npc(self, name: str) -> NpcSnapshot:
         return _snapshot(self.entity(name))
 
@@ -250,7 +264,7 @@ def _call_if_available(interpreter: Interpreter, name: str) -> None:
 def _snapshot(entity: Entity) -> NpcSnapshot:
     return NpcSnapshot(
         name=entity.template.name,
-        entity_id=entity.id,
+        entity_id=entity.entity_id,
         position=entity.position,
         routine=entity.routine,
         alive=entity.alive,

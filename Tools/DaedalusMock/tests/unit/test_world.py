@@ -63,7 +63,7 @@ def test_repeated_insertion_creates_distinct_entities_and_live_lookup() -> None:
     first = world.insert_npc(molerat, "START")
     second = world.insert_npc(molerat, "NEAR")
 
-    assert first.id != second.id
+    assert first.entity_id != second.entity_id
     assert first.template is molerat
     assert world.lookup_npc(molerat) is first
 
@@ -88,6 +88,22 @@ def test_placement_movement_routines_and_distances_are_immediate() -> None:
     assert baron.position == (3.0, 4.0, 0.0)
     assert rigger.position == baron.position
     assert baron.routine == "rtn_arrival_101"
+
+
+def test_entity_handle_delegates_script_fields_to_its_template() -> None:
+    template = RuntimeObject.create(
+        "NPC_Baron",
+        TypeSpec("C_NPC"),
+        {"id": 42, "aivar": [0, 0], "guild": 1},
+    )
+    entity = World(_waynet()).insert_npc(template, "START")
+
+    entity.aivar[1] = 7
+    entity.guild = 3
+
+    assert template["aivar"] == [0, 7]
+    assert template["guild"] == 3
+    assert entity.id == 42
 
 
 def test_world_rejects_unknown_waypoints() -> None:
@@ -201,6 +217,18 @@ def test_tier_a_inventory_and_equipment_builtins_use_identity() -> None:
     assert _call(runtime, "Npc_GetEquippedArmor", target, returns="C_ITEM") is armor
     assert _call(runtime, "Hlp_IsItem", armor, armor) == 1
     assert _call(runtime, "Hlp_IsItem", armor, same_name) == 0
+
+
+def test_give_inv_items_with_zero_count_is_a_noop() -> None:
+    runtime = GothicRuntime(World(_waynet()))
+    source = runtime.world.insert_npc(_template("Source"), "START")
+    target = runtime.world.insert_npc(_template("Target"), "NEAR")
+    meat = _template("ItFoMoleratMeatRaw", "C_ITEM")
+
+    _call(runtime, "B_GiveInvItems", source, target, meat, 0, returns="void")
+
+    assert runtime.world.item_count(source, meat) == 0
+    assert runtime.world.item_count(target, meat) == 0
 
 
 def test_template_loadout_is_copied_to_each_spawned_entity() -> None:
