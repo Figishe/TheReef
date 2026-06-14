@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from math import dist
+from typing import Callable
 
 from daedalus_mock.values import RuntimeObject
 from daedalus_mock.waynet import Waynet
@@ -82,6 +83,7 @@ class World:
     def __init__(self, waynet: Waynet) -> None:
         self.waynet = waynet
         self._entities: list[Entity] = []
+        self._movement_listeners: list[Callable[[Entity], None]] = []
         self._next_entity_id = 1
         self._template_loadouts: dict[int, _TemplateLoadout] = {}
 
@@ -105,7 +107,13 @@ class World:
             entity._equipped_armor = loadout.equipped_armor
         self._next_entity_id += 1
         self._entities.append(entity)
+        self._notify_moved(entity)
         return entity
+
+    def add_movement_listener(
+        self, listener: Callable[[Entity], None]
+    ) -> None:
+        self._movement_listeners.append(listener)
 
     def place_npc(self, template: RuntimeObject, waypoint: str) -> Entity:
         entity = self.lookup_npc(template)
@@ -142,6 +150,7 @@ class World:
         entity.position = self.waynet.position(waypoint)
         entity.waypoint = self.waynet[waypoint].name
         entity.routine_location_resolved = True
+        self._notify_moved(entity)
 
     def move_to_entity(self, entity: Entity, target: Entity) -> None:
         self._require_entity(entity)
@@ -149,6 +158,7 @@ class World:
         entity.position = target.position
         entity.waypoint = target.waypoint
         entity.routine_location_resolved = target.routine_location_resolved
+        self._notify_moved(entity)
 
     def distance_to_waypoint(self, entity: Entity, waypoint: str) -> float:
         self._require_entity(entity)
@@ -286,6 +296,10 @@ class World:
             raise ValueError(
                 f"entity {entity.entity_id} does not belong to this world"
             )
+
+    def _notify_moved(self, entity: Entity) -> None:
+        for listener in tuple(self._movement_listeners):
+            listener(entity)
 
 
 def _require_positive_count(count: int) -> None:

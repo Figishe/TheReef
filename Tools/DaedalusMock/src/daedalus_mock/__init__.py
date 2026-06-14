@@ -1,5 +1,6 @@
 """Daedalus interpreter and Gothic runtime mock."""
 
 from daedalus_mock.scenario import NpcSnapshot, TheReefGame
+from daedalus_mock.triggers import TriggerSnapshot
 
-__all__ = ["NpcSnapshot", "TheReefGame"]
+__all__ = ["NpcSnapshot", "TheReefGame", "TriggerSnapshot"]

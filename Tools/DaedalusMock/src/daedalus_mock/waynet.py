@@ -28,11 +28,35 @@ class Waypoint:
         return self.name.casefold()
 
 
+@dataclass(frozen=True, slots=True)
+class ScriptTrigger:
+    name: str
+    minimum: tuple[float, float, float]
+    maximum: tuple[float, float, float]
+    script_function: str
+    react_to_pc: bool
+    react_to_npc: bool
+    max_activations: int
+
+    @property
+    def key(self) -> str:
+        return self.name.casefold()
+
+    def contains(self, position: tuple[float, float, float]) -> bool:
+        return all(
+            low <= value <= high
+            for value, low, high in zip(
+                position, self.minimum, self.maximum, strict=True
+            )
+        )
+
+
 class Waynet:
     def __init__(
         self,
         waypoints: Iterable[Waypoint],
         edges: Iterable[tuple[str, str]] = (),
+        triggers: Iterable[ScriptTrigger] = (),
     ) -> None:
         self._waypoints: dict[str, Waypoint] = {}
         for waypoint in waypoints:
@@ -48,6 +72,7 @@ class Waynet:
                 (self[left].name, self[right].name)
             )
         self.edges = tuple(canonical_edges)
+        self.triggers = tuple(triggers)
 
     @classmethod
     def load(cls, path: Path | str) -> Waynet:
@@ -196,7 +221,14 @@ class Waynet:
                     values.get("trafoostowspos", ""),
                 )
             )
-        return cls((*objects.values(), *freepoints), edges)
+
+        triggers: list[ScriptTrigger] = []
+        for index, line in enumerate(lines):
+            if _ZEN_TRIGGER_SCRIPT_HEADER.fullmatch(line.strip()) is None:
+                continue
+            values = _zen_object_fields(lines, index)
+            triggers.append(_zen_script_trigger(source, values))
+        return cls((*objects.values(), *freepoints), edges, triggers)
 
     def __getitem__(self, name: str) -> Waypoint:
         try:
@@ -231,15 +263,28 @@ _ZEN_VOB_SPOT_HEADER = re.compile(
     r"\[[^\]]*\bzcVobSpot(?::\S+)?\s+\d+\s+\d+\]",
     re.IGNORECASE,
 )
+_ZEN_TRIGGER_SCRIPT_HEADER = re.compile(
+    r"\[[^\]]*\boCTriggerScript(?::\S+)*\s+\d+\s+\d+\]",
+    re.IGNORECASE,
+)
 _ZEN_FIELD = re.compile(r"([^=]+)=[^:]+:(.*)")
 
 
 def _zen_object_fields(lines: list[str], index: int) -> dict[str, str]:
     values: dict[str, str] = {}
+    depth = 1
     for body_line in lines[index + 1 :]:
         stripped = body_line.strip()
         if stripped == "[]":
-            break
+            depth -= 1
+            if depth == 0:
+                break
+            continue
+        if stripped.startswith("[") and stripped.endswith("]"):
+            depth += 1
+            continue
+        if depth != 1:
+            continue
         field = _ZEN_FIELD.fullmatch(stripped)
         if field is not None:
             values[field.group(1).casefold()] = field.group(2)
@@ -271,6 +316,36 @@ def _zen_positioned_name(
             f"{source} {label} has invalid name or position"
         )
     return Waypoint(name, position)
+
+
+def _zen_script_trigger(
+    source: Path, values: dict[str, str]
+) -> ScriptTrigger:
+    name = values.get("vobname", "")
+    script_function = values.get("scriptfunc", "")
+    try:
+        bbox = tuple(
+            float(value) for value in values.get("bbox3dws", "").split()
+        )
+        filter_flags = int(values.get("filterflags", ""), 16)
+        max_activations = int(values.get("numcanbeactivated", ""))
+    except ValueError as error:
+        raise WaynetFormatError(
+            f"{source} trigger {name!r} has malformed fields"
+        ) from error
+    if not name or not script_function or len(bbox) != 6:
+        raise WaynetFormatError(
+            f"{source} trigger {name!r} has invalid name, bbox, or script"
+        )
+    return ScriptTrigger(
+        name,
+        bbox[:3],
+        bbox[3:],
+        script_function,
+        bool(filter_flags & 0x10),
+        bool(filter_flags & 0x20),
+        max_activations,
+    )
 
 
 _WAYPOINT_ARGUMENTS = {

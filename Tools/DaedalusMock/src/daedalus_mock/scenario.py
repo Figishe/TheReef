@@ -11,6 +11,7 @@ from daedalus_mock.parser import parse_document
 from daedalus_mock.routines import RoutineCoordinator
 from daedalus_mock.source_loader import load_manifest
 from daedalus_mock.symbols import SymbolKind
+from daedalus_mock.triggers import TriggerCoordinator, TriggerSnapshot
 from daedalus_mock.values import RuntimeObject
 from daedalus_mock.waynet import Waynet
 from daedalus_mock.world import Entity, World
@@ -111,12 +112,14 @@ class TheReefGame:
         interpreter: Interpreter,
         runtime: GothicRuntime,
         hero: Entity,
+        triggers: TriggerCoordinator,
         *,
         talk_distance: float = 500.0,
     ) -> None:
         self.interpreter = interpreter
         self.runtime = runtime
         self._hero = hero
+        self._triggers = triggers
         self.dialogue = DialogueEngine(
             interpreter,
             runtime,
@@ -176,11 +179,13 @@ class TheReefGame:
         _call_if_available(interpreter, f"INIT_{world_name}")
         _call_if_available(interpreter, "B_InitNpcGlobals")
         routines.apply_initial_all()
+        triggers = TriggerCoordinator(interpreter, engine_world, hero_entity)
 
         return cls(
             interpreter,
             runtime,
             hero_entity,
+            triggers,
             talk_distance=talk_distance,
         )
 
@@ -253,6 +258,9 @@ class TheReefGame:
 
     def knows_info(self, name: str) -> bool:
         return self.runtime.knows_info(self.dialogue.info(name))
+
+    def trigger(self, name: str) -> TriggerSnapshot:
+        return self._triggers.snapshot(name)
 
 
 def _load_waynet(

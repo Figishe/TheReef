@@ -75,6 +75,45 @@ def test_load_zen_resolves_waypoint_objects_and_edges(tmp_path: Path) -> None:
     assert waynet.edges == (("START", "MIDDLE"), ("MIDDLE", "END"))
 
 
+def test_load_zen_reads_script_trigger_after_nested_objects(
+    tmp_path: Path,
+) -> None:
+    path = _write_zen(
+        tmp_path / "TESTWORLD_UC.ZEN",
+        """
+        numWaypoints=int:1
+        [waypoint0 zCWaypoint 0 10]
+            wpName=string:START
+            position=vec3:1 2 3
+        []
+        numWays=int:0
+        [% oCTriggerScript:zCTrigger:zCVob 24577 20]
+            bbox3DWS=rawFloat:0 1 2 10 11 12
+            vobName=string:TRIGGER_TEST
+            [visual % 0 0]
+            []
+            [ai % 0 0]
+            []
+            filterFlags=raw:30
+            numCanBeActivated=int:2
+            scriptFunc=string:TRIGGER_TEST_FUNC
+        []
+        """.strip(),
+    )
+
+    waynet = Waynet.load_zen(path)
+
+    assert len(waynet.triggers) == 1
+    trigger = waynet.triggers[0]
+    assert trigger.name == "TRIGGER_TEST"
+    assert trigger.minimum == (0.0, 1.0, 2.0)
+    assert trigger.maximum == (10.0, 11.0, 12.0)
+    assert trigger.script_function == "TRIGGER_TEST_FUNC"
+    assert trigger.react_to_pc
+    assert trigger.react_to_npc
+    assert trigger.max_activations == 2
+
+
 def test_load_zen_rejects_undefined_waypoint_reference(tmp_path: Path) -> None:
     path = _write_zen(
         tmp_path / "BROKEN_UC.ZEN",

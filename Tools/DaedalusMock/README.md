@@ -21,6 +21,7 @@ DaedalusMock is suitable for checking questions such as:
 - Are items removed from the hero and given to the correct NPC?
 - Does an NPC change routine after a story event?
 - Does a condition react to dead or living NPCs?
+- Does entering a world trigger zone run the expected script function?
 - Does a script reference a waypoint or freepoint missing from the world?
 - Can all configured Daedalus files be parsed and linked together?
 - Which Gothic engine functions are still handled only approximately?
@@ -230,6 +231,39 @@ continue while keeping the world-data problem visible.
 Routine changes and placement are immediate. DaedalusMock does not simulate an
 NPC walking to the selected location or executing the real AI state.
 
+### Trigger Zones
+
+DaedalusMock reads `oCTriggerScript` objects directly from the current
+`_UC.ZEN`. Moving the hero or an NPC to a waypoint inside the trigger's
+`bbox3DWS` runs its `scriptFunc`:
+
+```python
+assert game.script.int("Arrival_DeadFishObserved") == 0
+
+game.goto_wp("ARRIVAL_BEACH_09")
+
+assert game.script.int("Arrival_DeadFishObserved") == 1
+assert game.trigger("TRIGGER_DEAD_FISH").activation_count == 1
+```
+
+The mock respects `reactToPC`, `reactToNPC`, and `numCanBeActivated` as encoded
+in the trigger's `filterFlags` and activation limit. A trigger fires only when
+an entity enters the box from outside. Remaining at another waypoint inside
+the same box does not fire it again; leaving and entering again can.
+
+NPC placement uses the same mechanism:
+
+```python
+game.world.place_npc("NPC_Rigger", "WAYPOINT_INSIDE_NPC_TRIGGER")
+```
+
+This is useful for checking exploration events, observation flags, scripted
+dialogue starts, and mission transitions attached to world locations.
+
+It does not simulate continuous walking or collision along the path. Only the
+destination waypoint is checked. Trigger chains, delays, damage activation,
+and arbitrary non-script trigger effects are not modeled.
+
 ### Recorded Story Events
 
 Calls that affect presentation rather than deterministic story state are
@@ -430,7 +464,9 @@ The ASCII ZenGin reader loads:
 - waypoint object references;
 - waypoint names and positions;
 - WayNet graph edges;
-- named `zCVobSpot` freepoints and their positions.
+- named `zCVobSpot` freepoints and their positions;
+- `oCTriggerScript` bounding boxes, script functions, PC/NPC filters, and
+  activation limits.
 
 Other world objects are ignored.
 

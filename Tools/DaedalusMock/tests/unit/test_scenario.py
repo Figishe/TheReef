@@ -43,6 +43,24 @@ def _write_zen_waynet(path: Path) -> Path:
                 "numWaypoints=int:3",
                 bodies,
                 "numWays=int:0",
+                "[% oCTriggerScript:zCTrigger:zCVob 24577 20]",
+                "bbox3DWS=rawFloat:900 -100 -100 1100 100 100",
+                "vobName=string:TRIGGER_PC_TEST",
+                "[visual % 0 0]",
+                "[]",
+                "[ai % 0 0]",
+                "[]",
+                "filterFlags=raw:10",
+                "numCanBeActivated=int:2",
+                "scriptFunc=string:TRIGGER_PC_TEST",
+                "[]",
+                "[% oCTriggerScript:zCTrigger:zCVob 24577 21]",
+                "bbox3DWS=rawFloat:900 -100 -100 1100 100 100",
+                "vobName=string:TRIGGER_NPC_TEST",
+                "filterFlags=raw:20",
+                "numCanBeActivated=int:-1",
+                "scriptFunc=string:TRIGGER_NPC_TEST",
+                "[]",
                 "[]",
                 "[]",
             )
@@ -109,6 +127,38 @@ def test_exchange_routine_resolves_npc_id_and_crosses_midnight() -> None:
     game.world.set_time(6, 0)
 
     assert game.npc("NPC_Baron").waypoint == "BARON"
+
+
+def test_waypoint_movement_activates_filtered_trigger_on_entry(
+    tmp_path: Path,
+) -> None:
+    game = TheReefGame.new_game(
+        "TESTWORLD",
+        manifest=FIXTURE_DIR / "manifest.toml",
+        waynet=_write_zen_waynet(tmp_path / "TESTWORLD_TRIGGER_UC.ZEN"),
+        external_symbols=EXTERNALS,
+        hero_waypoint="HERO",
+    )
+
+    game.goto_wp("FAR")
+    game.goto_wp("FAR")
+
+    assert game.script.int("pc_trigger_runs") == 1
+    assert game.script.int("npc_trigger_runs") == 0
+
+    game.goto_wp("HERO")
+    game.goto_wp("FAR")
+    game.goto_wp("HERO")
+    game.goto_wp("FAR")
+
+    assert game.script.int("pc_trigger_runs") == 2
+    assert game.trigger("TRIGGER_PC_TEST").activation_count == 2
+    assert game.trigger("TRIGGER_PC_TEST").remaining_activations == 0
+
+    game.world.place_npc("NPC_Baron", "FAR")
+
+    assert game.script.int("npc_trigger_runs") == 1
+    assert game.script.int("pc_trigger_runs") == 2
 
 
 def test_command_api_moves_talks_selects_and_queries_snapshots() -> None:

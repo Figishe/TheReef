@@ -635,9 +635,13 @@ No GMBT, Spacer, GothicStarter, or OutputUnits command is part of verification.
 2. ~~Evaluate daily routines and time ranges.~~ Implemented with `TA_*`
    interval collection, virtual time changes, immediate placement, midnight
    ranges, and unresolved-location reporting.
-3. Add deterministic AI queue stepping instead of immediate movement.
-4. Support save/load snapshots and scenario replay.
-5. Add trigger-zone commands and scripted world events.
+3. Deterministic AI queue stepping is intentionally out of scope for the
+   current tool.
+4. Save/load snapshots and scenario replay are intentionally out of scope.
+5. ~~Add trigger-zone commands and scripted world events.~~ Implemented for
+   `oCTriggerScript`: ASCII `_UC.ZEN` bbox parsing, PC/NPC filters, activation
+   limits, waypoint entry detection, Daedalus `scriptFunc` execution, and
+   trigger-state assertions.
 6. Expand grammar coverage to the rest of Unified Snowball.
 7. Model quest log functions if TheReef starts using them.
 8. Add property-based parser/interpreter tests.

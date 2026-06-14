@@ -23,6 +23,8 @@ var int boot_order;
 var int scenario_flag;
 var int dialogue_runs;
 var int choice_runs;
+var int pc_trigger_runs;
+var int npc_trigger_runs;
 
 instance PC_Hero(C_NPC) { id = 1; };
 instance NPC_Baron(C_NPC) {
@@ -81,4 +83,12 @@ func void Rtn_start_2() {
 func void Rtn_night_2() {
     TA_Stand(22, 00, 06, 00, "FAR");
     TA_Stand(06, 00, 22, 00, "BARON");
+};
+
+func void TRIGGER_PC_TEST() {
+    pc_trigger_runs += 1;
+};
+
+func void TRIGGER_NPC_TEST() {
+    npc_trigger_runs += 1;
 };
