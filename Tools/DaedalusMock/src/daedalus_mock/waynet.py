@@ -4,6 +4,7 @@ from dataclasses import dataclass, fields, is_dataclass
 import json
 from math import dist
 from pathlib import Path
+import re
 from typing import Iterable, Iterator
 
 from daedalus_mock import ast
@@ -110,6 +111,93 @@ class Waynet:
                 f"edge references missing waypoint {error.args[0]!r}"
             ) from error
 
+    @classmethod
+    def load_zen(cls, path: Path | str) -> Waynet:
+        source = Path(path)
+        try:
+            text = source.read_text(encoding="cp1251")
+        except OSError as error:
+            raise WaynetFormatError(
+                f"cannot load waynet {source}: {error}"
+            ) from error
+
+        lines = text.splitlines()
+        header = "\n".join(lines[:12]).casefold()
+        if (
+            "zengin archive" not in header
+            or "zcarchivergeneric" not in header
+            or "\nascii\n" not in f"\n{header}\n"
+        ):
+            raise WaynetFormatError(
+                f"{source} is not a supported ASCII ZenGin archive"
+            )
+
+        try:
+            waynet_start = next(
+                index
+                for index, line in enumerate(lines)
+                if line.strip().casefold().startswith("[waynet ")
+            )
+        except StopIteration as error:
+            raise WaynetFormatError(f"{source} has no WayNet section") from error
+
+        objects: dict[int, Waypoint] = {}
+        endpoints: dict[int, dict[str, int]] = {}
+        for index in range(waynet_start + 1, len(lines)):
+            match = _ZEN_WAYPOINT_HEADER.fullmatch(lines[index].strip())
+            if match is None:
+                continue
+            kind, edge_index, class_name, object_id = match.groups()
+            object_key = int(object_id)
+            if kind.casefold() in {"wayl", "wayr"}:
+                endpoints.setdefault(int(edge_index), {})[
+                    kind[-1].casefold()
+                ] = object_key
+            if class_name.casefold() != "zcwaypoint":
+                continue
+
+            values = _zen_object_fields(lines, index)
+            objects[object_key] = _zen_waypoint(source, object_key, values)
+
+        if not objects:
+            raise WaynetFormatError(f"{source} WayNet contains no waypoints")
+
+        edges: list[tuple[str, str]] = []
+        for edge_index, sides in sorted(endpoints.items()):
+            if set(sides) != {"l", "r"}:
+                raise WaynetFormatError(f"incomplete WayNet edge {edge_index}")
+            missing = [
+                object_id
+                for object_id in (sides["l"], sides["r"])
+                if object_id not in objects
+            ]
+            if missing:
+                raise WaynetFormatError(
+                    f"WayNet edge {edge_index} references undefined "
+                    f"waypoint object {missing[0]}"
+                )
+            edges.append(
+                (objects[sides["l"]].name, objects[sides["r"]].name)
+            )
+
+        freepoints: list[Waypoint] = []
+        for index, line in enumerate(lines):
+            if _ZEN_VOB_SPOT_HEADER.fullmatch(line.strip()) is None:
+                continue
+            values = _zen_object_fields(lines, index)
+            name = values.get("vobname", "")
+            if not name:
+                continue
+            freepoints.append(
+                _zen_positioned_name(
+                    source,
+                    f"freepoint {name!r}",
+                    name,
+                    values.get("trafoostowspos", ""),
+                )
+            )
+        return cls((*objects.values(), *freepoints), edges)
+
     def __getitem__(self, name: str) -> Waypoint:
         try:
             return self._waypoints[name.casefold()]
@@ -133,6 +221,56 @@ class Waynet:
 
     def distance(self, left: str, right: str) -> float:
         return dist(self.position(left), self.position(right))
+
+
+_ZEN_WAYPOINT_HEADER = re.compile(
+    r"\[(waypoint|wayl|wayr)(\d+)\s+(\S+)\s+\d+\s+(\d+)\]",
+    re.IGNORECASE,
+)
+_ZEN_VOB_SPOT_HEADER = re.compile(
+    r"\[[^\]]*\bzcVobSpot(?::\S+)?\s+\d+\s+\d+\]",
+    re.IGNORECASE,
+)
+_ZEN_FIELD = re.compile(r"([^=]+)=[^:]+:(.*)")
+
+
+def _zen_object_fields(lines: list[str], index: int) -> dict[str, str]:
+    values: dict[str, str] = {}
+    for body_line in lines[index + 1 :]:
+        stripped = body_line.strip()
+        if stripped == "[]":
+            break
+        field = _ZEN_FIELD.fullmatch(stripped)
+        if field is not None:
+            values[field.group(1).casefold()] = field.group(2)
+    return values
+
+
+def _zen_waypoint(
+    source: Path, object_id: int, values: dict[str, str]
+) -> Waypoint:
+    return _zen_positioned_name(
+        source,
+        f"waypoint object {object_id}",
+        values.get("wpname", ""),
+        values.get("position", ""),
+    )
+
+
+def _zen_positioned_name(
+    source: Path, label: str, name: str, raw_position: str
+) -> Waypoint:
+    try:
+        position = tuple(float(value) for value in raw_position.split())
+    except ValueError as error:
+        raise WaynetFormatError(
+            f"{source} {label} has invalid position"
+        ) from error
+    if not name or len(position) != 3:
+        raise WaynetFormatError(
+            f"{source} {label} has invalid name or position"
+        )
+    return Waypoint(name, position)
 
 
 _WAYPOINT_ARGUMENTS = {

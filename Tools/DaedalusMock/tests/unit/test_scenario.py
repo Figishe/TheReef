@@ -14,6 +14,43 @@ EXTERNALS = ExternalSymbols(
 )
 
 
+def _write_zen_waynet(path: Path) -> Path:
+    waypoints = (
+        ("HERO", 1, "0 0 0"),
+        ("BARON", 2, "100 0 0"),
+        ("FAR", 3, "1000 0 0"),
+    )
+    bodies = "\n".join(
+        (
+            f"[waypoint{index} zCWaypoint 0 {object_id}]\n"
+            f"wpName=string:{name}\n"
+            f"position=vec3:{position}\n"
+            "[]"
+        )
+        for index, (name, object_id, position) in enumerate(waypoints)
+    )
+    path.write_text(
+        "\n".join(
+            (
+                "ZenGin Archive",
+                "ver 1",
+                "zCArchiverGeneric",
+                "ASCII",
+                "END",
+                "[WayNet % 0 0]",
+                "[% zCWayNet 0 10]",
+                "numWaypoints=int:3",
+                bodies,
+                "numWays=int:0",
+                "[]",
+                "[]",
+            )
+        ),
+        encoding="cp1251",
+    )
+    return path
+
+
 def _new_game() -> TheReefGame:
     return TheReefGame.new_game(
         "TESTWORLD",
@@ -22,6 +59,19 @@ def _new_game() -> TheReefGame:
         external_symbols=EXTERNALS,
         hero_waypoint="HERO",
     )
+
+
+def test_new_game_accepts_an_explicit_uc_zen_waynet(tmp_path: Path) -> None:
+    game = TheReefGame.new_game(
+        "TESTWORLD",
+        manifest=FIXTURE_DIR / "manifest.toml",
+        waynet=_write_zen_waynet(tmp_path / "TESTWORLD_UC.ZEN"),
+        external_symbols=EXTERNALS,
+        hero_waypoint="HERO",
+    )
+
+    assert game.hero.position == (0.0, 0.0, 0.0)
+    assert game.npc("NPC_Baron").position == (100.0, 0.0, 0.0)
 
 
 def test_new_game_runs_startup_then_init_and_binds_npc_globals() -> None:

@@ -16,6 +16,14 @@ from daedalus_mock.world import Entity, World
 
 
 _PROJECT_DIR = Path(__file__).resolve().parents[2]
+_WORLD_DIR = (
+    _PROJECT_DIR.parents[1]
+    / "Gothic"
+    / "_work"
+    / "data"
+    / "Worlds"
+    / "TheReef"
+)
 _DEFAULT_MANIFEST = _PROJECT_DIR / "config" / "thereef_mvp.toml"
 _DEFAULT_EXTERNALS = _PROJECT_DIR / "config" / "external_symbols.toml"
 _DEFAULT_HERO_WAYPOINTS = {
@@ -240,9 +248,13 @@ def _load_waynet(
     path = (
         Path(waynet)
         if waynet is not None
-        else _PROJECT_DIR / "fixtures" / f"{world.casefold()}_waynet.json"
+        else _WORLD_DIR / f"{world.upper()}_UC.ZEN"
     )
-    return Waynet.load(path)
+    return (
+        Waynet.load_zen(path)
+        if path.suffix.casefold() == ".zen"
+        else Waynet.load(path)
+    )
 
 
 def _default_hero_waypoint(world: str, waynet: Waynet) -> str:

@@ -18,6 +18,101 @@ def _write_waynet(path: Path, data: object) -> Path:
     return path
 
 
+def _write_zen(path: Path, waynet: str) -> Path:
+    path.write_text(
+        "\n".join(
+            (
+                "ZenGin Archive",
+                "ver 1",
+                "zCArchiverGeneric",
+                "ASCII",
+                "saveGame 0",
+                "date 14.6.2026 12:00:00",
+                "user test",
+                "END",
+                "objects 8",
+                "END",
+                "[WayNet % 0 0]",
+                "    [% zCWayNet 0 1]",
+                waynet,
+                "    []",
+                "[]",
+            )
+        ),
+        encoding="cp1251",
+    )
+    return path
+
+
+def test_load_zen_resolves_waypoint_objects_and_edges(tmp_path: Path) -> None:
+    path = _write_zen(
+        tmp_path / "TESTWORLD_UC.ZEN",
+        """
+        numWaypoints=int:1
+        [waypoint0 zCWaypoint 0 10]
+            wpName=string:START
+            position=vec3:1 2 3
+        []
+        numWays=int:2
+        [wayl0 § 0 10]
+        [wayr0 zCWaypoint 0 11]
+            wpName=string:MIDDLE
+            position=vec3:4.5 5 6
+        []
+        [wayl1 § 0 11]
+        [wayr1 zCWaypoint 0 12]
+            wpName=string:END
+            position=vec3:-1 0 8
+        []
+        """.strip(),
+    )
+
+    waynet = Waynet.load_zen(path)
+
+    assert len(waynet) == 3
+    assert waynet.position("start") == (1.0, 2.0, 3.0)
+    assert waynet.position("MIDDLE") == (4.5, 5.0, 6.0)
+    assert waynet.edges == (("START", "MIDDLE"), ("MIDDLE", "END"))
+
+
+def test_load_zen_rejects_undefined_waypoint_reference(tmp_path: Path) -> None:
+    path = _write_zen(
+        tmp_path / "BROKEN_UC.ZEN",
+        """
+        numWaypoints=int:1
+        [waypoint0 zCWaypoint 0 10]
+            wpName=string:START
+            position=vec3:1 2 3
+        []
+        numWays=int:1
+        [wayl0 § 0 10]
+        [wayr0 § 0 99]
+        """.strip(),
+    )
+
+    with pytest.raises(
+        WaynetFormatError, match="undefined waypoint object 99"
+    ):
+        Waynet.load_zen(path)
+
+
+def test_load_zen_rejects_malformed_waypoint_position(tmp_path: Path) -> None:
+    path = _write_zen(
+        tmp_path / "BROKEN_UC.ZEN",
+        """
+        numWaypoints=int:1
+        [waypoint0 zCWaypoint 0 10]
+            wpName=string:START
+            position=vec3:1 2
+        []
+        numWays=int:0
+        """.strip(),
+    )
+
+    with pytest.raises(WaynetFormatError, match="invalid name or position"):
+        Waynet.load_zen(path)
+
+
 def test_loads_case_insensitive_waypoints_and_calculates_distance(
     tmp_path: Path,
 ) -> None:
@@ -79,23 +174,40 @@ def test_rejects_invalid_waynet_json(tmp_path: Path, data: object) -> None:
         Waynet.load(path)
 
 
-def test_generated_world_fixtures_match_current_zen_baseline() -> None:
-    project_dir = Path(__file__).parents[2]
+def test_loads_current_uncompiled_world_waynets() -> None:
+    repo_dir = Path(__file__).parents[4]
+    world_dir = repo_dir / "Gothic" / "_work" / "data" / "Worlds" / "TheReef"
 
-    intro = Waynet.load(project_dir / "fixtures" / "reefintro_waynet.json")
-    coast = Waynet.load(project_dir / "fixtures" / "reefcoast_waynet.json")
+    intro = Waynet.load_zen(world_dir / "REEFINTRO_UC.ZEN")
+    coast = Waynet.load_zen(world_dir / "REEFCOAST_UC.ZEN")
 
     assert len(intro) == 38
-    assert len(coast) == 226
+    assert len(intro.edges) == 41
+    assert len(coast) == 380
+    assert len(coast.edges) == 271
+    assert "ROAD_ROCKSLIDE_BARON" in coast
+    assert coast.position("FP_ROAM_HUNT_MOLERAT1") == (
+        -12467.5762,
+        3704.8877,
+        5319.81055,
+    )
 
 
-def test_fixtures_cover_all_literal_waypoints_in_mvp_manifest() -> None:
+def test_live_waynets_report_missing_literal_locations_in_mvp_manifest() -> None:
     project_dir = Path(__file__).parents[2]
+    world_dir = (
+        Path(__file__).parents[4]
+        / "Gothic"
+        / "_work"
+        / "data"
+        / "Worlds"
+        / "TheReef"
+    )
     corpus = load_manifest(project_dir / "config" / "thereef_mvp.toml")
     modules = [parse_document(document) for document in corpus.documents]
     waynets = (
-        Waynet.load(project_dir / "fixtures" / "reefintro_waynet.json"),
-        Waynet.load(project_dir / "fixtures" / "reefcoast_waynet.json"),
+        Waynet.load_zen(world_dir / "REEFINTRO_UC.ZEN"),
+        Waynet.load_zen(world_dir / "REEFCOAST_UC.ZEN"),
     )
 
     assert audit_missing_waypoints(modules, waynets) == (

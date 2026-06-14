@@ -21,6 +21,17 @@ from daedalus_mock.waynet import Waynet, audit_missing_waypoints
 from daedalus_mock.world import World
 
 
+_PROJECT_DIR = Path(__file__).resolve().parents[2]
+_WORLD_DIR = (
+    _PROJECT_DIR.parents[1]
+    / "Gothic"
+    / "_work"
+    / "data"
+    / "Worlds"
+    / "TheReef"
+)
+
+
 @dataclass(frozen=True, slots=True)
 class FallbackReference:
     symbol: str
@@ -215,11 +226,17 @@ def _load_waynets(
 ) -> tuple[Waynet, ...]:
     if waynets is None:
         paths = sorted(
-            (config.parent.parent / "fixtures").glob("*_waynet.json"),
+            _WORLD_DIR.glob("*_UC.ZEN"),
             key=lambda path: path.name.casefold(),
         )
-        return tuple(Waynet.load(path) for path in paths)
+        return tuple(Waynet.load_zen(path) for path in paths)
     return tuple(
-        waynet if isinstance(waynet, Waynet) else Waynet.load(waynet)
+        (
+            waynet
+            if isinstance(waynet, Waynet)
+            else Waynet.load_zen(waynet)
+            if Path(waynet).suffix.casefold() == ".zen"
+            else Waynet.load(waynet)
+        )
         for waynet in waynets
     )

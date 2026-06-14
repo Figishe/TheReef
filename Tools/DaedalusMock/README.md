@@ -5,8 +5,8 @@ testing TheReef story scripts without launching the game.
 
 It loads the cp1251 Daedalus sources listed in
 `config/thereef_mvp.toml`, links them against
-`config/external_symbols.toml`, and executes story logic against JSON waynet
-fixtures.
+`config/external_symbols.toml`, and executes story logic against waynets read
+directly from the current ASCII `_UC.ZEN` worlds.
 
 ## Setup
 
@@ -36,12 +36,13 @@ The report includes:
 
 - source and parse failures;
 - link failures and unresolved data symbols;
-- referenced waypoints absent from the current JSON fixtures;
+- referenced spatial names absent from the current `_UC.ZEN` waynets;
 - Tier A and Tier B builtin coverage;
 - Tier C fallback call references grouped by symbol and source file.
 
-Known missing waypoint fixture entries are reported but do not make the audit
-command fail. Parse, link, unresolved-symbol, and required-builtin failures do.
+Known missing locations are reported but do not make the audit command fail.
+Parse, link, unresolved-symbol, and required-builtin failures do make the
+command fail.
 
 The equivalent module command is:
 
@@ -149,9 +150,30 @@ warns once per symbol, and returns a neutral value.
    `tests/unit/test_builtin_dispatch.py`.
 4. Run the audit and verify the symbol no longer appears under fallback calls.
 
-## Adding Waypoint Data
+## Waynet Data
 
-Waynet fixtures are UTF-8 JSON files in `fixtures/`:
+`TheReefGame.new_game("REEFCOAST")` automatically reads:
+
+```text
+Gothic/_work/data/Worlds/TheReef/REEFCOAST_UC.ZEN
+```
+
+The ASCII ZenGin parser fully reads the `WayNet` section: standalone
+`waypointN` objects, waypoint objects embedded in `waylN`/`wayrN` edge pairs,
+object references, waypoint names, positions, and graph edges. Outside that
+section it extracts only named `zCVobSpot` freepoints as locations without
+graph edges. Other world objects are ignored.
+
+An explicit ASCII ZEN can also be supplied:
+
+```python
+game = TheReefGame.new_game(
+    "MYWORLD",
+    waynet="Gothic/_work/data/Worlds/MyMod/MYWORLD_UC.ZEN",
+)
+```
+
+Small isolated tests may still use explicit UTF-8 JSON fixtures:
 
 ```json
 {
@@ -162,15 +184,14 @@ Waynet fixtures are UTF-8 JSON files in `fixtures/`:
 }
 ```
 
-Use names and coordinates extracted from the matching world baseline. Do not
-invent coordinates merely to silence the audit. Add or update a fixture test in
-`tests/unit/test_waynet.py`.
+JSON files are not used by the default TheReef scenario or audit flow.
 
 ## Non-Goals
 
 DaedalusMock does not:
 
-- parse compiled DAT files or binary ZEN files;
+- parse compiled DAT files or compiled/binary ZEN files;
+- parse vobs other than named `zCVobSpot` freepoints;
 - simulate full ZenGin AI queues, combat, perception, pathfinding, routines,
   animation timing, rendering, sound, cameras, Ikarus memory, or LeGo internals;
 - reproduce OutputUnits or voice behavior;
@@ -179,4 +200,4 @@ DaedalusMock does not:
 - replace an in-engine Gothic test pass.
 
 Movement builtins are immediate, routine changes do not schedule movement, and
-waypoints come only from explicit JSON fixtures.
+waynet movement uses coordinates loaded from the current `_UC.ZEN`.

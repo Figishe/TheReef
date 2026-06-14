@@ -20,15 +20,22 @@ depending on a manually synchronized JSON copy.
 ## Supported Input
 
 The loader supports ZenGin ASCII archives produced as uncompiled `_UC.ZEN`
-files. It parses only the `WayNet` object and ignores the rest of the world.
+files. It parses the `WayNet` object and extracts named `zCVobSpot` freepoints,
+while ignoring other world data.
 
 Inside `WayNet`, the loader reads:
 
+- standalone `zCWaypoint` objects declared in `waypointN` entries;
 - `zCWaypoint` objects declared in `waylN` and `wayrN` entries;
 - waypoint object references used by later edges;
 - `wpName`;
 - `position`;
 - each paired `waylN` and `wayrN` entry as an undirected edge.
+
+Outside `WayNet`, the loader additionally reads:
+
+- named `zCVobSpot` freepoints, using `vobName` and `trafoOSToWSPos`, as
+  locations without graph edges.
 
 The parser is case-insensitive where ZenGin field names are structural, but
 preserves waypoint names exactly as stored in the archive.
@@ -74,7 +81,7 @@ The complete DaedalusMock test suite remains the final regression check.
 ## Non-Goals
 
 - Parsing compiled or binary ZEN archives.
-- Parsing vobs, meshes, materials, freepoints, or other world objects.
+- Parsing vobs other than named `zCVobSpot` freepoints.
 - Writing or modifying ZEN files.
 - Replacing JSON fixtures where a small synthetic waynet is clearer for a
   focused unit test.
