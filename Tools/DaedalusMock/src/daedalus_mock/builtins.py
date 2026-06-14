@@ -214,6 +214,28 @@ class GothicRuntime:
     def choices(self, info: RuntimeObject) -> tuple[DialogueChoice, ...]:
         return tuple(self._choices.get(id(info), ()))
 
+    def mark_info_known(self, info: RuntimeObject) -> None:
+        self._known_infos.add(id(info))
+
+    def forget_info(self, info: RuntimeObject) -> None:
+        self._known_infos.discard(id(info))
+
+    def knows_info(self, info: RuntimeObject) -> bool:
+        return id(info) in self._known_infos
+
+    def clear_available_infos(self) -> None:
+        self._available_infos.clear()
+
+    def begin_dialogue(self, npc: Entity) -> None:
+        if not self.world.contains(npc):
+            raise ValueError(f"entity {npc.id} does not belong to this world")
+        self.dialogue_npc = npc
+        self.dialogue_active = True
+
+    def end_dialogue(self) -> None:
+        self.dialogue_active = False
+        self.dialogue_npc = None
+
     def _resolve_entity(self, value: object) -> Entity | None:
         if isinstance(value, Entity):
             return value if self.world.contains(value) else None
@@ -476,13 +498,11 @@ def _require_function(value: object) -> Symbol:
 
 
 def _start_dialogue(runtime: GothicRuntime, npc: object) -> None:
-    runtime.dialogue_npc = runtime._require_entity(npc)
-    runtime.dialogue_active = True
+    runtime.begin_dialogue(runtime._require_entity(npc))
 
 
 def _stop_dialogue(runtime: GothicRuntime) -> None:
-    runtime.dialogue_active = False
-    runtime.dialogue_npc = None
+    runtime.end_dialogue()
 
 
 def _transfer_items(
@@ -533,11 +553,11 @@ def _equip_item(
 def _set_knows_info(
     runtime: GothicRuntime, info: object, knows: object
 ) -> None:
-    key = id(_require_template(info))
+    template = _require_template(info)
     if bool(knows):
-        runtime._known_infos.add(key)
+        runtime.mark_info_known(template)
     else:
-        runtime._known_infos.discard(key)
+        runtime.forget_info(template)
 
 
 def _set_time(runtime: GothicRuntime, hour: object, minute: object) -> None:
