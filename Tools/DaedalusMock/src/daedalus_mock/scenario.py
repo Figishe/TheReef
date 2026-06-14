@@ -8,6 +8,7 @@ from daedalus_mock.dialogue import DialogueEngine, DialogueSnapshot
 from daedalus_mock.interpreter import Interpreter, InterpreterError
 from daedalus_mock.linker import ExternalSymbols, Linker, load_external_symbols
 from daedalus_mock.parser import parse_document
+from daedalus_mock.routines import RoutineCoordinator
 from daedalus_mock.source_loader import load_manifest
 from daedalus_mock.symbols import SymbolKind
 from daedalus_mock.values import RuntimeObject
@@ -37,7 +38,11 @@ class NpcSnapshot:
     name: str
     entity_id: int
     position: tuple[float, float, float]
+    waypoint: str | None
     routine: str | None
+    action: str | None
+    routine_interval: tuple[tuple[int, int], tuple[int, int]] | None
+    routine_location_resolved: bool
     alive: bool
 
 
@@ -89,6 +94,14 @@ class WorldCommands:
     def kill(self, npc: str) -> NpcSnapshot:
         entity = self._game.entity(npc)
         self._game.runtime.world.set_alive(entity, False)
+        return _snapshot(entity)
+
+    def set_time(self, hour: int, minute: int) -> None:
+        self._game.runtime.set_time(hour, minute)
+
+    def exchange_routine(self, npc: str, routine: str) -> NpcSnapshot:
+        entity = self._game.entity(npc)
+        self._game.runtime.exchange_routine(entity, routine)
         return _snapshot(entity)
 
 
@@ -149,6 +162,7 @@ class TheReefGame:
         runtime = GothicRuntime(engine_world)
         runtime.registry.strict = strict
         interpreter = Interpreter(program, builtin_registry=runtime.registry)
+        routines = RoutineCoordinator(interpreter, runtime)
 
         hero_template = interpreter.get_instance(hero)
         if program.symbols.get("hero") is not None:
@@ -161,6 +175,7 @@ class TheReefGame:
         _call_if_available(interpreter, f"STARTUP_{world_name}")
         _call_if_available(interpreter, f"INIT_{world_name}")
         _call_if_available(interpreter, "B_InitNpcGlobals")
+        routines.apply_initial_all()
 
         return cls(
             interpreter,
@@ -278,6 +293,10 @@ def _snapshot(entity: Entity) -> NpcSnapshot:
         name=entity.template.name,
         entity_id=entity.entity_id,
         position=entity.position,
+        waypoint=entity.waypoint,
         routine=entity.routine,
+        action=entity.action,
+        routine_interval=entity.routine_interval,
+        routine_location_resolved=entity.routine_location_resolved,
         alive=entity.alive,
     )

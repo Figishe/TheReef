@@ -21,7 +21,7 @@ from daedalus_mock.source_loader import load_manifest
 from daedalus_mock.symbols import Symbol, SymbolKind
 from daedalus_mock.values import RuntimeObject, TypeSpec
 from daedalus_mock.waynet import MissingWaypointError, Waynet, Waypoint
-from daedalus_mock.world import Entity, World
+from daedalus_mock.world import Entity, RoutineEntry, World
 
 
 def _template(name: str, type_name: str = "C_NPC") -> RuntimeObject:
@@ -88,6 +88,55 @@ def test_placement_movement_routines_and_distances_are_immediate() -> None:
     assert baron.position == (3.0, 4.0, 0.0)
     assert rigger.position == baron.position
     assert baron.routine == "rtn_arrival_101"
+
+
+def test_routine_entries_use_half_open_intervals_and_cross_midnight() -> None:
+    daytime = RoutineEntry("TA_Stand", 16, 33, 23, 0, "NEAR")
+    overnight = RoutineEntry("TA_Stand", 23, 0, 6, 0, "FAR")
+
+    assert not daytime.is_active(16, 32)
+    assert daytime.is_active(16, 33)
+    assert daytime.is_active(22, 59)
+    assert not daytime.is_active(23, 0)
+
+    assert overnight.is_active(23, 0)
+    assert overnight.is_active(0, 0)
+    assert overnight.is_active(5, 59)
+    assert not overnight.is_active(6, 0)
+
+
+def test_world_applies_active_routine_entry_immediately() -> None:
+    world = World(_waynet())
+    baron = world.insert_npc(_template("NPC_Baron"), "START")
+    entries = (
+        RoutineEntry("TA_Stand", 0, 0, 16, 33, "NEAR"),
+        RoutineEntry("TA_Smalltalk", 16, 33, 24, 0, "FAR"),
+    )
+
+    world.apply_routine(baron, "detour", entries, 16, 33)
+
+    assert baron.routine == "detour"
+    assert baron.waypoint == "FAR"
+    assert baron.action == "TA_Smalltalk"
+    assert baron.routine_interval == ((16, 33), (24, 0))
+    assert baron.position == (30.0, 40.0, 0.0)
+
+
+def test_world_preserves_position_for_missing_routine_location() -> None:
+    world = World(_waynet())
+    baron = world.insert_npc(_template("NPC_Baron"), "START")
+
+    world.apply_routine(
+        baron,
+        "missing",
+        (RoutineEntry("TA_Stand", 0, 0, 24, 0, "UNKNOWN"),),
+        12,
+        0,
+    )
+
+    assert baron.waypoint == "UNKNOWN"
+    assert not baron.routine_location_resolved
+    assert baron.position == (0.0, 0.0, 0.0)
 
 
 def test_entity_handle_delegates_script_fields_to_its_template() -> None:

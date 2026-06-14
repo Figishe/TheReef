@@ -10,7 +10,8 @@ from daedalus_mock.values import TypeSpec
 
 FIXTURE_DIR = Path(__file__).parents[1] / "fixtures" / "scenario"
 EXTERNALS = ExternalSymbols(
-    data=(("ExternalItem", TypeSpec("C_ITEM")),)
+    data=(("ExternalItem", TypeSpec("C_ITEM")),),
+    functions=(("TA_Stand", TypeSpec("void")),),
 )
 
 
@@ -81,6 +82,33 @@ def test_new_game_runs_startup_then_init_and_binds_npc_globals() -> None:
     assert game.hero.name == "PC_Hero"
     assert game.npc("NPC_Baron").position == (100.0, 0.0, 0.0)
     assert game.interpreter.get_global("Baron") is game.entity("NPC_Baron")
+
+
+def test_new_game_applies_daily_routine_and_time_changes() -> None:
+    game = _new_game()
+
+    assert game.npc("NPC_Baron").waypoint == "BARON"
+    assert game.npc("NPC_Baron").action == "TA_Stand"
+    assert game.npc("NPC_Baron").routine_interval == ((0, 0), (12, 0))
+
+    game.world.set_time(12, 0)
+
+    assert game.npc("NPC_Baron").waypoint == "FAR"
+    assert game.npc("NPC_Baron").routine_interval == ((12, 0), (24, 0))
+
+
+def test_exchange_routine_resolves_npc_id_and_crosses_midnight() -> None:
+    game = _new_game()
+
+    game.world.set_time(23, 0)
+    game.world.exchange_routine("NPC_Baron", "night")
+
+    assert game.npc("NPC_Baron").routine == "night"
+    assert game.npc("NPC_Baron").waypoint == "FAR"
+
+    game.world.set_time(6, 0)
+
+    assert game.npc("NPC_Baron").waypoint == "BARON"
 
 
 def test_command_api_moves_talks_selects_and_queries_snapshots() -> None:

@@ -26,6 +26,10 @@ def test_audit_reports_mvp_coverage_fallbacks_and_waypoints() -> None:
     assert report.tier_b_registered == len(TIER_B_RECORDED_NOOPS)
     assert report.missing_required_builtins == ()
     assert any(call.symbol == "MEM_InitAll" for call in report.fallback_calls)
+    assert not any(
+        call.symbol.casefold().startswith("ta_")
+        for call in report.fallback_calls
+    )
 
     rendered = report.render()
     assert "parse failures: 0" in rendered

@@ -196,8 +196,39 @@ This can drive mission conditions that use `Npc_IsDead`.
 assert game.npc("NPC_Rigger").routine == "to_bridge"
 ```
 
-Routine changes are stored immediately. DaedalusMock does not simulate the NPC
-walking through the world after the routine change.
+Daily routine functions are evaluated against the virtual world time:
+
+```python
+game.world.set_time(16, 32)
+game.world.exchange_routine("NPC_Rigger", "detour_camp_arrival")
+
+rigger = game.npc("NPC_Rigger")
+assert rigger.waypoint == "ROAD_ROCKSLIDE_RIGGER"
+assert rigger.action == "TA_Stand"
+assert rigger.routine_interval == ((0, 0), (16, 33))
+
+game.world.set_time(16, 33)
+
+rigger = game.npc("NPC_Rigger")
+assert rigger.waypoint == "DETOUR_CAMP_RIGGER"
+```
+
+`TA_*` intervals include their start and exclude their end. Intervals crossing
+midnight are supported. Changing time reevaluates all currently registered
+routines.
+
+If a routine references a location absent from `_UC.ZEN`, the target name is
+still visible but coordinates are left unchanged:
+
+```python
+assert not game.npc("NPC_Rigger").routine_location_resolved
+```
+
+The audit command lists the same missing location. This allows mission logic to
+continue while keeping the world-data problem visible.
+
+Routine changes and placement are immediate. DaedalusMock does not simulate an
+NPC walking to the selected location or executing the real AI state.
 
 ### Recorded Story Events
 
@@ -435,7 +466,7 @@ DaedalusMock does not:
 - parse compiled DAT files or compiled/binary ZEN files;
 - parse world vobs other than named `zCVobSpot` freepoints;
 - simulate real pathfinding or NPC travel time;
-- simulate full AI queues, combat, perception, or routine scheduling;
+- simulate full AI queues, combat, perception, or AI-state execution;
 - reproduce animation timing, rendering, sound, cameras, or voice playback;
 - emulate Ikarus memory or LeGo internals;
 - run GMBT;

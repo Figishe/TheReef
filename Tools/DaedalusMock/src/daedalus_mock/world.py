@@ -7,6 +7,31 @@ from daedalus_mock.values import RuntimeObject
 from daedalus_mock.waynet import Waynet
 
 
+@dataclass(frozen=True, slots=True)
+class RoutineEntry:
+    action: str
+    start_hour: int
+    start_minute: int
+    end_hour: int
+    end_minute: int
+    waypoint: str
+
+    def __post_init__(self) -> None:
+        _validate_time(self.start_hour, self.start_minute, endpoint=False)
+        _validate_time(self.end_hour, self.end_minute, endpoint=True)
+
+    def is_active(self, hour: int, minute: int) -> bool:
+        _validate_time(hour, minute, endpoint=False)
+        current = hour * 60 + minute
+        start = self.start_hour * 60 + self.start_minute
+        end = self.end_hour * 60 + self.end_minute
+        if start == end:
+            return True
+        if end > start:
+            return start <= current < end
+        return current >= start or current < end
+
+
 @dataclass(slots=True)
 class _InventorySlot:
     template: RuntimeObject
@@ -24,7 +49,11 @@ class Entity:
     entity_id: int
     template: RuntimeObject
     position: tuple[float, float, float]
+    waypoint: str | None = None
     routine: str | None = None
+    action: str | None = None
+    routine_interval: tuple[tuple[int, int], tuple[int, int]] | None = None
+    routine_location_resolved: bool = True
     alive: bool = True
     _inventory: dict[int, _InventorySlot] = field(default_factory=dict)
     _equipped_armor: RuntimeObject | None = None
@@ -65,6 +94,7 @@ class World:
             self._next_entity_id,
             template,
             self.waynet.position(waypoint),
+            waypoint,
         )
         loadout = self._template_loadouts.get(id(template))
         if loadout is not None:
@@ -110,11 +140,15 @@ class World:
     def move_to_waypoint(self, entity: Entity, waypoint: str) -> None:
         self._require_entity(entity)
         entity.position = self.waynet.position(waypoint)
+        entity.waypoint = self.waynet[waypoint].name
+        entity.routine_location_resolved = True
 
     def move_to_entity(self, entity: Entity, target: Entity) -> None:
         self._require_entity(entity)
         self._require_entity(target)
         entity.position = target.position
+        entity.waypoint = target.waypoint
+        entity.routine_location_resolved = target.routine_location_resolved
 
     def distance_to_waypoint(self, entity: Entity, waypoint: str) -> float:
         self._require_entity(entity)
@@ -128,6 +162,36 @@ class World:
     def set_routine(self, entity: Entity, routine: str) -> None:
         self._require_entity(entity)
         entity.routine = routine.casefold()
+
+    def apply_routine(
+        self,
+        entity: Entity,
+        routine: str,
+        entries: tuple[RoutineEntry, ...],
+        hour: int,
+        minute: int,
+    ) -> None:
+        self._require_entity(entity)
+        active = next(
+            (entry for entry in entries if entry.is_active(hour, minute)),
+            None,
+        )
+        if active is None:
+            raise ValueError(
+                f"routine {routine!r} has no entry active at "
+                f"{hour:02d}:{minute:02d}"
+            )
+        self.set_routine(entity, routine)
+        if active.waypoint in self.waynet:
+            self.move_to_waypoint(entity, active.waypoint)
+        else:
+            entity.waypoint = active.waypoint
+            entity.routine_location_resolved = False
+        entity.action = active.action
+        entity.routine_interval = (
+            (active.start_hour, active.start_minute),
+            (active.end_hour, active.end_minute),
+        )
 
     def set_alive(self, entity: Entity, alive: bool) -> None:
         self._require_entity(entity)
@@ -227,3 +291,11 @@ class World:
 def _require_positive_count(count: int) -> None:
     if count <= 0:
         raise ValueError("item count must be positive")
+
+
+def _validate_time(hour: int, minute: int, *, endpoint: bool) -> None:
+    max_hour = 24 if endpoint else 23
+    if not 0 <= hour <= max_hour or not 0 <= minute <= 59:
+        raise ValueError(f"invalid time {hour:02d}:{minute:02d}")
+    if hour == 24 and minute != 0:
+        raise ValueError(f"invalid time {hour:02d}:{minute:02d}")

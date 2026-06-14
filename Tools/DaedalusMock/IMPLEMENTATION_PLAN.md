@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development` (recommended) or `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status:** Draft for review and architecture discussion.
+**Status:** MVP complete. Post-MVP backlog items 1 and 2 are implemented.
 
 **Goal:** Build a deterministic Python interpreter and Gothic runtime mock that can execute the story-relevant subset of TheReef Daedalus scripts and support pytest assertions over dialogue knowledge, NPC positions, inventory, and story flags.
 
@@ -630,8 +630,11 @@ No GMBT, Spacer, GothicStarter, or OutputUnits command is part of verification.
 
 ## 13. Post-MVP Backlog
 
-1. Import waypoint positions from ASCII or compiled `.ZEN`.
-2. Evaluate daily routines and time ranges.
+1. ~~Import waypoint positions from ASCII or compiled `.ZEN`.~~ Implemented for
+   ASCII `_UC.ZEN`, including WayNet and named `zCVobSpot` freepoints.
+2. ~~Evaluate daily routines and time ranges.~~ Implemented with `TA_*`
+   interval collection, virtual time changes, immediate placement, midnight
+   ranges, and unresolved-location reporting.
 3. Add deterministic AI queue stepping instead of immediate movement.
 4. Support save/load snapshots and scenario replay.
 5. Add trigger-zone commands and scripted world events.

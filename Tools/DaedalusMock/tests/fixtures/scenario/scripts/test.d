@@ -1,5 +1,6 @@
 class C_NPC {
     var int id;
+    var func daily_routine;
 };
 class C_ITEM {
     var int id;
@@ -24,7 +25,10 @@ var int dialogue_runs;
 var int choice_runs;
 
 instance PC_Hero(C_NPC) { id = 1; };
-instance NPC_Baron(C_NPC) { id = 2; };
+instance NPC_Baron(C_NPC) {
+    id = 2;
+    daily_routine = Rtn_start_2;
+};
 instance ItFo_Test(C_ITEM) { id = 10; };
 
 instance DIA_Baron_Test(C_INFO) {
@@ -67,4 +71,14 @@ func int NextLocal() {
     var int counter;
     counter += 1;
     return counter;
+};
+
+func void Rtn_start_2() {
+    TA_Stand(00, 00, 12, 00, "BARON");
+    TA_Stand(12, 00, 24, 00, "FAR");
+};
+
+func void Rtn_night_2() {
+    TA_Stand(22, 00, 06, 00, "FAR");
+    TA_Stand(06, 00, 22, 00, "BARON");
 };

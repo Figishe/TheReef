@@ -189,6 +189,7 @@ def audit_project(
         in (SymbolKind.EXTERNAL_FUNCTION, SymbolKind.FALLBACK_FUNCTION)
         and symbol.reference_paths
         and not registry.is_registered(symbol.name)
+        and not symbol.name.casefold().startswith("ta_")
     )
     return AuditReport(
         config_path,

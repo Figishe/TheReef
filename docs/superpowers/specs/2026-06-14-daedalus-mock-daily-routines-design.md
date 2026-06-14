@@ -39,7 +39,10 @@ Changing one NPC's routine reevaluates that NPC immediately.
 
 ## Runtime Behavior
 
-The initial routine comes from the NPC template's `daily_routine` function.
+The initial routine comes from the NPC template's `daily_routine` function
+when its active entry agrees with the waypoint used by `STARTUP_*` to insert
+the NPC. This protects multi-world scripts from an eagerly initialized
+template routine that belongs to a different world.
 `Npc_ExchangeRoutine(npc, "name")` resolves the function using Gothic naming:
 `Rtn_<name>_<npc id>`.
 
@@ -47,7 +50,10 @@ Applying an active entry:
 
 - stores the normalized routine name;
 - stores the action and interval;
-- moves the NPC immediately to the entry location.
+- moves the NPC immediately when the entry location exists;
+- otherwise stores the unresolved target location and preserves the previous
+  coordinates, allowing story execution to continue while audit reports the
+  world-data gap.
 
 DaedalusMock does not execute the AI state, walk the NPC to the location, or
 advance time automatically.
@@ -76,7 +82,7 @@ Routine evaluation raises a clear error when:
 - time values are outside their valid ranges;
 - a routine function cannot be resolved;
 - a routine contains no entry active at the current time;
-- an active entry references a location absent from the loaded world.
+- a routine contains malformed time data or cannot be resolved.
 
 ## Testing
 

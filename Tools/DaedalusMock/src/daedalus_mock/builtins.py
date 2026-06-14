@@ -200,7 +200,23 @@ class GothicRuntime:
         self.dialogue_npc: Entity | None = None
         self.hour = 0
         self.minute = 0
+        self.routine_handler: Callable[[Entity, str], None] | None = None
+        self.time_handler: Callable[[], None] | None = None
         _register_tier_a(self.registry, self)
+
+    def exchange_routine(self, entity: Entity, routine: str) -> None:
+        if self.routine_handler is None:
+            self.world.set_routine(entity, routine)
+            return
+        self.routine_handler(entity, routine)
+
+    def set_time(self, hour: int, minute: int) -> None:
+        if not 0 <= hour < 24 or not 0 <= minute < 60:
+            raise ValueError("world time must be within 00:00 and 23:59")
+        self.hour = hour
+        self.minute = minute
+        if self.time_handler is not None:
+            self.time_handler()
 
     def set_info_available(
         self, info: RuntimeObject, available: bool
@@ -374,8 +390,8 @@ def _register_tier_a(
     )
     registry.register(
         "Npc_ExchangeRoutine",
-        lambda npc, routine: runtime.world.set_routine(
-            runtime._require_entity(npc), routine
+        lambda npc, routine: runtime.exchange_routine(
+            runtime._require_entity(npc), str(routine)
         ),
     )
     registry.register(
@@ -565,12 +581,7 @@ def _set_knows_info(
 
 
 def _set_time(runtime: GothicRuntime, hour: object, minute: object) -> None:
-    normalized_hour = int(hour)
-    normalized_minute = int(minute)
-    if not 0 <= normalized_hour < 24 or not 0 <= normalized_minute < 60:
-        raise ValueError("world time must be within 00:00 and 23:59")
-    runtime.hour = normalized_hour
-    runtime.minute = normalized_minute
+    runtime.set_time(int(hour), int(minute))
 
 
 def _is_time(
