@@ -16,6 +16,9 @@ dev = [
     "pytest>=8.3,<10",
 ]
 
+[project.scripts]
+daedalus-mock = "daedalus_mock.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
