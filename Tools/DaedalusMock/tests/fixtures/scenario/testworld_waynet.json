@@ -1,0 +1,8 @@
+{
+  "waypoints": {
+    "HERO": {"position": [0, 0, 0]},
+    "BARON": {"position": [100, 0, 0]},
+    "FAR": {"position": [1000, 0, 0]}
+  },
+  "edges": []
+}

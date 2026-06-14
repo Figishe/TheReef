@@ -1,3 +1,5 @@
 """Daedalus interpreter and Gothic runtime mock."""
 
-__all__: list[str] = []
+from daedalus_mock.scenario import NpcSnapshot, TheReefGame
+
+__all__ = ["NpcSnapshot", "TheReefGame"]
