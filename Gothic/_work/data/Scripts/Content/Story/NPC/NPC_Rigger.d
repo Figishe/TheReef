@@ -153,11 +153,11 @@ func void Rtn_detour_return_for_baron_102 ()
 	TA_Stand			(23,00,	24,00,"ROAD_ROCKSLIDE_RIGGER");
 };
 
-func void Rtn_detour_camp_arrival_102 ()
+func void Rtn_camp_reached_arrival_102 ()
 {
 	TA_Stand			(00,00,	16,33,"ROAD_ROCKSLIDE_RIGGER");
-	TA_Stand			(16,33,	23,00,"DETOUR_CAMP_RIGGER");
-	TA_Stand			(23,00,	24,00,"DETOUR_CAMP_RIGGER");
+	TA_Stand			(16,33,	23,00,"CAMP_REACHED_RIGGER");
+	TA_Stand			(23,00,	24,00,"CAMP_REACHED_RIGGER");
 };
 
 

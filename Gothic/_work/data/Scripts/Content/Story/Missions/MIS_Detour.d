@@ -310,8 +310,8 @@ func void PrepareDetourCamp()
 	DetourCampPrepared = TRUE;
 
 	StartWorldTimeTransition(16, 30, 16, 42);
-	Npc_ExchangeRoutine(Baron, "detour_camp_arrival");
-	Npc_ExchangeRoutine(Rigger, "detour_camp_arrival");
+	Npc_ExchangeRoutine(Baron, "camp_reached_arrival");
+	Npc_ExchangeRoutine(Rigger, "camp_reached_arrival");
 };
 
 func void FinishDetour()

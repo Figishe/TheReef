@@ -24,8 +24,8 @@ func int DIA_Baron_CampReached_Condition()
 		return FALSE;
 	};
 
-	return ((Npc_GetDistToWP(Baron, "DETOUR_CAMP_BARON") < Dist_WaypointMid)
-		&& (Npc_GetDistToWP(Rigger, "DETOUR_CAMP_RIGGER") < Dist_WaypointMid));
+	return ((Npc_GetDistToWP(Baron, "CAMP_REACHED_BARON") < Dist_WaypointMid)
+		&& (Npc_GetDistToWP(Rigger, "CAMP_REACHED_RIGGER") < Dist_WaypointMid));
 };
 
 func void DIA_Baron_CampReached_AddChoices()
@@ -243,11 +243,11 @@ func void MIS_Debug_Enter_CampReached()
 	DetourCampObserved = TRUE;
 	DetourCampPrepared = TRUE;
 	SetWorldTimeFrozen(16, 42);
-	Npc_ExchangeRoutine(Baron, "detour_camp_arrival");
-	Npc_ExchangeRoutine(Rigger, "detour_camp_arrival");
-	AI_Teleport(hero, "DETOUR_CAMP_BARON");
-	AI_Teleport(Baron, "DETOUR_CAMP_BARON");
-	AI_Teleport(Rigger, "DETOUR_CAMP_RIGGER");
+	Npc_ExchangeRoutine(Baron, "camp_reached_arrival");
+	Npc_ExchangeRoutine(Rigger, "camp_reached_arrival");
+	AI_Teleport(hero, "CAMP_REACHED_BARON");
+	AI_Teleport(Baron, "CAMP_REACHED_BARON");
+	AI_Teleport(Rigger, "CAMP_REACHED_RIGGER");
 };
 
 func void MIS_Debug_Enter_Headache()
@@ -255,7 +255,7 @@ func void MIS_Debug_Enter_Headache()
 	MIS_Debug_PrepareActors();
 	Npc_ExchangeRoutine(Baron, "headache_camp");
 	Npc_ExchangeRoutine(Rigger, "reef_level0");
-	AI_Teleport(hero, "DETOUR_CAMP_BARON");
-	AI_Teleport(Baron, "DETOUR_CAMP_BARON");
+	AI_Teleport(hero, "CAMP_REACHED_BARON");
+	AI_Teleport(Baron, "CAMP_REACHED_BARON");
 	AI_Teleport(Rigger, "REEF_LEVEL0_RIGGER");
 };
