@@ -488,16 +488,19 @@ func void DIA_Baron_CampReached_Info()
 	TRIA_Invite(Rigger);
 	TRIA_Start();
 
-	AI_Output(Baron, hero, "DIA_BARON_CAMP_REACHED_00_10"); //Думаю, всем и так ясно, что в такую погоду мы туда не полезем. Это верная смерть.
-	AI_Output(Baron, hero, "DIA_BARON_CAMP_REACHED_01_10"); //Это не значит, что можно расслабиться! Даже если дождь будет идти сутки - мы переждем его.
-	AI_Output(Baron, Rigger, "DIA_BARON_CAMP_REACHED_02_10"); //Канат, осмотри скалу у рифа. Только без глупостей.
+	AI_TurnToNpc(Rigger, Baron);
+	AI_Output(self, hero, "DIA_BARON_CAMP_REACHED_00_10"); //Думаю, всем и так ясно, что в такую погоду мы туда не полезем. Это верная смерть.
+	AI_Output(self, hero, "DIA_BARON_CAMP_REACHED_01_10"); //Это не значит, что можно расслабиться! Даже если дождь будет идти сутки - мы переждем его.
+	AI_TurnToNpc(Baron, Rigger);
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_02_10"); //Канат, осмотри скалу у рифа. Только без глупостей.
 
 	TRIA_Next(Rigger);
-	AI_Output(Rigger, Baron, "DIA_BARON_CAMP_REACHED_03_05"); //Посмотрю, где можно прокинуть веревки. Камни уже мокрые, но хоть пойму, за что там цепляться.
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_03_05"); //Посмотрю, где можно прокинуть веревки. Камни уже мокрые, но хоть пойму, за что там цепляться.
 
 	TRIA_Next(Baron);
-	AI_Output(Baron, hero, "DIA_BARON_CAMP_REACHED_04_10"); //Боцман, к тебе другая просьба. У меня голова раскалывается от этой погоды. Найдешь целебные травы - принесешь мне.
-	AI_Output(Baron, hero, "DIA_BARON_CAMP_REACHED_05_10"); //Есть вопросы?
+	AI_TurnToNpc(Baron, hero);
+	AI_Output(self, hero, "DIA_BARON_CAMP_REACHED_04_10"); //Боцман, к тебе другая просьба. У меня голова раскалывается от этой погоды. Найдешь целебные травы - принесешь мне.
+	AI_Output(self, hero, "DIA_BARON_CAMP_REACHED_05_10"); //Есть вопросы?
 
 	DIA_Baron_CampReached_AddChoices();
 };
@@ -508,12 +511,17 @@ func void DIA_Baron_CampReached_StayHere()
 	AI_Output(hero, Baron, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_00_15"); //Значит, остаемся здесь?
 
 	TRIA_Next(Rigger);
-	AI_Output(Rigger, hero, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_01_05"); //Здесь можно скинуть снаряжение и укрыться от дождя.
-	AI_Output(Rigger, hero, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_02_05"); //И пожарить мясо! Черт, как же хочется жрать.
+	AI_TurnToNpc(Baron, Rigger);
+	AI_TurnToNpc(hero, Rigger);
+	AI_TurnToNpc(self, hero);
+	AI_Output(self, hero, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_01_05"); //Здесь можно скинуть снаряжение и укрыться от дождя.
+	AI_Output(self, hero, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_02_05"); //И пожарить мясо! Черт, как же хочется жрать.
 
 	TRIA_Next(Baron);
-	AI_Output(Baron, Rigger, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_03_10"); //Сначала - дело, мясо потом! Мы не пировать сюда пришли.
-	AI_Output(Baron, hero, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_04_10"); //И да, мы остановимся здесь. Крыша, огонь - все что сейчас нужно.
+	AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_03_10"); //Сначала - дело, мясо потом! Мы не пировать сюда пришли.
+	AI_TurnToNpc(self, hero);
+	AI_TurnToNpc(hero, Baron);
+	AI_Output(self, hero, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_04_10"); //И да, мы остановимся здесь. Крыша, огонь - все что сейчас нужно.
 
 	DIA_Baron_CampReached_AddChoices();
 };
