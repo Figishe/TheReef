@@ -27,6 +27,19 @@ This file is a working guide for AI/code agents in this repository.
 
 Read `README.md` if needed, but mostly you don't, user does it by hand.
 
+## GMBT / OutputUnits Safety
+
+- Agents must not run `gmbt`, the VS Code `build-OU` task, or
+  `build-ou.bat` by default.
+- Current GMBT flow uses `gmbt test --merge=scripts` against the Steam Gothic
+  `_work/DATA` directory. This may recreate or otherwise disturb the `Scripts`
+  junction that points back into this repository.
+- After script/dialogue edits ask the user to run
+  OutputUnits/GMBT manually if needed.
+- If the user explicitly asks an agent to run GMBT, first verify
+  `C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\data\Scripts`
+  is still a junction both before and after the run.
+
 ## Script Conventions To Preserve
 
 - Gothic script files use Daedalus-style `.d` code and `.src` source lists.
