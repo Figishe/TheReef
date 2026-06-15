@@ -88,18 +88,20 @@ func void DIA_Baron_RoadRockslideObserve_Info()
 	TRIA_Invite(Rigger);
 	TRIA_Start();
 
-	AI_Output(Baron, hero, "DIA_BARON_ROAD_ROCKSLIDE_OBSERVE_00_10"); //Не могу поверить. Не прошло и пяти минут.
-	AI_Output(Baron, hero, "DIA_BARON_ROAD_ROCKSLIDE_OBSERVE_01_10"); //Эта дорога проклята.
-	AI_Output(hero, Baron, "DIA_BARON_ROAD_ROCKSLIDE_OBSERVE_02_15"); //Наверняка завал можно обойти.
-	AI_Output(Baron, hero, "DIA_BARON_ROAD_ROCKSLIDE_OBSERVE_03_10"); //Хочется в это верить.
-	AI_Output(Baron, hero, "DIA_BARON_ROAD_ROCKSLIDE_OBSERVE_04_10"); //Черт, от этой погоды у меня раскалывается голова.
-	AI_Output(Baron, hero, "DIA_BARON_ROAD_ROCKSLIDE_OBSERVE_05_10"); //Мне надо немного посидеть. Вы пока посмотрите, можно ли как-то обойти этот завал.
+	AI_TurnToNpc(self, other);
+	AI_TurnToNpc(other, self);
+	AI_Output(self, other, "DIA_BARON_ROAD_ROCKSLIDE_OBSERVE_00_10"); //Не могу поверить. Не прошло и пяти минут.
+	AI_Output(self, other, "DIA_BARON_ROAD_ROCKSLIDE_OBSERVE_01_10"); //Эта дорога проклята.
+	AI_Output(other, self, "DIA_BARON_ROAD_ROCKSLIDE_OBSERVE_02_15"); //Наверняка завал можно обойти.
+	AI_Output(self, other, "DIA_BARON_ROAD_ROCKSLIDE_OBSERVE_03_10"); //Хочется в это верить.
+	AI_Output(self, other, "DIA_BARON_ROAD_ROCKSLIDE_OBSERVE_04_10"); //Черт, от этой погоды у меня раскалывается голова.
+	AI_Output(self, other, "DIA_BARON_ROAD_ROCKSLIDE_OBSERVE_05_10"); //Мне надо немного посидеть. Вы пока посмотрите, можно ли как-то обойти этот завал.
 	Npc_ExchangeRoutine(Baron, "road_rockslide_headache");
 
 	TRIA_Next(Rigger);
 	AI_TurnToNpc(self, other);
 	AI_TurnToNpc(other, self);
-	AI_Output(other, Rigger, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB_00_15"); //Ты же сможешь перелезть завал?
+	AI_Output(other, self, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB_00_15"); //Ты же сможешь перелезть завал?
 	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB_01_05"); //Я мог бы забраться и тут, но часть веревки уже пошла на мост.
 	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB_02_05"); //Если корабль сел на рифы, нам понадобится еще, чтобы спуститься к нему.
 	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB_03_05"); //Вон там, вроде, есть путь вдоль скал. Проверим?
@@ -112,10 +114,13 @@ func void DIA_Baron_RoadRockslideObserve_Info()
 func void DIA_Baron_RoadRockslideIdeasFinish()
 {
 	Info_ClearChoices(DIA_Baron_RoadRockslideObserve);
+	TRIA_Next(Baron);
+	AI_TurnToNpc(self, other);
+	AI_TurnToNpc(other, self);
+	AI_Output(self, other, "DIA_BARON_ROAD_ROCKSLIDE_IDEAS_END_00_10"); //Только без героизма! Я не хочу, чтобы один из вас сорвался в пропасть.
 	TRIA_Finish();
 	AI_StopProcessInfos(Baron);
 	AI_StopProcessInfos(Rigger);
-	AI_Output(Baron, hero, "DIA_BARON_ROAD_ROCKSLIDE_IDEAS_END_00_10"); //Только без героизма! Я не хочу, чтобы один из вас сорвался в пропасть.
 
 	Npc_ExchangeRoutine(Rigger, "slope_approach");
 };
@@ -124,12 +129,12 @@ func void DIA_Baron_RoadRockslideIdeasPath()
 {
 	Info_ClearChoices(DIA_Baron_RoadRockslideObserve);
 
-	AI_Output(hero, Rigger, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_PATH_00_15"); //Тогда идем искать обходную тропу.
+	AI_Output(other, self, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_PATH_00_15"); //Тогда идем искать обходную тропу.
 	TRIA_Next(Rigger);
 	AI_TurnToNpc(self, hero);
-	AI_Output(self, hero, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_PATH_01_05"); //Да, идем. Лучше не рисковать почем зря.
-	AI_Output(self, hero, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_PATH_02_05"); //Только держись подальше от обрыва. На таких тропах земля сама уходит из-под ног.
-	AI_Output(self, hero, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_PATH_03_05"); //Проверим быстро. Если проход есть, вернемся.
+	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_PATH_01_05"); //Да, идем. Лучше не рисковать почем зря.
+	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_PATH_02_05"); //Только держись подальше от обрыва. На таких тропах земля сама уходит из-под ног.
+	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_PATH_03_05"); //Проверим быстро. Если проход есть, вернемся.
 
 	DIA_Baron_RoadRockslideIdeasFinish();
 };
@@ -138,17 +143,17 @@ func void DIA_Baron_RoadRockslideIdeasClimb()
 {
 	Info_ClearChoices(DIA_Baron_RoadRockslideObserve);
 
-	AI_Output(hero, Rigger, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_00_15"); //Почему ты так бережешь веревку?
-	AI_Output(hero, Rigger, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_01_15"); //Мы же можем перелезть завал, а потом забрать их, разве нет?
+	AI_Output(other, self, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_00_15"); //Почему ты так бережешь веревку?
+	AI_Output(other, self, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_01_15"); //Мы же можем перелезть завал, а потом забрать их, разве нет?
 	TRIA_Next(Rigger);
 	AI_TurnToNpc(self, hero);
-	AI_Output(self, hero, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_02_05"); //Берегу веревку? А ничего, что я берегу и нас всех?
-	AI_Output(self, hero, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_03_05"); //Это тебе не скала-монолит. Это завал! Там любая глыба может покатиться дальше, как только ты за нее схватишься.
-	AI_Output(self, hero, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_04_05"); //Я и так чуть не сорвался, пока перелезал ущелье. Нужно отдохнуть.
+	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_02_05"); //Берегу веревку? А ничего, что я берегу и нас всех?
+	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_03_05"); //Это тебе не скала-монолит. Это завал! Там любая глыба может покатиться дальше, как только ты за нее схватишься.
+	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_04_05"); //Я и так чуть не сорвался, пока перелезал ущелье. Нужно отдохнуть.
 	TRIA_Next(Baron);
 	AI_TurnToNpc(self, hero);
-	AI_Output(self, hero, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_05_10"); //Он дело говорит. Не тратим силы попусту!
-	AI_Output(hero, self, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_06_15"); //Ладно, ладно, идем сначала поищем путь попроще.
+	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_05_10"); //Он дело говорит. Не тратим силы попусту!
+	AI_Output(other, self, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_06_15"); //Ладно, ладно, идем сначала поищем путь попроще.
 
 	DIA_Baron_RoadRockslideIdeasFinish();
 };
@@ -183,6 +188,7 @@ func void DIA_Rigger_SlopeApproach_Info()
 	AI_Output(self, other, "DIA_RIGGER_SLOPE_APPROACH_04_05"); //Давай я спущусь первым, а снизу тебя подстрахую.
 	Npc_ExchangeRoutine(self, "slope_below");
 	AI_StopProcessInfos(self);
+	AI_SetWalkmode(self, NPC_RUN);	
 };
 
 func void TRIGGER_SLOPE_RIGGER()
@@ -232,14 +238,7 @@ func void TRIGGER_SLOPE_HERO()
 		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_HERO_FIRST_00_05"); //Это ты смело! Подожди меня!
 	};
 
-	if (DetourRiggerDown)
-	{
-		Npc_ExchangeRoutine(Rigger, "detour_ship_observe");
-	}
-	else
-	{
-		Npc_ExchangeRoutine(Rigger, "slope_below");
-	};
+	Npc_ExchangeRoutine(Rigger, "detour_ship_observe");
 };
 
 func void StartDetourCampSearch()
@@ -273,7 +272,7 @@ instance DIA_Rigger_WreckFirstImpression (C_INFO)
 
 func int DIA_Rigger_WreckFirstImpression_Condition()
 {
-	if ((!DetourHeroDown) || (!DetourRiggerDown) || (DetourCampSearchStarted))
+	if (DetourCampSearchStarted)
 	{
 		return FALSE;
 	};
@@ -416,16 +415,14 @@ func int DIA_Baron_CampReached_Condition()
 
 func void DIA_Baron_CampReached_AddChoices()
 {
+	AI_TurnToNpc(hero, Baron);
 	Info_ClearChoices(DIA_Baron_CampReached);
 
-	if (!CampReachedStayHereAsked)
-	{
-		Info_AddChoice(DIA_Baron_CampReached, "Значит, остаемся здесь?", DIA_Baron_CampReached_StayHere);
-	};
+	Info_AddChoice(DIA_Baron_CampReached, "Все ясно.", DIA_Baron_CampReached_AllClear);
 
-	if (!CampReachedRiggerGoalAsked)
+	if (!CampReachedCargoAsked)
 	{
-		Info_AddChoice(DIA_Baron_CampReached, "Канат, уверен, что сможешь туда забраться?", DIA_Baron_CampReached_RiggerGoal);
+		Info_AddChoice(DIA_Baron_CampReached, "Так что за груз мы ищем?", DIA_Baron_CampReached_Cargo);
 	};
 
 	if (!CampReachedHeroGoalAsked)
@@ -433,28 +430,33 @@ func void DIA_Baron_CampReached_AddChoices()
 		Info_AddChoice(DIA_Baron_CampReached, "Какие травы тебе нужны?", DIA_Baron_CampReached_HeroGoal);
 	};
 
-	Info_AddChoice(DIA_Baron_CampReached, "Все ясно.", DIA_Baron_CampReached_AllClear);
-
 	if (!CampReachedReefAsked)
 	{
 		Info_AddChoice(DIA_Baron_CampReached, "Как корабль оказался на скале?", DIA_Baron_CampReached_Reef);
 	};
 
-	if (!CampReachedCargoAsked)
+	if (!CampReachedRiggerGoalAsked)
 	{
-		Info_AddChoice(DIA_Baron_CampReached, "Так что за груз мы ищем?", DIA_Baron_CampReached_Cargo);
+		Info_AddChoice(DIA_Baron_CampReached, "Канат, уверен, что сможешь туда забраться?", DIA_Baron_CampReached_RiggerGoal);
 	};
 
 	if (!CampReachedWreckSurvivorAsked)
 	{
 		Info_AddChoice(DIA_Baron_CampReached, "Как ты узнал, что корабль разбился здесь?", DIA_Baron_CampReached_WreckSurvivor);
 	};
+
+	if (!CampReachedStayHereAsked)
+	{
+		Info_AddChoice(DIA_Baron_CampReached, "Значит, остаемся здесь?", DIA_Baron_CampReached_StayHere);
+	};
 };
 
 func void DIA_Baron_CampReached_Finish()
 {
 	Info_ClearChoices(DIA_Baron_CampReached);
-	AI_Output(Baron, hero, "DIA_BARON_CAMP_REACHED_ENDING_00_10"); //И оставьте меня в покое. Черт, моя голова...
+	AI_TurnToNpc(self, other);
+	AI_TurnToNpc(other, self);
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_ENDING_00_10"); //И оставьте меня в покое. Черт, моя голова...
 
 	FinishDetour();
 	TRIA_Finish();
@@ -465,9 +467,11 @@ func void DIA_Baron_CampReached_AfterUncomfortableQuestion()
 {
 	CampReachedUncomfortableQuestions += 1;
 
-	if (CampReachedUncomfortableQuestions >= 3)
+	if (CampReachedUncomfortableQuestions >= 2)
 	{
-	AI_Output(Baron, hero, "DIA_BARON_CAMP_REACHED_ENOUGH_QUESTIONS_00_10"); //Довольно. Я не нанимал вас чесать языками. Канат - к скале. Боцман - за травами.
+		AI_TurnToNpc(self, other);
+		AI_TurnToNpc(other, self);
+		AI_Output(self, other, "DIA_BARON_CAMP_REACHED_ENOUGH_QUESTIONS_00_10"); //Довольно. Я не нанимал вас чесать языками. Канат - к скале. Боцман - за травами.
 		DIA_Baron_CampReached_Finish();
 		return;
 	};
@@ -489,8 +493,10 @@ func void DIA_Baron_CampReached_Info()
 	TRIA_Start();
 
 	AI_TurnToNpc(Rigger, Baron);
-	AI_Output(self, hero, "DIA_BARON_CAMP_REACHED_00_10"); //Думаю, всем и так ясно, что в такую погоду мы туда не полезем. Это верная смерть.
-	AI_Output(self, hero, "DIA_BARON_CAMP_REACHED_01_10"); //Это не значит, что можно расслабиться! Даже если дождь будет идти сутки - мы переждем его.
+	AI_TurnToNpc(self, other);
+	AI_TurnToNpc(other, self);
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_00_10"); //Думаю, всем и так ясно, что в такую погоду мы туда не полезем. Это верная смерть.
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_01_10"); //Это не значит, что можно расслабиться! Даже если дождь будет идти сутки - мы переждем его.
 	AI_TurnToNpc(Baron, Rigger);
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_02_10"); //Канат, осмотри скалу у рифа. Только без глупостей.
 
@@ -499,8 +505,8 @@ func void DIA_Baron_CampReached_Info()
 
 	TRIA_Next(Baron);
 	AI_TurnToNpc(Baron, hero);
-	AI_Output(self, hero, "DIA_BARON_CAMP_REACHED_04_10"); //Боцман, к тебе другая просьба. У меня голова раскалывается от этой погоды. Найдешь целебные травы - принесешь мне.
-	AI_Output(self, hero, "DIA_BARON_CAMP_REACHED_05_10"); //Есть вопросы?
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_04_10"); //Боцман, к тебе другая просьба. У меня голова раскалывается от этой погоды. Найдешь целебные травы - принесешь мне.
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_05_10"); //Есть вопросы?
 
 	DIA_Baron_CampReached_AddChoices();
 };
@@ -508,20 +514,23 @@ func void DIA_Baron_CampReached_Info()
 func void DIA_Baron_CampReached_StayHere()
 {
 	CampReachedStayHereAsked = TRUE;
-	AI_Output(hero, Baron, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_00_15"); //Значит, остаемся здесь?
+	AI_TurnToNpc(self, other);
+	AI_TurnToNpc(other, self);
+	AI_Output(other, self, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_00_15"); //Значит, остаемся здесь?
 
 	TRIA_Next(Rigger);
 	AI_TurnToNpc(Baron, Rigger);
 	AI_TurnToNpc(hero, Rigger);
 	AI_TurnToNpc(self, hero);
-	AI_Output(self, hero, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_01_05"); //Здесь можно скинуть снаряжение и укрыться от дождя.
-	AI_Output(self, hero, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_02_05"); //И пожарить мясо! Черт, как же хочется жрать.
+	AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_01_05"); //Здесь можно скинуть снаряжение и укрыться от дождя.
+	AI_TurnToNpc(Baron, Rigger);
+	AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_02_05"); //И пожарить мясо! Черт, как же хочется жрать.
 
 	TRIA_Next(Baron);
 	AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_03_10"); //Сначала - дело, мясо потом! Мы не пировать сюда пришли.
 	AI_TurnToNpc(self, hero);
 	AI_TurnToNpc(hero, Baron);
-	AI_Output(self, hero, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_04_10"); //И да, мы остановимся здесь. Крыша, огонь - все что сейчас нужно.
+	AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_04_10"); //И да, мы остановимся здесь. Крыша, огонь - все что сейчас нужно.
 
 	DIA_Baron_CampReached_AddChoices();
 };
@@ -529,13 +538,15 @@ func void DIA_Baron_CampReached_StayHere()
 func void DIA_Baron_CampReached_RiggerGoal()
 {
 	CampReachedRiggerGoalAsked = TRUE;
-	AI_Output(hero, Rigger, "DIA_RIGGER_CAMP_REACHED_RIGGER_GOAL_00_15"); //Канат, уверен, что сможешь туда забраться?
-
+	AI_TurnToNpc(hero, Rigger);
+	AI_TurnToNpc(Rigger, hero);
 	TRIA_Next(Rigger);
-	AI_Output(Rigger, hero, "DIA_RIGGER_CAMP_REACHED_RIGGER_GOAL_01_05"); //Уверен - это громко сказано.
-	AI_Output(Rigger, hero, "DIA_RIGGER_CAMP_REACHED_RIGGER_GOAL_02_05"); //Первый рубеж - это скала, что ближе всего к рифу.
-	AI_Output(Rigger, hero, "DIA_RIGGER_CAMP_REACHED_RIGGER_GOAL_03_05"); //Камни, конечно, уже мокрые. Но нужно хотя бы взглянуть на них вблизи.
-	AI_Output(Rigger, hero, "DIA_RIGGER_CAMP_REACHED_RIGGER_GOAL_04_05"); //Если там есть хоть один сухой выступ, я его найду!
+	AI_Output(other, self, "DIA_RIGGER_CAMP_REACHED_RIGGER_GOAL_00_15"); //Канат, уверен, что сможешь туда забраться?
+
+	AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_RIGGER_GOAL_01_05"); //Уверен - это громко сказано.
+	AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_RIGGER_GOAL_02_05"); //Первый рубеж - это скала, что ближе всего к рифу.
+	AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_RIGGER_GOAL_03_05"); //Камни, конечно, уже мокрые. Но нужно хотя бы взглянуть на них вблизи.
+	AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_RIGGER_GOAL_04_05"); //Если там есть хоть один сухой выступ, я его найду!
 
 	TRIA_Next(Baron);
 	DIA_Baron_CampReached_AddChoices();
@@ -544,34 +555,43 @@ func void DIA_Baron_CampReached_RiggerGoal()
 func void DIA_Baron_CampReached_HeroGoal()
 {
 	CampReachedHeroGoalAsked = TRUE;
-	AI_Output(hero, Baron, "DIA_BARON_CAMP_REACHED_HERO_GOAL_00_15"); //Какие травы тебе нужны?
-	AI_Output(Baron, hero, "DIA_BARON_CAMP_REACHED_HERO_GOAL_01_10"); //Целебные. Широкие зеленые листья, горький вкус. Ты видел такие.
-	AI_Output(Baron, hero, "DIA_BARON_CAMP_REACHED_HERO_GOAL_02_10"); //Не заставляй меня объяснять, как ребенку.
-	AI_Output(hero, Baron, "DIA_BARON_CAMP_REACHED_HERO_GOAL_03_15"); //Я попробую найти их.
+	AI_TurnToNpc(self, other);
+	AI_TurnToNpc(other, self);
+	AI_Output(other, self, "DIA_BARON_CAMP_REACHED_HERO_GOAL_00_15"); //Какие травы тебе нужны?
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_HERO_GOAL_01_10"); //Целебные. Широкие зеленые листья, горький вкус. Ты видел такие.
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_HERO_GOAL_02_10"); //Не заставляй меня объяснять, как ребенку.
+	AI_Output(other, self, "DIA_BARON_CAMP_REACHED_HERO_GOAL_03_15"); //Я попробую найти их.
 
 	DIA_Baron_CampReached_AddChoices();
 };
 
 func void DIA_Baron_CampReached_AllClear()
 {
-	AI_Output(hero, Baron, "DIA_BARON_CAMP_REACHED_ALL_CLEAR_00_15"); //Все ясно.
-	AI_Output(Baron, hero, "DIA_BARON_CAMP_REACHED_ALL_CLEAR_01_10"); //Тогда за дело! 
+	AI_TurnToNpc(self, other);
+	AI_TurnToNpc(other, self);
+	AI_Output(other, self, "DIA_BARON_CAMP_REACHED_ALL_CLEAR_00_15"); //Все ясно.
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_ALL_CLEAR_01_10"); //Тогда за дело! 
 	DIA_Baron_CampReached_Finish();
 };
 
 func void DIA_Baron_CampReached_Reef()
 {
 	CampReachedReefAsked = TRUE;
-	AI_Output(hero, Baron, "DIA_BARON_CAMP_REACHED_REEF_00_15"); //Как корабль оказался на скале?
-	AI_Output(Baron, hero, "DIA_BARON_CAMP_REACHED_REEF_01_10"); //Видимо, волна была огромная и его туда забросило.
+	AI_TurnToNpc(self, other);
+	AI_TurnToNpc(other, self);
+	AI_Output(other, self, "DIA_BARON_CAMP_REACHED_REEF_00_15"); //Как корабль оказался на скале?
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_REEF_01_10"); //Видимо, волна была огромная и его туда забросило.
 
+	AI_TurnToNpc(Rigger, hero);
+	AI_TurnToNpc(hero, Rigger);
+	AI_TurnToNpc(Baron, Rigger);
 	TRIA_Next(Rigger);
-	AI_Output(Rigger, hero, "DIA_BARON_CAMP_REACHED_REEF_02_05"); //Слабо в это верится. Я много штормов повидал. 
-	AI_Output(Rigger, hero, "DIA_BARON_CAMP_REACHED_REEF_03_05"); //Мачты ломало, борта выворачивало, людей смывало. Но чтобы судно закинуло на скалу?
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_REEF_02_05"); //Слабо в это верится. Я много штормов повидал. 
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_REEF_03_05"); //Мачты ломало, борта выворачивало, людей смывало. Но чтобы судно закинуло на скалу?
 
 	TRIA_Next(Baron);
-	AI_Output(Baron, hero, "DIA_BARON_CAMP_REACHED_REEF_04_10"); //Я знаю не больше вашего! Меня тут не было.
-	AI_Output(Baron, hero, "DIA_BARON_CAMP_REACHED_REEF_05_10"); //И это - не главное. Главное - добраться до груза.
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_REEF_04_10"); //Я знаю не больше вашего! Меня тут не было.
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_REEF_05_10"); //И это - не главное. Главное - добраться до груза.
 
 	DIA_Baron_CampReached_AfterUncomfortableQuestion();
 };
@@ -579,15 +599,19 @@ func void DIA_Baron_CampReached_Reef()
 func void DIA_Baron_CampReached_Cargo()
 {
 	CampReachedCargoAsked = TRUE;
-	AI_Output(hero, Baron, "DIA_BARON_CAMP_REACHED_CARGO_00_15"); //Так что за груз мы ищем?
-	AI_Output(Baron, hero, "DIA_BARON_CAMP_REACHED_CARGO_01_10"); //Для вашей задачи это сейчас не важно.
+	AI_TurnToNpc(self, other);
+	AI_TurnToNpc(other, self);
+	AI_Output(other, self, "DIA_BARON_CAMP_REACHED_CARGO_00_15"); //Так что за груз мы ищем?
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_CARGO_01_10"); //Для вашей задачи это сейчас не важно.
 
+	AI_TurnToNpc(Rigger, Baron);
 	TRIA_Next(Rigger);
-	AI_Output(Rigger, Baron, "DIA_BARON_CAMP_REACHED_CARGO_02_05"); //Черт, а мне кажется что это ох как важно!
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_CARGO_02_05"); //Черт, а мне кажется что это ох как важно!
 
 	TRIA_Next(Baron);
-	AI_Output(Baron, Rigger, "DIA_BARON_CAMP_REACHED_CARGO_03_10"); //Я тебе уже все объяснил по пути сюда. И повторяться я не намерен.
-	AI_Output(Baron, Rigger, "DIA_BARON_CAMP_REACHED_CARGO_04_10"); //Хочешь больше золота? Ты его получишь, не сомневайся. Но не надо нервировать меня своими комментариями!
+	AI_TurnToNpc(Baron, Rigger);
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_CARGO_03_10"); //Я тебе уже все объяснил по пути сюда. И повторяться я не намерен.
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_CARGO_04_10"); //Хочешь больше золота? Ты его получишь, не сомневайся. Но не надо нервировать меня своими комментариями!
 
 	DIA_Baron_CampReached_AfterUncomfortableQuestion();
 };
@@ -595,14 +619,18 @@ func void DIA_Baron_CampReached_Cargo()
 func void DIA_Baron_CampReached_WreckSurvivor()
 {
 	CampReachedWreckSurvivorAsked = TRUE;
-	AI_Output(hero, Baron, "DIA_BARON_CAMP_REACHED_WRECK_SURVIVOR_00_15"); //Как ты узнал, что корабль разбился здесь?
-	AI_Output(Baron, hero, "DIA_BARON_CAMP_REACHED_WRECK_SURVIVOR_01_10"); //Если тебе это так важно - один человек из экипажа выжил. Он и указал точку на карте.
+	AI_TurnToNpc(self, other);
+	AI_TurnToNpc(other, self);
+	AI_Output(other, self, "DIA_BARON_CAMP_REACHED_WRECK_SURVIVOR_00_15"); //Как ты узнал, что корабль разбился здесь?
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_WRECK_SURVIVOR_01_10"); //Если тебе это так важно - один человек из экипажа выжил. Он и указал точку на карте.
 
+	AI_TurnToNpc(Rigger, Baron);
+	AI_TurnToNpc(Baron, Rigger);
 	TRIA_Next(Rigger);
-	AI_Output(Rigger, Baron, "DIA_BARON_CAMP_REACHED_WRECK_SURVIVOR_02_05"); //Не представляю, как можно выжить в таком крушении. И где же этот выживший?
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_WRECK_SURVIVOR_02_05"); //Не представляю, как можно выжить в таком крушении. И где же этот выживший?
 
 	TRIA_Next(Baron);
-	AI_Output(Baron, Rigger, "DIA_BARON_CAMP_REACHED_WRECK_SURVIVOR_03_10"); //Его состояние тяжелое. И я не понимаю, зачем вам это вообще знать.
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_WRECK_SURVIVOR_03_10"); //Его состояние тяжелое. И я не понимаю, зачем вам это вообще знать.
 
 	DIA_Baron_CampReached_AfterUncomfortableQuestion();
 };
@@ -638,6 +666,7 @@ func void MIS_Debug_Finish_RoadRockslide()
     MIS_Detour_status = MIS_ACTIVE;
 
     MIS_Debug_SetKnowsInfo(DIA_Baron_RoadRockslideObserve, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_FoolBaron, TRUE);
 };
 
 func void MIS_Debug_Finish_WreckReached()
