@@ -34,6 +34,7 @@ Follow step-by-step:
 - missions often depend on level scripting: named Waypoints or Trigger zones may be required, feel free to introduce them and ask user to add them into ZEN world later
 - Waypoints and Trigger function names are in UPPER_SNAKE_CASE
 - When adding scripts, ensure they are reachable through `Reef.src`
+- Integration tests should be added to `Tools/DaedalusMock/tests/integration`; update tests with updating game code
 - Mission and dialogue script changes require a green `test-thereef-story` integration test build. Run this exact command from the repository root:
   ```powershell
   Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\DaedalusMock\tests\integration -q
