@@ -336,9 +336,20 @@ func string CC_GotoMission(var string param)
 {
     var string command;
     var string arg;
+    var int splitCount; splitCount = STR_SplitCount(param, " ");
+
+    if (splitCount < 2)
+    {
+        return "story <stage>|finish <stage>|opt <name>";
+    };
 
     command = STR_Upper(STR_Split(param, " ", 1));
-    arg = STR_Upper(STR_Split(param, " ", 2));
+    arg = "";
+
+    if (splitCount > 2)
+    {
+        arg = STR_Upper(STR_Split(param, " ", 2));
+    };
 
     if ((Hlp_StrCmp(command, "")) || (Hlp_StrCmp(command, "HELP")))
     {
