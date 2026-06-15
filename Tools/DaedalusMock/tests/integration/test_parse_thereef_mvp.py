@@ -25,6 +25,9 @@ def test_current_mvp_manifest_parses_and_links() -> None:
     assert program.symbols.get("DIA_Baron_ArrivalBoat") is not None
     assert program.symbols.get("DIA_Baron_ReachDestroyedBridge") is not None
     assert program.symbols.get("DIA_Baron_MoleratsDead") is not None
+    assert program.symbols["DIA_Hermit_HerbsAsk"].path == Path(
+        "Story/Missions/MIS_Headache.d"
+    )
 
 
 def test_reefcoast_startup_places_npcs_and_sets_distance_constants(

@@ -23,6 +23,7 @@ entries = [
     "Story/Missions/MIS_DestroyedBridge.d",
     "Story/Missions/MIS_Hunt.d",
     "Story/Missions/MIS_Detour.d",
+    "Story/Missions/MIS_Headache.d",
 
     "Story/Dialogues/DIA_Baron.d",
     "Story/Dialogues/DIA_FoundArmor.d",
