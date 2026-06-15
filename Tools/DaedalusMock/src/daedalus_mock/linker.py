@@ -125,11 +125,17 @@ class Linker:
         self.symbols = SymbolTable()
         self._types: dict[str, Symbol] = {}
         self._errors: set[str] = set()
+        self._declaration_order: dict[int, int] = {}
+        self._symbol_order: dict[str, int] = {}
+        self._current_declaration_order: int | None = None
 
     def link(self, modules: list[ast.Module] | tuple[ast.Module, ...]) -> LinkedProgram:
         self.symbols = SymbolTable()
         self._types = {}
         self._errors = set()
+        self._declaration_order = {}
+        self._symbol_order = {}
+        self._current_declaration_order = None
         self._declare_builtin_and_external_types()
         for module in modules:
             self._declare_module(module)
@@ -174,6 +180,8 @@ class Linker:
 
     def _declare_module(self, module: ast.Module) -> None:
         for declaration in module.declarations:
+            order = len(self._declaration_order)
+            self._declaration_order[id(declaration)] = order
             if isinstance(declaration, ast.ClassDecl):
                 symbol = self.symbols.declare(
                     declaration.name,
@@ -240,6 +248,8 @@ class Linker:
                     declaration=declaration,
                     path=module.path,
                 )
+            for name in _declaration_names(declaration):
+                self._symbol_order[name.casefold()] = order
 
     def _resolve_inheritance(self) -> None:
         pending = [
@@ -279,6 +289,9 @@ class Linker:
 
     def _resolve_module(self, module: ast.Module) -> None:
         for declaration in module.declarations:
+            self._current_declaration_order = self._declaration_order[
+                id(declaration)
+            ]
             self._resolve_declaration(declaration, module.path)
 
     def _resolve_declaration(self, declaration: ast.Declaration, path: Path) -> None:
@@ -389,7 +402,9 @@ class Linker:
             return None
         if isinstance(expression, ast.Call):
             if isinstance(expression.function, ast.Name):
-                function = self._resolve_callable(expression.function.value, path)
+                function = self._resolve_callable(
+                    expression.function.value, path, expression.span.line
+                )
             else:
                 function = self._resolve_expr(expression.function, scope, path)
             for argument in expression.arguments:
@@ -426,7 +441,7 @@ class Linker:
             symbol.reference_paths.add(path)
         return symbol
 
-    def _resolve_callable(self, name: str, path: Path) -> Symbol:
+    def _resolve_callable(self, name: str, path: Path, line: int) -> Symbol:
         symbol = self.symbols.get(name)
         if symbol is None:
             symbol = self.symbols.declare(
@@ -438,6 +453,7 @@ class Linker:
             SymbolKind.FALLBACK_FUNCTION,
         ):
             raise LinkError(f"{path.as_posix()}: {name} is not callable")
+        self._check_forward_reference(symbol, path, line)
         symbol.reference_paths.add(path)
         return symbol
 
@@ -454,3 +470,32 @@ class Linker:
             symbol = Symbol(type_spec.name, SymbolKind.TYPE, type_spec)
             self._types[type_spec.key] = symbol
         return symbol
+
+    def _check_forward_reference(
+        self,
+        symbol: Symbol,
+        path: Path,
+        line: int | None,
+    ) -> None:
+        symbol_order = self._symbol_order.get(symbol.key)
+        if (
+            symbol_order is None
+            or self._current_declaration_order is None
+            or symbol_order <= self._current_declaration_order
+        ):
+            return
+        location = path.as_posix()
+        if line is not None:
+            location = f"{location}:{line}"
+        self._errors.add(
+            f"{location}: direct call to function {symbol.name} "
+            "before its declaration"
+        )
+
+
+def _declaration_names(declaration: ast.Declaration) -> tuple[str, ...]:
+    if isinstance(declaration, ast.VarDecl):
+        return tuple(variable.name for variable in declaration.variables)
+    if isinstance(declaration, ast.InstanceDecl):
+        return declaration.names
+    return (declaration.name,)

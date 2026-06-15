@@ -446,6 +446,11 @@ manifest:
 - NPC globals, dialogue conditions, important infos, choices, and known-info
   state.
 
+The linker rejects a direct call to a script function declared later in the
+ordered source list, matching the engine-sensitive case seen in TheReef.
+Function values may still refer forward when used as callbacks, for example in
+`C_INFO.condition`, `C_INFO.information`, or `AI_Function`.
+
 This is not a complete implementation of every valid Daedalus construct.
 Support is expanded according to the needs of TheReef scripts.
 

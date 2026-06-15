@@ -79,6 +79,65 @@ def test_unknown_data_is_an_error_but_unknown_call_becomes_fallback() -> None:
     assert fallback.type == TypeSpec("int")
 
 
+def test_function_call_cannot_reference_a_later_declaration() -> None:
+    module = parse_source(
+        """
+        func void First() {
+            Second();
+        };
+
+        func void Second() {};
+        """,
+        "forward.d",
+    )
+
+    with pytest.raises(
+        LinkError,
+        match=r"forward\.d:3: direct call to function Second "
+        r"before its declaration",
+    ):
+        Linker().link([module])
+
+
+def test_function_call_can_reference_an_earlier_declaration_and_itself() -> None:
+    module = parse_source(
+        """
+        func void First() {};
+
+        func void Second() {
+            First();
+            Second();
+        };
+        """
+    )
+
+    Linker().link([module])
+
+
+def test_module_order_controls_declaration_visibility() -> None:
+    modules = [
+        parse_source("func void First() { Second(); };", "first.d"),
+        parse_source("func void Second() {};", "second.d"),
+    ]
+
+    with pytest.raises(LinkError, match="first.d:1.*function Second"):
+        Linker().link(modules)
+
+
+def test_function_value_can_reference_a_later_declaration() -> None:
+    module = parse_source(
+        """
+        class C_CALLBACK { var func callback; };
+        instance CallbackHolder(C_CALLBACK) {
+            callback = LaterFunction;
+        };
+        func void LaterFunction() {};
+        """
+    )
+
+    Linker().link([module])
+
+
 def test_external_symbols_resolve_data_types_and_function_signatures(
     tmp_path: Path,
 ) -> None:
