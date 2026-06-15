@@ -114,13 +114,6 @@ func void KeepWorldTimeFrozen() {
     MEM_WorldTimer.worldTime = frozenTime;
 };
 
-func void SetWorldTimeFrozen(var int hour, var int minute) {
-    CancelWorldTimeAutoFreeze();
-    UnfreezeWorldTime();
-    Wld_SetTime(hour, minute);
-    FreezeWorldTime();
-};
-
 func void CancelWorldTimeAutoFreeze() {
     WorldTime_AutoFreezeActive = FALSE;
 
@@ -128,6 +121,13 @@ func void CancelWorldTimeAutoFreeze() {
     {
         FF_Remove(WorldTime_UpdateAutoFreeze);
     };
+};
+
+func void SetWorldTimeFrozen(var int hour, var int minute) {
+    CancelWorldTimeAutoFreeze();
+    UnfreezeWorldTime();
+    Wld_SetTime(hour, minute);
+    FreezeWorldTime();
 };
 
 func void RunWorldTime() {
