@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "daedalus-mock"
+version = "0.1.0"
+description = "Deterministic Daedalus interpreter and Gothic runtime mock."
+requires-python = ">=3.12"
+dependencies = [
+    "lark>=1.2,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<10",
+]
+
+[project.scripts]
+daedalus-mock = "daedalus_mock.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+daedalus_mock = ["grammar.lark"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

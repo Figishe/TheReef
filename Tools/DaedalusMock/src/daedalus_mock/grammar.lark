@@ -1,0 +1,116 @@
+start: declaration*
+
+?declaration: const_decl
+            | var_decl
+            | class_decl
+            | prototype_decl
+            | instance_decl
+            | function_decl
+            | ";"
+
+const_decl: CONST type NAME "=" expr ";"
+var_decl: VAR type var_spec ("," var_spec)* ";"
+var_spec: NAME array_size?
+array_size: "[" expr "]"
+
+class_decl: CLASS NAME "{" var_decl* "}" ";"?
+prototype_decl: PROTOTYPE NAME "(" NAME ")" (block ";"? | ";")
+instance_decl: INSTANCE name_list "(" NAME ")" (block ";"? | ";")
+name_list: NAME ("," NAME)*
+function_decl: FUNC type NAME "(" parameters? ")" (block ";"? | ";")
+parameters: parameter ("," parameter)*
+parameter: VAR type NAME array_size?
+type: NAME
+
+block: "{" statement* "}"
+?statement: var_decl
+          | if_stmt
+          | return_stmt
+          | assignment_stmt
+          | expr_stmt
+          | block ";"?
+          | ";"
+
+if_stmt: IF expr block else_if* else_clause? ";"?
+else_if: ELSE IF expr block
+else_clause: ELSE block
+return_stmt: RETURN expr? ";"
+assignment_stmt: postfix "=" expr ";" -> assign
+               | postfix "+=" expr ";" -> assign_add
+               | postfix "-=" expr ";" -> assign_sub
+               | postfix "*=" expr ";" -> assign_mul
+               | postfix "/=" expr ";" -> assign_div
+expr_stmt: expr ";"
+
+?expr: logical_or
+?logical_or: logical_and
+           | logical_or "||" logical_and -> binary_or
+?logical_and: bitwise_or
+            | logical_and "&&" bitwise_or -> binary_and
+?bitwise_or: bitwise_xor
+           | bitwise_or "|" bitwise_xor -> binary_bitor
+?bitwise_xor: bitwise_and
+            | bitwise_xor "^" bitwise_and -> binary_bitxor
+?bitwise_and: equality
+            | bitwise_and "&" equality -> binary_bitand
+?equality: comparison
+         | equality "==" comparison -> binary_eq
+         | equality "!=" comparison -> binary_ne
+?comparison: shift
+           | comparison "<" shift -> binary_lt
+           | comparison "<=" shift -> binary_le
+           | comparison ">" shift -> binary_gt
+           | comparison ">=" shift -> binary_ge
+?shift: sum
+      | shift "<<" sum -> binary_shl
+      | shift ">>" sum -> binary_shr
+?sum: product
+    | sum "+" product -> binary_add
+    | sum "-" product -> binary_sub
+?product: unary
+        | product "*" unary -> binary_mul
+        | product "/" unary -> binary_div
+        | product "%" unary -> binary_mod
+?unary: postfix
+      | UNARY_OP unary -> unary
+?postfix: atom postfix_part*
+?atom: INT -> integer
+     | FLOAT -> float
+     | STRING -> string
+     | TRUE -> true
+     | FALSE -> false
+     | NULL -> null
+     | NAME -> name
+     | "(" expr ")"
+postfix_part: "(" arguments? ")" -> call_part
+            | "." NAME -> member_part
+            | "[" expr "]" -> index_part
+arguments: expr ("," expr)*
+
+CONST.2: /(?i:const)/
+VAR.2: /(?i:var)/
+CLASS.2: /(?i:class)/
+PROTOTYPE.2: /(?i:prototype)/
+INSTANCE.2: /(?i:instance)/
+FUNC.2: /(?i:func)/
+IF.2: /(?i:if)/
+ELSE.2: /(?i:else)/
+RETURN.2: /(?i:return)/
+TRUE.2: /(?i:true)/
+FALSE.2: /(?i:false)/
+NULL.2: /(?i:null)/
+UNARY_OP.3: "_^" | "!" | "-" | "+"
+FLOAT: /(?:\d+\.\d*|\d*\.\d+)/
+INT: /0[xX][0-9a-fA-F]+|\d+/
+STRING: /(?s:"(?:\\.|[^"\\])*")/
+NAME: /[A-Za-z_][A-Za-z0-9_]*/
+
+LINE_COMMENT: /\/\/[^\r\n]*/
+BLOCK_COMMENT: /(?s:\/\*.*?\*\/)/
+DECORATION: /(?m:^[ \t]*-{3,}[^\r\n]*-{3,}[ \t]*$)/
+
+%import common.WS
+%ignore WS
+%ignore LINE_COMMENT
+%ignore BLOCK_COMMENT
+%ignore DECORATION

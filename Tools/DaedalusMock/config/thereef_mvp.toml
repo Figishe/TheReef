@@ -1,0 +1,33 @@
+[sources]
+root = "../../../Gothic/_work/data/Scripts/Content"
+encoding = "cp1251"
+entries = [
+    "_intern/Constants.d",
+    "_intern/Classes.d",
+    "AI/AI_Intern/AI_Constants.d",
+    "Story/Story_Globals.d",
+    "Story/NPC_Globals.d",
+
+    "Story/NPC/NPC_Baron.d",
+    "Story/NPC/NPC_ButcherProxy.d",
+    "Story/NPC/NPC_Guard.d",
+    "Story/NPC/NPC_Hermit.d",
+    "Story/NPC/NPC_Rigger.d",
+    "Story/NPC/PC_Hero.d",
+    "Story/NPC/PC_Rockefeller.d",
+
+    "Story/Missions/C_Rigger_SearchPlanksTooFar.d",
+    "Story/Missions/MIS_Intro.d",
+    "Story/Missions/MIS_Arrival.d",
+    "Story/Missions/MIS_RiggersGreed.d",
+    "Story/Missions/MIS_DestroyedBridge.d",
+    "Story/Missions/MIS_Hunt.d",
+    "Story/Missions/MIS_Detour.d",
+
+    "Story/Dialogues/DIA_Baron.d",
+    "Story/Dialogues/DIA_FoundArmor.d",
+    "Story/Dialogues/DIA_Hermit.d",
+    "Story/Dialogues/DIA_Rigger.d",
+
+    "Story/Startup.d",
+]

@@ -1,0 +1,559 @@
+# Explicit declarations for symbols supplied by Gothic, Unified Snowball,
+# Ikarus, or LeGo rather than by the MVP source manifest.
+
+[[prototypes]]
+name = "NPC_DEFAULT"
+type = "C_NPC"
+
+[[prototypes]]
+name = "Mst_Default_Molerat"
+type = "C_NPC"
+
+[[prototypes]]
+name = "Mst_Default_Shadowbeast"
+type = "C_NPC"
+
+[[types]]
+name = "zCVob"
+fields = [
+    { name = "trafoObjToWorld", type = "int" },
+]
+
+[[types]]
+name = "zCWaypoint"
+fields = [
+    { name = "name", type = "string" },
+    { name = "pos", type = "int" },
+]
+
+[[data]]
+name = "DIALOG_ENDE"
+type = "string"
+
+[[data]]
+name = "shadowbeastKilledNearBaron"
+type = "int"
+
+[[data]]
+name = "MIS_DebugOutcome_DestroyedBridge"
+type = "int"
+
+[[data]]
+name = "MIS_DebugOutcome_Hunt"
+type = "int"
+
+[[data]]
+name = "MIS_DBG_OUTCOME_GROTTO"
+type = "int"
+
+[[data]]
+name = "MIS_DBG_OUTCOME_SHADOWBEAST"
+type = "int"
+
+[[data]]
+name = "LogOnscreenEnabled"
+type = "int"
+
+[[data]]
+name = "LeGo_HookEngine"
+type = "int"
+
+[[data]]
+name = "LeGo_View"
+type = "int"
+
+[[data]]
+name = "LeGo_FrameFunctions"
+type = "int"
+
+[[data]]
+name = "LeGo_Render"
+type = "int"
+
+[[data]]
+name = "LeGo_Gamestate"
+type = "int"
+
+[[data]]
+name = "LeGo_Trialoge"
+type = "int"
+
+[[data]]
+name = "LeGo_ConsoleCommands"
+type = "int"
+
+[[data]]
+name = "EBR_ARMOR_H2"
+type = "C_ITEM"
+
+[[data]]
+name = "Fakescroll"
+type = "C_ITEM"
+
+[[data]]
+name = "Fortunos_Keule"
+type = "C_ITEM"
+
+[[data]]
+name = "GRD_ARMOR_M"
+type = "C_ITEM"
+
+[[data]]
+name = "ItAmBolt"
+type = "C_ITEM"
+
+[[data]]
+name = "ItFoMoleratMeatRaw"
+type = "C_ITEM"
+
+[[data]]
+name = "ItFoShadowbeastMeatRaw"
+type = "C_ITEM"
+
+[[data]]
+name = "ItFoSoup"
+type = "C_ITEM"
+
+[[data]]
+name = "ItKeGuard"
+type = "C_ITEM"
+
+[[data]]
+name = "ItKeLockpick"
+type = "C_ITEM"
+
+[[data]]
+name = "ItMiNugget"
+type = "C_ITEM"
+
+[[data]]
+name = "ItRw_Crossbow_04"
+type = "C_ITEM"
+
+[[data]]
+name = "NOV_ARMOR_M"
+type = "C_ITEM"
+
+[[data]]
+name = "ORG_ARMOR_L"
+type = "C_ITEM"
+
+[[data]]
+name = "RF_ARMOR_BARN"
+type = "C_ITEM"
+
+[[data]]
+name = "RF_ARMOR_GROTTO"
+type = "C_ITEM"
+
+[[data]]
+name = "Streitschlichter"
+type = "C_ITEM"
+
+[[data]]
+name = "VLK_ARMOR_L"
+type = "C_ITEM"
+
+[[data]]
+name = "BlackGobboMace"
+type = "C_NPC"
+
+[[data]]
+name = "Bloodfly"
+type = "C_NPC"
+
+[[data]]
+name = "Firewaran"
+type = "C_NPC"
+
+[[data]]
+name = "GreenGobboClub"
+type = "C_NPC"
+
+[[data]]
+name = "GreenGobboSword"
+type = "C_NPC"
+
+[[data]]
+name = "Lurker"
+type = "C_NPC"
+
+[[data]]
+name = "Minecrawler"
+type = "C_NPC"
+
+[[data]]
+name = "Snapper"
+type = "C_NPC"
+
+[[data]]
+name = "Waran"
+type = "C_NPC"
+
+[[data]]
+name = "Wolf"
+type = "C_NPC"
+
+[[functions]]
+name = "B_AssessTalk"
+returns = "void"
+
+[[functions]]
+name = "ZS_Talk"
+returns = "void"
+
+[[functions]]
+name = "CC_GotoMission"
+returns = "string"
+
+[[functions]]
+name = "CC_GotoTime"
+returns = "string"
+
+# Stateful/query engine API
+
+[[functions]]
+name = "Npc_GetDistToWP"
+returns = "int"
+
+[[functions]]
+name = "Npc_GetDistToNpc"
+returns = "int"
+
+[[functions]]
+name = "Hlp_GetNpc"
+returns = "C_NPC"
+
+[[functions]]
+name = "Hlp_IsValidNpc"
+returns = "int"
+
+[[functions]]
+name = "Hlp_GetInstanceID"
+returns = "int"
+
+[[functions]]
+name = "Npc_IsDead"
+returns = "int"
+
+[[functions]]
+name = "Npc_KnowsInfo"
+returns = "int"
+
+[[functions]]
+name = "Npc_CheckInfo"
+returns = "int"
+
+[[functions]]
+name = "Npc_HasItems"
+returns = "int"
+
+[[functions]]
+name = "Npc_GetEquippedArmor"
+returns = "int"
+
+[[functions]]
+name = "Hlp_IsItem"
+returns = "int"
+
+[[functions]]
+name = "GetWaypointPtrByName"
+returns = "int"
+
+[[functions]]
+name = "MEM_InstToPtr"
+returns = "int"
+
+[[functions]]
+name = "ConcatStrings"
+returns = "string"
+
+[[functions]]
+name = "IntToString"
+returns = "string"
+
+# Stateful and recorded void calls
+
+[[functions]]
+name = "AI_ContinueRoutine"
+returns = "void"
+
+[[functions]]
+name = "AI_Function"
+returns = "void"
+
+[[functions]]
+name = "AI_GotoNpc"
+returns = "void"
+
+[[functions]]
+name = "AI_GotoWP"
+returns = "void"
+
+[[functions]]
+name = "AI_Output"
+returns = "void"
+
+[[functions]]
+name = "AI_OutputSVM_Overlay"
+returns = "void"
+
+[[functions]]
+name = "AI_PlayAni"
+returns = "void"
+
+[[functions]]
+name = "AI_ProcessInfos"
+returns = "void"
+
+[[functions]]
+name = "AI_SetWalkmode"
+returns = "void"
+
+[[functions]]
+name = "AI_StandUp"
+returns = "void"
+
+[[functions]]
+name = "AI_StandUpQuick"
+returns = "void"
+
+[[functions]]
+name = "AI_StartState"
+returns = "void"
+
+[[functions]]
+name = "AI_StopProcessInfos"
+returns = "void"
+
+[[functions]]
+name = "AI_Teleport"
+returns = "void"
+
+[[functions]]
+name = "AI_TurnToNpc"
+returns = "void"
+
+[[functions]]
+name = "AI_UseItemToState"
+returns = "void"
+
+[[functions]]
+name = "AI_Wait"
+returns = "void"
+
+[[functions]]
+name = "AI_WaitTillEnd"
+returns = "void"
+
+[[functions]]
+name = "B_FullStop"
+returns = "void"
+
+[[functions]]
+name = "B_GiveInvItems"
+returns = "void"
+
+[[functions]]
+name = "B_InitGuildAttitudes"
+returns = "void"
+
+[[functions]]
+name = "B_InitMonsterAttitudes"
+returns = "void"
+
+[[functions]]
+name = "B_Kapitelwechsel"
+returns = "void"
+
+[[functions]]
+name = "C_ZSInit"
+returns = "void"
+
+[[functions]]
+name = "CC_Register"
+returns = "void"
+
+[[functions]]
+name = "CreateInvItem"
+returns = "void"
+
+[[functions]]
+name = "CreateInvItems"
+returns = "void"
+
+[[functions]]
+name = "EquipItem"
+returns = "void"
+
+[[functions]]
+name = "ExitGame"
+returns = "void"
+
+[[functions]]
+name = "FreezeWorldTime"
+returns = "void"
+
+[[functions]]
+name = "Info_AddChoice"
+returns = "void"
+
+[[functions]]
+name = "Info_ClearChoices"
+returns = "void"
+
+[[functions]]
+name = "LeGo_Init"
+returns = "void"
+
+[[functions]]
+name = "LogOnscreen"
+returns = "void"
+
+[[functions]]
+name = "Mdl_ApplyOverlayMds"
+returns = "void"
+
+[[functions]]
+name = "Mdl_SetModelScale"
+returns = "void"
+
+[[functions]]
+name = "Mdl_SetVisual"
+returns = "void"
+
+[[functions]]
+name = "Mdl_SetVisualBody"
+returns = "void"
+
+[[functions]]
+name = "MEM_InitAll"
+returns = "void"
+
+[[functions]]
+name = "MIS_Debug_PrepareActors"
+returns = "void"
+
+[[functions]]
+name = "MIS_Debug_SetKnowsInfo"
+returns = "void"
+
+[[functions]]
+name = "Npc_ClearAIQueue"
+returns = "void"
+
+[[functions]]
+name = "Npc_ExchangeRoutine"
+returns = "void"
+
+[[functions]]
+name = "Npc_PercEnable"
+returns = "void"
+
+[[functions]]
+name = "Npc_SetTalentSkill"
+returns = "void"
+
+[[functions]]
+name = "Npc_SetTalentValue"
+returns = "void"
+
+[[functions]]
+name = "Npc_SetToFistMode"
+returns = "void"
+
+[[functions]]
+name = "PlayVideo"
+returns = "void"
+
+[[functions]]
+name = "PrintDebug"
+returns = "void"
+
+[[functions]]
+name = "PrintScreen"
+returns = "void"
+
+[[functions]]
+name = "Set_Molerat_Visuals"
+returns = "void"
+
+[[functions]]
+name = "Set_Shadowbeast_Visuals"
+returns = "void"
+
+[[functions]]
+name = "SetWorldTimeFrozen"
+returns = "void"
+
+[[functions]]
+name = "StartWorldTimeTransition"
+returns = "void"
+
+[[functions]]
+name = "TA_FollowBaron"
+returns = "void"
+
+[[functions]]
+name = "TA_FollowPC_SearchPlanks"
+returns = "void"
+
+[[functions]]
+name = "TA_GuidePC"
+returns = "void"
+
+[[functions]]
+name = "TA_GuidePC_Baron"
+returns = "void"
+
+[[functions]]
+name = "TA_Min"
+returns = "void"
+
+[[functions]]
+name = "TA_RiggerWaitBelow"
+returns = "void"
+
+[[functions]]
+name = "TA_Smalltalk"
+returns = "void"
+
+[[functions]]
+name = "TA_Stand"
+returns = "void"
+
+[[functions]]
+name = "TA_Stay"
+returns = "void"
+
+[[functions]]
+name = "TA_WashSelf"
+returns = "void"
+
+[[functions]]
+name = "TRIA_Finish"
+returns = "void"
+
+[[functions]]
+name = "TRIA_Invite"
+returns = "void"
+
+[[functions]]
+name = "TRIA_Next"
+returns = "void"
+
+[[functions]]
+name = "TRIA_Start"
+returns = "void"
+
+[[functions]]
+name = "Wld_InsertNpc"
+returns = "void"
+
+[[functions]]
+name = "Wld_SendTrigger"
+returns = "void"
+
+[[functions]]
+name = "Wld_SetTime"
+returns = "void"

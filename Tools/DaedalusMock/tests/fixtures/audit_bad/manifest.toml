@@ -1,0 +1,4 @@
+[sources]
+root = "scripts"
+encoding = "cp1251"
+entries = ["bad.d"]

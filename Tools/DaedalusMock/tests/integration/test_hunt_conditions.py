@@ -1,0 +1,50 @@
+from daedalus_mock import TheReefGame
+
+
+def _mark_known(game: TheReefGame, name: str) -> None:
+    game.runtime.mark_info_known(game.dialogue.info(name))
+
+
+def _condition(game: TheReefGame, name: str) -> int:
+    hero = game.entity("hero").template
+    baron = game.entity("NPC_Baron").template
+    return int(
+        game.interpreter.call(
+            name,
+            bindings={"self": baron, "other": hero, "hero": hero},
+        )
+    )
+
+
+def test_dead_hunt_npcs_and_carried_meat_drive_hunt_dialogues(
+    reefcoast_game: TheReefGame,
+) -> None:
+    game = reefcoast_game
+    _mark_known(game, "DIA_Baron_ArrivalBoat")
+    _mark_known(game, "DIA_Baron_MoleratHoleOutside")
+    game.script.set_int("MIS_Hunt_status", game.script.int("MIS_ACTIVE"))
+    game.world.place_npc("Molerat_Hunt_1", "FP_ROAM_HUNT_MOLERAT1")
+    game.world.place_npc("Molerat_Hunt_2", "FP_ROAM_HUNT_MOLERAT2")
+
+    assert _condition(game, "DIA_Baron_MoleratsDead_Condition") == 0
+
+    game.world.kill("Molerat_Hunt_1")
+    game.world.kill("Molerat_Hunt_2")
+
+    assert _condition(game, "DIA_Baron_MoleratsDead_Condition") == 1
+
+    _mark_known(game, "DIA_Baron_MoleratsDead")
+    game.script.set_int("Hunt_Butcher_Done", 1)
+    game.world.give_item("hero", "ItFoMoleratMeatRaw", 6)
+    game.world.place_npc("NPC_Baron", "HUNT_MOLERAT_HOLE")
+    game.goto_wp("HUNT_MOLERAT_HOLE")
+
+    assert _condition(game, "DIA_Baron_HuntFinallyMeat_Condition") == 1
+
+    hunt_dialogue = game.talk_to("NPC_Baron").snapshot()
+
+    assert hunt_dialogue.ended
+    assert game.knows_info("DIA_Baron_HuntFinallyMeat")
+    assert game.script.int("MIS_Hunt_status") == game.script.int("MIS_COMPLETED")
+    assert game.world.item_count("hero", "ItFoMoleratMeatRaw") == 0
+    assert game.world.item_count("NPC_Baron", "ItFoMoleratMeatRaw") == 6
