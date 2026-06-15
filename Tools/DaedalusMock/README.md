@@ -37,23 +37,31 @@ combat, perception, sound, and the final player experience.
 Creating a game:
 
 ```python
-from daedalus_mock import TheReefGame
+from daedalus_mock import TheReefProject
 
-game = TheReefGame.new_game("REEFCOAST")
+project = TheReefProject.load()
+game = project.new_game("REEFCOAST")
 ```
 
-performs the following work:
+Loading the project performs the following work once:
 
 1. Loads the cp1251 Daedalus files from `config/thereef_mvp.toml`.
 2. Parses declarations, functions, statements, and expressions.
 3. Links script symbols and configured Gothic externals.
+
+Each `project.new_game(...)` call then:
+
 4. Reads locations directly from
    `Gothic/_work/data/Worlds/TheReef/REEFCOAST_UC.ZEN`.
 5. Creates a clean virtual world with the hero, NPCs, items, and dialogue state.
 6. Executes the configured startup and world initialization functions.
 
-Every `new_game` call creates independent state. Changes made in one test do
-not leak into another test.
+Every `new_game` call creates an independent interpreter and world state.
+Changes made in one test do not leak into another test. The linked script
+program is safe to reuse while the source files remain unchanged.
+
+`TheReefGame.new_game(...)` remains available as a convenience API. It loads a
+project and creates one game in a single call.
 
 ## Quick Example
 
@@ -383,6 +391,11 @@ Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\DaedalusMock\tests\u
 Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\DaedalusMock\tests\integration -q
 Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\DaedalusMock\tests -q
 ```
+
+In VS Code, `Ctrl+Shift+B` runs the TheReef integration tests and then builds
+Output Units. If an integration test fails, the Output Units task is not
+started. Use `Tasks: Run Test Task` to run the complete `test-daedalus-mock`
+self-test suite, including parser, linker, interpreter, and runtime unit tests.
 
 ## What Is Simulated
 
