@@ -242,6 +242,18 @@ func void TRIGGER_SLOPE_HERO()
 	};
 };
 
+func void StartDetourCampSearch()
+{
+	if (DetourCampSearchStarted)
+	{
+		return;
+	};
+
+	DetourCampSearchStarted = TRUE;
+
+	Npc_ClearAIQueue(Rigger);
+	Npc_ExchangeRoutine(Rigger, "detour_return_for_baron");
+};
 
 func void StartDetourChapterTwo()
 {
@@ -280,20 +292,6 @@ func void DIA_Rigger_WreckFirstImpression_Info()
 	AI_Output(self, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_05_05"); //“ы тут осмотрись пока, ладно? Ќам точно понадобитс€ место, где разбить лагерь.
 	AI_StopProcessInfos(self);
 	AI_Function(self, StartDetourChapterTwo);
-};
-
-
-func void StartDetourCampSearch()
-{
-	if (DetourCampSearchStarted)
-	{
-		return;
-	};
-
-	DetourCampSearchStarted = TRUE;
-
-	Npc_ClearAIQueue(Rigger);
-	Npc_ExchangeRoutine(Rigger, "detour_return_for_baron");
 };
 
 func void PrepareDetourCamp()
