@@ -6,7 +6,12 @@ from pathlib import Path
 from daedalus_mock.builtins import GothicRuntime
 from daedalus_mock.dialogue import DialogueEngine, DialogueSnapshot
 from daedalus_mock.interpreter import Interpreter, InterpreterError
-from daedalus_mock.linker import ExternalSymbols, Linker, load_external_symbols
+from daedalus_mock.linker import (
+    ExternalSymbols,
+    LinkedProgram,
+    Linker,
+    load_external_symbols,
+)
 from daedalus_mock.parser import parse_document
 from daedalus_mock.routines import RoutineCoordinator
 from daedalus_mock.source_loader import load_manifest
@@ -106,6 +111,53 @@ class WorldCommands:
         return _snapshot(entity)
 
 
+@dataclass(frozen=True, slots=True)
+class TheReefProject:
+    program: LinkedProgram
+
+    @classmethod
+    def load(
+        cls,
+        *,
+        manifest: Path | str | None = None,
+        external_symbols: Path | str | ExternalSymbols | None = None,
+    ) -> TheReefProject:
+        manifest_path = Path(manifest) if manifest is not None else _DEFAULT_MANIFEST
+        corpus = load_manifest(manifest_path)
+        modules = tuple(parse_document(document) for document in corpus.documents)
+
+        if isinstance(external_symbols, ExternalSymbols):
+            externals = external_symbols
+        elif external_symbols is not None:
+            externals = load_external_symbols(external_symbols)
+        elif manifest is None:
+            externals = load_external_symbols(_DEFAULT_EXTERNALS)
+        else:
+            externals = ExternalSymbols()
+
+        return cls(Linker(externals).link(modules))
+
+    def new_game(
+        self,
+        world: str,
+        *,
+        waynet: Path | str | Waynet | None = None,
+        hero: str = "PC_Hero",
+        hero_waypoint: str | None = None,
+        talk_distance: float = 500.0,
+        strict: bool = False,
+    ) -> TheReefGame:
+        return TheReefGame._from_project(
+            self,
+            world,
+            waynet=waynet,
+            hero=hero,
+            hero_waypoint=hero_waypoint,
+            talk_distance=talk_distance,
+            strict=strict,
+        )
+
+
 class TheReefGame:
     def __init__(
         self,
@@ -142,33 +194,48 @@ class TheReefGame:
         talk_distance: float = 500.0,
         strict: bool = False,
     ) -> TheReefGame:
+        project = TheReefProject.load(
+            manifest=manifest,
+            external_symbols=external_symbols,
+        )
+        return cls._from_project(
+            project,
+            world,
+            waynet=waynet,
+            hero=hero,
+            hero_waypoint=hero_waypoint,
+            talk_distance=talk_distance,
+            strict=strict,
+        )
+
+    @classmethod
+    def _from_project(
+        cls,
+        project: TheReefProject,
+        world: str,
+        *,
+        waynet: Path | str | Waynet | None = None,
+        hero: str = "PC_Hero",
+        hero_waypoint: str | None = None,
+        talk_distance: float = 500.0,
+        strict: bool = False,
+    ) -> TheReefGame:
         world_name = world.strip()
         if not world_name:
             raise ValueError("world name cannot be empty")
 
-        manifest_path = Path(manifest) if manifest is not None else _DEFAULT_MANIFEST
-        corpus = load_manifest(manifest_path)
-        modules = tuple(parse_document(document) for document in corpus.documents)
-
-        if isinstance(external_symbols, ExternalSymbols):
-            externals = external_symbols
-        elif external_symbols is not None:
-            externals = load_external_symbols(external_symbols)
-        elif manifest is None:
-            externals = load_external_symbols(_DEFAULT_EXTERNALS)
-        else:
-            externals = ExternalSymbols()
-
-        program = Linker(externals).link(modules)
         loaded_waynet = _load_waynet(world_name, waynet)
         engine_world = World(loaded_waynet)
         runtime = GothicRuntime(engine_world)
         runtime.registry.strict = strict
-        interpreter = Interpreter(program, builtin_registry=runtime.registry)
+        interpreter = Interpreter(
+            project.program,
+            builtin_registry=runtime.registry,
+        )
         routines = RoutineCoordinator(interpreter, runtime)
 
         hero_template = interpreter.get_instance(hero)
-        if program.symbols.get("hero") is not None:
+        if project.program.symbols.get("hero") is not None:
             interpreter.set_global("hero", hero_template)
         spawnpoint = hero_waypoint or _default_hero_waypoint(
             world_name, loaded_waynet

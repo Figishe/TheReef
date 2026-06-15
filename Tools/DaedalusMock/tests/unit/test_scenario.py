@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from daedalus_mock import TheReefGame
+from daedalus_mock import TheReefGame, TheReefProject
 from daedalus_mock.dialogue import DialogueEngine
 from daedalus_mock.linker import ExternalSymbols
 from daedalus_mock.values import TypeSpec
@@ -204,18 +204,18 @@ def test_setup_api_controls_flags_npcs_items_and_death() -> None:
 
 
 def test_new_games_do_not_share_script_world_or_dialogue_state() -> None:
-    first = TheReefGame.new_game(
-        "TESTWORLD",
+    project = TheReefProject.load(
         manifest=FIXTURE_DIR / "manifest.toml",
-        waynet=FIXTURE_DIR / "testworld_waynet.json",
         external_symbols=EXTERNALS,
+    )
+    first = project.new_game(
+        "TESTWORLD",
+        waynet=FIXTURE_DIR / "testworld_waynet.json",
         hero_waypoint="HERO",
     )
-    second = TheReefGame.new_game(
+    second = project.new_game(
         "TESTWORLD",
-        manifest=FIXTURE_DIR / "manifest.toml",
         waynet=FIXTURE_DIR / "testworld_waynet.json",
-        external_symbols=EXTERNALS,
         hero_waypoint="HERO",
     )
 
@@ -235,3 +235,4 @@ def test_new_games_do_not_share_script_world_or_dialogue_state() -> None:
         second.interpreter.get_instance("PC_Hero")
         is not first.interpreter.get_instance("PC_Hero")
     )
+    assert first.interpreter.program is second.interpreter.program

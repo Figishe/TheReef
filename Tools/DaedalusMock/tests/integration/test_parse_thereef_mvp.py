@@ -1,11 +1,7 @@
 from pathlib import Path
-import warnings
 
 from daedalus_mock import TheReefGame
-from daedalus_mock.builtins import (
-    TIER_A_BUILTINS,
-    UnimplementedBuiltinWarning,
-)
+from daedalus_mock.builtins import TIER_A_BUILTINS
 from daedalus_mock.linker import Linker, load_external_symbols
 from daedalus_mock.parser import parse_document
 from daedalus_mock.source_loader import load_manifest
@@ -31,10 +27,10 @@ def test_current_mvp_manifest_parses_and_links() -> None:
     assert program.symbols.get("DIA_Baron_MoleratsDead") is not None
 
 
-def test_reefcoast_startup_places_npcs_and_sets_distance_constants() -> None:
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", UnimplementedBuiltinWarning)
-        game = TheReefGame.new_game("REEFCOAST")
+def test_reefcoast_startup_places_npcs_and_sets_distance_constants(
+    reefcoast_game: TheReefGame,
+) -> None:
+    game = reefcoast_game
 
     assert game.npc("NPC_Baron").position == game.runtime.world.waynet.position(
         "ARRIVAL_BARON"

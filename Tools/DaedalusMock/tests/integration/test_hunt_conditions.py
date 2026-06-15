@@ -1,13 +1,4 @@
-import warnings
-
 from daedalus_mock import TheReefGame
-from daedalus_mock.builtins import UnimplementedBuiltinWarning
-
-
-def _new_game() -> TheReefGame:
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", UnimplementedBuiltinWarning)
-        return TheReefGame.new_game("REEFCOAST")
 
 
 def _mark_known(game: TheReefGame, name: str) -> None:
@@ -25,8 +16,10 @@ def _condition(game: TheReefGame, name: str) -> int:
     )
 
 
-def test_dead_hunt_npcs_and_carried_meat_drive_hunt_dialogues() -> None:
-    game = _new_game()
+def test_dead_hunt_npcs_and_carried_meat_drive_hunt_dialogues(
+    reefcoast_game: TheReefGame,
+) -> None:
+    game = reefcoast_game
     _mark_known(game, "DIA_Baron_ArrivalBoat")
     _mark_known(game, "DIA_Baron_MoleratHoleOutside")
     game.script.set_int("MIS_Hunt_status", game.script.int("MIS_ACTIVE"))

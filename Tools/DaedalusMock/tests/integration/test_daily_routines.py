@@ -1,17 +1,10 @@
-import warnings
-
 from daedalus_mock import TheReefGame
-from daedalus_mock.builtins import UnimplementedBuiltinWarning
 
 
-def _new_game() -> TheReefGame:
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", UnimplementedBuiltinWarning)
-        return TheReefGame.new_game("REEFCOAST")
-
-
-def test_rigger_detour_camp_routine_uses_live_time_boundaries() -> None:
-    game = _new_game()
+def test_rigger_detour_camp_routine_uses_live_time_boundaries(
+    reefcoast_game: TheReefGame,
+) -> None:
+    game = reefcoast_game
 
     game.world.set_time(16, 32)
     game.world.exchange_routine("NPC_Rigger", "detour_camp_arrival")

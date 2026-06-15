@@ -1,17 +1,10 @@
-import warnings
-
 from daedalus_mock import TheReefGame
-from daedalus_mock.builtins import UnimplementedBuiltinWarning
 
 
-def _new_game() -> TheReefGame:
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", UnimplementedBuiltinWarning)
-        return TheReefGame.new_game("REEFCOAST")
-
-
-def test_arrival_important_infos_start_mission_and_party_routines() -> None:
-    game = _new_game()
+def test_arrival_important_infos_start_mission_and_party_routines(
+    reefcoast_game: TheReefGame,
+) -> None:
+    game = reefcoast_game
 
     game.goto_wp("ARRIVAL_BARON")
     game.talk_to("NPC_Baron")
