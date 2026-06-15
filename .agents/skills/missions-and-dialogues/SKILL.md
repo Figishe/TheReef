@@ -30,7 +30,7 @@ Follow step-by-step:
 - dependent dialogues are primarily linked with `Npc_KnowsInfo(hero, ANOTHER_DIA_INST)`, but more complex conditions may be generated depending on mission context
 - `permanent` flag in `C_INFO` says if it's possible to trigger dialogue multiple times; do not control it via custom bools
 - `important` flag in `C_INFO` triggers dialogue automatically on player approach NPC; otherwise player should explicitly talk to NPC and select dialogue
-- Complex trialogues should be implemented via `LeGo` trialoge API, see `MIS_DestroyedBridge.d` as example.
+- Complex trialogues should be implemented via `LeGo` trialoge API. Read `.agents/skills/missions-and-dialogues/lego-trialoge.md` before using it.
 - missions often depend on level scripting: named Waypoints or Trigger zones may be required, feel free to introduce them and ask user to add them into ZEN world later
 - Waypoints and Trigger function names are in UPPER_SNAKE_CASE
 - When adding scripts, ensure they are reachable through `Reef.src`
