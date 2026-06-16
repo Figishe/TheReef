@@ -1,4 +1,6 @@
 import re
+from collections import defaultdict
+from pathlib import Path
 
 
 NORMALIZE = {
@@ -12,6 +14,8 @@ MAYA_DUPLICATE_SUFFIX = re.compile(r"^(.+)_\d+$")
 PLAIN_DUPLICATE_SUFFIX = re.compile(r"^(.+?)(\d+)$")
 VERSIONED_MATERIAL_SUFFIX = re.compile(r"_v\d+$", re.IGNORECASE)
 FILE_MATERIAL_SUFFIX = re.compile(r"^(.+?)_file\d*material$", re.IGNORECASE)
+MAYA_MATERIAL_SUFFIX = re.compile(r"^(.+?)(\d*)material$", re.IGNORECASE)
+ANIMATION_FRAME_SUFFIX = re.compile(r"^(.*)_a(\d+)$", re.IGNORECASE)
 
 
 def strip_maya_duplicate_suffix(name):
@@ -33,12 +37,86 @@ def strip_maya_artifacts(name):
 
 
 def normalize_texture_key(name):
-    key = name.lower()
+    key = Path(name).stem.lower()
+    match = ANIMATION_FRAME_SUFFIX.match(key)
+    if match:
+        key = match.group(1)
+
     for prefix, normalized in NORMALIZE.items():
         if key.startswith(prefix):
             return normalized
 
     return key
+
+
+def material_name_candidates(material_name):
+    candidates = []
+
+    def add(value):
+        if value and value.lower() not in [item.lower() for item in candidates]:
+            candidates.append(value)
+
+    add(material_name)
+    artifact_name = strip_maya_artifacts(material_name)
+    add(artifact_name)
+
+    match = MAYA_MATERIAL_SUFFIX.match(artifact_name)
+    if match:
+        add(match.group(1))
+
+    return candidates
+
+
+def choose_canonical_material_name(
+    material_name,
+    texture_name,
+    material_to_texture,
+    texture_to_materials,
+    texture_display_names=None,
+):
+    texture_key = normalize_texture_key(texture_name)
+    material_candidates = material_name_candidates(material_name)
+    library_names = list(texture_to_materials.get(texture_key, []))
+
+    for candidate in material_candidates:
+        candidate_key = normalize_texture_key(candidate)
+        if material_to_texture.get(candidate_key) == texture_key:
+            return canonical_case(candidate, library_names), "existing-pml-name"
+
+    texture_display_name = (
+        (texture_display_names or {}).get(texture_key)
+        or Path(texture_name).stem
+    )
+    for library_name in library_names:
+        if library_name.lower() == texture_display_name.lower():
+            return library_name, "texture-name-pml-match"
+
+    if len(library_names) == 1:
+        return library_names[0], "single-pml-match"
+
+    if len(library_names) > 1:
+        return None, "ambiguous-pml-match"
+
+    return texture_display_name, "texture-name"
+
+
+def canonical_case(value, names):
+    for name in names:
+        if name.lower() == value.lower():
+            return name
+    return value
+
+
+def invert_material_texture_map(material_to_texture, material_display_names=None):
+    result = defaultdict(list)
+    display_names = material_display_names or {}
+
+    for material_key, texture_key in material_to_texture.items():
+        material_name = display_names.get(material_key, material_key)
+        if material_name not in result[texture_key]:
+            result[texture_key].append(material_name)
+
+    return dict(result)
 
 
 def material_texture_keys(material_name):
@@ -85,7 +163,13 @@ def mesh_stem_from_material_name(material_name):
 
 
 def read_pml_material_texture_map(path):
+    result, _ = read_pml_material_texture_data(path)
+    return result
+
+
+def read_pml_material_texture_data(path):
     result = {}
+    display_names = {}
     material_name = None
     texture_name = None
 
@@ -101,7 +185,9 @@ def read_pml_material_texture_map(path):
             if line == "[]":
                 if material_name and texture_name:
                     texture_key = normalize_texture_key(texture_name.rsplit(".", 1)[0])
-                    result[normalize_texture_key(material_name)] = texture_key
+                    material_key = normalize_texture_key(material_name)
+                    result[material_key] = texture_key
+                    display_names[material_key] = material_name
                 material_name = None
                 texture_name = None
                 continue
@@ -113,9 +199,11 @@ def read_pml_material_texture_map(path):
 
     if material_name and texture_name:
         texture_key = normalize_texture_key(texture_name.rsplit(".", 1)[0])
-        result[normalize_texture_key(material_name)] = texture_key
+        material_key = normalize_texture_key(material_name)
+        result[material_key] = texture_key
+        display_names[material_key] = material_name
 
-    return result
+    return result, display_names
 
 
 def read_3ds_material_texture_map(path):
