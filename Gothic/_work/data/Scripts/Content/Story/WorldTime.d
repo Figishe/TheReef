@@ -140,25 +140,11 @@ func int WorldTime_IsAutoFreezePending() {
 };
 
 func int WorldTime_IsAtAutoFreezeTarget() {
-    var int endHour; endHour = WorldTime_AutoFreezeHour;
-    var int endMinute; endMinute = WorldTime_AutoFreezeMinute + 1;
-
-    if (endMinute >= 60)
-    {
-        endMinute = 0;
-        endHour += 1;
-
-        if (endHour >= 24)
-        {
-            endHour = 0;
-        };
-    };
-
     return Wld_IsTime(
         WorldTime_AutoFreezeHour,
         WorldTime_AutoFreezeMinute,
-        endHour,
-        endMinute
+        23,
+        59
     );
 };
 
