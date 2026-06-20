@@ -57,7 +57,7 @@
 - Подключение GMDK прямыми ссылками внутрь установленной `_work/Data` усилит проблему: станет непонятно, где источник, где build output, а где ванильная база.
 - Схема с `fake-src-for-gmbt` маскирует несовпадение текущей структуры скриптов с тем, что ожидает стандартный Gothic/GMBT pipeline.
 
-Вывод: для полноценной GMBT-сборки надо разорвать общую связь "установленная Gothic `_work/Data` ссылается на repo source". В установленной Gothic должен быть build output, а не исходники проекта. Возможное исключение — управляемый junction `Worlds/TheReef` на время работы в Spacer; перед full merge/build его надо снимать.
+Вывод: для полноценной GMBT-сборки надо разорвать связь "установленная Gothic `_work/Data` ссылается на repo source". В установленной Gothic должен быть build output, а не исходники проекта. Подтвержденный Spacer workflow позволяет обойтись без junction внутри `_work/Data`: один project-root junction размещает все редактируемые asset layers под `Gothic/_work/TheReef`.
 
 ## Целевая модель
 
@@ -65,25 +65,29 @@
 
 ```text
 TheReef/
-  .gmbt.yml
-  assets/
-    mdk/
-      Anims/
-      Meshes/
-      Worlds/
-    mdk-overrides/
-      ...
-    thirdparty/
-      Scripts/Content/Ikarus/
-      Scripts/Content/LeGo/
-    mod/
-      Anims/TheReef/
-      Meshes/TheReef/
-      Scripts/
-      Textures/TheReef/
-      Worlds/TheReef/
-  External/
-    gothic-devkit/
+  Gothic/
+    .gmbt.yml
+    assets/
+      mdk/
+        Anims/
+        Meshes/
+        Worlds/
+      mdk-overrides/
+        ...
+      thirdparty/
+        Scripts/Content/Ikarus/
+        Scripts/Content/LeGo/
+      mod/
+        Anims/TheReef/
+        Meshes/TheReef/
+        Scripts/
+        Textures/TheReef/
+        Worlds/TheReef/
+    External/
+      gothic-devkit/
+  Tools/
+  Obsidian/
+  docs/
 ```
 
 GMBT config then lists asset layers in deterministic order:
@@ -128,40 +132,45 @@ gothicRoot: ..\..
 
 Это соответствует примеру авторов GMBT. Минус: репозиторий живет внутри `Program Files`, что может быть неудобно из-за прав доступа и инструментов.
 
-Вариант B, мягче для текущего проекта: репозиторий остается в `C:\Users\Figishe\Projects\TheReef`, а в `Gothic/_work` создается один junction на корень проекта:
+Вариант B, рекомендуемый для текущего проекта: репозиторий остается в `C:\Users\Figishe\Projects\TheReef`, а установленная Gothic получает один junction только на Gothic-поддерево репозитория:
 
 ```text
-Gothic/_work/TheReef -> C:\Users\Figishe\Projects\TheReef
+C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\TheReef
+  -> C:\Users\Figishe\Projects\TheReef\Gothic
 ```
 
-Тогда GMBT запускается из `Gothic/_work/TheReef`, но исходники физически остаются в удобном месте. Это все еще symlink, но один, вне `_work/Data`, и он не смешивает source tree с build output.
+Тогда GMBT запускается из установленного `Gothic/_work/TheReef`, но исходники физически остаются в удобном месте. Junction универсально покрывает `mdk`, `mdk-overrides`, `thirdparty`, `mod`, GMDK и редактирование ZEN. При этом `Tools`, `Obsidian`, `docs` и прочие части основного репозитория не появляются внутри установленной Gothic.
+
+`.gmbt.yml` должен лежать в `TheReef/Gothic`, то есть в корне target junction. Все пути, необходимые GMBT, должны находиться внутри этого поддерева, потому что переход `..` из junction-пути ведет по родителям установленной Gothic, а не по родителям физического target.
+
+Критичное правило: GMBT и Spacer запускаются только из junction-пути установленной Gothic. Запуск того же конфига из физического `C:\Users\Figishe\Projects\TheReef\Gothic` даст другой смысл относительному `gothicRoot: ..\..` и другой process working directory.
 
 Вариант C, минимальный переход: `.gmbt.yml` в корне репозитория содержит абсолютный `gothicRoot`. Это проще всего для одного рабочего места, но хуже для переносимости.
 
-Рекомендуемый путь: вариант B на переходный период, затем при желании вариант A.
+Рекомендуемый путь: вариант B как постоянная схема. Он сохраняет официальный GMBT layout с точки зрения ZenGin, но не требует переносить весь Git-репозиторий под `Program Files`.
 
 ## Как подключать GMDK/gothic-devkit
 
-`PhoenixTales/gothic-devkit` удобно подключить как submodule:
+`PhoenixTales/gothic-devkit` удобно подключить как submodule внутри Gothic project root:
 
 ```text
-External/gothic-devkit
+Gothic/External/gothic-devkit
 ```
 
-Не стоит добавлять весь `External/gothic-devkit/gothic/_work/data` в `modFiles.assets`. Там есть не только нужные `ASC_MOBSI`, но и широкая ванильная база: `Scripts`, `Meshes`, `Worlds`, `Textures`, `Anims`. Для TheReef это риск конфликтов с Unified Snowball scripts и текущей вычищенной структурой NPC/диалогов/квестов.
+Не стоит добавлять весь `Gothic/External/gothic-devkit/gothic/_work/data` в `modFiles.assets`. Там есть не только нужные `ASC_MOBSI`, но и широкая ванильная база: `Scripts`, `Meshes`, `Worlds`, `Textures`, `Anims`. Для TheReef это риск конфликтов с Unified Snowball scripts и текущей вычищенной структурой NPC/диалогов/квестов.
 
 Вместо этого нужен curated `assets/mdk`:
 
 - класть туда только те ванильные исходники, которые реально нужны сборке;
 - начать с `Anims/ASC_MOBSI` и соседних `.MDS/.MMS/.ASC`, если GMBT/ZenGin требуют их при компиляции новых мобси-анимаций;
-- не редактировать файлы внутри `External/gothic-devkit`;
+- не редактировать файлы внутри `Gothic/External/gothic-devkit`;
 - модифицированные версии ванильных файлов класть в `assets/mdk-overrides`;
 - новые файлы TheReef класть в `assets/mod`.
 
 Для наполнения `assets/mdk` есть два варианта:
 
-- generated copy: скрипт копирует выбранные файлы из `External/gothic-devkit/gothic/_work/data` в `assets/mdk`; директория `assets/mdk` может быть gitignored, если файлы GMDK не должны попадать в репозиторий;
-- internal junctions: `assets/mdk/Anims/ASC_MOBSI` указывает на `External/gothic-devkit/gothic/_work/data/Anims/ASC_MOBSI`.
+- generated copy: скрипт копирует выбранные файлы из `Gothic/External/gothic-devkit/gothic/_work/data` в `Gothic/assets/mdk`; директория `Gothic/assets/mdk` может быть gitignored, если файлы GMDK не должны попадать в репозиторий;
+- internal junctions: `Gothic/assets/mdk/Anims/ASC_MOBSI` указывает на `Gothic/External/gothic-devkit/gothic/_work/data/Anims/ASC_MOBSI`.
 
 Предпочтение: generated copy или curated committed subset. Junction допустим только внутри source asset tree, не в установленную `_work/Data`.
 
@@ -185,7 +194,7 @@ External/gothic-devkit
 
 После merge исходные ассеты остаются в обычной структуре `_work/Data`, а `_compiled` содержит результат компиляции. В Spacer visual выбирается по привычному source-пути, например `Meshes/Mobs/Nature/TREE_*.3DS`; вручную искать соответствующий `.MRM` в `Meshes/_compiled` не нужно. Чтобы ванильные visual были доступны в браузере Spacer, GMDK-слой должен предоставлять нужное дерево `Meshes`, а не только `Anims/ASC_MOBSI`.
 
-### Как это, вероятно, решено в публичном GMBT
+### Как это решено в публичном GMBT
 
 Исходники GMBT показывают неочевидную, но логичную схему работы с относительными путями Spacer:
 
@@ -193,19 +202,35 @@ External/gothic-devkit
 - после чтения `.gmbt.yml` `Program.cs` меняет current working directory на каталог конфига, то есть на корень проекта;
 - `Spacer.cs` запускает `Spacer.exe`, но не задает ему отдельный `WorkingDirectory`, поэтому Spacer наследует корень проекта;
 - для сравнения, обычный запуск Gothic в `Gothic.cs` явно задает `WorkingDirectory` равным `Gothic/System`;
-- следовательно, относительный Save из Spacer потенциально может быть направлен в `mod/Worlds/...` прямо внутри репозитория, без обратного копирования из `_work/Data`;
+- следовательно, относительный Save из Spacer направляется в `assets/mod/Worlds/...` прямо внутри project root, без обратного копирования из `_work/Data`;
 - `Merge` затем рекурсивно копирует source layers в установленную `_work/Data` через `File.Copy(..., overwrite: true)` для игры, компиляции и упаковки.
 
-Это вывод из кода, а не прямо сформулированная инструкция README. Его надо проверить именно при запуске через `gmbt spacer`: прямой запуск `Spacer.exe` имеет другой working directory и не проверяет эту схему. Проверка должна сохранить тестовый мир по относительному пути `mod/Worlds/TheReef/TEST.ZEN` и подтвердить, что файл появился внутри project root.
+Это не сформулировано явно в README, но подтверждено кодом и двумя практическими тестами. При внешнем working directory Spacer разрешил относительный Save именно относительно него, но zFILE вернул `ENOENT`, потому что путь находился вне корня Gothic. При working directory внутри `Gothic/_work` тот же относительный Save успешно создал ZEN.
 
-Если проверка подтвердится, конфликт source/build решается самим layout:
+Следовательно, для Spacer важны оба условия:
+
+- process working directory должен быть корнем project source layer;
+- этот project root должен физически или логически находиться внутри корня Gothic, как в официальном layout `Gothic/_work/<Project>`.
+
+Это объясняет, почему авторы требуют клонировать проект именно в `_work/<Project>`, а не в произвольную внешнюю директорию.
+
+Конфликт source/build решается самим layout:
 
 ```text
-Gothic/_work/TheReef/mod/Worlds/TheReef/*.ZEN  # редактируемый source
+Gothic/_work/TheReef/assets/mod/Worlds/TheReef/*.ZEN  # редактируемый source
 Gothic/_work/Data/Worlds/TheReef/*.ZEN         # merged build workspace
 ```
 
 В таком режиме junction `Gothic/_work/Data/Worlds/TheReef -> repo` не нужен. Spacer сохраняет source относительно project root, а GMBT односторонне мерджит его в build workspace.
+
+Для текущего расположения TheReef подходит один junction на весь project root:
+
+```text
+C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\TheReef
+  -> C:\Users\Figishe\Projects\TheReef\Gothic
+```
+
+GMBT и Spacer надо запускать из junction-пути `Gothic/_work/TheReef`, а не из физического `C:/Users/.../TheReef`. Тогда inherited working directory остается внутри Gothic с точки зрения zFILE, но запись через junction попадает в внешний Git-репозиторий.
 
 Исходники, подтверждающие поведение:
 
@@ -217,38 +242,22 @@ Gothic/_work/Data/Worlds/TheReef/*.ZEN         # merged build workspace
 - https://github.com/Szmyk/gmbt/blob/master/src/gmbt/src/Build.cs
 - https://github.com/Szmyk/gmbt-example-mod/blob/master/G1/.gmbt.yml
 
-С ZEN есть обратное направление данных: Spacer сохраняет по относительному пути, тогда как source of truth должен находиться в репозитории. Проверка при прямом запуске Gothic 1 Spacer подтвердила, что произвольный абсолютный Save вне директории Gothic не работает. Однако это не опровергает GMBT-layout: `gmbt spacer` запускает редактор с project root в качестве унаследованного current working directory.
+С ZEN есть обратное направление данных: Spacer сохраняет по относительному пути, тогда как source of truth должен находиться в репозитории. Проверка подтвердила, что относительный путь считается от process working directory, а zFILE разрешает Save, когда этот directory находится внутри `Gothic/_work`. Поэтому штатный GMBT-layout работает, когда project root доступен как `Gothic/_work/<Project>` — физически либо через junction.
 
-Первым решением надо проверить штатный относительный Save в source layer:
-
-```text
-mod/Worlds/TheReef/REEFCOAST_UC.ZEN
-```
-
-Если используемая версия Spacer все равно перенаправляет этот путь в `_work/Data`, запасное решение — сохранить текущий точечный junction:
+Основное решение — запускать Spacer из `Gothic/_work/TheReef` и сохранять в source layer:
 
 ```text
-installed Gothic/_work/Data/Worlds/TheReef
-  -> junction на repo source Worlds/TheReef
+assets/mod/Worlds/TheReef/REEFCOAST_UC.ZEN
 ```
 
-Так Save из Spacer пишет по ожидаемому относительному пути, но фактически сразу обновляет ZEN в репозитории. Этот junction является fallback authoring-исключением и не должен превращаться обратно в общую систему ссылок для `Scripts`, `Meshes`, `Anims` и `Textures`.
+Один project-root junction покрывает все категории ассетов и одновременно сохраняет разделение:
 
-Junction `Worlds/TheReef` конфликтует с командами GMBT, которые переустанавливают проект или мерджат worlds/all. Особенно опасен `gmbt build`: он всегда выполняет install-подготовку, которая может удалить всю `_work/Data`. Если оставить junction активным, GMBT может писать через target обратно в source tree, попытаться заменить ссылку или затронуть ее при очистке рабочего дерева. Поэтому нужны два явных режима:
-
-- **Authoring mode:** junction `Worlds/TheReef` включен; разрешены `gmbt spacer` и быстрые операции, которые гарантированно не переустанавливают проект и не мерджат worlds.
-- **Build mode:** junction предварительно снят без удаления target в репозитории; GMBT получает обычную физическую `_work/Data/Worlds/TheReef`, выполняет full test/build, после чего authoring junction можно восстановить. Этот режим обязателен для `gmbt build`, первого full test, `--reinstall` и любого merge `worlds`/`all`.
-
-Для переключения нужен один идемпотентный PowerShell-скрипт, например `Tools/set-gmbt-world-mode.ps1`:
-
-```powershell
-Tools/set-gmbt-world-mode.ps1 -Mode Authoring
-Tools/set-gmbt-world-mode.ps1 -Mode Build
+```text
+Gothic/_work/TheReef/assets/mod/...  # source через junction в repo/Gothic
+Gothic/_work/Data/...                # физический build output GMBT
 ```
 
-Скрипт обязан проверять, что удаляемый путь действительно является junction с ожидаемым target. Он не должен рекурсивно удалять содержимое source-директории. Задачи full test/build должны автоматически включать `Build` mode до запуска GMBT; отдельная Spacer-задача должна включать `Authoring` mode перед `gmbt spacer`.
-
-Если переключатель окажется хрупким, более надежный запасной вариант — две установки Gothic: authoring-копия с junction для Spacer и чистая build-копия для GMBT. Для текущего проекта это избыточно, поэтому первым вариантом остается управляемый junction.
+Старые junction для `Data/Scripts`, `Data/Worlds/TheReef`, `Data/Meshes/TheReef`, `Data/Anims/TheReef` и `Data/Textures/TheReef` после миграции не нужны и должны быть удалены. GMBT получает source только через `modFiles.assets`, а Spacer сохраняет ZEN через project-root working directory.
 
 ## План миграции
 
@@ -262,27 +271,27 @@ Tools/set-gmbt-world-mode.ps1 -Mode Build
 
 ### Этап 2. Выбрать рабочее расположение GMBT-проекта
 
-- Принять решение между вариантом A, B или C.
-- Для переносимого командного workflow предпочесть вариант B: один junction из установленной `Gothic/_work/TheReef` на репозиторий.
-- Убедиться, что установленная `Gothic/_work/Data` больше не содержит общих junction на репозиторий. Разрешенное исключение — `Worlds/TheReef` в явно включенном authoring mode.
+- Использовать вариант B: один junction из установленной `Gothic/_work/TheReef` на `repo/Gothic`.
+- Поместить `.gmbt.yml` и все asset layers внутрь `repo/Gothic`.
+- Убедиться, что установленная `Gothic/_work/Data` больше не содержит junction на репозиторий.
 
 ### Этап 3. Развести source assets и build output
 
-- Создать структуру `assets/mdk`, `assets/mdk-overrides`, `assets/thirdparty`, `assets/mod`.
-- Перенести текущие модовые данные из `Gothic/_work/data` в `assets/mod` или временно подключить `Gothic/_work/data` как asset layer.
+- Создать структуру `Gothic/assets/mdk`, `Gothic/assets/mdk-overrides`, `Gothic/assets/thirdparty`, `Gothic/assets/mod`.
+- Перенести текущие модовые данные из `Gothic/_work/data` в `Gothic/assets/mod` или временно подключить `Gothic/_work/data` как asset layer.
 - Удалить локальные `_compiled` из source asset tree и держать их только в установленной Gothic как результат сборки.
-- Решить судьбу `Gothic/_work/data/Scripts/Content/Reef.src`: либо переименовать/дублировать в ожидаемый `Gothic.src` внутри `assets/mod`, либо использовать GMBT hook для генерации, но лучше убрать `fake-src-for-gmbt`.
+- Решить судьбу `Gothic/_work/data/Scripts/Content/Reef.src`: либо переименовать/дублировать в ожидаемый `Gothic.src` внутри `Gothic/assets/mod`, либо использовать GMBT hook для генерации, но лучше убрать `fake-src-for-gmbt`.
 
 ### Этап 4. Подключить GMDK как источник
 
-- Добавить `External/gothic-devkit` submodule.
-- Создать скрипт `Tools/setup-gmbt-assets.ps1`, который наполняет `assets/mdk` только нужными GMDK-исходниками.
+- Добавить `Gothic/External/gothic-devkit` submodule, чтобы он был доступен через project-root junction.
+- Создать скрипт `Tools/setup-gmbt-assets.ps1`, который наполняет `Gothic/assets/mdk` только нужными GMDK-исходниками.
 - Начальный набор: `Anims/ASC_MOBSI` и связанные файлы, которые нужны для компиляции мобси-анимаций.
-- Проверить, что `assets/mdk` не содержит ванильные `Scripts`, если они не нужны напрямую.
+- Проверить, что `Gothic/assets/mdk` не содержит ванильные `Scripts`, если они не нужны напрямую.
 
 ### Этап 5. Написать нормальный `.gmbt.yml`
 
-- Перенести GMBT config в корень GMBT-проекта.
+- Перенести GMBT config в `Gothic/.gmbt.yml`, который через junction виден как `Gothic/_work/TheReef/.gmbt.yml` в установленной игре.
 - Заполнить `modFiles.assets` слоями.
 - Перенести копирование `TheReef.ini` в `install`, если GMBT корректно покрывает этот кейс.
 - Добавить `gothicIniOverrides` для dev-friendly настроек, например отключение логотипов.
@@ -293,7 +302,7 @@ Tools/set-gmbt-world-mode.ps1 -Mode Build
 
 ### Этап 6. Заменить VS Code tasks
 
-- Новые задачи должны запускать GMBT из корня проекта или из junction-пути `Gothic/_work/TheReef`.
+- Новые задачи должны запускать GMBT только из junction-пути установленной `Gothic/_work/TheReef`.
 - Минимальный набор:
   - `gmbt-quick-test-scripts`: `gmbt test --merge=scripts --windowed --noaudio`;
   - `gmbt-quick-test-world`: `gmbt test --merge=scripts,worlds --windowed --noaudio`;
@@ -301,17 +310,15 @@ Tools/set-gmbt-world-mode.ps1 -Mode Build
   - `gmbt-build-mod`: `gmbt build`;
   - `gmbt-spacer`: `gmbt spacer`.
 - Legacy symlink tasks оставить временно, но убрать их из default build.
-- Добавить задачи переключения `Worlds/TheReef`:
-  - `gmbt-world-mode-authoring` перед `gmbt spacer`;
-  - `gmbt-world-mode-build` перед full test/build и любым merge `worlds`/`all`.
-- Проверить относительный Save в `mod/Worlds/...` именно через `gmbt spacer`. Прямой запуск Spacer для этой проверки нерепрезентативен из-за другого working directory.
-- Считать authoring junction постоянной частью workflow только если Save через `gmbt spacer` не попадает в project source layer.
+- Заменить `Link Gothic Data (PS)` одной setup-задачей, создающей и валидирующей junction `installed Gothic/_work/TheReef -> repo/Gothic`.
+- Не создавать junction внутри `installed Gothic/_work/Data`.
 
 ### Этап 7. Проверить переход
 
 - Начать с чистой установленной Gothic.
-- Перед первым GMBT запуском проверить, что `Gothic/_work/Data/Scripts` не является junction.
-- Перед full test/build проверить, что `Gothic/_work/Data/Worlds/TheReef` переведен в build mode и не является junction на source tree.
+- Перед первым GMBT запуском проверить, что ни один asset-каталог внутри `Gothic/_work/Data` не является junction на source tree.
+- Проверить, что `Gothic/_work/TheReef` является junction именно на ожидаемый `repo/Gothic`.
+- Запустить `gmbt spacer` из junction-пути и подтвердить Save в `assets/mod/Worlds/TheReef`.
 - Запустить быстрый сценарий только для скриптов.
 - Проверить, что GMBT пишет merged output в установленную `_work/Data`, а исходники в репозитории не меняются.
 - Затем проверить full test, чтобы GMBT собрал ассеты и OutputUnits.
@@ -320,12 +327,11 @@ Tools/set-gmbt-world-mode.ps1 -Mode Build
 ## Открытые вопросы
 
 - Нужно ли хранить curated GMDK subset в Git или генерировать из submodule при setup?
-- Должен ли `assets/mod/Scripts/Content` иметь canonical `Gothic.src`, или лучше сохранить `Reef.src` и автоматизировать копию?
-- Насколько болезненно переносить текущий `Gothic/_work/data` в `assets/mod` прямо сейчас?
+- Должен ли `Gothic/assets/mod/Scripts/Content` иметь canonical `Gothic.src`, или лучше сохранить `Reef.src` и автоматизировать копию?
+- Насколько болезненно переносить текущий `Gothic/_work/data` в `Gothic/assets/mod` прямо сейчас?
 - Какие именно файлы из GMDK нужны для `ASC_MOBSI`: только папка `ASC_MOBSI` или еще общие skeleton/MDS зависимости?
 - Нужно ли сохранять legacy Spacer workflow параллельно, или после full GMBT test Spacer должен запускаться только через `gmbt spacer`?
-- Достаточно ли переключателя authoring/build для `Worlds/TheReef`, или отдельная чистая Gothic-копия для GMBT окажется надежнее?
 
 ## Короткий вывод
 
-Не надо добавлять больше общих ссылок в установленную `Gothic/_work/Data`. Для GMBT эта папка должна быть результатом сборки. Точечный `Worlds/TheReef` можно сохранить для Spacer как управляемое authoring-исключение, которое снимается перед full merge/build. GMDK лучше подключить как submodule и подавать в GMBT через отдельный curated asset layer `assets/mdk`, а модовые файлы TheReef держать в `assets/mod`. Текущий OU-хак стоит сохранить как legacy до тех пор, пока новая GMBT-схема не соберет скрипты, ассеты, OutputUnits и `.mod` без ручного подкладывания файлов.
+Единственная постоянная ссылка должна быть на корень Gothic-проекта: `installed Gothic/_work/TheReef -> repo/Gothic`. Она универсально покрывает GMBT asset layers и относительный Save ZEN из Spacer, не выставляя в Gothic остальную часть репозитория. Установленная `_work/Data` остается физическим build output без junction. GMDK подключается внутри `repo/Gothic` и подается через curated `assets/mdk`, а модовые файлы TheReef хранятся в `assets/mod`. Текущий OU-хак стоит сохранить как legacy до тех пор, пока новая GMBT-схема не соберет скрипты, ассеты, OutputUnits и `.mod` без ручного подкладывания файлов.
