@@ -185,21 +185,59 @@ External/gothic-devkit
 
 После merge исходные ассеты остаются в обычной структуре `_work/Data`, а `_compiled` содержит результат компиляции. В Spacer visual выбирается по привычному source-пути, например `Meshes/Mobs/Nature/TREE_*.3DS`; вручную искать соответствующий `.MRM` в `Meshes/_compiled` не нужно. Чтобы ванильные visual были доступны в браузере Spacer, GMDK-слой должен предоставлять нужное дерево `Meshes`, а не только `Anims/ASC_MOBSI`.
 
-С ZEN есть обратное направление данных: Spacer сохраняет мир в установленную `Gothic/_work/Data/Worlds`, тогда как source of truth должен находиться в репозитории. Проверка в Gothic 1 Spacer подтвердила, что Save вне директории установленной Gothic не работает как произвольное сохранение в файловой системе: Spacer сохраняет по относительному игровому пути. Поэтому перенос source ZEN в отдельный внешний asset layer без дополнительной связки ломает нормальный authoring workflow.
+### Как это, вероятно, решено в публичном GMBT
 
-Основное решение — сохранить текущий точечный junction:
+Исходники GMBT показывают неочевидную, но логичную схему работы с относительными путями Spacer:
+
+- официальный layout хранит репозиторий в `Gothic/_work/<Project>` и перечисляет `mdk`, `thirdparty`, `mod` как отдельные source layers;
+- после чтения `.gmbt.yml` `Program.cs` меняет current working directory на каталог конфига, то есть на корень проекта;
+- `Spacer.cs` запускает `Spacer.exe`, но не задает ему отдельный `WorkingDirectory`, поэтому Spacer наследует корень проекта;
+- для сравнения, обычный запуск Gothic в `Gothic.cs` явно задает `WorkingDirectory` равным `Gothic/System`;
+- следовательно, относительный Save из Spacer потенциально может быть направлен в `mod/Worlds/...` прямо внутри репозитория, без обратного копирования из `_work/Data`;
+- `Merge` затем рекурсивно копирует source layers в установленную `_work/Data` через `File.Copy(..., overwrite: true)` для игры, компиляции и упаковки.
+
+Это вывод из кода, а не прямо сформулированная инструкция README. Его надо проверить именно при запуске через `gmbt spacer`: прямой запуск `Spacer.exe` имеет другой working directory и не проверяет эту схему. Проверка должна сохранить тестовый мир по относительному пути `mod/Worlds/TheReef/TEST.ZEN` и подтвердить, что файл появился внутри project root.
+
+Если проверка подтвердится, конфликт source/build решается самим layout:
+
+```text
+Gothic/_work/TheReef/mod/Worlds/TheReef/*.ZEN  # редактируемый source
+Gothic/_work/Data/Worlds/TheReef/*.ZEN         # merged build workspace
+```
+
+В таком режиме junction `Gothic/_work/Data/Worlds/TheReef -> repo` не нужен. Spacer сохраняет source относительно project root, а GMBT односторонне мерджит его в build workspace.
+
+Исходники, подтверждающие поведение:
+
+- https://github.com/Szmyk/gmbt/blob/master/src/gmbt/src/Merge.cs
+- https://github.com/Szmyk/gmbt/blob/master/src/gmbt/src/Spacer.cs
+- https://github.com/Szmyk/gmbt/blob/master/src/gmbt/src/Program.cs
+- https://github.com/Szmyk/gmbt/blob/master/src/gmbt/src/Gothic.cs
+- https://github.com/Szmyk/gmbt/blob/master/src/gmbt/src/Install.cs
+- https://github.com/Szmyk/gmbt/blob/master/src/gmbt/src/Build.cs
+- https://github.com/Szmyk/gmbt-example-mod/blob/master/G1/.gmbt.yml
+
+С ZEN есть обратное направление данных: Spacer сохраняет по относительному пути, тогда как source of truth должен находиться в репозитории. Проверка при прямом запуске Gothic 1 Spacer подтвердила, что произвольный абсолютный Save вне директории Gothic не работает. Однако это не опровергает GMBT-layout: `gmbt spacer` запускает редактор с project root в качестве унаследованного current working directory.
+
+Первым решением надо проверить штатный относительный Save в source layer:
+
+```text
+mod/Worlds/TheReef/REEFCOAST_UC.ZEN
+```
+
+Если используемая версия Spacer все равно перенаправляет этот путь в `_work/Data`, запасное решение — сохранить текущий точечный junction:
 
 ```text
 installed Gothic/_work/Data/Worlds/TheReef
   -> junction на repo source Worlds/TheReef
 ```
 
-Так Save из Spacer пишет по ожидаемому относительному пути, но фактически сразу обновляет ZEN в репозитории. Этот junction является специальным authoring-исключением и не должен превращаться обратно в общую систему ссылок для `Scripts`, `Meshes`, `Anims` и `Textures`.
+Так Save из Spacer пишет по ожидаемому относительному пути, но фактически сразу обновляет ZEN в репозитории. Этот junction является fallback authoring-исключением и не должен превращаться обратно в общую систему ссылок для `Scripts`, `Meshes`, `Anims` и `Textures`.
 
-Junction `Worlds/TheReef` конфликтует с командами GMBT, которые переустанавливают проект или мерджат worlds/all. Если оставить его активным, GMBT может писать через target обратно в source tree или попытаться заменить ссылку. Поэтому нужны два явных режима:
+Junction `Worlds/TheReef` конфликтует с командами GMBT, которые переустанавливают проект или мерджат worlds/all. Особенно опасен `gmbt build`: он всегда выполняет install-подготовку, которая может удалить всю `_work/Data`. Если оставить junction активным, GMBT может писать через target обратно в source tree, попытаться заменить ссылку или затронуть ее при очистке рабочего дерева. Поэтому нужны два явных режима:
 
 - **Authoring mode:** junction `Worlds/TheReef` включен; разрешены `gmbt spacer` и быстрые операции, которые гарантированно не переустанавливают проект и не мерджат worlds.
-- **Build mode:** junction предварительно снят без удаления target в репозитории; GMBT получает обычную физическую `_work/Data/Worlds/TheReef`, выполняет full test/build, после чего authoring junction можно восстановить.
+- **Build mode:** junction предварительно снят без удаления target в репозитории; GMBT получает обычную физическую `_work/Data/Worlds/TheReef`, выполняет full test/build, после чего authoring junction можно восстановить. Этот режим обязателен для `gmbt build`, первого full test, `--reinstall` и любого merge `worlds`/`all`.
 
 Для переключения нужен один идемпотентный PowerShell-скрипт, например `Tools/set-gmbt-world-mode.ps1`:
 
@@ -266,7 +304,8 @@ Tools/set-gmbt-world-mode.ps1 -Mode Build
 - Добавить задачи переключения `Worlds/TheReef`:
   - `gmbt-world-mode-authoring` перед `gmbt spacer`;
   - `gmbt-world-mode-build` перед full test/build и любым merge `worlds`/`all`.
-- Считать authoring junction постоянной частью workflow: проверка показала, что Spacer не сохраняет ZEN напрямую во внешний repo asset layer.
+- Проверить относительный Save в `mod/Worlds/...` именно через `gmbt spacer`. Прямой запуск Spacer для этой проверки нерепрезентативен из-за другого working directory.
+- Считать authoring junction постоянной частью workflow только если Save через `gmbt spacer` не попадает в project source layer.
 
 ### Этап 7. Проверить переход
 
