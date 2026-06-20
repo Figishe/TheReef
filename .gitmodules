@@ -7,3 +7,7 @@
 [submodule "Obsidian"]
 	path = Obsidian
 	url = git@github.com:Figishe/TheReefObsidianVault.git
+[submodule "Tools/Blender/scripts/addons/KrxImpExp"]
+	path = Tools/Blender/scripts/addons/KrxImpExp
+	url = https://gitlab.com/Patrix9999/krximpexp.git
+	branch = dev
