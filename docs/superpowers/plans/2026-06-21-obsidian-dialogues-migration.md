@@ -390,7 +390,7 @@ The command must:
 - assign dialogues whose VO names occur in multiple mission scripts to `Shared.md`, unless the explicit manifest gives them one authoritative mission owner;
 - leave no zero-owner dialogue unresolved: the implementer must inspect its matching quest note and existing script context, assign it explicitly in the manifest, and rerun validation;
 - write all dialogues targeting the same Markdown path into that one file as consecutive H1 blocks, ordered by their first appearance in the corresponding `MIS_*.d`; append not-yet-implemented dialogues after implemented ones in workbook order;
-- collect the 23 unique legacy `line_tts` overrides into `Obsidian/Story/Dialogue TTS corrections.md`, never into individual dialogue notes;
+- inspect all 23 populated legacy `line_tts` cells and collect the 21 semantic pronunciation changes into `Obsidian/Story/Dialogue TTS corrections.md`; discard the two values that differ from `line` only by trailing whitespace;
 - preserve every VO approval value;
 - refuse to overwrite a non-empty destination directory unless `--force` is supplied;
 - reject a manifest with a missing dialogue UID, an unknown dialogue UID, duplicate ownership, or a target path outside `Obsidian/Story/Dialogues/`;
@@ -424,7 +424,7 @@ Expected: `1 passed`, with 378 rows and 107 active sections compared.
 
 - [ ] **Step 5: Review mission-symmetric file composition**
 
-Compare each generated `Obsidian/Story/Dialogues/Missions/MIS_*.md` with its corresponding `Gothic/_work/data/Scripts/Content/Story/Missions/MIS_*.d`. Confirm that every implemented dialogue is in the matching mission note, shared snippets exist once in `Shared.md`, all 23 not-yet-implemented sections have explicit reviewed ownership, and no dialogue note contains pronunciation markup. Moving H1 blocks between files must not change parsed identifiers; rerun parity after every grouping batch.
+Compare each generated `Obsidian/Story/Dialogues/Missions/MIS_*.md` with its corresponding `Gothic/_work/data/Scripts/Content/Story/Missions/MIS_*.d`. Confirm that every implemented dialogue is in the matching mission note, shared snippets exist once in `Shared.md`, all 23 not-yet-implemented sections have explicit reviewed ownership, and no dialogue note contains pronunciation markup. Confirm separately that 21 semantic TTS corrections were retained and two whitespace-only legacy `line_tts` values were intentionally normalized away. Moving H1 blocks between files must not change parsed identifiers; rerun parity after every grouping batch.
 
 - [ ] **Step 6: Commit the migrated vault corpus**
 
@@ -669,7 +669,7 @@ git commit -m "refactor: retire xlsx dialogue source"
 - The loader recursively reads all mission folders under `Obsidian/Story/Dialogues/` and every H1 dialogue in each file.
 - H1/H2 composition and the `main` exception preserve all existing section identifiers.
 - Migrated note composition mirrors existing `MIS_*.d` ownership, while multiply reused sections remain canonical in `Shared.md`.
-- All 378 migrated rows, 107 active sections, 23 pronunciation overrides, and 319 VO approvals survive the parity phase.
+- All 378 migrated rows, 107 active sections, 21 semantic pronunciation corrections, and 319 VO approvals survive the parity phase; the other two populated legacy `line_tts` cells were trailing-whitespace-only no-ops.
 - TTS and `.d` generation no longer import `SheetModel` or read XLSX.
 - `missions-and-dialogues` supports source dialogue authoring and retains existing Daedalus/Win-1251 safety rules.
 - No agent runs GMBT or OutputUnits during the migration.
