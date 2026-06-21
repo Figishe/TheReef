@@ -1,0 +1,51 @@
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+from model.dialogue_model import DialogueModel
+from model.dialogue_markdown import DialogueFormatError
+
+
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def test_loads_recursive_dialogues_into_legacy_dataframe_contract():
+    model = DialogueModel.from_directory(
+        FIXTURES / "dialogues" / "quest_a",
+        tts_corrections_path=FIXTURES / "tts_corrections.md",
+    )
+
+    assert model.df["section"].tolist() == [
+        "camp_reached",
+        "camp_reached",
+        "camp_reached_stay_here",
+        "hunt_start",
+    ]
+    assert model.df["speaker"].tolist() == ["BARON", "HERO", "RIGGER", "BARON"]
+    assert model.df["mood"].tolist() == ["neutral", "question", "rage", "neutral"]
+    assert model.df["npc"].tolist() == ["BARON", "BARON", "RIGGER", "BARON"]
+    assert model.df["line_id"].tolist() == [0, 1, 0, 0]
+    assert model.df["vo_name"].tolist()[:2] == [
+        "DIA_BARON_CAMP_REACHED_00_10",
+        "DIA_BARON_CAMP_REACHED_01_15",
+    ]
+    assert model.df["line_tts"].iloc[0] == "Мы добрались до лАгеря."
+    assert model.df["line"].iloc[0] == "Мы добрались до лагеря."
+    assert model.df["approved_vo"].iloc[:2].tolist() == ["✓", "3"]
+    assert pd.isna(model.df["approved_vo"].iloc[2])
+
+
+def test_rejects_duplicate_dialogue_uid_across_files():
+    with pytest.raises(DialogueFormatError, match="duplicate dialogue UID"):
+        DialogueModel.from_directory(
+            FIXTURES / "dialogues" / "duplicate",
+            tts_corrections_path=FIXTURES / "tts_corrections.md",
+        )
+
+
+def test_loads_canonical_repository_dialogues_without_cwd_paths():
+    model = DialogueModel.from_repository()
+
+    assert "camp_reached" in model.df[DialogueModel.SECTION].values
+    assert len(model.df) > 0

@@ -1,4 +1,4 @@
-from model.sheet_model import SheetModel
+from model.dialogue_model import DialogueModel
 
 '''
 Syntax example:
@@ -35,10 +35,10 @@ def generate_section_instance(lines, row):
     lines.append("")
     lines.append("")
 
-    inst_name = f"DIA_{row[SheetModel.NPC].capitalize()}_{snake_to_camel(row[SheetModel.SECTION])}"
+    inst_name = f"DIA_{row[DialogueModel.NPC].capitalize()}_{snake_to_camel(row[DialogueModel.SECTION])}"
     lines.append(f"instance {inst_name} (C_INFO)")
     lines.append("{")
-    lines.append(f"	npc			= NPC_{row[SheetModel.NPC].capitalize()};")
+    lines.append(f"	npc			= NPC_{row[DialogueModel.NPC].capitalize()};")
     lines.append("	nr			= 1;")
     lines.append(f"	condition	= {inst_name}_Condition;")
     lines.append(f"	information	= {inst_name}_Info;")
@@ -63,21 +63,21 @@ def generate(df) -> list[str]:
     lines = []
     processing_section = None
     for (_, row) in df.iterrows():
-        section = row[SheetModel.SECTION]
+        section = row[DialogueModel.SECTION]
         if section != processing_section:
             processing_section = section
             generate_section_instance(lines, row)
 
-        vo_name = row[SheetModel.VO_NAME]
-        speaker = row[SheetModel.CHARACTER]
+        vo_name = row[DialogueModel.VO_NAME]
+        speaker = row[DialogueModel.CHARACTER]
         speaker_arg = "self" if speaker != "HERO" else "hero"
         listener_arg = "other" if speaker_arg == "self" else "self"
-        vo_name = row[SheetModel.VO_NAME]
-        vo_line = row[SheetModel.LINE].replace("ё", "е").replace("—", "-").replace("…", "...")
+        vo_name = row[DialogueModel.VO_NAME]
+        vo_line = row[DialogueModel.LINE].replace("ё", "е").replace("—", "-").replace("…", "...")
         line = f'\tAI_Output({speaker_arg}, {listener_arg}, "{vo_name}"); //{vo_line}'
         lines.append(line)
     return lines
 
 def generate_sections(df, section_re: str) -> list[str]:
-    df = df[df[SheetModel.SECTION].str.contains(section_re)]
+    df = df[df[DialogueModel.SECTION].str.contains(section_re)]
     return generate(df)
