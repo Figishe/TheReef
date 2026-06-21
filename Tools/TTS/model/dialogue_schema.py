@@ -13,15 +13,21 @@ MOOD = "mood"
 
 SPEAKER_ALIASES = {
     "Я": "HERO",
+    "Ба": "BARON",
+    "Ка": "RIGGER",
+    "От": "HERMIT",
+    "Ст": "GUARD",
+    "Кр": "MOLERAT",
+    "Мр": "SHADOWBEAST",
+    # Legacy aliases kept for existing dialogue sources.
     "Б": "BARON",
     "К": "RIGGER",
     "О": "HERMIT",
     "С": "GUARD",
-    "Кр": "MOLERAT",
-    "Мр": "SHADOWBEAST",
 }
 
 MOOD_ALIASES = {
+    "": "neutral",
     ".": "neutral",
     "?": "question",
     "!": "rage",
@@ -58,10 +64,12 @@ def compose_section_id(dialogue_uid: str, section_uid: str) -> str:
 
 def parse_actor_token(token: str) -> tuple[str, str]:
     value = token.strip()
-    for alias in sorted(SPEAKER_ALIASES, key=len, reverse=True):
+    speaker_tokens = {speaker_id: speaker_id for speaker_id in VOICE_IDS}
+    speaker_tokens.update(SPEAKER_ALIASES)
+    for alias in sorted(speaker_tokens, key=len, reverse=True):
         if not value.startswith(alias):
             continue
         mood_alias = value[len(alias):]
         if mood_alias in MOOD_ALIASES:
-            return SPEAKER_ALIASES[alias], MOOD_ALIASES[mood_alias]
+            return speaker_tokens[alias], MOOD_ALIASES[mood_alias]
     raise ValueError(f"Invalid actor token: {token!r}")

@@ -21,9 +21,11 @@
 - Full section ID is `dialogue_uid` for `## main`; otherwise it is `dialogue_uid + "_" + section_uid`.
 - Each dialogue section has the exact columns `Кто`, `Реплика`, and `VO`.
 - Empty template rows are ignored.
-- Speaker and mood share the first cell: `Б.`, `Я?`, `К!`, `Оs`.
-- Initial speaker aliases: `Я=HERO`, `Б=BARON`, `К=RIGGER`, `О=HERMIT`, `С=GUARD`, `Кр=MOLERAT`, `Мр=SHADOWBEAST`.
-- Mood aliases: `.=neutral`, `?=question`, `!=rage`, `s=sarcasm`.
+- Speaker and optional mood share the first cell: `Ба`, `Я?`, `Ка!`, `Отs`.
+- Recommended speaker aliases: `Я=HERO`, `Ба=BARON`, `Ка=RIGGER`, `От=HERMIT`, `Ст=GUARD`, `Кр=MOLERAT`, `Мр=SHADOWBEAST`.
+- Legacy aliases `Б`, `К`, `О`, and `С` remain supported.
+- Canonical speaker IDs without the `NPC_` prefix are accepted directly and provide a language-independent localization fallback.
+- Mood aliases: empty or `.=neutral`, `?=question`, `!=rage`, `s=sarcasm`.
 - An empty `VO` cell means unapproved. Any non-empty string, including `✓` or a numeric score, is preserved as approved status.
 - Dialogue notes never contain pronunciation markup or correction sections.
 - One global `Obsidian/Story/Dialogue TTS corrections.md` file contains the `Текст` and `Произношение` columns used by every dialogue. Corrections are literal, case-insensitive, and applied longest source phrase first.
@@ -114,10 +116,10 @@
 
 - [ ] **Step 2: Document the locked syntax in the vault**
 
-Document the seven speaker aliases, four mood aliases, `main` exception, section ordering, `VO` semantics, the global correction file, and that authors may paste another complete `# dialogue_uid` block into the same mission note. Include these two examples:
+Document the recommended and legacy speaker aliases, canonical speaker IDs, optional mood suffix, `main` exception, section ordering, `VO` semantics, the global correction file, and that authors may paste another complete `# dialogue_uid` block into the same mission note. Include these two examples:
 
 ```markdown
-| Б. | Нам нужно осмотреть лагерь. | ✓ |
+| Ба | Нам нужно осмотреть лагерь. | ✓ |
 | Я? | Прямо сейчас? | 3 |
 ```
 
@@ -193,7 +195,7 @@ def test_longest_speaker_alias_wins():
     assert parse_actor_token("Кр.") == ("MOLERAT", "neutral")
 ```
 
-Also test rejection of uppercase/non-snake UIDs, unknown speaker aliases, missing mood symbols, and unknown mood symbols.
+Also test rejection of uppercase/non-snake UIDs, unknown speaker aliases, `NPC_`-prefixed IDs, and unknown mood symbols.
 
 - [ ] **Step 3: Run the tests and confirm RED**
 
