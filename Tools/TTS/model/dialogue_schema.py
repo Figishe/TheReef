@@ -31,7 +31,7 @@ MOOD_ALIASES = {
     ".": "neutral",
     "?": "question",
     "!": "rage",
-    "s": "sarcasm",
+    ";": "sarcasm",
 }
 
 VOICE_IDS = {

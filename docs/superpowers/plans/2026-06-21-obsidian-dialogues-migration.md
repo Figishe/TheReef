@@ -21,11 +21,11 @@
 - Full section ID is `dialogue_uid` for `## main`; otherwise it is `dialogue_uid + "_" + section_uid`.
 - Each dialogue section has the exact columns `Кто`, `Реплика`, and `VO`.
 - Empty template rows are ignored.
-- Speaker and optional mood share the first cell: `Ба`, `Я?`, `Ка!`, `Отs`.
+- Speaker and optional mood share the first cell: `Ба`, `Я?`, `Ка!`, `От;`.
 - Recommended speaker aliases: `Я=HERO`, `Ба=BARON`, `Ка=RIGGER`, `От=HERMIT`, `Ст=GUARD`, `Кр=MOLERAT`, `Мр=SHADOWBEAST`.
 - Legacy aliases `Б`, `К`, `О`, and `С` remain supported.
 - Canonical speaker IDs without the `NPC_` prefix are accepted directly and provide a language-independent localization fallback.
-- Mood aliases: empty or `.=neutral`, `?=question`, `!=rage`, `s=sarcasm`.
+- Mood aliases: empty or `.=neutral`, `?=question`, `!=rage`, `;=sarcasm`.
 - An empty `VO` cell means unapproved. Any non-empty string, including `✓` or a numeric score, is preserved as approved status.
 - Dialogue notes never contain pronunciation markup or correction sections.
 - One global `Obsidian/Story/Dialogue TTS corrections.md` file contains the `Текст` and `Произношение` columns used by every dialogue. Corrections are literal, case-insensitive, and applied longest source phrase first.

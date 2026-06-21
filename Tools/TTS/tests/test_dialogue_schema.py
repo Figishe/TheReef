@@ -31,7 +31,7 @@ def test_longest_speaker_alias_wins():
         ("Ба", ("BARON", "neutral")),
         ("Ка?", ("RIGGER", "question")),
         ("От!", ("HERMIT", "rage")),
-        ("Стs", ("GUARD", "sarcasm")),
+        ("Ст;", ("GUARD", "sarcasm")),
         ("Кр", ("MOLERAT", "neutral")),
         ("Мр.", ("SHADOWBEAST", "neutral")),
     ],
@@ -45,7 +45,7 @@ def test_recommended_speaker_aliases_allow_optional_mood(token, expected):
     [
         ("Б", ("BARON", "neutral")),
         ("К!", ("RIGGER", "rage")),
-        ("Оs", ("HERMIT", "sarcasm")),
+        ("О;", ("HERMIT", "sarcasm")),
         ("С?", ("GUARD", "question")),
     ],
 )
@@ -58,7 +58,7 @@ def test_legacy_speaker_aliases_remain_supported(token, expected):
     [
         ("BARON", ("BARON", "neutral")),
         ("HERO?", ("HERO", "question")),
-        ("SHADOWBEASTs", ("SHADOWBEAST", "sarcasm")),
+        ("SHADOWBEAST;", ("SHADOWBEAST", "sarcasm")),
     ],
 )
 def test_full_speaker_ids_are_language_independent_aliases(token, expected):
@@ -77,7 +77,7 @@ def test_uid_must_be_lowercase_ascii_snake_case(uid):
         validate_uid(uid)
 
 
-@pytest.mark.parametrize("token", ["X.", "Бx", "NPC_BARON"])
+@pytest.mark.parametrize("token", ["X.", "Бx", "Бs", "NPC_BARON"])
 def test_actor_token_rejects_unknown_or_incomplete_values(token):
     with pytest.raises(ValueError, match="actor token"):
         parse_actor_token(token)
