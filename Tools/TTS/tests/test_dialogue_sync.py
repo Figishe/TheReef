@@ -106,17 +106,14 @@ def test_unique_reorder_maps_each_unchanged_voice_to_its_new_ordinal():
     assert not changes.stale_approvals
 
 
-def test_duplicate_reorder_is_ambiguous_and_only_offers_safe_unique_rename():
+def test_duplicate_reorder_makes_the_whole_section_non_actionable():
     baseline = dialogue_df([row("A", 0), row("B", 1), row("A", 2)])
     current = dialogue_df([row("A", 0, approved="✓"), row("A", 1), row("B", 2)])
 
     changes = compare_dialogues(baseline, current)
 
-    assert [(item.old_vo_name, item.new_vo_name) for item in changes.renames] == [
-        ("DIA_INTRO_01", "DIA_INTRO_02")
-    ]
+    assert changes.renames == ()
     assert changes.stale_approvals == ()
     assert [(finding.severity, finding.code) for finding in changes.findings] == [
         (Severity.WARNING, "AMBIGUOUS_DIALOGUE_CHANGE"),
-        (Severity.INFO, "WAV_RENAME_AVAILABLE"),
     ]

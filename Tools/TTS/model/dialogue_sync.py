@@ -107,6 +107,9 @@ def compare_dialogues(baseline_df: pd.DataFrame, current_df: pd.DataFrame) -> Di
     }
 
     for section in sorted(baseline_sections.keys() | current_sections.keys(), key=str):
+        section_rename_start = len(renames)
+        section_stale_start = len(stale_approvals)
+        section_finding_start = len(findings)
         old_rows = baseline_sections.get(section, [])
         new_rows = current_sections.get(section, [])
         old_keys = [_voice_key(row) for row in old_rows]
@@ -194,6 +197,9 @@ def compare_dialogues(baseline_df: pd.DataFrame, current_df: pd.DataFrame) -> Di
             )
 
         if ambiguous_rows:
+            del renames[section_rename_start:]
+            del stale_approvals[section_stale_start:]
+            del findings[section_finding_start:]
             source_row = min(ambiguous_rows, key=_location)
             source_path, source_line = _location(source_row)
             findings.append(
