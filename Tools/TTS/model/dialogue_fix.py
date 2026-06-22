@@ -127,6 +127,8 @@ def _safe_stem(stem: object) -> bool:
         "NUL",
         *(f"COM{number}" for number in range(1, 10)),
         *(f"LPT{number}" for number in range(1, 10)),
+        *(f"COM{number}" for number in "¹²³"),
+        *(f"LPT{number}" for number in "¹²³"),
     }
 
 

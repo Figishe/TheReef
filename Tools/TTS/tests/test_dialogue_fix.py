@@ -179,8 +179,14 @@ def test_invalid_wav_mapping_aborts_before_any_rename(runtime_dir, renames):
         "nul",
         "com1",
         "COM9",
+        "COM¹",
+        "com²",
+        "CoM³",
         "lpt1",
         "LPT9",
+        "LPT¹",
+        "lpt²",
+        "LpT³",
     ],
 )
 def test_windows_invalid_stem_is_rejected_before_filesystem_rename(
