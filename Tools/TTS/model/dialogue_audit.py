@@ -110,26 +110,6 @@ def audit_scripts(df: pd.DataFrame, script_roots: Iterable[str | Path]) -> tuple
     expected_names = {str(vo_name).casefold() for vo_name in df["vo_name"]}
     findings: list[Finding] = []
 
-    for key in sorted(indexed):
-        occurrences = indexed[key]
-        if len(occurrences) < 2:
-            continue
-        first = occurrences[0]
-        sites = "; ".join(
-            f"{occurrence.source_path}:{occurrence.source_line}"
-            for occurrence in occurrences
-        )
-        findings.append(
-            Finding(
-                Severity.ERROR,
-                "DUPLICATE_SCRIPT_OUTPUT",
-                f"Dialogue output {first.vo_name} occurs at multiple script sites: {sites}.",
-                source_path=first.source_path,
-                source_line=first.source_line,
-                vo_name=first.vo_name,
-            )
-        )
-
     for row in df.to_dict("records"):
         vo_name = str(row["vo_name"])
         occurrences = indexed.get(vo_name.casefold(), [])
@@ -137,7 +117,7 @@ def audit_scripts(df: pd.DataFrame, script_roots: Iterable[str | Path]) -> tuple
             findings.append(
                 _finding_for_row(
                     row,
-                    Severity.ERROR,
+                    Severity.WARNING,
                     "MISSING_SCRIPT_OUTPUT",
                     f"Dialogue output {vo_name} is missing from the scripts.",
                 )

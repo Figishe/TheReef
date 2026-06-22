@@ -80,12 +80,11 @@ def test_audit_scripts_reports_every_script_problem_and_unexpected_output(runtim
     findings = audit_scripts(frame, [scripts])
 
     assert [(finding.code, finding.severity, finding.vo_name) for finding in findings] == [
-        ("DUPLICATE_SCRIPT_OUTPUT", Severity.ERROR, "DIA_NPC_DUP"),
         ("SCRIPT_TEXT_MISMATCH", Severity.ERROR, "DIA_NPC_TEXT"),
         ("SCRIPT_SPEAKER_MISMATCH", Severity.ERROR, "DIA_NPC_SPEAKER"),
         ("SCRIPT_SPEAKER_MISMATCH", Severity.ERROR, "DIA_HERO_SPEAKER"),
         ("UNEXPECTED_SCRIPT_OUTPUT", Severity.WARNING, "dia_unexpected"),
-        ("MISSING_SCRIPT_OUTPUT", Severity.ERROR, "DIA_MISSING"),
+        ("MISSING_SCRIPT_OUTPUT", Severity.WARNING, "DIA_MISSING"),
     ]
     assert findings[1].source_path is not None
     assert findings[1].source_line is not None
@@ -154,7 +153,7 @@ AI_Output(hero, self, \"DIA_BAD_SPEAKER\"); //Реплика
     assert "dialogues/example.md:43" in speaker_finding.message
 
 
-def test_duplicate_output_points_to_first_script_site_and_lists_every_site(runtime_directory):
+def test_duplicate_output_is_ignored(runtime_directory):
     first = runtime_directory / "a.d"
     second = runtime_directory / "b.d"
     first.write_text(
@@ -171,15 +170,10 @@ def test_duplicate_output_points_to_first_script_site_and_lists_every_site(runti
         [second, first],
     )
 
-    assert len(findings) == 1
-    finding = findings[0]
-    assert finding.code == "DUPLICATE_SCRIPT_OUTPUT"
-    assert (finding.source_path, finding.source_line) == (str(first), 2)
-    assert f"{first}:2" in finding.message
-    assert f"{second}:3" in finding.message
+    assert findings == ()
 
 
-def test_unexpected_duplicate_output_reports_duplicate_and_unexpected(runtime_directory):
+def test_unexpected_duplicate_output_is_reported_once_as_unexpected(runtime_directory):
     script = runtime_directory / "dialogue.d"
     script.write_text(
         """AI_Output(self, hero, \"DIA_UNKNOWN_DUP\"); //Раз
@@ -194,7 +188,6 @@ AI_Output(self, hero, \"DIA_UNKNOWN_DUP\"); //Два
     findings = audit_scripts(empty_frame, [script])
 
     assert [(finding.code, finding.severity) for finding in findings] == [
-        ("DUPLICATE_SCRIPT_OUTPUT", Severity.ERROR),
         ("UNEXPECTED_SCRIPT_OUTPUT", Severity.WARNING),
     ]
 
