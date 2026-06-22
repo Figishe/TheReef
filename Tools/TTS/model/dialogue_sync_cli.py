@@ -93,10 +93,46 @@ def _finding_key(finding: Finding) -> tuple[int, str, int, str, str]:
     )
 
 
-def _print_finding(finding: Finding) -> None:
+def _ancestor_named(path: Path, *names: str) -> Path:
+    expected = {name.casefold() for name in names}
+    for candidate in (path, *path.parents):
+        if candidate.name.casefold() in expected:
+            return candidate
+    return path
+
+
+def _display_path(
+    source_path: str,
+    repository_root: Path,
+    scripts_root: Path,
+    speech_dir: Path,
+) -> str:
+    path = Path(source_path)
+    if not path.is_absolute():
+        return source_path
+
+    display_roots = (
+        _ancestor_named(scripts_root, "Scripts"),
+        _ancestor_named(speech_dir, "Sound", "Sounds"),
+        repository_root,
+    )
+    for display_root in display_roots:
+        try:
+            return path.relative_to(display_root).as_posix()
+        except ValueError:
+            continue
+    return source_path
+
+
+def _print_finding(
+    finding: Finding,
+    repository_root: Path,
+    scripts_root: Path,
+    speech_dir: Path,
+) -> None:
     location = ""
     if finding.source_path:
-        location = f" {finding.source_path}"
+        location = f" {_display_path(finding.source_path, repository_root, scripts_root, speech_dir)}"
         if finding.source_line is not None:
             location += f":{finding.source_line}"
     voice = f" [{finding.vo_name}]" if finding.vo_name else ""
@@ -181,7 +217,7 @@ def main(
 
     ordered = sorted(findings, key=_finding_key)
     for finding in ordered:
-        _print_finding(finding)
+        _print_finding(finding, root, scripts_root, speech_dir)
 
     counts = {severity: 0 for severity in Severity}
     for finding in ordered:
