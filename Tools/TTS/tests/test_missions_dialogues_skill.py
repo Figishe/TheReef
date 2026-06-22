@@ -13,6 +13,7 @@ SKILL = (
 def test_skill_documents_voice_sync_workflow():
     text = SKILL.read_text(encoding="utf-8")
     required = [
+        "Tools\\TTS\\dialogue_sync.py audit",
         "dialogue_sync_cli audit",
         "dialogue_sync_cli fix",
         "clear `VO`",

@@ -1,6 +1,7 @@
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 from uuid import uuid4
 
 import pytest
@@ -10,6 +11,8 @@ from model.dialogue_sync_cli import load_model_from_git, main
 
 
 RUNTIME_ROOT = Path(__file__).parent / ".runtime-dialogue-sync-cli"
+TTS_ROOT = Path(__file__).parents[1]
+REPOSITORY_ROOT = TTS_ROOT.parents[1]
 
 
 @pytest.fixture
@@ -104,6 +107,19 @@ def test_load_model_from_git_reads_committed_baseline(repository):
     baseline = load_model_from_git(vault, "HEAD")
 
     assert baseline.df.iloc[0][DialogueModel.LINE] == "Старая реплика."
+
+
+def test_repository_entrypoint_can_load_cli_package_from_repository_root():
+    result = subprocess.run(
+        [sys.executable, str(TTS_ROOT / "dialogue_sync.py"), "--help"],
+        cwd=REPOSITORY_ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert "{audit,fix}" in result.stdout
 
 
 def test_audit_returns_one_when_current_state_has_errors(repository, capsys):
