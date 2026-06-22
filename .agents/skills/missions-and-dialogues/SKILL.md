@@ -15,7 +15,10 @@ Follow step-by-step:
 - point out story/script/source mismatches instead of silently choosing one version
 - normally add dialogue to the Markdown file matching the mission script grouping; for example, dialogue owned by `MIS_Hunt.d` belongs in `Missions/MIS_Hunt.md`
 - a file may contain any number of dialogue blocks; `# dialogue_uid` starts a dialogue and `## section_uid` starts an ordered section
-- always include `## main`; it generates the bare `dialogue_uid`, while another H2 generates `dialogue_uid_section_uid`
+- place the main dialogue table directly below `# dialogue_uid`; it generates the bare `dialogue_uid`
+- use `## section_uid` only for additional named sections; `## main` is invalid
+- main is optional, but when present it is always the first section
+- arbitrary Markdown outside dialogue tables is treated as commentary and may appear anywhere; each section has one contiguous dialogue table
 - file names and paths never contribute to generated IDs; preserve existing H1/H2 UIDs when revising text
 - write rows as `| Кто | Реплика | VO |` and use the compact speaker/mood codes from the format note
 - use `Obsidian/Templates/Диалог.md` for a new block and remove unused blank rows when it is ready
