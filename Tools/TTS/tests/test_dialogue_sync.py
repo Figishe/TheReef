@@ -20,16 +20,26 @@ def dialogue_df(rows):
     )
 
 
-def row(line, ordinal, *, speaker="HERO", mood="neutral", tts=None, approved=pd.NA, source_line=None):
+def row(
+    line,
+    ordinal,
+    *,
+    section="intro",
+    speaker="HERO",
+    mood="neutral",
+    tts=None,
+    approved=pd.NA,
+    source_line=None,
+):
     return (
-        "intro",
+        section,
         speaker,
         mood,
         line,
         line if tts is None else tts,
-        f"DIA_INTRO_{ordinal:02d}",
+        f"DIA_{section.upper()}_{ordinal:02d}",
         approved,
-        "intro.md",
+        f"{section}.md",
         ordinal + 10 if source_line is None else source_line,
     )
 
@@ -106,14 +116,60 @@ def test_unique_reorder_maps_each_unchanged_voice_to_its_new_ordinal():
     assert not changes.stale_approvals
 
 
-def test_duplicate_reorder_makes_the_whole_section_non_actionable():
-    baseline = dialogue_df([row("A", 0), row("B", 1), row("A", 2)])
-    current = dialogue_df([row("A", 0, approved="✓"), row("A", 1), row("B", 2)])
+def test_duplicate_reorder_makes_only_its_section_non_actionable():
+    baseline = dialogue_df(
+        [
+            row("A", 0),
+            row("B", 1),
+            row("A", 2),
+            row("Before", 3),
+            row("Safe before", 0, section="safe"),
+        ]
+    )
+    current = dialogue_df(
+        [
+            row("A", 0),
+            row("A", 1),
+            row("B", 2),
+            row("After", 3, approved="✓"),
+            row("Safe after", 0, section="safe", approved="3"),
+        ]
+    )
 
     changes = compare_dialogues(baseline, current)
 
     assert changes.renames == ()
-    assert changes.stale_approvals == ()
+    assert [(item.source_path, item.vo_name) for item in changes.stale_approvals] == [
+        ("safe.md", "DIA_SAFE_00")
+    ]
     assert [(finding.severity, finding.code) for finding in changes.findings] == [
         (Severity.WARNING, "AMBIGUOUS_DIALOGUE_CHANGE"),
+        (Severity.ERROR, "STALE_VO_APPROVAL"),
     ]
+
+
+def test_missing_required_column_names_frame_and_column():
+    baseline = dialogue_df([row("A", 0)]).drop(columns=["mood"])
+    current = dialogue_df([row("A", 0)])
+
+    try:
+        compare_dialogues(baseline, current)
+    except ValueError as error:
+        assert "baseline_df" in str(error)
+        assert "mood" in str(error)
+    else:
+        raise AssertionError("missing required column was accepted")
+
+
+def test_null_section_names_frame_and_column_instead_of_dropping_row():
+    baseline = dialogue_df([row("A", 0)])
+    current = dialogue_df([row("A", 0)])
+    current.loc[0, "section"] = pd.NA
+
+    try:
+        compare_dialogues(baseline, current)
+    except ValueError as error:
+        assert "current_df" in str(error)
+        assert "section" in str(error)
+    else:
+        raise AssertionError("null section was silently dropped")

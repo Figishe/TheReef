@@ -49,6 +49,17 @@ class DialogueChanges:
 
 VoiceKey = tuple[Any, Any, Any, Any]
 DisplayKey = tuple[Any, Any, Any]
+REQUIRED_COLUMNS = (
+    "section",
+    "speaker",
+    "mood",
+    "line",
+    "line_tts",
+    "vo_name",
+    "approved_vo",
+    "source_path",
+    "source_line",
+)
 
 
 def _voice_key(row: dict[str, Any]) -> VoiceKey:
@@ -74,6 +85,15 @@ def _location(row: dict[str, Any]) -> tuple[str, int]:
     return str(row["source_path"]), int(row["source_line"])
 
 
+def _validate_frame(frame: pd.DataFrame, frame_name: str) -> None:
+    missing = [column for column in REQUIRED_COLUMNS if column not in frame.columns]
+    if missing:
+        raise ValueError(f"{frame_name} is missing required column(s): {', '.join(missing)}")
+    for column in REQUIRED_COLUMNS:
+        if column != "approved_vo" and frame[column].isna().any():
+            raise ValueError(f"{frame_name} contains null values in required column: {column}")
+
+
 def _unique_pairs(
     old_rows: list[dict[str, Any]],
     new_rows: list[dict[str, Any]],
@@ -95,6 +115,8 @@ def _unique_pairs(
 
 
 def compare_dialogues(baseline_df: pd.DataFrame, current_df: pd.DataFrame) -> DialogueChanges:
+    _validate_frame(baseline_df, "baseline_df")
+    _validate_frame(current_df, "current_df")
     renames: list[Rename] = []
     stale_approvals: list[StaleApproval] = []
     findings: list[Finding] = []
