@@ -6,7 +6,7 @@ from qwen_tts import Qwen3TTSModel
 
 from tqdm import tqdm
 
-from model.sheet_model import SheetModel
+from model.dialogue_model import DialogueModel
 from model.file_utils import get_versioned_dir, get_versioned_file
 
 import pandas as pd
@@ -76,9 +76,9 @@ class TtsInference:
 
     def save_batch(self, batch, wavs, sr, section_dirs, results):
         for j, (_, row) in enumerate(batch.iterrows()):
-            section = row[SheetModel.SECTION]
-            vo_name = row[SheetModel.VO_NAME]
-            character = row[SheetModel.NPC]
+            section = row[DialogueModel.SECTION]
+            vo_name = row[DialogueModel.VO_NAME]
+            character = row[DialogueModel.NPC]
 
             dir_key = (character, section)
             if dir_key not in section_dirs:
@@ -105,7 +105,7 @@ class TtsInference:
             return
 
         for batch in self.split_batches(group, self.BATCH_SIZE):
-            texts = batch[SheetModel.LINE_TTS].tolist()
+            texts = batch[DialogueModel.LINE_TTS].tolist()
 
             try:
                 wavs, sr = self.generate_batch(texts, ref_audio, ref_text)
@@ -117,12 +117,12 @@ class TtsInference:
 
 
     def generate(self, df):
-        df = df.sort_values(by=[SheetModel.SECTION, SheetModel.LINE_ID]).reset_index(drop=True)
+        df = df.sort_values(by=[DialogueModel.SECTION, DialogueModel.LINE_ID]).reset_index(drop=True)
 
         section_dirs = {}
         results = []
 
-        grouped = df.groupby([SheetModel.CHARACTER, SheetModel.MOOD])
+        grouped = df.groupby([DialogueModel.CHARACTER, DialogueModel.MOOD])
 
         with tqdm(total=len(grouped), desc="Voice groups") as pbar:
             for (speaker, mood), group in grouped:
@@ -132,27 +132,27 @@ class TtsInference:
         return results
 
     def generate_all_but_approved(self, df):
-        df = df[df[SheetModel.APPROVED_VO].isna()]
+        df = df[df[DialogueModel.APPROVED_VO].isna()]
         self.generate(df)
 
     def generate_single(self, df, vo_name: str, text_override: str = None, mood_override: str = None, n_attempts: int = 8):
-        df_fixed_line = df[df[SheetModel.VO_NAME] == vo_name]
+        df_fixed_line = df[df[DialogueModel.VO_NAME] == vo_name]
         if text_override is not None:
             df_fixed_line = df_fixed_line.copy()
-            df_fixed_line[SheetModel.LINE_TTS] = text_override
+            df_fixed_line[DialogueModel.LINE_TTS] = text_override
 
         if mood_override is not None:
             df_fixed_line = df_fixed_line.copy()
-            df_fixed_line[SheetModel.MOOD] = mood_override
+            df_fixed_line[DialogueModel.MOOD] = mood_override
 
         df_repeated = pd.concat([df_fixed_line] * n_attempts, ignore_index=True)
         self.generate(df_repeated)
 
     def generate_sections(self, df, section_re: str, n_attempts: int = 1, skip_approved: bool = True):
         if skip_approved:
-            df = df[df[SheetModel.APPROVED_VO].isna()]
+            df = df[df[DialogueModel.APPROVED_VO].isna()]
 
-        df_sections = df[df[SheetModel.SECTION].str.contains(section_re)]
+        df_sections = df[df[DialogueModel.SECTION].str.contains(section_re)]
         df_repeated = pd.concat([df_sections] * n_attempts, ignore_index=True)
         self.generate(df_repeated)
 
