@@ -119,7 +119,7 @@ def audit_scripts(df: pd.DataFrame, script_roots: Iterable[str | Path]) -> tuple
                     row,
                     Severity.WARNING,
                     "MISSING_SCRIPT_OUTPUT",
-                    f"Dialogue output {vo_name} is missing from the scripts.",
+                    "Dialogue output is missing from the scripts.",
                 )
             )
             continue
@@ -167,7 +167,7 @@ def audit_scripts(df: pd.DataFrame, script_roots: Iterable[str | Path]) -> tuple
             Finding(
                 Severity.WARNING,
                 "UNEXPECTED_SCRIPT_OUTPUT",
-                f"Script output {occurrence.vo_name} has no dialogue row.",
+                "Script output has no dialogue row.",
                 source_path=occurrence.source_path,
                 source_line=occurrence.source_line,
                 vo_name=occurrence.vo_name,
@@ -223,7 +223,7 @@ def audit_wavs(df: pd.DataFrame, speech_dir: str | Path) -> tuple[Finding, ...]:
                     row,
                     Severity.ERROR,
                     "MISSING_APPROVED_WAV",
-                    f"Approved dialogue {vo_name} has no WAV file: {row['line']}",
+                    f"Approved dialogue has no WAV file: {row['line']}",
                 )
             )
         elif not approved and not present:
@@ -232,7 +232,7 @@ def audit_wavs(df: pd.DataFrame, speech_dir: str | Path) -> tuple[Finding, ...]:
                     row,
                     Severity.WARNING,
                     "MISSING_UNAPPROVED_WAV",
-                    f"Unapproved dialogue {vo_name} has no WAV file.",
+                    "Unapproved dialogue has no WAV file.",
                 )
             )
         elif not approved:
@@ -241,7 +241,7 @@ def audit_wavs(df: pd.DataFrame, speech_dir: str | Path) -> tuple[Finding, ...]:
                     row,
                     Severity.INFO,
                     "UNAPPROVED_WAV_PRESENT",
-                    f"Unapproved dialogue {vo_name} already has a WAV file.",
+                    "Unapproved dialogue already has a WAV file.",
                 )
             )
 
@@ -253,7 +253,7 @@ def audit_wavs(df: pd.DataFrame, speech_dir: str | Path) -> tuple[Finding, ...]:
             Finding(
                 Severity.WARNING,
                 "UNEXPECTED_WAV",
-                f"WAV file {path.name} has no dialogue row.",
+                "WAV file has no dialogue row.",
                 source_path=str(path),
                 vo_name=path.stem,
             )
