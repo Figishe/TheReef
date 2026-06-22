@@ -164,7 +164,7 @@ def audit_scripts(df: pd.DataFrame, script_roots: Iterable[str | Path]) -> tuple
                 )
             )
         expects_hero = str(row["speaker"]).casefold() == "hero"
-        script_uses_hero = occurrence.speaker.casefold() == "hero"
+        script_uses_hero = occurrence.speaker.casefold() in {"hero", "other"}
         if expects_hero != script_uses_hero:
             expected_speaker = "hero" if expects_hero else f"non-hero ({row['speaker']})"
             findings.append(
@@ -223,7 +223,7 @@ def audit_wavs(df: pd.DataFrame, speech_dir: str | Path) -> tuple[Finding, ...]:
     wav_paths = sorted(
         (
             path
-            for path in speech_path.iterdir()
+            for path in speech_path.rglob("*")
             if path.is_file() and path.suffix.casefold() == ".wav"
         ),
         key=lambda path: (path.name.casefold(), path.name),

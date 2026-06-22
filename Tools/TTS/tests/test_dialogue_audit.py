@@ -53,6 +53,7 @@ def test_audit_scripts_reports_every_script_problem_and_unexpected_output(runtim
         AI_Output(self, hero, \"DIA_NPC_TEXT\"); //Другой текст
         AI_Output(hero, self, \"DIA_NPC_SPEAKER\"); //Реплика
         AI_Output(self, hero, \"DIA_HERO_SPEAKER\"); //Ответ
+        AI_Output(other, self, \"DIA_HERO_OTHER\"); //Герой через other
         """,
         encoding="cp1251",
     )
@@ -73,6 +74,7 @@ def test_audit_scripts_reports_every_script_problem_and_unexpected_output(runtim
         row("DIA_NPC_SPEAKER", "BARON", "Реплика", source_line=40),
         row("DIA_HERO_SPEAKER", "HERO", "Ответ", source_line=50),
         row("DIA_HERO_OK", "HERO", "Ещё — шаг…", source_line=60),
+        row("DIA_HERO_OTHER", "HERO", "Герой через other", source_line=70),
     )
 
     findings = audit_scripts(frame, [scripts])
@@ -228,12 +230,12 @@ def test_audit_wavs_reports_approval_and_inventory_states(runtime_directory):
     (speech / "dia_approved_present.WAV").write_bytes(b"fake")
     (speech / "DIA_UNAPPROVED_PRESENT.wav").write_bytes(b"fake")
     (speech / "DIA_UNKNOWN.wav").write_bytes(b"fake")
-    nested = speech / "nested"
-    nested.mkdir()
-    (nested / "DIA_APPROVED_MISSING.wav").write_bytes(b"ignored")
+    nested = speech / "chapter" / "scene"
+    nested.mkdir(parents=True)
+    (nested / "DIA_APPROVED_NESTED.wav").write_bytes(b"nested")
     frame = dialogue_frame(
         row("DIA_APPROVED_PRESENT", "HERO", "Да", approved_vo="yes", source_line=10),
-        row("DIA_APPROVED_MISSING", "HERO", "Нет", approved_vo="yes", source_line=20),
+        row("DIA_APPROVED_NESTED", "HERO", "Нет", approved_vo="yes", source_line=20),
         row("DIA_UNAPPROVED_MISSING", "BARON", "Нет", approved_vo="", source_line=30),
         row("DIA_UNAPPROVED_PRESENT", "BARON", "Есть", approved_vo=pd.NA, source_line=40),
     )
@@ -242,7 +244,6 @@ def test_audit_wavs_reports_approval_and_inventory_states(runtime_directory):
 
     assert [(finding.code, finding.severity, finding.vo_name) for finding in findings] == [
         ("UNEXPECTED_WAV", Severity.WARNING, "DIA_UNKNOWN"),
-        ("MISSING_APPROVED_WAV", Severity.ERROR, "DIA_APPROVED_MISSING"),
         ("MISSING_UNAPPROVED_WAV", Severity.WARNING, "DIA_UNAPPROVED_MISSING"),
         ("UNAPPROVED_WAV_PRESENT", Severity.INFO, "DIA_UNAPPROVED_PRESENT"),
     ]
