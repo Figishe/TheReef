@@ -16,9 +16,11 @@
 - A note filename and its directory path have no semantic effect.
 - Any number of `# dialogue_uid` headings is allowed per file, including one.
 - Each H1 starts a new dialogue scope; its sections end at the next H1 or end of file.
-- Each `## section_uid` starts one continuous, ordered section within the current dialogue.
+- A table directly within an H1 dialogue scope creates the optional implicit `main` section; when present, it is always first.
+- Each `## section_uid` starts one continuous, ordered additional section within the current dialogue; `## main` is invalid.
 - `dialogue_uid` and `section_uid` use lowercase ASCII snake case.
-- Full section ID is `dialogue_uid` for `## main`; otherwise it is `dialogue_uid + "_" + section_uid`.
+- Full section ID is `dialogue_uid` for implicit main; otherwise it is `dialogue_uid + "_" + section_uid`.
+- Only H1, H2, and dialogue tables are semantic; arbitrary Markdown outside tables is ignored as commentary.
 - Each dialogue section has the exact columns `Кто`, `Реплика`, and `VO`.
 - Empty template rows are ignored.
 - Speaker and optional mood share the first cell: `Ба`, `Я?`, `Ка!`, `От;`.
@@ -65,7 +67,7 @@
 
 **Create in the `Obsidian` nested repository:**
 
-- `Obsidian/Templates/Диалог.md` — empty dialogue template with `## main` and ten blank dialogue rows.
+- `Obsidian/Templates/Диалог.md` — empty dialogue template with an implicit main table and ten blank dialogue rows.
 - `Obsidian/Tech/Формат диалогов.md` — concise authoring reference with aliases and examples.
 - `Obsidian/Story/Dialogue TTS corrections.md` — one project-wide pronunciation dictionary, initially populated from all legacy `line_tts` values.
 - `Obsidian/Story/Dialogues/Missions/MIS_Arrival.md`
@@ -98,8 +100,6 @@
 ```markdown
 # dialogue_uid
 
-## main
-
 | Кто | Реплика | VO |
 | --- | --- | --- |
 |  |  |  |
@@ -116,7 +116,7 @@
 
 - [ ] **Step 2: Document the locked syntax in the vault**
 
-Document the recommended and legacy speaker aliases, canonical speaker IDs, optional mood suffix, `main` exception, section ordering, `VO` semantics, the global correction file, and that authors may paste another complete `# dialogue_uid` block into the same mission note. Include these two examples:
+Document the recommended and legacy speaker aliases, canonical speaker IDs, optional mood suffix, implicit `main`, section ordering, commentary semantics, `VO` semantics, the global correction file, and that authors may paste another complete `# dialogue_uid` block into the same mission note. Include these two examples:
 
 ```markdown
 | Ба | Нам нужно осмотреть лагерь. | ✓ |
@@ -124,7 +124,7 @@ Document the recommended and legacy speaker aliases, canonical speaker IDs, opti
 ```
 
 ```text
-# camp_reached + ## main       -> camp_reached
+# camp_reached + direct table -> camp_reached
 # camp_reached + ## stay_here -> camp_reached_stay_here
 ```
 
@@ -241,7 +241,7 @@ git commit -m "test: define markdown dialogue schema"
 
 - [ ] **Step 1: Add a representative fixture**
 
-The fixture must contain two H1 dialogues in one file. The first contains `# camp_reached`, `## main`, `## stay_here`, blank template rows, and all three dialogue columns before the second H1. It must not contain TTS corrections; pronunciation data has a separate global parser.
+The fixture must contain two H1 dialogues in one file. The first contains `# camp_reached`, a direct implicit-main table, `## stay_here`, blank template rows, and all three dialogue columns before the second H1. It must not contain TTS corrections; pronunciation data has a separate global parser.
 
 - [ ] **Step 2: Write failing parser tests**
 
@@ -384,8 +384,8 @@ The command must:
 
 - read `Dialogues/The Reef Dialogues.xlsx` with the old model;
 - infer a dialogue family when an existing section is an exact prefix of sibling sections (`camp_reached` plus `camp_reached_*`);
-- write the exact base section as `## main` and sibling suffixes as their H2 UIDs;
-- treat an isolated legacy section as `# <legacy_section>` plus `## main`;
+- write the exact base section as a table directly under its H1 and sibling suffixes as their H2 UIDs;
+- treat an isolated legacy section as `# <legacy_section>` followed by its direct implicit-main table;
 - scan every `Gothic/_work/data/Scripts/Content/Story/Missions/MIS_*.d` as Win-1251 and associate generated VO names with the mission files that currently contain them;
 - generate `Tools/TTS/migration/dialogue_ownership.toml` with one target Markdown path per dialogue UID;
 - assign dialogues found in exactly one mission script to `Missions/<script basename>.md`;
@@ -665,7 +665,7 @@ git commit -m "refactor: retire xlsx dialogue source"
 
 ## Completion Criteria
 
-- Dialogue authors can create a valid note on iOS from a template containing `## main` and ten empty dialogue rows, without pronunciation markup.
+- Dialogue authors can create a valid note on iOS from a template containing an implicit main table and ten empty dialogue rows, without pronunciation markup.
 - One global `Obsidian/Story/Dialogue TTS corrections.md` dictionary applies pronunciation fixes consistently across every dialogue.
 - Moving or renaming a dialogue note does not alter parsed identifiers.
 - The loader recursively reads all mission folders under `Obsidian/Story/Dialogues/` and every H1 dialogue in each file.

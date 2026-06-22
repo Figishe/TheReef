@@ -78,11 +78,28 @@ def parse_dialogue_file(path: str | Path) -> ParsedDialogueFile:
     dialogue_by_uid: dict[str, ParsedDialogue] = {}
     current_dialogue: ParsedDialogue | None = None
     current_section: DialogueSection | None = None
+    fence_char: str | None = None
+    fence_length = 0
     index = 0
 
     while index < len(lines):
         raw = lines[index]
         line_number = index + 1
+        stripped = raw.lstrip()
+
+        if fence_char is not None:
+            if re.fullmatch(re.escape(fence_char) + "{" + str(fence_length) + ",}\\s*", stripped):
+                fence_char = None
+                fence_length = 0
+            index += 1
+            continue
+
+        fence_match = re.match(r"(`{3,}|~{3,})", stripped)
+        if fence_match:
+            fence_char = fence_match.group(1)[0]
+            fence_length = len(fence_match.group(1))
+            index += 1
+            continue
 
         if raw.startswith("# "):
             uid_text = raw[2:].strip()
@@ -107,6 +124,8 @@ def parse_dialogue_file(path: str | Path) -> ParsedDialogueFile:
                 uid = validate_uid(uid_text)
             except ValueError as exc:
                 raise _error(source, line_number, str(exc)) from exc
+            if uid == "main":
+                raise _error(source, line_number, "explicit main section is not allowed")
             if any(section.uid == uid for section in current_dialogue.sections):
                 raise _error(source, line_number, f"duplicate section UID: {uid}")
             current_section = DialogueSection(uid=uid, line_number=line_number)
@@ -115,8 +134,11 @@ def parse_dialogue_file(path: str | Path) -> ParsedDialogueFile:
             continue
 
         if raw.strip().startswith("|"):
-            if current_dialogue is None or current_section is None:
-                raise _error(source, line_number, "table before section")
+            if current_dialogue is None:
+                raise _error(source, line_number, "table before dialogue")
+            if current_section is None:
+                current_section = DialogueSection(uid="main", line_number=line_number)
+                current_dialogue.sections.append(current_section)
             if current_section.has_table:
                 raise _error(source, line_number, "multiple tables in one section")
             if split_table_row(raw) != TABLE_HEADER:
@@ -155,8 +177,6 @@ def parse_dialogue_file(path: str | Path) -> ParsedDialogueFile:
                 index += 1
             continue
 
-        if raw.strip() and current_dialogue is None:
-            raise _error(source, line_number, "content before first dialogue")
         index += 1
 
     if not dialogues:
