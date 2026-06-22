@@ -158,6 +158,54 @@ def test_invalid_wav_mapping_aborts_before_any_rename(runtime_dir, renames):
     assert {path.name: path.read_bytes() for path in runtime_dir.iterdir()} == before
 
 
+@pytest.mark.parametrize(
+    "invalid_target",
+    [
+        "bad<name",
+        "bad>name",
+        'bad"name',
+        "bad:name",
+        "bad/name",
+        "bad\\name",
+        "bad|name",
+        "bad?name",
+        "bad*name",
+        "bad\x1fname",
+        "trailing ",
+        "trailing.",
+        "CON",
+        "prn",
+        "AUX",
+        "nul",
+        "com1",
+        "COM9",
+        "lpt1",
+        "LPT9",
+    ],
+)
+def test_windows_invalid_stem_is_rejected_before_filesystem_rename(
+    runtime_dir, monkeypatch, invalid_target
+):
+    source = runtime_dir / "one.wav"
+    source.write_bytes(b"one")
+    original_rename = Path.rename
+    rename_calls = 0
+
+    def track_rename(self, target):
+        nonlocal rename_calls
+        rename_calls += 1
+        return original_rename(self, target)
+
+    monkeypatch.setattr(Path, "rename", track_rename)
+
+    with pytest.raises(UnsafeFixError):
+        apply_wav_renames(runtime_dir, [rename("one", invalid_target)])
+
+    assert rename_calls == 0
+    assert source.read_bytes() == b"one"
+    assert [path.name for path in runtime_dir.iterdir()] == ["one.wav"]
+
+
 def test_second_phase_failure_rolls_back_every_source(runtime_dir, monkeypatch):
     (runtime_dir / "left.wav").write_bytes(b"left")
     (runtime_dir / "right.wav").write_bytes(b"right")

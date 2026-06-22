@@ -1,6 +1,7 @@
 from collections import defaultdict
 from pathlib import Path
 from typing import Iterable, Protocol
+import unicodedata
 import uuid
 
 
@@ -114,14 +115,19 @@ def clear_stale_approvals(
 
 
 def _safe_stem(stem: object) -> bool:
-    return (
-        isinstance(stem, str)
-        and bool(stem)
-        and stem not in {".", ".."}
-        and "/" not in stem
-        and "\\" not in stem
-        and "." not in stem
-    )
+    if not isinstance(stem, str) or not stem or "." in stem or stem.endswith(" "):
+        return False
+    if any(char in '<>:"/\\|?*' or unicodedata.category(char) == "Cc" for char in stem):
+        return False
+    normalized = stem.upper()
+    return normalized not in {
+        "CON",
+        "PRN",
+        "AUX",
+        "NUL",
+        *(f"COM{number}" for number in range(1, 10)),
+        *(f"LPT{number}" for number in range(1, 10)),
+    }
 
 
 def _unused_temp(root: Path, reserved: set[str], label: str) -> Path:
