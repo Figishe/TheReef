@@ -30,6 +30,11 @@ func void DIA_Baron_MoleratHoleOutside_Info()
 def snake_to_camel(snake_str):
     return ''.join(word.capitalize() for word in snake_str.split('_'))
 
+
+def normalize_output_comment(text: str) -> str:
+    return text.replace("ё", "е").replace("—", "-").replace("…", "...")
+
+
 def generate_section_instance(lines, row):
     lines.append("};")  # closing bracket for prev section; first section is not handled, not a big deal now
     lines.append("")
@@ -73,7 +78,7 @@ def generate(df) -> list[str]:
         speaker_arg = "self" if speaker != "HERO" else "hero"
         listener_arg = "other" if speaker_arg == "self" else "self"
         vo_name = row[DialogueModel.VO_NAME]
-        vo_line = row[DialogueModel.LINE].replace("ё", "е").replace("—", "-").replace("…", "...")
+        vo_line = normalize_output_comment(row[DialogueModel.LINE])
         line = f'\tAI_Output({speaker_arg}, {listener_arg}, "{vo_name}"); //{vo_line}'
         lines.append(line)
     return lines

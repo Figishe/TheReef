@@ -1,0 +1,217 @@
+import re
+from collections import defaultdict
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Iterable
+
+import pandas as pd
+
+from model.daedalus_generator import normalize_output_comment
+from model.dialogue_sync import Finding, Severity
+
+
+OUTPUT_RE = re.compile(
+    r"AI_Output\s*\(\s*(?P<speaker>[A-Za-z_]\w*)\s*,\s*[^,]+,\s*"
+    r'"(?P<vo_name>DIA_[^"]+)"\s*\)\s*;\s*//(?P<comment>[^\r\n]*)',
+    re.IGNORECASE | re.MULTILINE,
+)
+
+
+@dataclass(frozen=True)
+class _ScriptOutput:
+    speaker: str
+    vo_name: str
+    comment: str
+    source_path: str
+    source_line: int
+
+
+def _row_location(row: dict[str, Any]) -> tuple[str, int]:
+    return str(row["source_path"]), int(row["source_line"])
+
+
+def _finding_for_row(row: dict[str, Any], severity: Severity, code: str, message: str) -> Finding:
+    source_path, source_line = _row_location(row)
+    return Finding(
+        severity,
+        code,
+        message,
+        source_path=source_path,
+        source_line=source_line,
+        vo_name=str(row["vo_name"]),
+    )
+
+
+def _script_paths(script_roots: Iterable[str | Path]) -> list[Path]:
+    paths: set[Path] = set()
+    for root_value in script_roots:
+        root = Path(root_value)
+        if root.is_file() and root.suffix.lower() == ".d":
+            paths.add(root)
+        elif root.is_dir():
+            paths.update(path for path in root.rglob("*") if path.is_file() and path.suffix.lower() == ".d")
+    return sorted(paths, key=lambda path: str(path).casefold())
+
+
+def _index_script_outputs(script_roots: Iterable[str | Path]) -> dict[str, list[_ScriptOutput]]:
+    outputs: dict[str, list[_ScriptOutput]] = defaultdict(list)
+    for path in _script_paths(script_roots):
+        text = path.read_text(encoding="cp1251")
+        for match in OUTPUT_RE.finditer(text):
+            output = _ScriptOutput(
+                speaker=match.group("speaker"),
+                vo_name=match.group("vo_name"),
+                comment=match.group("comment").strip(),
+                source_path=str(path),
+                source_line=text.count("\n", 0, match.start()) + 1,
+            )
+            outputs[output.vo_name.casefold()].append(output)
+    return outputs
+
+
+def audit_scripts(df: pd.DataFrame, script_roots: Iterable[str | Path]) -> tuple[Finding, ...]:
+    indexed = _index_script_outputs(script_roots)
+    expected_names = {str(vo_name).casefold() for vo_name in df["vo_name"]}
+    findings: list[Finding] = []
+
+    for row in df.to_dict("records"):
+        vo_name = str(row["vo_name"])
+        occurrences = indexed.get(vo_name.casefold(), [])
+        if not occurrences:
+            findings.append(
+                _finding_for_row(
+                    row,
+                    Severity.ERROR,
+                    "MISSING_SCRIPT_OUTPUT",
+                    f"Dialogue output {vo_name} is missing from the scripts.",
+                )
+            )
+            continue
+        if len(occurrences) > 1:
+            findings.append(
+                _finding_for_row(
+                    row,
+                    Severity.ERROR,
+                    "DUPLICATE_SCRIPT_OUTPUT",
+                    f"Dialogue output {vo_name} occurs {len(occurrences)} times in the scripts.",
+                )
+            )
+            continue
+
+        occurrence = occurrences[0]
+        expected_comment = normalize_output_comment(str(row["line"])).strip()
+        actual_comment = normalize_output_comment(occurrence.comment).strip()
+        if actual_comment != expected_comment:
+            findings.append(
+                _finding_for_row(
+                    row,
+                    Severity.ERROR,
+                    "SCRIPT_TEXT_MISMATCH",
+                    f"Script comment for {vo_name} does not match the dialogue text.",
+                )
+            )
+        expects_hero = str(row["speaker"]).casefold() == "hero"
+        script_uses_hero = occurrence.speaker.casefold() == "hero"
+        if expects_hero != script_uses_hero:
+            findings.append(
+                _finding_for_row(
+                    row,
+                    Severity.ERROR,
+                    "SCRIPT_SPEAKER_MISMATCH",
+                    f"First speaker argument for {vo_name} does not match {row['speaker']}.",
+                )
+            )
+
+    for key in sorted(indexed):
+        if key in expected_names:
+            continue
+        occurrence = indexed[key][0]
+        findings.append(
+            Finding(
+                Severity.WARNING,
+                "UNEXPECTED_SCRIPT_OUTPUT",
+                f"Script output {occurrence.vo_name} has no dialogue row.",
+                source_path=occurrence.source_path,
+                source_line=occurrence.source_line,
+                vo_name=occurrence.vo_name,
+            )
+        )
+    return tuple(findings)
+
+
+def _has_approval(value: Any) -> bool:
+    if value is None or value is pd.NA:
+        return False
+    try:
+        if pd.isna(value):
+            return False
+    except (TypeError, ValueError):
+        pass
+    return bool(str(value).strip())
+
+
+def audit_wavs(df: pd.DataFrame, speech_dir: str | Path) -> tuple[Finding, ...]:
+    speech_path = Path(speech_dir)
+    if not speech_path.is_dir():
+        return (
+            Finding(
+                Severity.ERROR,
+                "SPEECH_DIRECTORY_MISSING",
+                f"Speech directory does not exist: {speech_path}",
+                source_path=str(speech_path),
+            ),
+        )
+
+    wavs = {
+        path.stem.casefold(): path
+        for path in speech_path.iterdir()
+        if path.is_file() and path.suffix.casefold() == ".wav"
+    }
+    expected_names = {str(vo_name).casefold() for vo_name in df["vo_name"]}
+    findings: list[Finding] = []
+    for row in df.to_dict("records"):
+        vo_name = str(row["vo_name"])
+        present = vo_name.casefold() in wavs
+        approved = _has_approval(row.get("approved_vo"))
+        if approved and not present:
+            findings.append(
+                _finding_for_row(
+                    row,
+                    Severity.ERROR,
+                    "MISSING_APPROVED_WAV",
+                    f"Approved dialogue {vo_name} has no WAV file.",
+                )
+            )
+        elif not approved and not present:
+            findings.append(
+                _finding_for_row(
+                    row,
+                    Severity.WARNING,
+                    "MISSING_UNAPPROVED_WAV",
+                    f"Unapproved dialogue {vo_name} has no WAV file.",
+                )
+            )
+        elif not approved:
+            findings.append(
+                _finding_for_row(
+                    row,
+                    Severity.INFO,
+                    "UNAPPROVED_WAV_PRESENT",
+                    f"Unapproved dialogue {vo_name} already has a WAV file.",
+                )
+            )
+
+    for key in sorted(wavs):
+        if key in expected_names:
+            continue
+        path = wavs[key]
+        findings.append(
+            Finding(
+                Severity.WARNING,
+                "UNEXPECTED_WAV",
+                f"WAV file {path.name} has no dialogue row.",
+                source_path=str(path),
+                vo_name=path.stem,
+            )
+        )
+    return tuple(findings)
