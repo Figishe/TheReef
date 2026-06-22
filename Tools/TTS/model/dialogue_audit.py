@@ -11,9 +11,18 @@ from model.dialogue_sync import Finding, Severity
 
 
 OUTPUT_RE = re.compile(
-    r"AI_Output\s*\(\s*(?P<speaker>[A-Za-z_]\w*)\s*,\s*[^,]+,\s*"
+    r"^[ \t]*AI_Output\s*\(\s*(?P<speaker>[A-Za-z_]\w*)\s*,\s*[^,]+,\s*"
     r'"(?P<vo_name>DIA_[^"]+)"\s*\)\s*;\s*//(?P<comment>[^\r\n]*)',
     re.IGNORECASE | re.MULTILINE,
+)
+BLOCK_COMMENT_RE = re.compile(r"/\*.*?\*/", re.DOTALL)
+REQUIRED_COLUMNS = (
+    "vo_name",
+    "speaker",
+    "line",
+    "approved_vo",
+    "source_path",
+    "source_line",
 )
 
 
@@ -28,6 +37,15 @@ class _ScriptOutput:
 
 def _row_location(row: dict[str, Any]) -> tuple[str, int]:
     return str(row["source_path"]), int(row["source_line"])
+
+
+def _validate_frame(df: pd.DataFrame) -> None:
+    missing = [column for column in REQUIRED_COLUMNS if column not in df.columns]
+    if missing:
+        raise ValueError(f"df is missing required column(s): {', '.join(missing)}")
+    for column in REQUIRED_COLUMNS:
+        if column != "approved_vo" and df[column].isna().any():
+            raise ValueError(f"df contains null values in required column: {column}")
 
 
 def _finding_for_row(row: dict[str, Any], severity: Severity, code: str, message: str) -> Finding:
@@ -62,11 +80,19 @@ def _script_paths(script_roots: Iterable[str | Path]) -> list[Path]:
     return sorted(paths, key=lambda path: (str(path).casefold(), str(path)))
 
 
+def _strip_block_comments(text: str) -> str:
+    return BLOCK_COMMENT_RE.sub(
+        lambda match: re.sub(r"[^\r\n]", " ", match.group()),
+        text,
+    )
+
+
 def _index_script_outputs(script_roots: Iterable[str | Path]) -> dict[str, list[_ScriptOutput]]:
     outputs: dict[str, list[_ScriptOutput]] = defaultdict(list)
     for path in _script_paths(script_roots):
         text = path.read_text(encoding="cp1251")
-        for match in OUTPUT_RE.finditer(text):
+        code = _strip_block_comments(text)
+        for match in OUTPUT_RE.finditer(code):
             output = _ScriptOutput(
                 speaker=match.group("speaker"),
                 vo_name=match.group("vo_name"),
@@ -79,9 +105,30 @@ def _index_script_outputs(script_roots: Iterable[str | Path]) -> dict[str, list[
 
 
 def audit_scripts(df: pd.DataFrame, script_roots: Iterable[str | Path]) -> tuple[Finding, ...]:
+    _validate_frame(df)
     indexed = _index_script_outputs(script_roots)
     expected_names = {str(vo_name).casefold() for vo_name in df["vo_name"]}
     findings: list[Finding] = []
+
+    for key in sorted(indexed):
+        occurrences = indexed[key]
+        if len(occurrences) < 2:
+            continue
+        first = occurrences[0]
+        sites = "; ".join(
+            f"{occurrence.source_path}:{occurrence.source_line}"
+            for occurrence in occurrences
+        )
+        findings.append(
+            Finding(
+                Severity.ERROR,
+                "DUPLICATE_SCRIPT_OUTPUT",
+                f"Dialogue output {first.vo_name} occurs at multiple script sites: {sites}.",
+                source_path=first.source_path,
+                source_line=first.source_line,
+                vo_name=first.vo_name,
+            )
+        )
 
     for row in df.to_dict("records"):
         vo_name = str(row["vo_name"])
@@ -97,37 +144,38 @@ def audit_scripts(df: pd.DataFrame, script_roots: Iterable[str | Path]) -> tuple
             )
             continue
         if len(occurrences) > 1:
-            findings.append(
-                _finding_for_row(
-                    row,
-                    Severity.ERROR,
-                    "DUPLICATE_SCRIPT_OUTPUT",
-                    f"Dialogue output {vo_name} occurs {len(occurrences)} times in the scripts.",
-                )
-            )
             continue
 
         occurrence = occurrences[0]
+        dialogue_path, dialogue_line = _row_location(row)
+        dialogue_location = f"{dialogue_path}:{dialogue_line}"
         expected_comment = normalize_output_comment(str(row["line"])).strip()
         actual_comment = normalize_output_comment(occurrence.comment).strip()
         if actual_comment != expected_comment:
             findings.append(
-                _finding_for_row(
-                    row,
+                Finding(
                     Severity.ERROR,
                     "SCRIPT_TEXT_MISMATCH",
-                    f"Script comment for {vo_name} does not match the dialogue text.",
+                    f"Script comment for {vo_name}: expected {expected_comment!r}, "
+                    f"actual {actual_comment!r}; dialogue source {dialogue_location}.",
+                    source_path=occurrence.source_path,
+                    source_line=occurrence.source_line,
+                    vo_name=vo_name,
                 )
             )
         expects_hero = str(row["speaker"]).casefold() == "hero"
         script_uses_hero = occurrence.speaker.casefold() == "hero"
         if expects_hero != script_uses_hero:
+            expected_speaker = "hero" if expects_hero else f"non-hero ({row['speaker']})"
             findings.append(
-                _finding_for_row(
-                    row,
+                Finding(
                     Severity.ERROR,
                     "SCRIPT_SPEAKER_MISMATCH",
-                    f"First speaker argument for {vo_name} does not match {row['speaker']}.",
+                    f"First speaker argument for {vo_name}: expected {expected_speaker}, "
+                    f"actual {occurrence.speaker}; dialogue source {dialogue_location}.",
+                    source_path=occurrence.source_path,
+                    source_line=occurrence.source_line,
+                    vo_name=vo_name,
                 )
             )
 
@@ -160,6 +208,7 @@ def _has_approval(value: Any) -> bool:
 
 
 def audit_wavs(df: pd.DataFrame, speech_dir: str | Path) -> tuple[Finding, ...]:
+    _validate_frame(df)
     speech_path = Path(speech_dir)
     if not speech_path.is_dir():
         return (

@@ -78,12 +78,12 @@ def test_audit_scripts_reports_every_script_problem_and_unexpected_output(runtim
     findings = audit_scripts(frame, [scripts])
 
     assert [(finding.code, finding.severity, finding.vo_name) for finding in findings] == [
-        ("UNEXPECTED_SCRIPT_OUTPUT", Severity.WARNING, "dia_unexpected"),
-        ("MISSING_SCRIPT_OUTPUT", Severity.ERROR, "DIA_MISSING"),
         ("DUPLICATE_SCRIPT_OUTPUT", Severity.ERROR, "DIA_NPC_DUP"),
         ("SCRIPT_TEXT_MISMATCH", Severity.ERROR, "DIA_NPC_TEXT"),
         ("SCRIPT_SPEAKER_MISMATCH", Severity.ERROR, "DIA_NPC_SPEAKER"),
         ("SCRIPT_SPEAKER_MISMATCH", Severity.ERROR, "DIA_HERO_SPEAKER"),
+        ("UNEXPECTED_SCRIPT_OUTPUT", Severity.WARNING, "dia_unexpected"),
+        ("MISSING_SCRIPT_OUTPUT", Severity.ERROR, "DIA_MISSING"),
     ]
     assert findings[1].source_path is not None
     assert findings[1].source_line is not None
@@ -97,6 +97,104 @@ def test_audit_scripts_matches_names_case_insensitively(runtime_directory):
     )
 
     assert audit_scripts(dialogue_frame(row("DIA_NPC_CASE", "BARON", "Текст")), [script]) == ()
+
+
+def test_audit_scripts_ignores_commented_outputs_and_keeps_multiline_calls(runtime_directory):
+    script = runtime_directory / "dialogue.d"
+    script.write_text(
+        """// AI_Output(self, hero, \"DIA_COMMENTED_LINE\"); //Не реплика
+/*
+AI_Output(self, hero, \"DIA_COMMENTED_BLOCK\"); //Тоже не реплика
+*/
+AI_Output(
+    self,
+    hero,
+    \"DIA_ACTIVE_MULTILINE\"
+); //Настоящая реплика
+""",
+        encoding="cp1251",
+    )
+
+    findings = audit_scripts(
+        dialogue_frame(row("DIA_ACTIVE_MULTILINE", "BARON", "Настоящая реплика")),
+        [script],
+    )
+
+    assert findings == ()
+
+
+def test_script_mismatches_point_to_script_and_describe_expected_actual(runtime_directory):
+    script = runtime_directory / "dialogue.d"
+    script.write_text(
+        """
+AI_Output(self, hero, \"DIA_BAD_TEXT\"); //Фактический текст
+AI_Output(hero, self, \"DIA_BAD_SPEAKER\"); //Реплика
+""",
+        encoding="cp1251",
+    )
+    frame = dialogue_frame(
+        row("DIA_BAD_TEXT", "BARON", "Ожидаемый текст", source_line=42),
+        row("DIA_BAD_SPEAKER", "BARON", "Реплика", source_line=43),
+    )
+
+    findings = audit_scripts(frame, [script])
+    by_code = {finding.code: finding for finding in findings}
+
+    text_finding = by_code["SCRIPT_TEXT_MISMATCH"]
+    assert (text_finding.source_path, text_finding.source_line) == (str(script), 2)
+    assert "Ожидаемый текст" in text_finding.message
+    assert "Фактический текст" in text_finding.message
+    assert "dialogues/example.md:42" in text_finding.message
+    speaker_finding = by_code["SCRIPT_SPEAKER_MISMATCH"]
+    assert (speaker_finding.source_path, speaker_finding.source_line) == (str(script), 3)
+    assert "BARON" in speaker_finding.message
+    assert "hero" in speaker_finding.message
+    assert "dialogues/example.md:43" in speaker_finding.message
+
+
+def test_duplicate_output_points_to_first_script_site_and_lists_every_site(runtime_directory):
+    first = runtime_directory / "a.d"
+    second = runtime_directory / "b.d"
+    first.write_text(
+        '\nAI_Output(self, hero, "DIA_DUPLICATE"); //Текст\n',
+        encoding="cp1251",
+    )
+    second.write_text(
+        '\n\nAI_Output(self, hero, "DIA_DUPLICATE"); //Текст\n',
+        encoding="cp1251",
+    )
+
+    findings = audit_scripts(
+        dialogue_frame(row("DIA_DUPLICATE", "BARON", "Текст", source_line=70)),
+        [second, first],
+    )
+
+    assert len(findings) == 1
+    finding = findings[0]
+    assert finding.code == "DUPLICATE_SCRIPT_OUTPUT"
+    assert (finding.source_path, finding.source_line) == (str(first), 2)
+    assert f"{first}:2" in finding.message
+    assert f"{second}:3" in finding.message
+
+
+def test_unexpected_duplicate_output_reports_duplicate_and_unexpected(runtime_directory):
+    script = runtime_directory / "dialogue.d"
+    script.write_text(
+        """AI_Output(self, hero, \"DIA_UNKNOWN_DUP\"); //Раз
+AI_Output(self, hero, \"DIA_UNKNOWN_DUP\"); //Два
+""",
+        encoding="cp1251",
+    )
+    empty_frame = dialogue_frame(
+        row("DIA_KNOWN", "BARON", "Известная", source_line=1)
+    ).iloc[0:0]
+
+    findings = audit_scripts(empty_frame, [script])
+
+    assert [(finding.code, finding.severity) for finding in findings] == [
+        ("DUPLICATE_SCRIPT_OUTPUT", Severity.ERROR),
+        ("UNEXPECTED_SCRIPT_OUTPUT", Severity.WARNING),
+    ]
 
 
 def test_audit_scripts_findings_do_not_depend_on_dataframe_order(runtime_directory):
@@ -162,3 +260,28 @@ def test_audit_wav_findings_do_not_depend_on_dataframe_order(runtime_directory):
     reversed_rows = audit_wavs(dialogue_frame(*reversed(rows)), speech)
 
     assert forward == reversed_rows
+
+
+@pytest.mark.parametrize("audit_kind", ["scripts", "wavs"])
+def test_audits_validate_required_columns_and_non_null_values(runtime_directory, audit_kind):
+    valid = dialogue_frame(row("DIA_VALID", "BARON", "Текст"))
+    missing_column = valid.drop(columns=["speaker"])
+    null_value = valid.copy()
+    null_value.loc[0, "source_path"] = pd.NA
+    speech = runtime_directory / "speech"
+    speech.mkdir()
+
+    audit = (
+        (lambda frame: audit_scripts(frame, [runtime_directory]))
+        if audit_kind == "scripts"
+        else (lambda frame: audit_wavs(frame, speech))
+    )
+
+    with pytest.raises(ValueError, match="missing required column"):
+        audit(missing_column)
+    with pytest.raises(ValueError, match="null values in required column"):
+        audit(null_value)
+
+    approved_null = valid.copy()
+    approved_null.loc[0, "approved_vo"] = pd.NA
+    audit(approved_null)
