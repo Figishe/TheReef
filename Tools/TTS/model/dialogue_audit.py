@@ -42,6 +42,15 @@ def _finding_for_row(row: dict[str, Any], severity: Severity, code: str, message
     )
 
 
+def _finding_sort_key(finding: Finding) -> tuple[str, int, str, str]:
+    return (
+        finding.source_path or "",
+        finding.source_line or -1,
+        finding.code,
+        finding.vo_name or "",
+    )
+
+
 def _script_paths(script_roots: Iterable[str | Path]) -> list[Path]:
     paths: set[Path] = set()
     for root_value in script_roots:
@@ -50,7 +59,7 @@ def _script_paths(script_roots: Iterable[str | Path]) -> list[Path]:
             paths.add(root)
         elif root.is_dir():
             paths.update(path for path in root.rglob("*") if path.is_file() and path.suffix.lower() == ".d")
-    return sorted(paths, key=lambda path: str(path).casefold())
+    return sorted(paths, key=lambda path: (str(path).casefold(), str(path)))
 
 
 def _index_script_outputs(script_roots: Iterable[str | Path]) -> dict[str, list[_ScriptOutput]]:
@@ -136,7 +145,7 @@ def audit_scripts(df: pd.DataFrame, script_roots: Iterable[str | Path]) -> tuple
                 vo_name=occurrence.vo_name,
             )
         )
-    return tuple(findings)
+    return tuple(sorted(findings, key=_finding_sort_key))
 
 
 def _has_approval(value: Any) -> bool:
@@ -162,11 +171,17 @@ def audit_wavs(df: pd.DataFrame, speech_dir: str | Path) -> tuple[Finding, ...]:
             ),
         )
 
-    wavs = {
-        path.stem.casefold(): path
-        for path in speech_path.iterdir()
-        if path.is_file() and path.suffix.casefold() == ".wav"
-    }
+    wav_paths = sorted(
+        (
+            path
+            for path in speech_path.iterdir()
+            if path.is_file() and path.suffix.casefold() == ".wav"
+        ),
+        key=lambda path: (path.name.casefold(), path.name),
+    )
+    wavs: dict[str, Path] = {}
+    for path in wav_paths:
+        wavs.setdefault(path.stem.casefold(), path)
     expected_names = {str(vo_name).casefold() for vo_name in df["vo_name"]}
     findings: list[Finding] = []
     for row in df.to_dict("records"):
@@ -214,4 +229,4 @@ def audit_wavs(df: pd.DataFrame, speech_dir: str | Path) -> tuple[Finding, ...]:
                 vo_name=path.stem,
             )
         )
-    return tuple(findings)
+    return tuple(sorted(findings, key=_finding_sort_key))

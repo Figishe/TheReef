@@ -78,12 +78,12 @@ def test_audit_scripts_reports_every_script_problem_and_unexpected_output(runtim
     findings = audit_scripts(frame, [scripts])
 
     assert [(finding.code, finding.severity, finding.vo_name) for finding in findings] == [
+        ("UNEXPECTED_SCRIPT_OUTPUT", Severity.WARNING, "dia_unexpected"),
         ("MISSING_SCRIPT_OUTPUT", Severity.ERROR, "DIA_MISSING"),
         ("DUPLICATE_SCRIPT_OUTPUT", Severity.ERROR, "DIA_NPC_DUP"),
         ("SCRIPT_TEXT_MISMATCH", Severity.ERROR, "DIA_NPC_TEXT"),
         ("SCRIPT_SPEAKER_MISMATCH", Severity.ERROR, "DIA_NPC_SPEAKER"),
         ("SCRIPT_SPEAKER_MISMATCH", Severity.ERROR, "DIA_HERO_SPEAKER"),
-        ("UNEXPECTED_SCRIPT_OUTPUT", Severity.WARNING, "dia_unexpected"),
     ]
     assert findings[1].source_path is not None
     assert findings[1].source_line is not None
@@ -97,6 +97,18 @@ def test_audit_scripts_matches_names_case_insensitively(runtime_directory):
     )
 
     assert audit_scripts(dialogue_frame(row("DIA_NPC_CASE", "BARON", "Текст")), [script]) == ()
+
+
+def test_audit_scripts_findings_do_not_depend_on_dataframe_order(runtime_directory):
+    rows = [
+        row("DIA_LATER", "BARON", "Позже", source_line=20),
+        row("DIA_EARLIER", "BARON", "Раньше", source_line=10),
+    ]
+
+    forward = audit_scripts(dialogue_frame(*rows), [runtime_directory])
+    reversed_rows = audit_scripts(dialogue_frame(*reversed(rows)), [runtime_directory])
+
+    assert forward == reversed_rows
 
 
 def test_audit_wavs_reports_missing_directory_once(runtime_directory):
@@ -131,8 +143,22 @@ def test_audit_wavs_reports_approval_and_inventory_states(runtime_directory):
     findings = audit_wavs(frame, speech)
 
     assert [(finding.code, finding.severity, finding.vo_name) for finding in findings] == [
+        ("UNEXPECTED_WAV", Severity.WARNING, "DIA_UNKNOWN"),
         ("MISSING_APPROVED_WAV", Severity.ERROR, "DIA_APPROVED_MISSING"),
         ("MISSING_UNAPPROVED_WAV", Severity.WARNING, "DIA_UNAPPROVED_MISSING"),
         ("UNAPPROVED_WAV_PRESENT", Severity.INFO, "DIA_UNAPPROVED_PRESENT"),
-        ("UNEXPECTED_WAV", Severity.WARNING, "DIA_UNKNOWN"),
     ]
+
+
+def test_audit_wav_findings_do_not_depend_on_dataframe_order(runtime_directory):
+    speech = runtime_directory / "speech"
+    speech.mkdir()
+    rows = [
+        row("DIA_LATER", "BARON", "Позже", approved_vo="", source_line=20),
+        row("DIA_EARLIER", "HERO", "Раньше", approved_vo="yes", source_line=10),
+    ]
+
+    forward = audit_wavs(dialogue_frame(*rows), speech)
+    reversed_rows = audit_wavs(dialogue_frame(*reversed(rows)), speech)
+
+    assert forward == reversed_rows
