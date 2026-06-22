@@ -223,7 +223,7 @@ def audit_wavs(df: pd.DataFrame, speech_dir: str | Path) -> tuple[Finding, ...]:
                     row,
                     Severity.ERROR,
                     "MISSING_APPROVED_WAV",
-                    f"Approved dialogue {vo_name} has no WAV file.",
+                    f"Approved dialogue {vo_name} has no WAV file: {row['line']}",
                 )
             )
         elif not approved and not present:

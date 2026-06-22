@@ -242,6 +242,20 @@ def test_audit_wavs_reports_approval_and_inventory_states(runtime_directory):
     ]
 
 
+def test_missing_approved_wav_message_includes_dialogue_line(runtime_directory):
+    speech = runtime_directory / "speech"
+    speech.mkdir()
+    frame = dialogue_frame(
+        row("DIA_APPROVED_MISSING", "HERO", "Текст реплики", approved_vo="yes"),
+    )
+
+    findings = audit_wavs(frame, speech)
+
+    assert len(findings) == 1
+    assert findings[0].code == "MISSING_APPROVED_WAV"
+    assert "Текст реплики" in findings[0].message
+
+
 def test_audit_wav_findings_do_not_depend_on_dataframe_order(runtime_directory):
     speech = runtime_directory / "speech"
     speech.mkdir()
