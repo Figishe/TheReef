@@ -43,7 +43,7 @@ func void DIA_Baron_Criminal_Info()
     AI_WaitTillEnd(Baron, Guard);
     AI_WaitTillEnd(Criminal, Guard);
 
-    AI_Output(Criminal, Baron, "DIA_BARON_CRIMINAL_01_15"); //Я не преступник!
+    AI_Output(hero, Baron, "DIA_BARON_CRIMINAL_01_15"); //Я не преступник!
     AI_TurnToNpc(Baron, Criminal);
     AI_Output(Baron, Criminal, "DIA_BARON_CRIMINAL_02_10"); //Тишина! С тобой мы еще поговорим.
 
@@ -203,13 +203,13 @@ func void DIA_Rigger_Hello_Info()
             //AI_GotoWP(Baron, "BAY_03");
         };
 
-        AI_Output(hero, self, "DIA_BARON_RIGGER_HELLO_00_15"); //Канат! Так и знал, что это был ты.
-        AI_Output(self, hero, "DIA_BARON_RIGGER_HELLO_01_05"); //Конечно. Ты ведь мне должен за выпивку. Как ты отдашь долг, если будешь сидеть в темнице? Или того хуже - уплывешь на Хоринис.
-        AI_Output(self, hero, "DIA_BARON_RIGGER_HELLO_02_05"); //Лодка выдержит, я проверил. Ты сам-то готов?
-        AI_Output(hero, self, "DIA_BARON_RIGGER_HELLO_03_15"); //Все весьма сумбурно. Но не похоже, чтобы у меня был выбор.
+        AI_Output(hero, self, "DIA_RIGGER_RIGGER_HELLO_00_15"); //Канат! Так и знал, что это был ты.
+        AI_Output(self, hero, "DIA_RIGGER_RIGGER_HELLO_01_05"); //Конечно. Ты ведь мне должен за выпивку. Как ты отдашь долг, если будешь сидеть в темнице? Или того хуже - уплывешь на Хоринис.
+        AI_Output(self, hero, "DIA_RIGGER_RIGGER_HELLO_02_05"); //Лодка выдержит, я проверил. Ты сам-то готов?
+        AI_Output(hero, self, "DIA_RIGGER_RIGGER_HELLO_03_15"); //Все весьма сумбурно. Но не похоже, чтобы у меня был выбор.
         AI_WaitTillEnd(Baron, hero);
         AI_TurnToNpc(Baron, hero);
-        AI_Output(Baron, hero, "DIA_BARON_RIGGER_HELLO_04_10"); //Хватит болтать! Спускайте лодку! За дело!
+        AI_Output(Baron, hero, "DIA_RIGGER_RIGGER_HELLO_04_10"); //Хватит болтать! Спускайте лодку! За дело!
         AI_Wait(hero, 5);
 
         AI_StopProcessInfos(self);

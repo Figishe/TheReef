@@ -10,6 +10,8 @@ NPC = "npc"
 VO_NAME = "vo_name"
 APPROVED_VO = "approved_vo"
 MOOD = "mood"
+SOURCE_PATH = "source_path"
+SOURCE_LINE = "source_line"
 
 SPEAKER_ALIASES = {
     "Я": "HERO",

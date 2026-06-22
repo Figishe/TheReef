@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from model.daedalus_generator import generate
+from model.daedalus_generator import generate, normalize_output_comment
 from model.dialogue_model import DialogueModel
 
 
@@ -23,3 +23,7 @@ def test_generates_existing_output_ids_from_markdown_model():
 def test_daedalus_generator_imports_markdown_dialogue_model():
     source = (Path(__file__).parents[1] / "model" / "daedalus_generator.py").read_text(encoding="utf-8")
     assert "sheet_model" not in source
+
+
+def test_normalizes_output_comment_for_daedalus():
+    assert normalize_output_comment("Ещё — шаг…") == "Еще - шаг..."

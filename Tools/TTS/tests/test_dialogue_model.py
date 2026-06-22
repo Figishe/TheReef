@@ -36,6 +36,42 @@ def test_loads_recursive_dialogues_into_legacy_dataframe_contract():
     assert pd.isna(model.df["approved_vo"].iloc[2])
 
 
+def test_retains_markdown_source_provenance():
+    model = DialogueModel.from_directory(
+        FIXTURES / "dialogues" / "quest_a",
+        tts_corrections_path=FIXTURES / "tts_corrections.md",
+    )
+
+    assert model.df[DialogueModel.SOURCE_PATH].iloc[0] == "arrival.md"
+    assert model.df[DialogueModel.SOURCE_LINE].iloc[0] == 5
+
+
+def test_hero_only_subsection_inherits_dialogue_npc():
+    model = DialogueModel.from_directory(
+        FIXTURES / "dialogues" / "hero_subsection",
+        tts_corrections_path=FIXTURES / "tts_corrections.md",
+    )
+    humble = model.df[model.df[DialogueModel.SECTION] == "barn_armor_status_humble"]
+
+    assert humble[DialogueModel.NPC].tolist() == ["RIGGER"]
+    assert humble[DialogueModel.VO_NAME].tolist() == [
+        "DIA_RIGGER_BARN_ARMOR_STATUS_HUMBLE_00_15"
+    ]
+
+
+def test_retains_nested_posix_path_and_each_row_line_number():
+    model = DialogueModel.from_directory(
+        FIXTURES / "dialogues" / "provenance",
+        tts_corrections_path=FIXTURES / "tts_corrections.md",
+    )
+
+    assert model.df[DialogueModel.SOURCE_PATH].tolist() == [
+        "nested/hunt.md",
+        "nested/hunt.md",
+    ]
+    assert model.df[DialogueModel.SOURCE_LINE].tolist() == [5, 11]
+
+
 def test_rejects_duplicate_dialogue_uid_across_files():
     with pytest.raises(DialogueFormatError, match="duplicate dialogue UID"):
         DialogueModel.from_directory(
