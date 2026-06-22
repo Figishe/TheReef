@@ -36,6 +36,16 @@ def test_loads_recursive_dialogues_into_legacy_dataframe_contract():
     assert pd.isna(model.df["approved_vo"].iloc[2])
 
 
+def test_retains_markdown_source_provenance():
+    model = DialogueModel.from_directory(
+        FIXTURES / "dialogues" / "quest_a",
+        tts_corrections_path=FIXTURES / "tts_corrections.md",
+    )
+
+    assert model.df[DialogueModel.SOURCE_PATH].iloc[0] == "arrival.md"
+    assert model.df[DialogueModel.SOURCE_LINE].iloc[0] == 5
+
+
 def test_rejects_duplicate_dialogue_uid_across_files():
     with pytest.raises(DialogueFormatError, match="duplicate dialogue UID"):
         DialogueModel.from_directory(

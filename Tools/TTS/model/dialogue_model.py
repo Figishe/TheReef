@@ -13,6 +13,8 @@ from model.dialogue_schema import (
     MOOD,
     NPC,
     SECTION,
+    SOURCE_LINE,
+    SOURCE_PATH,
     VO_NAME,
     VOICE_IDS,
     compose_section_id,
@@ -31,6 +33,8 @@ class DialogueModel:
     VO_NAME = VO_NAME
     APPROVED_VO = APPROVED_VO
     MOOD = MOOD
+    SOURCE_PATH = SOURCE_PATH
+    SOURCE_LINE = SOURCE_LINE
     voice_map = VOICE_IDS
 
     def __init__(self, df: pd.DataFrame):
@@ -60,6 +64,7 @@ class DialogueModel:
         paths = sorted(source_root.rglob("*.md"), key=lambda path: path.relative_to(source_root).as_posix())
         for path in paths:
             parsed = parse_dialogue_file(path)
+            source_path = path.relative_to(source_root).as_posix()
             for dialogue in parsed.dialogues:
                 if dialogue.uid in dialogue_sources:
                     previous = dialogue_sources[dialogue.uid]
@@ -87,12 +92,23 @@ class DialogueModel:
                                 LINE_TTS: apply_tts_corrections(row.line, corrections),
                                 SECTION: section_id,
                                 APPROVED_VO: row.approved_vo if row.approved_vo is not None else pd.NA,
+                                SOURCE_PATH: source_path,
+                                SOURCE_LINE: row.line_number,
                             }
                         )
 
         df = pd.DataFrame.from_records(
             records,
-            columns=[CHARACTER, MOOD, LINE, LINE_TTS, SECTION, APPROVED_VO],
+            columns=[
+                CHARACTER,
+                MOOD,
+                LINE,
+                LINE_TTS,
+                SECTION,
+                APPROVED_VO,
+                SOURCE_PATH,
+                SOURCE_LINE,
+            ],
         )
         if df.empty:
             raise DialogueFormatError(f"{source_root}: no dialogue rows found")
