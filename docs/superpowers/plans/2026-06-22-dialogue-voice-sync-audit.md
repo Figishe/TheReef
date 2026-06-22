@@ -52,7 +52,8 @@ def test_records_source_path_and_markdown_line_number():
 - [ ] **Step 2: Run RED**
 
 ```powershell
-Tools\TTS\.venv\Scripts\python.exe -m pytest Tools\TTS\tests\test_dialogue_model.py::test_records_source_path_and_markdown_line_number -q -p no:cacheprovider
+$env:PYTHONPATH=((Resolve-Path 'Tools\TTS').Path + ';' + (Resolve-Path 'Tools\TTS\.venv\Lib\site-packages').Path)
+Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\TTS\tests\test_dialogue_model.py::test_records_source_path_and_markdown_line_number -q -p no:cacheprovider
 ```
 
 Expected: fail because `DialogueModel.SOURCE_PATH` does not exist.
@@ -93,7 +94,8 @@ Include both fields in the explicit DataFrame column list.
 - [ ] **Step 5: Run GREEN and the model consumers**
 
 ```powershell
-Tools\TTS\.venv\Scripts\python.exe -m pytest Tools\TTS\tests\test_dialogue_model.py Tools\TTS\tests\test_daedalus_generator.py Tools\TTS\tests\test_tts_inference.py -q -p no:cacheprovider
+$env:PYTHONPATH=((Resolve-Path 'Tools\TTS').Path + ';' + (Resolve-Path 'Tools\TTS\.venv\Lib\site-packages').Path)
+Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\TTS\tests\test_dialogue_model.py Tools\TTS\tests\test_daedalus_generator.py Tools\TTS\tests\test_tts_inference.py -q -p no:cacheprovider
 ```
 
 Expected: all selected tests pass with unchanged section and OutputUnit names.
@@ -136,7 +138,8 @@ Add one test per behavior with these exact assertions:
 - [ ] **Step 2: Run RED**
 
 ```powershell
-Tools\TTS\.venv\Scripts\python.exe -m pytest Tools\TTS\tests\test_dialogue_sync.py -q -p no:cacheprovider
+$env:PYTHONPATH=((Resolve-Path 'Tools\TTS').Path + ';' + (Resolve-Path 'Tools\TTS\.venv\Lib\site-packages').Path)
+Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\TTS\tests\test_dialogue_sync.py -q -p no:cacheprovider
 ```
 
 Expected: collection fails because `model.dialogue_sync` does not exist.
@@ -260,7 +263,8 @@ Add cases for `UNAPPROVED_WAV_PRESENT` and `UNEXPECTED_WAV`.
 - [ ] **Step 3: Run RED**
 
 ```powershell
-Tools\TTS\.venv\Scripts\python.exe -m pytest Tools\TTS\tests\test_dialogue_audit.py -q -p no:cacheprovider
+$env:PYTHONPATH=((Resolve-Path 'Tools\TTS').Path + ';' + (Resolve-Path 'Tools\TTS\.venv\Lib\site-packages').Path)
+Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\TTS\tests\test_dialogue_audit.py -q -p no:cacheprovider
 ```
 
 Expected: collection fails because `model.dialogue_audit` does not exist.
@@ -292,7 +296,8 @@ Index only direct `*.wav` children of the speech directory, case-insensitively b
 - [ ] **Step 6: Run GREEN and generator regression tests**
 
 ```powershell
-Tools\TTS\.venv\Scripts\python.exe -m pytest Tools\TTS\tests\test_dialogue_audit.py Tools\TTS\tests\test_daedalus_generator.py -q -p no:cacheprovider
+$env:PYTHONPATH=((Resolve-Path 'Tools\TTS').Path + ';' + (Resolve-Path 'Tools\TTS\.venv\Lib\site-packages').Path)
+Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\TTS\tests\test_dialogue_audit.py Tools\TTS\tests\test_daedalus_generator.py -q -p no:cacheprovider
 ```
 
 Expected: all selected tests pass.
@@ -334,7 +339,8 @@ Add tests proving a missing source, external target collision, duplicate source/
 - [ ] **Step 3: Run RED**
 
 ```powershell
-Tools\TTS\.venv\Scripts\python.exe -m pytest Tools\TTS\tests\test_dialogue_fix.py -q -p no:cacheprovider
+$env:PYTHONPATH=((Resolve-Path 'Tools\TTS').Path + ';' + (Resolve-Path 'Tools\TTS\.venv\Lib\site-packages').Path)
+Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\TTS\tests\test_dialogue_fix.py -q -p no:cacheprovider
 ```
 
 Expected: collection fails because `model.dialogue_fix` does not exist.
@@ -390,7 +396,8 @@ Test `main(args)` directly for:
 - [ ] **Step 2: Run RED**
 
 ```powershell
-Tools\TTS\.venv\Scripts\python.exe -m pytest Tools\TTS\tests\test_dialogue_sync_cli.py -q -p no:cacheprovider
+$env:PYTHONPATH=((Resolve-Path 'Tools\TTS').Path + ';' + (Resolve-Path 'Tools\TTS\.venv\Lib\site-packages').Path)
+Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\TTS\tests\test_dialogue_sync_cli.py -q -p no:cacheprovider
 ```
 
 Expected: collection fails because `model.dialogue_sync_cli` does not exist.
@@ -487,7 +494,8 @@ def test_skill_documents_voice_sync_workflow():
 - [ ] **Step 2: Run RED**
 
 ```powershell
-Tools\TTS\.venv\Scripts\python.exe -m pytest Tools\TTS\tests\test_missions_dialogues_skill.py -q -p no:cacheprovider
+$env:PYTHONPATH=((Resolve-Path 'Tools\TTS').Path + ';' + (Resolve-Path 'Tools\TTS\.venv\Lib\site-packages').Path)
+Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\TTS\tests\test_missions_dialogues_skill.py -q -p no:cacheprovider
 ```
 
 Expected: fail because the current skill does not mention the sync CLI.
@@ -513,8 +521,9 @@ Use `--speech-dir` in the documented command when the Google Drive folder is mou
 - [ ] **Step 4: Run GREEN and validate the skill folder**
 
 ```powershell
-Tools\TTS\.venv\Scripts\python.exe -m pytest Tools\TTS\tests\test_missions_dialogues_skill.py -q -p no:cacheprovider
-Tools\TTS\.venv\Scripts\python.exe C:\Users\efimplotnikov\.codex\skills\.system\skill-creator\scripts\quick_validate.py .agents\skills\missions-and-dialogues
+$env:PYTHONPATH=((Resolve-Path 'Tools\TTS').Path + ';' + (Resolve-Path 'Tools\TTS\.venv\Lib\site-packages').Path)
+Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\TTS\tests\test_missions_dialogues_skill.py -q -p no:cacheprovider
+Tools\DaedalusMock\.venv\Scripts\python.exe C:\Users\efimplotnikov\.codex\skills\.system\skill-creator\scripts\quick_validate.py .agents\skills\missions-and-dialogues
 ```
 
 Expected: the contract test passes and validation reports a valid skill.
@@ -534,7 +543,8 @@ git commit -m "docs: add dialogue voice sync workflow"
 - [ ] **Step 1: Run the complete TTS suite**
 
 ```powershell
-Tools\TTS\.venv\Scripts\python.exe -m pytest Tools\TTS\tests -q -p no:cacheprovider
+$env:PYTHONPATH=((Resolve-Path 'Tools\TTS').Path + ';' + (Resolve-Path 'Tools\TTS\.venv\Lib\site-packages').Path)
+Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\TTS\tests -q -p no:cacheprovider
 ```
 
 Expected: all tests pass without warnings from the new audit modules.
