@@ -46,6 +46,19 @@ def test_retains_markdown_source_provenance():
     assert model.df[DialogueModel.SOURCE_LINE].iloc[0] == 5
 
 
+def test_retains_nested_posix_path_and_each_row_line_number():
+    model = DialogueModel.from_directory(
+        FIXTURES / "dialogues" / "provenance",
+        tts_corrections_path=FIXTURES / "tts_corrections.md",
+    )
+
+    assert model.df[DialogueModel.SOURCE_PATH].tolist() == [
+        "nested/hunt.md",
+        "nested/hunt.md",
+    ]
+    assert model.df[DialogueModel.SOURCE_LINE].tolist() == [5, 11]
+
+
 def test_rejects_duplicate_dialogue_uid_across_files():
     with pytest.raises(DialogueFormatError, match="duplicate dialogue UID"):
         DialogueModel.from_directory(
