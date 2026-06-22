@@ -46,6 +46,19 @@ def test_retains_markdown_source_provenance():
     assert model.df[DialogueModel.SOURCE_LINE].iloc[0] == 5
 
 
+def test_hero_only_subsection_inherits_dialogue_npc():
+    model = DialogueModel.from_directory(
+        FIXTURES / "dialogues" / "hero_subsection",
+        tts_corrections_path=FIXTURES / "tts_corrections.md",
+    )
+    humble = model.df[model.df[DialogueModel.SECTION] == "barn_armor_status_humble"]
+
+    assert humble[DialogueModel.NPC].tolist() == ["RIGGER"]
+    assert humble[DialogueModel.VO_NAME].tolist() == [
+        "DIA_RIGGER_BARN_ARMOR_STATUS_HUMBLE_00_15"
+    ]
+
+
 def test_retains_nested_posix_path_and_each_row_line_number():
     model = DialogueModel.from_directory(
         FIXTURES / "dialogues" / "provenance",

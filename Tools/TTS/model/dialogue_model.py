@@ -56,6 +56,7 @@ class DialogueModel:
         tts_corrections_path: str | Path,
     ) -> "DialogueModel":
         source_root = Path(root)
+        dialogue_column = "_dialogue_uid"
         corrections = load_tts_corrections(tts_corrections_path)
         records: list[dict[str, object]] = []
         dialogue_sources: dict[str, Path] = {}
@@ -90,6 +91,7 @@ class DialogueModel:
                                 MOOD: mood,
                                 LINE: row.line,
                                 LINE_TTS: apply_tts_corrections(row.line, corrections),
+                                dialogue_column: dialogue.uid,
                                 SECTION: section_id,
                                 APPROVED_VO: row.approved_vo if row.approved_vo is not None else pd.NA,
                                 SOURCE_PATH: source_path,
@@ -104,6 +106,7 @@ class DialogueModel:
                 MOOD,
                 LINE,
                 LINE_TTS,
+                dialogue_column,
                 SECTION,
                 APPROVED_VO,
                 SOURCE_PATH,
@@ -113,7 +116,14 @@ class DialogueModel:
         if df.empty:
             raise DialogueFormatError(f"{source_root}: no dialogue rows found")
 
-        df[NPC] = df.groupby(SECTION, sort=False)[CHARACTER].transform(cls._get_section_speaker)
+        section_npc = df.groupby(SECTION, sort=False)[CHARACTER].transform(
+            cls._get_section_speaker
+        )
+        dialogue_npc = df.groupby(dialogue_column, sort=False)[CHARACTER].transform(
+            cls._get_section_speaker
+        )
+        df[NPC] = section_npc.where(section_npc != "HERO", dialogue_npc)
+        df.drop(columns=[dialogue_column], inplace=True)
         df[LINE_ID] = df.groupby([NPC, SECTION], sort=False).cumcount()
         df["voice_id"] = df[CHARACTER].map(VOICE_IDS).fillna(0).astype(int)
         df[VO_NAME] = df.apply(
