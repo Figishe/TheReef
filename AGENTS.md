@@ -64,3 +64,8 @@ Read `README.md` if needed, but mostly you don't, user does it by hand.
 - Avoid touching generated or external-submodule content unless the task clearly
   requires it.
 - Keep documentation updates concise and evidence-based.
+- When an agent creates a Git commit, the commit subject must start with
+  `[codex]` so agent-authored commits are easy to identify.
+- Prefer committing agent-authored work with an explicit agent identity, for
+  example `git -c user.name="Codex AI" -c user.email="codex@local" commit ...`,
+  unless the user asks to use another identity.
