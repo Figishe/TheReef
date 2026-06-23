@@ -55,6 +55,15 @@ def test_converts_table_break_to_runtime_newline():
     assert parsed.dialogues[0].sections[0].rows[0].line == "Ты — это я.\nИли я — это ты."
 
 
+def test_ignores_stage_directions_with_empty_actor_cell():
+    parsed = parse_dialogue_file(FIXTURE.parent.parent / "stage_direction.md")
+
+    assert [row.line for row in parsed.dialogues[0].sections[0].rows] == [
+        "Скажи.",
+        "Скажу.",
+    ]
+
+
 def test_reports_duplicate_h1_with_path_and_line():
     with pytest.raises(DialogueFormatError, match=r"duplicate_h1\.md:3: duplicate dialogue UID"):
         parse_dialogue_file(BAD_FIXTURES / "duplicate_h1.md")

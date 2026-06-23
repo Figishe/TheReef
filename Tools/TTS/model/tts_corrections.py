@@ -8,6 +8,9 @@ class TtsCorrectionsFormatError(ValueError):
     pass
 
 
+_SEPARATOR_RE = re.compile(r"^:?-{3,}:?$")
+
+
 def _error(path: Path, line_number: int, message: str) -> TtsCorrectionsFormatError:
     return TtsCorrectionsFormatError(f"{path.name}:{line_number}: {message}")
 
@@ -28,7 +31,7 @@ def load_tts_corrections(path: str | Path) -> dict[str, str]:
         raise _error(source, header_index + 1, "missing correction table separator")
 
     separator = split_table_row(lines[header_index + 1])
-    if separator != ["---", "---"]:
+    if len(separator) != 2 or not all(_SEPARATOR_RE.fullmatch(cell) for cell in separator):
         raise _error(source, header_index + 2, "invalid correction table separator")
 
     corrections: dict[str, str] = {}
@@ -37,6 +40,8 @@ def load_tts_corrections(path: str | Path) -> dict[str, str]:
         raw = lines[index]
         if not raw.strip():
             continue
+        if not raw.strip().startswith("|"):
+            break
         cells = split_table_row(raw)
         if len(cells) != 2:
             raise _error(source, index + 1, "correction row must have two cells")

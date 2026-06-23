@@ -27,3 +27,7 @@ def test_applies_longest_phrase_first_and_ignores_case():
 def test_rejects_duplicate_source_case_insensitively():
     with pytest.raises(TtsCorrectionsFormatError, match="duplicate correction source"):
         load_tts_corrections(FIXTURES / "tts_corrections_duplicate.md")
+
+
+def test_accepts_standard_markdown_separator_and_comments_around_table():
+    assert load_tts_corrections(FIXTURES / "tts_corrections_comments.md") == {"лагеря": "лАгеря"}

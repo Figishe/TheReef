@@ -7,6 +7,7 @@ from model.dialogue_schema import parse_actor_token, validate_uid
 
 TABLE_HEADER = ["Кто", "Реплика", "VO"]
 _SEPARATOR_RE = re.compile(r"^:?-{3,}:?$")
+_EMPHASIZED_LINE_RE = re.compile(r"^(?:\*|_).+(?:\*|_)$")
 
 
 class DialogueFormatError(ValueError):
@@ -69,6 +70,10 @@ def split_table_row(raw: str) -> list[str]:
         current.append("\\")
     cells.append("".join(current).strip())
     return cells
+
+
+def _is_stage_direction_row(actor: str, line: str, approved: str) -> bool:
+    return not actor and not approved and bool(_EMPHASIZED_LINE_RE.fullmatch(line.strip()))
 
 
 def parse_dialogue_file(path: str | Path) -> ParsedDialogueFile:
@@ -158,6 +163,9 @@ def parse_dialogue_file(path: str | Path) -> ParsedDialogueFile:
                     raise _error(source, row_line_number, "dialogue row must have three cells")
                 actor, line, approved = cells
                 if not actor and not line and not approved:
+                    index += 1
+                    continue
+                if _is_stage_direction_row(actor, line, approved):
                     index += 1
                     continue
                 if not actor or not line:
