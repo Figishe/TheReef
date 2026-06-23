@@ -149,7 +149,7 @@ func void Rtn_detour_ship_observe_102 ()
 
 func void Rtn_detour_return_for_baron_102 ()
 {
-	TA_Stand			(00,00,	23,00, "SLOPE_APPROACH_RIGGER");
+	TA_Stand			(00,00,	23,00, "SLOPE_APPROACH_RIGGER");  // TODO: valid return WP
 	TA_Stand			(23,00,	24,00, "SLOPE_APPROACH_RIGGER");
 };
 
