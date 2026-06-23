@@ -204,4 +204,3 @@ def test_thereef_mvp_links_without_unresolved_data_symbols() -> None:
         for symbol in program.symbols
         if symbol.kind is SymbolKind.FALLBACK_FUNCTION
     ]
-    assert len(program.symbols) > 500

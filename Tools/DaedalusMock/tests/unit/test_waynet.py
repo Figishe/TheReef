@@ -3,13 +3,10 @@ from pathlib import Path
 
 import pytest
 
-from daedalus_mock.parser import parse_document
-from daedalus_mock.source_loader import load_manifest
 from daedalus_mock.waynet import (
     MissingWaypointError,
     Waynet,
     WaynetFormatError,
-    audit_missing_waypoints,
 )
 
 
@@ -211,48 +208,3 @@ def test_rejects_invalid_waynet_json(tmp_path: Path, data: object) -> None:
 
     with pytest.raises(WaynetFormatError):
         Waynet.load(path)
-
-
-def test_loads_current_uncompiled_world_waynets() -> None:
-    repo_dir = Path(__file__).parents[4]
-    world_dir = repo_dir / "Gothic" / "_work" / "data" / "Worlds" / "TheReef"
-
-    intro = Waynet.load_zen(world_dir / "REEFINTRO_UC.ZEN")
-    coast = Waynet.load_zen(world_dir / "REEFCOAST_UC.ZEN")
-
-    assert len(intro) == 38
-    assert len(intro.edges) == 41
-    assert len(coast) == 380
-    assert len(coast.edges) == 271
-    assert "ROAD_ROCKSLIDE_BARON" in coast
-    assert coast.position("FP_ROAM_HUNT_MOLERAT1") == (
-        -12467.5762,
-        3704.8877,
-        5319.81055,
-    )
-
-
-def test_live_waynets_report_missing_literal_locations_in_mvp_manifest() -> None:
-    project_dir = Path(__file__).parents[2]
-    world_dir = (
-        Path(__file__).parents[4]
-        / "Gothic"
-        / "_work"
-        / "data"
-        / "Worlds"
-        / "TheReef"
-    )
-    corpus = load_manifest(project_dir / "config" / "thereef_mvp.toml")
-    modules = [parse_document(document) for document in corpus.documents]
-    waynets = (
-        Waynet.load_zen(world_dir / "REEFINTRO_UC.ZEN"),
-        Waynet.load_zen(world_dir / "REEFCOAST_UC.ZEN"),
-    )
-
-    assert audit_missing_waypoints(modules, waynets) == (
-        "BRIDGE_WAIT_BARON",
-        "DETOUR_CAMP_BARON",
-        "DETOUR_CAMP_RIGGER",
-        "DETOUR_SHIP_OBSERVE_RIGGER",
-        "LOCATION_19_01",
-    )

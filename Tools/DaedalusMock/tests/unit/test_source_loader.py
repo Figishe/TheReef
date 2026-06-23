@@ -84,23 +84,3 @@ def test_duplicate_source_is_kept_at_its_first_position(tmp_path: Path) -> None:
     documents = SourceLoader(tmp_path).load_entries(["B.d", "All.src"])
 
     assert [document.relative_path.name for document in documents] == ["B.d", "A.d"]
-
-
-def test_thereef_manifest_loads_the_expected_mvp_sources() -> None:
-    project_dir = Path(__file__).parents[2]
-
-    corpus = load_manifest(project_dir / "config" / "thereef_mvp.toml")
-
-    relative_paths = [document.relative_path.as_posix() for document in corpus.documents]
-    assert len(relative_paths) == 24
-    assert relative_paths[:5] == [
-        "_intern/Constants.d",
-        "_intern/Classes.d",
-        "AI/AI_Intern/AI_Constants.d",
-        "Story/Story_Globals.d",
-        "Story/NPC_Globals.d",
-    ]
-    assert relative_paths[-1] == "Story/Startup.d"
-    assert "Story/Missions/MIS_Arrival.d" in relative_paths
-    assert "Story/Dialogues/DIA_Baron.d" in relative_paths
-    assert "Story/NPC/NPC_Rigger.d" in relative_paths

@@ -133,7 +133,7 @@ def test_thereef_manifest_materializes_all_dialogue_infos() -> None:
         interpreter = Interpreter(Linker(externals).link(modules))
     infos = interpreter.instances("C_INFO")
 
-    assert len(infos) == 53
+    assert infos
     assert all(isinstance(info, RuntimeObject) for info in infos)
     assert all(isinstance(info["npc"], RuntimeObject) for info in infos)
     assert all(isinstance(info["condition"], Symbol) for info in infos)

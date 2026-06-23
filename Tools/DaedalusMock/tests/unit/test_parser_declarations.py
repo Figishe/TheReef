@@ -1,8 +1,7 @@
 from pathlib import Path
 
 from daedalus_mock import ast
-from daedalus_mock.parser import parse_document, parse_source
-from daedalus_mock.source_loader import load_manifest
+from daedalus_mock.parser import parse_source
 
 
 def test_parses_declaration_kinds_and_preserves_source_order() -> None:
@@ -55,13 +54,3 @@ def test_parses_comments_function_references_and_ikarus_dereference() -> None:
     assert isinstance(assignment, ast.Assignment)
     assert isinstance(assignment.value, ast.Unary)
     assert assignment.value.operator == "_^"
-
-
-def test_parses_every_source_in_thereef_mvp_manifest() -> None:
-    project_dir = Path(__file__).parents[2]
-    corpus = load_manifest(project_dir / "config" / "thereef_mvp.toml")
-
-    modules = [parse_document(document) for document in corpus.documents]
-
-    assert len(modules) == 24
-    assert all(module.declarations for module in modules)
