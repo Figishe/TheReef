@@ -88,6 +88,7 @@ func void STARTUP_REEFCOAST ()
 	
 	Wld_InsertNpc(NPC_Baron,"ARRIVAL_BARON");
 	Wld_InsertNpc(NPC_Rigger,"ARRIVAL_RIGGER");
+	Wld_InsertNpc(NPC_Hermit,"HERMIT_BENCH");
 
 	Wld_InsertNpc(Firewaran, "ARRIVAL_BEACH_05");
 	Wld_InsertNpc(Firewaran, "ARRIVAL_BEACH_05");

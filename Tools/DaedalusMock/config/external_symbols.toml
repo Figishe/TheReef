@@ -111,6 +111,10 @@ name = "ItFoShadowbeastMeatRaw"
 type = "C_ITEM"
 
 [[data]]
+name = "ItPl_HeadacheHerb"
+type = "C_ITEM"
+
+[[data]]
 name = "ItFoSoup"
 type = "C_ITEM"
 

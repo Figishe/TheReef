@@ -175,3 +175,32 @@ func void UsePirateDiary()
 				
 				Doc_Show		( nDocID );
 };
+
+// ************************************************************
+//                      Headache herbs
+// ************************************************************
+
+instance ItPl_HeadacheHerb(C_Item)
+{
+	name 				= 	"Целебные травы";
+
+	mainflag 			= 	ITEM_KAT_FOOD;
+	flags 				= 	ITEM_MULTI;
+
+	value 				= 	Value_Seraphis;
+
+	visual 				= 	"ItFo_Plants_Seraphis_01.3ds";
+	material 			= 	MAT_WOOD;
+	on_state[0]			= 	UseHeadacheHerb;
+	scemeName			= 	"FOOD";
+
+	description			= 	name;
+	TEXT[1]				= 	NAME_Bonus_HP;				COUNT[1]	= HP_Seraphis;
+	TEXT[5]				= 	NAME_Value;					COUNT[5]	= Value_Seraphis;
+};
+
+func void UseHeadacheHerb()
+{
+	Npc_ChangeAttribute(self, ATR_HITPOINTS, HP_Seraphis);
+	PrintDebugNpc(PD_ITEM_MOBSI, "Ich esse Seraphis");
+};
