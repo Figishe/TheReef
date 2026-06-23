@@ -14,6 +14,7 @@ var int MIS_DestroyedBridge_status;
 var int MIS_Hunt_status;
 var int MIS_Detour_status;
 var int MIS_Headache_status;
+var int MIS_WindCatcher_status;
 
 var int Dist_ReactBridgeDestroyed;
 var int Dist_ReactRoadRockslide;

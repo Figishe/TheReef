@@ -497,14 +497,14 @@ func void DIA_Baron_CampReached_Info()
 	AI_TurnToNpc(other, self);
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_00_10"); //Думаю, всем и так ясно, что в такую погоду мы туда не полезем. Это верная смерть.
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_01_10"); //Это не значит, что можно расслабиться! Даже если дождь будет идти сутки - мы переждем его.
-	AI_TurnToNpc(Baron, Rigger);
+	AI_TurnToNpc(self, Rigger);
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_02_10"); //Канат, осмотри скалу у рифа. Только без глупостей.
 
 	TRIA_Next(Rigger);
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_03_05"); //Посмотрю, где можно прокинуть веревки. Камни уже мокрые, но хоть пойму, за что там цепляться.
 
 	TRIA_Next(Baron);
-	AI_TurnToNpc(Baron, hero);
+	AI_TurnToNpc(self, hero);
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_04_10"); //Боцман, к тебе другая просьба. У меня голова раскалывается от этой погоды. Найдешь целебные травы - принесешь мне.
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_05_10"); //Есть вопросы?
 
@@ -582,8 +582,7 @@ func void DIA_Baron_CampReached_Reef()
 	AI_Output(other, self, "DIA_BARON_CAMP_REACHED_REEF_00_15"); //Как корабль оказался на скале?
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_REEF_01_10"); //Видимо, волна была огромная и его туда забросило.
 
-	AI_TurnToNpc(Rigger, hero);
-	AI_TurnToNpc(hero, Rigger);
+	AI_TurnToNpc(Rigger, Baron);
 	AI_TurnToNpc(Baron, Rigger);
 	TRIA_Next(Rigger);
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_REEF_02_05"); //Слабо в это верится. Я много штормов повидал. 
@@ -591,6 +590,7 @@ func void DIA_Baron_CampReached_Reef()
 
 	TRIA_Next(Baron);
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_REEF_04_10"); //Я знаю не больше вашего! Меня тут не было.
+	AI_TurnToNpc(Baron, hero);
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_REEF_05_10"); //И это - не главное. Главное - добраться до груза.
 
 	DIA_Baron_CampReached_AfterUncomfortableQuestion();

@@ -5,6 +5,23 @@
 //  The NPC sits on a nearby bench and occasionally mutters SVM lines.
 //////////////////////////////////////////////////////////////////////////
 
+var int WindCatcherHeardMutter;
+
+func void WindCatcher_OnMutterHeard(var C_NPC speaker)
+{
+	if (WindCatcherHeardMutter)
+	{
+		return;
+	};
+
+	if (Npc_GetDistToNpc(speaker, hero) > Dist_WaypointMid)
+	{
+		return;
+	};
+
+	WindCatcherHeardMutter = TRUE;
+};
+
 func void ZS_SitAndMutter()
 {
     PrintDebugNpc(PD_TA_FRAME, "ZS_SitAndMutter");
@@ -46,22 +63,20 @@ func int ZS_SitAndMutter_Loop()
 
         if (mutter < 10)
         {
-            B_Say(self, NULL, "$HERMITMUTTER01");
+            B_Say(self, NULL, "$HermitMutterWings01");
+            WindCatcher_OnMutterHeard(self);
             Npc_SetStateTime(self, 0);
         }
         else if (mutter < 20)
         {
-            B_Say(self, NULL, "$HERMITMUTTER02");
+            B_Say(self, NULL, "$HermitMutterWings02");
+            WindCatcher_OnMutterHeard(self);
             Npc_SetStateTime(self, 0);
         }
         else if (mutter < 30)
         {
-            B_Say(self, NULL, "$HERMITMUTTER03");
-            Npc_SetStateTime(self, 0);
-        }
-        else if (mutter < 40)
-        {
-            B_Say(self, NULL, "$HERMITMUTTER04");
+            B_Say(self, NULL, "$HermitMutterWings03");
+            WindCatcher_OnMutterHeard(self);
             Npc_SetStateTime(self, 0);
         };
     };
