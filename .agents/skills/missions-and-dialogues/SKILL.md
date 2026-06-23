@@ -30,8 +30,8 @@ Follow step-by-step:
 
 - keep the three-column Markdown table and existing ordinal OutputUnit naming scheme; do not add per-line IDs
 - clear `VO` when the displayed text, speaker, mood, or effective TTS text changes
-- before committing the Obsidian edit, run `Tools\TTS\.venv\Scripts\python.exe Tools\TTS\dialogue_sync.py audit`; use `--base <ref>` if the pre-edit version is not `HEAD`. The wrapper invokes `dialogue_sync_cli audit` internally
-- review the rename map for unchanged rows shifted by insertion or reordering, then dry-run `Tools\TTS\.venv\Scripts\python.exe Tools\TTS\dialogue_sync.py fix` and use the same command with `--apply` only after the mapping is correct; the wrapper invokes `dialogue_sync_cli fix` internally
+- before committing the Obsidian edit, run `Tools\TTS\.venv\Scripts\python.exe Tools\TTS\dialogue_sync.py audit --speech-dir "C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\data\SOUND\SPEECH_THEREEF"`; use `--base <ref>` if the pre-edit version is not `HEAD`. The wrapper invokes `dialogue_sync_cli audit` internally
+- review the rename map for unchanged rows shifted by insertion or reordering, then dry-run `Tools\TTS\.venv\Scripts\python.exe Tools\TTS\dialogue_sync.py fix --speech-dir "C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\data\SOUND\SPEECH_THEREEF"` and use the same command with `--apply` only after the mapping is correct; the wrapper invokes `dialogue_sync_cli fix` internally
 - treat ambiguous duplicate/reorder findings as manual work; do not guess mappings. Do not delete WAV files
 - use `--speech-dir` when the Google Drive speech folder is mounted at a non-default location
 - update the Daedalus script, rerun the audit, and generate TTS only for rows whose `VO` is empty
