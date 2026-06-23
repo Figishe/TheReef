@@ -13,6 +13,7 @@ Follow step-by-step:
 # If prompted to write or revise dialogue source:
 - read the relevant quest note, matching `MIS_*.d`, and the full existing dialogue tree before writing
 - point out story/script/source mismatches instead of silently choosing one version
+- before writing any agent-authored dialogue text into files, present the complete proposed dialogue as plain, unformatted text, not a code block: start with `Вот полный вывод предлагаемого диалога:`, use book-style alternating lines with `—` for two speakers, use play-script format with speaker names for three or more speakers, end with `Нужен аппрув или фидбэк / правки.`, and wait for explicit approval or requested edits
 - normally add dialogue to the Markdown file matching the mission script grouping; for example, dialogue owned by `MIS_Hunt.d` belongs in `Missions/MIS_Hunt.md`
 - a file may contain any number of dialogue blocks; `# dialogue_uid` starts a dialogue and `## section_uid` starts an ordered section
 - place the main dialogue table directly below `# dialogue_uid`; it generates the bare `dialogue_uid`
@@ -62,7 +63,7 @@ Follow step-by-step:
 - missions often depend on level scripting: named Waypoints or Trigger zones may be required, feel free to introduce them and ask user to add them into ZEN world later
 - Waypoints and Trigger function names are in UPPER_SNAKE_CASE
 - When adding scripts, ensure they are reachable through `Reef.src`
-- Integration tests should be added to `Tools/DaedalusMock/tests/integration`; update tests with updating game code
+- Add or update persistent `Tools/DaedalusMock/tests/integration` coverage only for meaningful behavior, flow, or regression risk. If a temporary red-green test is useful while implementing, keep it as working scaffolding only and remove it before the final implementation when it merely checks that a symbol, item, or `.d` file exists at a path.
 - Mission and dialogue script changes require a green `test-thereef-story` integration test build. Run this exact command from the repository root:
   ```powershell
   Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\DaedalusMock\tests\integration -q
