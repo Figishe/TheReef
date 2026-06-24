@@ -2,16 +2,16 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Link Gothic Data (PS)",
-      "type": "process",
-      "command": "powershell.exe",
-      "args": [
+    "label": "Link Gothic Data (PS)",
+    "type": "process",
+    "command": "powershell.exe",
+    "args": [
         "-NoProfile",
         "-ExecutionPolicy", "Bypass",
         "-Command",
-        "$gothic = \"C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gothic\\_work\\data\"; $proj = \"${workspaceFolder}\\Gothic\\_work\\data\"; Write-Host \"Linking scripts...\"; New-Item -ItemType Junction -Path \"$gothic\\Scripts\" -Target \"$proj\\Scripts\" -Force; Write-Host \"Linking meshes...\"; New-Item -ItemType Junction -Path \"$gothic\\Meshes\\TheReef\" -Target \"$proj\\Meshes\\TheReef\" -Force; Write-Host \"Linking textures...\"; New-Item -ItemType Junction -Path \"$gothic\\Textures\\TheReef\" -Target \"$proj\\Textures\\TheReef\" -Force;Write-Host \"Linking worlds...\"; New-Item -ItemType Junction -Path \"$gothic\\Worlds\\TheReef\" -Target \"$proj\\Worlds\\TheReef\" -Force; Write-Host \"Linking anims...\"; New-Item -ItemType Junction -Path \"$gothic\\Anims\\TheReef\" -Target \"$proj\\Anims\\TheReef\" -Force; Write-Host \"Done.\""
-      ],
-      "problemMatcher": []
+        "$gothic = 'C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gothic\\_work\\data'; $proj = '${workspaceFolder}\\Gothic\\_work\\data'; $speechSrc = 'G:\\My Drive\\Gothic\\TheReef\\SPEECH_THEREEF'; Write-Host 'Linking scripts...'; New-Item -ItemType Junction -Path \"$gothic\\Scripts\" -Target \"$proj\\Scripts\" -Force; Write-Host 'Linking meshes...'; New-Item -ItemType Junction -Path \"$gothic\\Meshes\\TheReef\" -Target \"$proj\\Meshes\\TheReef\" -Force; Write-Host 'Linking textures...'; New-Item -ItemType Junction -Path \"$gothic\\Textures\\TheReef\" -Target \"$proj\\Textures\\TheReef\" -Force; Write-Host 'Linking worlds...'; New-Item -ItemType Junction -Path \"$gothic\\Worlds\\TheReef\" -Target \"$proj\\Worlds\\TheReef\" -Force; Write-Host 'Linking anims...'; New-Item -ItemType Junction -Path \"$gothic\\Anims\\TheReef\" -Target \"$proj\\Anims\\TheReef\" -Force; Write-Host 'Linking speech symlink...'; New-Item -ItemType Directory -Path \"$gothic\\Sound\" -Force | Out-Null; $speechLink = \"$gothic\\Sound\\SPEECH_THEREEF\"; if (Test-Path $speechLink) { $item = Get-Item $speechLink -Force; if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { Remove-Item $speechLink -Force } else { throw \"Path already exists and is not a link: $speechLink\" } }; cmd.exe /c \"mklink /D `\"$speechLink`\" `\"$speechSrc`\"\"; if ($LASTEXITCODE -ne 0) { throw \"mklink failed with exit code $LASTEXITCODE\" }; Write-Host 'Done.'"
+    ],
+    "problemMatcher": []
     },
     {
       "label": "copy-ini",
