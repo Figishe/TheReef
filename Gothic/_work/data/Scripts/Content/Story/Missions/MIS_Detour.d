@@ -1,7 +1,7 @@
 var int DetourRiggerDown;
 var int DetourHeroDown;
 var int DetourCampSearchStarted;
-var int DetourCampObserved;
+var int DetourCampFound;
 var int DetourCampPrepared;
 var int DetourCampBenchChoiceActive;
 
@@ -304,7 +304,6 @@ func void PrepareDetourCamp()
 
 	DetourCampPrepared = TRUE;
 
-	StartWorldTimeTransition(16, 30, 16, 42);
 	Npc_ExchangeRoutine(Baron, "camp_reached_arrival");
 	Npc_ExchangeRoutine(Rigger, "camp_reached_arrival");
 };
@@ -318,16 +317,17 @@ func void FinishDetour()
 	Npc_ExchangeRoutine(Rigger, "reef_level0");
 };
 
-func void TRIGGER_DETOUR_CAMP_OBSERVE()
+func void TRIGGER_CAMP_FOUND()
 {
-	if ((!DetourCampSearchStarted) || (DetourCampObserved) || (DetourCampPrepared))
+	if ((!DetourCampSearchStarted) || (DetourCampFound) || (DetourCampPrepared))
 	{
 		return;
 	};
 
-	DetourCampObserved = TRUE;
+	LogOnscreen("TRIGGER_CAMP_FOUND");
+	DetourCampFound = TRUE;
 
-	AI_Output(hero, NULL, "DIA_HERO_DETOUR_CAMP_OBSERVE_00_15"); //Под навесом можно разбить лагерь. Канат увидит его с тропы. Можно подождать их на скамейке.
+	AI_Output(hero, NULL, "DIA_HERO_CAMP_BENCH_WAIT_00_15"); //Неплохое место для лагеря. Может, посидеть, подождать тут остальных?
 };
 
 func void TRIGGER_DETOUR_RAIN()
@@ -337,13 +337,20 @@ func void TRIGGER_DETOUR_RAIN()
 		return;
 	};
 
+	LogOnscreen("TRIGGER_DETOUR_RAIN");
 	PrepareDetourCamp();
-	AI_Output(hero, NULL, "DIA_HERO_DETOUR_RAIN_00_15"); //Погода портится. Надеюсь, остальные уже добрались.
+	StartWorldTimeTransition(16, 30, 16, 42);
+	FF_ApplyOnceExtGT(TRIGGER_DETOUR_RAIN_HERO_COMMENT, 12000, 1);
+};
+
+func void TRIGGER_DETOUR_RAIN_HERO_COMMENT()
+{
+	AI_Output(hero, NULL, "DIA_HERO_STARTS_RAINING_00_15"); // Погода портится. Надеюсь, остальные уже добрались до лагеря.
 };
 
 func int DETOUR_WAIT_S1()
 {
-	if ((!DetourCampSearchStarted) || (!DetourCampObserved) || (DetourCampPrepared))
+	if ((!DetourCampSearchStarted) || (!DetourCampFound) || (DetourCampPrepared))
 	{
 		return FALSE;
 	};
@@ -360,6 +367,16 @@ func int DETOUR_WAIT_S1()
 	return TRUE;
 };
 
+instance DIA_Detour_WaitForOthers (C_INFO)
+{
+	npc			= PC_Hero;
+	nr			= 1;
+	condition	= DIA_Detour_WaitForOthers_Condition;
+	information	= DIA_Detour_WaitForOthers_Info;
+	permanent	= FALSE;
+	description	= "Дождаться остальных";
+};
+
 func int DIA_Detour_WaitForOthers_Condition()
 {
 	return DetourCampBenchChoiceActive;
@@ -369,18 +386,30 @@ func void DIA_Detour_WaitForOthers_Info()
 {
 	DetourCampBenchChoiceActive = FALSE;
 	AI_StopProcessInfos(self);
+	SetWorldTimeFrozen(16, 42);
 	PrepareDetourCamp();
 };
 
-instance DIA_Detour_WaitForOthers (C_INFO)
+instance DIA_Detour_ContinueExploring (C_INFO)
 {
 	npc			= PC_Hero;
-	nr			= 1;
-	condition	= DIA_Detour_WaitForOthers_Condition;
-	information	= DIA_Detour_WaitForOthers_Info;
-	permanent	= FALSE;
-	description	= "Сесть и дождаться остальных";
+	nr			= 2;
+	condition	= DIA_Detour_ContinueExploring_Condition;
+	information	= DIA_Detour_ContinueExploring_Info;
+	permanent	= TRUE;
+	description	= "Встать";
 };
+
+func int DIA_Detour_ContinueExploring_Condition()
+{
+	return DetourCampBenchChoiceActive;
+};
+
+func void DIA_Detour_ContinueExploring_Info()
+{
+	AI_StopProcessInfos(self);
+};
+
 
 
 var int CampReachedStayHereAsked;
@@ -647,7 +676,7 @@ func void MIS_Debug_Clear_Detour()
     DetourRiggerDown = FALSE;
     DetourHeroDown = FALSE;
     DetourCampSearchStarted = FALSE;
-    DetourCampObserved = FALSE;
+    DetourCampFound = FALSE;
     DetourCampPrepared = FALSE;
     DetourCampBenchChoiceActive = FALSE;
 
@@ -678,7 +707,7 @@ func void MIS_Debug_Finish_WreckReached()
     DetourRiggerDown = TRUE;
     DetourHeroDown = TRUE;
     DetourCampSearchStarted = TRUE;
-    DetourCampObserved = FALSE;
+    DetourCampFound = FALSE;
     DetourCampPrepared = FALSE;
     DetourCampBenchChoiceActive = FALSE;
 
@@ -690,7 +719,7 @@ func void MIS_Debug_Finish_Detour()
     MIS_Debug_Finish_WreckReached();
     MIS_Debug_SetKnowsInfo(DIA_Baron_CampReached, TRUE);
 
-    DetourCampObserved = TRUE;
+    DetourCampFound = TRUE;
     DetourCampPrepared = TRUE;
 
     MIS_Detour_status = MIS_COMPLETED;
@@ -703,7 +732,7 @@ func void MIS_Debug_Finish_Detour()
 func void MIS_Debug_Enter_CampReached()
 {
 	MIS_Debug_PrepareActors();
-	DetourCampObserved = TRUE;
+	DetourCampFound = TRUE;
 	DetourCampPrepared = TRUE;
 	SetWorldTimeFrozen(16, 42);
 	Npc_ExchangeRoutine(Baron, "camp_reached_arrival");
@@ -718,6 +747,7 @@ func void MIS_Debug_Enter_RoadRockslide()
     MIS_Debug_PrepareActors();
     Npc_ExchangeRoutine(Baron, "road_rockslide");
     Npc_ExchangeRoutine(Rigger, "road_rockslide");
+	SetWorldTimeFrozen(16, 30);
     AI_Teleport(hero, "ROAD_ROCKSLIDE_BARON");
     AI_Teleport(Baron, "ROAD_ROCKSLIDE_BARON");
     AI_Teleport(Rigger, "ROAD_ROCKSLIDE_RIGGER");
@@ -728,6 +758,7 @@ func void MIS_Debug_Enter_Slope()
     MIS_Debug_PrepareActors();
     Npc_ExchangeRoutine(Baron, "road_rockslide_headache");
     Npc_ExchangeRoutine(Rigger, "slope_approach");
+	SetWorldTimeFrozen(16, 30);
     AI_Teleport(hero, "SLOPE_APPROACH_RIGGER");
     AI_Teleport(Baron, "ROAD_ROCKSLIDE_BARON");
     AI_Teleport(Rigger, "SLOPE_APPROACH_RIGGER");
@@ -738,6 +769,7 @@ func void MIS_Debug_Enter_SlopeDone()
     MIS_Debug_PrepareActors();
     Npc_ExchangeRoutine(Baron, "road_rockslide_headache");
     Npc_ExchangeRoutine(Rigger, "slope_below");
+	SetWorldTimeFrozen(16, 30);
     AI_Teleport(hero, "SLOPE_RIGGER_BELOW");
     AI_Teleport(Baron, "ROAD_ROCKSLIDE_BARON");
     AI_Teleport(Rigger, "SLOPE_RIGGER_BELOW");
@@ -751,6 +783,7 @@ func void MIS_Debug_Enter_Wreck()
     DetourHeroDown = TRUE;
     Npc_ExchangeRoutine(Baron, "road_rockslide_headache");
     Npc_ExchangeRoutine(Rigger, "detour_ship_observe");
+	SetWorldTimeFrozen(16, 30);
     AI_Teleport(hero, "DETOUR_SHIP_OBSERVE_RIGGER");
     AI_Teleport(Baron, "ROAD_ROCKSLIDE_BARON");
     AI_Teleport(Rigger, "DETOUR_SHIP_OBSERVE_RIGGER");
