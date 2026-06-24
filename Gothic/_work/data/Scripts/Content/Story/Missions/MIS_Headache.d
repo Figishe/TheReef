@@ -80,18 +80,18 @@ FUNC VOID DIA_Hermit_HerbsStolen_Info()
 };
 
 
-INSTANCE DIA_Baron_HerbsStillNeeded (C_INFO)
+INSTANCE DIA_Baron_HeadacheStatus (C_INFO)
 {
 	npc			= NPC_Baron;
 	nr			= 99;
-	condition	= DIA_Baron_HerbsStillNeeded_Condition;
-	information	= DIA_Baron_HerbsStillNeeded_Info;
+	condition	= DIA_Baron_HeadacheStatus_Condition;
+	information	= DIA_Baron_HeadacheStatus_Info;
 	permanent	= 1;
 	important	= 0;
-	description = "Как дела?";
+	description = "Каков план?";
 };
 
-FUNC INT DIA_Baron_HerbsStillNeeded_Condition()
+FUNC INT DIA_Baron_HeadacheStatus_Condition()
 {
 	if (MIS_Headache_status != MIS_ACTIVE)
 	{
@@ -101,9 +101,10 @@ FUNC INT DIA_Baron_HerbsStillNeeded_Condition()
 	return (Npc_HasItems(hero, ItPl_HeadacheHerb) == 0);
 };
 
-FUNC VOID DIA_Baron_HerbsStillNeeded_Info()
+FUNC VOID DIA_Baron_HeadacheStatus_Info()
 {
 	// TODO: auto-react to any other dialogue instead; see vanilla guild greetings as a reference
+	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
 	AI_Output(self, other, "DIA_BARON_HERBS_STILL_NEEDED_00_10"); //Черт... Дай мне посидеть спокойно.
 	AI_StopProcessInfos(self);
 };
