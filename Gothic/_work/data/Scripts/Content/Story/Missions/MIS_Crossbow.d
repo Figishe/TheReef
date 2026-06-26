@@ -60,6 +60,7 @@ func void TRIGGER_HARPIE_ATTACK()
     {
         Wld_InsertItem(ItRw_Crossbow_Baron, "NEST_CROSSBOW");
         Npc_RemoveInvItem(Baron, ItRw_Crossbow_Baron);
+        MIS_Crossbow_status = MIS_ACTIVE;
     };
 
     Npc_ExchangeRoutine(Rigger, "camp_harpie_attack");
@@ -83,6 +84,8 @@ func void DIA_Rigger_AscentToMiddle_Info()
     TRIA_Next(Rigger);
     AI_TurnToNpc(self, hero);
     AI_Output(self, other, "DIA_RIGGER_ASCENT_TO_MIDDLE_05_05"); //Боцман, пойдем вместе, там помощь нужна.
+    Wld_SendTrigger("LADDER_L0_L1_MOVER");
+    Npc_ExchangeRoutine(Rigger, "reef_level1_show_foliant");
 
     TRIA_Finish();
     AI_StopProcessInfos(self);

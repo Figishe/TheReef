@@ -118,6 +118,7 @@ INSTANCE DIA_Baron_HerbsDelivered (C_INFO)
 	information	= DIA_Baron_HerbsDelivered_Info;
 	permanent	= false;
 	important	= false;
+	description = "Я принес тебе целебных трав.";
 };
 
 FUNC INT DIA_Baron_HerbsDelivered_Condition()

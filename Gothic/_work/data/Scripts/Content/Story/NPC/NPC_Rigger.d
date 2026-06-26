@@ -173,6 +173,12 @@ func void Rtn_camp_harpie_attack_102 ()
 	TA_Stand			(23,00,	24,00,"CAMP_REACHED_RIGGER");
 };
 
+func void Rtn_reef_level1_show_foliant_102 ()
+{
+	TA_GuidePC			(00,00,	23,00,"REEF_LEVEL1_RIGGER");
+	TA_GuidePC			(23,00,	24,00,"REEF_LEVEL1_RIGGER");
+};
+
 func void Rtn_reef_level1_102 ()
 {
 	TA_Stand			(00,00,	23,00,"REEF_LEVEL1_RIGGER");
