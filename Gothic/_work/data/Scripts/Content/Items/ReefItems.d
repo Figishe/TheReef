@@ -204,3 +204,27 @@ func void UseHeadacheHerb()
 	Npc_ChangeAttribute(self, ATR_HITPOINTS, HP_Seraphis);
 	PrintDebugNpc(PD_ITEM_MOBSI, "Ich esse Seraphis");
 };
+
+
+instance ItRw_Crossbow_Baron(C_Item)
+{
+	name 				=	"Aрбалет Барона";
+
+	mainflag 			=	ITEM_KAT_FF;
+	flags 				=	ITEM_CROSSBOW;
+	material 			=	MAT_WOOD;
+
+	value 				=	2500;
+
+	damageTotal			= 	100;
+	damagetype			=	DAM_POINT;
+	munition			=	ItAmBolt;
+	cond_atr[2]   		= 	ATR_DEXTERITY;
+	cond_value[2]  		= 	55;
+	visual 				=	"ItRwCrossbow4.mms";
+
+	description			= name;
+	TEXT[2]				= NAME_Damage;					COUNT[2]	= damageTotal;
+	TEXT[3] 			= NAME_Dex_needed;				COUNT[3]	= cond_value[2];
+	TEXT[5]				= NAME_Value;					COUNT[5]	= value;
+};

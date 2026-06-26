@@ -39,7 +39,7 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	//-------- inventory --------
 	CreateInvItems(self,	ItAmBolt,	3000);
 	EquipItem     (self, Streitschlichter);
-	EquipItem     (self, ItRw_Crossbow_04);
+	EquipItem     (self, ItRw_Crossbow_Baron);
 	CreateInvItem (self, ItFoSoup);
 	
 	//-------- ai --------
