@@ -68,28 +68,8 @@ func void INIT_REEFINTRO ()
 };
 
 
-func void STARTUP_REEFCOAST ()	
+func void SPAWN_CHAPTER1()
 {
-	ArrivedToReefCoast = TRUE;
-
-	Dist_ReactBridgeDestroyed = 350;
-	Dist_ReactRoadRockslide = 500;
-	Dist_ReactGoSeekPlanksOnCape = 1200;
-	Dist_ReactGoSeekPlanksInBarn = 1200;
-	Dist_ReactGoSeekPlanksInForest = 1200;
-	Dist_ReactGoSeekPlanksInArrivalBay = 700;
-	Dist_ReactGoSeekPlanksFarAway = 22000;
-	Dist_RiggerFarEnoughFromBaronForPrivate = 10000;
-	Dist_WaypointClose = 300;
-	Dist_WaypointMid = 600;
-	Dist_WaypointFar = 1000;
-
-	Wld_SetTime(5,10);
-	
-	Wld_InsertNpc(NPC_Baron,"ARRIVAL_BARON");
-	Wld_InsertNpc(NPC_Rigger,"ARRIVAL_RIGGER");
-	Wld_InsertNpc(NPC_Hermit,"HERMIT_BENCH");
-
 	Wld_InsertNpc(Firewaran, "ARRIVAL_BEACH_05");
 	Wld_InsertNpc(Firewaran, "ARRIVAL_BEACH_05");
 	Wld_InsertNpc(Firewaran, "ARRIVAL_BEACH_05");
@@ -182,7 +162,46 @@ func void STARTUP_REEFCOAST ()
 	Wld_InsertNpc(GreenGobboClub, "ROAD_PATH_BACK_09");
 
 	Wld_InsertNpc(Wolf, "ROAD_PATH_BACK_GROVE_12");
+};
 
+func void SPAWN_CHAPTER2()
+{
+	Wld_InsertNpc(Harpie_Fort_1, "FORT_HARPIE_01");
+	Wld_InsertNpc(Harpie_Fort_2, "FORT_HARPIE_02");
+	Wld_InsertNpc(Harpie_Fort_3, "FORT_HARPIE_03");
+};
+
+func void SPAWN_CHAPTER3()
+{
+	
+};
+
+
+func void STARTUP_REEFCOAST ()	
+{
+	ArrivedToReefCoast = TRUE;
+
+	Dist_ReactBridgeDestroyed = 350;
+	Dist_ReactRoadRockslide = 500;
+	Dist_ReactGoSeekPlanksOnCape = 1200;
+	Dist_ReactGoSeekPlanksInBarn = 1200;
+	Dist_ReactGoSeekPlanksInForest = 1200;
+	Dist_ReactGoSeekPlanksInArrivalBay = 700;
+	Dist_ReactGoSeekPlanksFarAway = 22000;
+	Dist_RiggerFarEnoughFromBaronForPrivate = 10000;
+	Dist_WaypointClose = 300;
+	Dist_WaypointMid = 600;
+	Dist_WaypointFar = 1000;
+
+	Wld_SetTime(5,10);
+	
+	Wld_InsertNpc(NPC_Baron,"ARRIVAL_BARON");
+	Wld_InsertNpc(NPC_Rigger,"ARRIVAL_RIGGER");
+	Wld_InsertNpc(NPC_Hermit,"HERMIT_BENCH");
+
+	SPAWN_CHAPTER1();
+	SPAWN_CHAPTER2();
+	SPAWN_CHAPTER3();
 };
 
 func void INIT_REEFCOAST ()	
