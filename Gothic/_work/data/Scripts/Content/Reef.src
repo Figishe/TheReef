@@ -172,6 +172,9 @@ STORY\Missions\MIS_RiggersGreed.D
 STORY\Missions\MIS_DestroyedBridge.D
 STORY\Missions\MIS_Hunt.D
 STORY\Missions\MIS_Detour.D
+STORY\Missions\MIS_Crossbow.D
+STORY\Missions\MIS_Headache.D
+STORY\Missions\MIS_Ascent.D
 STORY\Missions\*.D
 STORY\Dialogues\*.D
 THEREEF\StoryDebug.D

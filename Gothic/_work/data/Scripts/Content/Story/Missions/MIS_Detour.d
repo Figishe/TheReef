@@ -312,6 +312,7 @@ func void FinishDetour()
 {
 	MIS_Detour_status = MIS_COMPLETED;
 	MIS_Headache_status = MIS_ACTIVE;
+	MIS_Ascent_status = MIS_ACTIVE;
 
 	Npc_ExchangeRoutine(Baron, "headache_camp");
 	Npc_ExchangeRoutine(Rigger, "reef_level0");

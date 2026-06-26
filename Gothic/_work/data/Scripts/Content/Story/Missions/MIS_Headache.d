@@ -86,8 +86,8 @@ INSTANCE DIA_Baron_HeadacheStatus (C_INFO)
 	nr			= 99;
 	condition	= DIA_Baron_HeadacheStatus_Condition;
 	information	= DIA_Baron_HeadacheStatus_Info;
-	permanent	= 1;
-	important	= 0;
+	permanent	= true;
+	important	= false;
 	description = "Каков план?";
 };
 
@@ -116,8 +116,8 @@ INSTANCE DIA_Baron_HerbsDelivered (C_INFO)
 	nr			= 1;
 	condition	= DIA_Baron_HerbsDelivered_Condition;
 	information	= DIA_Baron_HerbsDelivered_Info;
-	permanent	= 0;
-	important	= 1;
+	permanent	= false;
+	important	= false;
 };
 
 FUNC INT DIA_Baron_HerbsDelivered_Condition()

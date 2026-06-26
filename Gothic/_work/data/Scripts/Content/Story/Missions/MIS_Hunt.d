@@ -334,28 +334,28 @@ func void DIA_Shadowbeast_HuntButcherShadowbeast_Info()
 };
 
 
-instance DIA_Baron_Crossbow (C_INFO)
+instance DIA_Baron_CrossbowAbout (C_INFO)
 {
 	npc			= NPC_Baron;
 	nr			= 3;
-	condition	= DIA_Baron_Crossbow_Condition;
-	information	= DIA_Baron_Crossbow_Info;
+	condition	= DIA_Baron_CrossbowAbout_Condition;
+	information	= DIA_Baron_CrossbowAbout_Info;
 	permanent	= 0;
 	important 	= 0;
 	description = "Какой у тебя большой арбалет!";
 };                       
 
-func int DIA_Baron_Crossbow_Condition()
+func int DIA_Baron_CrossbowAbout_Condition()
 {
 	return (MIS_Hunt_status == MIS_ACTIVE);
 };
 
-func void DIA_Baron_Crossbow_Info()
+func void DIA_Baron_CrossbowAbout_Info()
 {	
-	AI_Output(hero, self, "DIA_BARON_CROSSBOW_00_15"); //Какой у тебя большой арбалет!
-	AI_Output(self, hero, "DIA_BARON_CROSSBOW_01_10"); //Люблю поохотиться. Это успокаивает. А потом можно с холодной головой делами заниматься.
-	AI_Output(hero, self, "DIA_BARON_CROSSBOW_02_15"); //Можешь научить меня стрелять из арбалета?
-	AI_Output(self, hero, "DIA_BARON_CROSSBOW_03_10"); //Тебя? Не пойми неправильно, но ты еще вчера был под стражей. А с такой игрушкой можно наворотить дел.
+	AI_Output(hero, self, "DIA_BARON_CROSSBOW_ABOUT_00_15"); //Какой у тебя большой арбалет!
+	AI_Output(self, hero, "DIA_BARON_CROSSBOW_ABOUT_01_10"); //Люблю поохотиться. Это успокаивает. А потом можно с холодной головой делами заниматься.
+	AI_Output(hero, self, "DIA_BARON_CROSSBOW_ABOUT_02_15"); //Можешь научить меня стрелять из арбалета?
+	AI_Output(self, hero, "DIA_BARON_CROSSBOW_ABOUT_03_10"); //Тебя? Не пойми неправильно, но ты еще вчера был под стражей. А с такой игрушкой можно наворотить дел.
 };
 
 instance DIA_Baron_Jerky (C_INFO)
