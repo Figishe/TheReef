@@ -131,6 +131,7 @@ FUNC VOID DIA_Baron_HerbsDelivered_Info()
 	AI_Output(hero, self, "DIA_BARON_HERBS_DELIVERED_00_15"); //Я принес тебе целебных трав.
 	AI_Output(self, other, "DIA_BARON_HERBS_DELIVERED_01_10"); //Ну наконец! Давай сюда.
 	B_GiveInvItems(other, self, ItPl_HeadacheHerb, 1);
+	AI_UseItem(self, ItPl_HeadacheHerb);
 	MIS_Headache_status = MIS_COMPLETED;
 	AI_StopProcessInfos(self);
 };
