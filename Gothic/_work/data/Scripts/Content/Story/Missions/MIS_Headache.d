@@ -93,12 +93,7 @@ INSTANCE DIA_Baron_HeadacheStatus (C_INFO)
 
 FUNC INT DIA_Baron_HeadacheStatus_Condition()
 {
-	if (MIS_Headache_status != MIS_ACTIVE)
-	{
-		return FALSE;
-	};
-
-	return (Npc_HasItems(hero, ItPl_HeadacheHerb) == 0);
+	return (MIS_Headache_status == MIS_ACTIVE);
 };
 
 FUNC VOID DIA_Baron_HeadacheStatus_Info()
