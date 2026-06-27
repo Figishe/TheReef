@@ -31,3 +31,9 @@ var int Dist_RiggerFarEnoughFromBaronForPrivate;
 var int Dist_WaypointClose;
 var int Dist_WaypointMid;
 var int Dist_WaypointFar;
+
+var int Read_SecrecyOrder;
+var int Read_NavigatorWeatherLog;
+var int Read_SailorLetter;
+var int Read_WinchFaultReport;
+var int Read_CaptainChainLog;

@@ -52,7 +52,7 @@ instance RF_ARMOR_GROTTO(C_Item)
 	material 				=	MAT_LEATHER;
 
 	description				=	name;
-	TEXT[0]				=	"Этот доспех я нашёл в тайнике сквозного грота";
+	TEXT[0]				=	"Этот доспех я нашел в тайнике сквозного грота";
 	TEXT[1]					=	NAME_Prot_Edge;			COUNT[1]	= protection	[PROT_EDGE];
 	TEXT[2]					=	NAME_Prot_Point;		COUNT[2]	= protection	[PROT_POINT];
 	TEXT[3] 				=	NAME_Prot_Fire;			COUNT[3]	= protection	[PROT_FIRE];
@@ -375,4 +375,196 @@ func void UnEquip_Necklace()
 {
 	self.protection [PROT_MAGIC] -= 8;
 	NecklaceEquipped = false;
+};
+
+
+// ************************************************************
+//                      Reef written evidence
+// ************************************************************
+
+instance ItWrReefSecrecyOrder(C_Item)
+{
+	name 				=	"Приказ о неразглашении";
+
+	mainflag 			=	ITEM_KAT_DOCS;
+	flags 				=	ITEM_MISSION;
+
+	value 				=	0;
+
+	visual 				=	"ItWr_Scroll_01.3ds";
+	material 			=	MAT_LEATHER;
+
+	scemeName			=	"MAP";
+	description			=	name;
+	TEXT[0]				=	"Лист с приказом";
+
+	on_state[0]			=	UseReefSecrecyOrder;
+};
+
+func void UseReefSecrecyOrder()
+{
+	var int nDocID;
+
+	Read_SecrecyOrder = TRUE;
+
+	nDocID = Doc_Create();
+
+	Doc_SetPages(nDocID, 1);
+	Doc_SetPage(nDocID, 0, "LETTERS.TGA", 0);
+	Doc_SetFont(nDocID, -1, "font_15_book.tga");
+	Doc_SetMargins(nDocID, 0, 50, 50, 50, 50, 1);
+
+	Doc_PrintLines(nDocID, 0, "Капитану судна.");
+	Doc_PrintLine(nDocID, 0, "");
+	Doc_PrintLines(nDocID, 0, "Особый груз в общую ведомость не вносить. Команде его назначение и конечное место доставки не сообщать. Все распоряжения по грузу передавать только через капитана. За разглашение сведений о грузе виновные отвечают по законам военного времени.");
+
+	Doc_Show(nDocID);
+};
+
+instance ItWrReefNavigatorWeatherLog(C_Item)
+{
+	name 				=	"Запись штурмана о погоде";
+
+	mainflag 			=	ITEM_KAT_DOCS;
+	flags 				=	ITEM_MISSION;
+
+	value 				=	0;
+
+	visual 				=	"ItWr_Scroll_01.3ds";
+	material 			=	MAT_LEATHER;
+
+	scemeName			=	"MAP";
+	description			=	name;
+	TEXT[0]				=	"Вырванный лист";
+
+	on_state[0]			=	UseReefNavigatorWeatherLog;
+};
+
+func void UseReefNavigatorWeatherLog()
+{
+	var int nDocID;
+
+	Read_NavigatorWeatherLog = TRUE;
+
+	nDocID = Doc_Create();
+
+	Doc_SetPages(nDocID, 1);
+	Doc_SetPage(nDocID, 0, "LETTERS.TGA", 0);
+	Doc_SetFont(nDocID, -1, "font_15_book.tga");
+	Doc_SetMargins(nDocID, 0, 50, 50, 50, 50, 1);
+
+	Doc_PrintLines(nDocID, 0, "Ветер крепчает с полудня. У рифов вода отступила дальше обычного, птицы ушли к берегу. Просил капитана взять западнее и переждать. Он ответил, что приказ не позволяет потерять еще один день. Если к ночи не отвернем, обратного пути может уже не быть.");
+
+	Doc_Show(nDocID);
+};
+
+instance ItWrReefSailorLetter(C_Item)
+{
+	name 				=	"Неотправленное письмо";
+
+	mainflag 			=	ITEM_KAT_DOCS;
+	flags 				=	ITEM_MISSION;
+
+	value 				=	0;
+
+	visual 				=	"ItWr_Scroll_01.3ds";
+	material 			=	MAT_LEATHER;
+
+	scemeName			=	"MAP";
+	description			=	name;
+	TEXT[0]				=	"Черновик письма";
+
+	on_state[0]			=	UseReefSailorLetter;
+};
+
+func void UseReefSailorLetter()
+{
+	var int nDocID;
+
+	Read_SailorLetter = TRUE;
+
+	nDocID = Doc_Create();
+
+	Doc_SetPages(nDocID, 1);
+	Doc_SetPage(nDocID, 0, "LETTERS.TGA", 0);
+	Doc_SetFont(nDocID, -1, "font_15_book.tga");
+	Doc_SetMargins(nDocID, 0, 50, 50, 50, 50, 1);
+
+	Doc_PrintLines(nDocID, 0, "Скоро вернусь. Рейс обещали короткий, а за молчание капитан положил каждому лишнюю долю. Что везем - не говорят, да мне и без разницы. Если не проиграю все по дороге, наконец починю крышу. Скажи малому, что привезу ему настоящий морской нож.");
+
+	Doc_Show(nDocID);
+};
+
+instance ItWrReefWinchFaultReport(C_Item)
+{
+	name 				=	"Ведомость неисправности лебедки";
+
+	mainflag 			=	ITEM_KAT_DOCS;
+	flags 				=	ITEM_MISSION;
+
+	value 				=	0;
+
+	visual 				=	"ItWr_Scroll_01.3ds";
+	material 			=	MAT_LEATHER;
+
+	scemeName			=	"MAP";
+	description			=	name;
+	TEXT[0]				=	"Корабельная ведомость";
+
+	on_state[0]			=	UseReefWinchFaultReport;
+};
+
+func void UseReefWinchFaultReport()
+{
+	var int nDocID;
+
+	Read_WinchFaultReport = TRUE;
+
+	nDocID = Doc_Create();
+
+	Doc_SetPages(nDocID, 1);
+	Doc_SetPage(nDocID, 0, "LETTERS.TGA", 0);
+	Doc_SetFont(nDocID, -1, "font_15_book.tga");
+	Doc_SetMargins(nDocID, 0, 50, 50, 50, 50, 1);
+
+	Doc_PrintLines(nDocID, 0, "При полной нагрузке лебедку клинит, цепь срывается с зубьев. До ремонта лебедки груз не поднять. Капитану доложено.");
+
+	Doc_Show(nDocID);
+};
+
+instance ItWrReefCaptainChainLog(C_Item)
+{
+	name 				=	"Запись капитана о цепи";
+
+	mainflag 			=	ITEM_KAT_DOCS;
+	flags 				=	ITEM_MISSION;
+
+	value 				=	0;
+
+	visual 				=	"ItWr_Scroll_01.3ds";
+	material 			=	MAT_LEATHER;
+
+	scemeName			=	"MAP";
+	description			=	name;
+	TEXT[0]				=	"Страница из журнала";
+
+	on_state[0]			=	UseReefCaptainChainLog;
+};
+
+func void UseReefCaptainChainLog()
+{
+	var int nDocID;
+
+	Read_CaptainChainLog = TRUE;
+
+	nDocID = Doc_Create();
+
+	Doc_SetPages(nDocID, 1);
+	Doc_SetPage(nDocID, 0, "LETTERS.TGA", 0);
+	Doc_SetFont(nDocID, -1, "font_15_book.tga");
+	Doc_SetMargins(nDocID, 0, 50, 50, 50, 50, 1);
+
+	Doc_PrintLines(nDocID, 0, "Маг снова требует оставить груз за бортом, под водой. Цепь тянет корму и бьет по корпусу. Если ветер усилится, прикажу поднять груз на палубу, что бы он там ни говорил. За судно отвечаю я.");
+
+	Doc_Show(nDocID);
 };
