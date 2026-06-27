@@ -348,18 +348,26 @@ func void DIA_Rigger_GreedKeepLoot()
 	AI_StopProcessInfos(self);
 };
 
+func void ShareLootRing()
+{
+	B_GiveInvItems(hero, Rigger, Signet_Ring, 1);
+};
+
+func void ShareLootNecklace()
+{
+	B_GiveInvItems(hero, Rigger, Necklace, 1);
+};
+
 func void DIA_Rigger_GreedShareLootRing()
 {
-	Npc_RemoveInvItems(other, Signet_Ring, 1);
-	CreateInvItems(self, Signet_Ring, 1);
 	DIA_Rigger_GreedShareLoot();
+	AI_Function(hero, ShareLootRing);
 };
 
 func void DIA_Rigger_GreedShareLootNecklace()
 {
-	Npc_RemoveInvItems(other, Necklace, 1);
-	CreateInvItems(self, Necklace, 1);
 	DIA_Rigger_GreedShareLoot();
+	AI_Function(hero, ShareLootNecklace);
 };
 
 
