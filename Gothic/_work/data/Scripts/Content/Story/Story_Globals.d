@@ -19,6 +19,9 @@ var int MIS_Ascent_status;
 var int AscentLevel;
 var int MIS_Crossbow_status;
 
+var int NecklaceEquipped;
+var int SignetRingEquipped;
+
 var int Dist_ReactBridgeDestroyed;
 var int Dist_ReactRoadRockslide;
 var int Dist_ReactGoSeekPlanksOnCape;

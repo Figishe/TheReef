@@ -298,3 +298,84 @@ func void UseMagicFoliant()
 
 	Doc_Show(nDocID);
 };
+
+
+instance Signet_Ring(C_Item)
+{	
+	name 					=	"Перстень с печатью";
+
+	mainflag 				=	ITEM_KAT_MAGIC;
+	flags 					=	ITEM_RING || ITEM_MISSION ;	
+
+	value 					=	50;
+	
+	visual 					=	"ItMi_Ring_01.3ds";
+	
+	visual_skin 			=	0;
+	material 				=	MAT_METAL;
+	on_equip				=	Equip_Signet_Ring;
+	on_unequip				=	UnEquip_Signet_Ring;
+	description		= "Дорогой перстень с печатью. Такой носят знатные купцы.";
+	//TEXT[0]			= "";
+	//TEXT[1]			= "";
+	////COUNT[1]		= ;
+	TEXT[2]			= NAME_Bonus_Str;
+	COUNT[2]		= 3;
+	//TEXT[3] 		= "";
+	////COUNT[3]		= ;
+	//TEXT[4]			= ""; 
+	////COUNT[4]		= ;
+	TEXT[5]			= NAME_Value;
+	COUNT[5]		= value;
+};
+
+func void Equip_Signet_Ring()
+{
+	SignetRingEquipped = true;
+	Npc_ChangeAttribute(self,ATR_STRENGTH,3 );
+};
+
+
+func void UnEquip_Signet_Ring()
+{
+	SignetRingEquipped = false;
+	Npc_ChangeAttribute(self,ATR_STRENGTH,-3 );
+};
+
+instance Necklace(C_ITEM)
+{
+	name 			=	NAME_Amulett;
+
+	mainflag 		=	ITEM_KAT_MAGIC;
+	flags 			=	ITEM_AMULET;
+
+	value 			=	600;
+
+	visual 			=	"ItMi_Amulet_01.3ds";
+
+	visual_skin 	=	0;
+	material 		=	MAT_METAL;
+	on_equip		=	Equip_Necklace;
+	on_unequip		=	UnEquip_Necklace;
+
+	description		= "Драгоценное ожерелье.";
+	//TEXT[0]			= "";
+	TEXT[2]			= NAME_Prot_Magic;
+	COUNT[2]		= 8;
+	//TEXT[3] 		= "";
+	////COUNT[3]		= ;
+	TEXT[5]			= NAME_Value;
+	COUNT[5]		= value;
+};
+
+func void Equip_Necklace()
+{
+	self.protection [PROT_MAGIC] += 8;
+	NecklaceEquipped = true;
+};
+
+func void UnEquip_Necklace()
+{
+	self.protection [PROT_MAGIC] -= 8;
+	NecklaceEquipped = false;
+};
