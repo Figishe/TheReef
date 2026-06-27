@@ -178,6 +178,8 @@ func void DIA_Rigger_FoolBaronDecline()
 };
 
 
+// ------- Rigger - Loot --------
+
 
 instance DIA_Rigger_GreedRingFound (C_INFO)
 {
@@ -368,6 +370,126 @@ func void DIA_Rigger_GreedShareLootNecklace()
 {
 	DIA_Rigger_GreedShareLoot();
 	AI_Function(hero, ShareLootNecklace);
+};
+
+
+
+// ------- Baron - Loot --------
+
+
+instance DIA_Baron_GreedNecklaceStolen (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 1;
+	condition	= DIA_Baron_GreedNecklaceStolen_Condition;
+	information	= DIA_Baron_GreedNecklaceStolen_Info;
+	permanent	= false;
+	important	= true;
+};
+
+func int DIA_Baron_GreedNecklaceStolen_Condition()
+{
+	if !Npc_HasItems(other, Necklace) { return false; };
+	if Npc_KnowsInfo(self, DIA_Baron_GreedNecklaceReturn) { return false; };
+	if Npc_GetDistToNpc(self, other) > 300 { return false; };
+	return NecklaceEquipped;
+};
+
+func void DIA_Baron_GreedNecklaceStolen_Info()
+{
+	AI_Output(self, other, "DIA_BARON_GREED_NECKLACE_STOLEN_00_10"); //Это ожерелье - ты нашел его среди грузов?
+	AI_Output(self, other, "DIA_BARON_GREED_NECKLACE_STOLEN_01_10"); //Смотрю, ты не стесняешься щеголять в награбленном?
+	AI_Output(hero, self, "DIA_BARON_GREED_NECKLACE_STOLEN_02_15"); //Это лучше, чем просто оставить его валяться там.
+	AI_Output(self, other, "DIA_BARON_GREED_NECKLACE_STOLEN_03_10"); //Дело тут не в ожерельи, а в отношении к произошедшему.
+	AI_Output(self, other, "DIA_BARON_GREED_NECKLACE_STOLEN_04_10"); //Мне не важно, прикарманишь ты его или нет.
+	AI_Output(self, other, "DIA_BARON_GREED_NECKLACE_STOLEN_05_10"); //Но хотя бы не выставляй этот факт напоказ.
+	AI_StopProcessInfos(self);
+};
+
+
+instance DIA_Baron_GreedNecklaceReturn (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 1;
+	condition	= DIA_Baron_GreedNecklaceReturn_Condition;
+	information	= DIA_Baron_GreedNecklaceReturn_Info;
+	permanent	= false;
+	important	= false;
+	description = "Я нашел это ожерелье среди грузов.";
+};
+
+func int DIA_Baron_GreedNecklaceReturn_Condition()
+{
+	if Npc_KnowsInfo(other, DIA_Baron_GreedNecklaceStolen) { return false; };
+	return Npc_HasItems(other, Necklace);
+};
+
+func void DIA_Baron_GreedNecklaceReturn_Info()
+{
+	AI_Output(hero, self, "DIA_BARON_GREED_NECKLACE_RETURN_00_15"); //Я нашел это ожерелье среди грузов.
+	AI_Output(self, other, "DIA_BARON_GREED_NECKLACE_RETURN_01_10"); //И подумал, что именно его я ищу? Нет, не все так просто.
+	AI_Output(self, other, "DIA_BARON_GREED_NECKLACE_RETURN_02_10"); //Я бы не стал рисковать жизнью ради какой-то побрякушки.
+	AI_Output(self, other, "DIA_BARON_GREED_NECKLACE_RETURN_03_10"); //Можешь оставить его себе. Продать. Мне все равно.
+};
+
+
+instance DIA_Baron_GreedRingStolen (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 1;
+	condition	= DIA_Baron_GreedRingStolen_Condition;
+	information	= DIA_Baron_GreedRingStolen_Info;
+	permanent	= false;
+	important	= true;
+};
+
+func int DIA_Baron_GreedRingStolen_Condition()
+{
+	if !Npc_HasItems(other, Signet_Ring) { return false; };
+	if Npc_GetDistToNpc(self, other) > 300 { return false; };
+	return SignetRingEquipped;
+};
+
+func void DIA_Baron_GreedRingStory_Info()
+{
+	AI_Output(self, other, "DIA_BARON_GREED_RING_STORY_00_10"); //Я знал его. А теперь он мертв - погиб в этом крушении. Хороший был человек.
+	AI_Output(self, other, "DIA_BARON_GREED_RING_STORY_01_10"); //Давай перстень сюда. Я передам его вдове.
+	AI_Output(self, other, "DIA_BARON_GREED_RING_STORY_02_10"); //Это реликвия их фамилии, а не какая-то безделушка на продажу.
+	B_GiveInvItems(other, self, Signet_Ring, 1);
+};
+
+func void DIA_Baron_GreedRingStolen_Info()
+{
+	AI_Output(self, other, "DIA_BARON_GREED_RING_STOLEN_00_10"); //Постой-ка, этот перстень. Ты нашел его среди обломков?
+	AI_Output(hero, self, "DIA_BARON_GREED_RING_STOLEN_01_15"); //Да, он был там.
+	AI_Output(self, other, "DIA_BARON_GREED_RING_STOLEN_02_10"); //Ты же понимаешь, что это перстень знатного купца?
+	DIA_Baron_GreedRingStory_Info();
+	AI_StopProcessInfos(self);
+};
+
+
+instance DIA_Baron_GreedRingReturn (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 1;
+	condition	= DIA_Baron_GreedRingReturn_Condition;
+	information	= DIA_Baron_GreedRingReturn_Info;
+	permanent	= false;
+	important	= false;
+	description = "Я нашел этот перстень среди обломков.";
+};
+
+func int DIA_Baron_GreedRingReturn_Condition()
+{
+	return Npc_HasItems(other, Signet_Ring);
+};
+
+func void DIA_Baron_GreedRingReturn_Info()
+{
+	AI_Output(hero, self, "DIA_BARON_GREED_RING_RETURN_00_15"); //Я нашел этот перстень среди обломков.
+	AI_Output(self, other, "DIA_BARON_GREED_RING_RETURN_01_10"); //Ну-ка, покажи.
+	AI_Output(self, other, "DIA_BARON_GREED_RING_RETURN_02_10"); //Знакомая печать. Это перстень одного знатного купца.
+	DIA_Baron_GreedRingStory_Info();
 };
 
 
