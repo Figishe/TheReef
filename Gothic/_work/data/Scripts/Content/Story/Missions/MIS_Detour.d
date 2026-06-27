@@ -297,15 +297,12 @@ func void DIA_Rigger_WreckFirstImpression_Info()
 
 func void PrepareDetourCamp()
 {
-	if ((!DetourCampSearchStarted) || (DetourCampPrepared))
-	{
-		return;
-	};
-
 	DetourCampPrepared = TRUE;
 
 	Npc_ExchangeRoutine(Baron, "camp_reached_arrival");
 	Npc_ExchangeRoutine(Rigger, "camp_reached_arrival");
+	Mdl_ApplyOverlayMds	(Baron,"Humans_Tired.mds");
+	Mdl_ApplyOverlayMds	(Rigger,"Humans_Tired.mds");
 };
 
 func void FinishDetour()
@@ -333,11 +330,11 @@ func void TRIGGER_CAMP_FOUND()
 
 func void TRIGGER_DETOUR_RAIN()
 {
-	if ((!DetourCampSearchStarted) || (DetourCampPrepared))
+	if (DetourCampPrepared)
 	{
-		return;
+		return;	
 	};
-
+	
 	LogOnscreen("TRIGGER_DETOUR_RAIN");
 	PrepareDetourCamp();
 	StartWorldTimeTransition(16, 30, 16, 42);
@@ -374,7 +371,7 @@ instance DIA_Detour_WaitForOthers (C_INFO)
 	nr			= 1;
 	condition	= DIA_Detour_WaitForOthers_Condition;
 	information	= DIA_Detour_WaitForOthers_Info;
-	permanent	= FALSE;
+	permanent	= false;
 	description	= "Дождаться остальных";
 };
 
@@ -734,10 +731,8 @@ func void MIS_Debug_Enter_CampReached()
 {
 	MIS_Debug_PrepareActors();
 	DetourCampFound = TRUE;
-	DetourCampPrepared = TRUE;
 	SetWorldTimeFrozen(16, 42);
-	Npc_ExchangeRoutine(Baron, "camp_reached_arrival");
-	Npc_ExchangeRoutine(Rigger, "camp_reached_arrival");
+	PrepareDetourCamp();
 	AI_Teleport(hero, "CAMP_REACHED_BARON");
 	AI_Teleport(Baron, "CAMP_REACHED_BARON");
 	AI_Teleport(Rigger, "CAMP_REACHED_RIGGER");
