@@ -133,6 +133,7 @@ FUNC VOID DIA_Baron_HerbsDelivered_Info()
 	B_GiveInvItems(other, self, ItPl_HeadacheHerb, 1);
 	AI_StandUp(self);
 	AI_UseItem(self, ItPl_HeadacheHerb);
+	Mdl_ApplyOverlayMds	(self,"Humans_Militia.mds");
 	MIS_Headache_status = MIS_COMPLETED;
 	AI_StopProcessInfos(self);
 };
