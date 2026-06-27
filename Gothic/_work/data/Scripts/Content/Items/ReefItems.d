@@ -315,16 +315,13 @@ instance Signet_Ring(C_Item)
 	material 				=	MAT_METAL;
 	on_equip				=	Equip_Signet_Ring;
 	on_unequip				=	UnEquip_Signet_Ring;
-	description		= "Дорогой перстень с печатью. Такой носят знатные купцы.";
-	//TEXT[0]			= "";
-	//TEXT[1]			= "";
-	////COUNT[1]		= ;
-	TEXT[2]			= NAME_Bonus_Str;
-	COUNT[2]		= 3;
-	//TEXT[3] 		= "";
-	////COUNT[3]		= ;
-	//TEXT[4]			= ""; 
-	////COUNT[4]		= ;
+	description		= "";
+	TEXT[0]			= "Дорогой перстень с печатью.";
+	TEXT[1]			= "Такие носят знатные купцы.";
+
+	TEXT[3]			= NAME_Bonus_Str;
+	COUNT[3]		= 3;
+
 	TEXT[5]			= NAME_Value;
 	COUNT[5]		= value;
 };
@@ -344,7 +341,7 @@ func void UnEquip_Signet_Ring()
 
 instance Necklace(C_ITEM)
 {
-	name 			=	NAME_Amulett;
+	name 			=	"Ожерелье";
 
 	mainflag 		=	ITEM_KAT_MAGIC;
 	flags 			=	ITEM_AMULET;
@@ -358,12 +355,12 @@ instance Necklace(C_ITEM)
 	on_equip		=	Equip_Necklace;
 	on_unequip		=	UnEquip_Necklace;
 
-	description		= "Драгоценное ожерелье.";
-	//TEXT[0]			= "";
-	TEXT[2]			= NAME_Prot_Magic;
-	COUNT[2]		= 8;
-	//TEXT[3] 		= "";
-	////COUNT[3]		= ;
+	TEXT[0]			= "Драгоценное перламутровое ожерелье";
+	TEXT[1]			= "из настоящего жемчуга.";
+	
+	TEXT[3]			= NAME_Prot_Magic;
+	COUNT[3]		= 8;
+
 	TEXT[5]			= NAME_Value;
 	COUNT[5]		= value;
 };
