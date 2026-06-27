@@ -1,6 +1,16 @@
 var int RiggerFoolBaronAnswered;
 var int RiggerGreedLootFoundByHero;
 
+func int C_RiggerFarEnoughFromBaronForPrivate()
+{
+	return (Npc_GetDistToNpc(Rigger, Baron) > Dist_RiggerFarEnoughFromBaronForPrivate);
+};
+
+func int C_RiggerNearBaron()
+{
+	return !C_RiggerFarEnoughFromBaronForPrivate();
+};
+
 instance DIA_Rigger_TripleSalary (C_INFO)
 {
 	npc			= NPC_Rigger;
@@ -18,7 +28,7 @@ func int DIA_Rigger_TripleSalary_Condition()
 		return FALSE;
 	};
 
-    if (Npc_GetDistToNpc(self, Baron) < Dist_RiggerFarEnoughFromBaronForPrivate)
+    if C_RiggerNearBaron()
     {
         return FALSE;
     };
@@ -61,7 +71,7 @@ func int DIA_Rigger_HiringConcerns_Condition()
 		return FALSE;
 	};
 
-    if (Npc_GetDistToNpc(self, Baron) < Dist_RiggerFarEnoughFromBaronForPrivate)
+    if C_RiggerNearBaron()
     {
         return FALSE;
     };
@@ -95,7 +105,7 @@ func int DIA_Rigger_RiggerPayment_Condition()
 		return FALSE;
 	};
 
-    if (Npc_GetDistToNpc(self, Baron) < Dist_RiggerFarEnoughFromBaronForPrivate)
+    if C_RiggerNearBaron()
     {
         return FALSE;
     };
@@ -127,7 +137,7 @@ func int DIA_Rigger_FoolBaron_Condition()
 		return FALSE;
 	};
 
-	if (Npc_GetDistToNpc(Rigger, Baron) < Dist_RiggerFarEnoughFromBaronForPrivate)
+	if C_RiggerNearBaron()
 	{
 		return FALSE;
 	};
@@ -167,85 +177,31 @@ func void DIA_Rigger_FoolBaronDecline()
 	AI_StopProcessInfos(Rigger);
 };
 
-func void DIA_Rigger_GreedAskToShare_Info(var C_INFO info)
-{
-	AI_Output(self, other, "DIA_RIGGER_GREED_ASK_TO_SHARE_00_05"); //Слушай, ты уже прибрал к карману одну вещичку.
-	AI_Output(self, other, "DIA_RIGGER_GREED_ASK_TO_SHARE_01_05"); //А у меня вот нет времени тоже поискать что-то ценное вокруг. Я занят подъемом.
-	AI_Output(self, other, "DIA_RIGGER_GREED_ASK_TO_SHARE_02_05"); //Может, поделим пополам?
 
-	Info_ClearChoices   (info);
-	if Npc_HasItems(other, Signet_Ring) {
-		Info_AddChoice(info, "Почему бы и нет? Держи. (отдать перстень)", DIA_Rigger_GreedShareLootRing);
-	};
-	if Npc_HasItems(other, Necklace) {
-		Info_AddChoice(info, "Почему бы и нет? Держи. (отдать ожерелье)", DIA_Rigger_GreedShareLootNecklace);
-	};
-	
-	Info_AddChoice(info,	"Кто нашел - того и добыча.", 	DIA_Rigger_GreedKeepLoot);
-};
-
-func int DIA_Rigger_TryAskToShareLoot(var C_INFO info)
-{
-	if (RiggerGreedLootFoundByHero >= 2)
-	{
-		DIA_Rigger_GreedAskToShare_Info(info);
-		return true;
-	};
-	
-	return false;
-};
-
-func void DIA_Rigger_GreedShareLoot()
-{
-	AI_Output(hero, self, "DIA_RIGGER_GREED_SHARE_LOOT_00_15"); //Почему бы и нет? Держи.
-	AI_Output(self, other, "DIA_RIGGER_GREED_SHARE_LOOT_01_05"); //Спасибо, дружище!
-	AI_Output(self, other, "DIA_RIGGER_GREED_SHARE_LOOT_02_05"); //Знаешь, если бы не Барон за спиной - мы бы и не такого урвали!
-	AI_Output(self, other, "DIA_RIGGER_GREED_SHARE_LOOT_03_05"); //Но ничего, и его бдительность не вечна.
-	AI_StopProcessInfos(self);
-};
-
-func void DIA_Rigger_GreedKeepLoot()
-{
-	AI_Output(hero, self, "DIA_RIGGER_GREED_KEEP_LOOT_00_15"); //Кто нашел - того и добыча.
-	AI_Output(self, other, "DIA_RIGGER_GREED_KEEP_LOOT_01_05"); //Да если бы на меня не смотрел Барон - я бы и не такого урвал!
-	AI_Output(self, other, "DIA_RIGGER_GREED_KEEP_LOOT_02_05"); //Но пока что обстоятельства не в мою пользу.
-	AI_Output(self, other, "DIA_RIGGER_GREED_KEEP_LOOT_03_05"); //Но ничего, я еще получу свою долю!
-	AI_StopProcessInfos(self);
-};
-
-func void DIA_Rigger_GreedShareLootRing()
-{
-	B_GiveInvItems(other, self, Signet_Ring, 1);
-	DIA_Rigger_GreedShareLoot();
-};
-
-func void DIA_Rigger_GreedShareLootNecklace()
-{
-	B_GiveInvItems(other, self, Necklace, 1);
-	DIA_Rigger_GreedShareLoot();
-};
 
 instance DIA_Rigger_GreedRingFound (C_INFO)
 {
 	npc			= NPC_Rigger;
-	nr			= 1;
+	nr			= 3;
 	condition	= DIA_Rigger_GreedRingFound_Condition;
 	information	= DIA_Rigger_GreedRingFound_Info;
 	permanent	= false;
 	important	= false;
+	description = "Смотри, какой перстень нашел!";
 };
 
 func int DIA_Rigger_GreedRingFound_Condition()
 {
 	if !Npc_HasItems(other, Signet_Ring) { return false; };
 	if Npc_KnowsInfo(self, DIA_Rigger_GreedRingEquipped) { return false; };
-	return SignetRingEquipped;
+	if C_RiggerNearBaron() { return false; };
+	return !SignetRingEquipped;
 };
 
 instance DIA_Rigger_GreedRingEquipped (C_INFO)
 {
 	npc			= NPC_Rigger;
-	nr			= 1;
+	nr			= 3;
 	condition	= DIA_Rigger_GreedRingEquipped_Condition;
 	information	= DIA_Rigger_GreedRingEquipped_Info;
 	permanent	= false;
@@ -257,6 +213,7 @@ func int DIA_Rigger_GreedRingEquipped_Condition()
 	if !Npc_HasItems(other, Signet_Ring) { return false; };
 	if Npc_KnowsInfo(self, DIA_Rigger_GreedRingFound) { return false; };
 	if Npc_GetDistToNpc(self, other) > 300 { return false; };
+	if C_RiggerNearBaron() { return false; };
 	return SignetRingEquipped;
 };
 
@@ -265,6 +222,7 @@ func void DIA_Rigger_GreedRingAnswer_Info()
 	AI_Output(hero, self, "DIA_RIGGER_GREED_RING_FOUND_02_15"); //Тут, недалеко, среди обломков.
 	AI_Output(self, other, "DIA_RIGGER_GREED_RING_FOUND_03_05"); //Повезло. А я тут с веревками вожусь.
 	RiggerGreedLootFoundByHero += 1;
+	AI_StopProcessInfos(self);
 };
 
 func void DIA_Rigger_GreedRingFound_Info()
@@ -272,36 +230,32 @@ func void DIA_Rigger_GreedRingFound_Info()
 	AI_Output(hero, self, "DIA_RIGGER_GREED_RING_FOUND_00_15"); //Смотри, какой перстень нашел!
 	AI_Output(self, other, "DIA_RIGGER_GREED_RING_FOUND_01_05"); //Дорогая штуковина. Это где?
 	DIA_Rigger_GreedRingAnswer_Info();
-	DIA_Rigger_TryAskToShareLoot(DIA_Rigger_GreedRingFound);
 };
 
 func void DIA_Rigger_GreedRingEquipped_Info()
 {
 	AI_Output(self, other, "DIA_RIGGER_GREED_RING_EQUIPPED_00_05"); //Постой-ка! Где это ты такой перстень нашел?
 	DIA_Rigger_GreedRingAnswer_Info();
-
-	if !DIA_Rigger_TryAskToShareLoot(DIA_Rigger_GreedRingEquipped) // warning: side effect!
-	{
-		AI_StopProcessInfos(self);
-	};
 };
 
 
 instance DIA_Rigger_GreedNecklaceFound (C_INFO)
 {
 	npc			= NPC_Rigger;
-	nr			= 1;
+	nr			= 3;
 	condition	= DIA_Rigger_GreedNecklaceFound_Condition;
 	information	= DIA_Rigger_GreedNecklaceFound_Info;
 	permanent	= false;
 	important	= false;
+	description = "Смотри, какое ожерелье нашел!";
 };
 
 func int DIA_Rigger_GreedNecklaceFound_Condition()
 {
 	if !Npc_HasItems(other, Necklace) { return false; };
 	if Npc_KnowsInfo(self, DIA_Rigger_GreedNecklaceEquipped) { return false; };
-	return NecklaceEquipped;
+	if C_RiggerNearBaron() { return false; };
+	return !NecklaceEquipped;
 };
 
 instance DIA_Rigger_GreedNecklaceEquipped (C_INFO)
@@ -319,6 +273,7 @@ func int DIA_Rigger_GreedNecklaceEquipped_Condition()
 	if !Npc_HasItems(other, Necklace) { return false; };
 	if Npc_KnowsInfo(self, DIA_Rigger_GreedNecklaceFound) { return false; };
 	if Npc_GetDistToNpc(self, other) > 300 { return false; };
+	if C_RiggerNearBaron() { return false; };
 	return NecklaceEquipped;
 };
 
@@ -326,13 +281,13 @@ func void DIA_Rigger_GreedNecklace_Ending_Info()
 {
 	AI_Output(self, other, "DIA_RIGGER_GREED_NECKLACE_FOUND_01_05"); //Настоящий жемчуг. Такое дорого стоит.
 	RiggerGreedLootFoundByHero += 1;
+	AI_StopProcessInfos(self);
 };
 
 func void DIA_Rigger_GreedNecklaceFound_Info()
 {
 	AI_Output(hero, self, "DIA_RIGGER_GREED_NECKLACE_FOUND_00_15"); //Смотри, какое ожерелье нашел!
 	DIA_Rigger_GreedNecklace_Ending_Info();
-	DIA_Rigger_TryAskToShareLoot(DIA_Rigger_GreedNecklaceFound);
 };
 
 func void DIA_Rigger_GreedNecklaceEquipped_Info()
@@ -340,11 +295,71 @@ func void DIA_Rigger_GreedNecklaceEquipped_Info()
 	AI_Output(self, other, "DIA_RIGGER_GREED_NECKLACE_EQUIPPED_00_05"); //Где ты нашел это ожерелье?
 	AI_Output(hero, self, "DIA_RIGGER_GREED_NECKLACE_EQUIPPED_01_15"); //Среди обломков грузов.
 	DIA_Rigger_GreedNecklace_Ending_Info();
+};
 
-	if !DIA_Rigger_TryAskToShareLoot(DIA_Rigger_GreedNecklaceEquipped) // warning: side effect!
-	{
-		AI_StopProcessInfos(self);
+
+instance DIA_Rigger_GreedAskToShare (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 1;
+	condition	= DIA_Rigger_GreedAskToShare_Condition;
+	information	= DIA_Rigger_GreedAskToShare_Info;
+	permanent	= false;
+	important	= true;
+};
+
+func int DIA_Rigger_GreedAskToShare_Condition()
+{
+	return (RiggerGreedLootFoundByHero >= 2);
+};
+
+func void DIA_Rigger_GreedAskToShare_Info()
+{
+	AI_Output(self, other, "DIA_RIGGER_GREED_ASK_TO_SHARE_00_05"); //Слушай, ты уже прибрал к карману одну вещичку.
+	AI_Output(self, other, "DIA_RIGGER_GREED_ASK_TO_SHARE_01_05"); //А у меня вот нет времени тоже поискать что-то ценное вокруг. Я занят подъемом.
+	AI_Output(self, other, "DIA_RIGGER_GREED_ASK_TO_SHARE_02_05"); //Может, поделим пополам?
+
+	Info_ClearChoices   (DIA_Rigger_GreedAskToShare);
+	if Npc_HasItems(other, Signet_Ring) {
+		Info_AddChoice(DIA_Rigger_GreedAskToShare, "Почему бы и нет? Держи. (отдать перстень)", DIA_Rigger_GreedShareLootRing);
 	};
+	if Npc_HasItems(other, Necklace) {
+		Info_AddChoice(DIA_Rigger_GreedAskToShare, "Почему бы и нет? Держи. (отдать ожерелье)", DIA_Rigger_GreedShareLootNecklace);
+	};
+	
+	Info_AddChoice(DIA_Rigger_GreedAskToShare,	"Кто нашел - того и добыча.", 	DIA_Rigger_GreedKeepLoot);
+};
+
+func void DIA_Rigger_GreedShareLoot()
+{
+	AI_Output(other, self, "DIA_RIGGER_GREED_SHARE_LOOT_00_15"); //Почему бы и нет? Держи.
+	AI_Output(self, other, "DIA_RIGGER_GREED_SHARE_LOOT_01_05"); //Спасибо, дружище!
+	AI_Output(self, other, "DIA_RIGGER_GREED_SHARE_LOOT_02_05"); //Знаешь, если бы не Барон за спиной - мы бы и не такого урвали!
+	AI_Output(self, other, "DIA_RIGGER_GREED_SHARE_LOOT_03_05"); //Но ничего, и его бдительность не вечна.
+	AI_StopProcessInfos(self);
+};
+
+func void DIA_Rigger_GreedKeepLoot()
+{
+	AI_Output(other, self, "DIA_RIGGER_GREED_KEEP_LOOT_00_15"); //Кто нашел - того и добыча.
+	AI_Output(self, other, "DIA_RIGGER_GREED_KEEP_LOOT_01_05"); //Да если бы на меня не смотрел Барон - я бы и не такого урвал!
+	AI_Output(self, other, "DIA_RIGGER_GREED_KEEP_LOOT_02_05"); //Но пока что обстоятельства не в мою пользу.
+	AI_Output(self, other, "DIA_RIGGER_GREED_KEEP_LOOT_03_05"); //Но ничего, я еще получу свою долю!
+	AI_StopProcessInfos(self);
+};
+
+func void DIA_Rigger_GreedShareLootRing()
+{
+	Npc_RemoveInvItems(other, Signet_Ring, 1);
+	CreateInvItems(self, Signet_Ring, 1);
+	DIA_Rigger_GreedShareLoot();
+};
+
+func void DIA_Rigger_GreedShareLootNecklace()
+{
+	Npc_RemoveInvItems(other, Necklace, 1);
+	CreateInvItems(self, Necklace, 1);
+	DIA_Rigger_GreedShareLoot();
 };
 
 
