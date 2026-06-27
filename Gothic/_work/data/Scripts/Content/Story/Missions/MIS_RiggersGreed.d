@@ -389,6 +389,7 @@ instance DIA_Baron_GreedNecklaceStolen (C_INFO)
 
 func int DIA_Baron_GreedNecklaceStolen_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	if !Npc_HasItems(other, Necklace) { return false; };
 	if Npc_KnowsInfo(self, DIA_Baron_GreedNecklaceReturn) { return false; };
 	if Npc_GetDistToNpc(self, other) > 300 { return false; };
@@ -420,6 +421,7 @@ instance DIA_Baron_GreedNecklaceReturn (C_INFO)
 
 func int DIA_Baron_GreedNecklaceReturn_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	if Npc_KnowsInfo(other, DIA_Baron_GreedNecklaceStolen) { return false; };
 	return Npc_HasItems(other, Necklace);
 };
@@ -445,6 +447,7 @@ instance DIA_Baron_GreedRingStolen (C_INFO)
 
 func int DIA_Baron_GreedRingStolen_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	if !Npc_HasItems(other, Signet_Ring) { return false; };
 	if Npc_GetDistToNpc(self, other) > 300 { return false; };
 	return SignetRingEquipped;
@@ -481,6 +484,7 @@ instance DIA_Baron_GreedRingReturn (C_INFO)
 
 func int DIA_Baron_GreedRingReturn_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	return Npc_HasItems(other, Signet_Ring);
 };
 
