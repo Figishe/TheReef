@@ -19,6 +19,7 @@ THEREEF\offsets_G1.D
 THEREEF\Waypoints.D
 
 STORY\STORY_GLOBALS.D
+THEREEF\TheReefStoryGlobals.d
 STORY\NPC_Globals.D
 THEREEF\StoryDebugRuntime.D
 STORY\LOG_CONSTANTS.D

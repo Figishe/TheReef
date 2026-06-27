@@ -1,0 +1,33 @@
+
+var int ArrivedToReefCoast;
+
+const int MIS_INACTIVE = 0;
+const int MIS_ACTIVE = 1;
+const int MIS_COMPLETED = 2;
+const int MIS_FAILED = 3;
+
+var int MIS_Arrival_status;
+var int MIS_DestroyedBridge_status;
+var int MIS_Hunt_status;
+var int MIS_Detour_status;
+var int MIS_Headache_status;
+var int MIS_WindCatcher_status;
+var int MIS_Ascent_status;
+var int AscentLevel;
+var int MIS_Crossbow_status;
+
+var int NecklaceEquipped;
+var int SignetRingEquipped;
+
+var int Dist_ReactBridgeDestroyed;
+var int Dist_ReactRoadRockslide;
+var int Dist_ReactGoSeekPlanksOnCape;
+var int Dist_ReactGoSeekPlanksInBarn;
+var int Dist_ReactGoSeekPlanksInForest;
+var int Dist_ReactGoSeekPlanksFarAway;
+var int Dist_ReactGoSeekPlanksInArrivalBay;
+var int Dist_RiggerFarEnoughFromBaronForPrivate;
+
+var int Dist_WaypointClose;
+var int Dist_WaypointMid;
+var int Dist_WaypointFar;
