@@ -114,11 +114,12 @@ func void DIA_Baron_CrossbowStolen_Info()
     TRIA_Invite(Rigger);
     TRIA_Start();
     TRIA_Next(Baron);
+    AI_GotoWP(Rigger, "CAMP_REACHED_RIGGER");
 	AI_Output(self, other, "DIA_BARON_CROSSBOW_STOLEN_00_10"); //Вот же твари!
 	AI_Output(self, other, "DIA_BARON_CROSSBOW_STOLEN_01_10"); //Мой арбалет! Я не успел среагировать, а эта паскуда схватила его и полетела!
 
     TRIA_Next(Rigger);
-    AI_TurnToNpc(self, Baron);
+    AI_TurnToNpc(self, other);
 	AI_Output(self, other, "DIA_BARON_CROSSBOW_STOLEN_02_05"); //Я видел! Когда услышал шум, побежал сюда и видел, как гарпия унесла его куда-то наверх!
     
     TRIA_Next(Baron);
