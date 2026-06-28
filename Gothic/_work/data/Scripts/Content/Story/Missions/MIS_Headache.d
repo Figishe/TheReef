@@ -98,10 +98,8 @@ FUNC INT DIA_Baron_HeadacheStatus_Condition()
 
 FUNC VOID DIA_Baron_HeadacheStatus_Info()
 {
-	// TODO: auto-react to any other dialogue instead; see vanilla guild greetings as a reference
 	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
-	AI_Output(self, other, "DIA_BARON_HERBS_STILL_NEEDED_00_10"); //Черт... Дай мне посидеть спокойно.
-	AI_StopProcessInfos(self);
+	DIA_Baron_TryAbortIfHeadache();
 };
 
 

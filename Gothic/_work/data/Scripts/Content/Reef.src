@@ -167,6 +167,7 @@ AI\ORC\TESTORCSLAVE.D
 STORY\WorldTime.D
 STORY\NPC\*.D
 
+STORY\Dialogues\*.D
 STORY\Missions\MIS_Intro.D
 STORY\Missions\MIS_Arrival.D
 STORY\Missions\MIS_RiggersGreed.D
@@ -177,7 +178,6 @@ STORY\Missions\MIS_Crossbow.D
 STORY\Missions\MIS_Headache.D
 STORY\Missions\MIS_Ascent.D
 STORY\Missions\*.D
-STORY\Dialogues\*.D
 THEREEF\StoryDebug.D
 STORY\STARTUP.D
 
