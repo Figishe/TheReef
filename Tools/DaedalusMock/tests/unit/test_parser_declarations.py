@@ -54,3 +54,20 @@ def test_parses_comments_function_references_and_ikarus_dereference() -> None:
     assert isinstance(assignment, ast.Assignment)
     assert isinstance(assignment.value, ast.Unary)
     assert assignment.value.operator == "_^"
+
+
+def test_parses_const_array_declarations_with_array_literals() -> None:
+    module = parse_source(
+        """
+        const string TXT_GUILDS[GIL_MAX] = { "NONE", "PAL" };
+        """,
+        "Story/Text.d",
+    )
+
+    declaration = module.declarations[0]
+    assert isinstance(declaration, ast.ConstDecl)
+    assert declaration.name == "TXT_GUILDS"
+    assert isinstance(declaration.size, ast.Name)
+    assert declaration.size.value == "GIL_MAX"
+    assert isinstance(declaration.value, ast.ArrayLiteral)
+    assert [item.value for item in declaration.value.values] == ["NONE", "PAL"]

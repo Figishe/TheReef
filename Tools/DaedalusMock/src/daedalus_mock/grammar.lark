@@ -8,10 +8,13 @@ start: declaration*
             | function_decl
             | ";"
 
-const_decl: CONST type NAME "=" expr ";"
+const_decl: CONST type NAME array_size? "=" const_value ";"
+?const_value: expr
+            | array_literal
 var_decl: VAR type var_spec ("," var_spec)* ";"
 var_spec: NAME array_size?
 array_size: "[" expr "]"
+array_literal: "{" [expr ("," expr)*] ","? "}"
 
 class_decl: CLASS NAME "{" var_decl* "}" ";"?
 prototype_decl: PROTOTYPE NAME "(" NAME ")" (block ";"? | ";")

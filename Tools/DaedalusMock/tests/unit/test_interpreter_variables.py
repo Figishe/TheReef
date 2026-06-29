@@ -30,6 +30,16 @@ def test_globals_and_arrays_receive_type_defaults() -> None:
     assert interpreter.get_global("items") == [0, 0, 0]
 
 
+def test_const_arrays_are_initialized_from_array_literals() -> None:
+    interpreter = _interpreter(
+        """
+        const string TXT_GUILDS[2] = { "NONE", "PAL" };
+        """
+    )
+
+    assert interpreter.get_global("TXT_GUILDS") == ["NONE", "PAL"]
+
+
 def test_parameters_are_fresh_and_shadow_globals() -> None:
     interpreter = _interpreter(
         """

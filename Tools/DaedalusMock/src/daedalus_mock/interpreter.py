@@ -385,6 +385,8 @@ class Interpreter:
     ) -> object:
         if isinstance(expression, ast.Literal):
             return expression.value
+        if isinstance(expression, ast.ArrayLiteral):
+            return [self._evaluate(value, frame) for value in expression.values]
         if isinstance(expression, ast.Name):
             return self._name_value(expression.value, frame)
         if isinstance(expression, ast.Member):

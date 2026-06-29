@@ -35,6 +35,7 @@ class Module:
 class ConstDecl:
     type: TypeRef
     name: str
+    size: Expression | None
     value: Expression
     span: SourceSpan
 
@@ -130,6 +131,11 @@ class Literal:
 
 
 @dataclass(frozen=True, slots=True)
+class ArrayLiteral:
+    values: tuple[Expression, ...]
+
+
+@dataclass(frozen=True, slots=True)
 class Unary:
     operator: str
     operand: Expression
@@ -165,4 +171,6 @@ Declaration: TypeAlias = (
     ConstDecl | VarDecl | ClassDecl | PrototypeDecl | InstanceDecl | FunctionDecl
 )
 Statement: TypeAlias = VarDecl | IfStmt | ReturnStmt | Assignment | ExprStmt | Block
-Expression: TypeAlias = Name | Literal | Unary | Binary | Member | Index | Call
+Expression: TypeAlias = (
+    Name | Literal | ArrayLiteral | Unary | Binary | Member | Index | Call
+)

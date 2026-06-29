@@ -49,9 +49,22 @@ class _AstBuilder(Transformer):
         _keyword: Token,
         type_ref: ast.TypeRef,
         name: Token,
-        value: ast.Expression,
+        *tail: ast.Expression,
     ) -> ast.ConstDecl:
-        return ast.ConstDecl(type_ref, str(name), value, _span(meta, self.path))
+        size: ast.Expression | None = None
+        value: ast.Expression | None = None
+        for item in tail:
+            if value is None and isinstance(item, ast.ArrayLiteral | ast.Binary | ast.Call | ast.Index | ast.Literal | ast.Member | ast.Name | ast.Unary):
+                if size is not None:
+                    value = item
+                elif len(tail) == 1:
+                    value = item
+                else:
+                    size = item
+            else:
+                value = item
+        assert value is not None
+        return ast.ConstDecl(type_ref, str(name), size, value, _span(meta, self.path))
 
     @v_args(meta=True, inline=True)
     def var_decl(
@@ -192,6 +205,9 @@ class _AstBuilder(Transformer):
 
     def string(self, value: Token) -> ast.Literal:
         return ast.Literal(python_ast.literal_eval(str(value)))
+
+    def array_literal(self, *values: ast.Expression) -> ast.ArrayLiteral:
+        return ast.ArrayLiteral(tuple(values))
 
     def true(self, _value: Token) -> ast.Literal:
         return ast.Literal(1)

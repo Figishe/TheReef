@@ -297,6 +297,8 @@ class Linker:
     def _resolve_declaration(self, declaration: ast.Declaration, path: Path) -> None:
         if isinstance(declaration, ast.ConstDecl):
             self._require_type(TypeSpec(declaration.type.name))
+            if declaration.size is not None:
+                self._resolve_expr(declaration.size, _Scope(), path)
             self._resolve_expr(declaration.value, _Scope(), path)
         elif isinstance(declaration, ast.VarDecl):
             self._require_type(TypeSpec(declaration.type.name))
@@ -393,6 +395,10 @@ class Linker:
                     return field
             return self._resolve_name(expression.value, scope, path)
         if isinstance(expression, ast.Literal):
+            return None
+        if isinstance(expression, ast.ArrayLiteral):
+            for value in expression.values:
+                self._resolve_expr(value, scope, path)
             return None
         if isinstance(expression, ast.Unary):
             return self._resolve_expr(expression.operand, scope, path)
