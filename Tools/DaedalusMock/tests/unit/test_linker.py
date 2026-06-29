@@ -138,6 +138,22 @@ def test_function_value_can_reference_a_later_declaration() -> None:
     Linker().link([module])
 
 
+def test_initializer_can_reference_earlier_field_value_by_name() -> None:
+    module = parse_source(
+        """
+        class C_ITEM {
+            var string name, description;
+        };
+        instance Item(C_ITEM) {
+            name = "Soup";
+            description = name;
+        };
+        """
+    )
+
+    Linker().link([module])
+
+
 def test_external_symbols_resolve_data_types_and_function_signatures(
     tmp_path: Path,
 ) -> None:

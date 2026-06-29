@@ -13,6 +13,10 @@ type = "C_NPC"
 name = "Mst_Default_Shadowbeast"
 type = "C_NPC"
 
+[[prototypes]]
+name = "Mst_Default_Harpie"
+type = "C_NPC"
+
 [[types]]
 name = "zCVob"
 fields = [
@@ -27,8 +31,17 @@ fields = [
 ]
 
 [[data]]
-name = "DIALOG_ENDE"
+name = "PD_ITEM_MOBSI"
 type = "string"
+
+[[data]]
+name = "MAX_SPELL"
+type = "int"
+
+
+[[data]]
+name = "WindCatcherHeardMutter"
+type = "int"
 
 [[data]]
 name = "shadowbeastKilledNearBaron"
@@ -103,26 +116,6 @@ name = "ItAmBolt"
 type = "C_ITEM"
 
 [[data]]
-name = "ItFoMoleratMeatRaw"
-type = "C_ITEM"
-
-[[data]]
-name = "ItFoShadowbeastMeatRaw"
-type = "C_ITEM"
-
-[[data]]
-name = "ItPl_HeadacheHerb"
-type = "C_ITEM"
-
-[[data]]
-name = "ItFoSoup"
-type = "C_ITEM"
-
-[[data]]
-name = "ItKeGuard"
-type = "C_ITEM"
-
-[[data]]
 name = "ItKeLockpick"
 type = "C_ITEM"
 
@@ -140,14 +133,6 @@ type = "C_ITEM"
 
 [[data]]
 name = "ORG_ARMOR_L"
-type = "C_ITEM"
-
-[[data]]
-name = "RF_ARMOR_BARN"
-type = "C_ITEM"
-
-[[data]]
-name = "RF_ARMOR_GROTTO"
 type = "C_ITEM"
 
 [[data]]

@@ -18,7 +18,7 @@ const int	Value_CrawlerSuppe	=	10;		const int	HP_CrawlerSuppe		=	15;
 
 const int	Value_FleischRoh	=	 5;		const int	HP_FleischRoh		=	10;
 const int	Value_Brot			=	 8;		const int	HP_Brot				=	12;
-const int	Value_Käse			=	10;		const int	HP_Käse				=	15;
+const int	Value_Kase			=	10;		const int	HP_Kase				=	15;
 const int	Value_Fleisch		=	 8;		const int	HP_Fleisch			=	15; // Rohes Fleisch mit Pfanne benutzt
 const int	Value_Schinken		=	12;		const int	HP_Schinken			=	18;
 
@@ -33,12 +33,12 @@ const int	Value_Mondschatten	=	12;		const int	HP_Mondschatten		=	24;
 const int	Value_Orkblatt		=	13;		const int	HP_Orkblatt			=	26;
 const int	Value_Eichenblatt	=	14;		const int	HP_Eichenblatt		=	28;
 
-const int	Value_Höllenpilz	=	 3;		const int	HP_Höllenpilz		=	 6;
+const int	Value_Hollenpilz	=	 3;		const int	HP_Hollenpilz		=	 6;
 const int	Value_Sklavenbrot	=	 9;		const int	HP_Sklavenbrot		=	15;
 
-const int	Value_Heilkräuter1	=	14;		const int	HP_Heilkräuter1		=	30;
-const int	Value_Heilkräuter2	=	19;		const int	HP_Heilkräuter2		=	39;
-const int	Value_Heilkräuter3	=	24;		const int	HP_Heilkräuter3		=	49;
+const int	Value_Heilkrauter1	=	14;		const int	HP_Heilkrauter1		=	30;
+const int	Value_Heilkrauter2	=	19;		const int	HP_Heilkrauter2		=	39;
+const int	Value_Heilkrauter3	=	24;		const int	HP_Heilkrauter3		=	49;
 
 // Fixme: Trollkirsche als Handelsware mit Wert?
 const int	Value_Trollkirsche	=	15;		const int	HP_Trollkirsche		=	-20;
@@ -120,7 +120,7 @@ INSTANCE ItFoApple(C_Item)
 /******************************************************************************************/
 INSTANCE ItFo_wineberrys_01(C_Item)
 {	
-	name 				=	"Âèíîãðàä";
+	name 				=	"Âèíîãðàa";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -247,20 +247,20 @@ INSTANCE ItFoCheese(C_Item)
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
 
-	value 				=	Value_Käse;
+	value 				=	Value_Kase;
 
 	visual 				=	"ItFo_Cheese_01.3ds";
 	scemeName			=	"FOODHUGE";
 	on_state[0]			=	UseCheese;
 
 	description			= name;
-	TEXT[1]				= NAME_Bonus_HP;				COUNT[1]	= HP_Käse;
-	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Käse;
+	TEXT[1]				= NAME_Bonus_HP;				COUNT[1]	= HP_Kase;
+	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Kase;
 };
 
 	FUNC VOID UseCheese()
 	{
-		Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_Käse);
+		Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_Kase);
 	};
 
 /******************************************************************************************/
@@ -369,7 +369,7 @@ INSTANCE ItFoCrawlersoup(C_Item)
 /******************************************************************************************/
 INSTANCE ItFo_Potion_Water_01(C_Item)
 {
-	name 			=	"Âîäà";
+	name 			=	"Âîaà";
 
 	mainflag 		=	ITEM_KAT_FOOD;
 	flags 			=	ITEM_MULTI;
@@ -713,7 +713,7 @@ INSTANCE ItFo_Plants_OrcHerb_01(C_Item)
 /******************************************************************************************/
 INSTANCE ItFo_Plants_OrcHerb_02(C_Item)
 {	
-	name 				=	"Äóáîâûé ëèñò";
+	name 				=	"aóáîâûé ëèñò";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -741,12 +741,12 @@ INSTANCE ItFo_Plants_OrcHerb_02(C_Item)
 /*****************************************************************************************/
 INSTANCE ItFo_Plants_mushroom_01(C_Item)
 {	
-	name 				=	"Àäñêèé ãðèá";
+	name 				=	"Àañêèé ãðèá";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
 
-	value 				=	Value_Höllenpilz;
+	value 				=	Value_Hollenpilz;
 
 	visual 				=	"ItFo_Plants_mushroom_01.3ds";
 	material 			=	MAT_WOOD;
@@ -754,14 +754,14 @@ INSTANCE ItFo_Plants_mushroom_01(C_Item)
 	scemeName			=	"FOOD";
 
 	description			= name;
-	TEXT[1]				= NAME_Bonus_HP;				COUNT[1]	= HP_Höllenpilz;
-	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Höllenpilz;
+	TEXT[1]				= NAME_Bonus_HP;				COUNT[1]	= HP_Hollenpilz;
+	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Hollenpilz;
 };
 
 		func void Usemush ()
 		{
-			Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_Höllenpilz);
-			PrintDebugNpc 		(PD_ITEM_MOBSI, "Ich esse Höllenpilz");
+			Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_Hollenpilz);
+			PrintDebugNpc 		(PD_ITEM_MOBSI, "Ich esse Hollenpilz");
 		};
 
 /*****************************************************************************************/
@@ -792,16 +792,16 @@ INSTANCE ItFo_Plants_mushroom_02(C_Item)
 
 
 /*****************************************************************************************/
-//								HEILKRÄUTER
+//								HEILKRaUTER
 /*****************************************************************************************/
 INSTANCE ItFo_Plants_Herb_01(C_Item)
 {	
-	name 				=	"Öåëèòåëüíûå òðàâû";
+	name 				=	"oåëèòåëüíûå òðàâû";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
 
-	value 				=	Value_Heilkräuter1;
+	value 				=	Value_Heilkrauter1;
 
 	visual 				=	"ItFo_Plants_Herb_01.3ds";
 	material 			=	MAT_WOOD;
@@ -809,25 +809,25 @@ INSTANCE ItFo_Plants_Herb_01(C_Item)
 	scemeName			=	"FOOD";
 
 	description			= name;
-	TEXT[1]				= NAME_Bonus_HP;				COUNT[1]	= HP_Heilkräuter1;
-	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Heilkräuter1;
+	TEXT[1]				= NAME_Bonus_HP;				COUNT[1]	= HP_Heilkrauter1;
+	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Heilkrauter1;
 };
 
 	func void UsePlants1 ()
 	{
-		Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_Heilkräuter1);
-		PrintDebugNpc 		(PD_ITEM_MOBSI, "Ich esse Heilkräuter");
+		Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_Heilkrauter1);
+		PrintDebugNpc 		(PD_ITEM_MOBSI, "Ich esse Heilkrauter");
 	};
 
 /******************************************************************************************/
 INSTANCE ItFo_Plants_Herb_02(C_Item)
 {	
-	name 				=	"Öåëèòåëüíûå òðàâû";
+	name 				=	"oåëèòåëüíûå òðàâû";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
 
-	value 				=	Value_Heilkräuter2;
+	value 				=	Value_Heilkrauter2;
 
 	visual 				=	"ItFo_Plants_Herb_02.3ds";
 	material 			=	MAT_WOOD;
@@ -835,25 +835,25 @@ INSTANCE ItFo_Plants_Herb_02(C_Item)
 	scemeName			=	"FOOD";
 
 	description			= name;
-	TEXT[1]				= NAME_Bonus_HP;				COUNT[1]	= HP_Heilkräuter2;
-	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Heilkräuter2;
+	TEXT[1]				= NAME_Bonus_HP;				COUNT[1]	= HP_Heilkrauter2;
+	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Heilkrauter2;
 };
 
 		func void UsePlants2 ()
 		{
-		Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_Heilkräuter2);
+		Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_Heilkrauter2);
 		PrintDebugNpc 		(PD_ITEM_MOBSI, "Ich esse Heilpflanzen");
 	};
 
 /******************************************************************************************/
 INSTANCE ItFo_Plants_Herb_03(C_Item)
 {	
-	name 				=	"Öåëèòåëüíûå òðàâû";
+	name 				=	"oåëèòåëüíûå òðàâû";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
 
-	value 				=	Value_Heilkräuter3;
+	value 				=	Value_Heilkrauter3;
 
 	visual 				=	"ItFo_Plants_Herb_03.3ds";
 	material 			=	MAT_WOOD;
@@ -861,13 +861,13 @@ INSTANCE ItFo_Plants_Herb_03(C_Item)
 	scemeName			=	"FOOD";
 
 	description			= name;
-	TEXT[1]				= NAME_Bonus_HP;				COUNT[1]	= HP_Heilkräuter3;
-	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Heilkräuter3;
+	TEXT[1]				= NAME_Bonus_HP;				COUNT[1]	= HP_Heilkrauter3;
+	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Heilkrauter3;
 };
 
 	func void UsePlants3 ()
 	{			
-			Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_Heilkräuter3);
+			Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_Heilkrauter3);
 			PrintDebugNpc 		(PD_ITEM_MOBSI, "Ich esse Heilpflanzen");
 	};
 
@@ -902,7 +902,7 @@ instance ItFo_Plants_Bloodwood_01 (C_ITEM)
 /******************************************************************************************/
 instance ItFo_Plants_Towerwood_01 (C_ITEM)
 {	
-	name 					=	"Ñåìÿ äóáà";
+	name 					=	"Ñåìÿ aóáà";
 
 	mainflag 				=	ITEM_KAT_FOOD;
 	flags 					=	ITEM_MULTI;	
@@ -1007,7 +1007,7 @@ INSTANCE ItFo_Plants_Stoneroot_01(C_Item)
 /******************************************************************************************/  
 INSTANCE ItFo_Plants_Stoneroot_02(C_Item)
 {	
-	name 				=	"Äðàêîíèé êîðåíü";
+	name 				=	"aðàêîíèé êîðåíü";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	

@@ -1,3 +1,20 @@
+/******************************************************************************************/
+INSTANCE ItKeGuard(C_Item)
+{
+	name 				=	"Ключ от двери на балкон";
+
+	mainflag 			=	ITEM_KAT_NONE;
+	flags 				=	0;
+
+	value 				=	0;
+
+	visual 				=	"ItKe_Key_04.3ds";
+	material 			=	MAT_METAL;
+
+	description			= name;
+	TEXT[4]				= NAME_Value;					COUNT[4]	= 0;
+};
+
 instance RF_ARMOR_BARN(C_Item)
 {
 	name 					=	"Рабочие штаны";

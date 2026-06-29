@@ -141,24 +141,6 @@ INSTANCE ItKeKey4(C_Item)
 	TEXT[4]				= NAME_Value;					COUNT[4]	= Value_Schlьssel;
 };
 
-/******************************************************************************************/
-INSTANCE ItKeGuard(C_Item)
-{
-	name 				=	"Ключ от двери на балкон";
-
-	mainflag 			=	ITEM_KAT_NONE;
-	flags 				=	0;
-
-	value 				=	Value_Schlьssel;
-
-	visual 				=	"ItKe_Key_04.3ds";
-	material 			=	MAT_METAL;
-
-	description			= name;
-	TEXT[4]				= NAME_Value;					COUNT[4]	= Value_Schlьssel;
-};
-
-
 
 
 /******************************************************************************************/

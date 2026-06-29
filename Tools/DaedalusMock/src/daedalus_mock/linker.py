@@ -329,7 +329,11 @@ class Linker:
                         and isinstance(statement.value, ast.Name)
                     ):
                         target = self._find_field(owner.type, statement.target.value)
-                        value = self._resolve_name(statement.value.value, _Scope(), path)
+                        value = self._resolve_name(
+                            statement.value.value,
+                            _Scope(initializer_type=owner.type),
+                            path,
+                        )
                         if target is not None:
                             owner.references[target.name.casefold()] = value
         elif isinstance(declaration, ast.FunctionDecl):

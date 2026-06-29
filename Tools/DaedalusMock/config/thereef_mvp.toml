@@ -6,7 +6,12 @@ entries = [
     "_intern/Classes.d",
     "AI/AI_Intern/AI_Constants.d",
     "Story/Story_Globals.d",
+    "TheReef/TheReefStoryGlobals.d",
     "Story/NPC_Globals.d",
+    "Story/Text.d",
+
+    "Items/Food.d",
+    "Items/ReefItems.d",
 
     "Story/NPC/NPC_Baron.d",
     "Story/NPC/NPC_ButcherProxy.d",
@@ -16,6 +21,11 @@ entries = [
     "Story/NPC/PC_Hero.d",
     "Story/NPC/PC_Rockefeller.d",
 
+    "Story/Dialogues/DIA_Baron.d",
+    "Story/Dialogues/DIA_FoundArmor.d",
+    "Story/Dialogues/DIA_Hermit.d",
+    "Story/Dialogues/DIA_Rigger.d",
+
     "Story/Missions/C_Rigger_SearchPlanksTooFar.d",
     "Story/Missions/MIS_Intro.d",
     "Story/Missions/MIS_Arrival.d",
@@ -23,12 +33,10 @@ entries = [
     "Story/Missions/MIS_DestroyedBridge.d",
     "Story/Missions/MIS_Hunt.d",
     "Story/Missions/MIS_Detour.d",
+    "Story/Missions/MIS_Crossbow.d",
     "Story/Missions/MIS_Headache.d",
-
-    "Story/Dialogues/DIA_Baron.d",
-    "Story/Dialogues/DIA_FoundArmor.d",
-    "Story/Dialogues/DIA_Hermit.d",
-    "Story/Dialogues/DIA_Rigger.d",
+    "Story/Missions/MIS_WindCatcher.d",
+    "Story/Missions/MIS_Ascent.d",
 
     "Story/Startup.d",
 ]
