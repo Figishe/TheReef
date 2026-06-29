@@ -56,6 +56,11 @@ func void B_GiveDeathInv ()
 	{
 		if (self.aivar[AIV_MM_REAL_ID]==ID_BLOODFLY)			{	CreateInvItems(self,ItAt_Bloodfly_02,1);};
 	};
+
+	if (Knows_GetBFWings == TRUE)
+	{
+		if (self.aivar[AIV_MM_REAL_ID]==ID_BLOODFLY)			{	CreateInvItems(self,ItAt_Bloodfly_01,2);	};
+	}
 	
 	if (self.aivar[AIV_MM_REAL_ID]==ID_FIREWARAN)			{	CreateInvItems(self,ItAt_Waran_01,		1);	};	//Zunge eines Feuerwarans
 	if (self.aivar[AIV_MM_REAL_ID]==ID_SHADOWBEAST)			{	CreateInvItems(self,ItAt_Shadow_02,		1); };	//Horn eines Shadowbeasts

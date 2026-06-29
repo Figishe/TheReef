@@ -68,21 +68,4 @@ INSTANCE Bloodfly	(Mst_Default_Bloodfly)
 {
 	Set_Bloodfly_Visuals();
 	Npc_SetToFistMode(self);
-	
-	CreateInvItems (self, ItAt_Bloodfly_01, 2);	// 2 Flügel
-};
-
-
-/*************************************************************************
-**	Bloodfly für Mission: Mis_1_Psi_HelpBrothers						**
-*************************************************************************/
-
-INSTANCE HelpBrothers_Bloodfly (Mst_Default_Bloodfly)			
-{
-	Set_Bloodfly_Visuals();
-	Npc_SetToFistMode(self);
-
-	CreateInvItems (self, ItAt_Bloodfly_01, 2);	// 2 Flügel
-		
-	name							=	"ְדנוססטגםûי רונרוםü";
 };

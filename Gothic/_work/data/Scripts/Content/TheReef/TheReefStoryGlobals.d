@@ -37,3 +37,5 @@ var int Read_NavigatorWeatherLog;
 var int Read_SailorLetter;
 var int Read_WinchFaultReport;
 var int Read_CaptainChainLog;
+
+var int Knows_GetBFWings;

@@ -27,6 +27,15 @@ FUNC INT DIA_Hermit_WindcatcherWhatWings_Condition()
 	return TRUE;
 };
 
+func void LearnHowToGetBFWings()
+{
+	Knows_GetBFWings = TRUE;
+	PrintScreen	("Обучен удалению крыльев", -1,-1,"FONT_OLD_20_WHITE.TGA",2);
+	Wld_InsertNpc(Bloodfly, "WINDCATCHER_BLOODFLY_01");
+	Wld_InsertNpc(Bloodfly, "WINDCATCHER_BLOODFLY_02");
+	Wld_InsertNpc(Bloodfly, "WINDCATCHER_BLOODFLY_03");
+};
+
 FUNC VOID DIA_Hermit_WindcatcherWhatWings_Info()
 {
 	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_00_15"); //О каких крыльях ты говоришь?
@@ -38,7 +47,7 @@ FUNC VOID DIA_Hermit_WindcatcherWhatWings_Info()
 	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_06_15"); //Ты делаешь эти штуки из крыльев шершней?
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_07_04"); //Да, из них! Берешь да вырываешь крылья! Они тонкие, прочные.
 	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_08_15"); //Никогда бы не подумал, что их крылья кому-то полезны.
-	// TODO: learn how to collect wings
+	AI_Function(hero, LearnHowToGetBFWings);
 };
 
 
