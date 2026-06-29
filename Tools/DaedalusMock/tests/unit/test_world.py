@@ -5,6 +5,7 @@ import pytest
 
 from daedalus_mock.builtins import (
     GothicRuntime,
+    MissingWaypointWarning,
     TIER_A_BUILTINS,
     UnimplementedBuiltinWarning,
     gothic_builtin_registry,
@@ -244,6 +245,32 @@ def test_missing_position_returns_sentinel_and_diagnostic() -> None:
 
     assert result == runtime.missing_distance
     assert "NPC_Missing" in runtime.registry.diagnostics.messages[0]
+
+
+def test_missing_waypoint_builtins_warn_and_do_not_raise() -> None:
+    runtime = GothicRuntime(World(_waynet()))
+    baron = runtime.world.insert_npc(_template("NPC_Baron"), "START")
+    snap_before = baron.position
+
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        _call(runtime, "Wld_InsertNpc", _template("NPC_Hermit"), "UNKNOWN", returns="void")
+        _call(runtime, "AI_GotoWP", baron, "UNKNOWN", returns="void")
+        _call(runtime, "AI_Teleport", baron, "UNKNOWN", returns="void")
+
+    missing = [
+        warning
+        for warning in caught
+        if issubclass(warning.category, MissingWaypointWarning)
+    ]
+    assert len(missing) == 3
+    assert len(runtime.world.entities) == 1
+    assert baron.position == snap_before
+    assert runtime.registry.diagnostics.messages == (
+        "cannot insert NPC_Hermit: waypoint 'UNKNOWN' is missing",
+        "cannot move NPC_Baron: waypoint 'UNKNOWN' is missing",
+        "cannot move NPC_Baron: waypoint 'UNKNOWN' is missing",
+    )
 
 
 def test_tier_a_inventory_and_equipment_builtins_use_identity() -> None:

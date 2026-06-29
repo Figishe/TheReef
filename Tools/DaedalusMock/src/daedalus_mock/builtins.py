@@ -22,6 +22,10 @@ class UnimplementedBuiltinError(RuntimeError):
     pass
 
 
+class MissingWaypointWarning(UserWarning):
+    pass
+
+
 class BuiltinKind(str, Enum):
     STATEFUL = "stateful"
     RECORDED_NOOP = "recorded_noop"
@@ -339,6 +343,17 @@ class GothicRuntime:
             and id(info) not in self._known_infos
         )
 
+    def _warn_missing_waypoint(
+        self,
+        *,
+        action: str,
+        subject: str,
+        waypoint: str,
+    ) -> None:
+        message = f"cannot {action} {subject}: waypoint {waypoint!r} is missing"
+        self.registry.diagnostics.record(message)
+        warnings.warn(message, MissingWaypointWarning, stacklevel=3)
+
 
 def gothic_builtin_registry(runtime: GothicRuntime) -> BuiltinRegistry:
     return runtime.registry
@@ -351,15 +366,11 @@ def _register_tier_a(
     registry.register("Npc_GetDistToNpc", runtime._distance_between)
     registry.register(
         "AI_Teleport",
-        lambda npc, waypoint: runtime.world.move_to_waypoint(
-            runtime._require_entity(npc), waypoint
-        ),
+        lambda npc, waypoint: _move_to_waypoint(runtime, npc, waypoint),
     )
     registry.register(
         "AI_GotoWP",
-        lambda npc, waypoint: runtime.world.move_to_waypoint(
-            runtime._require_entity(npc), waypoint
-        ),
+        lambda npc, waypoint: _move_to_waypoint(runtime, npc, waypoint),
     )
     registry.register(
         "AI_GotoNpc",
@@ -369,9 +380,7 @@ def _register_tier_a(
     )
     registry.register(
         "Wld_InsertNpc",
-        lambda template, waypoint: runtime.world.insert_npc(
-            _require_template(template), waypoint
-        ),
+        lambda template, waypoint: _insert_npc(runtime, template, waypoint),
     )
     registry.register(
         "Hlp_GetNpc",
@@ -521,6 +530,37 @@ def _start_dialogue(runtime: GothicRuntime, npc: object) -> None:
 
 def _stop_dialogue(runtime: GothicRuntime) -> None:
     runtime.end_dialogue()
+
+
+def _move_to_waypoint(
+    runtime: GothicRuntime, npc: object, waypoint: object
+) -> None:
+    entity = runtime._require_entity(npc)
+    waypoint_name = str(waypoint)
+    try:
+        runtime.world.move_to_waypoint(entity, waypoint_name)
+    except MissingWaypointError:
+        runtime._warn_missing_waypoint(
+            action="move",
+            subject=entity.template.name,
+            waypoint=waypoint_name,
+        )
+
+
+def _insert_npc(
+    runtime: GothicRuntime, template: object, waypoint: object
+) -> Entity | None:
+    npc_template = _require_template(template)
+    waypoint_name = str(waypoint)
+    try:
+        return runtime.world.insert_npc(npc_template, waypoint_name)
+    except MissingWaypointError:
+        runtime._warn_missing_waypoint(
+            action="insert",
+            subject=npc_template.name,
+            waypoint=waypoint_name,
+        )
+        return None
 
 
 def _transfer_items(
