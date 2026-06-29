@@ -311,6 +311,7 @@ func void DIA_Hermit_FoliantHermitComment_Info()
 	AI_Output(hero, self, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_01_15"); //Мы нашли ее в месте крушения.
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_02_04"); //Книги, книги, книги.
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_03_04"); //Много историй, да все вьются вокруг да около.
+	HermitMutterTheme = MUTTER_FOLIANT;
 
 	AI_StandUp(self);
 

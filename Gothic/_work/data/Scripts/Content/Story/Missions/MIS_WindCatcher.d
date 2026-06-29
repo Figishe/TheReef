@@ -47,7 +47,45 @@ FUNC VOID DIA_Hermit_WindcatcherWhatWings_Info()
 	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_06_15"); //Ты делаешь эти штуки из крыльев шершней?
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_07_04"); //Да, из них! Берешь да вырываешь крылья! Они тонкие, прочные.
 	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_08_15"); //Никогда бы не подумал, что их крылья кому-то полезны.
+	HermitMutterTheme = MUTTER_WINGS;
 	AI_Function(hero, LearnHowToGetBFWings);
+};
+
+
+instance DIA_Hermit_WindcatcherDeliverWings (C_INFO)
+{
+	npc			= NPC_Hermit;
+	nr			= 1;
+	condition	= DIA_Hermit_WindcatcherDeliverWings_Condition;
+	information	= DIA_Hermit_WindcatcherDeliverWings_Info;
+	permanent	= false;
+	important	= false;
+};
+
+func int DIA_Hermit_WindcatcherDeliverWings_Condition()
+{
+	return (MIS_WindCatcher_status == MIS_ACTIVE) && (Npc_HasItems(other, ItAt_Bloodfly_01) >= 2);
+};
+
+func void DIA_Hermit_WindcatcherDeliverWings_Info()
+{
+	B_GiveInvItems(other, self, ItAt_Bloodfly_01, 2);
+	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_DELIVER_WINGS_00_15"); //Я принес тебе крылья шершней.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_DELIVER_WINGS_01_04"); //Крылья? Да, да, крылья! Давай сюда!
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_DELIVER_WINGS_02_04"); //Будет новый ловец. Старый-то истрепался.
+
+	if Npc_KnowsInfo(other, DIA_Hermit_HerbsStolen)
+	{
+		AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_HERBS_TOLERATED_00_04"); //Там взял, тут принес. Равновесие, благодать.
+	}
+	else
+	{
+		AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_REWARD_ASK_00_04"); //И что ты хочешь взамен? Не просто так ведь помог?
+	};
+
+	
+	MIS_WindCatcher_status = MIS_COMPLETED;
+	HermitMutterTheme = MUTTER_SHIPWRECK;
 };
 
 

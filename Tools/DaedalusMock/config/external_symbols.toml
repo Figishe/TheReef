@@ -38,11 +38,6 @@ type = "string"
 name = "MAX_SPELL"
 type = "int"
 
-
-[[data]]
-name = "WindCatcherHeardMutter"
-type = "int"
-
 [[data]]
 name = "shadowbeastKilledNearBaron"
 type = "int"
@@ -109,6 +104,10 @@ type = "C_ITEM"
 
 [[data]]
 name = "GRD_ARMOR_M"
+type = "C_ITEM"
+
+[[data]]
+name = "ItAt_Bloodfly_01"
 type = "C_ITEM"
 
 [[data]]

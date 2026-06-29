@@ -5,7 +5,48 @@
 //  The NPC sits on a nearby bench and occasionally mutters SVM lines.
 //////////////////////////////////////////////////////////////////////////
 
-var int WindCatcherHeardMutter;
+func string ZS_Mutter_SelectPhrase(var int theme, var int rnd100)
+{
+    if (theme == MUTTER_WINGS)
+    {
+        if      (rnd100 < 33)   { return "$HermitMutterWings01"; }
+        else if (rnd100 < 66)   { return "$HermitMutterWings02"; }
+        else                    { return "$HermitMutterWings03"; };
+    }
+    else if (theme == MUTTER_SHIPWRECK)
+    {
+        if      (rnd100 < 20)   { return "$HermitMutterShipwreck01"; }
+        else if (rnd100 < 40)   { return "$HermitMutterShipwreck02"; }
+        else if (rnd100 < 60)   { return "$HermitMutterShipwreck03"; }
+        else if (rnd100 < 80)   { return "$HermitMutterShipwreck04"; }
+        else                    { return "$HermitMutterShipwreck05"; };
+    }
+    else if (theme == MUTTER_FOLIANT)
+    {
+        if      (rnd100 < 12)   { return "$HermitMutterFoliant01"; }
+        else if (rnd100 < 24)   { return "$HermitMutterFoliant02"; }
+        else if (rnd100 < 36)   { return "$HermitMutterFoliant03"; }
+        else if (rnd100 < 48)   { return "$HermitMutterFoliant04"; }
+        else if (rnd100 < 60)   { return "$HermitMutterFoliant05"; }
+        else if (rnd100 < 72)   { return "$HermitMutterFoliant06"; }
+        else if (rnd100 < 84)   { return "$HermitMutterFoliant07"; }
+        else                    { return "$HermitMutterFoliant08"; };
+    }
+    else if (theme == MUTTER_HERBS_STOLEN)
+    {
+        if      (rnd100 < 12)   { return "$HermitMutterWings01"; }
+        else if (rnd100 < 24)   { return "$HermitMutterWings02"; }
+        else if (rnd100 < 36)   { return "$HermitMutterWings03"; }
+        else if (rnd100 < 48)   { return "$HermitMutterHerbs01"; }
+        else if (rnd100 < 60)   { return "$HermitMutterHerbs02"; }
+        else if (rnd100 < 72)   { return "$HermitMutterHerbs03"; }
+        else if (rnd100 < 84)   { return "$HermitMutterHerbs04"; }
+        else                    { return "$HermitMutterHerbs05"; };
+    };
+
+    return "$HermitMutterShipwreck05"; // failsafe
+};
+
 
 func void WindCatcher_OnMutterHeard(var C_NPC speaker)
 {
@@ -30,7 +71,6 @@ func void ZS_SitAndMutter()
 
     if (Npc_GetDistToWP(self, self.wp) > PERC_DIST_FLEE)
     {
-        PrintDebugNpc(PD_TA_CHECK, "...zu weit weg vom TA-Startpunkt!");
         AI_StandUp(self);
         AI_SetWalkmode(self, NPC_WALK);
         AI_GotoWP(self, self.wp);
@@ -45,40 +85,30 @@ func int ZS_SitAndMutter_Loop()
     {
         if (Wld_IsMobAvailable(self, "BENCH"))
         {
-            PrintDebugNpc(PD_TA_CHECK, "...Bank gefunden!");
             AI_UseMob(self, "BENCH", 1);
             self.aivar[AIV_HangAroundStatus] = 2;
         }
         else
         {
-            PrintDebugNpc(PD_TA_CHECK, "...keine Bank gefunden!");
             AI_StartState(self, ZS_StandAround, 1, "");
             return LOOP_CONTINUE;
         };
     }
-    else if (Npc_GetStateTime(self) >= 8)
+    else if (Npc_GetStateTime(self) >= 4 + Hlp_Random(5))
     {
-        var int mutter;
-        mutter = Hlp_Random(100);
+        var int rnd;
+        rnd = Hlp_Random(100);
 
-        if (mutter < 10)
+        var string phrase;
+        phrase = ZS_Mutter_SelectPhrase(HermitMutterTheme, rnd);
+
+        B_Say(self, NULL, phrase);
+        if STR_IndexOf(phrase, "Wings") > 0
         {
-            B_Say(self, NULL, "$HermitMutterWings01");
             WindCatcher_OnMutterHeard(self);
-            Npc_SetStateTime(self, 0);
-        }
-        else if (mutter < 20)
-        {
-            B_Say(self, NULL, "$HermitMutterWings02");
-            WindCatcher_OnMutterHeard(self);
-            Npc_SetStateTime(self, 0);
-        }
-        else if (mutter < 30)
-        {
-            B_Say(self, NULL, "$HermitMutterWings03");
-            WindCatcher_OnMutterHeard(self);
-            Npc_SetStateTime(self, 0);
         };
+        
+        Npc_SetStateTime(self, 0);
     };
 
     AI_Wait(self, 1);

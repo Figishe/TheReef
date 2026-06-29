@@ -2,7 +2,7 @@
 // 						Headache herbs
 // ************************************************************
 
-INSTANCE DIA_Hermit_HerbsAsk (C_INFO)
+instance DIA_Hermit_HerbsAsk (C_INFO)
 {
 	npc			= NPC_Hermit;
 	nr			= 1;
@@ -12,7 +12,7 @@ INSTANCE DIA_Hermit_HerbsAsk (C_INFO)
 	description	= "Есть у тебя трава, чтобы успокоить головную боль?";
 };
 
-FUNC INT DIA_Hermit_HerbsAsk_Condition()
+func int DIA_Hermit_HerbsAsk_Condition()
 {
 	if (MIS_Headache_status != MIS_ACTIVE)
 	{
@@ -27,7 +27,7 @@ FUNC INT DIA_Hermit_HerbsAsk_Condition()
 	return TRUE;
 };
 
-FUNC VOID DIA_Hermit_HerbsAsk_Info()
+func void DIA_Hermit_HerbsAsk_Info()
 {
 	AI_Output(hero, self, "DIA_HERMIT_HERBS_ASK_00_15"); //Есть у тебя трава, чтобы успокоить головную боль?
 	AI_Output(self, other, "DIA_HERMIT_HERBS_ASK_01_04"); //Есть, есть травушки. На грядке погляди!
@@ -41,7 +41,7 @@ FUNC VOID DIA_Hermit_HerbsAsk_Info()
 };
 
 
-INSTANCE DIA_Hermit_HerbsStolen (C_INFO)
+instance DIA_Hermit_HerbsStolen (C_INFO)
 {
 	npc			= NPC_Hermit;
 	nr			= 2;
@@ -51,7 +51,7 @@ INSTANCE DIA_Hermit_HerbsStolen (C_INFO)
 	important   = TRUE;
 };
 
-FUNC INT DIA_Hermit_HerbsStolen_Condition()
+func int DIA_Hermit_HerbsStolen_Condition()
 {
 	if (MIS_Headache_status != MIS_ACTIVE)
 	{
@@ -66,11 +66,12 @@ FUNC INT DIA_Hermit_HerbsStolen_Condition()
 	return (Npc_HasItems(hero, ItPl_HeadacheHerb) > 0);
 };
 
-FUNC VOID DIA_Hermit_HerbsStolen_Info()
+func void DIA_Hermit_HerbsStolen_Info()
 {
 	AI_Output(self, other, "DIA_HERMIT_HERBS_STOLEN_00_04"); //Взял... сорвал, не спросив. Должок, должок...
 	AI_Output(hero, self, "DIA_HERMIT_HERBS_STOLEN_01_15"); //Чего? Ты о траве?
 	AI_Output(self, other, "DIA_HERMIT_HERBS_STOLEN_02_04"); //Должок! Должок...
+	HermitMutterTheme = MUTTER_HERBS_STOLEN;
 	AI_StopProcessInfos(self);
 
 	if (MIS_WindCatcher_status == MIS_INACTIVE)
@@ -80,7 +81,7 @@ FUNC VOID DIA_Hermit_HerbsStolen_Info()
 };
 
 
-INSTANCE DIA_Baron_HeadacheStatus (C_INFO)
+instance DIA_Baron_HeadacheStatus (C_INFO)
 {
 	npc			= NPC_Baron;
 	nr			= 99;
@@ -91,19 +92,19 @@ INSTANCE DIA_Baron_HeadacheStatus (C_INFO)
 	description = "Каков план?";
 };
 
-FUNC INT DIA_Baron_HeadacheStatus_Condition()
+func int DIA_Baron_HeadacheStatus_Condition()
 {
 	return (MIS_Headache_status == MIS_ACTIVE);
 };
 
-FUNC VOID DIA_Baron_HeadacheStatus_Info()
+func void DIA_Baron_HeadacheStatus_Info()
 {
 	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
 	DIA_Baron_TryAbortIfHeadache();
 };
 
 
-INSTANCE DIA_Baron_HerbsDelivered (C_INFO)
+instance DIA_Baron_HerbsDelivered (C_INFO)
 {
 	npc			= NPC_Baron;
 	nr			= 1;
@@ -114,7 +115,7 @@ INSTANCE DIA_Baron_HerbsDelivered (C_INFO)
 	description = "Я принес тебе целебных трав.";
 };
 
-FUNC INT DIA_Baron_HerbsDelivered_Condition()
+func int DIA_Baron_HerbsDelivered_Condition()
 {
 	if (MIS_Headache_status != MIS_ACTIVE)
 	{
@@ -124,7 +125,7 @@ FUNC INT DIA_Baron_HerbsDelivered_Condition()
 	return (Npc_HasItems(hero, ItPl_HeadacheHerb) > 0);
 };
 
-FUNC VOID DIA_Baron_HerbsDelivered_Info()
+func void DIA_Baron_HerbsDelivered_Info()
 {
 	AI_Output(hero, self, "DIA_BARON_HERBS_DELIVERED_00_15"); //Я принес тебе целебных трав.
 	AI_Output(self, other, "DIA_BARON_HERBS_DELIVERED_01_10"); //Ну наконец! Давай сюда.

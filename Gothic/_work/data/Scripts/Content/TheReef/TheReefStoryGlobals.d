@@ -39,3 +39,11 @@ var int Read_WinchFaultReport;
 var int Read_CaptainChainLog;
 
 var int Knows_GetBFWings;
+var int WindCatcherHeardMutter;
+
+var int HermitMutterTheme;
+
+const int MUTTER_WINGS = 1;
+const int MUTTER_SHIPWRECK = 2;
+const int MUTTER_HERBS_STOLEN = 3;
+const int MUTTER_FOLIANT = 4;

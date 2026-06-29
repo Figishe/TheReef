@@ -193,6 +193,8 @@ func void STARTUP_REEFCOAST ()
 	Dist_WaypointMid = 600;
 	Dist_WaypointFar = 1000;
 
+	HermitMutterTheme = MUTTER_SHIPWRECK;
+
 	Wld_SetTime(5,10);
 	
 	Wld_InsertNpc(NPC_Baron,"ARRIVAL_BARON");

@@ -220,7 +220,24 @@ CLASS C_SVM
 	VAR	STRING	HermitMutterWings01;			// Hermit muttering to himself
 	VAR	STRING	HermitMutterWings02;			// Hermit muttering to himself
 	VAR	STRING	HermitMutterWings03;			// Hermit muttering to himself
-	VAR	STRING	HermitMutterWings04;			// Hermit muttering to himself
+	VAR	STRING	HermitMutterHerbs01;			// Hermit muttering to himself
+	VAR	STRING	HermitMutterHerbs02;			// Hermit muttering to himself
+	VAR	STRING	HermitMutterHerbs03;			// Hermit muttering to himself
+	VAR	STRING	HermitMutterHerbs04;			// Hermit muttering to himself
+	VAR	STRING	HermitMutterHerbs05;			// Hermit muttering to himself
+	VAR	STRING	HermitMutterShipwreck01;			// Hermit muttering to himself
+	VAR	STRING	HermitMutterShipwreck02;			// Hermit muttering to himself
+	VAR	STRING	HermitMutterShipwreck03;			// Hermit muttering to himself
+	VAR	STRING	HermitMutterShipwreck04;			// Hermit muttering to himself
+	VAR	STRING	HermitMutterShipwreck05;			// Hermit muttering to himself
+	VAR	STRING	HermitMutterFoliant01;			// Hermit muttering to himself
+	VAR	STRING	HermitMutterFoliant02;			// Hermit muttering to himself
+	VAR	STRING	HermitMutterFoliant03;			// Hermit muttering to himself
+	VAR	STRING	HermitMutterFoliant04;			// Hermit muttering to himself
+	VAR	STRING	HermitMutterFoliant05;			// Hermit muttering to himself
+	VAR	STRING	HermitMutterFoliant06;			// Hermit muttering to himself
+	VAR	STRING	HermitMutterFoliant07;			// Hermit muttering to himself
+	VAR	STRING	HermitMutterFoliant08;			// Hermit muttering to himself
 	VAR	STRING	Om;							// Оммм... (Meditation)
 
 // SC Dialog
@@ -500,9 +517,27 @@ instance SVM_5 (C_SVM)				//Lebenskьnstler, offen, Frцhlich. humorvoller Verarsc
 	Smalltalk22					=	"SVM_5_Smalltalk22"					;// ...держись. Лучше ни на что не натыкаться...
 	Smalltalk23					=	"SVM_5_Smalltalk23"					;// ...я думал, это выяснили еще очень давно...
 	Smalltalk24					=	"SVM_5_Smalltalk24"					;// ...давай поговорим о чем-нибудь еще...
-	HermitMutterWings01			=	"SVM_5_HermitMutterWings01"			;// Крылья, крылья...
-	HermitMutterWings02			=	"SVM_5_HermitMutterWings02"			;// Крылышки бы...
-	HermitMutterWings03			=	"SVM_5_HermitMutterWings03"			;// Где крылья? Нет крыльев!
+	HermitMutterWings01			=	"SVM_5_HermitMutterWings01"	;// Крылья, крылья...
+	HermitMutterWings02			=	"SVM_5_HermitMutterWings02"	;// Где крылья? Нет крыльев!
+	HermitMutterWings03			=	"SVM_5_HermitMutterWings03"	;// Крылышки бы...
+	HermitMutterHerbs01			=	"SVM_5_HermitMutterHerbs01"		;// Травку сорвал.
+	HermitMutterHerbs02			=	"SVM_5_HermitMutterHerbs02"		;// С корнем.
+	HermitMutterHerbs03			=	"SVM_5_HermitMutterHerbs03"		;// Должок.
+	HermitMutterHerbs04			=	"SVM_5_HermitMutterHerbs04"		;// Вершки да корешки.
+	HermitMutterHerbs05			=	"SVM_5_HermitMutterHerbs05"		;// Какая травка.
+	HermitMutterShipwreck01			=	"SVM_5_HermitMutterShipwreck01"	;// Корабль мертвецов!
+	HermitMutterShipwreck02			=	"SVM_5_HermitMutterShipwreck02"	;// Разбился в дребезги.
+	HermitMutterShipwreck03			=	"SVM_5_HermitMutterShipwreck03"	;// Море-то гневается.
+	HermitMutterShipwreck04			=	"SVM_5_HermitMutterShipwreck04"	;// Волна идет.
+	HermitMutterShipwreck05			=	"SVM_5_HermitMutterShipwreck05"	;// Пена морская!
+	HermitMutterFoliant01			=	"SVM_5_HermitMutterFoliant01"	;// Чужие книжки.
+	HermitMutterFoliant02			=	"SVM_5_HermitMutterFoliant02"	;// Чужие мысли.
+	HermitMutterFoliant03			=	"SVM_5_HermitMutterFoliant03"	;// В цепи!
+	HermitMutterFoliant04			=	"SVM_5_HermitMutterFoliant04"	;// Достали из моря!
+	HermitMutterFoliant05			=	"SVM_5_HermitMutterFoliant05"	;// Маги и книги.
+	HermitMutterFoliant06			=	"SVM_5_HermitMutterFoliant06"	;// Книжки что говорят?
+	HermitMutterFoliant07			=	"SVM_5_HermitMutterFoliant07"	;// Ко-ко-ко.
+	HermitMutterFoliant08			=	"SVM_5_HermitMutterFoliant08"	;// Причем тут я?
 	Om							= 	"SVM_5_Om"							;//Оммм...
 };
 

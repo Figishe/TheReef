@@ -33,13 +33,13 @@ instance DIA_Hermit_HermitIntro (C_INFO)
 	nr			= 1;
 	condition	= DIA_Hermit_HermitIntro_Condition;
 	information	= DIA_Hermit_HermitIntro_Info;
-	permanent	= 0;
-	important	= 1;
+	permanent	= false;
+	important	= true;
 };
 
 func int DIA_Hermit_HermitIntro_Condition()
 {
-	return TRUE;
+	return true;
 };
 
 func void DIA_Hermit_HermitIntro_Info()
@@ -49,4 +49,95 @@ func void DIA_Hermit_HermitIntro_Info()
 	AI_Output(hero, self, "DIA_HERMIT_HERMIT_INTRO_02_15"); //Слышал, сильно бьет. Шторм был.
 	AI_Output(self, other, "DIA_HERMIT_HERMIT_INTRO_03_04"); //Был, был! Тут много чего было!
 	AI_Output(self, other, "DIA_HERMIT_HERMIT_INTRO_04_04"); //А ты - зачем пришел? Надо что?
+};
+
+instance DIA_Hermit_LiveAlone (C_INFO)
+{
+	npc			= NPC_Hermit;
+	nr			= 2;
+	condition	= DIA_Hermit_LiveAlone_Condition;
+	information	= DIA_Hermit_LiveAlone_Info;
+	permanent	= false;
+	important	= false;
+	description = "Ты живешь тут один?";
+};
+
+func int DIA_Hermit_LiveAlone_Condition()
+{
+	return true;
+};
+
+func void DIA_Hermit_LiveAlone_Info()
+{
+	AI_Output(hero, self, "DIA_HERMIT_LIVE_ALONE_00_15"); //Ты живешь тут один?
+	AI_Output(self, other, "DIA_HERMIT_LIVE_ALONE_01_04"); //Один, давно один. А ты вот не один пришел!
+	AI_Output(hero, self, "DIA_HERMIT_LIVE_ALONE_02_15"); //Откуда ты знаешь?
+	AI_Output(self, other, "DIA_HERMIT_LIVE_ALONE_03_04"); //Смотреть надо на все, да издалека!
+};
+
+
+instance DIA_Hermit_SeenShipwreck (C_INFO)
+{
+	npc			= NPC_Hermit;
+	nr			= 1;
+	condition	= DIA_Hermit_SeenShipwreck_Condition;
+	information	= DIA_Hermit_SeenShipwreck_Info;
+	permanent	= false;
+	important	= false;
+	description = "Ты видел крушение?";
+};
+
+func int DIA_Hermit_SeenShipwreck_Condition()
+{
+	return true;
+};
+
+func void DIA_Hermit_SeenShipwreck_Info()
+{
+	AI_Output(hero, self, "DIA_HERMIT_SEEN_SHIPWRECK_00_15"); //Ты видел крушение?
+	AI_Output(self, other, "DIA_HERMIT_SEEN_SHIPWRECK_01_04"); //Я много чего видел! А что тебе мои глаза?
+	AI_Output(hero, self, "DIA_HERMIT_SEEN_SHIPWRECK_02_15"); //Просто хочу узнать, что тут произошло.
+	AI_Output(self, other, "DIA_HERMIT_SEEN_SHIPWRECK_03_04"); //А как узнаешь, если тебя тут не было?
+	AI_Output(hero, self, "DIA_HERMIT_SEEN_SHIPWRECK_04_15"); //Поэтому я и спрашиваю тебя.
+	AI_Output(self, other, "DIA_HERMIT_SEEN_SHIPWRECK_05_04"); //А я тут был. Не там, не на корабле.
+	AI_Output(self, other, "DIA_HERMIT_SEEN_SHIPWRECK_06_04"); //О корабле мертвецов теперь спрашивай!
+	HermitMutterTheme = MUTTER_SHIPWRECK;
+};
+
+
+instance DIA_Hermit_AsceticStory (C_INFO)
+{
+	npc			= NPC_Hermit;
+	nr			= 2;
+	condition	= DIA_Hermit_AsceticStory_Condition;
+	information	= DIA_Hermit_AsceticStory_Info;
+	permanent	= false;
+	important	= false;
+	description = "Расскажи, как ты живешь здесь.";
+};
+
+func int DIA_Hermit_AsceticStory_Condition()
+{
+	return Npc_KnowsInfo(other, DIA_Hermit_LiveAlone);
+};
+
+func void DIA_Hermit_AsceticStory_Info()
+{
+	AI_Output(hero, self, "DIA_HERMIT_ASCETIC_STORY_00_15"); //Расскажи, как ты живешь здесь.
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_01_04"); //Как живу, как живу. Потихоньку.
+	AI_Output(hero, self, "DIA_HERMIT_ASCETIC_STORY_02_15"); //Ты всегда тут жил?
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_03_04"); //Не всегда. И в городе жил. Магию там изучал.
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_04_04"); //Да вот люди-то жадные до магии!
+	AI_Output(hero, self, "DIA_HERMIT_ASCETIC_STORY_05_15"); //Жадные до магии?
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_06_04"); //Только о корысти и думают. Им знание - лишь инструмент.
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_07_04"); //Любой маг ведь королю подчиняется.
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_08_04"); //Кому-то и нормально. Решать не своей головой. А платить своей.
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_09_04"); //А у меня голова своя, мне своей достаточно. С ней бы совладать.
+	AI_Output(hero, self, "DIA_HERMIT_ASCETIC_STORY_10_15"); //Так ты ушел из города?
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_11_04"); //Ушел я, ушел, ушел. Давно ушел. Отстроил тут хозяйство.
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_12_04"); //Тогда еще по дороге тут караваны ходили. Торговали.
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_13_04"); //Потом землю трясло, трясло. Камни, волны.
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_14_04"); //И все. Перестали по ней ходить.
+	AI_Output(hero, self, "DIA_HERMIT_ASCETIC_STORY_15_15"); //И ты тут живешь совсем один?
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_16_04"); //А мне и так хорошо.
 };
