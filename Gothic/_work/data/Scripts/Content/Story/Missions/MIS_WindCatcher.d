@@ -2,17 +2,18 @@
 // 						Windcatcher
 // ************************************************************
 
-INSTANCE DIA_Hermit_WindcatcherWhatWings (C_INFO)
+instance DIA_Hermit_WindcatcherWhatWings (C_INFO)
 {
 	npc			= NPC_Hermit;
 	nr			= 1;
 	condition	= DIA_Hermit_WindcatcherWhatWings_Condition;
 	information	= DIA_Hermit_WindcatcherWhatWings_Info;
-	permanent	= 0;
+	permanent	= false;
+	important 	= false;
 	description	= "О каких крыльях ты говоришь?";
 };
 
-FUNC INT DIA_Hermit_WindcatcherWhatWings_Condition()
+func int DIA_Hermit_WindcatcherWhatWings_Condition()
 {
 	if (MIS_WindCatcher_status != MIS_ACTIVE)
 	{
@@ -29,26 +30,26 @@ FUNC INT DIA_Hermit_WindcatcherWhatWings_Condition()
 
 func void LearnHowToGetBFWings()
 {
-	Knows_GetBFWings = TRUE;
-	PrintScreen	("Обучен удалению крыльев", -1,-1,"FONT_OLD_20_WHITE.TGA",2);
 	Wld_InsertNpc(Bloodfly, "WINDCATCHER_BLOODFLY_01");
 	Wld_InsertNpc(Bloodfly, "WINDCATCHER_BLOODFLY_02");
 	Wld_InsertNpc(Bloodfly, "WINDCATCHER_BLOODFLY_03");
+	PrintScreen	("Обучен удалению крыльев", -1,-1,"FONT_OLD_20_WHITE.TGA",2);	
 };
 
-FUNC VOID DIA_Hermit_WindcatcherWhatWings_Info()
+func void DIA_Hermit_WindcatcherWhatWings_Info()
 {
-	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_00_15"); //О каких крыльях ты говоришь?
+	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_00_15"); //О каких крыльях ты говоришь?
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_01_04"); //Ловец ветра! Он из крыльев.
-	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_02_15"); //Ловец ветра?
+	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_02_15"); //Ловец ветра?
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_03_04"); //Да, да, показывает ветер! Но нужны крылья.
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_04_04"); //Старый истрепался. Никуда не годится.
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_05_04"); //А шершни опасные! Яд сильный!
-	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_06_15"); //Ты делаешь эти штуки из крыльев шершней?
+	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_06_15"); //Ты делаешь эти штуки из крыльев шершней?
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_07_04"); //Да, из них! Берешь да вырываешь крылья! Они тонкие, прочные.
-	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_08_15"); //Никогда бы не подумал, что их крылья кому-то полезны.
+	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_08_15"); //Никогда бы не подумал, что их крылья кому-то полезны.
 	HermitMutterTheme = MUTTER_WINGS;
-	AI_Function(hero, LearnHowToGetBFWings);
+	Knows_GetBFWings = TRUE;
+	AI_Function(other, LearnHowToGetBFWings);
 };
 
 
