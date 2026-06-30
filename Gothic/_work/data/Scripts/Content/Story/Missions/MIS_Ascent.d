@@ -320,12 +320,7 @@ func void DIA_Hermit_FoliantHermitComment_Info()
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_03_04"); //Много историй, да все вьются вокруг да около.
 	HermitMutterTheme = MUTTER_FOLIANT;
 
-	AI_StandUp(self);
-
-	CreateInvItem (self, Fakescroll);
-    AI_UseItemToState (self, Fakescroll, 1);
-    AI_Wait (self, 1);
-    AI_UseItemToState (self, Fakescroll, -1);
+	AI_ReadFakeNote(self, 1);
 
 	AI_Output(hero, self, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_04_15"); //Ну что там?
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_05_04"); //Маги написали, маги.
@@ -457,9 +452,18 @@ func void DIA_Rigger_FoliantInterpretTreasureChest_Info()
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_02_05"); //Помнишь, все еще облизывались в кабаке? Думали, вот бы занырнуть к нему да вытащить все это золото.
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_03_05"); //Ну да, только никто на такую глубину не занырнет!
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_04_05"); //Может, они смогли достать эти сокровища с помощью магии?
-	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_05_05"); //И вот например то ожерелье - лишь малая часть?
-	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_06_05"); //И вот например тот перстень - он же купеческий!
-	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_07_05"); //Наверняка купцы с магами сговорились да достали сундуки со дна!
+	
+	if (Npc_KnowsInfo(other, DIA_Rigger_GreedNecklaceFound) || Npc_KnowsInfo(other, DIA_Rigger_GreedNecklaceEquipped))
+	{
+		AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_05_05"); //И вот например то ожерелье - лишь малая часть?
+	};
+	
+	if (Npc_KnowsInfo(other, DIA_Rigger_GreedRingFound) || Npc_KnowsInfo(other, DIA_Rigger_GreedRingEquipped))
+	{
+		AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_06_05"); //И вот например тот перстень - он же купеческий!
+		AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_07_05"); //Наверняка купцы с магами сговорились да достали сундуки со дна!
+	};
+
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_08_05"); //Но вот неудача - разбились! Да только корабль теперь не на дне, а вполне досягаем!
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_09_05"); //Ты только представь, сколько там золота тогда!
 };
