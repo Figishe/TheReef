@@ -65,6 +65,7 @@ func void TRIGGER_HARPIE_ATTACK()
 
     Npc_ExchangeRoutine(Rigger, "camp_harpie_attack");
 
+    RunWorldTimeUntilFrozen(17, 30);
 };
 
 // part of Ascent mission, placed here for linking fix

@@ -334,10 +334,10 @@ func void TRIGGER_DETOUR_RAIN()
 	{
 		return;	
 	};
-	
+
 	LogOnscreen("TRIGGER_DETOUR_RAIN");
 	PrepareDetourCamp();
-	StartWorldTimeTransition(16, 30, 16, 42);
+	StartWorldTimeTransition(16, 30, 17, 18);
 	FF_ApplyOnceExtGT(TRIGGER_DETOUR_RAIN_HERO_COMMENT, 12000, 1);
 };
 
@@ -384,7 +384,7 @@ func void DIA_Detour_WaitForOthers_Info()
 {
 	DetourCampBenchChoiceActive = FALSE;
 	AI_StopProcessInfos(self);
-	SetWorldTimeFrozen(16, 42);
+	SetWorldTimeFrozen(17, 18);
 	PrepareDetourCamp();
 };
 
@@ -722,7 +722,7 @@ func void MIS_Debug_Finish_Detour()
 
     MIS_Detour_status = MIS_COMPLETED;
     MIS_Headache_status = MIS_ACTIVE;
-    SetWorldTimeFrozen(16, 42);
+    SetWorldTimeFrozen(17, 18);
     Npc_ExchangeRoutine(Baron, "headache_camp");
     Npc_ExchangeRoutine(Rigger, "reef_level0");
 };
@@ -731,7 +731,7 @@ func void MIS_Debug_Enter_CampReached()
 {
 	MIS_Debug_PrepareActors();
 	DetourCampFound = TRUE;
-	SetWorldTimeFrozen(16, 42);
+	SetWorldTimeFrozen(17, 18);
 	PrepareDetourCamp();
 	AI_Teleport(hero, "CAMP_REACHED_BARON");
 	AI_Teleport(Baron, "CAMP_REACHED_BARON");
