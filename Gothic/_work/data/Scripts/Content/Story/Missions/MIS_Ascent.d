@@ -377,7 +377,7 @@ instance DIA_Rigger_HermitWasAMage (C_INFO)
 
 func int DIA_Rigger_HermitWasAMage_Condition()
 {
-	return Npc_KnowsInfo(other, DIA_Hermit_AsceticStory);
+	return Npc_KnowsInfo(other, DIA_Hermit_AsceticStory) && Npc_KnowsInfo(other, DIA_Rigger_MetHermit);
 };
 
 func void DIA_Rigger_HermitWasAMage_Info()

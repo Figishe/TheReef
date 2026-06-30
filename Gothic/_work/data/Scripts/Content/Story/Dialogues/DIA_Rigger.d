@@ -23,6 +23,35 @@ func void DIA_Rigger_EXIT_Info()
 };
 
 
+// -----------------------------------------------------------------------------------
+
+instance DIA_Rigger_MetHermit (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 1;
+	condition	= DIA_Rigger_MetHermit_Condition;
+	information	= DIA_Rigger_MetHermit_Info;
+	permanent	= false;
+	important	= false;
+	description = "Я встретил отшельника."; 
+};
+
+func int DIA_Rigger_MetHermit_Condition()
+{
+	return Npc_KnowsInfo(other, DIA_Hermit_HermitIntro);
+};
+
+func void DIA_Rigger_MetHermit_Info()
+{
+	AI_Output(hero, self, "DIA_RIGGER_MET_HERMIT_00_15"); //Я встретил отшельника.
+	AI_Output(hero, self, "DIA_RIGGER_MET_HERMIT_01_15"); //Он живет тут, неподалеку.
+	AI_Output(self, other, "DIA_RIGGER_MET_HERMIT_02_05"); //Надеюсь, он не претендует на груз с корабля.
+	AI_Output(hero, self, "DIA_RIGGER_MET_HERMIT_03_15"); //Кажется, ему нет дела до наживы. Старик выжил из ума.
+	AI_Output(hero, self, "DIA_RIGGER_MET_HERMIT_04_15"); //Постоянно что-то бормочет. Будто взволнован крушением.
+	AI_Output(self, other, "DIA_RIGGER_MET_HERMIT_05_05"); //Может, он видел, что произошло с кораблем.
+};
+
+
 // ----------------------------- Written note comments -------------------------------
 
 instance DIA_Rigger_CommentSecrecyOrder (C_INFO)
