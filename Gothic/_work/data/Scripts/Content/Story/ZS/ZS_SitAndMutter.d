@@ -5,46 +5,73 @@
 //  The NPC sits on a nearby bench and occasionally mutters SVM lines.
 //////////////////////////////////////////////////////////////////////////
 
-func string ZS_Mutter_SelectPhrase(var int theme, var int rnd100)
+func string ZS_Mutter_SelectPhrase(var int theme)
 {
+    var int rnd10;
+    rnd10 = Hlp_Random(10);
+
     if (theme == MUTTER_WINGS)
     {
-        if      (rnd100 < 33)   { return "$HermitMutterWings01"; }
-        else if (rnd100 < 66)   { return "$HermitMutterWings02"; }
-        else                    { return "$HermitMutterWings03"; };
-    }
-    else if (theme == MUTTER_SHIPWRECK)
+        if      (rnd10 == 0) { return "$HermitMutterWings01"; }
+        else if (rnd10 == 1) { return "$HermitMutterWings02"; }
+        else if (rnd10 == 2) { return "$HermitMutterWings03"; }
+        else if (rnd10 == 3) { return "$HermitMutterWings01"; }
+        else if (rnd10 == 4) { return "$HermitMutterWings02"; }
+        else if (rnd10 == 5) { return "$HermitMutterWings03"; }
+        else if (rnd10 == 6) { return "$HermitMutterWings01"; }
+        else if (rnd10 == 7) { return "$HermitMutterWings02"; }
+        else if (rnd10 == 8) { return "$HermitMutterWings03"; }
+        else                 { return "$HermitMutterWings01"; };
+    };
+
+    if (MIS_WindCatcher_status != MIS_COMPLETED)
     {
-        if      (rnd100 < 20)   { return "$HermitMutterShipwreck01"; }
-        else if (rnd100 < 40)   { return "$HermitMutterShipwreck02"; }
-        else if (rnd100 < 60)   { return "$HermitMutterShipwreck03"; }
-        else if (rnd100 < 80)   { return "$HermitMutterShipwreck04"; }
-        else                    { return "$HermitMutterShipwreck05"; };
-    }
-    else if (theme == MUTTER_FOLIANT)
+        if      (rnd10 == 5) { return "$HermitMutterWings01"; }
+        else if (rnd10 == 6) { return "$HermitMutterWings02"; }
+        else if (rnd10 == 7) { return "$HermitMutterWings03"; }
+        else if (rnd10 == 8) { return "$HermitMutterWings01"; }
+        else if (rnd10 == 9) { return "$HermitMutterWings02"; };
+    };
+
+    if (theme == MUTTER_FOLIANT)
     {
-        if      (rnd100 < 12)   { return "$HermitMutterFoliant01"; }
-        else if (rnd100 < 24)   { return "$HermitMutterFoliant02"; }
-        else if (rnd100 < 36)   { return "$HermitMutterFoliant03"; }
-        else if (rnd100 < 48)   { return "$HermitMutterFoliant04"; }
-        else if (rnd100 < 60)   { return "$HermitMutterFoliant05"; }
-        else if (rnd100 < 72)   { return "$HermitMutterFoliant06"; }
-        else if (rnd100 < 84)   { return "$HermitMutterFoliant07"; }
-        else                    { return "$HermitMutterFoliant08"; };
+        if      (rnd10 == 0) { return "$HermitMutterFoliant01"; }
+        else if (rnd10 == 1) { return "$HermitMutterFoliant02"; }
+        else if (rnd10 == 2) { return "$HermitMutterFoliant03"; }
+        else if (rnd10 == 3) { return "$HermitMutterFoliant04"; }
+        else if (rnd10 == 4) { return "$HermitMutterFoliant05"; }
+        else if (rnd10 == 5) { return "$HermitMutterFoliant06"; }
+        else if (rnd10 == 6) { return "$HermitMutterFoliant07"; }
+        else if (rnd10 == 7) { return "$HermitMutterFoliant08"; }
+        else if (rnd10 == 8) { return "$HermitMutterFoliant07"; }
+        else                 { return "$HermitMutterFoliant08"; };
     }
     else if (theme == MUTTER_HERBS_STOLEN)
     {
-        if      (rnd100 < 12)   { return "$HermitMutterWings01"; }
-        else if (rnd100 < 24)   { return "$HermitMutterWings02"; }
-        else if (rnd100 < 36)   { return "$HermitMutterWings03"; }
-        else if (rnd100 < 48)   { return "$HermitMutterHerbs01"; }
-        else if (rnd100 < 60)   { return "$HermitMutterHerbs02"; }
-        else if (rnd100 < 72)   { return "$HermitMutterHerbs03"; }
-        else if (rnd100 < 84)   { return "$HermitMutterHerbs04"; }
-        else                    { return "$HermitMutterHerbs05"; };
+        if      (rnd10 == 0) { return "$HermitMutterHerbs01"; }
+        else if (rnd10 == 1) { return "$HermitMutterHerbs02"; }
+        else if (rnd10 == 2) { return "$HermitMutterHerbs03"; }
+        else if (rnd10 == 3) { return "$HermitMutterHerbs04"; }
+        else if (rnd10 == 4) { return "$HermitMutterHerbs05"; }
+        else if (rnd10 == 5) { return "$HermitMutterHerbs01"; }
+        else if (rnd10 == 6) { return "$HermitMutterHerbs02"; }
+        else if (rnd10 == 7) { return "$HermitMutterHerbs03"; }
+        else if (rnd10 == 8) { return "$HermitMutterHerbs04"; }
+        else                 { return "$HermitMutterHerbs05"; };
+    }
+    else
+    {
+        if      (rnd10 == 0) { return "$HermitMutterShipwreck01"; }
+        else if (rnd10 == 1) { return "$HermitMutterShipwreck02"; }
+        else if (rnd10 == 2) { return "$HermitMutterShipwreck03"; }
+        else if (rnd10 == 3) { return "$HermitMutterShipwreck04"; }
+        else if (rnd10 == 4) { return "$HermitMutterShipwreck05"; }
+        else if (rnd10 == 5) { return "$HermitMutterShipwreck01"; }
+        else if (rnd10 == 6) { return "$HermitMutterShipwreck02"; }
+        else if (rnd10 == 7) { return "$HermitMutterShipwreck03"; }
+        else if (rnd10 == 8) { return "$HermitMutterShipwreck04"; }
+        else                 { return "$HermitMutterShipwreck05"; };
     };
-
-    return "$HermitMutterShipwreck05"; // failsafe
 };
 
 
@@ -96,11 +123,8 @@ func int ZS_SitAndMutter_Loop()
     }
     else if (Npc_GetStateTime(self) >= 4 + Hlp_Random(5))
     {
-        var int rnd;
-        rnd = Hlp_Random(100);
-
         var string phrase;
-        phrase = ZS_Mutter_SelectPhrase(HermitMutterTheme, rnd);
+        phrase = ZS_Mutter_SelectPhrase(HermitMutterTheme);
 
         B_Say(self, NULL, phrase);
         if STR_IndexOf(phrase, "Wings") > 0

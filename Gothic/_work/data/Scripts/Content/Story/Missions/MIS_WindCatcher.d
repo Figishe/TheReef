@@ -15,17 +15,7 @@ instance DIA_Hermit_WindcatcherWhatWings (C_INFO)
 
 func int DIA_Hermit_WindcatcherWhatWings_Condition()
 {
-	if (MIS_WindCatcher_status != MIS_ACTIVE)
-	{
-		return FALSE;
-	};
-
-	if (!WindCatcherHeardMutter)
-	{
-		return FALSE;
-	};
-
-	return TRUE;
+	return WindCatcherHeardMutter;
 };
 
 func void LearnHowToGetBFWings()
