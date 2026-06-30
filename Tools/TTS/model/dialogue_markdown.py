@@ -76,6 +76,30 @@ def _is_stage_direction_row(actor: str, line: str, approved: str) -> bool:
     return not actor and not approved and bool(_EMPHASIZED_LINE_RE.fullmatch(line.strip()))
 
 
+def _normalize_header_cells(cells: list[str]) -> list[str]:
+    if len(cells) == 3:
+        return cells
+    if len(cells) > 3 and all(not cell for cell in cells[3:]):
+        return cells[:3]
+    return cells
+
+
+def _normalize_separator_cells(cells: list[str]) -> list[str]:
+    if len(cells) == 3:
+        return cells
+    if len(cells) > 3 and all(_SEPARATOR_RE.fullmatch(cell) for cell in cells[3:]):
+        return cells[:3]
+    return cells
+
+
+def _normalize_dialogue_row_cells(cells: list[str]) -> list[str]:
+    if len(cells) == 3:
+        return cells
+    if len(cells) > 3 and all(not cell for cell in cells[3:]):
+        return cells[:3]
+    return cells
+
+
 def parse_dialogue_file(path: str | Path) -> ParsedDialogueFile:
     source = Path(path)
     lines = source.read_text(encoding="utf-8").splitlines()
@@ -142,11 +166,11 @@ def parse_dialogue_file(path: str | Path) -> ParsedDialogueFile:
                 current_dialogue.sections.append(current_section)
             if current_section.has_table:
                 raise _error(source, line_number, "multiple tables in one section")
-            if split_table_row(raw) != TABLE_HEADER:
+            if _normalize_header_cells(split_table_row(raw)) != TABLE_HEADER:
                 raise _error(source, line_number, "expected table header: Кто | Реплика | VO")
             if index + 1 >= len(lines):
                 raise _error(source, line_number, "missing table separator")
-            separator = split_table_row(lines[index + 1])
+            separator = _normalize_separator_cells(split_table_row(lines[index + 1]))
             if len(separator) != 3 or not all(_SEPARATOR_RE.fullmatch(cell) for cell in separator):
                 raise _error(source, index + 2, "invalid table separator")
 
@@ -154,7 +178,7 @@ def parse_dialogue_file(path: str | Path) -> ParsedDialogueFile:
             index += 2
             while index < len(lines) and lines[index].strip().startswith("|"):
                 row_line_number = index + 1
-                cells = split_table_row(lines[index])
+                cells = _normalize_dialogue_row_cells(split_table_row(lines[index]))
                 if len(cells) != 3:
                     raise _error(source, row_line_number, "dialogue row must have three cells")
                 actor, line, approved = cells
@@ -162,6 +186,9 @@ def parse_dialogue_file(path: str | Path) -> ParsedDialogueFile:
                     index += 1
                     continue
                 if _is_stage_direction_row(actor, line, approved):
+                    index += 1
+                    continue
+                if actor and not line and not approved:
                     index += 1
                     continue
                 if not actor or not line:

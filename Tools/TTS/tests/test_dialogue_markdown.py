@@ -64,6 +64,15 @@ def test_ignores_stage_directions_with_empty_actor_cell():
     ]
 
 
+def test_ignores_empty_placeholder_rows():
+    parsed = parse_dialogue_file(FIXTURE.parent.parent / "placeholder_rows.md")
+
+    assert [row.line for row in parsed.dialogues[0].sections[0].rows] == [
+        "Скажи.",
+        "Скажу.",
+    ]
+
+
 def test_allows_repeated_h1_uids_within_one_file_for_model_level_disambiguation():
     parsed = parse_dialogue_file(FIXTURE.parent.parent / "repeated_h1.md")
 
@@ -90,6 +99,6 @@ def test_rejects_malformed_header():
         parse_dialogue_file(BAD_FIXTURES / "malformed_header.md")
 
 
-def test_rejects_partially_filled_row():
+def test_rejects_row_with_line_and_no_speaker():
     with pytest.raises(DialogueFormatError, match="speaker and line"):
-        parse_dialogue_file(BAD_FIXTURES / "partial_row.md")
+        parse_dialogue_file(BAD_FIXTURES / "missing_speaker.md")
