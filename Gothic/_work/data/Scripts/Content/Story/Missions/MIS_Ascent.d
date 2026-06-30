@@ -162,6 +162,13 @@ func void DIA_Rigger_AscentIsRiggerScared_Info()
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_IS_RIGGER_SCARED_01_05"); //Да не боюсь я! Просто я видал, на что маги способны.
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_IS_RIGGER_SCARED_02_05"); //Может, какой-то маг этот корабль и погубил. Специально, чтобы никто не добрался до груза!
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_IS_RIGGER_SCARED_03_05"); //А мы лезем, как дураки, сами не знаем, куда и зачем!
+	
+	if Npc_KnowsInfo(other, DIA_Rigger_HermitWasAMage)
+	{
+		AI_Output(self, other, "DIA_RIGGER_ASCENT_IS_RIGGER_SCARED_04_05"); //Кстати, ты же говорил что тот отшельник - он был магом.
+		AI_Output(self, other, "DIA_RIGGER_ASCENT_IS_RIGGER_SCARED_05_05"); //А что, если это его книга? А что, если это он погубил корабль?
+	};
+
 	DIA_Rigger_AscentFoliantFound_AddChoices();
 };
 
@@ -359,4 +366,197 @@ func void DIA_Hermit_FoliantAbsurd_Info()
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_ABSURD_05_04"); //Мое дело - наблюдать издалека. Устал я.
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_ABSURD_06_04"); //Забирай книгу. Пусть она другим языком рассказывает.
 	AI_StopProcessInfos(self);
+};
+
+
+instance DIA_Rigger_HermitWasAMage (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 1;
+	condition	= DIA_Rigger_HermitWasAMage_Condition;
+	information	= DIA_Rigger_HermitWasAMage_Info;
+	permanent	= false;
+	important	= false;
+	description = "Оказывается, отшельник был магом."; 
+};
+
+func int DIA_Rigger_HermitWasAMage_Condition()
+{
+	return Npc_KnowsInfo(other, DIA_Hermit_AsceticStory);
+};
+
+func void DIA_Rigger_HermitWasAMage_Info()
+{
+	AI_Output(hero, self, "DIA_RIGGER_HERMIT_WAS_A_MAGE_00_15"); //Оказывается, отшельник был магом.
+	AI_Output(self, other, "DIA_RIGGER_HERMIT_WAS_A_MAGE_01_05"); //Как это - "был"?
+	AI_Output(hero, self, "DIA_RIGGER_HERMIT_WAS_A_MAGE_02_15"); //Раньше изучал магию, а потом решил уйти жить на отшибе.
+	if Npc_HasItems(other, ItWrMagicFoliant)
+	{
+		AI_Output(self, other, "DIA_RIGGER_HERMIT_WAS_A_MAGE_03_05"); //Так может ОН объяснит, о чем эта чертова книга?
+	};
+};
+
+
+// ---------------------- Foliant Quotes -------------------------------
+
+
+instance DIA_Rigger_FoliantQuoteBaron (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 2;
+	condition	= DIA_Rigger_FoliantQuoteBaron_Condition;
+	information	= DIA_Rigger_FoliantQuoteBaron_Info;
+	permanent	= false;
+	important	= false;
+	description = "Я спросил Барона о фолианте."; 
+};
+
+func int DIA_Rigger_FoliantQuoteBaron_Condition()
+{
+	return Npc_KnowsInfo(other, DIA_Baron_FoliantBaronComment);
+};
+
+func void DIA_Rigger_FoliantQuoteBaron_Info()
+{
+	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_BARON_00_15"); //Я спросил Барона о фолианте.
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_BARON_01_05"); //И что он сказал? Ничего?
+	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_BARON_02_15"); //Ну, он забрал его у меня. Говорит, это собственность мага.
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_BARON_03_05"); //Почему-то я и не сомневался, что так будет. А что за маг?
+	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_BARON_04_15"); //Маг, который был на корабле и которому удалось спастись в последний момент.
+	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_BARON_05_15"); //Барон говорит, маг ему и указал на место крушения.
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_BARON_06_05"); //Может, оно и так. Иначе непонятно, откуда вообще Барон знал про крушение.
+	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_BARON_07_15"); //По крайней мере, Барон успокоил меня насчет магических капканов.
+	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_BARON_08_15"); //Маг подчиняется ему. Он указал место крушения, и, очевидно, он бы предупредил о магических капканах, которые сам расставил.
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_BARON_09_05"); //Что же этот маг тогда сам не пошел с нами сюда?
+	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_BARON_10_15"); //Он выжил, но он истощен. Телепортация дорого ему стоила.
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_BARON_11_05"); //Ладно, если маг подчиняется Барону, то все не так плохо.
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_BARON_12_05"); //Это лучше, чем неизвестный маг в истории про странное кораблекрушение.
+};
+
+
+instance DIA_Rigger_FoliantQuoteHermit (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 1;
+	condition	= DIA_Rigger_FoliantQuoteHermit_Condition;
+	information	= DIA_Rigger_FoliantQuoteHermit_Info;
+	permanent	= false;
+	important	= false;
+	description = "Я спросил отшельника о фолианте."; 
+};
+
+func int DIA_Rigger_FoliantQuoteHermit_Condition()
+{
+	return Npc_KnowsInfo(other, DIA_Hermit_FoliantHermitComment);
+};
+
+func void DIA_Rigger_FoliantQuoteHermit_Info()
+{
+	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_00_15"); //Я спросил отшельника о фолианте.
+	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_01_15"); //Он посмотрел, что там написано.
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_02_05"); //И что он сказал?
+	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_03_15"); //Честно говоря, его ответы сложно понять.
+	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_04_15"); //Он сказал, что там описано, как что-то достали из моря и заковали в цепи.
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_05_05"); //Достали из моря?
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_06_05"); //Слушай, я начинаю понимать!
+
+	// TODO: Fear/Greed branch condition
+	DIA_Rigger_FoliantInterpretTreasureChest_Info();
+	DIA_Rigger_FoliantInterpretChainedBeast_Info();
+};
+
+func void DIA_Rigger_FoliantInterpretTreasureChest_Info()
+{
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_00_05"); //Тут ведь в этих водах много лет назад затонул торговый корабль.
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_01_05"); //Тогда все говорили, что он был гружен сокровищами.
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_02_05"); //Помнишь, все еще облизывались в кабаке? Думали, вот бы занырнуть к нему да вытащить все это золото.
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_03_05"); //Ну да, только никто на такую глубину не занырнет!
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_04_05"); //Может, они смогли достать эти сокровища с помощью магии?
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_05_05"); //И вот например то ожерелье - лишь малая часть?
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_06_05"); //И вот например тот перстень - он же купеческий!
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_07_05"); //Наверняка купцы с магами сговорились да достали сундуки со дна!
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_08_05"); //Но вот неудача - разбились! Да только корабль теперь не на дне, а вполне досягаем!
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_09_05"); //Ты только представь, сколько там золота тогда!
+};
+
+func void DIA_Rigger_FoliantInterpretChainedBeast_Info()
+{
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_CHAINED_BEAST_00_05"); //Сам подумай - маги, цепи, крушение. Что-то недоброе.
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_CHAINED_BEAST_01_05"); //Они что, пытались заковать в цепи морскую бестию?
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_CHAINED_BEAST_02_05"); //Непонятно, правда, как они собирались утаить ТАКОЙ груз.
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_CHAINED_BEAST_03_05"); //Разве что они поймали детеныша бестии.
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_CHAINED_BEAST_04_05"); //Тогда понятно, как корабль закинуло так высоко. Взрослая тварь и не на такое способна.
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_CHAINED_BEAST_05_05"); //Интересно, на что надеется Барон? На то что детеныш так и остался на корабле? И что мы его сами дотащим в замок?
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_CHAINED_BEAST_06_05"); //К черту, что толку гадать. Он ведь все равно ничего не скажет прямо.
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_CHAINED_BEAST_07_05"); //Все у него тайна, тайна. Пока сами не залезем - не узнаем!
+};
+
+// ------------------------- Level II: Ropes ready -----------------------------
+
+instance DIA_Rigger_AscentLevel2RopesReady (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 1;
+	condition	= DIA_Rigger_AscentLevel2RopesReady_Condition;
+	information	= DIA_Rigger_AscentLevel2RopesReady_Info;
+	permanent	= false;
+	important	= true;
+};
+
+func int DIA_Rigger_AscentLevel2RopesReady_Condition()
+{
+	// Chapter III transition: Rigger's concerns about Magic Foliant are addressed
+	// Hero should be able to quote all characters before ascending,
+	// Still only Baron's words are enough for Rigger to proceed
+
+	return Npc_KnowsInfo(other, DIA_Rigger_FoliantQuoteBaron) || Npc_KnowsInfo(other, DIA_Rigger_FoliantQuoteHermit);
+};
+
+func void DIA_Rigger_AscentLevel2RopesReady_Info()
+{
+	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_ROPES_READY_00_05"); //У меня тут все готово, чтобы подниматься на риф.
+	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_ROPES_READY_01_05"); //Только вот лестницу там закрепить не получится, будем подниматься на веревках. Придется вас подтянуть наверх.
+	AI_Output(hero, self, "DIA_RIGGER_ASCENT_LEVEL2_ROPES_READY_02_15"); //Подтянуть? Не самый удобный способ.
+	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_ROPES_READY_03_05"); //Времени делать еще одну лестницу нет, темнеет. Да, придется вас тянуть.
+	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_ROPES_READY_04_05"); //Так что перед этим соберите все необходимое вам на вершине!
+	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_ROPES_READY_05_05"); //По десять раз я не собираюсь вас тягать туда-сюда!
+	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_ROPES_READY_06_05"); //Собирайтесь. И пусть Барон тащит сюда свою задницу!
+};
+
+
+instance DIA_Baron_AscentLevel2LetsGo (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 1;
+	condition	= DIA_Baron_AscentLevel2LetsGo_Condition;
+	information	= DIA_Baron_AscentLevel2LetsGo_Info;
+	permanent	= false;
+	important	= false;
+	description = "(СЦЕНА) Канат проложил путь наверх."; 
+};
+
+func int DIA_Baron_AscentLevel2LetsGo_Condition()
+{
+	return Npc_KnowsInfo(other, DIA_Rigger_AscentLevel2RopesReady);
+};
+
+func void DIA_Baron_AscentLevel2LetsGo_Info()
+{
+	AI_Output(hero, self, "DIA_BARON_ASCENT_LEVEL2_LETS_GO_00_15"); //Канат проложил путь наверх.
+	AI_Output(hero, self, "DIA_BARON_ASCENT_LEVEL2_LETS_GO_01_15"); //Он готов закинуть нас туда на веревках.
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_LETS_GO_02_10"); //Тогда что же мы медлим? Вперед!
+	if (MIS_Crossbow_status == MIS_ACTIVE)
+	{
+		AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_LETS_GO_03_10"); //Жаль, конечно, что арбалета я лишился. Но что уж теперь об этом.
+		MIS_Crossbow_status = MIS_FAILED;
+	};
+	
+	AI_StopProcessInfos(self);
+	AI_Function(self, StartChapterThree);
+};
+
+func void StartChapterThree()
+{
+	B_Kapitelwechsel(3);
+	// TODO: bik, repositioning, etc
 };

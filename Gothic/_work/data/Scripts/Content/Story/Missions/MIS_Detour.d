@@ -254,7 +254,7 @@ func void StartDetourCampSearch()
 	Npc_ExchangeRoutine(Rigger, "detour_return_for_baron");
 };
 
-func void StartDetourChapterTwo()
+func void StartChapterTwo()
 {
 	B_Kapitelwechsel(2);
 	StartDetourCampSearch();
@@ -292,7 +292,7 @@ func void DIA_Rigger_WreckFirstImpression_Info()
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_06_05"); //Ты пока пройди вперед, ладно? Погода портится. Нам точно понадобится место для лагеря с крышей над головой.
 	AI_Output(hero, Rigger, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_07_15"); //Хорошо, я поищу, где разбить лагерь.
 	AI_StopProcessInfos(self);
-	AI_Function(self, StartDetourChapterTwo);
+	AI_Function(self, StartChapterTwo);
 };
 
 func void PrepareDetourCamp()
