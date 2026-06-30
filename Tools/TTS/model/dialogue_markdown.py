@@ -80,7 +80,6 @@ def parse_dialogue_file(path: str | Path) -> ParsedDialogueFile:
     source = Path(path)
     lines = source.read_text(encoding="utf-8").splitlines()
     dialogues: list[ParsedDialogue] = []
-    dialogue_by_uid: dict[str, ParsedDialogue] = {}
     current_dialogue: ParsedDialogue | None = None
     current_section: DialogueSection | None = None
     fence_char: str | None = None
@@ -112,10 +111,7 @@ def parse_dialogue_file(path: str | Path) -> ParsedDialogueFile:
                 uid = validate_uid(uid_text)
             except ValueError as exc:
                 raise _error(source, line_number, str(exc)) from exc
-            if uid in dialogue_by_uid:
-                raise _error(source, line_number, f"duplicate dialogue UID: {uid}")
             current_dialogue = ParsedDialogue(uid=uid, line_number=line_number)
-            dialogue_by_uid[uid] = current_dialogue
             dialogues.append(current_dialogue)
             current_section = None
             index += 1

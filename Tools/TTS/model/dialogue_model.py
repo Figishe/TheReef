@@ -56,33 +56,47 @@ class DialogueModel:
         tts_corrections_path: str | Path,
     ) -> "DialogueModel":
         source_root = Path(root)
-        dialogue_column = "_dialogue_uid"
         corrections = load_tts_corrections(tts_corrections_path)
         records: list[dict[str, object]] = []
-        dialogue_sources: dict[str, Path] = {}
-        section_sources: dict[str, Path] = {}
+        dialogue_sources: dict[tuple[str, str], Path] = {}
+        section_sources: dict[tuple[str, str], Path] = {}
 
         paths = sorted(source_root.rglob("*.md"), key=lambda path: path.relative_to(source_root).as_posix())
         for path in paths:
             parsed = parse_dialogue_file(path)
             source_path = path.relative_to(source_root).as_posix()
             for dialogue in parsed.dialogues:
-                if dialogue.uid in dialogue_sources:
-                    previous = dialogue_sources[dialogue.uid]
+                dialogue_speaker = cls._get_section_speaker(
+                    pd.Series(
+                        parse_actor_token(row.actor_token)[0]
+                        for section in dialogue.sections
+                        for row in section.rows
+                    )
+                )
+                dialogue_key = (dialogue_speaker, dialogue.uid)
+                if dialogue_key in dialogue_sources:
+                    previous = dialogue_sources[dialogue_key]
                     raise DialogueFormatError(
                         f"{path.name}:{dialogue.line_number}: duplicate dialogue UID: "
-                        f"{dialogue.uid} (already in {previous})"
+                        f"{dialogue.uid} for NPC {dialogue_speaker} (already in {previous})"
                     )
-                dialogue_sources[dialogue.uid] = path
+                dialogue_sources[dialogue_key] = path
                 for section in dialogue.sections:
                     section_id = compose_section_id(dialogue.uid, section.uid)
-                    if section_id in section_sources:
-                        previous = section_sources[section_id]
+                    section_speaker = cls._get_section_speaker(
+                        pd.Series(parse_actor_token(row.actor_token)[0] for row in section.rows)
+                    )
+                    effective_section_speaker = (
+                        dialogue_speaker if section_speaker == "HERO" else section_speaker
+                    )
+                    section_key = (effective_section_speaker, section_id)
+                    if section_key in section_sources:
+                        previous = section_sources[section_key]
                         raise DialogueFormatError(
                             f"{path.name}:{section.line_number}: duplicate section ID: "
-                            f"{section_id} (already in {previous})"
+                            f"{section_id} for NPC {effective_section_speaker} (already in {previous})"
                         )
-                    section_sources[section_id] = path
+                    section_sources[section_key] = path
                     for row in section.rows:
                         speaker, mood = parse_actor_token(row.actor_token)
                         records.append(
@@ -91,8 +105,8 @@ class DialogueModel:
                                 MOOD: mood,
                                 LINE: row.line,
                                 LINE_TTS: apply_tts_corrections(row.line, corrections),
-                                dialogue_column: dialogue.uid,
                                 SECTION: section_id,
+                                NPC: effective_section_speaker,
                                 APPROVED_VO: row.approved_vo if row.approved_vo is not None else pd.NA,
                                 SOURCE_PATH: source_path,
                                 SOURCE_LINE: row.line_number,
@@ -106,8 +120,8 @@ class DialogueModel:
                 MOOD,
                 LINE,
                 LINE_TTS,
-                dialogue_column,
                 SECTION,
+                NPC,
                 APPROVED_VO,
                 SOURCE_PATH,
                 SOURCE_LINE,
@@ -116,14 +130,6 @@ class DialogueModel:
         if df.empty:
             raise DialogueFormatError(f"{source_root}: no dialogue rows found")
 
-        section_npc = df.groupby(SECTION, sort=False)[CHARACTER].transform(
-            cls._get_section_speaker
-        )
-        dialogue_npc = df.groupby(dialogue_column, sort=False)[CHARACTER].transform(
-            cls._get_section_speaker
-        )
-        df[NPC] = section_npc.where(section_npc != "HERO", dialogue_npc)
-        df.drop(columns=[dialogue_column], inplace=True)
         df[LINE_ID] = df.groupby([NPC, SECTION], sort=False).cumcount()
         df["voice_id"] = df[CHARACTER].map(VOICE_IDS).fillna(0).astype(int)
         df[VO_NAME] = df.apply(

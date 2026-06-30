@@ -64,9 +64,10 @@ def test_ignores_stage_directions_with_empty_actor_cell():
     ]
 
 
-def test_reports_duplicate_h1_with_path_and_line():
-    with pytest.raises(DialogueFormatError, match=r"duplicate_h1\.md:3: duplicate dialogue UID"):
-        parse_dialogue_file(BAD_FIXTURES / "duplicate_h1.md")
+def test_allows_repeated_h1_uids_within_one_file_for_model_level_disambiguation():
+    parsed = parse_dialogue_file(FIXTURE.parent.parent / "repeated_h1.md")
+
+    assert [dialogue.uid for dialogue in parsed.dialogues] == ["repeated", "repeated"]
 
 
 def test_rejects_table_before_dialogue():

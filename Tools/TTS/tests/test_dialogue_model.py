@@ -80,6 +80,23 @@ def test_rejects_duplicate_dialogue_uid_across_files():
         )
 
 
+def test_allows_duplicate_dialogue_uid_for_different_computed_npc():
+    model = DialogueModel.from_directory(
+        FIXTURES / "dialogues" / "duplicate_same_uid_different_npc",
+        tts_corrections_path=FIXTURES / "tts_corrections.md",
+    )
+
+    about_foliant = model.df[model.df[DialogueModel.SECTION] == "about_foliant"]
+
+    assert about_foliant[DialogueModel.NPC].tolist() == ["BARON", "BARON", "RIGGER", "RIGGER"]
+    assert about_foliant[DialogueModel.VO_NAME].tolist() == [
+        "DIA_BARON_ABOUT_FOLIANT_00_10",
+        "DIA_BARON_ABOUT_FOLIANT_01_15",
+        "DIA_RIGGER_ABOUT_FOLIANT_00_05",
+        "DIA_RIGGER_ABOUT_FOLIANT_01_15",
+    ]
+
+
 def test_loads_canonical_repository_dialogues_without_cwd_paths():
     model = DialogueModel.from_repository()
 
