@@ -450,21 +450,6 @@ func int DIA_Rigger_FoliantQuoteHermit_Condition()
 	return Npc_KnowsInfo(other, DIA_Hermit_FoliantHermitComment);
 };
 
-func void DIA_Rigger_FoliantQuoteHermit_Info()
-{
-	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_00_15"); //Я спросил отшельника о фолианте.
-	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_01_15"); //Он посмотрел, что там написано.
-	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_02_05"); //И что он сказал?
-	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_03_15"); //Честно говоря, его ответы сложно понять.
-	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_04_15"); //Он сказал, что там описано, как что-то достали из моря и заковали в цепи.
-	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_05_05"); //Достали из моря?
-	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_06_05"); //Слушай, я начинаю понимать!
-
-	// TODO: Fear/Greed branch condition
-	DIA_Rigger_FoliantInterpretTreasureChest_Info();
-	DIA_Rigger_FoliantInterpretChainedBeast_Info();
-};
-
 func void DIA_Rigger_FoliantInterpretTreasureChest_Info()
 {
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_00_05"); //Тут ведь в этих водах много лет назад затонул торговый корабль.
@@ -489,6 +474,21 @@ func void DIA_Rigger_FoliantInterpretChainedBeast_Info()
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_CHAINED_BEAST_05_05"); //Интересно, на что надеется Барон? На то что детеныш так и остался на корабле? И что мы его сами дотащим в замок?
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_CHAINED_BEAST_06_05"); //К черту, что толку гадать. Он ведь все равно ничего не скажет прямо.
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_CHAINED_BEAST_07_05"); //Все у него тайна, тайна. Пока сами не залезем - не узнаем!
+};
+
+func void DIA_Rigger_FoliantQuoteHermit_Info()
+{
+	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_00_15"); //Я спросил отшельника о фолианте.
+	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_01_15"); //Он посмотрел, что там написано.
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_02_05"); //И что он сказал?
+	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_03_15"); //Честно говоря, его ответы сложно понять.
+	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_04_15"); //Он сказал, что там описано, как что-то достали из моря и заковали в цепи.
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_05_05"); //Достали из моря?
+	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_06_05"); //Слушай, я начинаю понимать!
+
+	// TODO: Fear/Greed branch condition
+	DIA_Rigger_FoliantInterpretTreasureChest_Info();
+	DIA_Rigger_FoliantInterpretChainedBeast_Info();
 };
 
 // ------------------------- Level II: Ropes ready -----------------------------
