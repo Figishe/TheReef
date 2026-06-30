@@ -20,6 +20,24 @@ def test_generates_existing_output_ids_from_markdown_model():
     assert 'AI_Output(hero, self, "DIA_BARON_CAMP_REACHED_01_15"); //И что теперь?' in output
 
 
+def test_uses_hero_first_line_as_info_description_only_for_hero_first_sections():
+    model = DialogueModel.from_directory(
+        FIXTURES / "dialogues" / "hero_subsection",
+        tts_corrections_path=FIXTURES / "tts_corrections.md",
+    )
+
+    output = "\n".join(generate(model.df))
+    before_hero_subsection, hero_subsection = output.split(
+        "instance DIA_Rigger_BarnArmorStatusHumble (C_INFO)",
+        maxsplit=1,
+    )
+
+    assert "instance DIA_Rigger_BarnArmorStatus (C_INFO)" in output
+    assert 'description = "Better than nothing."; ' not in before_hero_subsection
+    assert "instance DIA_Rigger_BarnArmorStatusHumble (C_INFO)" in output
+    assert '\tdescription = "Better than nothing."; ' in hero_subsection
+
+
 def test_daedalus_generator_imports_markdown_dialogue_model():
     source = (Path(__file__).parents[1] / "model" / "daedalus_generator.py").read_text(encoding="utf-8")
     assert "sheet_model" not in source

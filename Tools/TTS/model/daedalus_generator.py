@@ -35,6 +35,10 @@ def normalize_output_comment(text: str) -> str:
     return text.replace("ё", "е").replace("—", "-").replace("…", "...")
 
 
+def escape_daedalus_string(text: str) -> str:
+    return text.replace("\\", "\\\\").replace('"', '\\"')
+
+
 def generate_section_instance(lines, row):
     lines.append("};")  # closing bracket for prev section; first section is not handled, not a big deal now
     lines.append("")
@@ -49,6 +53,9 @@ def generate_section_instance(lines, row):
     lines.append(f"	information	= {inst_name}_Info;")
     lines.append("	permanent	= false;")
     lines.append("	important	= false;")
+    if row[DialogueModel.CHARACTER] == "HERO":
+        description = escape_daedalus_string(row[DialogueModel.LINE])
+        lines.append(f'	description = "{description}"; ')
     lines.append("};")
     lines.append("")
 
