@@ -86,15 +86,20 @@ func void MIS_Debug_Clear_WindCatcher()
 {
 	MIS_WindCatcher_status = MIS_INACTIVE;
 	WindCatcherHeardMutter = FALSE;
+	Knows_GetBFWings = FALSE;
+	HermitMutterTheme = MUTTER_SHIPWRECK;
 	MIS_Debug_SetKnowsInfo(DIA_Hermit_WindcatcherWhatWings, FALSE);
+	MIS_Debug_SetKnowsInfo(DIA_Hermit_WindcatcherDeliverWings, FALSE);
 };
 
 func void MIS_Debug_Finish_WindCatcher()
 {
-	MIS_Debug_Finish_Headache();
 	MIS_WindCatcher_status = MIS_COMPLETED;
 	WindCatcherHeardMutter = TRUE;
+	Knows_GetBFWings = TRUE;
+	HermitMutterTheme = MUTTER_SHIPWRECK;
 	MIS_Debug_SetKnowsInfo(DIA_Hermit_WindcatcherWhatWings, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Hermit_WindcatcherDeliverWings, TRUE);
 };
 
 func void MIS_Debug_Enter_WindCatcher()

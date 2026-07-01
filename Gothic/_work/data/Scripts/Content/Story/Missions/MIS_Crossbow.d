@@ -206,6 +206,60 @@ func void DIA_Baron_CrossbowReturn_Info()
 	AI_Output(hero, self, "DIA_BARON_CROSSBOW_RETURN_03_15"); //Ну, я всякое в жизни повидал. Есть вещи и пострашнее гарпий.
 	AI_Output(self, other, "DIA_BARON_CROSSBOW_RETURN_04_10"); //Спасибо тебе. Без арбалета в таких местах опасно.
     B_GiveInvItems(other, self, ItRw_Crossbow_Baron, 1);
+    MIS_Crossbow_status = MIS_COMPLETED;
     AI_EquipBestRangedWeapon(self);
     AI_StopProcessInfos(self);
+};
+
+// ------------------ Debug -------------------
+
+func void MIS_Debug_Apply_CrossbowStolen()
+{
+	HarpiesAttackedCamp = TRUE;
+	HeroDefeatedHarpiesInFortEarlier = FALSE;
+	MIS_Crossbow_status = MIS_ACTIVE;
+	MIS_Debug_SetKnowsInfo(DIA_Baron_CrossbowStolen, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_CrossbowLucky, FALSE);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_CrossbowReturn, FALSE);
+	if (Npc_HasItems(hero, ItRw_Crossbow_Baron) > 0)
+	{
+		Npc_RemoveInvItems(hero, ItRw_Crossbow_Baron, Npc_HasItems(hero, ItRw_Crossbow_Baron));
+	};
+	if (Npc_HasItems(Baron, ItRw_Crossbow_Baron) > 0)
+	{
+		Npc_RemoveInvItems(Baron, ItRw_Crossbow_Baron, Npc_HasItems(Baron, ItRw_Crossbow_Baron));
+	};
+	Wld_InsertItem(ItRw_Crossbow_Baron, "NEST_CROSSBOW");
+};
+
+func void MIS_Debug_Enter_Crossbow()
+{
+	MIS_Debug_Apply_CrossbowStolen();
+	MIS_Debug_PrepareActors();
+	Npc_ExchangeRoutine(Baron, "headache_camp");
+	Npc_ExchangeRoutine(Rigger, "reef_level1_show_foliant");
+	RunWorldTimeUntilFrozen(17, 30);
+	AI_Teleport(hero, "CAMP_REACHED_BARON");
+	AI_Teleport(Baron, "CAMP_REACHED_BARON");
+	AI_Teleport(Rigger, "REEF_LEVEL1_RIGGER");
+};
+
+func void MIS_Debug_Finish_Crossbow()
+{
+	HarpiesAttackedCamp = TRUE;
+	HeroDefeatedHarpiesInFortEarlier = FALSE;
+	MIS_Debug_SetKnowsInfo(DIA_Baron_CrossbowStolen, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_CrossbowLucky, FALSE);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_CrossbowReturn, TRUE);
+	if (Npc_HasItems(hero, ItRw_Crossbow_Baron) > 0)
+	{
+		Npc_RemoveInvItems(hero, ItRw_Crossbow_Baron, Npc_HasItems(hero, ItRw_Crossbow_Baron));
+	};
+	if (Npc_HasItems(Baron, ItRw_Crossbow_Baron) > 0)
+	{
+		Npc_RemoveInvItems(Baron, ItRw_Crossbow_Baron, Npc_HasItems(Baron, ItRw_Crossbow_Baron));
+	};
+	CreateInvItems(Baron, ItRw_Crossbow_Baron, 1);
+	EquipItem(Baron, ItRw_Crossbow_Baron);
+	MIS_Crossbow_status = MIS_COMPLETED;
 };

@@ -150,9 +150,9 @@ func void MIS_Debug_Clear_Headache()
 
 func void MIS_Debug_Finish_Headache()
 {
-	MIS_Debug_Finish_Detour();
 	MIS_Debug_SetKnowsInfo(DIA_Hermit_HerbsAsk, TRUE);
-	MIS_WindCatcher_status = MIS_ACTIVE;
+	MIS_Debug_SetKnowsInfo(DIA_Hermit_HerbsStolen, FALSE);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_HerbsDelivered, TRUE);
 	MIS_Headache_status = MIS_COMPLETED;
 };
 
