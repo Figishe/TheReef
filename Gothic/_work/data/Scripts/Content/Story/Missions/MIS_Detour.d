@@ -687,18 +687,22 @@ func void MIS_Debug_Clear_Detour()
     CampReachedUncomfortableQuestions = 0;
 };
 
-func void MIS_Debug_Finish_RoadRockslide()
+func void MIS_Debug_Apply_RoadRockslide()
 {
-    MIS_Debug_Finish_BridgeOvercome();
     MIS_Detour_status = MIS_ACTIVE;
 
     MIS_Debug_SetKnowsInfo(DIA_Baron_RoadRockslideObserve, TRUE);
-	MIS_Debug_SetKnowsInfo(DIA_Rigger_FoolBaron, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_FoolBaron, TRUE);
 };
 
-func void MIS_Debug_Finish_WreckReached()
+func void MIS_Debug_Finish_RoadRockslide()
 {
-    MIS_Debug_Finish_RoadRockslide();
+    MIS_Debug_Apply_RoadRockslide();
+};
+
+func void MIS_Debug_Apply_WreckReached()
+{
+    MIS_Debug_Apply_RoadRockslide();
     MIS_Debug_SetKnowsInfo(DIA_Rigger_SlopeApproach, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_WreckFirstImpression, TRUE);
 
@@ -712,25 +716,28 @@ func void MIS_Debug_Finish_WreckReached()
     Kapitel = 2;
 };
 
+func void MIS_Debug_Finish_WreckReached()
+{
+    MIS_Debug_Apply_WreckReached();
+};
+
 func void MIS_Debug_Finish_Detour()
 {
-    MIS_Debug_Finish_WreckReached();
+    MIS_Debug_Apply_WreckReached();
     MIS_Debug_SetKnowsInfo(DIA_Baron_CampReached, TRUE);
 
     DetourCampFound = TRUE;
     DetourCampPrepared = TRUE;
-
     MIS_Detour_status = MIS_COMPLETED;
-    MIS_Headache_status = MIS_ACTIVE;
-    SetWorldTimeFrozen(17, 18);
-    Npc_ExchangeRoutine(Baron, "headache_camp");
-    Npc_ExchangeRoutine(Rigger, "reef_level0");
 };
 
 func void MIS_Debug_Enter_CampReached()
 {
-	MIS_Debug_PrepareActors();
-	DetourCampFound = TRUE;
+    MIS_Debug_PrepareActors();
+    MIS_Debug_Apply_WreckReached();
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_WreckFirstImpression, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_CampReached, FALSE);
+    DetourCampFound = TRUE;
 	SetWorldTimeFrozen(17, 18);
 	PrepareDetourCamp();
 	AI_Teleport(hero, "CAMP_REACHED_BARON");
@@ -752,6 +759,7 @@ func void MIS_Debug_Enter_RoadRockslide()
 func void MIS_Debug_Enter_Slope()
 {
     MIS_Debug_PrepareActors();
+    MIS_Debug_Apply_RoadRockslide();
     Npc_ExchangeRoutine(Baron, "road_rockslide_headache");
     Npc_ExchangeRoutine(Rigger, "slope_approach");
 	SetWorldTimeFrozen(16, 30);
@@ -774,7 +782,9 @@ func void MIS_Debug_Enter_SlopeDone()
 func void MIS_Debug_Enter_Wreck()
 {
     MIS_Debug_PrepareActors();
+    MIS_Debug_Apply_RoadRockslide();
     MIS_Debug_SetKnowsInfo(DIA_Rigger_SlopeApproach, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_WreckFirstImpression, FALSE);
     DetourRiggerDown = TRUE;
     DetourHeroDown = TRUE;
     Npc_ExchangeRoutine(Baron, "road_rockslide_headache");

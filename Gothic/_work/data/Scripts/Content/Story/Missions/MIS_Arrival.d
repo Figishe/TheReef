@@ -267,8 +267,6 @@ func void MIS_Debug_Clear_Arrival()
 
 func void MIS_Debug_Finish_Arrival()
 {
-    MIS_Debug_Finish_Intro();
-
     Arrival_FirewaransObserved = TRUE;
     MIS_Debug_SetKnowsInfo(DIA_Baron_ArrivalBoat, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_ArrivalWreck, TRUE);

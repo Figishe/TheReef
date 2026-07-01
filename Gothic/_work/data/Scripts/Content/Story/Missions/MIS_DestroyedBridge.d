@@ -801,10 +801,8 @@ func void MIS_Debug_Clear_DestroyedBridge()
     Rigger_SearchPlanksTooFarComment = FALSE;
 };
 
-func void MIS_Debug_Finish_BridgeReached()
+func void MIS_Debug_Apply_DestroyedBridgeReached()
 {
-    MIS_Debug_Finish_Arrival();
-    MIS_Arrival_status = MIS_COMPLETED;
     MIS_DestroyedBridge_status = MIS_ACTIVE;
 
     BridgeSeen = TRUE;
@@ -814,14 +812,27 @@ func void MIS_Debug_Finish_BridgeReached()
     MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksIdeasWhere, TRUE);
 };
 
+func void MIS_Debug_Finish_BridgeReached()
+{
+    MIS_Debug_Apply_DestroyedBridgeReached();
+};
+
+func void MIS_Debug_Apply_DestroyedBridgeCompleted()
+{
+    PlanksDelivered = TRUE;
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksDelivered, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_TripleSalary, TRUE);
+
+    B_TriggerBridgeRepairedByRigger();
+    MIS_DestroyedBridge_status = MIS_COMPLETED;
+};
+
 func void MIS_Debug_Finish_DestroyedBridge_Barn()
 {
-    MIS_Debug_Finish_BridgeReached();
+    MIS_Debug_Apply_DestroyedBridgeReached();
 
     PlanksFoundInBarn = TRUE;
     PlanksFoundInGrotto = FALSE;
-    PlanksDelivered = TRUE;
-	MIS_DestroyedBridge_status = MIS_COMPLETED;
 
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksOnCape, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksInCapeGrotto, FALSE);
@@ -829,16 +840,16 @@ func void MIS_Debug_Finish_DestroyedBridge_Barn()
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksObserveBarn, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksInBarn, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksFoundInBarn, TRUE);
+
+    MIS_Debug_Apply_DestroyedBridgeCompleted();
 };
 
 func void MIS_Debug_Finish_DestroyedBridge_Grotto()
 {
-    MIS_Debug_Finish_BridgeReached();
+    MIS_Debug_Apply_DestroyedBridgeReached();
 
     PlanksFoundInGrotto = TRUE;
     PlanksFoundInBarn = FALSE;
-    PlanksDelivered = TRUE;
-	MIS_DestroyedBridge_status = MIS_COMPLETED;
 
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksObserveBarn, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksInBarn, FALSE);
@@ -846,24 +857,13 @@ func void MIS_Debug_Finish_DestroyedBridge_Grotto()
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksOnCape, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksInCapeGrotto, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksFoundInGrotto, TRUE);
+
+    MIS_Debug_Apply_DestroyedBridgeCompleted();
 };
 
 func void MIS_Debug_Finish_DestroyedBridge()
 {
-    if (MIS_DebugOutcome_DestroyedBridge == MIS_DBG_OUTCOME_GROTTO)
-    {
-        MIS_Debug_Finish_DestroyedBridge_Grotto();
-    }
-    else
-    {
-        MIS_Debug_Finish_DestroyedBridge_Barn();
-    };
-	
-	MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksDelivered, TRUE);
-	MIS_Debug_SetKnowsInfo(DIA_Rigger_TripleSalary, TRUE);
-
-	B_TriggerBridgeRepairedByRigger();
-	MIS_DestroyedBridge_status = MIS_COMPLETED;
+    MIS_Debug_Finish_DestroyedBridge_Barn();
 };
 
 func void MIS_Debug_Enter_DestroyedBridge()
@@ -881,7 +881,7 @@ func void MIS_Debug_Enter_DestroyedBridge()
 func void MIS_Debug_Enter_Planks()
 {
     MIS_Debug_PrepareActors();
-    MIS_Debug_Finish_BridgeReached();
+    MIS_Debug_Apply_DestroyedBridgeReached();
     Npc_ExchangeRoutine(Baron, "wait_bridge_repair");
     Npc_ExchangeRoutine(Rigger, "follow_seek_planks_SEEK_PLANKS_OBSERVE_BARN");
     AI_Teleport(hero, "SEEK_PLANKS_OBSERVE_BARN");
