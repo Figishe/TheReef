@@ -1,7 +1,15 @@
 import re
+import warnings
 from pathlib import Path
 
-from daedalus_mock import TheReefGame
+import pytest
+
+from daedalus_mock import TheReefGame, TheReefProject
+from daedalus_mock.builtins import UnimplementedBuiltinWarning
+
+
+def _call(game: TheReefGame, function: str) -> None:
+    game.interpreter.call(function)
 
 
 def _completed(game: TheReefGame) -> int:
@@ -21,6 +29,24 @@ def _function_body(path: Path, name: str) -> str:
     )
     assert match is not None
     return match.group("body")
+
+
+@pytest.fixture
+def testreefcoast_game(reef_project: TheReefProject) -> TheReefGame:
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UnimplementedBuiltinWarning)
+        game = reef_project.new_game(
+            "TESTREEFCOAST",
+            hero_waypoint="CAMP_REACHED_BARON",
+        )
+
+    game.world.place_npc("NPC_Baron", "CAMP_REACHED_BARON")
+    game.world.place_npc("NPC_Rigger", "CAMP_REACHED_RIGGER")
+    try:
+        game.npc("NPC_Hermit")
+    except ValueError:
+        game.world.place_npc("NPC_Hermit", "HERMIT_BENCH")
+    return game
 
 
 def test_finish_arrival_does_not_finish_intro(
@@ -237,3 +263,149 @@ def test_finish_ascent_completes_level_two_only(
     assert game.script.int("MIS_Ascent_status") == _completed(game)
     assert game.script.int("AscentLevel") == 2
     assert game.script.int("MIS_Headache_status") == 77
+
+
+@pytest.mark.parametrize(
+    ("checkpoint", "world"),
+    (
+        ("Bridge", "reefcoast"),
+        ("Hunt", "reefcoast"),
+        ("Slope", "reefcoast"),
+        ("Wreck", "reefcoast"),
+        ("Camp", "reefcoast"),
+        ("Crossbow", "testreefcoast"),
+        ("Foliant", "testreefcoast"),
+    ),
+)
+def test_all_story_checkpoint_functions_are_callable(
+    reefcoast_game: TheReefGame,
+    testreefcoast_game: TheReefGame,
+    checkpoint: str,
+    world: str,
+) -> None:
+    game = (
+        testreefcoast_game
+        if world == "testreefcoast"
+        else reefcoast_game
+    )
+    _call(game, f"StoryDebug_Goto_{checkpoint}")
+
+
+def test_bridge_checkpoint_stops_before_bridge_dialogue(
+    reefcoast_game: TheReefGame,
+) -> None:
+    game = reefcoast_game
+
+    _call(game, "StoryDebug_Goto_Bridge")
+
+    assert game.script.int("MIS_Arrival_status") == game.script.int(
+        "MIS_COMPLETED"
+    )
+    assert not game.knows_info("DIA_Baron_ReachDestroyedBridge")
+    assert game.npc("NPC_Baron").waypoint == "BRIDGE_OBSERVE_BARON"
+
+
+def test_hunt_checkpoint_stops_before_hunt_dialogue(
+    reefcoast_game: TheReefGame,
+) -> None:
+    game = reefcoast_game
+
+    _call(game, "StoryDebug_Goto_Hunt")
+
+    assert game.script.int("MIS_DestroyedBridge_status") == game.script.int(
+        "MIS_COMPLETED"
+    )
+    assert game.knows_info("DIA_Rigger_PlanksDelivered")
+    assert not game.knows_info("DIA_Baron_GoHunt")
+
+
+def test_slope_checkpoint_stops_before_slope_dialogue(
+    reefcoast_game: TheReefGame,
+) -> None:
+    game = reefcoast_game
+
+    _call(game, "StoryDebug_Goto_Slope")
+
+    assert game.script.int("MIS_Hunt_status") == game.script.int(
+        "MIS_COMPLETED"
+    )
+    assert game.knows_info("DIA_Baron_RoadRockslideObserve")
+    assert not game.knows_info("DIA_Rigger_SlopeApproach")
+    assert game.npc("NPC_Rigger").waypoint == "SLOPE_APPROACH_RIGGER"
+
+
+def test_wreck_checkpoint_stops_before_wreck_dialogue(
+    reefcoast_game: TheReefGame,
+) -> None:
+    game = reefcoast_game
+
+    _call(game, "StoryDebug_Goto_Wreck")
+
+    assert game.knows_info("DIA_Rigger_SlopeApproach")
+    assert not game.knows_info("DIA_Rigger_WreckFirstImpression")
+    assert game.npc("NPC_Rigger").waypoint == "DETOUR_SHIP_OBSERVE_RIGGER"
+
+
+def test_camp_checkpoint_stops_before_camp_reached_dialogue(
+    reefcoast_game: TheReefGame,
+) -> None:
+    game = reefcoast_game
+
+    _call(game, "StoryDebug_Goto_Camp")
+
+    assert game.script.int("DetourCampPrepared") == 1
+    assert not game.knows_info("DIA_Baron_CampReached")
+    assert game.npc("NPC_Baron").waypoint == "CAMP_REACHED_BARON"
+
+
+def test_crossbow_checkpoint_keeps_parallel_missions_explicit(
+    testreefcoast_game: TheReefGame,
+) -> None:
+    game = testreefcoast_game
+    game.world.give_item("hero", "ItPl_HeadacheHerb", 2)
+
+    _call(game, "StoryDebug_Goto_Crossbow")
+
+    assert game.script.int("MIS_Detour_status") == game.script.int(
+        "MIS_COMPLETED"
+    )
+    assert game.script.int("MIS_Headache_status") == game.script.int(
+        "MIS_ACTIVE"
+    )
+    assert game.script.int("MIS_WindCatcher_status") == game.script.int(
+        "MIS_ACTIVE"
+    )
+    assert game.script.int("MIS_Ascent_status") == game.script.int("MIS_ACTIVE")
+    assert game.script.int("MIS_Crossbow_status") == game.script.int(
+        "MIS_ACTIVE"
+    )
+    assert game.script.int("AscentLevel") == 1
+    assert game.knows_info("DIA_Hermit_HerbsAsk")
+    assert game.world.item_count("hero", "ItPl_HeadacheHerb") == 1
+    assert game.knows_info("DIA_Baron_CrossbowStolen")
+    assert game.world.item_count("NPC_Baron", "ItRw_Crossbow_Baron") == 0
+    assert game.npc("NPC_Rigger").waypoint == "REEF_LEVEL1_RIGGER"
+
+
+def test_foliant_checkpoint_stops_before_foliant_dialogue(
+    testreefcoast_game: TheReefGame,
+) -> None:
+    game = testreefcoast_game
+
+    _call(game, "StoryDebug_Goto_Foliant")
+
+    assert game.script.int("MIS_Headache_status") == game.script.int(
+        "MIS_COMPLETED"
+    )
+    assert game.script.int("MIS_WindCatcher_status") == game.script.int(
+        "MIS_ACTIVE"
+    )
+    assert game.script.int("MIS_Crossbow_status") == game.script.int(
+        "MIS_ACTIVE"
+    )
+    assert game.script.int("MIS_Ascent_status") == game.script.int("MIS_ACTIVE")
+    assert game.script.int("AscentLevel") == 1
+    assert not game.knows_info("DIA_Rigger_AscentFoliantFound")
+    assert game.world.item_count("hero", "ItWrMagicFoliant") == 0
+    assert game.world.item_count("NPC_Rigger", "ItWrMagicFoliant") == 1
+    assert game.npc("NPC_Rigger").waypoint == "REEF_LEVEL1_RIGGER"

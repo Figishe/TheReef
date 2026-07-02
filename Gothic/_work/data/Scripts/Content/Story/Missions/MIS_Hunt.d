@@ -529,12 +529,6 @@ func void MIS_Debug_Enter_Hunt()
 {
     MIS_Debug_PrepareActors();
 
-    if (MIS_DebugOutcome_Hunt == MIS_DBG_OUTCOME_SHADOWBEAST)
-    {
-        MIS_Debug_Enter_Hunt_Shadowbeast();
-        return;
-    };
-
     Baron.aivar[AIV_PARTYMEMBER] = TRUE;
     Npc_ExchangeRoutine(Baron, "planks_delivered");
     Npc_ExchangeRoutine(Rigger, "repair_bridge");
