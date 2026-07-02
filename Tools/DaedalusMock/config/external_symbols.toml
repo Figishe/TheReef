@@ -237,6 +237,22 @@ name = "ConcatStrings"
 returns = "string"
 
 [[functions]]
+name = "STR_SplitCount"
+returns = "int"
+
+[[functions]]
+name = "STR_Split"
+returns = "string"
+
+[[functions]]
+name = "STR_Upper"
+returns = "string"
+
+[[functions]]
+name = "Hlp_StrCmp"
+returns = "int"
+
+[[functions]]
 name = "IntToString"
 returns = "string"
 
