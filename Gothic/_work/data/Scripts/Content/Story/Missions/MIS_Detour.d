@@ -695,11 +695,6 @@ func void MIS_Debug_Apply_RoadRockslide()
     MIS_Debug_SetKnowsInfo(DIA_Rigger_FoolBaron, TRUE);
 };
 
-func void MIS_Debug_Finish_RoadRockslide()
-{
-    MIS_Debug_Apply_RoadRockslide();
-};
-
 func void MIS_Debug_Apply_WreckReached()
 {
     MIS_Debug_Apply_RoadRockslide();
@@ -714,11 +709,6 @@ func void MIS_Debug_Apply_WreckReached()
     DetourCampBenchChoiceActive = FALSE;
 
     Kapitel = 2;
-};
-
-func void MIS_Debug_Finish_WreckReached()
-{
-    MIS_Debug_Apply_WreckReached();
 };
 
 func void MIS_Debug_Finish_Detour()
@@ -745,17 +735,6 @@ func void MIS_Debug_Enter_CampReached()
 	AI_Teleport(Rigger, "CAMP_REACHED_RIGGER");
 };
 
-func void MIS_Debug_Enter_RoadRockslide()
-{
-    MIS_Debug_PrepareActors();
-    Npc_ExchangeRoutine(Baron, "road_rockslide");
-    Npc_ExchangeRoutine(Rigger, "road_rockslide");
-	SetWorldTimeFrozen(16, 30);
-    AI_Teleport(hero, "ROAD_ROCKSLIDE_BARON");
-    AI_Teleport(Baron, "ROAD_ROCKSLIDE_BARON");
-    AI_Teleport(Rigger, "ROAD_ROCKSLIDE_RIGGER");
-};
-
 func void MIS_Debug_Enter_Slope()
 {
     MIS_Debug_PrepareActors();
@@ -766,17 +745,6 @@ func void MIS_Debug_Enter_Slope()
     AI_Teleport(hero, "SLOPE_APPROACH_RIGGER");
     AI_Teleport(Baron, "ROAD_ROCKSLIDE_BARON");
     AI_Teleport(Rigger, "SLOPE_APPROACH_RIGGER");
-};
-
-func void MIS_Debug_Enter_SlopeDone()
-{
-    MIS_Debug_PrepareActors();
-    Npc_ExchangeRoutine(Baron, "road_rockslide_headache");
-    Npc_ExchangeRoutine(Rigger, "slope_below");
-	SetWorldTimeFrozen(16, 30);
-    AI_Teleport(hero, "SLOPE_RIGGER_BELOW");
-    AI_Teleport(Baron, "ROAD_ROCKSLIDE_BARON");
-    AI_Teleport(Rigger, "SLOPE_RIGGER_BELOW");
 };
 
 func void MIS_Debug_Enter_Wreck()

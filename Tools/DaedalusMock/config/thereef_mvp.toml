@@ -38,6 +38,7 @@ entries = [
     "Story/Missions/MIS_WindCatcher.d",
     "Story/Missions/MIS_Ascent.d",
     "TheReef/StoryCheckpoints.d",
+    "TheReef/StoryDebug.d",
 
     "Story/Startup.d",
 ]

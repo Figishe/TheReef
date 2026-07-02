@@ -409,3 +409,55 @@ def test_foliant_checkpoint_stops_before_foliant_dialogue(
     assert game.world.item_count("hero", "ItWrMagicFoliant") == 0
     assert game.world.item_count("NPC_Rigger", "ItWrMagicFoliant") == 1
     assert game.npc("NPC_Rigger").waypoint == "REEF_LEVEL1_RIGGER"
+
+
+STORY_HELP = "goto story bridge|hunt|slope|wreck|camp|crossbow|foliant"
+
+
+def test_goto_story_help_and_unknown_input_are_side_effect_free(
+    reefcoast_game: TheReefGame,
+) -> None:
+    game = reefcoast_game
+    before = (
+        game.script.int("MIS_Arrival_status"),
+        game.script.int("MIS_Detour_status"),
+        game.npc("NPC_Baron").position,
+    )
+
+    assert game.interpreter.call("CC_GotoStory", "") == STORY_HELP
+    assert game.interpreter.call("CC_GotoStory", " help") == STORY_HELP
+    assert game.interpreter.call("CC_GotoStory", " unknown") == STORY_HELP
+    assert game.interpreter.call("CC_GotoStory", " bridge extra") == STORY_HELP
+
+    after = (
+        game.script.int("MIS_Arrival_status"),
+        game.script.int("MIS_Detour_status"),
+        game.npc("NPC_Baron").position,
+    )
+    assert after == before
+
+
+@pytest.mark.parametrize(
+    "checkpoint",
+    ("bridge", "hunt", "slope", "wreck", "camp", "crossbow", "foliant"),
+)
+def test_goto_story_dispatches_every_public_checkpoint(
+    reef_project,
+    checkpoint: str,
+) -> None:
+    game = reef_project.new_game("REEFCOAST")
+
+    result = game.interpreter.call("CC_GotoStory", f" {checkpoint}")
+
+    assert result == f"Story checkpoint applied: {checkpoint.upper()}"
+
+
+def test_startup_registers_only_goto_story() -> None:
+    startup = (
+        Path(__file__).parents[4]
+        / "Gothic/_work/data/Scripts/Content/Story/Startup.d"
+    ).read_text(encoding="cp1251")
+
+    assert 'CC_Register(CC_GotoStory, "goto story"' in startup
+    assert "CC_GotoMission" not in startup
+    assert '"goto mission"' not in startup

@@ -812,11 +812,6 @@ func void MIS_Debug_Apply_DestroyedBridgeReached()
     MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksIdeasWhere, TRUE);
 };
 
-func void MIS_Debug_Finish_BridgeReached()
-{
-    MIS_Debug_Apply_DestroyedBridgeReached();
-};
-
 func void MIS_Debug_Apply_DestroyedBridgeCompleted()
 {
     PlanksDelivered = TRUE;
@@ -876,25 +871,4 @@ func void MIS_Debug_Enter_DestroyedBridge()
     AI_Teleport(hero, "BRIDGE_OBSERVE_BARON");
     AI_Teleport(Baron, "BRIDGE_OBSERVE_BARON");
     AI_Teleport(Rigger, "BRIDGE_OBSERVE_RIGGER");
-};
-
-func void MIS_Debug_Enter_Planks()
-{
-    MIS_Debug_PrepareActors();
-    MIS_Debug_Apply_DestroyedBridgeReached();
-    Npc_ExchangeRoutine(Baron, "wait_bridge_repair");
-    Npc_ExchangeRoutine(Rigger, "follow_seek_planks_SEEK_PLANKS_OBSERVE_BARN");
-    AI_Teleport(hero, "SEEK_PLANKS_OBSERVE_BARN");
-    AI_Teleport(Baron, "BRIDGE_WAIT_BARON");
-    AI_Teleport(Rigger, "SEEK_PLANKS_OBSERVE_BARN");
-};
-
-func void MIS_Debug_Enter_BridgeDone()
-{
-    MIS_Debug_PrepareActors();
-    Npc_ExchangeRoutine(Baron, "planks_delivered");
-    Npc_ExchangeRoutine(Rigger, "repair_bridge");
-    AI_Teleport(hero, "BRIDGE_REPAIR_HERO");
-    AI_Teleport(Baron, "BRIDGE_BARON_PLANKS_DELIVERED");
-    AI_Teleport(Rigger, "BRIDGE_REPAIR_RIGGER");
 };

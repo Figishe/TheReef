@@ -69,6 +69,11 @@ TIER_B_RECORDED_NOOPS = (
 )
 
 TIER_A_BUILTINS = (
+    "STR_SplitCount",
+    "STR_Split",
+    "STR_Upper",
+    "Hlp_StrCmp",
+    "ConcatStrings",
     "Npc_GetDistToWP",
     "Npc_GetDistToNpc",
     "AI_Teleport",
@@ -362,6 +367,25 @@ def gothic_builtin_registry(runtime: GothicRuntime) -> BuiltinRegistry:
 def _register_tier_a(
     registry: BuiltinRegistry, runtime: GothicRuntime
 ) -> None:
+    registry.register(
+        "STR_SplitCount",
+        lambda value, separator: len(str(value).split(str(separator))),
+    )
+    registry.register(
+        "STR_Split",
+        lambda value, separator, offset: str(value).split(str(separator))[
+            int(offset)
+        ],
+    )
+    registry.register("STR_Upper", lambda value: str(value).upper())
+    registry.register(
+        "Hlp_StrCmp",
+        lambda left, right: int(str(left) == str(right)),
+    )
+    registry.register(
+        "ConcatStrings",
+        lambda left, right: f"{left}{right}",
+    )
     registry.register("Npc_GetDistToWP", runtime._distance_to_waypoint)
     registry.register("Npc_GetDistToNpc", runtime._distance_between)
     registry.register(

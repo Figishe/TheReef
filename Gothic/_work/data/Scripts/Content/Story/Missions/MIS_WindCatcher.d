@@ -101,14 +101,3 @@ func void MIS_Debug_Finish_WindCatcher()
 	MIS_Debug_SetKnowsInfo(DIA_Hermit_WindcatcherWhatWings, TRUE);
 	MIS_Debug_SetKnowsInfo(DIA_Hermit_WindcatcherDeliverWings, TRUE);
 };
-
-func void MIS_Debug_Enter_WindCatcher()
-{
-	MIS_Debug_PrepareActors();
-	MIS_WindCatcher_status = MIS_ACTIVE;
-	WindCatcherHeardMutter = TRUE;
-	Npc_ExchangeRoutine(Baron, "headache_camp");
-	Npc_ExchangeRoutine(Rigger, "reef_level0");
-	AI_Teleport(hero, "HERMIT_BENCH");
-	AI_Teleport(Hermit, "HERMIT_BENCH");
-};
