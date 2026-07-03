@@ -5,7 +5,10 @@ from pathlib import Path
 import pytest
 
 from daedalus_mock import TheReefGame, TheReefProject
-from daedalus_mock.builtins import UnimplementedBuiltinWarning
+from daedalus_mock.builtins import (
+    MissingWaypointWarning,
+    UnimplementedBuiltinWarning,
+)
 
 
 def _call(game: TheReefGame, function: str) -> None:
@@ -438,18 +441,34 @@ def test_goto_story_help_and_unknown_input_are_side_effect_free(
 
 
 @pytest.mark.parametrize(
-    "checkpoint",
-    ("bridge", "hunt", "slope", "wreck", "camp", "crossbow", "foliant"),
+    ("checkpoint", "world"),
+    (
+        ("bridge", "REEFCOAST"),
+        ("hunt", "REEFCOAST"),
+        ("slope", "REEFCOAST"),
+        ("wreck", "REEFCOAST"),
+        ("camp", "REEFCOAST"),
+        ("crossbow", "TESTREEFCOAST"),
+        ("foliant", "TESTREEFCOAST"),
+    ),
 )
 def test_goto_story_dispatches_every_public_checkpoint(
     reef_project,
     checkpoint: str,
+    world: str,
 ) -> None:
-    game = reef_project.new_game("REEFCOAST")
+    game = reef_project.new_game(world)
 
-    result = game.interpreter.call("CC_GotoStory", f" {checkpoint}")
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always", MissingWaypointWarning)
+        result = game.interpreter.call("CC_GotoStory", f" {checkpoint}")
 
     assert result == f"Story checkpoint applied: {checkpoint.upper()}"
+    assert not [
+        warning
+        for warning in caught
+        if issubclass(warning.category, MissingWaypointWarning)
+    ]
 
 
 def test_startup_registers_only_goto_story() -> None:
