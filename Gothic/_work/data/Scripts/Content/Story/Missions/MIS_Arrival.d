@@ -267,22 +267,10 @@ func void MIS_Debug_Clear_Arrival()
 
 func void MIS_Debug_Finish_Arrival()
 {
-    MIS_Debug_Finish_Intro();
-
     Arrival_FirewaransObserved = TRUE;
     MIS_Debug_SetKnowsInfo(DIA_Baron_ArrivalBoat, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_ArrivalWreck, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_ArrivalCargo, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_ArrivalRigger, TRUE);
     MIS_Arrival_status = MIS_COMPLETED;
-};
-
-func void MIS_Debug_Enter_Arrival()
-{
-    MIS_Debug_PrepareActors();
-    Npc_ExchangeRoutine(Baron, "arrival");
-    Npc_ExchangeRoutine(Rigger, "arrival");
-    AI_Teleport(hero, "TO_REEFCOAST");
-    AI_Teleport(Baron, "ARRIVAL_BARON");
-    AI_Teleport(Rigger, "ARRIVAL_RIGGER");
 };

@@ -409,6 +409,24 @@ def test_tier_a_clock_handles_normal_and_wrapped_ranges() -> None:
     assert _call(runtime, "Wld_IsTime", 9, 0, 17, 0) == 0
 
 
+def test_tier_a_string_helpers_match_story_debug_parser_contract() -> None:
+    runtime = GothicRuntime(World(_waynet()))
+
+    assert _call(runtime, "STR_SplitCount", " bridge", " ") == 2
+    assert _call(runtime, "STR_Split", " bridge", " ", 1, returns="string") == (
+        "bridge"
+    )
+    assert _call(runtime, "STR_Upper", "bridge", returns="string") == "BRIDGE"
+    assert _call(runtime, "Hlp_StrCmp", "BRIDGE", "BRIDGE") == 1
+    assert _call(
+        runtime,
+        "ConcatStrings",
+        "Story checkpoint applied: ",
+        "BRIDGE",
+        returns="string",
+    ) == "Story checkpoint applied: BRIDGE"
+
+
 def test_every_tier_a_builtin_is_registered_without_fallback_warning() -> None:
     runtime = GothicRuntime(World(_waynet()))
     registry = gothic_builtin_registry(runtime)

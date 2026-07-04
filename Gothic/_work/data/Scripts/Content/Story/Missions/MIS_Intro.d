@@ -233,19 +233,3 @@ func void MIS_Debug_Finish_Intro()
     MIS_Debug_SetKnowsInfo(DIA_Baron_Criminal, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_Hello, TRUE);
 };
-
-func void MIS_Debug_Enter_Start()
-{
-    MIS_Debug_PrepareActors();
-    AI_Teleport(hero, "BALCONY_HERO");
-    AI_Teleport(Baron, "WP_BALCONY_04");
-    AI_Teleport(Rigger, "BAY_RIGGER");
-};
-
-func void MIS_Debug_Enter_Intro()
-{
-    MIS_Debug_PrepareActors();
-    AI_Teleport(hero, "BALCONY_HERO");
-    AI_Teleport(Baron, "WP_BALCONY_04");
-    AI_Teleport(Rigger, "BAY_RIGGER");
-};

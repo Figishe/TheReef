@@ -522,7 +522,6 @@ func void MIS_Debug_Clear_RiggersGreed()
 
 func void MIS_Debug_Finish_RiggersGreed()
 {
-    MIS_Debug_Finish_Arrival();
     MIS_Debug_SetKnowsInfo(DIA_Rigger_TripleSalary, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_FoolBaron, TRUE);
     RiggerFoolBaronAnswered = TRUE;

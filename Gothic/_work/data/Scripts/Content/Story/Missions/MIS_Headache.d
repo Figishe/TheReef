@@ -150,18 +150,8 @@ func void MIS_Debug_Clear_Headache()
 
 func void MIS_Debug_Finish_Headache()
 {
-	MIS_Debug_Finish_Detour();
 	MIS_Debug_SetKnowsInfo(DIA_Hermit_HerbsAsk, TRUE);
-	MIS_WindCatcher_status = MIS_ACTIVE;
+	MIS_Debug_SetKnowsInfo(DIA_Hermit_HerbsStolen, FALSE);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_HerbsDelivered, TRUE);
 	MIS_Headache_status = MIS_COMPLETED;
-};
-
-func void MIS_Debug_Enter_Headache()
-{
-	MIS_Debug_PrepareActors();
-	Npc_ExchangeRoutine(Baron, "headache_camp");
-	Npc_ExchangeRoutine(Rigger, "reef_level0");
-	AI_Teleport(hero, "CAMP_REACHED_BARON");
-	AI_Teleport(Baron, "CAMP_REACHED_BARON");
-	AI_Teleport(Rigger, "REEF_LEVEL0_RIGGER");
 };

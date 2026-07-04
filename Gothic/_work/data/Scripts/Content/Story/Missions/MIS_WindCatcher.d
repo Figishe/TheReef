@@ -86,24 +86,18 @@ func void MIS_Debug_Clear_WindCatcher()
 {
 	MIS_WindCatcher_status = MIS_INACTIVE;
 	WindCatcherHeardMutter = FALSE;
+	Knows_GetBFWings = FALSE;
+	HermitMutterTheme = MUTTER_SHIPWRECK;
 	MIS_Debug_SetKnowsInfo(DIA_Hermit_WindcatcherWhatWings, FALSE);
+	MIS_Debug_SetKnowsInfo(DIA_Hermit_WindcatcherDeliverWings, FALSE);
 };
 
 func void MIS_Debug_Finish_WindCatcher()
 {
-	MIS_Debug_Finish_Headache();
 	MIS_WindCatcher_status = MIS_COMPLETED;
 	WindCatcherHeardMutter = TRUE;
+	Knows_GetBFWings = TRUE;
+	HermitMutterTheme = MUTTER_SHIPWRECK;
 	MIS_Debug_SetKnowsInfo(DIA_Hermit_WindcatcherWhatWings, TRUE);
-};
-
-func void MIS_Debug_Enter_WindCatcher()
-{
-	MIS_Debug_PrepareActors();
-	MIS_WindCatcher_status = MIS_ACTIVE;
-	WindCatcherHeardMutter = TRUE;
-	Npc_ExchangeRoutine(Baron, "headache_camp");
-	Npc_ExchangeRoutine(Rigger, "reef_level0");
-	AI_Teleport(hero, "HERMIT_BENCH");
-	AI_Teleport(Hermit, "HERMIT_BENCH");
+	MIS_Debug_SetKnowsInfo(DIA_Hermit_WindcatcherDeliverWings, TRUE);
 };
