@@ -21,6 +21,7 @@ THEREEF\AI_ReadFakeNote.d
 
 STORY\STORY_GLOBALS.D
 THEREEF\TheReefStoryGlobals.d
+THEREEF\ReefText.d
 STORY\NPC_Globals.D
 THEREEF\StoryDebugRuntime.D
 STORY\LOG_CONSTANTS.D
