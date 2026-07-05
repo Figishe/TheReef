@@ -561,6 +561,72 @@ func void DIA_Baron_AscentLevel2LetsGo_Info()
 
 func void StartChapterThree()
 {
+	MIS_Ascent_status = MIS_COMPLETED;
 	B_Kapitelwechsel(3);
 	// TODO: bik, repositioning, etc
+};
+
+// ------------------ Debug -------------------
+
+func void MIS_Debug_Clear_Ascent()
+{
+	MIS_Ascent_status = MIS_INACTIVE;
+	AscentLevel = 0;
+	AscentWhyFoliantScaryAsked = FALSE;
+	AscentIsRiggerScaredAsked = FALSE;
+	FoliantBaronComment_MageAlive = FALSE;
+	FoliantBaronComment_MagicTrap = FALSE;
+	FoliantBaronComment_MagicCargo = FALSE;
+	FoliantHermitComment_Chicken = FALSE;
+	FoliantHermitComment_Chains = FALSE;
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_AscentBaseCargo, FALSE);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_AscentFoliantFound, FALSE);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_FoliantBaronComment, FALSE);
+	MIS_Debug_SetKnowsInfo(DIA_Hermit_FoliantHermitComment, FALSE);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_FoliantQuoteBaron, FALSE);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_FoliantQuoteHermit, FALSE);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_AscentLevel2RopesReady, FALSE);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_AscentLevel2LetsGo, FALSE);
+};
+
+func void MIS_Debug_Enter_Foliant()
+{
+	MIS_Debug_Clear_Ascent();
+	if (Npc_HasItems(hero, ItWrMagicFoliant) > 0)
+	{
+		Npc_RemoveInvItems(hero, ItWrMagicFoliant, Npc_HasItems(hero, ItWrMagicFoliant));
+	};
+	if (Npc_HasItems(Baron, ItWrMagicFoliant) > 0)
+	{
+		Npc_RemoveInvItems(Baron, ItWrMagicFoliant, Npc_HasItems(Baron, ItWrMagicFoliant));
+	};
+	if (Npc_HasItems(NPC_Hermit, ItWrMagicFoliant) > 0)
+	{
+		Npc_RemoveInvItems(NPC_Hermit, ItWrMagicFoliant, Npc_HasItems(NPC_Hermit, ItWrMagicFoliant));
+	};
+	if (Npc_HasItems(Rigger, ItWrMagicFoliant) > 0)
+	{
+		Npc_RemoveInvItems(Rigger, ItWrMagicFoliant, Npc_HasItems(Rigger, ItWrMagicFoliant));
+	};
+	CreateInvItems(Rigger, ItWrMagicFoliant, 1);
+	MIS_Ascent_status = MIS_ACTIVE;
+	AscentLevel = 1;
+	MIS_Debug_PrepareActors();
+	Npc_ExchangeRoutine(Baron, "headache_camp");
+	Npc_ExchangeRoutine(Rigger, "reef_level1_show_foliant");
+	RunWorldTimeUntilFrozen(17, 30);
+	AI_Teleport(hero, "REEF_LEVEL1_RIGGER");
+	AI_Teleport(Rigger, "REEF_LEVEL1_RIGGER");
+	AI_Teleport(Baron, "CAMP_REACHED_BARON");
+};
+
+func void MIS_Debug_Finish_Ascent()
+{
+	MIS_Ascent_status = MIS_COMPLETED;
+	AscentLevel = 2;
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_AscentFoliantFound, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_FoliantBaronComment, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_FoliantQuoteBaron, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_AscentLevel2RopesReady, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_AscentLevel2LetsGo, TRUE);
 };

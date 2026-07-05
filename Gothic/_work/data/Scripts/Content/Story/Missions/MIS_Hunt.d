@@ -453,28 +453,25 @@ func void MIS_Debug_Clear_Hunt()
 
 func void MIS_Debug_Finish_Hunt_Molerat()
 {
-    MIS_Debug_Finish_DestroyedBridge();
-    MIS_Hunt_status = MIS_ACTIVE;
-
     BridgeRepaired = TRUE;
     RopeBridgeObserved = TRUE;
     Hunt_Butcher_Active = FALSE;
     Hunt_Butcher_Done = TRUE;
-
     shadowbeastKilledNearBaron = FALSE;
+
     MIS_Debug_SetKnowsInfo(DIA_Baron_HuntShadowbeastDead, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Shadowbeast_HuntButcherShadowbeast, FALSE);
-    MIS_Debug_SetKnowsInfo(DIA_Baron_GoHunt, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_MoleratHoleOutside, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_MoleratsDead, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Hunt_Butcher_Molerat, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_GoHunt, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_HuntFinallyMeat, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_BridgeOvercome, TRUE);
+    MIS_Hunt_status = MIS_COMPLETED;
 };
 
 func void MIS_Debug_Finish_Hunt_Shadowbeast()
 {
-    MIS_Debug_Finish_DestroyedBridge();
-    MIS_Hunt_status = MIS_ACTIVE;
-
     BridgeRepaired = TRUE;
     RopeBridgeObserved = TRUE;
     Hunt_Butcher_Active = FALSE;
@@ -484,68 +481,22 @@ func void MIS_Debug_Finish_Hunt_Shadowbeast()
     MIS_Debug_SetKnowsInfo(DIA_Baron_MoleratHoleOutside, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_MoleratsDead, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Hunt_Butcher_Molerat, FALSE);
-    MIS_Debug_SetKnowsInfo(DIA_Baron_GoHunt, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_HuntShadowbeastDead, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Shadowbeast_HuntButcherShadowbeast, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_GoHunt, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_HuntFinallyMeat, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Baron_BridgeOvercome, TRUE);
+    MIS_Hunt_status = MIS_COMPLETED;
 };
 
 func void MIS_Debug_Finish_Hunt()
 {
-    if (MIS_DebugOutcome_Hunt == MIS_DBG_OUTCOME_SHADOWBEAST)
-    {
-        MIS_Debug_Finish_Hunt_Shadowbeast();
-    }
-    else
-    {
-        MIS_Debug_Finish_Hunt_Molerat();
-    };
-};
-
-func void MIS_Debug_Finish_BridgeOvercome()
-{
-    MIS_Debug_Finish_Hunt();
-
-    MIS_Debug_SetKnowsInfo(DIA_Baron_HuntFinallyMeat, TRUE);
-    MIS_Hunt_status = MIS_COMPLETED;
-    MIS_Detour_status = MIS_ACTIVE;
-    MIS_Debug_SetKnowsInfo(DIA_Baron_BridgeOvercome, TRUE);
-};
-
-func void MIS_Debug_Enter_Hunt_Shadowbeast()
-{
-    BridgeRepaired = FALSE;
-    RopeBridgeObserved = FALSE;
-    Hunt_Butcher_Active = FALSE;
-    Hunt_Butcher_Done = FALSE;
-    shadowbeastKilledNearBaron = FALSE;
-
-    MIS_Debug_SetKnowsInfo(DIA_Baron_GoHunt, TRUE);
-    MIS_Debug_SetKnowsInfo(DIA_Baron_HuntShadowbeastDead, FALSE);
-    MIS_Debug_SetKnowsInfo(DIA_Baron_MoleratHoleOutside, FALSE);
-    MIS_Debug_SetKnowsInfo(DIA_Baron_MoleratsDead, FALSE);
-    MIS_Debug_SetKnowsInfo(DIA_Hunt_Butcher_Molerat, FALSE);
-    MIS_Debug_SetKnowsInfo(DIA_Shadowbeast_HuntButcherShadowbeast, FALSE);
-    MIS_Debug_SetKnowsInfo(DIA_Baron_HuntFinallyMeat, FALSE);
-
-    Wld_InsertNpc(Shadowbeast_Hunt, "HUNT_MOLERAT_HOLE");
-
-    Baron.aivar[AIV_PARTYMEMBER] = TRUE;
-    Npc_ExchangeRoutine(Baron, "hunt");
-    Npc_ExchangeRoutine(Rigger, "repair_bridge");
-    AI_Teleport(hero, "HUNT_MOLERAT_HOLE");
-    AI_Teleport(Baron, "HUNT_MOLERAT_HOLE");
-    AI_Teleport(Rigger, "BRIDGE_REPAIR_RIGGER");
+    MIS_Debug_Finish_Hunt_Molerat();
 };
 
 func void MIS_Debug_Enter_Hunt()
 {
     MIS_Debug_PrepareActors();
-
-    if (MIS_DebugOutcome_Hunt == MIS_DBG_OUTCOME_SHADOWBEAST)
-    {
-        MIS_Debug_Enter_Hunt_Shadowbeast();
-        return;
-    };
 
     Baron.aivar[AIV_PARTYMEMBER] = TRUE;
     Npc_ExchangeRoutine(Baron, "planks_delivered");
@@ -553,14 +504,4 @@ func void MIS_Debug_Enter_Hunt()
     AI_Teleport(hero, "BRIDGE_BARON_PLANKS_DELIVERED");
     AI_Teleport(Baron, "BRIDGE_BARON_PLANKS_DELIVERED");
     AI_Teleport(Rigger, "BRIDGE_REPAIR_RIGGER");
-};
-
-func void MIS_Debug_Enter_HuntDone()
-{
-    MIS_Debug_PrepareActors();
-    Npc_ExchangeRoutine(Baron, "bridge_repaired");
-    Npc_ExchangeRoutine(Rigger, "bridge_repaired");
-    AI_Teleport(hero, "BRIDGE_01");
-    AI_Teleport(Baron, "BRIDGE_REPAIRED_BARON");
-    AI_Teleport(Rigger, "BRIDGE_REPAIRED_RIGGER");
 };

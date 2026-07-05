@@ -1,0 +1,81 @@
+func void StoryDebug_Goto_Bridge()
+{
+    MIS_Debug_Finish_Intro();
+    MIS_Debug_Finish_Arrival();
+    MIS_Debug_Enter_DestroyedBridge();
+};
+
+func void StoryDebug_Goto_Hunt()
+{
+    MIS_Debug_Finish_Intro();
+    MIS_Debug_Finish_Arrival();
+    MIS_Debug_Finish_DestroyedBridge();
+    MIS_Debug_Enter_Hunt();
+};
+
+func void StoryDebug_Goto_Slope()
+{
+    MIS_Debug_Finish_Intro();
+    MIS_Debug_Finish_Arrival();
+    MIS_Debug_Finish_DestroyedBridge();
+    MIS_Debug_Finish_Hunt();
+    MIS_Debug_Enter_Slope();
+};
+
+func void StoryDebug_Goto_Wreck()
+{
+    MIS_Debug_Finish_Intro();
+    MIS_Debug_Finish_Arrival();
+    MIS_Debug_Finish_DestroyedBridge();
+    MIS_Debug_Finish_Hunt();
+    MIS_Debug_Enter_Wreck();
+};
+
+func void StoryDebug_Goto_Camp()
+{
+    MIS_Debug_Finish_Intro();
+    MIS_Debug_Finish_Arrival();
+    MIS_Debug_Finish_DestroyedBridge();
+    MIS_Debug_Finish_Hunt();
+    MIS_Debug_Enter_CampReached();
+};
+
+func void StoryDebug_Goto_Crossbow()
+{
+    MIS_Debug_Finish_Intro();
+    MIS_Debug_Finish_Arrival();
+    MIS_Debug_Finish_DestroyedBridge();
+    MIS_Debug_Finish_Hunt();
+    MIS_Debug_Finish_Detour();
+
+    MIS_Headache_status = MIS_ACTIVE;
+    MIS_WindCatcher_status = MIS_ACTIVE;
+    MIS_Ascent_status = MIS_ACTIVE;
+    AscentLevel = 1;
+    MIS_Debug_SetKnowsInfo(DIA_Hermit_HerbsAsk, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Hermit_HerbsStolen, FALSE);
+    if (Npc_HasItems(hero, ItPl_HeadacheHerb) > 0)
+    {
+        Npc_RemoveInvItems(
+            hero,
+            ItPl_HeadacheHerb,
+            Npc_HasItems(hero, ItPl_HeadacheHerb)
+        );
+    };
+    CreateInvItems(hero, ItPl_HeadacheHerb, 1);
+    MIS_Debug_Enter_Crossbow();
+};
+
+func void StoryDebug_Goto_Foliant()
+{
+    MIS_Debug_Finish_Intro();
+    MIS_Debug_Finish_Arrival();
+    MIS_Debug_Finish_DestroyedBridge();
+    MIS_Debug_Finish_Hunt();
+    MIS_Debug_Finish_Detour();
+    MIS_Debug_Finish_Headache();
+
+    MIS_WindCatcher_status = MIS_ACTIVE;
+    MIS_Debug_Apply_CrossbowStolen();
+    MIS_Debug_Enter_Foliant();
+};

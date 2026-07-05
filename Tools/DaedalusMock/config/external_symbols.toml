@@ -43,22 +43,6 @@ name = "shadowbeastKilledNearBaron"
 type = "int"
 
 [[data]]
-name = "MIS_DebugOutcome_DestroyedBridge"
-type = "int"
-
-[[data]]
-name = "MIS_DebugOutcome_Hunt"
-type = "int"
-
-[[data]]
-name = "MIS_DBG_OUTCOME_GROTTO"
-type = "int"
-
-[[data]]
-name = "MIS_DBG_OUTCOME_SHADOWBEAST"
-type = "int"
-
-[[data]]
 name = "LogOnscreenEnabled"
 type = "int"
 
@@ -191,10 +175,6 @@ name = "ZS_Talk"
 returns = "void"
 
 [[functions]]
-name = "CC_GotoMission"
-returns = "string"
-
-[[functions]]
 name = "CC_GotoTime"
 returns = "string"
 
@@ -255,6 +235,22 @@ returns = "int"
 [[functions]]
 name = "ConcatStrings"
 returns = "string"
+
+[[functions]]
+name = "STR_SplitCount"
+returns = "int"
+
+[[functions]]
+name = "STR_Split"
+returns = "string"
+
+[[functions]]
+name = "STR_Upper"
+returns = "string"
+
+[[functions]]
+name = "Hlp_StrCmp"
+returns = "int"
 
 [[functions]]
 name = "IntToString"
