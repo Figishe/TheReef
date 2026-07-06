@@ -1,7 +1,7 @@
 INSTANCE NPC_Rigger(NPC_DEFAULT)
 {
 	//-------- primary data --------
-	name			= "Канат";
+	name			= NPC_Rigger_NAME;
 	Npctype			= NPCTYPE_FRIEND;
 	guild			= GIL_NONE;
 	level			= 999;

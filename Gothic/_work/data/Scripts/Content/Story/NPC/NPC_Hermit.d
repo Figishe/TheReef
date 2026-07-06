@@ -1,7 +1,7 @@
 INSTANCE NPC_Hermit(NPC_DEFAULT)
 {
 	//-------- primary data --------
-	name			= "Отшельник";
+	name			= NPC_Hermit_NAME;
 	Npctype			= NPCTYPE_FRIEND;
 	guild			= GIL_NONE;
 	level			= 999;

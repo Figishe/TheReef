@@ -5,6 +5,11 @@ const string Act2_Text		= "Корабль на рифе";
 const string Act3_Name		= "Акт 3";
 const string Act3_Text		= "Артефакт";
 
+const string NPC_Guard_NAME     = "Стражник";
+const string NPC_Baron_NAME     = "Барон";
+const string NPC_Rigger_NAME    = "Канат";
+const string NPC_Hermit_NAME    = "Отшельник";
+
 const string MOBNAME_CORPSE_SAILOR	= "Тело матроса";
 
 

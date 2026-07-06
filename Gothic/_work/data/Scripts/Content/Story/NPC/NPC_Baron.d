@@ -1,7 +1,7 @@
 INSTANCE NPC_Baron(NPC_DEFAULT)
 {
 	//-------- primary data --------
-	name			= "Барон";
+	name			= NPC_Baron_NAME;
 	Npctype			= NPCTYPE_FRIEND;
 	guild			= GIL_EBR;
 	level			= 999;

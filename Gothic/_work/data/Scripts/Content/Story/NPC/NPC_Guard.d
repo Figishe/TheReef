@@ -1,7 +1,7 @@
 INSTANCE NPC_Guard(NPC_DEFAULT)
 {
 	//-------- primary data --------
-	name			= "Стражник";
+	name			= NPC_Guard_NAME;
 	Npctype			= NPCTYPE_FRIEND;
 	guild			= GIL_NONE;
 	level			= 999;
