@@ -2,97 +2,134 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Подготовить TheReef к русской и польской локализациям так, чтобы переводчики работали с изолированным каталогом, изменения игрового кода не копировались вручную между языками, а локализованные `DAT`, OutputUnits и озвучка собирались автоматически.
+**Goal:** Подготовить TheReef к русской и польской локализациям с двумя небольшими текстовыми файлами, двумя корневыми SRC и отдельными комплектами OutputUnits, не создавая копии всего скриптового проекта.
 
-**Architecture:** Общий Daedalus-код остается единственным исходным проектом. Русский `ReefText.d` становится централизованным источником новых строк мода, а диалоги продолжают использовать стабильные OutputUnit ID; gettext-каталог извлекает оба типа текста и хранит польские переводы отдельно. Языковая сборка создает временное дерево исходников нужной кодировки и компилирует полноценный Game DAT и OutputUnits для каждого языка.
+**Architecture:** Весь общий код компилируется через `ReefCommon.src`. `ReefRU.src` и `ReefPL.src` сначала подключают соответствующий `ReefText_*.d`, затем общий manifest; для каждого языка получается отдельный полный Game DAT. Реплики живут в отдельных парах `OU_RU.CSL/BIN` и `OU_PL.CSL/BIN` с одинаковыми OutputUnit ID.
 
-**Tech Stack:** Gothic 1 ZenGin/Daedalus, GMBT, Spacer OutputUnits, Unified Gothic 1 Classic Scripts, Python 3, gettext PO/POT, Windows-1251 для русского, Windows-1250 для польского.
+**Tech Stack:** Gothic 1 ZenGin/Daedalus, SRC/DAT, Spacer OutputUnits, GMBT, Unified Gothic 1 Classic Scripts, Windows-1251 для русского и Windows-1250 для польского.
 
 ---
 
-## Зафиксированные технические выводы
+## Принятые решения
 
-### Vanilla ZenGin выбирает один Game DAT
+### Один Game DAT на язык
 
-В `.ini` мода есть отдельные одиночные поля `game`, `fightai`, `menu`, `camera`, `music`, `soundeffects`, `particleseffects`, `visualeffects` и `outputunits`. Официальная документация GMDK описывает `game` как один файл, содержащий Content scripts, а `outputunits` — как одну пару `OU.BIN`/`OU.CSL`:
+Vanilla `.ini` предоставляет по одному значению для `game`, `fightai`, `menu`, `camera`, `music`, `soundeffects`, `particleseffects`, `visualeffects` и `outputunits`. Имя каждого DAT можно менять, но второй DAT той же категории подключить нельзя:
 
-- [официальное описание `.ini` GMDK](https://mdk.gothicarchive.org/docs/mod/gothic_mod_ini.htm#L149-L172);
-- [официальное описание компиляции `.src` в `.dat`](https://mdk.gothicarchive.org/docs/mod/gothic_mod.htm).
+- [официальное описание `.ini` GMDK](https://mdk.gothicarchive.org/docs/mod/gothic_mod_ini.htm);
+- [официальное описание компиляции SRC в DAT](https://mdk.gothicarchive.org/docs/mod/gothic_mod.htm);
+- OpenGothic также читает одно значение `[FILES] GAME`: [gothic.cpp](https://github.com/Try/OpenGothic/blob/master/game/gothic.cpp#L194-L234).
 
-Имя не фиксировано: текущий `Gothic/system/TheReef.ini` уже использует `game=Content\Reef`, поэтому загружается `REEF.DAT`, а не `GOTHIC.DAT`. Фиксирована категория и количество подключаемых файлов: у Game Parser одно поле `game`, а не список.
+Поэтому релиз содержит `REEFRU.DAT` и `REEFPL.DAT`. Это две сборки одних исходников, а не две копии source tree.
 
-Совместимая реимплементация OpenGothic подтверждает ту же модель:
+### SFX.dat не используется как хранилище текста
 
-- из `[FILES] GAME` читается одно значение `gameDatDef`, к нему добавляется `.DAT`: [gothic.cpp](https://github.com/Try/OpenGothic/blob/master/game/gothic.cpp#L194-L234);
-- один входной DAT создает один `DaedalusScript` и один `DaedalusVm`: [gothic.cpp](https://github.com/Try/OpenGothic/blob/master/game/gothic.cpp#L717-L747).
+SFX загружается другим экземпляром parser/VM и имеет отдельную symbol table: [sounddefinitions.cpp](https://github.com/Try/OpenGothic/blob/master/game/game/definitions/sounddefinitions.cpp#L8-L18). Символ из SFX не разрешается при компиляции `ReefRU.src` или `ReefPL.src`.
 
-Следствие: `ReefTexts.dat` нельзя штатно добавить к `Reef.dat` как второй Game DAT. Для каждого языка нужен отдельный полный результат компиляции, например `REEF_RU.DAT` и `REEF_PL.DAT`. Это дублирование build artifacts, но не исходников.
+В используемой проектом версии Ikarus поиск символов привязан к `ContentParserAddress`, а переключение parser удалено: [Ikarus.d](https://github.com/Lehona/Ikarus/blob/637e33725cf5951ceb8d7ffa28129e177e43989e/Ikarus.d#L517-L548).
 
-### SFX.dat не делит namespace с Reef.dat
+### Общий код видит только один ReefText
 
-`SFX.DAT` относится к другому экземпляру парсера. OpenGothic создает для него отдельный VM, читает из него только экземпляры `C_SFX`, после чего хранит готовые sound definitions отдельно: [sounddefinitions.cpp](https://github.com/Try/OpenGothic/blob/master/game/game/definitions/sounddefinitions.cpp#L8-L18).
+Текущий `Reef.src` уже включает:
 
-Game scripts, напротив, работают со своим членом `GameScript::vm`: [gamescript.cpp](https://github.com/Try/OpenGothic/blob/master/game/game/gamescript.cpp#L90-L105). В используемой проектом версии Ikarus функции поиска символов также явно привязаны к `ContentParserAddress`, а старый механизм переключения parser удален: [Ikarus.d](https://github.com/Lehona/Ikarus/blob/637e33725cf5951ceb8d7ffa28129e177e43989e/Ikarus.d#L517-L548).
+```text
+THEREEF\ReefText.d
+```
 
-Практические последствия:
+Его нельзя целиком подключить после `ReefText_RU.d` или `ReefText_PL.d`: возникнут повторные объявления. Нужен общий manifest без текстового файла.
 
-- `const string TXT_REEF_ACT1 = "Akt 1";` может физически находиться в `SFX.DAT`;
-- при компиляции `Reef.src` имя `TXT_REEF_ACT1` все равно будет неизвестно, потому что SFX symbol table не участвует в Game Parser;
-- одноименная декларация в `Reef.src` создаст второй независимый символ, а не ссылку на SFX;
-- получить значение из SFX parser теоретически можно только собственным engine/Union/Ikarus bridge, который найдет другой `zCParser` и скопирует строки во время выполнения;
-- такой bridge добавляет память-зависимый runtime-код, не помогает compile-time `const string`, усложняет сохранения и не поддерживается OpenGothic.
+Целевая схема:
 
-Вывод: SFX-хак технически несостоятелен как простой общий namespace и не должен быть основой локализации.
+```text
+Gothic/_work/data/Scripts/Content/
+  ReefCommon.src
+  ReefRU.src
+  ReefPL.src
 
-### OutputUnits можно локализовать отдельно
+  TheReef/
+    ReefText_RU.d
+    ReefText_PL.d
 
-Локальная проверка `Gothic/_work/data/Scripts/Content/Cutscene/OU.BIN` и `OU.CSL` показала, что оба файла содержат:
+  Cutscene/
+    OU_RU.CSL
+    OU_RU.BIN
+    OU_PL.CSL
+    OU_PL.BIN
+```
 
-- стабильный OutputUnit ID, например `DIA_BARON_HERBS_STILL_NEEDED_00_10`;
-- соответствующий текст `Черт... Дай мне посидеть спокойно.`.
+`ReefRU.src`:
 
-`OU.BIN` — `zCArchiverBinSafe`, `OU.CSL` — текстовый `zCArchiverGeneric`. Простая побайтовая замена безопасна только при той же длине; строки переменной длины требуют корректной сериализации архива. Поэтому основной путь — не hex patch, а генерация локализованных `AI_Output`-комментариев во временном дереве и штатная пересборка OutputUnits. Прямой read/modify/write через ZenKit допустим только после отдельного round-trip прототипа.
+```text
+THEREEF\ReefText_RU.d
+ReefCommon.src
+```
 
-OutputUnit ID и имя WAV не переводятся. Русский и польский voice pack используют одинаковые stems, поэтому код и привязки озвучки остаются общими.
+`ReefPL.src`:
 
-### Кодировки являются частью build target
+```text
+THEREEF\ReefText_PL.d
+ReefCommon.src
+```
 
-Unified Gothic 1 Classic Scripts предоставляют отдельные русскую и польскую unified-ветки. Проект явно указывает Windows-1251 для русского и Windows-1250 для польского, а также предупреждает об ошибке Spacer, обрезающей расширенные символы в конце OutputUnit: [gothic-1-classic-scripts README](https://github.com/VaanaCZ/gothic-1-classic-scripts#encoding).
+Оба текстовых файла обязаны объявлять одинаковые символы в одинаковом порядке:
 
-Каталоги перевода должны храниться в UTF-8. Только сгенерированные `.d` и OutputUnits получают целевую кодировку.
+```d
+// ReefText_RU.d, CP1251
+const string TXT_REEF_CHAPTER_1_NAME = "Акт 1";
+const string TXT_REEF_NPC_BARON_NAME = "Барон";
+```
 
-## Рассмотренные архитектуры
+```d
+// ReefText_PL.d, CP1250
+const string TXT_REEF_CHAPTER_1_NAME = "Akt 1";
+const string TXT_REEF_NPC_BARON_NAME = "Baron";
+```
 
-### 1. Полная копия исходников на язык
+Порядок работает для Daedalus: константы объявляются до файлов, которые их используют, и сами не зависят от других script symbols.
 
-Плюс: совместимо со всеми старыми инструментами.
+### OutputUnits хранятся отдельно
 
-Минусы: каждый патч требует merge между русским и польским деревом; локализатор вынужден работать с кодом; быстро появляется расхождение логики. Подход отклонен.
+Локальный `OU.CSL` — текстовый `zCArchiverGeneric`. Внутри блока можно менять только `text=string:...`:
 
-### 2. Строки в SFX.dat или другом системном DAT
+```text
+[% zCCSBlock 0 988]
+    blockName=string:DIA_BARON_HERBS_STILL_NEEDED_00_10
+    numOfBlocks=int:1
+    subBlock0=float:0
+    [% zCCSAtomicBlock 0 989]
+        [% oCMsgConversation:oCNpcMessage:zCEventMessage 0 990]
+            subType=enum:0
+            text=string:Черт... Дай мне посидеть спокойно.
+            name=string:DIA_BARON_HERBS_STILL_NEEDED_00_10.WAV
+```
 
-Плюс: отдельный бинарный файл выглядит как независимый language pack.
+Изменение длины `text=string` не меняет object count или структуру текстового архива. Нельзя переводить:
 
-Минусы: отдельные parser/VM и symbol tables; Game Parser не разрешает такие символы; нужен низкоуровневый runtime bridge. Подход отклонен.
+- `blockName`;
+- `name`;
+- WAV stem;
+- номера объектов;
+- `numOfBlocks` и `subBlock0`.
 
-### 3. Общий source tree, каталог перевода и полная сборка на язык
+Runtime использует скомпилированный `OU.BIN`; редактирования одного CSL недостаточно. После перевода CSL надо сохранить/скомпилировать согласованный BIN. В Gothic 1 комплект называется `OU.BIN` + `OU.CSL`, не `OU.DAT`.
 
-Плюсы:
+Польскую пару нельзя обновлять обычным `OU window -> Update` из общих `.d`: текущие `AI_Output` comments русские и перезапишут польский текст. Для перевода используется редактирование польского CSL и сохранение без Update.
 
-- перевод изолирован от кода;
-- патчи к логике вносятся один раз;
-- любой язык пересобирается из общей ревизии;
-- vanilla-тексты можно получать из соответствующей unified-базы;
-- OutputUnit и WAV IDs остаются стабильными;
-- сохраняется совместимость с vanilla engine.
+### Vanilla-тексты остаются отдельной задачей build layer
 
-Минус: `REEF_RU.DAT` и `REEF_PL.DAT` все равно являются отдельными полными файлами. Это приемлемое дублирование релизных артефактов.
+Два root SRC выбирают только `ReefText_*.d`. Они не подменяют автоматически `Story/Text.d`, `Items/*.d`, `SVM.d` и другие vanilla-файлы.
 
-Это целевая архитектура.
+Для сборки выбирается соответствующая unified-база:
 
-## Первичная инвентаризация русского текста
+- Russian Snowball unified;
+- Polish unified;
+- одна и та же upstream revision.
 
-Эвристический скан модовых путей нашел 778 строк-кандидатов:
+Новые файлы TheReef и изменения логики лежат в общем mod layer. Полную русскую копию измененного vanilla-файла нельзя класть поверх польской базы. Если vanilla-файл пришлось изменить, изменение либо выносится в новый TheReef helper, либо применяется одинаковым patch к обеим базам.
+
+## Первичная инвентаризация
+
+Эвристический скан модовых путей нашел:
 
 | Область | OutputUnit text | Script literals |
 |---|---:|---:|
@@ -101,185 +138,117 @@ Unified Gothic 1 Classic Scripts предоставляют отдельные �
 | `Items/ReefItems.d` | 0 | 49 |
 | `Story/NPC` | 0 | 13 |
 | `TheReef/ReefText.d` | 0 | 7 |
+| **Итого** | **626** | **152** |
 
-Это не финальное число переводимых сообщений: в выборку попадают повторения, тестовые строки и служебный текст, а quest journal пока используется не во всех миссиях.
+626 реплик остаются в OutputUnits. Остальные пользовательские строки надо перенести в `ReefText_RU.d`/`ReefText_PL.d`.
 
-Характерные категории:
+Типичные места:
 
 ```d
-// Gothic/_work/data/Scripts/Content/TheReef/ReefText.d
-const string Act1_Name = "Акт 1";
-const string MOBNAME_CORPSE_SAILOR = "Тело матроса";
-
-// Story/NPC/NPC_Baron.d
 name = "Барон";
-
-// Story/Dialogues/DIA_Baron.d
 description = "Я нашёл приказ о грузе.";
-AI_Output(self, other, "DIA_BARON_HERBS_STILL_NEEDED_00_10");
-// Черт... Дай мне посидеть спокойно.
-
-// Story/Missions/MIS_Ascent.d
-Info_AddChoice(
-    DIA_Rigger_AscentFoliantFound,
-    "Что за книга? Дай посмотреть.",
-    DIA_Rigger_AscentFoliantGive_Info
-);
-
-// Items/ReefItems.d
-name = "Доспех из грота";
+Info_AddChoice(info, "Что за книга? Дай посмотреть.", fn);
 TEXT[0] = "Этот доспех я нашел в тайнике сквозного грота";
-Doc_PrintLines(nDocID, 0, "Сквозной грот на мысе - идеальное укрытие...");
-
-// Story/Missions/MIS_WindCatcher.d
+Doc_PrintLines(doc, 0, "Сквозной грот на мысе - идеальное укрытие...");
 PrintScreen("Обучен удалению крыльев", -1, -1, "FONT_OLD_20_WHITE.TGA", 2);
 ```
 
-Отдельно должны аудироваться:
+Не переводятся identifiers, waypoints, routines, visuals, font names, OutputUnit ID и WAV stems.
 
-- названия и описания предметов;
-- имена NPC и мобов;
-- `C_INFO.description` и `Info_AddChoice`;
-- главы и экранные сообщения;
-- `Log_CreateTopic`/`Log_AddEntry` и будущие записи журнала;
-- `Doc_PrintLine(s)` и игровые документы;
-- SVM/ambient output text;
-- menu/system text, если мод его меняет;
-- текстуры с надписями, субтитры видео и launcher/INI metadata.
-
-## Целевая структура
-
-```text
-Localization/
-  messages.pot
-  pl/
-    LC_MESSAGES/
-      thereef.po
-  README.md
-
-Tools/
-  Localization/
-    catalog.py
-    extract.py
-    render.py
-    audit.py
-    tests/
-
-Gothic/
-  system/
-    TheReef_RU.ini
-    TheReef_PL.ini
-  assets/                         # после выполнения gmbt-full-build-plan.md
-    vanilla-ru/
-    vanilla-pl/
-    mod/
-    locale-ru/
-    locale-pl/
-
-output/                           # не отслеживается Git
-  localization/
-    ru/
-    pl/
-```
-
-`ReefText.d` остается русским авторским source of truth для недиалоговых строк. `messages.pot` генерируется из:
-
-- констант в `ReefText.d`, где `msgctxt` равен имени Daedalus-константы;
-- `AI_Output` по OutputUnit ID;
-- временно оставшихся пользовательских литералов с контекстом `path:line`, пока они не вынесены в константы.
-
-Польский `thereef.po` содержит только переводы. Переводчик не редактирует `.d`.
-
-## Task 1: Зафиксировать контракт каталога и инвентаризатор
+## Task 1: Разделить source manifests
 
 **Files:**
-- Create: `Localization/README.md`
-- Create: `Tools/Localization/__init__.py`
-- Create: `Tools/Localization/catalog.py`
-- Create: `Tools/Localization/extract.py`
-- Create: `Tools/Localization/tests/test_extract.py`
+- Rename: `Gothic/_work/data/Scripts/Content/Reef.src` → `Gothic/_work/data/Scripts/Content/ReefCommon.src`
+- Create: `Gothic/_work/data/Scripts/Content/ReefRU.src`
+- Create: `Gothic/_work/data/Scripts/Content/ReefPL.src`
+- Rename: `Gothic/_work/data/Scripts/Content/TheReef/ReefText.d` → `Gothic/_work/data/Scripts/Content/TheReef/ReefText_RU.d`
+- Create: `Gothic/_work/data/Scripts/Content/TheReef/ReefText_PL.d`
+- Create: `Tools/DaedalusMock/tests/integration/test_localization_manifests.py`
 
-- [ ] **Step 1: Создать тесты извлечения**
+- [ ] **Step 1: Зафиксировать manifest contract**
 
-Проверить три формы:
+Тест читает SRC как CP1251/ASCII и проверяет:
 
 ```python
-assert messages["script:Act1_Name"].source == "Акт 1"
-assert messages["ou:DIA_BARON_HERBS_STILL_NEEDED_00_10"].source == (
-    "Черт... Дай мне посидеть спокойно."
-)
-assert messages["literal:Story/NPC/NPC_Baron.d:4"].source == "Барон"
+assert ru_lines == ["THEREEF\\ReefText_RU.d", "ReefCommon.src"]
+assert pl_lines == ["THEREEF\\ReefText_PL.d", "ReefCommon.src"]
+assert "ReefText" not in common_text
 ```
-
-Тест должен читать fixtures как CP1251, отвергать дублирующийся OutputUnit ID с разным текстом и сортировать сообщения по `msgctxt`.
 
 - [ ] **Step 2: Запустить RED**
 
 ```powershell
-Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\Localization\tests\test_extract.py -q -p no:cacheprovider
+Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest `
+  Tools\DaedalusMock\tests\integration\test_localization_manifests.py `
+  -q -p no:cacheprovider
 ```
 
-Expected: import `Tools.Localization.extract` fails.
+Expected: fail because locale manifests do not exist.
 
-- [ ] **Step 3: Реализовать extractor**
+- [ ] **Step 3: Создать manifests**
 
-Контракт сообщения:
+Перенести все содержимое текущего `Reef.src`, кроме `THEREEF\ReefText.d`, в `ReefCommon.src`. Создать два двухстрочных root SRC, показанных выше.
 
-```python
-@dataclass(frozen=True)
-class Message:
-    context: str
-    source: str
-    source_path: str
-    source_line: int
-    kind: Literal["script", "ou", "literal"]
-```
+- [ ] **Step 4: Создать одинаковую text symbol surface**
 
-Extractor читает `.d` как CP1251, распознает `const string`, `AI_Output(...); //text` и оставшиеся пользовательские литералы. Он не считает переводимыми waypoint names, routine names, visual names, WAV names, font names и OutputUnit IDs.
+Скопировать текущие объявления в оба locale-файла. На первом этапе польские значения могут совпадать с русскими только для еще не переведенных строк, но файл должен быть CP1250-совместим; поэтому непереведенные кириллические значения блокируют польскую сборку и заменяются переводом до первого compile.
 
-- [ ] **Step 4: Сгенерировать и проверить POT**
+- [ ] **Step 5: Запустить GREEN**
 
 ```powershell
-Tools\DaedalusMock\.venv\Scripts\python.exe -m Tools.Localization.extract `
-  --scripts-root Gothic\_work\data\Scripts\Content `
-  --output Localization\messages.pot
+Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest `
+  Tools\DaedalusMock\tests\integration\test_localization_manifests.py `
+  Tools\DaedalusMock\tests\integration\test_parse_thereef_mvp.py `
+  -q -p no:cacheprovider
 ```
 
-Expected: POT содержит стабильные `script:*` и `ou:*` contexts; повторный запуск не меняет файл.
+Expected: manifests pass; RU source parses without unresolved symbols. Конфигурацию `thereef_mvp.toml` временно направить на `ReefRU.src`, если она перечисляет root source явно.
 
-- [ ] **Step 5: Commit**
+- [ ] **Step 6: Commit**
 
 ```powershell
-git add Localization Tools/Localization
-git commit -m "[codex] Add localization string inventory"
+git add Gothic/_work/data/Scripts/Content Tools/DaedalusMock/tests/integration/test_localization_manifests.py
+git commit -m "[codex] Split locale script manifests"
 ```
 
-## Task 2: Вынести модовые script literals в ReefText.d
+## Task 2: Централизовать недиалоговый текст
 
 **Files:**
-- Modify: `Gothic/_work/data/Scripts/Content/TheReef/ReefText.d`
+- Modify: `Gothic/_work/data/Scripts/Content/TheReef/ReefText_RU.d`
+- Modify: `Gothic/_work/data/Scripts/Content/TheReef/ReefText_PL.d`
 - Modify: `Gothic/_work/data/Scripts/Content/Story/NPC/*.d`
 - Modify: `Gothic/_work/data/Scripts/Content/Story/Dialogues/*.d`
 - Modify: `Gothic/_work/data/Scripts/Content/Story/Missions/MIS_*.d`
 - Modify: `Gothic/_work/data/Scripts/Content/Items/ReefItems.d`
-- Create: `Tools/Localization/tests/test_no_mod_literals.py`
+- Modify: `Tools/DaedalusMock/tests/integration/test_localization_manifests.py`
 
-- [ ] **Step 1: Добавить аудит прямых пользовательских строк**
+- [ ] **Step 1: Добавить проверку одинаковых declarations**
+
+Прочитать RU как CP1251, PL как CP1250, извлечь из обоих файлов строки `const string <NAME> = ...;` и проверить:
+
+```python
+assert ru_constant_names == pl_constant_names
+assert len(ru_constant_names) == len(set(ru_constant_names))
+```
+
+Сравнивать ordered lists, а не sets: symbol order должен совпадать.
+
+- [ ] **Step 2: Добавить проверку прямых пользовательских literals**
 
 Тест разрешает:
 
-- `AI_Output` ID и русский source-comment;
-- технические пути, visuals, waypoints, routine names и debug-only allowlist;
-- определения строк внутри `ReefText.d`.
+- определения внутри `ReefText_*.d`;
+- `AI_Output(...); //source text`;
+- технические пути, waypoints, routines, visuals, WAV и font names;
+- явно перечисленные debug-only строки.
 
-Все остальные русские literals в модовых файлах должны завершать тест с путем и строкой.
+Остальные кириллические string literals в модовых файлах выводятся как `path:line` и проваливают тест.
 
-- [ ] **Step 2: Перенести строки по доменным префиксам**
+- [ ] **Step 3: Перенести строки**
 
-Использовать стабильные имена:
+Использовать целые фразы и стабильные доменные имена:
 
 ```d
-const string TXT_REEF_CHAPTER_1_NAME = "Акт 1";
 const string TXT_REEF_NPC_BARON_NAME = "Барон";
 const string TXT_REEF_INFO_SECRECY_ORDER = "Я нашёл приказ о грузе.";
 const string TXT_REEF_ITEM_GROTTO_ARMOR_NAME = "Доспех из грота";
@@ -287,303 +256,229 @@ const string TXT_REEF_DOC_HIDEOUT_DAY_1 = "День 1";
 const string TXT_REEF_SKILL_REMOVE_WINGS = "Обучен удалению крыльев";
 ```
 
-Не объединять фразы из частей, если польский может потребовать другой порядок слов или падеж. Целое пользовательское предложение должно иметь один ключ.
+Не собирать предложение из грамматических фрагментов. Польскому должен соответствовать один полный перевод той же фразы.
 
-- [ ] **Step 3: Проверить parse/link без GMBT**
+- [ ] **Step 4: Проверить оба файла**
 
 ```powershell
 Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest `
-  Tools\Localization\tests\test_no_mod_literals.py `
+  Tools\DaedalusMock\tests\integration\test_localization_manifests.py `
   Tools\DaedalusMock\tests\integration\test_parse_thereef_mvp.py `
   -q -p no:cacheprovider
 ```
 
-Expected: no unresolved text constants and no non-allowlisted Russian literals outside `ReefText.d`/OutputUnit comments.
+Expected: declaration order совпадает; прямых пользовательских literals вне разрешенных мест нет; RU parse проходит.
 
-- [ ] **Step 4: Commit**
+- [ ] **Step 5: Commit**
 
 ```powershell
-git add Gothic/_work/data/Scripts/Content Tools/Localization/tests/test_no_mod_literals.py
-git commit -m "[codex] Centralize TheReef script text"
+git add Gothic/_work/data/Scripts/Content Tools/DaedalusMock/tests/integration/test_localization_manifests.py
+git commit -m "[codex] Centralize localized script text"
 ```
 
-## Task 3: Создать польский каталог и renderer
+## Task 3: Разделить OutputUnits
 
 **Files:**
-- Create: `Localization/pl/LC_MESSAGES/thereef.po`
-- Create: `Tools/Localization/render.py`
-- Create: `Tools/Localization/tests/test_render.py`
-- Modify: `.gitignore`
+- Rename: `Gothic/_work/data/Scripts/Content/Cutscene/OU.CSL` → `Gothic/_work/data/Scripts/Content/Cutscene/OU_RU.CSL`
+- Rename: `Gothic/_work/data/Scripts/Content/Cutscene/OU.BIN` → `Gothic/_work/data/Scripts/Content/Cutscene/OU_RU.BIN`
+- Create: `Gothic/_work/data/Scripts/Content/Cutscene/OU_PL.CSL`
+- Create: `Gothic/_work/data/Scripts/Content/Cutscene/OU_PL.BIN`
+- Extend: `Tools/DaedalusMock/tests/integration/test_localization_manifests.py`
 
-- [ ] **Step 1: Тестировать замену без изменения кода**
+- [ ] **Step 1: Зафиксировать CSL invariants**
 
-Renderer должен:
+Read-only тест разбирает только:
+
+```text
+blockName=string:<ID>
+text=string:<subtitle>
+name=string:<ID>.WAV
+```
+
+И проверяет:
 
 ```python
-rendered = render_file(source_cp1251, catalog_pl, encoding="cp1250")
-assert 'const string TXT_REEF_CHAPTER_1_NAME = "Akt 1";' in decoded_cp1250(rendered)
-assert '"DIA_BARON_HERBS_STILL_NEEDED_00_10"' in decoded_cp1250(rendered)
-assert "// Cholera... Daj mi spokojnie posiedzieć." in decoded_cp1250(rendered)
+assert ru_ids == pl_ids
+assert len(ru_ids) == len(set(ru_ids))
+assert all(wav == f"{block}.WAV" for block, wav in ru_wavs.items())
+assert all(wav == f"{block}.WAV" for block, wav in pl_wavs.items())
 ```
 
-Также проверить, что функция, условия, instance names и OutputUnit IDs остаются byte-equivalent после нормализации строк и комментариев.
+- [ ] **Step 2: Проверить безопасный CSL → BIN workflow**
 
-- [ ] **Step 2: Реализовать staging render**
+В отдельной копии, не в tracked files:
 
-Команда:
+1. Скопировать `OU_RU.CSL` как `OU_TEST.CSL`.
+2. Изменить текст одной хорошо известной реплики, не меняя ID/WAV.
+3. Создать временный INI с `outputunits=Content\Cutscene\OU_TEST`.
+4. Открыть Spacer OU window и выполнить `Save` без `Update`.
+5. Убедиться, что создан `OU_TEST.BIN`.
+6. Запустить игру с временным INI и проверить измененный subtitle и исходный WAV.
+
+Acceptance criterion: измененный текст виден в игре, WAV проигрывается, повторное открытие CSL сохраняет все block IDs/counts. Если Spacer не загружает CSL без BIN, остановить Task 3 и отдельно проверить конвертацию через GothicSourcer/Redefix; не создавать tracked `OU_PL.BIN`, пока round trip не доказан.
+
+- [ ] **Step 3: Создать польскую пару**
+
+Скопировать RU CSL, перевести только `text=string`, затем сохранить польский BIN подтвержденным workflow. Не использовать OU `Update` для польской пары.
+
+- [ ] **Step 4: Запустить invariants**
 
 ```powershell
-Tools\DaedalusMock\.venv\Scripts\python.exe -m Tools.Localization.render `
-  --lang pl `
-  --source Gothic\_work\data `
-  --output output\localization\pl
+Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest `
+  Tools\DaedalusMock\tests\integration\test_localization_manifests.py `
+  -q -p no:cacheprovider
 ```
 
-Алгоритм:
-
-1. Копировать только файлы, которым нужны языковые изменения.
-2. Декодировать русский source как CP1251.
-3. Заменять `ReefText.d` по имени константы.
-4. Заменять только trailing text конкретного `AI_Output` по его ID.
-5. Удалять из генерируемой польской копии остальные не-ASCII source-comments, чтобы файл целиком кодировался CP1250.
-6. Кодировать польские `.d` как CP1250 с CRLF.
-7. Не менять общий source tree.
-
-- [ ] **Step 3: Добавить строгие ошибки**
-
-Сборка останавливается, если:
-
-- отсутствует польский перевод;
-- перевод не кодируется CP1250;
-- найден неизвестный или дублирующийся context;
-- изменился OutputUnit ID;
-- строка OutputUnit заканчивается польской расширенной буквой вместо ASCII `.`, `!`, `?`, `,`;
-- в польском staging остался пользовательский русский literal.
-
-- [ ] **Step 4: Игнорировать staging**
-
-Добавить `output/localization/` в `.gitignore`.
+Expected: RU/PL block IDs и WAV stems идентичны; subtitles могут различаться.
 
 - [ ] **Step 5: Commit**
 
 ```powershell
-git add Localization/pl Tools/Localization/render.py Tools/Localization/tests/test_render.py .gitignore
-git commit -m "[codex] Generate localized Daedalus staging trees"
+git add Gothic/_work/data/Scripts/Content/Cutscene Tools/DaedalusMock/tests/integration/test_localization_manifests.py
+git commit -m "[codex] Add language-specific OutputUnits"
 ```
 
-## Task 4: Разделить vanilla base и mod layer
+## Task 4: Добавить language INI и обновить локальный workflow
 
 **Files:**
-- Follow: `docs/gmbt-full-build-plan.md`
-- Create: `Gothic/.gmbt.ru.yml`
-- Create: `Gothic/.gmbt.pl.yml`
-- Create: `Tools/Localization/audit_vanilla_layers.py`
-- Create: `Tools/Localization/tests/test_vanilla_layers.py`
-
-- [ ] **Step 1: Зафиксировать одну upstream revision**
-
-Обе unified-базы должны происходить из одной версии `VaanaCZ/gothic-1-classic-scripts`: Russian Snowball unified для RU и Polish unified для PL. Записать commit SHA в оба build config, не использовать плавающий branch tip.
-
-- [ ] **Step 2: Классифицировать текущие файлы**
-
-Для каждого файла из `Reef.src` определить:
-
-- unchanged vanilla — брать напрямую из locale base;
-- mod-new — хранить в общем `assets/mod`;
-- vanilla-modified — по возможности заменить новым TheReef helper/file;
-- language-sensitive vanilla override — держать как маленький patch, применяемый автоматически к обеим locale base.
-
-Нельзя хранить русскую полную копию измененного vanilla-файла поверх польской базы.
-
-- [ ] **Step 3: Сравнить grammar-sensitive differences**
-
-Особенно проверить `G_CanNotUse.d`, `G_CanNotCast.d`, `B_Functions.d` и NPC text helpers: unified Polish меняет порядок конкатенации для польской грамматики. Если нужен различный function body, обе локали должны объявлять одинаковый набор символов в одинаковом порядке.
-
-- [ ] **Step 4: Проверить source manifests**
-
-`Reef.src`, `Reef_RU.src` и `Reef_PL.src` должны различаться только именем build target или генерироваться из одного template. Порядок mod symbols обязан совпадать.
-
-- [ ] **Step 5: Commit**
-
-```powershell
-git add Gothic/.gmbt.ru.yml Gothic/.gmbt.pl.yml Tools/Localization
-git commit -m "[codex] Split vanilla locale and shared mod layers"
-```
-
-## Task 5: Собирать отдельные DAT и INI
-
-**Files:**
-- Create: `Gothic/system/TheReef_RU.ini`
+- Modify: `Gothic/system/TheReef.ini`
 - Create: `Gothic/system/TheReef_PL.ini`
-- Create: `Tools/Localization/build.py`
-- Create: `Tools/Localization/tests/test_build_manifest.py`
+- Modify: `.vscode/tasks.json`
+- Modify: `.agents/skills/missions-and-dialogues/scripts/build-ou.bat`
+- Modify: `README.md`
 
-- [ ] **Step 1: Определить явные artifacts**
+- [ ] **Step 1: Сделать текущий INI русским target**
 
-Русский:
+Сохранить имя `TheReef.ini` для текущего dev workflow:
 
 ```ini
-game=Content\Reef_RU
+game=Content\ReefRU
 outputunits=Content\Cutscene\OU_RU
 ```
 
-Польский:
+Создать `TheReef_PL.ini`:
 
 ```ini
-game=Content\Reef_PL
+game=Content\ReefPL
 outputunits=Content\Cutscene\OU_PL
 ```
 
-Оба INI используют одинаковые world/player и общий core VDF, но разные locale VDF.
+Остальные настройки должны совпадать с русским INI, кроме `Title`, locale VDF и language-specific fonts при их появлении.
 
-- [ ] **Step 2: Собрать matrix**
+- [ ] **Step 2: Обновить fake SRC**
 
-`build.py --lang ru|pl` должен выбрать:
-
-- locale-specific unified base;
-- общий mod layer;
-- locale staging overlay;
-- нужный `.src` target;
-- OutputUnits basename;
-- fontmap;
-- speech package.
-
-- [ ] **Step 3: Проверить DAT symbol compatibility**
-
-После компиляции сравнить `REEF_RU.DAT` и `REEF_PL.DAT`:
-
-- одинаковое количество символов;
-- одинаковые symbol names, types и indices;
-- различаться могут string contents и function bytecode только в явно разрешенных grammar hooks.
-
-При несовпадении запретить обещание переключения языка на существующем save. До прохождения этого теста считать RU и PL saves несовместимыми.
-
-- [ ] **Step 4: Выполнить ручную GMBT/Spacer проверку**
-
-Из-за правил безопасности репозитория агент не запускает GMBT без отдельного запроса. Пользователь вручную собирает RU и PL, проверяет запуск новой игры, загрузку save, предметы, NPC names, journal, документы и chapter screens.
-
-- [ ] **Step 5: Commit**
+Текущий `fake-src-for-gmbt` копирует `Reef.src` в `Gothic.src`. Для default RU workflow он должен копировать:
 
 ```powershell
-git add Gothic/system Tools/Localization/build.py Tools/Localization/tests/test_build_manifest.py
-git commit -m "[codex] Add Russian and Polish build targets"
+Copy-Item -Path 'ReefRU.src' -Destination 'Gothic.src' -Force
 ```
 
-## Task 6: Локализовать OutputUnits и voice packs
+То же изменение внести в `build-ou.bat`. Не добавлять автоматический польский OU Update.
 
-**Files:**
-- Modify: `Tools/Localization/build.py`
-- Create: `Tools/Localization/audit_output_units.py`
-- Create: `Tools/Localization/tests/test_output_units.py`
-- Modify: `Localization/README.md`
+- [ ] **Step 3: Добавить copy обоих INI**
 
-- [ ] **Step 1: Зафиксировать OutputUnit invariants**
+`copy-ini` должен копировать `TheReef.ini` и `TheReef_PL.ini` в Gothic `System`, не запуская игру или GMBT.
 
-Для RU и PL множества ID должны быть идентичны. Любое добавление, удаление или rename ID является code/content change, а не переводом.
+- [ ] **Step 4: Документировать ручной build**
 
-- [ ] **Step 2: Собирать OU из staged comments**
+README фиксирует:
 
-Польская сборка использует CP1250-копии mission/dialogue files. После штатной OU-компиляции проверить, что польский текст присутствует и в `OU_PL.BIN`, и в `OU_PL.CSL`.
+- RU DAT собирается из `ReefRU.src`;
+- PL DAT собирается из `ReefPL.src`;
+- RU/PL OutputUnits имеют одинаковые ID;
+- польский CSL сохраняется без `Update`;
+- агенты не запускают GMBT без явного запроса;
+- перед явным GMBT-run проверяется Scripts junction до и после.
 
-- [ ] **Step 3: Валидировать voice assets**
-
-Для каждого OutputUnit:
-
-- RU pack содержит `<ID>.wav` с русской озвучкой;
-- PL pack содержит `<ID>.wav` с польской озвучкой;
-- отсутствие WAV допускается только для явно отмеченной subtitle-only реплики;
-- лишние WAV без OutputUnit сообщаются как ошибка.
-
-- [ ] **Step 4: Прототипировать прямую OU-подмену отдельно**
-
-Если ZenKit writer дает byte-stable round trip:
-
-1. прочитать `OU_RU.BIN`;
-2. заменить texts по ID;
-3. записать `OU_PL.BIN`;
-4. повторно прочитать и сравнить structure/IDs/counts;
-5. проверить в Gothic 1.
-
-Пока round trip не доказан, build path остается Spacer/GMBT reparse, а не binary patch.
-
-- [ ] **Step 5: Commit**
+- [ ] **Step 5: Проверить конфиги**
 
 ```powershell
-git add Tools/Localization Localization/README.md
-git commit -m "[codex] Validate localized OutputUnits and voice packs"
-```
-
-## Task 7: Добавить localization gate
-
-**Files:**
-- Create: `Tools/Localization/audit.py`
-- Create: `Tools/Localization/tests/test_audit.py`
-- Modify: `.vscode/tasks.json`
-- Modify: `README.md`
-
-- [ ] **Step 1: Реализовать read-only audit**
-
-```powershell
-Tools\DaedalusMock\.venv\Scripts\python.exe -m Tools.Localization.audit --all
-```
-
-Проверки:
-
-- POT соответствует русскому source;
-- польский PO не содержит missing/fuzzy entries;
-- все польские строки кодируются CP1250;
-- пользовательские literals не расползлись из `ReefText.d`;
-- OutputUnit IDs уникальны и покрыты переводом;
-- RU/PL voice stems соответствуют ID;
-- locale manifests используют одну shared mod revision;
-- генерируемые файлы не отслеживаются Git.
-
-- [ ] **Step 2: Добавить быстрые задачи**
-
-Отдельные VS Code tasks:
-
-- `localization-audit`;
-- `localization-render-ru`;
-- `localization-render-pl`.
-
-Они не должны автоматически запускать GMBT или менять junction.
-
-- [ ] **Step 3: Финальная проверка**
-
-```powershell
-Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\Localization\tests -q -p no:cacheprovider
-Tools\DaedalusMock\.venv\Scripts\python.exe -m Tools.Localization.audit --all
+Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest `
+  Tools\DaedalusMock\tests\integration\test_localization_manifests.py `
+  -q -p no:cacheprovider
 git diff --check
-git status --short
 ```
 
-Expected: tests/audit pass; staging остается untracked/ignored; unrelated user changes не staged.
+Expected: INI указывают на существующие SRC/OU basenames; task/helper используют `ReefRU.src`; whitespace clean.
 
-- [ ] **Step 4: Commit**
+- [ ] **Step 6: Commit**
 
 ```powershell
-git add Tools/Localization .vscode/tasks.json README.md
-git commit -m "[codex] Enforce localization build invariants"
+git add Gothic/system .vscode/tasks.json .agents/skills/missions-and-dialogues/scripts/build-ou.bat README.md Tools/DaedalusMock/tests/integration/test_localization_manifests.py
+git commit -m "[codex] Add Russian and Polish launch targets"
 ```
 
-## Порядок внедрения
+## Task 5: Подключить русскую и польскую vanilla-базы
 
-1. Task 1 дает точный отчет без изменения runtime.
-2. Task 2 централизует новые строки и немедленно снижает стоимость будущего перевода.
-3. Task 3 создает польский перевод без копии script project.
-4. Task 4 выполняется вместе с переходом на layered GMBT layout.
-5. Tasks 5–6 создают релизные RU/PL artifacts.
-6. Task 7 не дает архитектуре деградировать после следующих патчей.
+**Files:**
+- Follow: `docs/gmbt-full-build-plan.md`
+- Create or modify: locale-specific GMBT asset configuration selected during that migration
+- Extend: `Tools/DaedalusMock/tests/integration/test_localization_manifests.py`
 
-Первый полезный milestone — Tasks 1–3: переводчик уже работает только с `thereef.po`, хотя ручная упаковка еще может использовать текущий workflow. Полная автоматизация релиза появляется после Tasks 4–7.
+- [ ] **Step 1: Зафиксировать upstream**
 
-## Правила для дальнейшей разработки
+Выбрать один commit `VaanaCZ/gothic-1-classic-scripts` и использовать соответствующие unified Russian Snowball и Polish trees.
 
-- Новый пользовательский literal сразу добавлять в `ReefText.d`; исключение — source text после `AI_Output`.
-- Не переводить identifiers, OutputUnit IDs, WAV stems, waypoints, routines, visuals и function names.
-- Не собирать фразы из русских грамматических фрагментов.
-- Изменение русского source text должно обновлять POT и помечать старый польский перевод fuzzy.
-- Новая реплика получает один и тот же OutputUnit ID во всех языках.
-- Vanilla-файл нельзя копировать из RU layer в общий mod layer только ради code change.
-- Language-specific code допускается только для грамматики и при одинаковом symbol layout.
-- Любой релизный patch собирает все поддерживаемые locale targets из одного commit.
+- [ ] **Step 2: Разделить файлы по ownership**
+
+Классифицировать каждый файл из `ReefCommon.src`:
+
+- unchanged vanilla;
+- new TheReef file;
+- modified vanilla.
+
+Unchanged vanilla приходит из выбранной locale base. New TheReef file общий. Modified vanilla сначала проверяется на возможность вынести изменение в отдельный TheReef file.
+
+- [ ] **Step 3: Проверить language-specific vanilla code**
+
+Сравнить как минимум:
+
+- `G_CanNotUse.d`;
+- `G_CanNotCast.d`;
+- `B_Functions.d`;
+- `Story/Text.d`;
+- `SVM.d`.
+
+Polish unified scripts меняют порядок некоторых конкатенаций. Эти изменения остаются в польской vanilla base, а не копируются в `ReefText_PL.d`.
+
+- [ ] **Step 4: Проверить symbol compatibility**
+
+После ручной сборки RU/PL DAT сравнить symbol names/types/order. Если они различаются, переключение языка на существующем save не объявляется поддерживаемым до устранения расхождения.
+
+- [ ] **Step 5: Ручной smoke test**
+
+Пользователь вручную проверяет обе сборки:
+
+- new game;
+- NPC и item names;
+- dialogue subtitles и соответствующую озвучку;
+- dialogue choices;
+- документы;
+- quest journal;
+- chapter screen;
+- save/load внутри того же языка.
+
+Агент не запускает GMBT или OutputUnits без отдельного явного запроса.
+
+## Правила дальнейшей разработки
+
+- Новый недиалоговый пользовательский текст сразу добавлять в оба `ReefText_*.d`.
+- Имена и порядок констант в RU/PL файлах держать идентичными.
+- В константу помещать целую фразу, а не русские грамматические фрагменты.
+- Реплика переводится в locale CSL; OutputUnit ID и WAV stem остаются общими.
+- При добавлении/удалении реплики синхронно менять RU и PL CSL.
+- Не выполнять OU `Update` для польской пары из русских source-comments.
+- Не класть русскую полную копию vanilla-файла в общий mod layer.
+- Каждый релизный patch собирает RU и PL DAT из одного общего commit.
+
+## Минимальный полезный результат
+
+Tasks 1–4 достаточны для модового текста:
+
+- один общий code manifest;
+- два небольших `ReefText`;
+- две пары OutputUnits;
+- два DAT/INI target;
+- без POT, gettext, staging tree и генератора.
+
+Task 5 добавляет корректную локализацию неизмененных vanilla-текстов после перехода на layered GMBT layout.
