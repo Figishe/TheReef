@@ -222,6 +222,23 @@ git commit -m "[codex] Split locale script manifests"
 - Modify: `Gothic/_work/data/Scripts/Content/Items/ReefItems.d`
 - Modify: `Tools/DaedalusMock/tests/integration/test_localization_manifests.py`
 
+### Соглашение для предметов и документов
+
+Константы предметов именуются от Daedalus instance:
+
+- `<INSTANCE>_NAME` соответствует полю `name`;
+- `<INSTANCE>_DESC` используется только для поля `description`, если оно не равно `name`;
+- `<INSTANCE>_TEXT0` ... `<INSTANCE>_TEXT5` соответствуют элементам массива `TEXT`;
+- `<INSTANCE>_HEADER`, `<INSTANCE>_BODY` описывают смысловые части односекционного документа;
+- для нескольких секций используются `<INSTANCE>_HEADER1`, `<INSTANCE>_BODY1`, `<INSTANCE>_HEADER2`, `<INSTANCE>_BODY2` и так далее;
+- несколько абзацев одной секции обозначаются `<INSTANCE>_BODY3_1`, `<INSTANCE>_BODY3_2`.
+
+Не использовать `_DESC` как общее имя для `TEXT[0]`: явный суффикс сохраняет связь константы с полем скриптового класса.
+
+В `ReefItems.d` переносятся естественные русские строки. Пути ресурсов, `scemeName`, пустые строки и языконезависимое декоративное содержимое остаются в исходном файле. `UseMagicFoliant` пока не локализуется: его текст не финальный.
+
+Локализация `C_INFO.description`, включая совпадение выбора с первой репликой героя из OutputUnits, вынесена в отдельное решение. В рамках этой задачи диалоговые `description` не изменяются.
+
 - [ ] **Step 1: Добавить проверку одинаковых declarations**
 
 Прочитать RU как CP1251, PL как CP1250, извлечь из обоих файлов строки `const string <NAME> = ...;` и проверить:
@@ -246,14 +263,15 @@ assert len(ru_constant_names) == len(set(ru_constant_names))
 
 - [ ] **Step 3: Перенести строки**
 
-Использовать целые фразы и стабильные доменные имена:
+Использовать целые фразы и стабильные имена, соответствующие полям instance:
 
 ```d
-const string TXT_REEF_NPC_BARON_NAME = "Барон";
-const string TXT_REEF_INFO_SECRECY_ORDER = "Я нашёл приказ о грузе.";
-const string TXT_REEF_ITEM_GROTTO_ARMOR_NAME = "Доспех из грота";
-const string TXT_REEF_DOC_HIDEOUT_DAY_1 = "День 1";
-const string TXT_REEF_SKILL_REMOVE_WINGS = "Обучен удалению крыльев";
+const string NPC_Baron_NAME = "Барон";
+const string RF_ARMOR_GROTTO_NAME = "Доспех из грота";
+const string RF_ARMOR_GROTTO_DESC = "Этот доспех я нашел в тайнике сквозного грота";
+const string Signet_Ring_TEXT0 = "Дорогой перстень с печатью.";
+const string ItWrPirateDiary_HEADER1 = "День 1";
+const string ItWrPirateDiary_BODY1 = "Сквозной грот на мысе - идеальное укрытие...";
 ```
 
 Не собирать предложение из грамматических фрагментов. Польскому должен соответствовать один полный перевод той же фразы.
