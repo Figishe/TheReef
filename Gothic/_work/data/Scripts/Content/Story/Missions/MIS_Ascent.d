@@ -178,6 +178,7 @@ func void DIA_Rigger_AscentFoliantResearchAgree_Info()
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_RESEARCH_AGREE_01_05"); //Спасибо тебе. Не хочу я об этом думать сам.
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_RESEARCH_AGREE_02_05"); //Как чего узнаешь - возвращайся.
 	AI_StopProcessInfos(self);
+	MIS_Hunt_BaronCooksMeat();
 };
 
 

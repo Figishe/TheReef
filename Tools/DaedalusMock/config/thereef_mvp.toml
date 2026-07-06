@@ -5,6 +5,7 @@ entries = [
     "_intern/Constants.d",
     "_intern/Classes.d",
     "AI/AI_Intern/AI_Constants.d",
+    "TheReef/ReefText.d",
     "Story/Story_Globals.d",
     "TheReef/TheReefStoryGlobals.d",
     "Story/NPC_Globals.d",

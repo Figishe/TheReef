@@ -1,7 +1,7 @@
 /******************************************************************************************/
 INSTANCE ItKeGuard(C_Item)
 {
-	name 				=	"Ключ от двери на балкон";
+	name 				=	"";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	0;
@@ -17,7 +17,7 @@ INSTANCE ItKeGuard(C_Item)
 
 instance RF_ARMOR_BARN(C_Item)
 {
-	name 					=	"Рабочие штаны";
+	name 					=	RF_ARMOR_BARN_NAME;
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -38,7 +38,7 @@ instance RF_ARMOR_BARN(C_Item)
 	material 				=	MAT_LEATHER;
 
 	description				=	name;
-	TEXT[0]				=	"Прочные штаны хотя бы защитят от укуса";
+	TEXT[0]				=	RF_ARMOR_BARN_DESC;
 	TEXT[1]					=	NAME_Prot_Edge;			COUNT[1]	= protection	[PROT_EDGE];
 	TEXT[2]					=	NAME_Prot_Point;		COUNT[2]	= protection	[PROT_POINT];
 	TEXT[3] 				=	NAME_Prot_Fire;			COUNT[3]	= protection	[PROT_FIRE];
@@ -48,7 +48,7 @@ instance RF_ARMOR_BARN(C_Item)
 
 instance RF_ARMOR_GROTTO(C_Item)
 {
-	name 					=	"Доспех из грота";
+	name 					=	RF_ARMOR_GROTTO_NAME;
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -69,7 +69,7 @@ instance RF_ARMOR_GROTTO(C_Item)
 	material 				=	MAT_LEATHER;
 
 	description				=	name;
-	TEXT[0]				=	"Этот доспех я нашел в тайнике сквозного грота";
+	TEXT[0]				=	RF_ARMOR_GROTTO_DESC;
 	TEXT[1]					=	NAME_Prot_Edge;			COUNT[1]	= protection	[PROT_EDGE];
 	TEXT[2]					=	NAME_Prot_Point;		COUNT[2]	= protection	[PROT_POINT];
 	TEXT[3] 				=	NAME_Prot_Fire;			COUNT[3]	= protection	[PROT_FIRE];
@@ -80,7 +80,7 @@ instance RF_ARMOR_GROTTO(C_Item)
 
 instance ItFoMoleratMeatRaw (C_Item)
 {	
-	name 				=	"Сырое мясо кротокрыса";
+	name 				=	ItFoMoleratMeatRaw_NAME; 
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -92,7 +92,7 @@ instance ItFoMoleratMeatRaw (C_Item)
 	on_state[0]			=	UseMoleratMeatRaw;
 
 	description			= name;
-	TEXT[1]				= "Жирное сырое мясо";
+	TEXT[1]				= ItFoMoleratMeatRaw_DESC;
 	TEXT[3]				= NAME_Bonus_Str;				COUNT[3]	= Strength_UP_S;
 	TEXT[4]				= NAME_Bonus_HP;				COUNT[4]	= HP_FleischRoh;
 };
@@ -105,7 +105,7 @@ func void UseMoleratMeatRaw()
 
 instance ItFoShadowbeastMeatRaw (C_Item)
 {	
-	name 				=	"Сырое мясо кротокрыса";
+	name 				=	ItFoShadowbeastMeatRaw_NAME;
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -117,7 +117,7 @@ instance ItFoShadowbeastMeatRaw (C_Item)
 	on_state[0]			=	UseShadowbeastMeatRaw;
 
 	description			= name;
-	TEXT[1]				= "Cырое мясо благородного зверя";
+	TEXT[1]				= ItFoShadowbeastMeatRaw_DESC;
 	TEXT[3]				= NAME_Bonus_Str;				COUNT[3]	= Strength_UP_M;
 	TEXT[4]				= NAME_Bonus_HP;				COUNT[4]	= HP_FleischRoh;
 };
@@ -125,6 +125,56 @@ instance ItFoShadowbeastMeatRaw (C_Item)
 func void UseShadowbeastMeatRaw()
 {
 	B_RaiseAttribute(ATR_STRENGTH, Strength_UP_M);
+	Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_FleischRoh);
+};
+
+instance ItFoMoleratMeatRoasted (C_Item)
+{	
+	name 				=	ItFoMoleratMeatRoasted_NAME; 
+
+	mainflag 			=	ITEM_KAT_FOOD;
+	flags 				=	ITEM_MULTI;	
+
+	value 				=	Value_FleischRoh;
+
+	visual 				=	"ItFo_CookedMutton_01.3ds";
+	scemeName			=	"MEAT";
+	on_state[0]			=	UseMoleratMeatRoasted;
+
+	description			= name;
+	TEXT[1]				= ItFoMoleratMeatRoasted_DESC;
+	TEXT[3]				= NAME_Bonus_Str;				COUNT[3]	= Strength_UP_M;
+	TEXT[4]				= NAME_Bonus_HP;				COUNT[4]	= HP_FleischRoh;
+};
+
+func void UseMoleratMeatRoasted()
+{
+	B_RaiseAttribute(ATR_STRENGTH, Strength_UP_M);
+	Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_FleischRoh);
+};
+
+instance ItFoShadowbeastMeatRoasted (C_Item)
+{	
+	name 				=	ItFoShadowbeastMeatRoasted_NAME;
+
+	mainflag 			=	ITEM_KAT_FOOD;
+	flags 				=	ITEM_MULTI;	
+
+	value 				=	Value_FleischRoh;
+
+	visual 				=	"ItFo_CookedMutton_01.3ds";
+	scemeName			=	"MEAT";
+	on_state[0]			=	UseShadowbeastMeatRoasted;
+
+	description			= name;
+	TEXT[1]				= ItFoShadowbeastMeatRoasted_DESC;
+	TEXT[3]				= NAME_Bonus_Str;				COUNT[3]	= Strength_UP_L;
+	TEXT[4]				= NAME_Bonus_HP;				COUNT[4]	= HP_FleischRoh;
+};
+
+func void UseShadowbeastMeatRoasted()
+{
+	B_RaiseAttribute(ATR_STRENGTH, Strength_UP_L);
 	Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_FleischRoh);
 };
 
@@ -199,7 +249,7 @@ func void UsePirateDiary()
 
 instance ItPl_HeadacheHerb(C_Item)
 {
-	name 				= 	"Целебные травы";
+	name 				= 	ItPl_HeadacheHerb_NAME;
 
 	mainflag 			= 	ITEM_KAT_FOOD;
 	flags 				= 	ITEM_MULTI;
@@ -219,13 +269,12 @@ instance ItPl_HeadacheHerb(C_Item)
 func void UseHeadacheHerb()
 {
 	Npc_ChangeAttribute(self, ATR_HITPOINTS, HP_Seraphis);
-	PrintDebugNpc(PD_ITEM_MOBSI, "Ich esse Seraphis");
 };
 
 
 instance ItRw_Crossbow_Baron(C_Item)
 {
-	name 				=	"Aрбалет Барона";
+	name 				=	ItRw_Crossbow_Baron_NAME;
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_CROSSBOW;
@@ -249,7 +298,7 @@ instance ItRw_Crossbow_Baron(C_Item)
 
 instance ItWrMagicFoliant(C_Item)
 {
-	name 				= "Магический фолиант";
+	name 				= ItWrMagicFoliant_NAME;
 
 	mainflag 			= ITEM_KAT_DOCS;
 	flags 				= 0;
@@ -260,7 +309,7 @@ instance ItWrMagicFoliant(C_Item)
 	material 			= MAT_LEATHER;
 
 	scemeName			= "MAP";
-	description			= "Магический фолиант";
+	description			= ItWrMagicFoliant_NAME;
 
 	TEXT[5]				= NAME_Value;
 	COUNT[5]			= value;
@@ -319,7 +368,7 @@ func void UseMagicFoliant()
 
 instance Signet_Ring(C_Item)
 {	
-	name 					=	"Перстень с печатью";
+	name 					=	Signet_Ring_NAME;
 
 	mainflag 				=	ITEM_KAT_MAGIC;
 	flags 					=	ITEM_RING || ITEM_MISSION ;	
@@ -333,8 +382,8 @@ instance Signet_Ring(C_Item)
 	on_equip				=	Equip_Signet_Ring;
 	on_unequip				=	UnEquip_Signet_Ring;
 	description		= "";
-	TEXT[0]			= "Дорогой перстень с печатью.";
-	TEXT[1]			= "Такие носят знатные купцы.";
+	TEXT[0]			= Signet_Ring_TEXT0;
+	TEXT[1]			= Signet_Ring_TEXT1;
 
 	TEXT[3]			= NAME_Bonus_Str;
 	COUNT[3]		= 3;
@@ -358,7 +407,7 @@ func void UnEquip_Signet_Ring()
 
 instance Necklace(C_ITEM)
 {
-	name 			=	"Ожерелье";
+	name 			=	Necklace_NAME;
 
 	mainflag 		=	ITEM_KAT_MAGIC;
 	flags 			=	ITEM_AMULET;
@@ -372,8 +421,8 @@ instance Necklace(C_ITEM)
 	on_equip		=	Equip_Necklace;
 	on_unequip		=	UnEquip_Necklace;
 
-	TEXT[0]			= "Драгоценное перламутровое ожерелье";
-	TEXT[1]			= "из настоящего жемчуга.";
+	TEXT[0]			= Necklace_TEXT0;
+	TEXT[1]			= Necklace_TEXT1;
 	
 	TEXT[3]			= NAME_Prot_Magic;
 	COUNT[3]		= 8;
