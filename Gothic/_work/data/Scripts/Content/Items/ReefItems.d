@@ -180,7 +180,7 @@ func void UseShadowbeastMeatRoasted()
 
 instance ItWrPirateDiary (C_Item)
 {	
-	name 				=	"Дневник";
+	name 				=	ItWrPirateDiary_NAME;
 
 	mainflag 			=	ITEM_KAT_DOCS;
 	flags 				=	0;
@@ -191,9 +191,9 @@ instance ItWrPirateDiary (C_Item)
 	material 			=	MAT_LEATHER;
 
 	scemeName			=	"MAP";
-	description			= "Дневник";
-	TEXT[0]				= "Старые страницы";
-	TEXT[1]				= "От влажности часть страниц слиплась";
+	description			= name;
+	TEXT[0]				= ItWrPirateDiary_TEXT0;
+	TEXT[1]				= ItWrPirateDiary_TEXT1;
 
 	on_state[0]			=	UsePirateDiary;
 	
@@ -212,33 +212,33 @@ func void UsePirateDiary()
 				// --- 1.Seite (Левая страница) ---
 				Doc_SetFont 		( nDocID, -1, "font_15_book.tga"); 	// -1 -> all pages 
 				Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1);  //  0 -> margins are in pixels
-				Doc_PrintLine		( nDocID,  0,"День 1");
+				Doc_PrintLine		( nDocID,  0,ItWrPirateDiary_HEADER1);
 				Doc_SetFont 		( nDocID, -1, "font_10_book.tga");
-				Doc_PrintLines	( nDocID,  0,"Сквозной грот на мысе - идеальное укрытие. Ветер воет здесь так, что заглушает любые звуки, а с утеса отлично видно море и берег.");
-				Doc_PrintLines	( nDocID,  0,"Если королевские ищейки сунутся сюда, я замечу их первым.");
+				Doc_PrintLines	( nDocID,  0,ItWrPirateDiary_BODY1_1);
+				Doc_PrintLines	( nDocID,  0,ItWrPirateDiary_BODY1_2);
 				Doc_PrintLine		( nDocID,  0,"");
 				
 				Doc_SetFont 		( nDocID, -1, "font_15_book.tga"); 
 				Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1);  
-				Doc_PrintLine		( nDocID,  0,"День 12");
+				Doc_PrintLine		( nDocID,  0,ItWrPirateDiary_HEADER2);
 				Doc_SetFont 		( nDocID, -1, "font_10_book.tga");
-				Doc_PrintLines	( nDocID,  0,"Сегодня на мыс забрел разведчик. Вынюхивал что-то у скал. Пришлось перерезать ему глотку, пока он не поднял тревогу.");
-				Doc_PrintLines	( nDocID,  0,"Его доспех я снял и бросил в сундук. Отличная легкая броня, но мне она ни к чему - в ней меня примут за одного из этих армейских псов. Пусть полежит.");
+				Doc_PrintLines	( nDocID,  0,ItWrPirateDiary_BODY2_1);
+				Doc_PrintLines	( nDocID,  0,ItWrPirateDiary_BODY2_2);
 
 				// --- 2.Seite (Правая страница) ---
 				Doc_SetFont 		( nDocID, -1, "font_15_book.tga"); 	
 				Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1); 
-				Doc_PrintLine		( nDocID,  1,"День 15");
+				Doc_PrintLine		( nDocID,  1,ItWrPirateDiary_HEADER3);
 				Doc_SetFont 		( nDocID, -1, "font_10_book.tga");
-				Doc_PrintLines	( nDocID,  1,"Из-за этого проклятого сквозняка мне постоянно кажется, что в пещере кто-то шепчется. Прошлой ночью я слышал собачий лай. Разведчика точно ищут.");
+				Doc_PrintLines	( nDocID,  1,ItWrPirateDiary_BODY3_1);
 				Doc_PrintLine		( nDocID,  1,"");
 				
 				Doc_SetFont 		( nDocID, -1, "font_15_book.tga"); 	
 				Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1);   
 				Doc_PrintLine		( nDocID,  1,"");
 				Doc_SetFont 		( nDocID, -1, "font_10_book.tga");
-				Doc_PrintLines	( nDocID,  1,"Нужно уходить, пока они не прочесали весь мыс. Заберу золото, а сундук с броней оставлю в тайнике. Слишком тяжело тащить его по скалам в темноте.");
-				Doc_PrintLines	( nDocID,  1,"Если выживу - вернусь за ним. А если нет... что ж, пусть мой тайник достанется тому, кто окажется удачливее меня.");
+				Doc_PrintLines	( nDocID,  1,ItWrPirateDiary_BODY3_2);
+				Doc_PrintLines	( nDocID,  1,ItWrPirateDiary_BODY3_3);
 				
 				Doc_Show		( nDocID );
 };
@@ -450,7 +450,7 @@ func void UnEquip_Necklace()
 
 instance ItWrReefSecrecyOrder(C_Item)
 {
-	name 				=	"Приказ о неразглашении";
+	name 				=	ItWrReefSecrecyOrder_NAME;
 
 	mainflag 			=	ITEM_KAT_DOCS;
 	flags 				=	ITEM_MISSION;
@@ -462,7 +462,7 @@ instance ItWrReefSecrecyOrder(C_Item)
 
 	scemeName			=	"MAP";
 	description			=	name;
-	TEXT[0]				=	"Лист с приказом";
+	TEXT[0]				=	ItWrReefSecrecyOrder_TEXT0;
 
 	on_state[0]			=	UseReefSecrecyOrder;
 };
@@ -480,16 +480,16 @@ func void UseReefSecrecyOrder()
 	Doc_SetFont(nDocID, -1, "font_15_book.tga");
 	Doc_SetMargins(nDocID, 0, 50, 50, 50, 50, 1);
 
-	Doc_PrintLines(nDocID, 0, "Капитану судна.");
+	Doc_PrintLines(nDocID, 0, ItWrReefSecrecyOrder_HEADER);
 	Doc_PrintLine(nDocID, 0, "");
-	Doc_PrintLines(nDocID, 0, "Особый груз в общую ведомость не вносить. Команде его назначение и конечное место доставки не сообщать. Все распоряжения по грузу передавать только через капитана. За разглашение сведений о грузе виновные отвечают по законам военного времени.");
+	Doc_PrintLines(nDocID, 0, ItWrReefSecrecyOrder_BODY);
 
 	Doc_Show(nDocID);
 };
 
 instance ItWrReefNavigatorWeatherLog(C_Item)
 {
-	name 				=	"Запись штурмана о погоде";
+	name 				=	ItWrReefNavigatorWeatherLog_NAME;
 
 	mainflag 			=	ITEM_KAT_DOCS;
 	flags 				=	ITEM_MISSION;
@@ -501,7 +501,7 @@ instance ItWrReefNavigatorWeatherLog(C_Item)
 
 	scemeName			=	"MAP";
 	description			=	name;
-	TEXT[0]				=	"Вырванный лист";
+	TEXT[0]				=	ItWrReefNavigatorWeatherLog_TEXT0;
 
 	on_state[0]			=	UseReefNavigatorWeatherLog;
 };
@@ -519,14 +519,14 @@ func void UseReefNavigatorWeatherLog()
 	Doc_SetFont(nDocID, -1, "font_15_book.tga");
 	Doc_SetMargins(nDocID, 0, 50, 50, 50, 50, 1);
 
-	Doc_PrintLines(nDocID, 0, "Ветер крепчает с полудня. У рифов вода отступила дальше обычного, птицы ушли к берегу. Просил капитана взять западнее и переждать. Он ответил, что приказ не позволяет потерять еще один день. Если к ночи не отвернем, обратного пути может уже не быть.");
+	Doc_PrintLines(nDocID, 0, ItWrReefNavigatorWeatherLog_BODY);
 
 	Doc_Show(nDocID);
 };
 
 instance ItWrReefSailorLetter(C_Item)
 {
-	name 				=	"Неотправленное письмо";
+	name 				=	ItWrReefSailorLetter_NAME;
 
 	mainflag 			=	ITEM_KAT_DOCS;
 	flags 				=	ITEM_MISSION;
@@ -538,7 +538,7 @@ instance ItWrReefSailorLetter(C_Item)
 
 	scemeName			=	"MAP";
 	description			=	name;
-	TEXT[0]				=	"Черновик письма";
+	TEXT[0]				=	ItWrReefSailorLetter_TEXT0;
 
 	on_state[0]			=	UseReefSailorLetter;
 };
@@ -556,14 +556,14 @@ func void UseReefSailorLetter()
 	Doc_SetFont(nDocID, -1, "font_15_book.tga");
 	Doc_SetMargins(nDocID, 0, 50, 50, 50, 50, 1);
 
-	Doc_PrintLines(nDocID, 0, "Скоро вернусь. Рейс обещали короткий, а за молчание капитан положил каждому лишнюю долю. Что везем - не говорят, да мне и без разницы. Если не проиграю все по дороге, наконец починю крышу. Скажи малому, что привезу ему настоящий морской нож.");
+	Doc_PrintLines(nDocID, 0, ItWrReefSailorLetter_BODY);
 
 	Doc_Show(nDocID);
 };
 
 instance ItWrReefWinchFaultReport(C_Item)
 {
-	name 				=	"Ведомость неисправности лебедки";
+	name 				=	ItWrReefWinchFaultReport_NAME;
 
 	mainflag 			=	ITEM_KAT_DOCS;
 	flags 				=	ITEM_MISSION;
@@ -575,7 +575,7 @@ instance ItWrReefWinchFaultReport(C_Item)
 
 	scemeName			=	"MAP";
 	description			=	name;
-	TEXT[0]				=	"Корабельная ведомость";
+	TEXT[0]				=	ItWrReefWinchFaultReport_TEXT0;
 
 	on_state[0]			=	UseReefWinchFaultReport;
 };
@@ -593,14 +593,14 @@ func void UseReefWinchFaultReport()
 	Doc_SetFont(nDocID, -1, "font_15_book.tga");
 	Doc_SetMargins(nDocID, 0, 50, 50, 50, 50, 1);
 
-	Doc_PrintLines(nDocID, 0, "При полной нагрузке лебедку клинит, цепь срывается с зубьев. До ремонта лебедки груз не поднять. Капитану доложено.");
+	Doc_PrintLines(nDocID, 0, ItWrReefWinchFaultReport_BODY);
 
 	Doc_Show(nDocID);
 };
 
 instance ItWrReefCaptainChainLog(C_Item)
 {
-	name 				=	"Запись капитана о цепи";
+	name 				=	ItWrReefCaptainChainLog_NAME;
 
 	mainflag 			=	ITEM_KAT_DOCS;
 	flags 				=	ITEM_MISSION;
@@ -612,7 +612,7 @@ instance ItWrReefCaptainChainLog(C_Item)
 
 	scemeName			=	"MAP";
 	description			=	name;
-	TEXT[0]				=	"Страница из журнала";
+	TEXT[0]				=	ItWrReefCaptainChainLog_TEXT0;
 
 	on_state[0]			=	UseReefCaptainChainLog;
 };
@@ -630,7 +630,7 @@ func void UseReefCaptainChainLog()
 	Doc_SetFont(nDocID, -1, "font_15_book.tga");
 	Doc_SetMargins(nDocID, 0, 50, 50, 50, 50, 1);
 
-	Doc_PrintLines(nDocID, 0, "Маг снова требует оставить груз за бортом, под водой. Цепь тянет корму и бьет по корпусу. Если ветер усилится, прикажу поднять груз на палубу, что бы он там ни говорил. За судно отвечаю я.");
+	Doc_PrintLines(nDocID, 0, ItWrReefCaptainChainLog_BODY);
 
 	Doc_Show(nDocID);
 };

@@ -38,6 +38,41 @@ const string ItRw_Crossbow_Baron_NAME = "Aрбалет Барона";
 
 const string ItWrMagicFoliant_NAME = "Магический фолиант";
 
+const string ItWrPirateDiary_NAME = "Дневник";
+const string ItWrPirateDiary_TEXT0 = "Старые страницы";
+const string ItWrPirateDiary_TEXT1 = "От влажности часть страниц слиплась";
+const string ItWrPirateDiary_HEADER1 = "День 1";
+const string ItWrPirateDiary_BODY1_1 = "Сквозной грот на мысе - идеальное укрытие. Ветер воет здесь так, что заглушает любые звуки, а с утеса отлично видно море и берег.";
+const string ItWrPirateDiary_BODY1_2 = "Если королевские ищейки сунутся сюда, я замечу их первым.";
+const string ItWrPirateDiary_HEADER2 = "День 12";
+const string ItWrPirateDiary_BODY2_1 = "Сегодня на мыс забрел разведчик. Вынюхивал что-то у скал. Пришлось перерезать ему глотку, пока он не поднял тревогу.";
+const string ItWrPirateDiary_BODY2_2 = "Его доспех я снял и бросил в сундук. Отличная легкая броня, но мне она ни к чему - в ней меня примут за одного из этих армейских псов. Пусть полежит.";
+const string ItWrPirateDiary_HEADER3 = "День 15";
+const string ItWrPirateDiary_BODY3_1 = "Из-за этого проклятого сквозняка мне постоянно кажется, что в пещере кто-то шепчется. Прошлой ночью я слышал собачий лай. Разведчика точно ищут.";
+const string ItWrPirateDiary_BODY3_2 = "Нужно уходить, пока они не прочесали весь мыс. Заберу золото, а сундук с броней оставлю в тайнике. Слишком тяжело тащить его по скалам в темноте.";
+const string ItWrPirateDiary_BODY3_3 = "Если выживу - вернусь за ним. А если нет... что ж, пусть мой тайник достанется тому, кто окажется удачливее меня.";
+
+const string ItWrReefSecrecyOrder_NAME = "Приказ о неразглашении";
+const string ItWrReefSecrecyOrder_TEXT0 = "Лист с приказом";
+const string ItWrReefSecrecyOrder_HEADER = "Капитану судна.";
+const string ItWrReefSecrecyOrder_BODY = "Особый груз в общую ведомость не вносить. Команде его назначение и конечное место доставки не сообщать. Все распоряжения по грузу передавать только через капитана. За разглашение сведений о грузе виновные отвечают по законам военного времени.";
+
+const string ItWrReefNavigatorWeatherLog_NAME = "Запись штурмана о погоде";
+const string ItWrReefNavigatorWeatherLog_TEXT0 = "Вырванный лист";
+const string ItWrReefNavigatorWeatherLog_BODY = "Ветер крепчает с полудня. У рифов вода отступила дальше обычного, птицы ушли к берегу. Просил капитана взять западнее и переждать. Он ответил, что приказ не позволяет потерять еще один день. Если к ночи не отвернем, обратного пути может уже не быть.";
+
+const string ItWrReefSailorLetter_NAME = "Неотправленное письмо";
+const string ItWrReefSailorLetter_TEXT0 = "Черновик письма";
+const string ItWrReefSailorLetter_BODY = "Скоро вернусь. Рейс обещали короткий, а за молчание капитан положил каждому лишнюю долю. Что везем - не говорят, да мне и без разницы. Если не проиграю все по дороге, наконец починю крышу. Скажи малому, что привезу ему настоящий морской нож.";
+
+const string ItWrReefWinchFaultReport_NAME = "Ведомость неисправности лебедки";
+const string ItWrReefWinchFaultReport_TEXT0 = "Корабельная ведомость";
+const string ItWrReefWinchFaultReport_BODY = "При полной нагрузке лебедку клинит, цепь срывается с зубьев. До ремонта лебедки груз не поднять. Капитану доложено.";
+
+const string ItWrReefCaptainChainLog_NAME = "Запись капитана о цепи";
+const string ItWrReefCaptainChainLog_TEXT0 = "Страница из журнала";
+const string ItWrReefCaptainChainLog_BODY = "Маг снова требует оставить груз за бортом, под водой. Цепь тянет корму и бьет по корпусу. Если ветер усилится, прикажу поднять груз на палубу, что бы он там ни говорил. За судно отвечаю я.";
+
 const string Signet_Ring_NAME = "Перстень с печатью";
 const string Signet_Ring_TEXT0 = "Дорогой перстень с печатью.";
 const string Signet_Ring_TEXT1 = "Такие носят знатные купцы.";
