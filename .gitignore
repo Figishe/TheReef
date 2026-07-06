@@ -21,3 +21,4 @@ __pycache__
 Gothic.src
 *.ASC
 *.csv
+.worktrees/
