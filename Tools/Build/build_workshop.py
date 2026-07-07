@@ -14,14 +14,26 @@ DEFAULT_TAGS = "Standalone"
 
 
 @dataclass(frozen=True)
+class LanguageVariant:
+    language: str
+    ini_name: str
+    title: str
+
+
+DEFAULT_LANGUAGE_VARIANTS = (
+    LanguageVariant("russian", "TheReef_ru.ini", "The Reef (Russian)"),
+    LanguageVariant("polish", "TheReef_pl.ini", "The Reef (Polish)"),
+)
+
+
+@dataclass(frozen=True)
 class BuildConfig:
     repository_root: Path
     gothic_root: Path = DEFAULT_GOTHIC_ROOT
     staging_root: Path | None = None
-    language: str = "russian"
-    ini_name: str = "TheReef_ru.ini"
     mod_name: str = "TheReef_ru.mod"
     source_ini: Path | None = None
+    language_variants: tuple[LanguageVariant, ...] = DEFAULT_LANGUAGE_VARIANTS
 
 
 @dataclass(frozen=True)
@@ -67,16 +79,19 @@ def prepare_workshop_package(config: BuildConfig) -> BuildResult:
     vm_dir.mkdir(parents=True, exist_ok=True)
 
     source_ini = config.source_ini or repository_root / "Gothic" / "system" / "TheReef.ini"
-    generated_ini = system_dir / config.ini_name
-    generated_ini.write_text(
-        render_language_ini(source_ini, config.mod_name),
-        encoding="cp1251",
-        newline="\r\n",
-    )
+    ini_files: list[Path] = []
+    for variant in config.language_variants:
+        generated_ini = system_dir / variant.ini_name
+        generated_ini.write_text(
+            render_language_ini(source_ini, config.mod_name, variant.title),
+            encoding="cp1251",
+            newline="\r\n",
+        )
+        ini_files.append(generated_ini)
 
     language_map = staging_root / "languages.yaml"
     language_map.write_text(
-        f"{config.language}: {config.ini_name}\n",
+        "".join(f"{variant.language}: {variant.ini_name}\n" for variant in config.language_variants),
         encoding="utf-8",
         newline="\n",
     )
@@ -92,12 +107,12 @@ def prepare_workshop_package(config: BuildConfig) -> BuildResult:
         staging_root=staging_root,
         content_root=content_root,
         language_map=language_map,
-        ini_files=[generated_ini],
+        ini_files=ini_files,
         vm_files=[vm_path],
     )
 
 
-def render_language_ini(source_ini: Path, mod_name: str) -> str:
+def render_language_ini(source_ini: Path, mod_name: str, title: str) -> str:
     text = read_text_with_fallback(source_ini)
     lines = text.splitlines()
     rendered: list[str] = []
@@ -111,7 +126,7 @@ def render_language_ini(source_ini: Path, mod_name: str) -> str:
         section = stripped.lower()
         if section.startswith("[") and section.endswith("]"):
             if in_info and not saw_title:
-                rendered.append("Title=The Reef (Russian)")
+                rendered.append(f"Title={title}")
             if in_files and not saw_vdf:
                 rendered.append(f"vdf={mod_name}")
             in_info = section == "[info]"
@@ -122,7 +137,7 @@ def render_language_ini(source_ini: Path, mod_name: str) -> str:
             continue
 
         if in_info and stripped.lower().startswith("title="):
-            rendered.append("Title=The Reef (Russian)")
+            rendered.append(f"Title={title}")
             saw_title = True
             continue
         if in_files and stripped.lower().startswith("vdf="):
@@ -133,7 +148,7 @@ def render_language_ini(source_ini: Path, mod_name: str) -> str:
         rendered.append(line)
 
     if in_info and not saw_title:
-        rendered.append("Title=The Reef (Russian)")
+        rendered.append(f"Title={title}")
     if in_files and not saw_vdf:
         rendered.append(f"vdf={mod_name}")
 
@@ -224,6 +239,35 @@ def upload_workshop(config: UploadConfig, dry_run: bool = True) -> list[str]:
     return command
 
 
+def deploy_workshop(
+    build_config: BuildConfig,
+    upload_config: UploadConfig,
+    gothic_vdfs: Path | None = None,
+    dry_run: bool = False,
+) -> list[list[str]]:
+    build_result = build_mod_archives(build_config, gothic_vdfs=gothic_vdfs, dry_run=dry_run)
+    upload_command = upload_workshop(
+        UploadConfig(
+            uploader=upload_config.uploader,
+            content_root=build_result.content_root,
+            preview=upload_config.preview,
+            languages=build_result.language_map,
+            game=upload_config.game,
+            title=upload_config.title,
+            description=upload_config.description,
+            tags=upload_config.tags,
+            workshop_id=upload_config.workshop_id,
+            change_note=upload_config.change_note,
+        ),
+        dry_run=dry_run,
+    )
+    build_commands = [
+        [str(gothic_vdfs or build_config.gothic_root / "_work" / "Tools" / "GothicVDFS" / "GothicVDFS.exe"), "-B", str(vm_file)]
+        for vm_file in build_result.vm_files
+    ]
+    return [*build_commands, upload_command]
+
+
 def bind_launcher_language(config: LauncherBindingConfig) -> None:
     text = config.mods_yml.read_text(encoding="utf-8")
     lines = text.splitlines()
@@ -274,6 +318,14 @@ def read_workshop_id(path: Path) -> str:
     return workshop_id
 
 
+def resolve_workshop_id(explicit_id: str | None, local_config: Path) -> str | None:
+    if explicit_id:
+        return explicit_id
+    if local_config.exists():
+        return read_workshop_id(local_config)
+    return None
+
+
 def read_text_with_fallback(path: Path) -> str:
     for encoding in ("utf-8-sig", "cp1251"):
         try:
@@ -316,6 +368,20 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     upload.add_argument("--workshop-id", default=None)
     upload.add_argument("--change-note", default=None)
     upload.add_argument("--execute", action="store_true")
+
+    deploy = subparsers.add_parser("deploy", help="Build .mod archives and publish or update Workshop in one command.")
+    add_build_args(deploy)
+    deploy.add_argument("--gothic-vdfs", type=Path, default=None)
+    deploy.add_argument("--uploader", type=Path, default=DEFAULT_GOTHIC_ROOT / "launcher" / "GothicSteamWorkshopUploader.exe")
+    deploy.add_argument("--preview", type=Path, required=True)
+    deploy.add_argument("--title", default=DEFAULT_TITLE)
+    deploy.add_argument("--description", default=DEFAULT_DESCRIPTION)
+    deploy.add_argument("--tags", default=DEFAULT_TAGS)
+    deploy.add_argument("--workshop-id", default=None)
+    deploy.add_argument("--local-workshop-config", type=Path, default=Path("Tools/Build/workshop.local.json"))
+    deploy.add_argument("--change-note", default=None)
+    deploy.add_argument("--dry-run", action="store_true")
+    deploy.add_argument("--execute", action="store_true")
 
     return parser.parse_args(argv)
 
@@ -366,6 +432,31 @@ def main(argv: list[str] | None = None) -> int:
                 change_note=args.change_note,
             ),
             dry_run=not args.execute,
+        )
+        return 0
+    if args.command == "deploy":
+        build_config = BuildConfig(
+            repository_root=args.repository_root,
+            gothic_root=args.gothic_root,
+            staging_root=args.staging_root,
+            source_ini=args.source_ini,
+        )
+        staging_root = args.staging_root or args.repository_root / "Tools" / "Build" / "out" / "workshop"
+        deploy_workshop(
+            build_config,
+            UploadConfig(
+                uploader=args.uploader,
+                content_root=staging_root / "Content",
+                preview=args.preview,
+                languages=staging_root / "languages.yaml",
+                title=args.title,
+                description=args.description,
+                tags=args.tags,
+                workshop_id=resolve_workshop_id(args.workshop_id, args.local_workshop_config),
+                change_note=args.change_note,
+            ),
+            gothic_vdfs=args.gothic_vdfs,
+            dry_run=args.dry_run or not args.execute,
         )
         return 0
     raise AssertionError(args.command)

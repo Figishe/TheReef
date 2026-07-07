@@ -7,9 +7,11 @@ from Tools.Build.build_workshop import (
     LauncherBindingConfig,
     UploadConfig,
     bind_launcher_language,
+    deploy_workshop,
     parse_args,
     prepare_workshop_package,
     render_upload_command,
+    resolve_workshop_id,
 )
 
 
@@ -22,7 +24,7 @@ def runtime_dir() -> Path:
     return root
 
 
-def test_prepare_workshop_package_writes_ini_language_mapping_and_vm():
+def test_prepare_workshop_package_writes_language_inis_mapping_and_vm():
     tmp_path = runtime_dir()
     repo = tmp_path / "repo"
     gothic = tmp_path / "Gothic"
@@ -54,13 +56,24 @@ def test_prepare_workshop_package_writes_ini_language_mapping_and_vm():
         assert result.content_root == staging / "Content"
         assert (staging / "languages.yaml").read_text(encoding="utf-8") == (
             "russian: TheReef_ru.ini\n"
+            "polish: TheReef_pl.ini\n"
         )
-        generated_ini = (
+        russian_ini = (
             staging / "Content" / "System" / "TheReef_ru.ini"
         ).read_text(encoding="utf-8")
-        assert "Title=The Reef (Russian)" in generated_ini
-        assert "vdf=TheReef_ru.mod" in generated_ini
-        assert "GothicGame.mod" not in generated_ini
+        polish_ini = (
+            staging / "Content" / "System" / "TheReef_pl.ini"
+        ).read_text(encoding="utf-8")
+        assert "Title=The Reef (Russian)" in russian_ini
+        assert "Title=The Reef (Polish)" in polish_ini
+        assert "vdf=TheReef_ru.mod" in russian_ini
+        assert "vdf=TheReef_ru.mod" in polish_ini
+        assert "GothicGame.mod" not in russian_ini
+        assert "GothicGame.mod" not in polish_ini
+        assert result.ini_files == [
+            staging / "Content" / "System" / "TheReef_ru.ini",
+            staging / "Content" / "System" / "TheReef_pl.ini",
+        ]
 
         vm_text = result.vm_files[0].read_text(encoding="utf-8")
         assert "BaseDir=" + str(gothic) in vm_text
@@ -136,6 +149,71 @@ def test_workshop_cli_exposes_packaging_and_upload_without_launcher_state():
         pass
     else:
         raise AssertionError("bind-language should not be a public build command")
+
+
+def test_deploy_cli_keeps_build_and_upload_available_and_adds_combined_command():
+    build = parse_args(["build-mods", "--dry-run"])
+    assert build.command == "build-mods"
+
+    upload = parse_args(["upload", "--preview", "preview.jpg"])
+    assert upload.command == "upload"
+
+    deploy = parse_args(["deploy", "--preview", "preview.jpg", "--dry-run"])
+    assert deploy.command == "deploy"
+    assert deploy.dry_run
+    assert deploy.local_workshop_config == Path("Tools/Build/workshop.local.json")
+
+
+def test_resolve_workshop_id_prefers_explicit_id_then_local_config():
+    tmp_path = runtime_dir()
+    local_config = tmp_path / "workshop.local.json"
+    try:
+        local_config.write_text('{"workshopId": "3759575318"}', encoding="utf-8")
+
+        assert resolve_workshop_id("123", local_config) == "123"
+        assert resolve_workshop_id("", local_config) == "3759575318"
+        assert resolve_workshop_id(None, local_config) == "3759575318"
+        assert resolve_workshop_id("", tmp_path / "missing.json") is None
+    finally:
+        shutil.rmtree(tmp_path, ignore_errors=True)
+
+
+def test_deploy_workshop_dry_run_builds_mods_then_updates_workshop_item(capsys):
+    tmp_path = runtime_dir()
+    repo = tmp_path / "repo"
+    gothic = tmp_path / "Gothic"
+    staging = tmp_path / "staging"
+    uploader = tmp_path / "GothicSteamWorkshopUploader.exe"
+    preview = tmp_path / "preview.jpg"
+    gothic_vdfs = tmp_path / "GothicVDFS.exe"
+    try:
+        (repo / "Gothic" / "system").mkdir(parents=True)
+        (repo / "Gothic" / "system" / "TheReef.ini").write_text(
+            "[INFO]\nTitle=The Reef\n\n[FILES]\nvdf=GothicGame.mod\n",
+            encoding="utf-8",
+        )
+        preview.write_bytes(b"jpg")
+
+        deploy_workshop(
+            BuildConfig(repository_root=repo, gothic_root=gothic, staging_root=staging),
+            UploadConfig(
+                uploader=uploader,
+                content_root=staging / "Content",
+                preview=preview,
+                languages=staging / "languages.yaml",
+                workshop_id="3759575318",
+                change_note="dev build",
+            ),
+            gothic_vdfs=gothic_vdfs,
+            dry_run=True,
+        )
+
+        output = capsys.readouterr().out
+        assert output.index("GothicVDFS.exe") < output.index("GothicSteamWorkshopUploader.exe")
+        assert "update --game=g1 --mod=3759575318" in output
+        assert '"--changenote=dev build"' in output
+    finally:
+        shutil.rmtree(tmp_path, ignore_errors=True)
 
 
 def test_bind_launcher_language_sets_russian_for_existing_workshop_item():

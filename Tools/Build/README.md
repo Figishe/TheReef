@@ -2,6 +2,27 @@
 
 Minimal staged pipeline for Gothic Workshop builds.
 
+## One-command dev deploy
+
+Before this step, compile scripts, OutputUnits, worlds, textures, meshes, and
+animations with the normal Gothic/Spacer toolchain. This wrapper only packages
+already-built game files.
+
+Dry-run:
+
+```powershell
+Tools\Build\deploy_workshop.ps1 -DryRun
+```
+
+Build `.mod` archives and update the dev Workshop item:
+
+```powershell
+Tools\Build\deploy_workshop.ps1 -ChangeNote "dev build" -Execute
+```
+
+By default, deploy reads the Workshop item id from
+`Tools/Build/workshop.local.json`. Pass `-WorkshopId` to override it.
+
 ## Stage 1: build `.mod` archives
 
 Before this step, compile scripts, OutputUnits, worlds, textures, meshes, and
@@ -27,6 +48,7 @@ Tools/Build/out/workshop/
   Content/
     Data/ModVDF/TheReef_ru.mod
     System/TheReef_ru.ini
+    System/TheReef_pl.ini
   languages.yaml
   vm/TheReef_ru.vm
 ```
@@ -63,17 +85,14 @@ Use the Steam Workshop page to change visibility when a build is ready.
 
 ## Language packaging
 
-The Workshop item is published with `--modinilanguages`, even while it has only
-one language. The launcher reads `languages.yaml`:
+The Workshop item is published with `--modinilanguages`. The launcher reads
+`languages.yaml`:
 
 ```yaml
 russian: TheReef_ru.ini
+polish: TheReef_pl.ini
 ```
 
-Add more language-specific `.ini` files and `.mod` archives later, then extend
-the mapping with Steam API language codes, for example:
-
-```yaml
-russian: TheReef_ru.ini
-english: TheReef_en.ini
-```
+`TheReef_pl.ini` is currently a Polish launcher option that duplicates the
+Russian build and points at the same `TheReef_ru.mod`. Replace its text/content
+bindings later when Polish localization exists.
