@@ -52,7 +52,6 @@ func void STARTUP_WORLD ()
 
 func void STARTUP_REEFINTRO ()	
 {
-	SetWorldTimeFrozen(5,00);
 	Wld_InsertNpc(NPC_Guard,"WP_BALCONY_03");
 	Wld_InsertNpc(NPC_Baron,"WP_BALCONY_04");
 	Wld_InsertNpc(NPC_Rigger,"BAY_RIGGER");
@@ -61,6 +60,7 @@ func void STARTUP_REEFINTRO ()
 func void INIT_REEFINTRO ()	
 {
 	INIT_GLOBAL();
+	SetWorldTimeFrozen(5,00);
     B_InitMonsterAttitudes ();
 	B_InitGuildAttitudes();
 	B_InitNpcGlobals();
