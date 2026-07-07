@@ -1,6 +1,17 @@
 
 var int ArrivedToReefCoast;
+var int DebugSkipArrivalDialogues;
 
+func void InitTheReefDebugConfig()
+{
+	var string skipArrivalDialogues; skipArrivalDialogues = MEM_GetModOpt("THEREEF_DEBUG", "SkipArrivalDialogues");
+	DebugSkipArrivalDialogues = FALSE;
+
+	if (!Hlp_StrCmp(skipArrivalDialogues, ""))
+	{
+		DebugSkipArrivalDialogues = STR_ToInt(skipArrivalDialogues);
+	};
+};
 const int MIS_INACTIVE = 0;
 const int MIS_ACTIVE = 1;
 const int MIS_COMPLETED = 2;

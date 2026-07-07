@@ -1,5 +1,3 @@
-const int DebugSkipArrivalDialogues = TRUE;
-
 instance DIA_Baron_ArrivalBoat (C_INFO)
 {
 	npc			= NPC_Baron;
