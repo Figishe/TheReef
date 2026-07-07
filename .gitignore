@@ -13,6 +13,9 @@ _compiled
 .mayaSwatches
 References/
 Tools/TTS/samples/
+Tools/Build/out/
+Tools/Build/.pytest-tmp/
+Tools/Build/workshop.local.json
 *.blend
 *.blend1
 *.ZEN
