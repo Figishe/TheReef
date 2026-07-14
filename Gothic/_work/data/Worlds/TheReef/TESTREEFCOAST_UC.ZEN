@@ -3,7 +3,7 @@ ver 1
 zCArchiverGeneric
 ASCII
 saveGame 0
-date 6.7.2026 19:51:22
+date 14.7.2026 21:30:28
 user efimplotnikov
 END
 objects 128      
@@ -137,9 +137,9 @@ END
 		[% oCItem:zCVob 0 9]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:732.315796 165.630051 -6202.14209 741.979614 172.454544 -6194.83057 
+			bbox3DWS=rawFloat:666.176392 165.630051 -6148.80615 675.84021 172.454544 -6141.49463 
 			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
-			trafoOSToWSPos=vec3:737.924622 168.792297 -6198.48633
+			trafoOSToWSPos=vec3:671.785217 168.792297 -6145.15039
 			vobName=string:SIGNET_RING
 			visual=string:
 			showVisual=bool:0
@@ -158,9 +158,9 @@ END
 		[% oCItem:zCVob 0 10]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:669.910095 144.82605 -6270.19775 691.48291 147.718613 -6246.37744 
+			bbox3DWS=rawFloat:606.033386 144.82605 -6221.80225 627.606201 147.718613 -6197.98193 
 			trafoOSToWSRot=raw:e40d623ff49c233cd63df03e7cb37a3c33a67f3f50004dbd0c2bf0be026e523d92b4613f
-			trafoOSToWSPos=vec3:682.077515 146.130234 -6255.69238
+			trafoOSToWSPos=vec3:618.200806 146.130234 -6207.29688
 			vobName=string:NECKLACE
 			visual=string:
 			showVisual=bool:0
@@ -179,9 +179,9 @@ END
 		[% zCVob 12289 11]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:621.834778 118.05407 -6344.94873 744.309631 176.833176 -6167.2627 
+			bbox3DWS=rawFloat:554.358826 118.05407 -6291.83643 676.833679 176.833176 -6114.15039 
 			trafoOSToWSRot=raw:b6e8edbee3eae33c8e92623f5ae0113d1ed17f3f615150bc3a8062bfc1d0d13cf83eeebe
-			trafoOSToWSPos=vec3:701.972717 121.188133 -6267.08887
+			trafoOSToWSPos=vec3:634.496765 121.188133 -6213.97656
 			vobName=string:
 			visual=string:NC_LOB_NICE.3DS
 			showVisual=bool:1
@@ -1863,7 +1863,7 @@ END
 				wpName=string:EKAHF
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:189.25769 20.6423988 -5099.71826
+				position=vec3:189.25769 124.642395 -5099.71826
 				direction=vec3:0.642787397 0 -0.766044199
 			[]
 			[wayl37 § 0 94]
