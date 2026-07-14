@@ -9,7 +9,7 @@ func void StoryDebug_Goto_Hunt()
 {
     MIS_Debug_Finish_Intro();
     MIS_Debug_Finish_Arrival();
-    MIS_Debug_Finish_DestroyedBridge();
+    MIS_Debug_Apply_DestroyedBridge_BarnPlanks();
     MIS_Debug_Enter_Hunt();
 };
 
