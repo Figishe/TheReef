@@ -1,16 +1,17 @@
 
 var int ArrivedToReefCoast;
-var int DebugSkipArrivalDialogues;
+var string DbgStorySkipStage;
+var int DbgStoryCheckpointApplied;
 
 func void InitTheReefDebugConfig()
 {
-	var string skipArrivalDialogues; skipArrivalDialogues = MEM_GetModOpt("THEREEF_DEBUG", "SkipArrivalDialogues");
-	DebugSkipArrivalDialogues = FALSE;
+	DbgStorySkipStage = MEM_GetModOpt("THEREEF_DEBUG", "DbgStorySkipStage");
+};
 
-	if (!Hlp_StrCmp(skipArrivalDialogues, ""))
-	{
-		DebugSkipArrivalDialogues = STR_ToInt(skipArrivalDialogues);
-	};
+func void RememberTheReefDebugStage(var string stage)
+{
+	MEM_SetModOptTransient("THEREEF_DEBUG", "DbgStorySkipStage", stage);
+	DbgStorySkipStage = stage;
 };
 const int MIS_INACTIVE = 0;
 const int MIS_ACTIVE = 1;

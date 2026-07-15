@@ -1,21 +1,8 @@
 const string STORY_DEBUG_HELP = "goto story bridge|hunt|slope|wreck|camp|crossbow|foliant";
 
-func string CC_GotoStory(var string param)
+func int StoryDebug_ApplyCheckpoint(var string checkpoint)
 {
-    var int splitCount; splitCount = STR_SplitCount(param, " ");
-
-    if (splitCount != 2)
-    {
-        return STORY_DEBUG_HELP;
-    };
-
-    var string checkpoint;
-    checkpoint = STR_Upper(STR_Split(param, " ", 1));
-
-    if (Hlp_StrCmp(checkpoint, "HELP"))
-    {
-        return STORY_DEBUG_HELP;
-    };
+    checkpoint = STR_Upper(checkpoint);
 
     if (Hlp_StrCmp(checkpoint, "BRIDGE"))
     {
@@ -47,8 +34,50 @@ func string CC_GotoStory(var string param)
     }
     else
     {
+        return FALSE;
+    };
+
+    return TRUE;
+};
+
+func void StoryDebug_ApplyConfiguredCheckpoint()
+{
+    if (DbgStoryCheckpointApplied)
+    {
+        return;
+    };
+
+    if (Hlp_StrCmp(DbgStorySkipStage, ""))
+    {
+        return;
+    };
+
+    DbgStoryCheckpointApplied = StoryDebug_ApplyCheckpoint(DbgStorySkipStage);
+};
+
+func string CC_GotoStory(var string param)
+{
+    var int splitCount; splitCount = STR_SplitCount(param, " ");
+
+    if (splitCount != 2)
+    {
         return STORY_DEBUG_HELP;
     };
+
+    var string checkpoint;
+    checkpoint = STR_Upper(STR_Split(param, " ", 1));
+
+    if (Hlp_StrCmp(checkpoint, "HELP"))
+    {
+        return STORY_DEBUG_HELP;
+    };
+
+    if (!StoryDebug_ApplyCheckpoint(checkpoint))
+    {
+        return STORY_DEBUG_HELP;
+    };
+
+    RememberTheReefDebugStage(checkpoint);
 
     return ConcatStrings("Story checkpoint applied: ", checkpoint);
 };

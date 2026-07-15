@@ -15,8 +15,6 @@ func int DIA_Baron_ArrivalBoat_Condition()
 
 func void DIA_Baron_ArrivalBoat_Info()
 {
-	if (!DebugSkipArrivalDialogues)
-	{
 		AI_Output(hero, Baron, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
 		AI_WaitTillEnd(Rigger, hero);
 		AI_TurnToNpc(Rigger, Baron);
@@ -32,7 +30,6 @@ func void DIA_Baron_ArrivalBoat_Info()
 		AI_WaitTillEnd(Baron, Rigger);
 		AI_Output(self, hero, "DIA_BARON_ARRIVAL_GOAL_06_10"); //Отсюда пойдем по суше. Здесь когда-то проходил торговый путь. Потом землетрясение внесло... коррективы.
 		AI_Output(self, hero, "DIA_BARON_ARRIVAL_GOAL_07_10"); //По крайней мере частично старая дорога должна была сохраниться. Нам надо выйти на нее - и двигаться на запад.
-	};
 	AI_StopProcessInfos(self);
 };
 
@@ -104,8 +101,6 @@ func void DIA_Rigger_ArrivalRigger_Info()
 	Baron.aivar[AIV_PARTYMEMBER] = TRUE;
 	Rigger.aivar[AIV_PARTYMEMBER] = TRUE;
 
-	if (!DebugSkipArrivalDialogues)
-	{
 		AI_Output(self, other, "DIA_RIGGER_ARRIVAL_RIGGER_00_05"); //Как тебе морская прогулка, а? Размялся?
 		AI_Output(other, self, "DIA_RIGGER_ARRIVAL_RIGGER_01_15"); //И не говори. Скажи спасибо, что мы еще не кормим рыб.
 		AI_Output(self, other, "DIA_RIGGER_ARRIVAL_RIGGER_02_05"); //Я в тебе и не сомневался. Стал бы я иначе рекомендовать именно ТЕБЯ Барону!
@@ -118,7 +113,6 @@ func void DIA_Rigger_ArrivalRigger_Info()
 		AI_TurnToNpc(Baron, Rigger);
 		AI_Output(Baron, hero, "DIA_RIGGER_ARRIVAL_RIGGER_05_10"); //Идёмте! От этих водорослей уже тошнит.
 		AI_WaitTillEnd(Rigger, Baron);
-	};
 	AI_StopProcessInfos(self);
 	AI_ContinueRoutine(Baron);
 
