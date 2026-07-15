@@ -2,6 +2,7 @@ var int DetourRiggerDown;
 var int DetourHeroDown;
 var int DetourCampSearchStarted;
 var int DetourCampFound;
+var int DetourCampBenchWaitCommented;
 var int DetourCampPrepared;
 var int DetourCampBenchChoiceActive;
 
@@ -317,13 +318,26 @@ func void FinishDetour()
 
 func void TRIGGER_CAMP_FOUND()
 {
-	if ((!DetourCampSearchStarted) || (DetourCampFound) || (DetourCampPrepared))
+	if (!DetourCampSearchStarted || DetourCampFound || DetourCampPrepared)
 	{
 		return;
 	};
 
 	LogOnscreen("TRIGGER_CAMP_FOUND");
 	DetourCampFound = TRUE;
+
+	AI_Output(hero, NULL, "DIA_HERO_CAMP_OBSERVE_00_15"); //Можно остановиться под тем навесом.
+};
+
+func void TRIGGER_CAMP_FOUND_NEAR()
+{
+	if (DetourCampBenchWaitCommented || DetourCampPrepared)
+	{
+		return;
+	};
+
+	LogOnscreen("TRIGGER_CAMP_FOUND_NEAR");
+	DetourCampBenchWaitCommented = TRUE;
 
 	AI_Output(hero, NULL, "DIA_HERO_CAMP_BENCH_WAIT_00_15"); //Неплохое место для лагеря. Может, посидеть, подождать тут остальных?
 };
