@@ -17,3 +17,9 @@ Toolset used:
 - [GMBT](https://github.com/Szmyk/gmbt/releases/tag/v0.22) for OU build automation
 - [ffmpeg](https://ffmpeg.org) for .wav to .avi convertion
 - [RAD Video](https://www.videohelp.com/software/Rad-Video-Tools/old-versions) for .avi to .bik video convertion (specifically older **1994i** version)
+
+Workshop build/upload:
+- `Tools/Build/README.md` documents the staged Steam Workshop packaging flow.
+- Compile scripts, OutputUnits, worlds, textures, meshes, and animations with the normal Gothic/Spacer toolchain first.
+- Build `.mod` archives with `Tools\Build\build_mod_archives.ps1`.
+- Update the configured dev Workshop item with `Tools\Build\deploy_workshop.ps1 -ChangeNote "dev build" -Execute`.
