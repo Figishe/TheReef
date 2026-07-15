@@ -415,6 +415,10 @@ name = "MEM_InitAll"
 returns = "void"
 
 [[functions]]
+name = "MEM_SetModOptTransient"
+returns = "void"
+
+[[functions]]
 name = "MIS_Debug_PrepareActors"
 returns = "void"
 

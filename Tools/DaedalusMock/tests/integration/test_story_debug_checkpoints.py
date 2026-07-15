@@ -308,6 +308,20 @@ def test_bridge_checkpoint_stops_before_bridge_dialogue(
     assert game.npc("NPC_Baron").waypoint == "BRIDGE_OBSERVE_BARON"
 
 
+def test_configured_checkpoint_is_applied_only_once(
+    reefcoast_game: TheReefGame,
+) -> None:
+    game = reefcoast_game
+    game.interpreter.set_global("DbgStorySkipStage", "bridge")
+
+    _call(game, "StoryDebug_ApplyConfiguredCheckpoint")
+    game.script.set_int("MIS_Arrival_status", 77)
+    _call(game, "StoryDebug_ApplyConfiguredCheckpoint")
+
+    assert game.script.int("DbgStoryCheckpointApplied") == 1
+    assert game.script.int("MIS_Arrival_status") == 77
+
+
 def test_hunt_checkpoint_stops_before_hunt_dialogue(
     reefcoast_game: TheReefGame,
 ) -> None:
@@ -469,6 +483,47 @@ def test_goto_story_dispatches_every_public_checkpoint(
         for warning in caught
         if issubclass(warning.category, MissingWaypointWarning)
     ]
+
+
+def test_debug_config_exposes_story_checkpoint_stage() -> None:
+    globals_source = Path(
+        "Gothic/_work/data/Scripts/Content/TheReef/TheReefStoryGlobals.d"
+    ).read_text(encoding="cp1251")
+    ini_source = Path("Gothic/system/TheReef.ini").read_text(encoding="cp1251")
+
+    assert 'MEM_GetModOpt("THEREEF_DEBUG", "DbgStorySkipStage")' in globals_source
+    assert "DbgStorySkipStage=" in ini_source
+
+
+def test_manual_goto_story_remembers_stage_in_process() -> None:
+    globals_source = Path(
+        "Gothic/_work/data/Scripts/Content/TheReef/TheReefStoryGlobals.d"
+    ).read_text(encoding="cp1251")
+    debug_source = Path(
+        "Gothic/_work/data/Scripts/Content/TheReef/StoryDebug.d"
+    ).read_text(encoding="cp1251")
+
+    assert 'MEM_SetModOptTransient("THEREEF_DEBUG", "DbgStorySkipStage", stage)' in (
+        globals_source
+    )
+    assert "RememberTheReefDebugStage(checkpoint);" in debug_source
+
+
+def test_coast_startup_applies_configured_story_checkpoint_once() -> None:
+    startup = Path(
+        "Gothic/_work/data/Scripts/Content/Story/Startup.d"
+    ).read_text(encoding="cp1251")
+
+    globals_source = Path(
+        "Gothic/_work/data/Scripts/Content/TheReef/TheReefStoryGlobals.d"
+    ).read_text(encoding="cp1251")
+    debug_source = Path(
+        "Gothic/_work/data/Scripts/Content/TheReef/StoryDebug.d"
+    ).read_text(encoding="cp1251")
+
+    assert "FF_ApplyOnce(StoryDebug_ApplyConfiguredCheckpoint);" in startup
+    assert "var int DbgStoryCheckpointApplied;" in globals_source
+    assert "if (DbgStoryCheckpointApplied)" in debug_source
 
 
 def test_startup_registers_only_goto_story() -> None:
