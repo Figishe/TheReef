@@ -836,6 +836,7 @@ func void MIS_Debug_Apply_DestroyedBridge_BarnPlanks()
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksInBarn, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksFoundInBarn, TRUE);
 
+	ZS_DeliverPlanks();
 };
 
 func void MIS_Debug_Apply_DestroyedBridge_GrottoPlanks()
@@ -852,7 +853,7 @@ func void MIS_Debug_Apply_DestroyedBridge_GrottoPlanks()
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksInCapeGrotto, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksFoundInGrotto, TRUE);
 
-    MIS_Debug_Apply_DestroyedBridgeCompleted();
+	ZS_DeliverPlanks();
 };
 
 func void MIS_Debug_Finish_DestroyedBridge()
