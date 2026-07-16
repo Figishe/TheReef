@@ -221,11 +221,6 @@ func void TRIGGER_SLOPE_RIGGER()
 
 func void TRIGGER_SLOPE_HERO()
 {
-	if (!Npc_KnowsInfo(hero, DIA_Rigger_SlopeApproach))
-	{
-		return;
-	};
-
 	if (DetourHeroDown)
 	{
 		return;
@@ -233,13 +228,20 @@ func void TRIGGER_SLOPE_HERO()
 
 	DetourHeroDown = TRUE;
 
+	Npc_ExchangeRoutine(Rigger, "detour_ship_observe");
+
+	if (!Npc_KnowsInfo(hero, DIA_Rigger_SlopeApproach))
+	{
+		// edge case: player somehow rushed down before any dialogue
+		LogOnscreen("rushed the slope early");
+		return;
+	};
+
 	if (!DetourRiggerDown)
 	{
 		Npc_ClearAIQueue(Rigger);
 		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_HERO_FIRST_00_05"); //Это ты смело! Подожди меня!
 	};
-
-	Npc_ExchangeRoutine(Rigger, "detour_ship_observe");
 };
 
 func void StartDetourCampSearch()
@@ -253,12 +255,6 @@ func void StartDetourCampSearch()
 
 	Npc_ClearAIQueue(Rigger);
 	Npc_ExchangeRoutine(Rigger, "detour_return_for_baron");
-};
-
-func void StartChapterTwo()
-{
-	B_Kapitelwechsel(2);
-	StartDetourCampSearch();
 };
 
 instance DIA_Rigger_WreckFirstImpression (C_INFO)
@@ -775,4 +771,28 @@ func void MIS_Debug_Enter_Wreck()
     AI_Teleport(hero, "DETOUR_SHIP_OBSERVE_RIGGER");
     AI_Teleport(Baron, "ROAD_ROCKSLIDE_BARON");
     AI_Teleport(Rigger, "DETOUR_SHIP_OBSERVE_RIGGER");
+};
+
+// ---- 
+
+func void StartChapterTwo()
+{
+	B_Kapitelwechsel(2);
+
+	if MIS_Hunt_status == MIS_ACTIVE
+	{
+		MIS_Debug_Finish_Hunt_Molerat();
+	};
+
+	if MIS_DestroyedBridge_status == MIS_ACTIVE
+	{
+		MIS_Debug_Apply_DestroyedBridgeCompleted();
+	};
+	
+	if MIS_Detour_status != MIS_ACTIVE
+	{
+		MIS_Debug_Apply_RoadRockslide();
+	};
+
+	StartDetourCampSearch();
 };
