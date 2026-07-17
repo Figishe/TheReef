@@ -300,6 +300,8 @@ func void PrepareDetourCamp()
 	Npc_ExchangeRoutine(Rigger, "camp_reached_arrival");
 	Mdl_ApplyOverlayMds	(Baron,"Humans_Tired.mds");
 	Mdl_ApplyOverlayMds	(Rigger,"Humans_Tired.mds");
+
+	Wld_SendTrigger("CAMP_FIRE");
 };
 
 func void FinishDetour()
