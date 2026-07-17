@@ -36,7 +36,7 @@ func void ZS_RiggerWaitBelow()
 	Npc_PercEnable(self, PERC_ASSESSPLAYER, B_AssessSC);
 
 	AI_StandUp(self);
-	AI_SetWalkmode(self, NPC_WALK);
+	AI_SetWalkmode(self, NPC_RUN);
 	AI_GotoWP(self, self.wp);
 	AI_AlignToWP(self);
 	AI_PlayAni(self, "T_STAND_2_LGUARD");
