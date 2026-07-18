@@ -609,9 +609,21 @@ func void DIA_Rigger_PlanksAlreadyFound_GoDeliver()
 	AI_StartState(self, ZS_DeliverPlanks, 1, "");
 };
 
-func void ZS_DeliverPlanks()
+func void SetPlanksDelivered()
 {
 	SetWorldTimeFrozen(6,00);
+
+	if PlanksFoundInBarn
+	{
+		Wld_SendTrigger("BARN_PLANKS");
+	};
+
+	PlanksDelivered = TRUE;
+};
+
+func void ZS_DeliverPlanks()
+{
+	SetPlanksDelivered();
     PlayVideo("deliver_planks.bik");
 	C_ZSInit();
 	AI_StopProcessInfos(self);
@@ -620,13 +632,7 @@ func void ZS_DeliverPlanks()
 	AI_Teleport(Rigger, "BRIDGE_REPAIR_RIGGER");
 	AI_Teleport(Baron, "BRIDGE_BARON_PLANKS_DELIVERED");
 	AI_TurnToNpc(Baron, hero);
-	AI_Teleport(hero, "BRIDGE_REPAIR_HERO");
-	if PlanksFoundInBarn
-	{
-		Wld_SendTrigger("BARN_PLANKS");
-	};
-
-	PlanksDelivered = TRUE;
+	AI_Teleport(hero, "BRIDGE_REPAIR_HERO");	
 };
 
 instance DIA_Baron_PlanksFoundButNotDelivered (C_INFO)
@@ -836,7 +842,7 @@ func void MIS_Debug_Apply_DestroyedBridge_BarnPlanks()
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksInBarn, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksFoundInBarn, TRUE);
 
-	ZS_DeliverPlanks();
+	SetPlanksDelivered();
 };
 
 func void MIS_Debug_Apply_DestroyedBridge_GrottoPlanks()
@@ -853,7 +859,7 @@ func void MIS_Debug_Apply_DestroyedBridge_GrottoPlanks()
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksInCapeGrotto, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksFoundInGrotto, TRUE);
 
-	ZS_DeliverPlanks();
+	SetPlanksDelivered();
 };
 
 func void MIS_Debug_Finish_DestroyedBridge()
