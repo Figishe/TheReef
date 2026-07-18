@@ -14,6 +14,8 @@ entries = [
     "Items/Food.d",
     "Items/ReefItems.d",
 
+    "Story/ZS/ZS_RiggerInspectRock.d",
+
     "Story/NPC/NPC_Baron.d",
     "Story/NPC/NPC_ButcherProxy.d",
     "Story/NPC/NPC_Guard.d",

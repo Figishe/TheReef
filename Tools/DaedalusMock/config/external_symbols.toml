@@ -35,6 +35,14 @@ name = "PD_ITEM_MOBSI"
 type = "string"
 
 [[data]]
+name = "PD_TA_FRAME"
+type = "int"
+
+[[data]]
+name = "PD_TA_LOOP"
+type = "int"
+
+[[data]]
 name = "MAX_SPELL"
 type = "int"
 
@@ -500,6 +508,10 @@ returns = "void"
 
 [[functions]]
 name = "TA_RiggerWaitBelow"
+returns = "void"
+
+[[functions]]
+name = "TA_RiggerInspectRock"
 returns = "void"
 
 [[functions]]

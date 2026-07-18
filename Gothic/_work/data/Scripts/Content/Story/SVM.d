@@ -238,6 +238,15 @@ CLASS C_SVM
 	VAR	STRING	HermitMutterFoliant06;			// Hermit muttering to himself
 	VAR	STRING	HermitMutterFoliant07;			// Hermit muttering to himself
 	VAR	STRING	HermitMutterFoliant08;			// Hermit muttering to himself
+	VAR	STRING	RiggerInspectRock01;			// Rigger inspecting the ascent route
+	VAR	STRING	RiggerInspectRock02;			// Rigger inspecting the ascent route
+	VAR	STRING	RiggerInspectRock03;			// Rigger inspecting the ascent route
+	VAR	STRING	RiggerInspectRock04;			// Rigger inspecting the ascent route
+	VAR	STRING	RiggerInspectRock05;			// Rigger inspecting the ascent route
+	VAR	STRING	RiggerInspectRock06;			// Rigger inspecting the ascent route
+	VAR	STRING	RiggerInspectRock07;			// Rigger inspecting the ascent route
+	VAR	STRING	RiggerInspectRock08;			// Rigger inspecting the ascent route
+	VAR	STRING	RiggerInspectRock09;			// Rigger inspecting the ascent route
 	VAR	STRING	Om;							// Оммм... (Meditation)
 
 // SC Dialog
@@ -538,6 +547,15 @@ instance SVM_5 (C_SVM)				//Lebenskьnstler, offen, Frцhlich. humorvoller Verarsc
 	HermitMutterFoliant06			=	"SVM_5_HermitMutterFoliant06"	;// Книжки что говорят?
 	HermitMutterFoliant07			=	"SVM_5_HermitMutterFoliant07"	;// Ко-ко-ко.
 	HermitMutterFoliant08			=	"SVM_5_HermitMutterFoliant08"	;// Причем тут я?
+	RiggerInspectRock01			=	"SVM_5_RiggerInspectRock01";//Высоковато!
+	RiggerInspectRock02			=	"SVM_5_RiggerInspectRock02";//Неплохая зацепка.
+	RiggerInspectRock03			=	"SVM_5_RiggerInspectRock03";//Если бы не дождь...
+	RiggerInspectRock04			=	"SVM_5_RiggerInspectRock04";//Тут мокро.
+	RiggerInspectRock05			=	"SVM_5_RiggerInspectRock05";//У-у-у.
+	RiggerInspectRock06			=	"SVM_5_RiggerInspectRock06";//Скользко.
+	RiggerInspectRock07			=	"SVM_5_RiggerInspectRock07";//А здесь?
+	RiggerInspectRock08			=	"SVM_5_RiggerInspectRock08";//Может, тут?
+	RiggerInspectRock09			=	"SVM_5_RiggerInspectRock09";//Надо прикинуть.
 	Om							= 	"SVM_5_Om"							;//Оммм...
 };
 
