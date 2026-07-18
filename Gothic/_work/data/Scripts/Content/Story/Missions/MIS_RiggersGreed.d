@@ -221,6 +221,7 @@ func int DIA_Rigger_GreedRingEquipped_Condition()
 
 func void DIA_Rigger_GreedRingAnswer_Info()
 {
+	// TODO: say or not say about corpse
 	AI_Output(hero, self, "DIA_RIGGER_GREED_RING_FOUND_02_15"); //Тут, недалеко, среди обломков.
 	AI_Output(self, other, "DIA_RIGGER_GREED_RING_FOUND_03_05"); //Повезло. А я тут с веревками вожусь.
 	RiggerGreedLootFoundByHero += 1;
