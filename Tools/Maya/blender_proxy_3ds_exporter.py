@@ -7,6 +7,61 @@ import os
 import tempfile
 import sys
 
+OPTIONS_SCRIPT_NAME = "blender3dsExportOptions"
+DEFAULT_OPTIONS = "localSpace=0"
+
+OPTIONS_SCRIPT = r'''
+global proc int blender3dsExportOptions(
+    string $parent,
+    string $action,
+    string $initialSettings,
+    string $resultCallback)
+{
+    if ($action == "post")
+    {
+        setParent $parent;
+        columnLayout -adjustableColumn true blender3dsExportOptionsColumn;
+        checkBox -label "Local space" -value 0 blender3dsLocalSpace;
+
+        string $options[];
+        string $optionParts[];
+        tokenize($initialSettings, ";", $options);
+
+        for ($option in $options)
+        {
+            tokenize($option, "=", $optionParts);
+            if (size($optionParts) == 2 && $optionParts[0] == "localSpace")
+            {
+                checkBox -edit -value (int($optionParts[1]) != 0) blender3dsLocalSpace;
+            }
+        }
+
+        return 1;
+    }
+    else if ($action == "query")
+    {
+        int $localSpace = `checkBox -query -value blender3dsLocalSpace`;
+        string $optionsString = "localSpace=" + $localSpace;
+        eval($resultCallback + " \"" + $optionsString + "\"");
+        return 1;
+    }
+
+    return 0;
+}
+'''
+
+
+def parse_export_options(options_string):
+    options = {"localSpace": "0"}
+
+    for option in options_string.split(";"):
+        name, separator, value = option.partition("=")
+        if separator:
+            options[name.strip()] = value.strip()
+
+    return options
+
+
 class Blender3dsTranslator(ompx.MPxFileTranslator):
     kPluginTranslatorTypeName = "3DS via Blender"
 
@@ -27,6 +82,8 @@ class Blender3dsTranslator(ompx.MPxFileTranslator):
 
     def writer(self, fileObject, optionsString, accessMode):
         output_path = fileObject.fullName()
+        options = parse_export_options(optionsString)
+        coordinate_space = "local" if options.get("localSpace") == "1" else "world"
         
         temp_dir = tempfile.gettempdir()
         temp_fbx = os.path.join(temp_dir, "maya_to_blender_temp.fbx")
@@ -55,10 +112,13 @@ class Blender3dsTranslator(ompx.MPxFileTranslator):
                 "-P", blender_script, 
                 "--", 
                 temp_fbx, 
-                output_path
+                output_path,
+                coordinate_space
             ]
             
-            om.MGlobal.displayInfo(f"Launching Blender to convert {output_path}...")
+            om.MGlobal.displayInfo(
+                f"Launching Blender to convert {output_path} ({coordinate_space} space)..."
+            )
             
             result = subprocess.run(command, check=True, capture_output=True, text=True)
             
@@ -107,10 +167,13 @@ def translatorCreator():
 def initializePlugin(mobject):
     mplugin = ompx.MFnPlugin(mobject, "Figishe", "1.0", "Any")
     try:
+        mel.eval(OPTIONS_SCRIPT)
         mplugin.registerFileTranslator(
                     Blender3dsTranslator.kPluginTranslatorTypeName,
                     None,
-                    translatorCreator
+                    translatorCreator,
+                    OPTIONS_SCRIPT_NAME,
+                    DEFAULT_OPTIONS
                 )
     except Exception as e:
         sys.stderr.write(f"Failed to register translator: {e}\n")

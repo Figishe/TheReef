@@ -13,6 +13,10 @@ if len(args) < 2:
 
 FBX_PATH = args[0]
 OUT_3DS = args[1]
+COORDINATE_SPACE = args[2].lower() if len(args) >= 3 else "world"
+
+if COORDINATE_SPACE not in {"local", "world"}:
+    raise ValueError(f"Unknown coordinate space: {COORDINATE_SPACE}")
 
 if not os.path.isfile(FBX_PATH):
     raise FileNotFoundError(FBX_PATH)
@@ -51,6 +55,7 @@ bpy.ops.export_scene.max3ds(
     axis_forward='Y',
     axis_up='Z',
     use_scene_unit=True,
+    use_apply_transform=(COORDINATE_SPACE == "world"),
     use_images=False,
 )
 
@@ -87,4 +92,4 @@ if 'MESHES' in parts_upper:
 else:
     print(f"Not a gothic folder, skip searching for compiled meshes")
 
-print(f"Done: {OUT_3DS}")
+print(f"Done ({COORDINATE_SPACE} space): {OUT_3DS}")
