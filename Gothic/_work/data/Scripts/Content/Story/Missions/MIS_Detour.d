@@ -538,12 +538,13 @@ func void DIA_Baron_CampReached_Info()
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_01_10"); //Это не значит, что можно расслабиться! Даже если дождь будет идти сутки - мы переждем его.
 	AI_TurnToNpc(self, Rigger);
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_02_10"); //Канат, осмотри скалу у рифа. Только без глупостей.
+	AI_WaitTillEnd(self, Rigger);
+	AI_TurnToNpc(self, other);
 
 	TRIA_Next(Rigger);
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_03_05"); //Посмотрю, где можно прокинуть веревки. Камни уже мокрые, но хоть пойму, за что там цепляться.
 
 	TRIA_Next(Baron);
-	AI_TurnToNpc(self, hero);
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_04_10"); //Боцман, к тебе другая просьба. У меня голова раскалывается от этой погоды. Найдешь целебные травы - принесешь мне.
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_05_10"); //Есть вопросы?
 
