@@ -165,8 +165,53 @@ func void SPAWN_CHAPTER1()
 	Wld_InsertNpc(Wolf, "ROAD_PATH_BACK_GROVE_12");
 };
 
+func void SPAWN_CHAPTER_1_5()
+{
+	Wld_InsertNpc(Scavenger, "DETOUR_PATH_OBA_11");
+	Wld_InsertNpc(Scavenger, "DETOUR_PATH_OBA_11");
+	Wld_InsertNpc(YScavenger, "DETOUR_PATH_OBA_11");
+	Wld_InsertNpc(YScavenger, "DETOUR_PATH_OBA_11");
+	Wld_InsertNpc(YScavenger, "DETOUR_PATH_OBA_11");
+
+	Wld_InsertNpc(Waran, "DETOUR_PATH_OBA_16");
+	Wld_InsertNpc(Waran, "DETOUR_PATH_OBA_16");
+	Wld_InsertNpc(Waran, "DETOUR_PATH_OBA_16");
+
+
+	Wld_InsertNpc(GreenGobboClub, "DETOUR_CLIFF_04");
+	Wld_InsertNpc(GreenGobboClub, "DETOUR_CLIFF_04");
+	Wld_InsertNpc(GreenGobboSword, "DETOUR_CLIFF_04");
+	Wld_InsertNpc(GreenGobboSword, "DETOUR_CLIFF_04");
+};
+
 func void SPAWN_CHAPTER2()
 {
+	Wld_InsertNpc(YScavenger, "DETOUR_WRECK_010");
+	Wld_InsertNpc(YScavenger, "DETOUR_WRECK_010");
+	Wld_InsertNpc(YScavenger, "DETOUR_WRECK_010");
+
+	Wld_InsertNpc(Wolf, "DETOUR_WRECK_013");
+	Wld_InsertNpc(Wolf, "DETOUR_WRECK_013");
+	
+	Wld_InsertNpc(YScavenger, "DETOUR_WRECK_033");
+	Wld_InsertNpc(YScavenger, "DETOUR_WRECK_033");
+	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_033");
+
+	Wld_InsertNpc(GreenGobboClub, "DETOUR_WRECK_023");
+	Wld_InsertNpc(GreenGobboSword, "DETOUR_WRECK_023");
+	Wld_InsertNpc(GreenGobboSword, "DETOUR_WRECK_023");
+	Wld_InsertNpc(GreenGobboSword, "DETOUR_WRECK_023");
+	Wld_InsertNpc(GreenGobboSword, "DETOUR_WRECK_023");
+
+	Wld_InsertNpc(Bloodfly, "ASCENT0_PATH_09");
+	Wld_InsertNpc(Bloodfly, "ASCENT0_PATH_09");
+
+	Wld_InsertNpc(Waran, "ASCENT0_PATH_18");
+	Wld_InsertNpc(Waran, "ASCENT0_PATH_18");
+	Wld_InsertNpc(Waran, "ASCENT0_PATH_19");
+
+	Wld_InsertNpc(Waran, "FP_ROAM_ASCENT0_010");
+
 	Wld_InsertNpc(Harpie_Fort_1, "FORT_HARPIE_01");
 	Wld_InsertNpc(Harpie_Fort_2, "FORT_HARPIE_02");
 	Wld_InsertNpc(Harpie_Fort_3, "FORT_HARPIE_03");
@@ -203,6 +248,7 @@ func void STARTUP_REEFCOAST ()
 	Wld_InsertNpc(NPC_Hermit,"HERMIT_BENCH");
 
 	SPAWN_CHAPTER1();
+	SPAWN_CHAPTER_1_5(); // after bridge repair
 	SPAWN_CHAPTER2();
 	SPAWN_CHAPTER3();
 };
