@@ -12,7 +12,7 @@ if len(args) < 2:
     sys.exit(1)
 
 FBX_PATH = args[0]
-OUT_3DS = args[1]
+OUT_3DS = os.path.normpath(args[1])
 COORDINATE_SPACE = args[2].lower() if len(args) >= 3 else "world"
 
 if COORDINATE_SPACE not in {"local", "world"}:
