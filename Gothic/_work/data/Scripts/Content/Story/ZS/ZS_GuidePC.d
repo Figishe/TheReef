@@ -8,6 +8,11 @@ func void B_GuidePC_AssessPlayer ()
 	PrintDebugNpc		(PD_TA_CHECK,	"B_GuidePC_AssessPlayer");
 	PrintGlobals		(PD_TA_CHECK);
 	
+	if (C_BodyStateContains(self, BS_CLIMB))
+	{
+		return;
+	};
+
 	if (Npc_GetDistToNpc(self, hero) > PERC_DIST_DIALOG)
 	{
 		if (Npc_GetDistToWP(other, self.wp) < Npc_GetDistToWP(self, self.wp))
