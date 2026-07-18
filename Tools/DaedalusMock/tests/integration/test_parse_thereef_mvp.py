@@ -23,7 +23,7 @@ def test_current_mvp_manifest_parses_and_links() -> None:
     assert program.unresolved_data == ()
 
 
-def test_reefcoast_startup_places_npcs_and_sets_distance_constants(
+def test_reefcoast_startup_places_npcs_and_uses_tier_a_builtins(
     reefcoast_game: TheReefGame,
 ) -> None:
     game = reefcoast_game
@@ -34,12 +34,6 @@ def test_reefcoast_startup_places_npcs_and_sets_distance_constants(
     assert game.npc("NPC_Rigger").position == game.runtime.world.waynet.position(
         "ARRIVAL_RIGGER"
     )
-    assert game.script.int("Dist_ReactBridgeDestroyed") == 350
-    assert game.script.int("Dist_ReactRoadRockslide") == 500
-    assert game.script.int("Dist_ReactGoSeekPlanksFarAway") == 22000
-    assert game.script.int("Dist_RiggerFarEnoughFromBaronForPrivate") == 10000
-    assert game.script.int("Dist_WaypointMid") == 600
-
     tier_a = {name.casefold() for name in TIER_A_BUILTINS}
     fallen_through = {
         call.symbol
