@@ -7,8 +7,10 @@
 //////////////////////////////////////////////////////////////////////////
 
 const int RIGGER_INSPECT_ROCK_RADIUS = 3000;
+const int RIGGER_INSPECT_ROCK_WP_REACHED_DISTANCE = 150;
 
 var int RiggerInspectRockNextFP;
+var int RiggerInspectRockReachedWP;
 
 func string ZS_RiggerInspectRock_SelectFP()
 {
@@ -56,7 +58,7 @@ func void ZS_RiggerInspectRock()
 	AI_SetWalkmode(self, NPC_WALK);
 	RiggerInspectRockNextFP = Hlp_Random(8) + 1;
 
-	if (Npc_GetDistToWP(self, self.wp) > RIGGER_INSPECT_ROCK_RADIUS)
+	if (!RiggerInspectRockReachedWP)
 	{
 		AI_GotoWP(self, self.wp);
 	};
@@ -70,8 +72,25 @@ func int ZS_RiggerInspectRock_Loop()
 
 	PrintDebugNpc(PD_TA_LOOP, "ZS_RiggerInspectRock_Loop");
 
+	if (!RiggerInspectRockReachedWP)
+	{
+		if (Npc_GetDistToWP(self, self.wp) > RIGGER_INSPECT_ROCK_WP_REACHED_DISTANCE)
+		{
+			AI_SetWalkmode(self, NPC_WALK);
+			AI_GotoWP(self, self.wp);
+			AI_Wait(self, 1);
+			return LOOP_CONTINUE;
+		};
+
+		RiggerInspectRockReachedWP = TRUE;
+		Npc_SetStateTime(self, 0);
+		AI_Wait(self, 1);
+		return LOOP_CONTINUE;
+	};
+
 	if (Npc_GetDistToWP(self, self.wp) > RIGGER_INSPECT_ROCK_RADIUS)
 	{
+		RiggerInspectRockReachedWP = FALSE;
 		AI_StopLookAt(self);
 		AI_SetWalkmode(self, NPC_WALK);
 		AI_GotoWP(self, self.wp);
@@ -89,10 +108,10 @@ func int ZS_RiggerInspectRock_Loop()
 	nextFP = ZS_RiggerInspectRock_SelectFP();
 	ZS_RiggerInspectRock_AdvanceFP();
 
-	if (Wld_IsFPAvailable(self, nextFP))
+	if (Wld_IsNextFPAvailable(self, nextFP))
 	{
 		AI_SetWalkmode(self, NPC_WALK);
-		AI_GotoFP(self, nextFP);
+		AI_GotoNextFP(self, nextFP);
 	};
 
 	if (Hlp_Random(2) == 0)
