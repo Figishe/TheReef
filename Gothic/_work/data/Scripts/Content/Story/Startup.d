@@ -212,6 +212,11 @@ func void SPAWN_CHAPTER2()
 
 	Wld_InsertNpc(Waran, "FP_ROAM_ASCENT0_010");
 
+	Wld_InsertNpc(Meatbug, "CAMP_HORSE_001");
+	Wld_InsertNpc(Meatbug, "CAMP_HORSE_002");
+	Wld_InsertNpc(Meatbug, "CAMP_HORSE_003");
+	Wld_InsertNpc(Meatbug, "CAMP_HORSE_001");
+
 	Wld_InsertNpc(Harpie_Fort_1, "FORT_HARPIE_01");
 	Wld_InsertNpc(Harpie_Fort_2, "FORT_HARPIE_02");
 	Wld_InsertNpc(Harpie_Fort_3, "FORT_HARPIE_03");
