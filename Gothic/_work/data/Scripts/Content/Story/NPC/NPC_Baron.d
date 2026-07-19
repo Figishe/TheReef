@@ -129,8 +129,7 @@ func void Rtn_road_rockslide_headache_101 ()
 
 func void Rtn_camp_reached_arrival_101 ()
 {
-	TA_Stand			(00,00,	16,33,"ROAD_ROCKSLIDE_BARON");
-	TA_Stand			(16,33,	23,00,"CAMP_REACHED_BARON");
+	TA_Stand			(00,00,	23,00,"CAMP_REACHED_BARON");
 	TA_Stand			(23,00,	24,00,"CAMP_REACHED_BARON");
 };
 
