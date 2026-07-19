@@ -221,11 +221,44 @@ func int DIA_Rigger_GreedRingEquipped_Condition()
 
 func void DIA_Rigger_GreedRingAnswer_Info()
 {
-	// TODO: say or not say about corpse
-	AI_Output(hero, self, "DIA_RIGGER_GREED_RING_FOUND_02_15"); //Тут, недалеко, среди обломков.
-	AI_Output(self, other, "DIA_RIGGER_GREED_RING_FOUND_03_05"); //Повезло. А я тут с веревками вожусь.
+	if SignetRingEquipped
+	{
+		Info_ClearChoices(DIA_Rigger_GreedRingEquipped);
+		Info_AddChoice(DIA_Rigger_GreedRingEquipped, "Снял с мертвеца.", DIA_Rigger_GreedRingCorpse_Info);
+		Info_AddChoice(DIA_Rigger_GreedRingEquipped, "Тут, недалеко, среди обломков.", DIA_Rigger_GreedRingDebris_Info);
+	}
+	else
+	{
+		Info_ClearChoices(DIA_Rigger_GreedRingFound);
+		Info_AddChoice(DIA_Rigger_GreedRingFound, "Снял с мертвеца.", DIA_Rigger_GreedRingCorpse_Info);
+		Info_AddChoice(DIA_Rigger_GreedRingFound, "Тут, недалеко, среди обломков.", DIA_Rigger_GreedRingDebris_Info);
+	};
+};
+
+func void DIA_Rigger_GreedRingAnswer_Finish()
+{
 	RiggerGreedLootFoundByHero += 1;
 	AI_StopProcessInfos(self);
+};
+
+func void DIA_Rigger_GreedRingDebris_Info()
+{
+	Info_ClearChoices(DIA_Rigger_GreedRingFound);
+	Info_ClearChoices(DIA_Rigger_GreedRingEquipped);
+	AI_Output(hero, self, "DIA_RIGGER_GREED_RING_FOUND_02_15"); //Тут, недалеко, среди обломков.
+	AI_Output(self, other, "DIA_RIGGER_GREED_RING_FOUND_03_05"); //Повезло. А я тут с веревками вожусь.
+	DIA_Rigger_GreedRingAnswer_Finish();
+};
+
+func void DIA_Rigger_GreedRingCorpse_Info()
+{
+	Info_ClearChoices(DIA_Rigger_GreedRingFound);
+	Info_ClearChoices(DIA_Rigger_GreedRingEquipped);
+	AI_Output(hero, self, "DIA_RIGGER_GREED_RING_CORPSE_00_15"); //Снял с мертвеца.
+	AI_Output(self, other, "DIA_RIGGER_GREED_RING_CORPSE_01_05"); //Фу.
+	AI_Output(hero, self, "DIA_RIGGER_GREED_RING_CORPSE_02_15"); //А что, ему-то больше не носить.
+	AI_Output(self, other, "DIA_RIGGER_GREED_RING_CORPSE_03_05"); //Не хочу думать, что мы тут пир на костях устраиваем.
+	DIA_Rigger_GreedRingAnswer_Finish();
 };
 
 func void DIA_Rigger_GreedRingFound_Info()
