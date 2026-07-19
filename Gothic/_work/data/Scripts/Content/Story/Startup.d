@@ -264,7 +264,7 @@ func void INIT_REEFCOAST ()
     B_InitMonsterAttitudes ();
 	B_InitGuildAttitudes();
 	B_InitNpcGlobals();
-	FF_ApplyOnce(StoryDebug_ApplyConfiguredCheckpoint);
+	FF_ApplyExt(StoryDebug_ApplyConfiguredCheckpoint, 0, 1);
 };
 
 func void STARTUP_TESTREEFCOAST ()	
