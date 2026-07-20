@@ -1,5 +1,17 @@
+const int   Strength_UP_S = 1;
+const int   Strength_UP_M = 2;
+const int   Strength_UP_L = 5;
+
+const int   Dexterity_UP_S = 1;
+const int   Dexterity_UP_M = 2;
+const int   Dexterity_UP_L = 5;
+
+const int   Mana_UP_S = 2;
+const int   Mana_UP_M = 3;
+const int   Mana_UP_L = 7;
+
 /******************************************************************************************/
-INSTANCE ItKeGuard(C_Item)
+instance ItKeGuard(C_Item)
 {
 	name 				=	"";
 
@@ -634,3 +646,158 @@ func void UseReefCaptainChainLog()
 
 	Doc_Show(nDocID);
 };
+
+
+
+/******************************************************************************************/
+instance ItFoDexS(C_Item)
+{	
+	name 				=	"Огневая колючка";
+
+	mainflag 			=	ITEM_KAT_FOOD;
+	flags 				=	ITEM_MULTI;	
+
+	value 				=	Value_Flammendorn;
+
+	visual 				=	"ItFo_Plants_Flameberry_01.3ds";
+	material 			=	MAT_WOOD;
+	on_state [0]		=   UseDexS;
+	scemeName			=	"FOOD";
+
+	description			= name;
+	TEXT[1]				= NAME_Bonus_Dex;				COUNT[1]	= Dexterity_UP_S;
+	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Flammendorn;
+};
+
+func void UseDexS()
+{
+	B_RaiseAttribute(ATR_DEXTERITY, Dexterity_UP_S);
+};
+
+/******************************************************************************************/
+
+instance ItFoDexM(C_Item)
+{	
+	name 				=	"Гоблинские ягоды";
+
+	mainflag 			=	ITEM_KAT_FOOD;
+	flags 				=	ITEM_MULTI;	
+
+	value 				=	Value_Velayis;
+
+	visual 				=	"ItFo_Plants_Flameberry_01.3ds";
+	material 			=	MAT_WOOD;
+	on_state[0]			=   UseDexM;	
+	scemeName			=	"FOOD";
+
+	description			= name;
+	TEXT[1]				= NAME_Bonus_Dex;				COUNT[1]	= Dexterity_UP_M;
+	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Velayis;
+};
+
+func void UseDexM()
+{			
+	B_RaiseAttribute(ATR_DEXTERITY, Dexterity_UP_M);
+};
+
+
+/******************************************************************************************/
+instance ItFoStrS(C_Item)
+{	
+	name 				=	"Горный мох";
+
+	mainflag 			=	ITEM_KAT_FOOD;
+	flags 				=	ITEM_MULTI;	
+
+	value 				=	Value_Bergmoos;
+
+	visual 				=	"ItFo_Plants_mountainmoos_01.3ds";
+	material 			=	MAT_WOOD;
+	on_state [0]		=   UseStrS;
+	scemeName			=	"FOOD";
+
+	description			= name;
+	TEXT[1]				= NAME_Bonus_Str;				COUNT[1]	= Strength_UP_S;
+	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Bergmoos;
+};
+
+func void UseStrS()
+{
+
+	B_RaiseAttribute(ATR_STRENGTH, Strength_UP_S);
+};
+
+instance ItFoStrM(C_Item)
+{	
+	name 				=	"Могильных мох";
+
+	mainflag 			=	ITEM_KAT_FOOD;
+	flags 				=	ITEM_MULTI;	
+
+	value 				=	Value_Grabmoos;
+
+	visual 				=	"ItFo_Plants_mountainmoos_01.3ds";
+	material 			=	MAT_WOOD;
+	on_state [0]		=   UseStrM;
+	scemeName			=	"FOOD";
+
+	description			= name;
+	TEXT[1]				= NAME_Bonus_Str;				COUNT[1]	= Strength_UP_M;
+	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Grabmoos;
+};
+
+func void UseStrM()
+{
+	B_RaiseAttribute(ATR_STRENGTH, Strength_UP_M);
+};
+
+
+instance ItFoManaS(C_Item)
+{	
+	name 				=	"Каменный корень";
+
+	mainflag 			=	ITEM_KAT_FOOD;
+	flags 				=	ITEM_MULTI;	
+
+	value 				=	Value_Steimwurzel;
+
+	visual 				=	"ItFo_Plants_Stoneroot_01.3ds";
+	material 			=	MAT_WOOD;
+	on_state[0]			=   UseManaS;
+	scemeName			=	"FOOD";
+
+	description			= name;
+	TEXT[1]				= NAME_Bonus_ManaMax;			COUNT[1]	= Mana_UP_S;
+	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Steimwurzel;
+};
+
+func void UseManaS()
+{
+	B_RaiseAttribute(ATR_MANA_MAX, Mana_UP_S);
+	Npc_ChangeAttribute(self, ATR_MANA, Mana_UP_S);
+}; 
+
+instance ItFoManaM(C_Item)
+{	
+	name 				=	"Драконий корень";
+
+	mainflag 			=	ITEM_KAT_FOOD;
+	flags 				=	ITEM_MULTI;	
+
+	value 				=	Value_Drachenwurzel;
+
+	visual 				=	"ItFo_Plants_Stoneroot_01.3ds";
+	material 			=	MAT_WOOD;
+	on_state[0]			=   UseManaM;
+	scemeName			=	"FOOD";
+
+	description			= name;
+	TEXT[1]				= NAME_Bonus_ManaMax;			COUNT[1]	= Mana_UP_M;
+	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Drachenwurzel;
+};
+
+func void UseManaM()
+{
+	B_RaiseAttribute(ATR_MANA_MAX, Mana_UP_M);
+	Npc_ChangeAttribute(self, ATR_MANA, Mana_UP_M);
+}; 
