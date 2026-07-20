@@ -1,0 +1,186 @@
+[baseline]
+strength = 20
+dexterity = 20
+max_mana = 20
+max_hp = 60
+
+# discovery_probability is the chance that a generic playthrough finds and uses
+# one physical copy. Quantiles are calculated exactly from these probabilities.
+
+[[items]]
+instance = "ItFoStrS"
+category = "herb_s"
+discovery_probability = 0.70
+[items.boosts]
+strength = 1
+
+[[items]]
+instance = "ItFoStrM"
+category = "herb_m"
+discovery_probability = 0.40
+[items.boosts]
+strength = 2
+
+[[items]]
+instance = "ItFoDexS"
+category = "herb_s"
+discovery_probability = 0.70
+[items.boosts]
+dexterity = 1
+
+[[items]]
+instance = "ItFoDexM"
+category = "herb_m"
+discovery_probability = 0.40
+[items.boosts]
+dexterity = 2
+
+[[items]]
+instance = "ItFoManaS"
+category = "herb_s"
+discovery_probability = 0.70
+[items.boosts]
+max_mana = 2
+
+[[items]]
+instance = "ItFoManaM"
+category = "herb_m"
+discovery_probability = 0.40
+[items.boosts]
+max_mana = 3
+
+[[items]]
+instance = "Signet_Ring"
+category = "equipment"
+discovery_probability = 0.50
+[items.boosts]
+strength = 3
+
+[[items]]
+instance = "ItFo_Potion_Master_01"
+category = "permanent_potion"
+discovery_probability = 0.35
+[items.boosts]
+strength = 4
+dexterity = 4
+
+[[items]]
+instance = "ItFo_Potion_Master_02"
+category = "permanent_potion"
+discovery_probability = 0.35
+[items.boosts]
+strength = 6
+dexterity = 6
+
+[[items]]
+instance = "ItFo_Potion_Health_Perma_01"
+category = "permanent_potion"
+discovery_probability = 0.35
+[items.boosts]
+max_hp = 5
+
+[[items]]
+instance = "ItFo_Potion_Health_Perma_02"
+category = "permanent_potion"
+discovery_probability = 0.35
+[items.boosts]
+max_hp = 10
+
+[[items]]
+instance = "ItFo_Potion_Health_Perma_03"
+category = "permanent_potion"
+discovery_probability = 0.35
+[items.boosts]
+max_hp = 15
+
+[[items]]
+instance = "ItFo_Potion_Mana_Perma_01"
+category = "permanent_potion"
+discovery_probability = 0.35
+[items.boosts]
+max_mana = 5
+
+[[items]]
+instance = "ItFo_Potion_Mana_Perma_02"
+category = "permanent_potion"
+discovery_probability = 0.35
+[items.boosts]
+max_mana = 10
+
+[[items]]
+instance = "ItFo_Potion_Mana_Perma_03"
+category = "permanent_potion"
+discovery_probability = 0.35
+[items.boosts]
+max_mana = 15
+
+# Sector order is the story order used for cumulative reports. Anchors come
+# from Baron/Rigger routines plus stable geographical waypoints.
+
+[[sectors]]
+name = "road"
+chapter = 1
+order = 10
+anchors = [
+    "ARRIVAL_BARON",
+    "BRIDGE_OBSERVE_BARON",
+    "BRIDGE_REPAIRED_BARON",
+    "ROAD_ROCKSLIDE_BARON",
+]
+
+[[sectors]]
+name = "cape"
+chapter = 1
+order = 20
+anchors = [
+    "SEEK_PLANKS_CAPE",
+    "SEEK_PLANKS_CAPE_GROTTO",
+]
+
+[[sectors]]
+name = "forest"
+chapter = 1
+order = 30
+anchors = [
+    "SEEK_PLANKS_FOREST",
+    "SEEK_PLANKS_OBSERVE_BARN",
+    "SEEK_PLANKS_BARN",
+]
+
+[[sectors]]
+name = "detour"
+chapter = 1
+order = 40
+anchors = [
+    "SLOPE_APPROACH_RIGGER",
+    "SLOPE_RIGGER_BELOW",
+    "DETOUR_SHIP_OBSERVE_RIGGER",
+]
+
+[[sectors]]
+name = "camp"
+chapter = 2
+order = 50
+anchors = [
+    "CAMP_REACHED_BARON",
+    "CAMP_REACHED_RIGGER",
+    "REEF_LEVEL0_RIGGER",
+    "REEF_LEVEL1_RIGGER",
+]
+
+[[sectors]]
+name = "hermit"
+chapter = 2
+order = 60
+anchors = ["HERMIT_BENCH"]
+
+[[sectors]]
+name = "fort"
+chapter = 2
+order = 70
+anchors = [
+    "FORT",
+    "FORT_HARPIE_01",
+    "FORT_HARPIE_02",
+    "FORT_HARPIE_03",
+]

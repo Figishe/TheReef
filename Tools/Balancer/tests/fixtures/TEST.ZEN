@@ -1,0 +1,25 @@
+ZenGin Archive
+[VobTree % 0 0]
+    [% oCItem:zCVob 0 100]
+        trafoOSToWSPos=vec3:1 0 0
+        itemInstance=string:ItFoStrS
+        [visual % 0 0]
+        []
+    []
+    [% oCMobContainer:oCMobInter:oCMOB:zCVob 0 101]
+        trafoOSToWSPos=vec3:99 0 0
+        contains=string:Signet_Ring,ItFoManaS:3
+    []
+[]
+[WayNet % 0 0]
+    [% zCWayNet 0 200]
+        [waypoint0 zCWaypoint 0 201]
+            wpName=string:ROAD_ANCHOR
+            position=vec3:0 0 0
+        []
+        [waypoint1 zCWaypoint 0 202]
+            wpName=string:CAMP_ANCHOR
+            position=vec3:100 0 0
+        []
+    []
+[]
