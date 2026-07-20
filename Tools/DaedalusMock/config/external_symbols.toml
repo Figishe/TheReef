@@ -95,6 +95,10 @@ name = "Fortunos_Keule"
 type = "C_ITEM"
 
 [[data]]
+name = "ItMw_1H_Nailmace_01"
+type = "C_ITEM"
+
+[[data]]
 name = "GRD_ARMOR_M"
 type = "C_ITEM"
 
@@ -159,7 +163,15 @@ name = "Lurker"
 type = "C_NPC"
 
 [[data]]
+name = "Meatbug"
+type = "C_NPC"
+
+[[data]]
 name = "Minecrawler"
+type = "C_NPC"
+
+[[data]]
+name = "Scavenger"
 type = "C_NPC"
 
 [[data]]
@@ -172,6 +184,10 @@ type = "C_NPC"
 
 [[data]]
 name = "Wolf"
+type = "C_NPC"
+
+[[data]]
+name = "YScavenger"
 type = "C_NPC"
 
 [[functions]]

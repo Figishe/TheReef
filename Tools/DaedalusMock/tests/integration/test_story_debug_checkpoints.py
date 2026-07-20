@@ -135,7 +135,7 @@ def test_finish_headache_completes_only_headache(
     assert game.knows_info("DIA_Baron_HerbsDelivered")
 
 
-def test_enter_crossbow_recreates_stolen_crossbow_checkpoint(
+def test_enter_crossbow_skips_stolen_crossbow_dialogue(
     reefcoast_game: TheReefGame,
 ) -> None:
     game = reefcoast_game
@@ -147,7 +147,7 @@ def test_enter_crossbow_recreates_stolen_crossbow_checkpoint(
     assert game.script.int("HarpiesAttackedCamp") == 1
     assert game.script.int("HeroDefeatedHarpiesInFortEarlier") == 0
     assert game.script.int("MIS_Crossbow_status") == game.script.int("MIS_ACTIVE")
-    assert game.knows_info("DIA_Baron_CrossbowStolen")
+    assert not game.knows_info("DIA_Baron_CrossbowStolen")
     assert game.world.item_count("hero", "ItRw_Crossbow_Baron") == 0
     assert game.world.item_count("NPC_Baron", "ItRw_Crossbow_Baron") == 0
 
@@ -330,9 +330,10 @@ def test_hunt_checkpoint_stops_before_hunt_dialogue(
     _call(game, "StoryDebug_Goto_Hunt")
 
     assert game.script.int("MIS_DestroyedBridge_status") == game.script.int(
-        "MIS_COMPLETED"
+        "MIS_ACTIVE"
     )
-    assert game.knows_info("DIA_Rigger_PlanksDelivered")
+    assert game.knows_info("DIA_Rigger_PlanksFoundInBarn")
+    assert not game.knows_info("DIA_Rigger_PlanksDelivered")
     assert not game.knows_info("DIA_Baron_GoHunt")
 
 
@@ -399,9 +400,9 @@ def test_crossbow_checkpoint_keeps_parallel_missions_explicit(
     assert game.script.int("AscentLevel") == 1
     assert game.knows_info("DIA_Hermit_HerbsAsk")
     assert game.world.item_count("hero", "ItPl_HeadacheHerb") == 1
-    assert game.knows_info("DIA_Baron_CrossbowStolen")
+    assert not game.knows_info("DIA_Baron_CrossbowStolen")
     assert game.world.item_count("NPC_Baron", "ItRw_Crossbow_Baron") == 0
-    assert game.npc("NPC_Rigger").waypoint == "REEF_LEVEL1_RIGGER"
+    assert game.npc("NPC_Rigger").waypoint == "CAMP_REACHED_RIGGER"
 
 
 def test_foliant_checkpoint_stops_before_foliant_dialogue(
@@ -509,6 +510,26 @@ def test_manual_goto_story_remembers_stage_in_process() -> None:
     assert "RememberTheReefDebugStage(checkpoint);" in debug_source
 
 
+def test_post_bridge_equipment_is_deferred_by_one_frame() -> None:
+    debug_path = Path(
+        "Gothic/_work/data/Scripts/Content/TheReef/StoryDebug.d"
+    )
+    prepare_body = _function_body(
+        debug_path,
+        "StoryDebug_PrepareChapterTwoHero",
+    )
+    equip_body = _function_body(
+        debug_path,
+        "StoryDebug_EquipChapterTwoHero",
+    )
+
+    assert "FF_ApplyExt(StoryDebug_EquipChapterTwoHero, 0, 1);" in prepare_body
+    assert "EquipItem(hero, ItMw_1H_Nailmace_01);" in equip_body
+    assert "EquipItem(hero, RF_ARMOR_BARN);" in equip_body
+    assert "EquipItem(" not in prepare_body
+    assert "FF_ApplyOnce(StoryDebug_EquipChapterTwoHero);" not in prepare_body
+
+
 def test_coast_startup_applies_configured_story_checkpoint_once() -> None:
     startup = Path(
         "Gothic/_work/data/Scripts/Content/Story/Startup.d"
@@ -521,7 +542,8 @@ def test_coast_startup_applies_configured_story_checkpoint_once() -> None:
         "Gothic/_work/data/Scripts/Content/TheReef/StoryDebug.d"
     ).read_text(encoding="cp1251")
 
-    assert "FF_ApplyOnce(StoryDebug_ApplyConfiguredCheckpoint);" in startup
+    assert "FF_ApplyExt(StoryDebug_ApplyConfiguredCheckpoint, 0, 1);" in startup
+    assert "FF_ApplyOnce(StoryDebug_ApplyConfiguredCheckpoint);" not in startup
     assert "var int DbgStoryCheckpointApplied;" in globals_source
     assert "if (DbgStoryCheckpointApplied)" in debug_source
 
