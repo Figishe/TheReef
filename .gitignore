@@ -25,3 +25,4 @@ Gothic.src
 *.ASC
 *.csv
 .worktrees/
+Gothic/_work/data/Scripts/Systen/*
