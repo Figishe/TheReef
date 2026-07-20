@@ -11,7 +11,7 @@ TOOL_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOL_ROOT))
 
 from balancer.analysis import build_item_frame, build_progression_frame
-from balancer.cli import main
+from balancer.cli import _markdown_table, main
 from balancer.config import BalanceConfig
 from balancer.config import load_config
 from balancer.models import ItemDefinition, SectorDefinition
@@ -192,6 +192,25 @@ class ReefCoastRegressionTests(unittest.TestCase):
             self.assertIn("| chapter | sector | available_items |", markdown)
         finally:
             report_path.unlink(missing_ok=True)
+
+    def test_markdown_truncates_coordinates_and_distances_only(self) -> None:
+        frame = pd.DataFrame(
+            [
+                {
+                    "x": 19133.2129,
+                    "y": -288.831116,
+                    "z": 9458.59082,
+                    "distance_to_wp_m": 3.7082,
+                    "distance_to_anchor_m": 11.461,
+                    "discovery_probability": 0.4,
+                }
+            ]
+        )
+
+        markdown = _markdown_table(frame)
+
+        self.assertIn("| 19133 | -288 | 9458 | 3 | 11 | 0.4 |", markdown)
+        self.assertNotIn("19133.2129", markdown)
 
 
 if __name__ == "__main__":

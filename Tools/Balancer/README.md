@@ -45,7 +45,9 @@ python Tools/Balancer/balance.py all --markdown tmp/balance-report.md
 
 `--markdown` (короткая форма `--md`) записывает выбранный отчёт в UTF-8
 Markdown вместо вывода таблиц в консоль. Для режима `all` обе таблицы попадают
-в один файл. Родительская директория создаётся автоматически.
+в один файл. Родительская директория создаётся автоматически. У координат и
+дистанций в Markdown отбрасывается дробная часть для читаемости; CSV сохраняет
+полную точность.
 
 Extend `config/reefcoast.toml` to register more permanent items or to add and
 reorder sectors and anchor waypoints. Item instance and waypoint matching is

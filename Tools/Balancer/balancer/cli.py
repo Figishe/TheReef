@@ -16,6 +16,13 @@ DEFAULT_CONFIG = TOOL_ROOT / "config" / "reefcoast.toml"
 DEFAULT_WORLD = (
     REPO_ROOT / "Gothic" / "_work" / "data" / "Worlds" / "TheReef" / "REEFCOAST_UC.ZEN"
 )
+WHOLE_NUMBER_MARKDOWN_COLUMNS = {
+    "x",
+    "y",
+    "z",
+    "distance_to_wp_m",
+    "distance_to_anchor_m",
+}
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -67,9 +74,11 @@ def _progression_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
     return compact
 
 
-def _markdown_cell(value: object) -> str:
+def _markdown_cell(column: str, value: object) -> str:
     if pd.isna(value):
         return ""
+    if column in WHOLE_NUMBER_MARKDOWN_COLUMNS:
+        return str(int(float(value)))
     return str(value).replace("|", "\\|").replace("\n", "<br>")
 
 
@@ -78,7 +87,11 @@ def _markdown_table(frame: pd.DataFrame) -> str:
     header = "| " + " | ".join(columns) + " |"
     separator = "| " + " | ".join("---" for _ in columns) + " |"
     rows = [
-        "| " + " | ".join(_markdown_cell(value) for value in row) + " |"
+        "| "
+        + " | ".join(
+            _markdown_cell(column, value) for column, value in zip(columns, row)
+        )
+        + " |"
         for row in frame.itertuples(index=False, name=None)
     ]
     return "\n".join((header, separator, *rows))
