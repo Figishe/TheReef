@@ -35,6 +35,12 @@ def _parser() -> argparse.ArgumentParser:
         type=Path,
         help="Also write the selected report to CSV (use separate calls for all).",
     )
+    parser.add_argument(
+        "--markdown",
+        "--md",
+        type=Path,
+        help="Write the selected report to Markdown instead of the console.",
+    )
     return parser
 
 
@@ -61,6 +67,37 @@ def _progression_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
     return compact
 
 
+def _markdown_cell(value: object) -> str:
+    if pd.isna(value):
+        return ""
+    return str(value).replace("|", "\\|").replace("\n", "<br>")
+
+
+def _markdown_table(frame: pd.DataFrame) -> str:
+    columns = [str(column) for column in frame.columns]
+    header = "| " + " | ".join(columns) + " |"
+    separator = "| " + " | ".join("---" for _ in columns) + " |"
+    rows = [
+        "| " + " | ".join(_markdown_cell(value) for value in row) + " |"
+        for row in frame.itertuples(index=False, name=None)
+    ]
+    return "\n".join((header, separator, *rows))
+
+
+def _markdown_report(
+    report: str, items: pd.DataFrame, progression: pd.DataFrame
+) -> str:
+    sections: list[str] = ["# TheReef balance report"]
+    if report in ("items", "all"):
+        body = "_No matching items._" if items.empty else _markdown_table(items)
+        sections.append(f"## Permanent stat items\n\n{body}")
+    if report in ("progression", "all"):
+        compact = _progression_console_frame(progression)
+        body = "_No progression sectors._" if compact.empty else _markdown_table(compact)
+        sections.append(f"## Cumulative progression\n\n{body}")
+    return "\n\n".join(sections) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     config = load_config(args.config)
@@ -68,12 +105,18 @@ def main(argv: list[str] | None = None) -> int:
     items = build_item_frame(world, config)
     progression = build_progression_frame(items, config)
 
-    if args.report in ("items", "all"):
-        _print_frame("Permanent stat items", items)
-    if args.report in ("progression", "all"):
-        if args.report == "all":
-            print()
-        _print_frame("Cumulative progression", _progression_console_frame(progression))
+    if args.markdown:
+        args.markdown.parent.mkdir(parents=True, exist_ok=True)
+        args.markdown.write_text(
+            _markdown_report(args.report, items, progression), encoding="utf-8"
+        )
+    else:
+        if args.report in ("items", "all"):
+            _print_frame("Permanent stat items", items)
+        if args.report in ("progression", "all"):
+            if args.report == "all":
+                print()
+            _print_frame("Cumulative progression", _progression_console_frame(progression))
     if args.csv:
         if args.report == "all":
             raise SystemExit("--csv requires either the items or progression report")

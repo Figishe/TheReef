@@ -39,7 +39,13 @@ Optional arguments:
 ```powershell
 python Tools/Balancer/balance.py items --world path/to/WORLD.ZEN --config path/to/config.toml
 python Tools/Balancer/balance.py items --csv tmp/balance-items.csv
+python Tools/Balancer/balance.py progression --md tmp/balance-progression.md
+python Tools/Balancer/balance.py all --markdown tmp/balance-report.md
 ```
+
+`--markdown` (короткая форма `--md`) записывает выбранный отчёт в UTF-8
+Markdown вместо вывода таблиц в консоль. Для режима `all` обе таблицы попадают
+в один файл. Родительская директория создаётся автоматически.
 
 Extend `config/reefcoast.toml` to register more permanent items or to add and
 reorder sectors and anchor waypoints. Item instance and waypoint matching is

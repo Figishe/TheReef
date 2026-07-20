@@ -11,6 +11,7 @@ TOOL_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOL_ROOT))
 
 from balancer.analysis import build_item_frame, build_progression_frame
+from balancer.cli import main
 from balancer.config import BalanceConfig
 from balancer.config import load_config
 from balancer.models import ItemDefinition, SectorDefinition
@@ -139,7 +140,7 @@ class ReefCoastRegressionTests(unittest.TestCase):
         )
         self.assertEqual(
             [sector.name for sector in reef_config.sectors],
-            ["road", "cape", "forest", "detour", "camp", "fort", "hermit"],
+            ["road", "cape", "forest", "detour", "camp", "hermit", "fort"],
         )
 
     def test_herb_registry_has_no_large_boosts(self) -> None:
@@ -152,6 +153,45 @@ class ReefCoastRegressionTests(unittest.TestCase):
         self.assertLessEqual(max(item.boosts["strength"] for item in herbs), 2)
         self.assertLessEqual(max(item.boosts["dexterity"] for item in herbs), 2)
         self.assertLessEqual(max(item.boosts["max_mana"] for item in herbs), 3)
+
+    def test_markdown_mode_writes_report_instead_of_console(self) -> None:
+        from contextlib import redirect_stdout
+        from io import StringIO
+
+        repo_root = TOOL_ROOT.parents[1]
+        report_path = TOOL_ROOT / "tests" / "tmp-markdown-progression.md"
+        try:
+            stdout = StringIO()
+            with redirect_stdout(stdout):
+                result = main(
+                    [
+                        "progression",
+                        "--world",
+                        str(
+                            repo_root
+                            / "Gothic"
+                            / "_work"
+                            / "data"
+                            / "Worlds"
+                            / "TheReef"
+                            / "REEFCOAST_UC.ZEN"
+                        ),
+                        "--config",
+                        str(TOOL_ROOT / "config" / "reefcoast.toml"),
+                        "--md",
+                        str(report_path),
+                    ]
+                )
+
+            self.assertEqual(result, 0)
+            self.assertEqual(stdout.getvalue(), "")
+            markdown = report_path.read_text(encoding="utf-8")
+            self.assertIn("# TheReef balance report", markdown)
+            self.assertIn("## Cumulative progression", markdown)
+            self.assertNotIn("## Permanent stat items", markdown)
+            self.assertIn("| chapter | sector | available_items |", markdown)
+        finally:
+            report_path.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":
