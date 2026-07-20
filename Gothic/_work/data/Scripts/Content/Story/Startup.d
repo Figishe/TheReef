@@ -99,6 +99,8 @@ func void SPAWN_CHAPTER1()
 	Wld_InsertNpc(GreenGobboClub, "BARN_03");
 	Wld_InsertNpc(GreenGobboClub, "BARN_01");
 
+	Wld_InsertNpc(Lurker, "CAPE_BAY_002");
+
 	Wld_InsertNpc(GreenGobboSword, "CAPE_PATH_27");
 	Wld_InsertNpc(GreenGobboClub, "CAPE_PATH_27");
 	Wld_InsertNpc(GreenGobboClub, "CAPE_PATH_27");
@@ -118,6 +120,12 @@ func void SPAWN_CHAPTER1()
 	Wld_InsertNpc(Wolf, "FOREST_22");
 	Wld_InsertNpc(Wolf, "FOREST_26");
 	Wld_InsertNpc(Wolf, "FOREST_22");
+
+	Wld_InsertNpc(Bloodfly, "FOREST_033");
+	Wld_InsertNpc(Bloodfly, "FOREST_033");
+
+	Wld_InsertNpc(Bloodfly, "FOREST_042");
+	Wld_InsertNpc(Bloodfly, "FOREST_042");
 
 	Wld_InsertNpc(Bloodfly, "PATH_FOREST_14");
 	Wld_InsertNpc(Bloodfly, "PATH_FOREST_14");
@@ -162,6 +170,10 @@ func void SPAWN_CHAPTER1()
 	Wld_InsertNpc(GreenGobboClub, "ROAD_PATH_BACK_09");
 	Wld_InsertNpc(GreenGobboClub, "ROAD_PATH_BACK_09");
 
+	Wld_InsertNpc(GreenGobboSword, "ROCK_ABOVE_ARRIVAL_015");
+	Wld_InsertNpc(GreenGobboSword, "ROCK_ABOVE_ARRIVAL_016");
+	Wld_InsertNpc(GreenGobboSword, "ROCK_ABOVE_ARRIVAL_016");
+
 	Wld_InsertNpc(Wolf, "ROAD_PATH_BACK_GROVE_12");
 };
 
@@ -182,6 +194,32 @@ func void SPAWN_CHAPTER_1_5()
 	Wld_InsertNpc(GreenGobboClub, "DETOUR_CLIFF_04");
 	Wld_InsertNpc(GreenGobboSword, "DETOUR_CLIFF_04");
 	Wld_InsertNpc(GreenGobboSword, "DETOUR_CLIFF_04");
+
+	Wld_InsertNpc(GreenGobboClub, "BARN_MEADOW_005");
+	Wld_InsertNpc(GreenGobboClub, "BARN_MEADOW_005");
+	Wld_InsertNpc(GreenGobboClub, "BARN_MEADOW_005");
+
+	Wld_InsertNpc(Snapper, "BARN_MEADOW_022");
+	Wld_InsertNpc(Snapper, "BARN_MEADOW_022");
+
+
+	Wld_InsertNpc(Bloodfly, "ROCK_ABOVE_ARRIVAL_020");
+	Wld_InsertNpc(Bloodfly, "ROCK_ABOVE_ARRIVAL_020");
+
+	Wld_InsertNpc(GreenGobboClub, "ROCK_ABOVE_ARRIVAL_032");
+	Wld_InsertNpc(GreenGobboClub, "ROCK_ABOVE_ARRIVAL_032");
+	Wld_InsertNpc(GreenGobboClub, "ROCK_ABOVE_ARRIVAL_032");
+	Wld_InsertNpc(GreenGobboSword, "ROCK_ABOVE_ARRIVAL_032");
+	Wld_InsertNpc(GreenGobboSword, "ROCK_ABOVE_ARRIVAL_032");
+
+
+	Wld_InsertNpc(YoungTroll, "ROCK_ABOVE_ARRIVAL_049");
+	Wld_InsertNpc(GreenGobboClub, "ROCK_ABOVE_ARRIVAL_049");
+	Wld_InsertNpc(GreenGobboClub, "ROCK_ABOVE_ARRIVAL_049");
+	Wld_InsertNpc(GreenGobboClub, "ROCK_ABOVE_ARRIVAL_049");
+	Wld_InsertNpc(GreenGobboClub, "ROCK_ABOVE_ARRIVAL_049");
+	Wld_InsertNpc(GreenGobboClub, "ROCK_ABOVE_ARRIVAL_049");
+	Wld_InsertNpc(GreenGobboClub, "ROCK_ABOVE_ARRIVAL_049");
 };
 
 func void SPAWN_CHAPTER2()
