@@ -118,14 +118,23 @@ max_mana = 15
 # from Baron/Rigger routines plus stable geographical waypoints.
 
 [[sectors]]
-name = "road"
+name = "arrival"
 chapter = 1
 order = 10
 anchors = [
-    "ARRIVAL_BARON",
+    "ARRIVAL_PATH_01",
+    "ARRIVAL_PATH_08",
+    "ARRIVAL_PATH_04",
     "BRIDGE_OBSERVE_BARON",
-    "BRIDGE_REPAIRED_BARON",
-    "ROAD_ROCKSLIDE_BARON",
+]
+
+[[sectors]]
+name = "barn"
+chapter = 1
+order = 15
+anchors = [
+    "SEEK_PLANKS_OBSERVE_BARN",
+    "SEEK_PLANKS_BARN",
 ]
 
 [[sectors]]
@@ -138,13 +147,23 @@ anchors = [
 ]
 
 [[sectors]]
-name = "forest"
+name = "rock_above_arrival"
 chapter = 1
 order = 30
 anchors = [
+    "ROCK_ABOVE_ARRIVAL_023",
+    "ROCK_ABOVE_ARRIVAL_035",
+    "ROCK_ABOVE_ARRIVAL_049",
+]
+
+[[sectors]]
+name = "forest"
+chapter = 1
+order = 35
+anchors = [
     "SEEK_PLANKS_FOREST",
-    "SEEK_PLANKS_OBSERVE_BARN",
-    "SEEK_PLANKS_BARN",
+    "FOREST_POND_01",
+    "FOREST_033",
 ]
 
 [[sectors]]
@@ -152,6 +171,7 @@ name = "detour"
 chapter = 1
 order = 40
 anchors = [
+    "ROAD_ROCKSLIDE_BARON",
     "SLOPE_APPROACH_RIGGER",
     "SLOPE_RIGGER_BELOW",
     "DETOUR_SHIP_OBSERVE_RIGGER",
