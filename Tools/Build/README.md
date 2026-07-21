@@ -8,6 +8,30 @@ Before this step, compile scripts, OutputUnits, worlds, textures, meshes, and
 animations with the normal Gothic/Spacer toolchain. This wrapper only packages
 already-built game files.
 
+Before packaging, verify that the compiled script DAT included by
+`out/workshop/vm/TheReef_ru.vm` is strictly newer than every source `.d` file.
+For the current package, the relevant output is
+`Gothic/_work/data/Scripts/_compiled/REEF.DAT`. If any `.d` file has an equal or
+newer modification time, recompile the scripts before deploying; otherwise the
+archive may silently contain stale script code.
+
+Example preflight against the Steam `_work/data` tree:
+
+```powershell
+$scripts = "C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\data\Scripts"
+$dat = Get-Item "$scripts\_compiled\REEF.DAT"
+$newestSource = Get-ChildItem $scripts -Recurse -File -Filter *.d |
+  Where-Object FullName -NotLike "*\_compiled\*" |
+  Sort-Object LastWriteTime -Descending |
+  Select-Object -First 1
+
+$dat.LastWriteTime -gt $newestSource.LastWriteTime
+$dat, $newestSource | Select-Object FullName, LastWriteTime
+```
+
+The first command must print `True`. The second prints both timestamps for the
+build log or a manual sanity check.
+
 Dry-run:
 
 ```powershell
