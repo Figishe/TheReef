@@ -17,8 +17,8 @@ INSTANCE PC_Hero(NPC_DEFAULT)
 	//------------------------------
 	
 	//--------- abilities --------
-	attribute[ATR_STRENGTH] 	=	20;     
-	attribute[ATR_DEXTERITY] 	=	20;     
+	attribute[ATR_STRENGTH] 	=	10;     
+	attribute[ATR_DEXTERITY] 	=	10;     
 	attribute[ATR_MANA_MAX] 	=	20;
 	attribute[ATR_MANA] 		=	20;
 	attribute[ATR_HITPOINTS_MAX]=	60;    
@@ -31,6 +31,7 @@ INSTANCE PC_Hero(NPC_DEFAULT)
 	Mdl_SetVisualBody (self,"hum_body_Naked0",	4,			1,			"Hum_Head_Pony",	9, 			0,			-1);
 	
 	Npc_SetTalentValue(self, NPC_TALENT_PICKLOCK, -1);
+	Npc_SetTalentValue(self, NPC_TALENT_1H, 10);
 	CreateInvItem (self, ItKeLockpick);
 };
 
