@@ -159,6 +159,10 @@ name = "GreenGobboSword"
 type = "C_NPC"
 
 [[data]]
+name = "YoungTroll"
+type = "C_NPC"
+
+[[data]]
 name = "Lurker"
 type = "C_NPC"
 
