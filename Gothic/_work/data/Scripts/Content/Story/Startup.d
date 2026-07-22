@@ -186,6 +186,31 @@ func void SPAWN_CHAPTER1()
 	Wld_InsertNpc(GreenGobboSword, "ROCK_ABOVE_ARRIVAL_016");
 	Wld_InsertNpc(GreenGobboSword, "ROCK_ABOVE_ARRIVAL_016");
 
+	Wld_InsertNpc(Minecrawler, "CAVE_ARRIVA_007");
+	Wld_InsertNpc(Minecrawler, "CAVE_ARRIVA_005");
+	Wld_InsertNpc(Minecrawler, "CAVE_ARRIVA_023");
+
+	Wld_InsertNpc(GreenGobboSword, "CAVE_ARRIVA_022");
+	Wld_InsertNpc(GreenGobboSword, "CAVE_ARRIVA_022");
+	Wld_InsertNpc(GreenGobboSword, "CAVE_ARRIVA_022");
+
+	Wld_InsertNpc(GreenGobboSword, "CAVE_ARRIVA_013");
+	Wld_InsertNpc(GreenGobboClub, "CAVE_ARRIVA_013");
+	Wld_InsertNpc(GreenGobboClub, "CAVE_ARRIVA_013");
+	Wld_InsertNpc(GreenGobboClub, "CAVE_ARRIVA_013");
+	Wld_InsertNpc(GreenGobboClub, "CAVE_ARRIVA_013");
+
+	Wld_InsertNpc(GreenGobboClub, "CAVE_ARRIVA_026");
+	Wld_InsertNpc(GreenGobboClub, "CAVE_ARRIVA_026");
+	Wld_InsertNpc(GreenGobboSword, "CAVE_ARRIVA_026");
+
+	Wld_InsertNpc(GreenGobboSword, "CAVE_ARRIVA_001");
+	Wld_InsertNpc(GreenGobboSword, "CAVE_ARRIVA_001");
+	Wld_InsertNpc(GreenGobboSword, "CAVE_ARRIVA_001");
+	Wld_InsertNpc(GreenGobboSword, "CAVE_ARRIVA_002");
+	Wld_InsertNpc(GreenGobboSword, "CAVE_ARRIVA_002");
+	Wld_InsertNpc(GreenGobboSword, "CAVE_ARRIVA_002");
+
 	Wld_InsertNpc(Wolf, "ROAD_PATH_BACK_GROVE_12");
 };
 
