@@ -6,6 +6,9 @@ var int BridgeSeen;
 var int BridgeRepaired;
 var int RopeBridgeObserved;
 var int RopeBridgeEarthquakeTriggered;
+var int PlanksDeliveryReminderAt;
+
+const int PLANKS_DELIVERY_REMINDER_DELAY = 180000;
 
 func void TRIGGER_DESTROYED_BRIDGE_APPROACH()
 {
@@ -221,7 +224,14 @@ func int DIA_Rigger_DestroyedBridgeStatus_Condition()
 func void DIA_Rigger_DestroyedBridgeStatus_Info()
 {
 	AI_Output(hero, self, "DIA_HERO_ASK_RIGGER_STATUS_00_15"); //Ну что?
-	if (PlanksDelivered)
+	if ((PlanksFoundInBarn || PlanksFoundInGrotto) && !PlanksDelivered)
+	{
+		AI_Output(self, hero, "DIA_RIGGER_PLANKS_DELIVER_REMINDER_00_05"); //Ну что? Готов тащить доски?
+		Info_ClearChoices(DIA_Rigger_DestroyedBridgeStatus);
+		Info_AddChoice(DIA_Rigger_DestroyedBridgeStatus, "(СЦЕНА) Готов, потащили.", DIA_Rigger_PlanksDeliveryReady);
+		Info_AddChoice(DIA_Rigger_DestroyedBridgeStatus, "Хочу еще немного осмотреться тут.", DIA_Rigger_PlanksDeliveryPause);
+	}
+	else if (PlanksDelivered)
 	{
 		AI_Output(self, hero, "DIA_RIGGER_PLANKS_DELIVERED_01_05"); //Мне надо перелезть на другую сторону по скале и закрепить там веревки. Это займет время.
 	}
@@ -370,7 +380,7 @@ instance DIA_Rigger_PlanksFoundInGrotto(C_INFO)
 	nr			= 1;
 	condition	= DIA_Rigger_PlanksFoundInGrotto_Condition;
 	information	= DIA_Rigger_PlanksFoundInGrotto_Info;
-	permanent	= 1;
+	permanent	= 0;
 	important 	= 1;
 };
 
@@ -392,18 +402,10 @@ func void DIA_Rigger_PlanksFoundInGrotto_Info()
 
 	AI_Output(hero, self, "DIA_RIGGER_PLANKS_IN_GROTTO_01_15"); //Там и правда скрывался пират. Остались ящики, бочки.
 	AI_Output(self, hero, "DIA_RIGGER_PLANKS_IN_GROTTO_02_05"); //Пойдет на доски. Готов тащить?
-	Info_AddChoice		(DIA_Rigger_PlanksFoundInGrotto,"(СЦЕНА) Готов! Потащили.", DIA_Rigger_PlanksFoundInGrotto_GoDeliver);
+	Info_ClearChoices(DIA_Rigger_PlanksFoundInGrotto);
+	Info_AddChoice(DIA_Rigger_PlanksFoundInGrotto, "(СЦЕНА) Готов, потащили.", DIA_Rigger_PlanksDeliveryReady);
+	Info_AddChoice(DIA_Rigger_PlanksFoundInGrotto, "Хочу еще немного осмотреться тут.", DIA_Rigger_PlanksDeliveryPause);
 };
-
-func void DIA_Rigger_PlanksFoundInGrotto_GoDeliver()
-{
-	Info_ClearChoices	(DIA_Rigger_PlanksFoundInGrotto);
-	AI_Output(hero, self, "DIA_RIGGER_PLANKS_IN_GROTTO_03_15"); //Готов! Потащили.
-	AI_WaitTillEnd(self, hero);
-	AI_Wait(self, 0.3);
-	AI_StartState(self, ZS_DeliverPlanks, 1, "");
-};
-
 
 instance DIA_Rigger_GoSeekPlanksInBarn(C_INFO)
 {
@@ -447,7 +449,7 @@ instance DIA_Rigger_PlanksFoundInBarn(C_INFO)
 	nr			= 2;
 	condition	= DIA_Rigger_PlanksFoundInBarn_Condition;
 	information	= DIA_Rigger_PlanksFoundInBarn_Info;
-	permanent	= 1;
+	permanent	= 0;
 	important 	= 1;
 };
 
@@ -461,16 +463,9 @@ func void DIA_Rigger_PlanksFoundInBarn_Info()
 	AI_Output(self, hero, "DIA_RIGGER_PLANKS_IN_BARN_00_05"); //Ну что там?
 	AI_Output(hero, self, "DIA_RIGGER_PLANKS_IN_BARN_01_15"); //То что нужно. Старые ящики, бочки.
 	AI_Output(self, hero, "DIA_RIGGER_PLANKS_IN_BARN_02_05"); //Пойдет на доски. Готов тащить?
-	Info_AddChoice		(DIA_Rigger_PlanksFoundInBarn,"(СЦЕНА) Готов! Потащили.", DIA_Rigger_PlanksFoundInBarn_GoDeliver);
-};
-
-func void DIA_Rigger_PlanksFoundInBarn_GoDeliver()
-{
-	Info_ClearChoices	(DIA_Rigger_PlanksFoundInBarn);
-	AI_Output(hero, self, "DIA_RIGGER_PLANKS_IN_GROTTO_03_15"); //Готов! Потащили.
-	AI_WaitTillEnd(self, hero);
-	AI_Wait(self, 0.3);
-	AI_StartState(self, ZS_DeliverPlanks, 1, "");
+	Info_ClearChoices(DIA_Rigger_PlanksFoundInBarn);
+	Info_AddChoice(DIA_Rigger_PlanksFoundInBarn, "(СЦЕНА) Готов, потащили.", DIA_Rigger_PlanksDeliveryReady);
+	Info_AddChoice(DIA_Rigger_PlanksFoundInBarn, "Хочу еще немного осмотреться тут.", DIA_Rigger_PlanksDeliveryPause);
 };
 
 var int Rigger_SearchPlanksTooFarComment;
@@ -557,7 +552,7 @@ instance DIA_Rigger_PlanksAlreadyFound(C_INFO)
 	nr			= 1;
 	condition	= DIA_Rigger_PlanksAlreadyFound_Condition;
 	information	= DIA_Rigger_PlanksAlreadyFound_Info;
-	permanent	= 1;
+	permanent	= 0;
 	important 	= 1;
 };
 
@@ -588,6 +583,7 @@ func int DIA_Rigger_PlanksAlreadyFound_Condition()
 		return FALSE;
 	};
 
+
 	return TRUE;
 };
 
@@ -596,22 +592,59 @@ func void DIA_Rigger_PlanksAlreadyFound_Info()
 	AI_Output(other, self, "DIA_RIGGER_PLANKS_ALREADY_FOUND_00_15"); //Я нашел, где взять доски.
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_ALREADY_FOUND_01_05"); //Да? Я уж подумал, что ты сбежал!
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_ALREADY_FOUND_02_05"); //Ладно, покажи, где они. И потащим к мосту.
-
-	Info_AddChoice		(DIA_Rigger_PlanksAlreadyFound,"(СЦЕНА) Тут недалеко. Давай заберем их.", DIA_Rigger_PlanksAlreadyFound_GoDeliver);
+	Info_ClearChoices(DIA_Rigger_PlanksAlreadyFound);
+	Info_AddChoice(DIA_Rigger_PlanksAlreadyFound, "(СЦЕНА) Готов, потащили.", DIA_Rigger_PlanksDeliveryReady);
+	Info_AddChoice(DIA_Rigger_PlanksAlreadyFound, "Хочу еще немного осмотреться тут.", DIA_Rigger_PlanksDeliveryPause);
 };
 
-func void DIA_Rigger_PlanksAlreadyFound_GoDeliver()
+func void DIA_Rigger_PlanksDeliveryReady()
 {
-	Info_ClearChoices	(DIA_Rigger_PlanksAlreadyFound);
-	AI_Output(other, self, "DIA_RIGGER_PLANKS_ALREADY_FOUND_03_15"); //Тут недалеко. Давай заберем их.
-	AI_WaitTillEnd(self, other);
+	PlanksDeliveryReminderAt = 0;
+	AI_Output(hero, self, "DIA_HERO_PLANKS_DELIVER_READY_00_15"); //Готов, потащили.
+	AI_WaitTillEnd(self, hero);
 	AI_Wait(self, 0.3);
 	AI_StartState(self, ZS_DeliverPlanks, 1, "");
+};
+
+func void DIA_Rigger_PlanksDeliveryPause()
+{
+	AI_Output(hero, self, "DIA_RIGGER_PLANKS_DELIVER_PAUSE_00_15"); //Хочу еще немного осмотреться тут.
+	AI_Output(self, hero, "DIA_RIGGER_PLANKS_DELIVER_PAUSE_01_05"); //Как знаешь. Я подожду.
+	PlanksDeliveryReminderAt = TimerGT() + PLANKS_DELIVERY_REMINDER_DELAY;
+	AI_StopProcessInfos(self);
+};
+
+instance DIA_Rigger_PlanksDeliveryReminder(C_INFO)
+{
+	npc = NPC_Rigger;
+	nr = 3;
+	condition = DIA_Rigger_PlanksDeliveryReminder_Condition;
+	information = DIA_Rigger_PlanksDeliveryReminder_Info;
+	permanent = TRUE;
+	important = TRUE;
+};
+
+func int DIA_Rigger_PlanksDeliveryReminder_Condition()
+{
+	if (PlanksDeliveryReminderAt == 0) { return FALSE; };
+	if (PlanksDelivered) { return FALSE; };
+	if !(PlanksFoundInBarn || PlanksFoundInGrotto) { return FALSE; };
+	return (TimerGT() >= PlanksDeliveryReminderAt);
+};
+
+func void DIA_Rigger_PlanksDeliveryReminder_Info()
+{
+	AI_Output(self, hero, "DIA_RIGGER_PLANKS_DELIVER_REMINDER_00_05"); //Ну что? Готов тащить доски?
+	Info_ClearChoices(DIA_Rigger_PlanksDeliveryReminder);
+	Info_AddChoice(DIA_Rigger_PlanksDeliveryReminder, "(СЦЕНА) Готов, потащили.", DIA_Rigger_PlanksDeliveryReady);
+	Info_AddChoice(DIA_Rigger_PlanksDeliveryReminder, "Хочу еще немного осмотреться тут.", DIA_Rigger_PlanksDeliveryPause);
 };
 
 func void SetPlanksDelivered()
 {
 	SetWorldTimeFrozen(6,00);
+
+	PlanksDeliveryReminderAt = 0;
 
 	if PlanksFoundInBarn
 	{
@@ -660,6 +693,7 @@ func void DIA_Baron_PlanksFoundButNotDelivered_Info()
 
 func void DIA_Baron_PlanksFoundButNotDelivered_GoDeliver()
 {
+	PlanksDeliveryReminderAt = 0;
 	Info_ClearChoices	(DIA_Baron_PlanksFoundButNotDelivered);
 	AI_Output(hero, self, "DIA_BARON_PLANKS_FOUND_BUT_NOT_DELIVERED_03_15"); //Спокойно, все схвачено. Сейчас принесем.
 	AI_WaitTillEnd(self, hero);
@@ -792,6 +826,7 @@ func void MIS_Debug_Clear_DestroyedBridge()
     MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksFoundInBarn, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_SearchPlanksTooFar, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksAlreadyFound, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksDeliveryReminder, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_PlanksFoundButNotDelivered, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksDelivered, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_BridgeOvercome, FALSE);
@@ -805,6 +840,7 @@ func void MIS_Debug_Clear_DestroyedBridge()
 	RopeBridgeEarthquakeTriggered = FALSE;
     DestroyedBridge_IdeasProposed = 0;
     Rigger_SearchPlanksTooFarComment = FALSE;
+    PlanksDeliveryReminderAt = 0;
 };
 
 func void MIS_Debug_Apply_DestroyedBridgeReached()
