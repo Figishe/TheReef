@@ -151,6 +151,18 @@ func void SPAWN_CHAPTER1()
 	Wld_InsertNpc(Bloodfly, "FOREST_POND_02");
 	Wld_InsertNpc(Bloodfly, "FOREST_POND_02");
 	Wld_InsertNpc(Bloodfly, "FOREST_POND_02");
+
+	Wld_InsertNpc(Waran, "FOREST_POND_013");
+	Wld_InsertNpc(Waran, "FOREST_POND_012");
+
+	Wld_InsertNpc(Snapper, "FOREST_CANYON_005");
+	Wld_InsertNpc(Snapper, "FOREST_CANYON_006");
+	Wld_InsertNpc(Snapper, "FOREST_CANYON_007");
+	Wld_InsertNpc(Snapper, "FOREST_CANYON_008");
+	
+	Wld_InsertNpc(Bloodfly, "FOREST_CANYON_012");
+	Wld_InsertNpc(Bloodfly, "FOREST_CANYON_012");
+	Wld_InsertNpc(Bloodfly, "FOREST_CANYON_011");
 	
 	Wld_InsertNpc(Lurker, "FOREST_POND_07");
 
