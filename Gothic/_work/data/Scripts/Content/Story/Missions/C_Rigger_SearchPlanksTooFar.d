@@ -3,12 +3,18 @@ const int PLANKS_TOOFAR_FOREST = 1;
 const int PLANKS_TOOFAR_BAY = 2;
 const int PLANKS_TOOFAR_OTHER = 3;
 
+const int PLANKS_TOOFAR_TOLERANCE = 300;
+
 func int C_Rigger_SearchPlanksTooFar(var int tolerance)
 {
     // TODO: only if quest active
     if (Npc_GetDistToWP(hero, "SEEK_PLANKS_FOREST") < Dist_ReactGoSeekPlanksInForest + tolerance)
 	{
 		return PLANKS_TOOFAR_FOREST;
+	}
+	else if (Npc_GetDistToWP(hero, "CAVE_ARRIVA_014") < (Dist_ReactGoSeekPlanksInForest + tolerance))
+	{
+		return PLANKS_TOOFAR_OTHER;
 	}
 	else if (Npc_GetDistToWP (hero, "SEEK_PLANKS_ARRIVAL_BAY") < (Dist_ReactGoSeekPlanksInArrivalBay + tolerance))
 	{
