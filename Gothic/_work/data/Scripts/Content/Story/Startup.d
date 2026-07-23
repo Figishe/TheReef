@@ -216,6 +216,14 @@ func void SPAWN_CHAPTER1()
 
 func void SPAWN_CHAPTER_1_5()
 {
+	Wld_InsertNpc(Waran, "ROAD_PATH_OBA_05");
+	Wld_InsertNpc(Waran, "ROAD_PATH_OBA_05");
+	Wld_InsertNpc(Waran, "ROAD_PATH_OBA_04");
+	
+	Wld_InsertNpc(Wolf, "ROAD_PATH_OBA_10");
+	Wld_InsertNpc(Wolf, "ROAD_PATH_OBA_13");
+	Wld_InsertNpc(Wolf, "ROAD_PATH_OBA_12");
+
 	Wld_InsertNpc(Scavenger, "DETOUR_PATH_OBA_11");
 	Wld_InsertNpc(Scavenger, "DETOUR_PATH_OBA_11");
 	Wld_InsertNpc(YScavenger, "DETOUR_PATH_OBA_11");
