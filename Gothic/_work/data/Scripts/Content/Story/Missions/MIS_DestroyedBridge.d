@@ -495,7 +495,7 @@ func int DIA_Rigger_SearchPlanksTooFar_Condition()
 
 	if (self.aivar[AIV_PARTYMEMBER] == TRUE)
 	{
-		if (C_Rigger_SearchPlanksTooFar(-300))
+		if (C_Rigger_SearchPlanksTooFar(PLANKS_TOOFAR_COMMENT_TOLERANCE))
 		{
 			if (Rigger_SearchPlanksTooFarComment == FALSE)
 			{
@@ -877,6 +877,7 @@ func void MIS_Debug_Apply_DestroyedBridge_BarnPlanks()
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksObserveBarn, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksInBarn, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksFoundInBarn, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_BarnArmorStatus, TRUE);
 
 	SetPlanksDelivered();
 };

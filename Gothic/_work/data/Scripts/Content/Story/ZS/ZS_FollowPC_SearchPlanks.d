@@ -40,7 +40,7 @@ func int ZS_FollowPC_SearchPlanks_Loop()
 		Npc_ExchangeRoutine(self, "seek_planks_SEEK_PLANKS_OBSERVE_BARN");
 	};
 
-	if (C_Rigger_SearchPlanksTooFar(-300))
+	if (C_Rigger_SearchPlanksTooFar(PLANKS_TOOFAR_STOP_TOLERANCE))
 	{
 		PrintDebugNpc		(PD_TA_LOOP,	"C_Rigger_SearchPlanksTooFar");
 
@@ -95,7 +95,7 @@ func void B_FollowPC_SearchPlanks_AssessSC()
 		B_FullStop		(self);
 	};
 
-	if (C_Rigger_SearchPlanksTooFar(-300))
+	if (C_Rigger_SearchPlanksTooFar(PLANKS_TOOFAR_STOP_TOLERANCE))
 	{
 		Npc_ClearAIQueue (self);
 		AI_StandUp (self);
@@ -103,7 +103,7 @@ func void B_FollowPC_SearchPlanks_AssessSC()
 
 	if (Npc_CheckInfo(self,1))
 	{
-		if (C_Rigger_SearchPlanksTooFar(300) && Npc_GetDistToNpc (self, hero) >= distTooFarJustWarn)
+		if (C_Rigger_SearchPlanksTooFar(PLANKS_TOOFAR_COMMENT_TOLERANCE) && Npc_GetDistToNpc (self, hero) >= distTooFarJustWarn)
 		{
 			PrintDebugNpc	(PD_TA_CHECK,	"...far enough to just call");
 
