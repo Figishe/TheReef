@@ -3,6 +3,10 @@
 Deterministic audit of permanent-stat items and weapons placed in an ASCII
 Gothic ZEN.
 
+Stable design decisions, balance goals, accepted exceptions, and unresolved
+breakpoints are recorded in
+[`Obsidian/Tech/Баланс прогрессии и оружия.md`](../../Obsidian/Tech/Баланс%20прогрессии%20и%20оружия.md).
+
 The tool reads direct `oCItem` VOBs and items listed in `oCMobContainer.contains`,
 assigns them to the nearest configured story anchor, and builds:
 
@@ -120,6 +124,31 @@ The `power` report takes the stage-exit STR/DEX of each
 weapon whose requirement that profile satisfies. It reports edge, blunt, and
 point power separately. This is an optimistic arsenal ceiling: weapon
 discovery probability is not yet modelled.
+
+## Interpretation boundaries
+
+The report is a deterministic comparison model, not a simulation of a complete
+playthrough. Keep these boundaries visible when using its numbers:
+
+- player progression currently includes configured permanent boosts found in
+  the ZEN; learning points, trainers, scripted quest rewards, temporary
+  effects, and consumable healing are not included;
+- the `power` report assumes that every usable weapon placed in an already
+  reached stage is available to the player; it does not apply item discovery
+  probabilities or model a deliberately skipped equivalent sector;
+- combat presets are named snapshots for comparison, not a second source of
+  weapon truth. Update them when the representative live weapons change;
+- `critical_hits` is the artificial case where every strike is critical. It
+  does not use the hero's weapon talent or calculate expected hits;
+- zero or negative post-protection damage is reported as `blocked`. The model
+  does not apply an engine minimum-damage floor;
+- startup spawn counts describe `Startup.d`, not every monster that can be
+  created later by missions or other scripts.
+
+For balance decisions, use `weapons` to judge whether a find is ahead of the
+player curve, `power` to see the best reachable arsenal at a gate, and
+`combat` to inspect concrete enemy breakpoints. Do not treat any one of these
+reports as sufficient on its own.
 
 Extend `config/reefcoast.toml` to register more permanent items, define linear
 stages, or add sectors and anchor waypoints. Sector `order` controls display
