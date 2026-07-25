@@ -1,3 +1,18 @@
+/*
+HUNT MEAT BALANCE
+
++-------------------------+------------------------+------------------------+------------------------+
+| Hunt route              | Eat all meat raw       | Eat some meat raw      | Deliver all meat       |
++-------------------------+------------------------+------------------------+------------------------+
+| Molerats only           | +2 STR, quest failed   | up to +3 STR           | +4 STR later           |
+| Molerats + shadowbeast  | +6 STR, quest failed   | up to +7 STR           | +8 STR later           |
++-------------------------+------------------------+------------------------+------------------------+
+
+The partial option shows the best case: eat all but one raw piece, then receive
+one cooked portion from Baron. A full delivery gives the larger cooked reward.
+Raw cuts and cooked portions are gameplay units, not a 1:1 mass conversion.
+*/
+
 var int Hunt_Butcher_Active;
 var int Hunt_Butcher_Done;
 
@@ -5,21 +20,21 @@ instance Molerat_Hunt_1 (Mst_Default_Molerat)
 {
 	Set_Molerat_Visuals();
 	Npc_SetToFistMode(self);
-	CreateInvItems (self, ItFoMoleratMeatRaw, 3);
+	CreateInvItems (self, ItFoMoleratMeatRaw, 1);
 };
 
 instance Molerat_Hunt_2 (Mst_Default_Molerat)
 {
 	Set_Molerat_Visuals();
 	Npc_SetToFistMode(self);
-	CreateInvItems (self, ItFoMoleratMeatRaw, 3);
+	CreateInvItems (self, ItFoMoleratMeatRaw, 1);
 };
 
 instance Shadowbeast_Hunt	(Mst_Default_Shadowbeast)
 {
 	Set_Shadowbeast_Visuals();
 	Npc_SetToFistMode(self);
-	CreateInvItems (self,ItFoShadowbeastMeatRaw,6);
+	CreateInvItems (self,ItFoShadowbeastMeatRaw,4);
 };
 
 instance DIA_Baron_GoHunt (C_INFO)
@@ -396,19 +411,34 @@ func int DIA_Baron_HuntFinallyMeat_Condition()
 	return Hunt_Butcher_Done;
 };
 
-const int HUNT_ENOUGH_MEAT_DELIVERED = 5;
+const int HUNT_MOLERAT_MEAT_TOTAL = 2;
+const int HUNT_SHADOWBEAST_MEAT_TOTAL = 6;
+const int HUNT_MOLERAT_MEAT_REWARD = 2;
+const int HUNT_SHADOWBEAST_MEAT_REWARD = 4;
+
+func int MIS_Hunt_GetExpectedMeat()
+{
+	if Npc_KnowsInfo(hero, DIA_Baron_HuntShadowbeastDead)
+	{
+		return HUNT_SHADOWBEAST_MEAT_TOTAL;
+	};
+
+	return HUNT_MOLERAT_MEAT_TOTAL;
+};
 
 func void DIA_Baron_HuntFinallyMeat_Info()
 {
 	var int moleratMeat; moleratMeat = Npc_HasItems(other, ItFoMoleratMeatRaw);
 	var int shadowbeastMeat; shadowbeastMeat = Npc_HasItems(other, ItFoShadowbeastMeatRaw);
 	var int carriedMeat; carriedMeat = moleratMeat + shadowbeastMeat;
+	var int expectedMeat; expectedMeat = MIS_Hunt_GetExpectedMeat();
 
-	if carriedMeat >= HUNT_ENOUGH_MEAT_DELIVERED
+	if carriedMeat >= expectedMeat
 	{
 		AI_Output(self, other, "DIA_BARON_HUNT_FINALLY_MEAT_00_10"); //Где ты пропадал? Нам надо двигаться дальше.
 		AI_Output(hero, self, "DIA_BARON_HUNT_FINALLY_MEAT_01_15"); //Да вот, несу мясо.
 		AI_Output(self, other, "DIA_BARON_HUNT_FINALLY_MEAT_02_10"); //Отлично. Давай сюда. Позже разведем костер.
+		MIS_Hunt_status = MIS_COMPLETED;
 	}
 	else if carriedMeat > 0
 	{
@@ -416,6 +446,7 @@ func void DIA_Baron_HuntFinallyMeat_Info()
 		AI_Output(hero, self, "DIA_BARON_HUNT_FINALLY_LOW_MEAT_01_15"); //Это все мясо, что я донес.
 		AI_Output(self, other, "DIA_BARON_HUNT_FINALLY_LOW_MEAT_02_10"); //Да уж, негусто. Волкам все оставил?
 		AI_Output(self, other, "DIA_BARON_HUNT_FINALLY_LOW_MEAT_03_10"); //Ладно, неважно. Мы не пировать сюда пришли.
+		MIS_Hunt_status = MIS_COMPLETED;
 	}
 	else
 	{
@@ -424,12 +455,11 @@ func void DIA_Baron_HuntFinallyMeat_Info()
 		AI_Output(self, other, "DIA_BARON_HUNT_FINALLY_NO_MEAT_02_10"); //Ты дурак? Сырое?
 		AI_Output(hero, self, "DIA_BARON_HUNT_FINALLY_NO_MEAT_03_15"); //А что? Сковородки у нас все равно нет.
 		AI_Output(self, other, "DIA_BARON_HUNT_FINALLY_NO_MEAT_04_10"); //Ты меня удивляешь. Следующего зверя будешь сам добывать.
+		MIS_Hunt_status = MIS_FAILED;
 	};
 
 	B_GiveInvItems(other, self, ItFoMoleratMeatRaw, moleratMeat);
 	B_GiveInvItems(other, self, ItFoShadowbeastMeatRaw, shadowbeastMeat);
-
-	MIS_Hunt_status = MIS_COMPLETED;
 
 	AI_StopProcessInfos(self);
 };
@@ -456,15 +486,46 @@ func void MIS_Hunt_BaronCooksMeat()
 
 func void MIS_Hunt_BaronGivesMeat(var int meatInstance)
 {
-	var int meatToGive;
+	var int moleratMeat; moleratMeat = Npc_HasItems(Baron, ItFoMoleratMeatRoasted);
+	var int shadowbeastMeat; shadowbeastMeat = Npc_HasItems(Baron, ItFoShadowbeastMeatRoasted);
+	var int cookedMeat; cookedMeat = moleratMeat + shadowbeastMeat;
+	var int availableMeat; availableMeat = Npc_HasItems(Baron, meatInstance);
+	var int meatToGive; meatToGive = 1;
 
-	if Npc_HasItems(Baron, meatInstance) >= HUNT_ENOUGH_MEAT_DELIVERED {
-		meatToGive = 2;
-	} else {
-		meatToGive = 1;
+	if cookedMeat >= MIS_Hunt_GetExpectedMeat()
+	{
+		if meatInstance == ItFoShadowbeastMeatRoasted
+		{
+			meatToGive = HUNT_SHADOWBEAST_MEAT_REWARD;
+		}
+		else
+		{
+			meatToGive = HUNT_MOLERAT_MEAT_REWARD;
+		};
 	};
 
-	B_GiveInvItems(self, other, meatInstance, meatToGive);
+	if meatToGive > availableMeat
+	{
+		meatToGive = availableMeat;
+	};
+
+	if meatToGive > 0
+	{
+		B_GiveInvItems(self, other, meatInstance, meatToGive);
+	};
+
+	moleratMeat = Npc_HasItems(Baron, ItFoMoleratMeatRoasted);
+	shadowbeastMeat = Npc_HasItems(Baron, ItFoShadowbeastMeatRoasted);
+
+	if moleratMeat > 0
+	{
+		Npc_RemoveInvItems(Baron, ItFoMoleratMeatRoasted, moleratMeat);
+	};
+
+	if shadowbeastMeat > 0
+	{
+		Npc_RemoveInvItems(Baron, ItFoShadowbeastMeatRoasted, shadowbeastMeat);
+	};
 };
 
 instance DIA_Baron_CookedMolerat (C_INFO)
@@ -543,7 +604,7 @@ func void MIS_Debug_Finish_Hunt_Molerat()
     Hunt_Butcher_Active = FALSE;
     Hunt_Butcher_Done = TRUE;
     shadowbeastKilledNearBaron = FALSE;
-	CreateInvItems(Baron, ItFoMoleratMeatRaw, 6);
+	CreateInvItems(Baron, ItFoMoleratMeatRaw, HUNT_MOLERAT_MEAT_TOTAL);
 
     MIS_Debug_SetKnowsInfo(DIA_Baron_HuntShadowbeastDead, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Shadowbeast_HuntButcherShadowbeast, FALSE);
@@ -564,7 +625,8 @@ func void MIS_Debug_Finish_Hunt_Shadowbeast()
     Hunt_Butcher_Active = FALSE;
     Hunt_Butcher_Done = TRUE;
     shadowbeastKilledNearBaron = TRUE;
-	CreateInvItems(Baron, ItFoShadowbeastMeatRaw, 6);
+	CreateInvItems(Baron, ItFoMoleratMeatRaw, HUNT_MOLERAT_MEAT_TOTAL);
+	CreateInvItems(Baron, ItFoShadowbeastMeatRaw, 4);
 
     MIS_Debug_SetKnowsInfo(DIA_Baron_MoleratHoleOutside, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_MoleratsDead, FALSE);

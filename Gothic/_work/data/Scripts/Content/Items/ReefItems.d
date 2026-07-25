@@ -130,13 +130,13 @@ instance ItFoShadowbeastMeatRaw (C_Item)
 
 	description			= name;
 	TEXT[1]				= ItFoShadowbeastMeatRaw_DESC;
-	TEXT[3]				= NAME_Bonus_Str;				COUNT[3]	= Strength_UP_M;
+	TEXT[3]				= NAME_Bonus_Str;				COUNT[3]	= Strength_UP_S;
 	TEXT[4]				= NAME_Bonus_HP;				COUNT[4]	= HP_FleischRoh;
 };
 
 func void UseShadowbeastMeatRaw()
 {
-	B_RaiseAttribute(ATR_STRENGTH, Strength_UP_M);
+	B_RaiseAttribute(ATR_STRENGTH, Strength_UP_S);
 	Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_FleischRoh);
 };
 
@@ -180,13 +180,13 @@ instance ItFoShadowbeastMeatRoasted (C_Item)
 
 	description			= name;
 	TEXT[1]				= ItFoShadowbeastMeatRoasted_DESC;
-	TEXT[3]				= NAME_Bonus_Str;				COUNT[3]	= Strength_UP_L;
+	TEXT[3]				= NAME_Bonus_Str;				COUNT[3]	= Strength_UP_M;
 	TEXT[4]				= NAME_Bonus_HP;				COUNT[4]	= HP_FleischRoh;
 };
 
 func void UseShadowbeastMeatRoasted()
 {
-	B_RaiseAttribute(ATR_STRENGTH, Strength_UP_L);
+	B_RaiseAttribute(ATR_STRENGTH, Strength_UP_M);
 	Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_FleischRoh);
 };
 
