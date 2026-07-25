@@ -18,7 +18,7 @@ INSTANCE ItRwRf_Bow_Small_02 (C_Item)
 	damagetype			= DAM_POINT;
 	munition			= ItAmArrow;
 	cond_atr[2]			= ATR_DEXTERITY;
-	cond_value[2]			= 12;
+	cond_value[2]			= 15;
 	visual				= "ItRw_Bow_Small_02.mms";
 
 	description			= name;

@@ -14,12 +14,12 @@ INSTANCE ItMwRf_1H_Sword_Short_01 (C_Item)
 	material			= MAT_METAL;
 
 	value				= 44;
-	damageTotal			= 12;
+	damageTotal			= 15;
 	damagetype			= DAM_EDGE;
 	range				= 100;
 
 	cond_atr[2]			= ATR_STRENGTH;
-	cond_value[2]			= 6;
+	cond_value[2]			= 10;
 	visual				= "ItMw_1H_Sword_Short_01.3DS";
 
 	description			= name;
@@ -38,12 +38,12 @@ INSTANCE ItMwRf_1H_Sword_Short_04 (C_Item)
 	material			= MAT_METAL;
 
 	value				= 120;
-	damageTotal			= 18;
+	damageTotal			= 22;
 	damagetype			= DAM_EDGE;
 	range				= 100;
 
 	cond_atr[2]			= ATR_STRENGTH;
-	cond_value[2]			= 9;
+	cond_value[2]			= 12;
 	visual				= "ItMw_1H_Sword_Short_04.3DS";
 
 	description			= name;
@@ -62,12 +62,12 @@ INSTANCE ItMwRf_2H_Staff_03 (C_Item)
 	material			= MAT_WOOD;
 
 	value				= 90;
-	damageTotal			= 21;
+	damageTotal			= 32;
 	damagetype			= DAM_BLUNT;
 	range				= 160;
 
 	cond_atr[2]			= ATR_STRENGTH;
-	cond_value[2]			= 10;
+	cond_value[2]			= 16;
 	visual				= "ItMw_2H_Staff_03.3DS";
 
 	description			= name;
@@ -86,12 +86,12 @@ INSTANCE ItMwRf_1H_Mace_01 (C_Item)
 	material			= MAT_WOOD;
 
 	value				= 55;
-	damageTotal			= 23;
+	damageTotal			= 35;
 	damagetype			= DAM_BLUNT;
 	range				= 100;
 
 	cond_atr[2]			= ATR_STRENGTH;
-	cond_value[2]			= 10;
+	cond_value[2]			= 21;
 	visual				= "ItMw_1H_Mace_01.3DS";
 
 	description			= name;
@@ -110,12 +110,12 @@ INSTANCE ItMwRf_1H_Mace_02 (C_Item)
 	material			= MAT_WOOD;
 
 	value				= 65;
-	damageTotal			= 25;
+	damageTotal			= 28;
 	damagetype			= DAM_BLUNT;
 	range				= 100;
 
 	cond_atr[2]			= ATR_STRENGTH;
-	cond_value[2]			= 11;
+	cond_value[2]			= 15;
 	visual				= "ItMw_1H_Mace_02.3DS";
 
 	description			= name;
@@ -134,12 +134,12 @@ INSTANCE ItMwRf_1H_Sword_01 (C_Item)
 	material			= MAT_METAL;
 
 	value				= Value_1H_Sword_01;
-	damageTotal			= 20;
+	damageTotal			= 32;
 	damagetype			= DAM_EDGE;
 	range				= 100;
 
 	cond_atr[2]			= ATR_STRENGTH;
-	cond_value[2]			= 20;
+	cond_value[2]			= 16;
 	visual				= "ItMw_1H_Sword_01.3DS";
 
 	description			= name;
@@ -163,7 +163,7 @@ INSTANCE ItMwRf_1H_Sword_Long_01 (C_Item)
 	range				= 120;
 
 	cond_atr[2]			= ATR_STRENGTH;
-	cond_value[2]			= 17;
+	cond_value[2]			= 19;
 	visual				= "ItMw_1H_Sword_Long_01.3DS";
 
 	description			= name;
@@ -187,7 +187,7 @@ INSTANCE ItMwRf_2H_Sword_Old_01 (C_Item)
 	range				= 150;
 
 	cond_atr[2]			= ATR_STRENGTH;
-	cond_value[2]			= 30;
+	cond_value[2]			= 22;
 	visual				= "ItMw_2H_Sword_Old_01.3DS";
 
 	description			= name;
