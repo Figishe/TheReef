@@ -1,0 +1,14 @@
+# Engine/mod symbols referenced by the focused item-source manifest but defined
+# outside that source slice. Weapon characteristics are never declared here.
+
+[[data]]
+name = "PD_ITEM_MOBSI"
+type = "string"
+
+[[data]]
+name = "MAX_SPELL"
+type = "int"
+
+[[functions]]
+name = "MEM_SetModOptTransient"
+returns = "void"

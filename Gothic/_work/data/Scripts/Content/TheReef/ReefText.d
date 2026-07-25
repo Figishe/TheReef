@@ -80,3 +80,16 @@ const string Signet_Ring_TEXT1 = "Такие носят знатные купцы.";
 const string Necklace_NAME = "Ожерелье";
 const string Necklace_TEXT0 = "Драгоценное перламутровое ожерелье";
 const string Necklace_TEXT1 = "из настоящего жемчуга.";
+
+// TheReef weapons
+const string ItMwRf_1H_Sword_Short_01_NAME = "Короткий меч";
+const string ItMwRf_1H_Sword_Short_04_NAME = "Ранящий шип";
+const string ItMwRf_2H_Staff_03_NAME = "Посох священника";
+const string ItMwRf_1H_Mace_01_NAME = "Булава";
+const string ItMwRf_1H_Mace_02_NAME = "Жалящая булава";
+const string ItMwRf_1H_Sword_01_NAME = "Простой меч";
+const string ItMwRf_1H_Sword_Long_01_NAME = "Длинный меч";
+const string ItMwRf_2H_Sword_Old_01_NAME = "Ржавый двуручник";
+const string ItRwRf_Bow_Small_02_NAME = "Лук для конника";
+const string ItRwRf_Bow_Small_05_NAME = "Костяной лук";
+const string ItRwRf_Bow_Long_02_NAME = "Осиновый лук";

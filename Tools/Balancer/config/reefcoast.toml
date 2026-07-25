@@ -114,13 +114,52 @@ discovery_probability = 0.35
 [items.boosts]
 max_mana = 15
 
-# Sector order is the story order used for cumulative reports. Anchors come
-# from Baron/Rigger routines plus stable geographical waypoints.
+# Stages are the linear, by-design progression gates. Sectors inside one stage
+# are equivalent for progression and do not imply an exploration order.
+
+[[stages]]
+name = "arrival"
+chapter = 1
+order = 10
+
+[[stages]]
+name = "planks"
+chapter = 1
+order = 20
+
+[[stages]]
+name = "forest"
+chapter = 1
+order = 30
+
+[[stages]]
+name = "detour"
+chapter = 1
+order = 40
+
+[[stages]]
+name = "camp"
+chapter = 2
+order = 50
+
+[[stages]]
+name = "hermit"
+chapter = 2
+order = 60
+
+[[stages]]
+name = "fort"
+chapter = 2
+order = 70
+
+# Sector order is now display order only. Anchors come from Baron/Rigger
+# routines plus stable geographical waypoints.
 
 [[sectors]]
 name = "arrival"
 chapter = 1
 order = 10
+stage = "arrival"
 anchors = [
     "ARRIVAL_PATH_01",
     "ARRIVAL_PATH_08",
@@ -132,6 +171,7 @@ anchors = [
 name = "barn"
 chapter = 1
 order = 15
+stage = "planks"
 anchors = [
     "SEEK_PLANKS_OBSERVE_BARN",
     "SEEK_PLANKS_BARN",
@@ -141,6 +181,7 @@ anchors = [
 name = "cape"
 chapter = 1
 order = 20
+stage = "planks"
 anchors = [
     "SEEK_PLANKS_CAPE",
     "SEEK_PLANKS_CAPE_GROTTO",
@@ -150,6 +191,7 @@ anchors = [
 name = "rock_above_arrival"
 chapter = 1
 order = 30
+stage = "planks"
 anchors = [
     "ROCK_ABOVE_ARRIVAL_023",
     "ROCK_ABOVE_ARRIVAL_035",
@@ -160,6 +202,7 @@ anchors = [
 name = "forest"
 chapter = 1
 order = 35
+stage = "forest"
 anchors = [
     "SEEK_PLANKS_FOREST",
     "FOREST_POND_01",
@@ -170,6 +213,7 @@ anchors = [
 name = "detour"
 chapter = 1
 order = 40
+stage = "detour"
 anchors = [
     "ROAD_ROCKSLIDE_BARON",
     "SLOPE_APPROACH_RIGGER",
@@ -181,6 +225,7 @@ anchors = [
 name = "camp"
 chapter = 2
 order = 50
+stage = "camp"
 anchors = [
     "CAMP_REACHED_BARON",
     "CAMP_REACHED_RIGGER",
@@ -192,12 +237,14 @@ anchors = [
 name = "hermit"
 chapter = 2
 order = 60
+stage = "hermit"
 anchors = ["HERMIT_BENCH"]
 
 [[sectors]]
 name = "fort"
 chapter = 2
 order = 70
+stage = "fort"
 anchors = [
     "FORT",
     "FORT_HARPIE_01",

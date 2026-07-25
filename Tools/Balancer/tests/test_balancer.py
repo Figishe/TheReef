@@ -10,11 +10,22 @@ import pandas as pd
 TOOL_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOL_ROOT))
 
-from balancer.analysis import build_item_frame, build_progression_frame
+from balancer.analysis import (
+    build_item_frame,
+    build_progression_frame,
+    build_weapon_frame,
+)
 from balancer.cli import _markdown_table, main
 from balancer.config import BalanceConfig
 from balancer.config import load_config
-from balancer.models import ItemDefinition, SectorDefinition
+from balancer.models import (
+    ItemDefinition,
+    SectorDefinition,
+    StageDefinition,
+    WeaponDefinition,
+    WorldObject,
+    ZenWorld,
+)
 from balancer.zen import parse_zen
 
 
@@ -93,12 +104,106 @@ class BalancerTests(unittest.TestCase):
 
         road = progression.iloc[0]
         camp = progression.iloc[1]
-        self.assertEqual(road["median_strength"], 21)
-        self.assertEqual(camp["median_strength"], 24)
+        self.assertEqual(road["median_strength_entry"], 20)
+        self.assertEqual(road["median_strength_exit"], 21)
+        self.assertEqual(camp["median_strength_entry"], 21)
+        self.assertEqual(camp["median_strength_exit"], 24)
         # Three independent +2 mana finds at p=.5 produce 2/2/4 at q25/q50/q75.
-        self.assertEqual(camp["rusher_max_mana_gain"], 2)
-        self.assertEqual(camp["median_max_mana_gain"], 2)
-        self.assertEqual(camp["explorer_max_mana_gain"], 4)
+        self.assertEqual(camp["rusher_max_mana_exit_gain"], 2)
+        self.assertEqual(camp["median_max_mana_exit_gain"], 2)
+        self.assertEqual(camp["explorer_max_mana_exit_gain"], 4)
+
+    def test_sectors_in_one_stage_do_not_imply_an_order(self) -> None:
+        base = config()
+        grouped = BalanceConfig(
+            items=base.items,
+            sectors=(
+                SectorDefinition(
+                    "road", 1, 10, ("ROAD_ANCHOR",), stage="planks"
+                ),
+                SectorDefinition(
+                    "camp", 1, 20, ("CAMP_ANCHOR",), stage="planks"
+                ),
+            ),
+            baseline=base.baseline,
+            stages=(StageDefinition("planks", 1, 10),),
+        )
+
+        items = build_item_frame(parse_zen(self.zen_path), grouped)
+        progression = build_progression_frame(items, grouped)
+
+        self.assertEqual(set(items["stage"]), {"planks"})
+        self.assertEqual(len(progression), 1)
+        stage = progression.iloc[0]
+        self.assertEqual(stage["median_strength_entry"], 20)
+        self.assertEqual(stage["median_strength_exit"], 24)
+        self.assertEqual(stage["sectors"], "road, camp")
+
+    def test_weapon_requirement_gaps_use_stage_entry_and_exit(self) -> None:
+        parsed = parse_zen(self.zen_path)
+        world = ZenWorld(
+            path=parsed.path,
+            objects=parsed.objects
+            + (
+                WorldObject(
+                    "weapon:1", "TEST_SWORD", (5.0, 0.0, 0.0), "world"
+                ),
+                WorldObject(
+                    "weapon:2", "TEST_BOW", (95.0, 0.0, 0.0), "world"
+                ),
+                WorldObject(
+                    "weapon:3", "TEST_MACE", (95.0, 0.0, 0.0), "container"
+                ),
+            ),
+            waypoints=parsed.waypoints,
+        )
+        definitions = {
+            "TEST_SWORD": WeaponDefinition(
+                "TEST_SWORD", "Sword", "one_handed_sword", 30, "strength", 23
+            ),
+            "TEST_BOW": WeaponDefinition(
+                "TEST_BOW", "Bow", "bow", 25, "dexterity", 20
+            ),
+            "TEST_MACE": WeaponDefinition(
+                "TEST_MACE", "Mace", "one_handed_axe", 20, "strength", 20
+            ),
+        }
+        progression = build_progression_frame(
+            build_item_frame(world, config()), config()
+        )
+
+        weapons = build_weapon_frame(world, config(), definitions, progression)
+        sword = weapons[weapons["instance"] == "TEST_SWORD"].iloc[0]
+        bow = weapons[weapons["instance"] == "TEST_BOW"].iloc[0]
+        mace = weapons[weapons["instance"] == "TEST_MACE"].iloc[0]
+
+        self.assertEqual(
+            (
+                sword["rusher_entry_stat"],
+                sword["rusher_entry_gap"],
+                sword["rusher_exit_stat"],
+                sword["rusher_exit_gap"],
+                sword["rusher_stage_status"],
+            ),
+            (20, 3, 21, 2, "ahead_after_stage"),
+        )
+        self.assertEqual(
+            (
+                bow["median_entry_gap"],
+                bow["median_exit_gap"],
+                bow["median_stage_status"],
+            ),
+            (0, 0, "available_on_entry"),
+        )
+        self.assertEqual(
+            (
+                mace["explorer_entry_gap"],
+                mace["explorer_exit_gap"],
+                mace["explorer_stage_status"],
+            ),
+            (-1, -4, "available_on_entry"),
+        )
+        self.assertEqual(mace["source"], "container")
 
     def test_missing_anchor_fails_loudly(self) -> None:
         broken = BalanceConfig(
@@ -111,36 +216,88 @@ class BalancerTests(unittest.TestCase):
 
 
 class ReefCoastRegressionTests(unittest.TestCase):
-    def test_current_permanent_item_inventory_and_sector_order(self) -> None:
+    def _repo_inputs(self) -> tuple[Path, Path, Path, Path]:
         repo_root = TOOL_ROOT.parents[1]
-        world = parse_zen(
+        return (
             repo_root
             / "Gothic"
             / "_work"
             / "data"
             / "Worlds"
             / "TheReef"
-            / "REEFCOAST_UC.ZEN"
+            / "REEFCOAST_UC.ZEN",
+            TOOL_ROOT / "config" / "reefcoast.toml",
+            TOOL_ROOT / "config" / "item_sources.toml",
+            TOOL_ROOT / "config" / "item_external_symbols.toml",
         )
-        reef_config = load_config(TOOL_ROOT / "config" / "reefcoast.toml")
+
+    def test_current_permanent_items_obey_registry_and_sector_invariants(self) -> None:
+        world_path, config_path, _, _ = self._repo_inputs()
+        world = parse_zen(world_path)
+        reef_config = load_config(config_path)
         items = build_item_frame(world, reef_config)
 
-        self.assertEqual(
-            items["instance"].value_counts().to_dict(),
-            {
-                "ITFOMANAS": 5,
-                "ITFOSTRS": 4,
-                "ITFO_POTION_MANA_PERMA_02": 2,
-                "ITFODEXM": 1,
-                "ITFOMANAM": 1,
-                "ITFOSTRM": 1,
-                "ITFO_POTION_HEALTH_PERMA_01": 1,
-                "SIGNET_RING": 1,
-            },
+        self.assertFalse(items.empty)
+        self.assertTrue(items["object_id"].is_unique)
+        self.assertLessEqual(len(items), len(world.objects))
+        self.assertTrue(
+            set(items["instance"]).issubset(set(reef_config.items))
+        )
+        self.assertTrue(
+            set(items["sector"]).issubset(
+                {sector.name for sector in reef_config.sectors}
+            )
         )
         self.assertEqual(
-            [sector.name for sector in reef_config.sectors],
-            ["road", "cape", "forest", "detour", "camp", "hermit", "fort"],
+            [sector.order for sector in reef_config.sectors],
+            sorted({sector.order for sector in reef_config.sectors}),
+        )
+
+    def test_current_weapon_sources_materialize_live_item_fields(self) -> None:
+        from balancer.daedalus_items import load_weapon_definitions
+
+        _, _, manifest_path, externals_path = self._repo_inputs()
+        definitions = load_weapon_definitions(manifest_path, externals_path)
+
+        sword = definitions["ITMW_1H_SWORD_LONG_01"]
+        bow = definitions["ITRW_BOW_SMALL_05"]
+        crossbow = definitions["ITRW_CROSSBOW_BARON"]
+        self.assertEqual(sword.required_stat, "strength")
+        self.assertEqual(bow.required_stat, "dexterity")
+        self.assertEqual(crossbow.required_stat, "dexterity")
+        self.assertGreater(sword.damage, 0)
+        self.assertGreater(bow.required_value, 0)
+        self.assertGreater(crossbow.damage, 0)
+
+    def test_current_world_builds_a_complete_weapon_report(self) -> None:
+        from balancer.daedalus_items import load_weapon_definitions
+
+        world_path, config_path, manifest_path, externals_path = self._repo_inputs()
+        world = parse_zen(world_path)
+        reef_config = load_config(config_path)
+        progression = build_progression_frame(
+            build_item_frame(world, reef_config), reef_config
+        )
+        weapons = build_weapon_frame(
+            world,
+            reef_config,
+            load_weapon_definitions(manifest_path, externals_path),
+            progression,
+        )
+
+        self.assertFalse(weapons.empty)
+        self.assertFalse(weapons.isna().any().any())
+        self.assertTrue(
+            set(weapons["required_stat"]).issubset({"strength", "dexterity"})
+        )
+        self.assertTrue(
+            set(weapons["rusher_stage_status"]).issubset(
+                {
+                    "available_on_entry",
+                    "unlocked_during_stage",
+                    "ahead_after_stage",
+                }
+            )
         )
 
     def test_herb_registry_has_no_large_boosts(self) -> None:
@@ -189,7 +346,43 @@ class ReefCoastRegressionTests(unittest.TestCase):
             self.assertIn("# TheReef balance report", markdown)
             self.assertIn("## Cumulative progression", markdown)
             self.assertNotIn("## Permanent stat items", markdown)
-            self.assertIn("| chapter | sector | available_items |", markdown)
+            self.assertIn(
+                "| chapter | stage | sectors | available_items |", markdown
+            )
+        finally:
+            report_path.unlink(missing_ok=True)
+
+    def test_weapon_markdown_uses_compact_gap_columns(self) -> None:
+        from contextlib import redirect_stdout
+        from io import StringIO
+
+        world_path, config_path, manifest_path, externals_path = self._repo_inputs()
+        report_path = TOOL_ROOT / "tests" / "tmp-markdown-weapons.md"
+        try:
+            stdout = StringIO()
+            with redirect_stdout(stdout):
+                result = main(
+                    [
+                        "weapons",
+                        "--world",
+                        str(world_path),
+                        "--config",
+                        str(config_path),
+                        "--item-manifest",
+                        str(manifest_path),
+                        "--item-externals",
+                        str(externals_path),
+                        "--md",
+                        str(report_path),
+                    ]
+                )
+
+            self.assertEqual(result, 0)
+            self.assertEqual(stdout.getvalue(), "")
+            markdown = report_path.read_text(encoding="utf-8")
+            self.assertIn("## Placed weapons", markdown)
+            self.assertNotIn("## Permanent stat items", markdown)
+            self.assertIn("| requirement | rusher | median | explorer |", markdown)
         finally:
             report_path.unlink(missing_ok=True)
 

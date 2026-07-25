@@ -938,7 +938,7 @@ END
 			bbox3DWS=rawFloat:-10040.46 3650.66235 17215.2383 -10019.1475 3719.15845 17237.7461 
 			trafoOSToWSRot=raw:daf182be331d76bfcc9bcbbd2115763fd80687bec5789f3d670ccfbd0b029bbd2ae57d3f
 			trafoOSToWSPos=vec3:-10034.1074 3700.89038 17224.8066
-			vobName=string:ITMW_1H_SWORD_SHORT_04
+			vobName=string:ITMWRF_1H_SWORD_SHORT_04
 			visual=string:
 			showVisual=bool:0
 			visualCamAlign=enum:0
@@ -950,7 +950,7 @@ END
 			[]
 			[ai % 0 0]
 			[]
-			itemInstance=string:ITMW_1H_SWORD_SHORT_04
+			itemInstance=string:ITMWRF_1H_SWORD_SHORT_04
 		[]
 		childs47=int:0
 		[% zCVob 12289 54]
@@ -979,7 +979,7 @@ END
 			bbox3DWS=rawFloat:-2374.40918 2464.9231 26580.8828 -2267.5332 2481.70361 26650.6465 
 			trafoOSToWSRot=raw:480160bfd00ad23dc00cf23e4793fa3de60e7e3f5309383c6aa0efbe8aa28a3d2f8561bf
 			trafoOSToWSPos=vec3:-2350.27734 2477.41113 26600.0898
-			vobName=string:ITMW_1H_SWORD_LONG_01
+			vobName=string:ITMWRF_1H_SWORD_LONG_01
 			visual=string:
 			showVisual=bool:0
 			visualCamAlign=enum:0
@@ -991,7 +991,7 @@ END
 			[]
 			[ai % 0 0]
 			[]
-			itemInstance=string:ITMW_1H_SWORD_LONG_01
+			itemInstance=string:ITMWRF_1H_SWORD_LONG_01
 		[]
 		childs49=int:0
 		[% oCItem:zCVob 0 57]
@@ -1000,7 +1000,7 @@ END
 			bbox3DWS=rawFloat:6844.09033 -2126.08228 3915.48242 6871.96387 -2102.19824 4002.30078 
 			trafoOSToWSRot=raw:378faabd95339f3e205c723f71b827be59cf6e3f903ca4be54a17bbf0a273abee83ddbbc
 			trafoOSToWSPos=vec3:6855.88428 -2118.35498 3933.59888
-			vobName=string:ITMW_1H_SWORD_01
+			vobName=string:ITMWRF_1H_SWORD_01
 			visual=string:
 			showVisual=bool:0
 			visualCamAlign=enum:0
@@ -1012,7 +1012,7 @@ END
 			[]
 			[ai % 0 0]
 			[]
-			itemInstance=string:ITMW_1H_SWORD_01
+			itemInstance=string:ITMWRF_1H_SWORD_01
 		[]
 		childs50=int:0
 		[% oCItem:zCVob 0 58]
@@ -1021,7 +1021,7 @@ END
 			bbox3DWS=rawFloat:-11412.5088 4718.35791 8067.67285 -11326.7754 4797.38232 8138.92578 
 			trafoOSToWSRot=raw:d4642b3f44282a3f76c8a93ee91a19bf0ece5e3ed776453fde8ee13e85f936bfce0e0b3f
 			trafoOSToWSPos=vec3:-11354.4717 4744.31836 8113.28174
-			vobName=string:ITMW_1H_MACE_01
+			vobName=string:ITMWRF_1H_MACE_01
 			visual=string:
 			showVisual=bool:0
 			visualCamAlign=enum:0
@@ -1033,7 +1033,7 @@ END
 			[]
 			[ai % 0 0]
 			[]
-			itemInstance=string:ITMW_1H_MACE_01
+			itemInstance=string:ITMWRF_1H_MACE_01
 		[]
 		childs51=int:0
 		[% oCItem:zCVob 0 59]
@@ -9766,7 +9766,7 @@ END
 			bbox3DWS=rawFloat:4128.21875 2379.68921 26875.7539 4169.26611 2390.26855 26991.3477 
 			trafoOSToWSRot=raw:8008b4bd63bf86bd7e687ebf7bd9143d96357f3f2abc8dbd10c97e3fc0c62cbd9c8faebd
 			trafoOSToWSPos=vec3:4137.04883 2384.23804 26932.5449
-			vobName=string:ITRW_BOW_SMALL_05
+			vobName=string:ITRWRF_BOW_SMALL_05
 			visual=string:
 			showVisual=bool:0
 			visualCamAlign=enum:0
@@ -9778,7 +9778,7 @@ END
 			[]
 			[ai % 0 0]
 			[]
-			itemInstance=string:ITRW_BOW_SMALL_05
+			itemInstance=string:ITRWRF_BOW_SMALL_05
 		[]
 		childs475=int:0
 		[% oCMobItemSlot:oCMobInter:oCMOB:zCVob 35585 510]
@@ -15847,7 +15847,7 @@ END
 			bbox3DWS=rawFloat:10988.6201 1352.47534 -27523.1992 11032.4004 1555.45557 -27454.5527 
 			trafoOSToWSRot=raw:e75e023e0d0a67bf4fabd2bef8c9793fce02413eb645e4bd226b363eec4cc6be4692673f
 			trafoOSToWSPos=vec3:11006.2217 1452.83545 -27479.6211
-			vobName=string:ITRW_BOW_LONG_02
+			vobName=string:ITRWRF_BOW_LONG_02
 			visual=string:
 			showVisual=bool:0
 			visualCamAlign=enum:0
@@ -15859,7 +15859,7 @@ END
 			[]
 			[ai % 0 0]
 			[]
-			itemInstance=string:ITRW_BOW_LONG_02
+			itemInstance=string:ITRWRF_BOW_LONG_02
 		[]
 		childs770=int:0
 		[% zCVob 12289 837]
@@ -41455,7 +41455,7 @@ END
 			bbox3DWS=rawFloat:829.930908 5897.55371 30499.8848 914.899231 5926.75293 30549.1289 
 			trafoOSToWSRot=raw:ca7a663f377fcf3ed9c221beafb418be915e5bbd8bbd7cbf5a35d1be479a693f30ba483c
 			trafoOSToWSPos=vec3:889.660522 5909.29688 30516.6797
-			vobName=string:ITMW_1H_MACE_02
+			vobName=string:ITMWRF_1H_MACE_02
 			visual=string:
 			showVisual=bool:0
 			visualCamAlign=enum:0
@@ -41467,7 +41467,7 @@ END
 			[]
 			[ai % 0 0]
 			[]
-			itemInstance=string:ITMW_1H_MACE_02
+			itemInstance=string:ITMWRF_1H_MACE_02
 		[]
 		childs1957=int:0
 		[% oCItem:zCVob 0 2155]
@@ -42180,7 +42180,7 @@ END
 			bbox3DWS=rawFloat:-12448.3887 3962.67529 28852.7949 -12329.1426 4000.30908 28953.7422 
 			trafoOSToWSRot=raw:d471433f40cd1bbe74b0203fed99763ef103783f23d56dbdc66a19bf0231483e33bb463f
 			trafoOSToWSPos=vec3:-12360.5176 3990.40234 28881.0957
-			vobName=string:ITMW_2H_SWORD_OLD_01
+			vobName=string:ITMWRF_2H_SWORD_OLD_01
 			visual=string:
 			showVisual=bool:0
 			visualCamAlign=enum:0
@@ -42192,7 +42192,7 @@ END
 			[]
 			[ai % 0 0]
 			[]
-			itemInstance=string:ITMW_2H_SWORD_OLD_01
+			itemInstance=string:ITMWRF_2H_SWORD_OLD_01
 		[]
 		childs1993=int:0
 		[% oCItem:zCVob 0 2191]
@@ -42201,7 +42201,7 @@ END
 			bbox3DWS=rawFloat:-3446.3728 4411.09473 24132.6504 -3318.04395 4472.99805 24249.584 
 			trafoOSToWSRot=raw:28293bbf5e09dfbd466d2c3f9d6f86be93c0743f128d05be643621bf1e5d8bbe4c423abf
 			trafoOSToWSPos=vec3:-3417.11255 4429.51074 24161.0527
-			vobName=string:ITMW_2H_STAFF_03
+			vobName=string:ITMWRF_2H_STAFF_03
 			visual=string:
 			showVisual=bool:0
 			visualCamAlign=enum:0
@@ -42213,7 +42213,7 @@ END
 			[]
 			[ai % 0 0]
 			[]
-			itemInstance=string:ITMW_2H_STAFF_03
+			itemInstance=string:ITMWRF_2H_STAFF_03
 		[]
 		childs1994=int:0
 		[% oCItem:zCVob 0 2192]
@@ -42222,7 +42222,7 @@ END
 			bbox3DWS=rawFloat:-9464.24902 3710.12866 17145.2559 -9355.03906 3720.26978 17238.5508 
 			trafoOSToWSRot=raw:120d4c3f3b28a93df71d193f3722b4bcf16e7e3ffb11ddbd64771abf304b953d76454b3f
 			trafoOSToWSPos=vec3:-9402.60352 3714.00269 17201.248
-			vobName=string:ITRW_BOW_SMALL_02
+			vobName=string:ITRWRF_BOW_SMALL_02
 			visual=string:
 			showVisual=bool:0
 			visualCamAlign=enum:0
@@ -42234,7 +42234,7 @@ END
 			[]
 			[ai % 0 0]
 			[]
-			itemInstance=string:ITRW_BOW_SMALL_02
+			itemInstance=string:ITRWRF_BOW_SMALL_02
 		[]
 		childs1995=int:0
 		[% oCItem:zCVob 0 2193]
@@ -42243,7 +42243,7 @@ END
 			bbox3DWS=rawFloat:-743.815552 1738.99219 661.762329 -706.284668 1771.9635 726.074097 
 			trafoOSToWSRot=raw:b388a83e6341503e9a0c6c3f819ac03ebd0e5e3fd2b6a6be80b45dbf057ce83ea10e563e
 			trafoOSToWSPos=vec3:-719.563354 1761.77991 679.532043
-			vobName=string:ITMW_1H_SWORD_SHORT_01
+			vobName=string:ITMWRF_1H_SWORD_SHORT_01
 			visual=string:
 			showVisual=bool:0
 			visualCamAlign=enum:0
@@ -42255,7 +42255,7 @@ END
 			[]
 			[ai % 0 0]
 			[]
-			itemInstance=string:ITMW_1H_SWORD_SHORT_01
+			itemInstance=string:ITMWRF_1H_SWORD_SHORT_01
 		[]
 		childs1996=int:0
 		[% oCItem:zCVob 0 2194]

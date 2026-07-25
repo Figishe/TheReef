@@ -5,9 +5,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "thereef-balancer"
 version = "0.1.0"
-description = "Deterministic permanent-stat item audit for TheReef worlds."
+description = "Deterministic permanent-item and weapon audit for TheReef worlds."
 requires-python = ">=3.12"
 dependencies = [
+    "daedalus-mock==0.1.0",
     "pandas>=2.2,<4",
 ]
 
@@ -16,4 +17,3 @@ reef-balancer = "balancer.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
-

@@ -1,0 +1,21 @@
+[sources]
+root = "../../../Gothic/_work/data/Scripts/Content"
+encoding = "cp1251"
+entries = [
+    "_intern/Constants.d",
+    "_intern/Classes.d",
+    "AI/AI_Intern/AI_Constants.d",
+    "TheReef/ReefText.d",
+    "Story/Story_Globals.d",
+    "TheReef/TheReefStoryGlobals.d",
+    "Story/Text.d",
+
+    # Keep item declarations in their Reef.src order.
+    "Items/Food.d",
+    "Items/Melee_Weapons.d",
+    "Items/Ranged_Weapons.d",
+    "Items/Weapons.d",
+    "Items/ReefItems.d",
+    "Items/ReefMeleeWeapons.d",
+    "Items/ReefRangedWeapons.d",
+]

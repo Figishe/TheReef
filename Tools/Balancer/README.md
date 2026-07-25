@@ -1,22 +1,32 @@
 # TheReef Balancer
 
-Deterministic audit of permanent-stat items placed in an ASCII Gothic ZEN.
+Deterministic audit of permanent-stat items and weapons placed in an ASCII
+Gothic ZEN.
 
 The tool reads direct `oCItem` VOBs and items listed in `oCMobContainer.contains`,
-assigns each configured item to the nearest configured story anchor, and builds:
+assigns them to the nearest configured story anchor, and builds:
 
 - an item-level pandas DataFrame with coordinates, boosts, nearest world
   waypoint, nearest anchor, sector, and chapter;
-- a cumulative sector report for `rusher` (q25), `median` (q50), and
-  `explorer` (q75).
+- a cumulative stage report for `rusher` (q25), `median` (q50), and
+  `explorer` (q75);
+- a weapon-level DataFrame with live Daedalus damage and stat requirements,
+  plus entry/exit requirement gaps against all three player profiles.
+
+Weapon definitions are evaluated directly from the cp1251 Daedalus sources
+through `Tools/DaedalusMock`. There is no generated item-stat registry to
+refresh after weapon balancing changes. The focused source list lives in
+`config/item_sources.toml` and includes the standard melee, ranged, and named
+weapon files plus `ReefItems.d`, `ReefMeleeWeapons.d`, and
+`ReefRangedWeapons.d`.
 
 The quantiles use an exact discrete distribution. There is no random sampling,
 so the same world and config always produce the same report.
 
-Install the tool into the active Python environment once:
+Install both local tools into the same active Python environment once:
 
 ```powershell
-python -m pip install -e Tools/Balancer
+python -m pip install -e Tools/DaedalusMock -e Tools/Balancer
 ```
 
 Then run from the repository root:
@@ -24,13 +34,15 @@ Then run from the repository root:
 ```powershell
 python Tools/Balancer/balance.py items
 python Tools/Balancer/balance.py progression
+python Tools/Balancer/balance.py weapons
 python Tools/Balancer/balance.py all
 ```
 
-The existing `Tools/TTS/.venv` already contains pandas, so it can also run the
-tool without installing anything into the system Python:
+The existing `Tools/TTS/.venv` contains pandas, but DaedalusMock must also be
+installed into it before that interpreter can build weapon reports:
 
 ```powershell
+Tools\TTS\.venv\Scripts\python.exe -m pip install -e Tools/DaedalusMock -e Tools/Balancer
 Tools\TTS\.venv\Scripts\python.exe Tools/Balancer/balance.py progression
 ```
 
@@ -40,22 +52,81 @@ Optional arguments:
 python Tools/Balancer/balance.py items --world path/to/WORLD.ZEN --config path/to/config.toml
 python Tools/Balancer/balance.py items --csv tmp/balance-items.csv
 python Tools/Balancer/balance.py progression --md tmp/balance-progression.md
+python Tools/Balancer/balance.py weapons --csv tmp/balance-weapons.csv
 python Tools/Balancer/balance.py all --markdown tmp/balance-report.md
 ```
 
 `--markdown` (короткая форма `--md`) записывает выбранный отчёт в UTF-8
-Markdown вместо вывода таблиц в консоль. Для режима `all` обе таблицы попадают
+Markdown вместо вывода таблиц в консоль. Для режима `all` все таблицы попадают
 в один файл. Родительская директория создаётся автоматически. У координат и
 дистанций в Markdown отбрасывается дробная часть для читаемости; CSV сохраняет
 полную точность.
 
-Extend `config/reefcoast.toml` to register more permanent items or to add and
-reorder sectors and anchor waypoints. Item instance and waypoint matching is
-case-insensitive. Missing configured anchors fail the run deliberately so a
-renamed waypoint cannot silently move items to the wrong story sector.
+Configured stages are linear by-design progression gates. Sectors assigned to
+the same stage are equivalent: their display order does not imply that one was
+explored before another. The current chapter-one sequence begins with:
+
+```text
+arrival -> planks (barn, cape, rock_above_arrival) -> forest
+```
+
+Progression contains both the player state on entry to a stage and the state
+after its loot distribution. Every weapon profile therefore has signed
+`entry_gap` and `exit_gap` values:
+
+```text
+gap = required_value - player_stat
+positive = ahead
+zero     = on_curve
+negative = behind
+```
+
+The derived stage status is `available_on_entry`, `unlocked_during_stage`, or
+`ahead_after_stage`.
+
+Extend `config/reefcoast.toml` to register more permanent items, define linear
+stages, or add sectors and anchor waypoints. Sector `order` controls display
+only; progression uses the assigned stage and its order. Item instance and
+waypoint matching is case-insensitive. Missing configured anchors fail the run
+deliberately so a renamed waypoint cannot silently move items to the wrong
+story sector.
 
 `Signet_Ring` is counted as an available equipment boost, not as a consumed
 permanent bonus. Its container position is used for geographical assignment.
+
+If a weapon is declared in a new Daedalus file outside the standard item
+sources, add that source file to `config/item_sources.toml` in the same order as
+`Gothic/_work/data/Scripts/Content/Reef.src`. This is source selection only;
+weapon characteristics continue to come from the evaluated `C_ITEM`.
+
+## TheReef weapon ownership
+
+Weapons whose progression is controlled by TheReef use project-owned
+instances:
+
+```text
+ItMw_1H_Sword_Long_01 -> ItMwRf_1H_Sword_Long_01
+ItRw_Bow_Small_05     -> ItRwRf_Bow_Small_05
+```
+
+Keep melee mechanics in `Items/ReefMeleeWeapons.d`, ranged mechanics in
+`Items/ReefRangedWeapons.d`, and localized `*_NAME` constants in
+`TheReef/ReefText.d`. Do not rebalance the corresponding vanilla instance:
+language builds are allowed to supply their own original `Melee_Weapons.d` and
+`Ranged_Weapons.d`.
+
+When adding a new TheReef weapon:
+
+1. Copy the relevant mechanical and visual fields into a new `ItMwRf_*` or
+   `ItRwRf_*` instance.
+2. Replace the literal `name` with an instance-specific `*_NAME` constant from
+   `ReefText.d`.
+3. Replace every project-owned ZEN or script reference with the new instance.
+4. Run the Balancer weapon report and the focused DaedalusMock parse test.
+
+`scripts/migrate_reef_weapons.py` contains the checked old-to-new mapping for
+the initial `REEFCOAST_UC.ZEN` migration. It is idempotent so it can also repair
+a world re-exported from the pre-migration ZEN.
 
 Run deterministic tests:
 

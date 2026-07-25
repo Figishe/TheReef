@@ -37,9 +37,26 @@ class ItemDefinition:
 
 
 @dataclass(frozen=True)
+class WeaponDefinition:
+    instance: str
+    display_name: str
+    weapon_type: str
+    damage: int
+    required_stat: str
+    required_value: int
+
+
+@dataclass(frozen=True)
+class StageDefinition:
+    name: str
+    chapter: int
+    order: int
+
+
+@dataclass(frozen=True)
 class SectorDefinition:
     name: str
     chapter: int
     order: int
     anchors: tuple[str, ...]
-
+    stage: str = ""
