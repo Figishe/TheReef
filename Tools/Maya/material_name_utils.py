@@ -128,6 +128,13 @@ def material_texture_keys(material_name):
     if stripped_key not in keys:
         keys.append(stripped_key)
 
+    plain_duplicate = duplicate_base_name(material_name)
+    plain_duplicate_key = (
+        normalize_texture_key(plain_duplicate) if plain_duplicate else None
+    )
+    if plain_duplicate_key and plain_duplicate_key not in keys:
+        keys.append(plain_duplicate_key)
+
     return keys
 
 

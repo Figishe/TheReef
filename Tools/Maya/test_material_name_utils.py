@@ -27,6 +27,12 @@ class MaterialNameUtilsTests(unittest.TestCase):
             ["ow_lob_tree_v9_1", "ow_lob_tree_v9"],
         )
 
+    def test_texture_keys_try_plain_duplicate_suffix_after_exact_name(self):
+        self.assertEqual(
+            material_texture_keys("OWODFLTRGRASSLIDA1"),
+            ["owodfltrgrasslida1", "owodfltrgrasslida"],
+        )
+
     def test_texture_key_keeps_real_trailing_digits(self):
         self.assertEqual(material_texture_key("OW_LOB_TREE_V9"), "ow_lob_tree_v9")
 

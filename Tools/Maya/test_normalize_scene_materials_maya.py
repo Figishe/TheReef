@@ -126,6 +126,37 @@ class NormalizeSceneMaterialsMayaTests(unittest.TestCase):
         )
         self.assertEqual(len(connected_files), 1)
 
+    def test_plain_numbered_duplicate_uses_unsuffixed_texture(self):
+        texture_path = self.texture_folder / "OwOdFlTrGrassLiDa.tga"
+        texture_path.write_bytes(b"")
+        material = cmds.shadingNode(
+            "lambert",
+            asShader=True,
+            name="OWODFLTRGRASSLIDA1",
+        )
+        engine = cmds.sets(
+            renderable=True,
+            noSurfaceShader=True,
+            empty=True,
+            name=material + "SG",
+        )
+        cmds.connectAttr(material + ".outColor", engine + ".surfaceShader")
+
+        normalize_scene_materials.run(preview=False)
+
+        canonical_material = "OwOdFlTrGrassLiDa"
+        connected_files = cmds.listConnections(
+            canonical_material + ".color",
+            source=True,
+            destination=False,
+            type="file",
+        )
+        self.assertEqual(len(connected_files), 1)
+        self.assertEqual(
+            os.path.normcase(cmds.getAttr(connected_files[0] + ".fileTextureName")),
+            os.path.normcase(str(texture_path)),
+        )
+
     def test_intentional_material_name_override_does_not_inherit_pml_name(self):
         (self.texture_folder / "OW_W_PORTALFORESTS.TGA").write_bytes(b"")
         (self.library_folder / "PORTALS.PML").write_text(
