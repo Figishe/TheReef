@@ -4,6 +4,45 @@ dexterity = 10
 max_mana = 20
 max_hp = 60
 
+# Representative builds for monster hits-to-kill. Critical power doubles only
+# weapon damage; strength is added once. Ranged presets ignore strength.
+
+[[combat_presets]]
+name = "early_edge"
+damage_type = "edge"
+strength = 20
+weapon_damage = 30
+
+[[combat_presets]]
+name = "mid_edge"
+damage_type = "edge"
+strength = 30
+weapon_damage = 45
+
+[[combat_presets]]
+name = "late_edge"
+damage_type = "edge"
+strength = 40
+weapon_damage = 55
+
+[[combat_presets]]
+name = "late_blunt"
+damage_type = "blunt"
+strength = 40
+weapon_damage = 60
+
+[[combat_presets]]
+name = "mid_bow"
+damage_type = "point"
+weapon_damage = 48
+ranged = true
+
+[[combat_presets]]
+name = "late_bow"
+damage_type = "point"
+weapon_damage = 68
+ranged = true
+
 # discovery_probability is the chance that a generic playthrough finds and uses
 # one physical copy. Quantiles are calculated exactly from these probabilities.
 

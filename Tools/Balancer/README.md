@@ -12,6 +12,10 @@ assigns them to the nearest configured story anchor, and builds:
   `explorer` (q75);
 - a weapon-level DataFrame with live Daedalus damage and stat requirements,
   plus entry/exit requirement gaps against all three player profiles.
+- a monster durability report sourced from the `Mst_*` files used by
+  `Story/Startup.d`, plus Harpy and both Black Goblin variants;
+- configurable normal/critical hits-to-kill presets and the best damage power
+  currently reachable by each progression profile at every stage exit.
 
 Weapon definitions are evaluated directly from the cp1251 Daedalus sources
 through `Tools/DaedalusMock`. There is no generated item-stat registry to
@@ -35,6 +39,9 @@ Then run from the repository root:
 python Tools/Balancer/balance.py items
 python Tools/Balancer/balance.py progression
 python Tools/Balancer/balance.py weapons
+python Tools/Balancer/balance.py monsters
+python Tools/Balancer/balance.py combat
+python Tools/Balancer/balance.py power
 python Tools/Balancer/balance.py all
 ```
 
@@ -83,6 +90,36 @@ negative = behind
 
 The derived stage status is `available_on_entry`, `unlocked_during_stage`, or
 `ahead_after_stage`.
+
+## Monsters and damage power
+
+The monster report scans `Wld_InsertNpc(...)` calls in `Story/Startup.d`,
+selects the `AI/Monster/MST_*.d` files that declare those instances, and
+materializes their final `C_NPC` values through DaedalusMock. `Harpie`,
+`BlackGobboMace`, and `BlackGobboWarrior` are included even when only a
+mission-specific derivative or no copy is inserted at startup.
+
+Combat presets live in `config/reefcoast.toml`. Their power follows the Gothic
+1 model used by this project:
+
+```text
+normal melee power   = strength + weapon damage
+critical melee power = strength + 2 * weapon damage
+normal ranged power  = weapon damage
+critical ranged power = 2 * weapon damage
+effective damage     = max(power - matching protection, 0)
+hits to kill         = ceil(hitpoints / effective damage)
+```
+
+`blocked` means that protection completely absorbs the selected preset.
+Critical hits in this report mean an all-critical comparison, not an average
+that includes the character's critical chance.
+
+The `power` report takes the stage-exit STR/DEX of each
+`rusher`/`median`/`explorer` profile and selects the strongest already placed
+weapon whose requirement that profile satisfies. It reports edge, blunt, and
+point power separately. This is an optimistic arsenal ceiling: weapon
+discovery probability is not yet modelled.
 
 Extend `config/reefcoast.toml` to register more permanent items, define linear
 stages, or add sectors and anchor waypoints. Sector `order` controls display

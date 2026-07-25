@@ -44,6 +44,32 @@ class WeaponDefinition:
     damage: int
     required_stat: str
     required_value: int
+    damage_type: str = "edge"
+
+
+@dataclass(frozen=True)
+class MonsterDefinition:
+    instance: str
+    display_name: str
+    source_mst: str
+    spawn_count: int
+    strength: int
+    hitpoints: int
+    protection_blunt: int
+    protection_edge: int
+    protection_point: int
+    protection_fire: int
+    protection_fly: int
+    protection_magic: int
+
+
+@dataclass(frozen=True)
+class CombatPreset:
+    name: str
+    damage_type: str
+    strength: int
+    weapon_damage: int
+    ranged: bool = False
 
 
 @dataclass(frozen=True)

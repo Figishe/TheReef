@@ -64,6 +64,9 @@ def load_weapon_definitions(
         "ITEM_CROSSBOW",
         "ATR_STRENGTH",
         "ATR_DEXTERITY",
+        "DAM_BLUNT",
+        "DAM_EDGE",
+        "DAM_POINT",
     )
     constants = {
         name: int(interpreter.get_global(name)) for name in constant_names
@@ -102,6 +105,13 @@ def load_weapon_definitions(
             damage=_int_field(item, "damageTotal"),
             required_stat=required_stat,
             required_value=required_value,
+            damage_type=(
+                "blunt"
+                if _int_field(item, "damagetype") & constants["DAM_BLUNT"]
+                else "point"
+                if _int_field(item, "damagetype") & constants["DAM_POINT"]
+                else "edge"
+            ),
         )
 
     if not definitions:

@@ -11,7 +11,10 @@ TOOL_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOL_ROOT))
 
 from balancer.analysis import (
+    build_combat_frame,
     build_item_frame,
+    build_monster_frame,
+    build_player_power_frame,
     build_progression_frame,
     build_weapon_frame,
 )
@@ -19,7 +22,9 @@ from balancer.cli import _markdown_table, main
 from balancer.config import BalanceConfig
 from balancer.config import load_config
 from balancer.models import (
+    CombatPreset,
     ItemDefinition,
+    MonsterDefinition,
     SectorDefinition,
     StageDefinition,
     WeaponDefinition,
@@ -214,6 +219,122 @@ class BalancerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "NO_SUCH_WP"):
             build_item_frame(parse_zen(self.zen_path), broken)
 
+    def test_combat_hits_apply_resistance_and_critical_weapon_damage(self) -> None:
+        monsters = build_monster_frame(
+            {
+                "HARPIE": MonsterDefinition(
+                    "HARPIE",
+                    "Гарпия",
+                    "MST_Harpie.d",
+                    3,
+                    85,
+                    200,
+                    50,
+                    30,
+                    10,
+                    0,
+                    0,
+                    50,
+                )
+            }
+        )
+        combat = build_combat_frame(
+            monsters,
+            (
+                CombatPreset(
+                    "late_edge",
+                    "edge",
+                    strength=40,
+                    weapon_damage=55,
+                ),
+                CombatPreset(
+                    "late_bow",
+                    "point",
+                    strength=0,
+                    weapon_damage=68,
+                    ranged=True,
+                ),
+            ),
+        )
+
+        edge = combat[combat["preset"] == "late_edge"].iloc[0]
+        bow = combat[combat["preset"] == "late_bow"].iloc[0]
+        self.assertEqual(
+            (
+                edge["normal_power"],
+                edge["normal_damage"],
+                edge["normal_hits"],
+                edge["critical_power"],
+                edge["critical_damage"],
+                edge["critical_hits"],
+            ),
+            (95, 65, 4, 150, 120, 2),
+        )
+        self.assertEqual(
+            (
+                bow["normal_power"],
+                bow["normal_hits"],
+                bow["critical_power"],
+                bow["critical_hits"],
+            ),
+            (68, 4, 136, 2),
+        )
+
+    def test_player_power_uses_best_stat_usable_weapon(self) -> None:
+        progression = pd.DataFrame(
+            [
+                {
+                    "chapter": 1,
+                    "stage": "road",
+                    "stage_order": 10,
+                    "median_strength_exit": 24,
+                    "median_dexterity_exit": 20,
+                    "rusher_strength_exit": 20,
+                    "rusher_dexterity_exit": 20,
+                    "explorer_strength_exit": 30,
+                    "explorer_dexterity_exit": 25,
+                }
+            ]
+        )
+        weapons = pd.DataFrame(
+            [
+                {
+                    "instance": "SWORD",
+                    "display_name": "Sword",
+                    "damage_type": "edge",
+                    "damage": 40,
+                    "required_value": 24,
+                    "stage_order": 10,
+                },
+                {
+                    "instance": "BIG_SWORD",
+                    "display_name": "Big Sword",
+                    "damage_type": "edge",
+                    "damage": 55,
+                    "required_value": 30,
+                    "stage_order": 10,
+                },
+            ]
+        )
+
+        power = build_player_power_frame(progression, weapons)
+        median = power[
+            (power["profile"] == "median")
+            & (power["damage_type"] == "edge")
+        ].iloc[0]
+        explorer = power[
+            (power["profile"] == "explorer")
+            & (power["damage_type"] == "edge")
+        ].iloc[0]
+        self.assertEqual(
+            (median["weapon_instance"], median["normal_power"]),
+            ("SWORD", 64),
+        )
+        self.assertEqual(
+            (explorer["weapon_instance"], explorer["critical_power"]),
+            ("BIG_SWORD", 140),
+        )
+
 
 class ReefCoastRegressionTests(unittest.TestCase):
     def _repo_inputs(self) -> tuple[Path, Path, Path, Path]:
@@ -300,6 +421,40 @@ class ReefCoastRegressionTests(unittest.TestCase):
             )
         )
 
+    def test_startup_monsters_materialize_live_hp_and_resists(self) -> None:
+        from balancer.daedalus_monsters import load_monster_definitions
+
+        repo_root = TOOL_ROOT.parents[1]
+        content_root = (
+            repo_root / "Gothic" / "_work" / "data" / "Scripts" / "Content"
+        )
+        definitions = load_monster_definitions(
+            content_root,
+            content_root / "Story" / "Startup.d",
+            TOOL_ROOT / "config" / "monster_external_symbols.toml",
+        )
+
+        harpie = definitions["HARPIE"]
+        black_gobbo = definitions["BLACKGOBBOMACE"]
+        self.assertEqual(
+            (
+                harpie.display_name,
+                harpie.spawn_count,
+                harpie.hitpoints,
+                harpie.protection_blunt,
+                harpie.protection_edge,
+                harpie.protection_point,
+            ),
+            ("Гарпия", 3, 200, 50, 30, 10),
+        )
+        self.assertEqual(
+            (
+                black_gobbo.spawn_count,
+                black_gobbo.strength,
+                black_gobbo.hitpoints,
+            ),
+            (4, 55, 80),
+        )
     def test_herb_registry_has_no_large_boosts(self) -> None:
         reef_config = load_config(TOOL_ROOT / "config" / "reefcoast.toml")
         herbs = [

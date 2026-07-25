@@ -8,6 +8,8 @@ import pandas as pd
 
 from .config import BalanceConfig
 from .models import (
+    CombatPreset,
+    MonsterDefinition,
     STAT_NAMES,
     SectorDefinition,
     StageDefinition,
@@ -58,6 +60,7 @@ WEAPON_COLUMNS = [
     "stage_order",
     "chapter",
     "damage",
+    "damage_type",
     "required_stat",
     "required_value",
     "rusher_entry_stat",
@@ -75,6 +78,55 @@ WEAPON_COLUMNS = [
     "explorer_exit_stat",
     "explorer_exit_gap",
     "explorer_stage_status",
+]
+
+MONSTER_COLUMNS = [
+    "instance",
+    "display_name",
+    "source_mst",
+    "spawn_count",
+    "strength",
+    "hitpoints",
+    "protection_blunt",
+    "protection_edge",
+    "protection_point",
+    "protection_fire",
+    "protection_fly",
+    "protection_magic",
+]
+
+COMBAT_COLUMNS = [
+    "preset",
+    "damage_type",
+    "strength",
+    "weapon_damage",
+    "ranged",
+    "normal_power",
+    "critical_power",
+    "monster",
+    "monster_name",
+    "hitpoints",
+    "protection",
+    "normal_damage",
+    "normal_hits",
+    "critical_damage",
+    "critical_hits",
+]
+
+PLAYER_POWER_COLUMNS = [
+    "chapter",
+    "stage",
+    "stage_order",
+    "chapter_end",
+    "profile",
+    "damage_type",
+    "player_stat",
+    "weapon_instance",
+    "weapon_name",
+    "weapon_damage",
+    "weapon_requirement",
+    "normal_power",
+    "critical_power",
 ]
 
 
@@ -249,6 +301,7 @@ def build_weapon_frame(
                 "display_name": definition.display_name,
                 "weapon_type": definition.weapon_type,
                 "damage": definition.damage,
+                "damage_type": definition.damage_type,
                 "required_stat": definition.required_stat,
                 "required_value": definition.required_value,
             }
@@ -290,6 +343,142 @@ def build_weapon_frame(
         kind="stable",
         ignore_index=True,
     )
+
+
+def build_monster_frame(
+    definitions: dict[str, MonsterDefinition],
+) -> pd.DataFrame:
+    rows = [
+        {
+            "instance": definition.instance,
+            "display_name": definition.display_name,
+            "source_mst": definition.source_mst,
+            "spawn_count": definition.spawn_count,
+            "strength": definition.strength,
+            "hitpoints": definition.hitpoints,
+            "protection_blunt": definition.protection_blunt,
+            "protection_edge": definition.protection_edge,
+            "protection_point": definition.protection_point,
+            "protection_fire": definition.protection_fire,
+            "protection_fly": definition.protection_fly,
+            "protection_magic": definition.protection_magic,
+        }
+        for definition in definitions.values()
+    ]
+    frame = pd.DataFrame(rows, columns=MONSTER_COLUMNS)
+    if frame.empty:
+        return frame
+    return frame.sort_values(
+        ["hitpoints", "instance"], kind="stable", ignore_index=True
+    )
+
+
+def _hits_to_kill(hitpoints: int, damage: int) -> object:
+    if damage <= 0:
+        return pd.NA
+    return math.ceil(hitpoints / damage)
+
+
+def build_combat_frame(
+    monsters: pd.DataFrame,
+    presets: tuple[CombatPreset, ...],
+) -> pd.DataFrame:
+    rows: list[dict[str, object]] = []
+    for preset in presets:
+        normal_power = preset.weapon_damage
+        critical_power = 2 * preset.weapon_damage
+        if not preset.ranged:
+            normal_power += preset.strength
+            critical_power += preset.strength
+        protection_column = f"protection_{preset.damage_type}"
+        if protection_column not in monsters.columns:
+            raise ValueError(f"Monster report is missing {protection_column}")
+        for monster in monsters.itertuples(index=False):
+            protection = int(getattr(monster, protection_column))
+            normal_damage = max(normal_power - protection, 0)
+            critical_damage = max(critical_power - protection, 0)
+            rows.append(
+                {
+                    "preset": preset.name,
+                    "damage_type": preset.damage_type,
+                    "strength": preset.strength,
+                    "weapon_damage": preset.weapon_damage,
+                    "ranged": preset.ranged,
+                    "normal_power": normal_power,
+                    "critical_power": critical_power,
+                    "monster": monster.instance,
+                    "monster_name": monster.display_name,
+                    "hitpoints": int(monster.hitpoints),
+                    "protection": protection,
+                    "normal_damage": normal_damage,
+                    "normal_hits": _hits_to_kill(
+                        int(monster.hitpoints), normal_damage
+                    ),
+                    "critical_damage": critical_damage,
+                    "critical_hits": _hits_to_kill(
+                        int(monster.hitpoints), critical_damage
+                    ),
+                }
+            )
+    return pd.DataFrame(rows, columns=COMBAT_COLUMNS)
+
+
+def build_player_power_frame(
+    progression: pd.DataFrame,
+    weapons: pd.DataFrame,
+) -> pd.DataFrame:
+    if progression.empty:
+        return pd.DataFrame(columns=PLAYER_POWER_COLUMNS)
+    chapter_end_orders = progression.groupby("chapter")["stage_order"].max().to_dict()
+    rows: list[dict[str, object]] = []
+    for stage in progression.itertuples(index=False):
+        available = weapons[weapons["stage_order"] <= stage.stage_order]
+        for profile in ("rusher", "median", "explorer"):
+            for damage_type in ("edge", "blunt", "point"):
+                stat_name = "dexterity" if damage_type == "point" else "strength"
+                player_stat = int(
+                    getattr(stage, f"{profile}_{stat_name}_exit")
+                )
+                candidates = available[
+                    (available["damage_type"] == damage_type)
+                    & (available["required_value"] <= player_stat)
+                ].drop_duplicates("instance")
+                if candidates.empty:
+                    continue
+                ranged = damage_type == "point"
+                candidates = candidates.copy()
+                candidates["_normal_power"] = candidates["damage"] + (
+                    0 if ranged else player_stat
+                )
+                candidates["_critical_power"] = 2 * candidates["damage"] + (
+                    0 if ranged else player_stat
+                )
+                best = candidates.sort_values(
+                    ["_normal_power", "damage", "required_value", "instance"],
+                    ascending=[False, False, True, True],
+                    kind="stable",
+                ).iloc[0]
+                rows.append(
+                    {
+                        "chapter": int(stage.chapter),
+                        "stage": stage.stage,
+                        "stage_order": int(stage.stage_order),
+                        "chapter_end": (
+                            int(stage.stage_order)
+                            == int(chapter_end_orders[int(stage.chapter)])
+                        ),
+                        "profile": profile,
+                        "damage_type": damage_type,
+                        "player_stat": player_stat,
+                        "weapon_instance": best["instance"],
+                        "weapon_name": best["display_name"],
+                        "weapon_damage": int(best["damage"]),
+                        "weapon_requirement": int(best["required_value"]),
+                        "normal_power": int(best["_normal_power"]),
+                        "critical_power": int(best["_critical_power"]),
+                    }
+                )
+    return pd.DataFrame(rows, columns=PLAYER_POWER_COLUMNS)
 
 
 def _quantile_of_weighted_bernoulli(

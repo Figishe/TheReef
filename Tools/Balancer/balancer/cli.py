@@ -5,7 +5,14 @@ from pathlib import Path
 
 import pandas as pd
 
-from .analysis import build_item_frame, build_progression_frame, build_weapon_frame
+from .analysis import (
+    build_combat_frame,
+    build_item_frame,
+    build_monster_frame,
+    build_player_power_frame,
+    build_progression_frame,
+    build_weapon_frame,
+)
 from .config import load_config
 from .zen import parse_zen
 
@@ -15,6 +22,9 @@ REPO_ROOT = TOOL_ROOT.parents[1]
 DEFAULT_CONFIG = TOOL_ROOT / "config" / "reefcoast.toml"
 DEFAULT_ITEM_MANIFEST = TOOL_ROOT / "config" / "item_sources.toml"
 DEFAULT_ITEM_EXTERNALS = TOOL_ROOT / "config" / "item_external_symbols.toml"
+DEFAULT_MONSTER_EXTERNALS = TOOL_ROOT / "config" / "monster_external_symbols.toml"
+DEFAULT_CONTENT_ROOT = REPO_ROOT / "Gothic" / "_work" / "data" / "Scripts" / "Content"
+DEFAULT_STARTUP = DEFAULT_CONTENT_ROOT / "Story" / "Startup.d"
 DEFAULT_WORLD = (
     REPO_ROOT / "Gothic" / "_work" / "data" / "Worlds" / "TheReef" / "REEFCOAST_UC.ZEN"
 )
@@ -29,12 +39,23 @@ WHOLE_NUMBER_MARKDOWN_COLUMNS = {
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Audit permanent stat items in a Gothic ASCII ZEN."
+        description=(
+            "Audit stat progression, placed weapons, and monster durability "
+            "for TheReef."
+        )
     )
     parser.add_argument(
         "report",
         nargs="?",
-        choices=("items", "progression", "weapons", "all"),
+        choices=(
+            "items",
+            "progression",
+            "weapons",
+            "monsters",
+            "combat",
+            "power",
+            "all",
+        ),
         default="all",
     )
     parser.add_argument("--world", type=Path, default=DEFAULT_WORLD)
@@ -50,6 +71,14 @@ def _parser() -> argparse.ArgumentParser:
         type=Path,
         default=DEFAULT_ITEM_EXTERNALS,
         help="External symbols for the focused Daedalus item manifest.",
+    )
+    parser.add_argument("--content-root", type=Path, default=DEFAULT_CONTENT_ROOT)
+    parser.add_argument("--startup", type=Path, default=DEFAULT_STARTUP)
+    parser.add_argument(
+        "--monster-externals",
+        type=Path,
+        default=DEFAULT_MONSTER_EXTERNALS,
+        help="External symbols for the focused Mst_* Daedalus source slice.",
     )
     parser.add_argument(
         "--csv",
@@ -135,6 +164,7 @@ def _weapon_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
         "instance",
         "display_name",
         "weapon_type",
+        "damage_type",
         "damage",
     ]
     compact = frame[columns].copy()
@@ -157,6 +187,72 @@ def _weapon_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
             axis=1,
         )
     return compact
+
+
+def _monster_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
+    compact = frame[
+        [
+            "instance",
+            "display_name",
+            "spawn_count",
+            "strength",
+            "hitpoints",
+        ]
+    ].copy()
+    compact["resists"] = frame.apply(
+        lambda row: (
+            f"B {row['protection_blunt']}, E {row['protection_edge']}, "
+            f"P {row['protection_point']}, FI {row['protection_fire']}, "
+            f"FL {row['protection_fly']}, M {row['protection_magic']}"
+        ),
+        axis=1,
+    )
+    compact["mst"] = frame["source_mst"].map(lambda value: Path(value).name)
+    return compact
+
+
+def _hit_label(value: object) -> str:
+    return "blocked" if pd.isna(value) else str(int(value))
+
+
+def _combat_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
+    if frame.empty:
+        return frame
+    base = frame[
+        ["monster", "monster_name", "hitpoints"]
+    ].drop_duplicates("monster")
+    compact = base.set_index("monster")
+    for preset in frame["preset"].drop_duplicates():
+        rows = frame[frame["preset"] == preset].set_index("monster")
+        compact[str(preset)] = rows.apply(
+            lambda row: (
+                f"{_hit_label(row['normal_hits'])}/"
+                f"{_hit_label(row['critical_hits'])}"
+            ),
+            axis=1,
+        )
+    return compact.reset_index()
+
+
+def _player_power_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
+    if frame.empty:
+        return frame
+    base = frame[
+        ["chapter", "stage", "chapter_end", "profile"]
+    ].drop_duplicates()
+    compact = base.set_index(["chapter", "stage", "chapter_end", "profile"])
+    for damage_type in ("edge", "blunt", "point"):
+        rows = frame[frame["damage_type"] == damage_type].set_index(
+            ["chapter", "stage", "chapter_end", "profile"]
+        )
+        compact[damage_type] = rows.apply(
+            lambda row: (
+                f"{row['normal_power']}/{row['critical_power']} "
+                f"{row['weapon_name']} ({row['weapon_damage']})"
+            ),
+            axis=1,
+        )
+    return compact.reset_index().fillna("-")
 
 
 def _markdown_cell(column: str, value: object) -> str:
@@ -187,6 +283,9 @@ def _markdown_report(
     items: pd.DataFrame,
     progression: pd.DataFrame,
     weapons: pd.DataFrame,
+    monsters: pd.DataFrame,
+    combat: pd.DataFrame,
+    power: pd.DataFrame,
 ) -> str:
     sections: list[str] = ["# TheReef balance report"]
     if report in ("items", "all"):
@@ -200,6 +299,26 @@ def _markdown_report(
         compact = _weapon_console_frame(weapons)
         body = "_No placed weapons._" if compact.empty else _markdown_table(compact)
         sections.append(f"## Placed weapons\n\n{body}")
+    if report in ("monsters", "all"):
+        compact = _monster_console_frame(monsters)
+        body = "_No monsters._" if compact.empty else _markdown_table(compact)
+        sections.append(f"## Monster durability\n\n{body}")
+    if report in ("combat", "all"):
+        compact = _combat_console_frame(combat)
+        body = "_No combat presets._" if compact.empty else _markdown_table(compact)
+        sections.append(
+            "## Hits to kill\n\n"
+            "_Cells are normal/critical hits; blocked means zero effective damage._\n\n"
+            f"{body}"
+        )
+    if report in ("power", "all"):
+        compact = _player_power_console_frame(power)
+        body = "_No player power rows._" if compact.empty else _markdown_table(compact)
+        sections.append(
+            "## Player damage power\n\n"
+            "_Cells are normal/critical power and the best stat-usable placed weapon._\n\n"
+            f"{body}"
+        )
     return "\n\n".join(sections) + "\n"
 
 
@@ -210,18 +329,43 @@ def main(argv: list[str] | None = None) -> int:
     items = build_item_frame(world, config)
     progression = build_progression_frame(items, config)
     weapons = pd.DataFrame()
-    if args.report in ("weapons", "all"):
+    if args.report in ("weapons", "power", "all"):
         from .daedalus_items import load_weapon_definitions
 
         definitions = load_weapon_definitions(
             args.item_manifest, args.item_externals
         )
         weapons = build_weapon_frame(world, config, definitions, progression)
+    monsters = pd.DataFrame()
+    combat = pd.DataFrame()
+    if args.report in ("monsters", "combat", "all"):
+        from .daedalus_monsters import load_monster_definitions
+
+        monsters = build_monster_frame(
+            load_monster_definitions(
+                args.content_root,
+                args.startup,
+                args.monster_externals,
+            )
+        )
+    if args.report in ("combat", "all"):
+        combat = build_combat_frame(monsters, config.combat_presets)
+    power = pd.DataFrame()
+    if args.report in ("power", "all"):
+        power = build_player_power_frame(progression, weapons)
 
     if args.markdown:
         args.markdown.parent.mkdir(parents=True, exist_ok=True)
         args.markdown.write_text(
-            _markdown_report(args.report, items, progression, weapons),
+            _markdown_report(
+                args.report,
+                items,
+                progression,
+                weapons,
+                monsters,
+                combat,
+                power,
+            ),
             encoding="utf-8",
         )
     else:
@@ -235,15 +379,36 @@ def main(argv: list[str] | None = None) -> int:
             if args.report == "all":
                 print()
             _print_frame("Placed weapons", _weapon_console_frame(weapons))
+        if args.report in ("monsters", "all"):
+            if args.report == "all":
+                print()
+            _print_frame("Monster durability", _monster_console_frame(monsters))
+        if args.report in ("combat", "all"):
+            if args.report == "all":
+                print()
+            _print_frame(
+                "Hits to kill (normal/critical)",
+                _combat_console_frame(combat),
+            )
+        if args.report in ("power", "all"):
+            if args.report == "all":
+                print()
+            _print_frame(
+                "Player damage power (normal/critical)",
+                _player_power_console_frame(power),
+            )
     if args.csv:
         if args.report == "all":
             raise SystemExit(
-                "--csv requires the items, progression, or weapons report"
+                "--csv requires one concrete report"
             )
         selected = {
             "items": items,
             "progression": progression,
             "weapons": weapons,
+            "monsters": monsters,
+            "combat": combat,
+            "power": power,
         }[args.report]
         args.csv.parent.mkdir(parents=True, exist_ok=True)
         selected.to_csv(args.csv, index=False)

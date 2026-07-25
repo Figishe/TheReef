@@ -4,7 +4,13 @@ from dataclasses import dataclass
 from pathlib import Path
 import tomllib
 
-from .models import ItemDefinition, STAT_NAMES, SectorDefinition, StageDefinition
+from .models import (
+    CombatPreset,
+    ItemDefinition,
+    STAT_NAMES,
+    SectorDefinition,
+    StageDefinition,
+)
 
 
 @dataclass(frozen=True)
@@ -13,6 +19,7 @@ class BalanceConfig:
     sectors: tuple[SectorDefinition, ...]
     baseline: dict[str, int]
     stages: tuple[StageDefinition, ...] = ()
+    combat_presets: tuple[CombatPreset, ...] = ()
 
 
 def _upper(value: str) -> str:
@@ -96,6 +103,32 @@ def load_config(path: str | Path) -> BalanceConfig:
         )
 
     sectors.sort(key=lambda sector: sector.order)
+    combat_presets: list[CombatPreset] = []
+    seen_preset_names: set[str] = set()
+    for entry in raw.get("combat_presets", []):
+        name = str(entry["name"])
+        if name in seen_preset_names:
+            raise ValueError(f"Duplicate combat preset: {name}")
+        seen_preset_names.add(name)
+        damage_type = str(entry["damage_type"]).casefold()
+        if damage_type not in {"blunt", "edge", "point"}:
+            raise ValueError(
+                f"Unknown damage type for combat preset {name}: {damage_type}"
+            )
+        ranged = bool(entry.get("ranged", damage_type == "point"))
+        strength = int(entry.get("strength", 0))
+        weapon_damage = int(entry["weapon_damage"])
+        if strength < 0 or weapon_damage < 0:
+            raise ValueError(f"Combat preset values must be non-negative: {name}")
+        combat_presets.append(
+            CombatPreset(
+                name=name,
+                damage_type=damage_type,
+                strength=strength,
+                weapon_damage=weapon_damage,
+                ranged=ranged,
+            )
+        )
     if not items:
         raise ValueError("The item registry is empty")
     if not sectors:
@@ -136,4 +169,5 @@ def load_config(path: str | Path) -> BalanceConfig:
         sectors=tuple(sectors),
         baseline=baseline,
         stages=tuple(stages),
+        combat_presets=tuple(combat_presets),
     )

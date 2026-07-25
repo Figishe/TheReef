@@ -1,0 +1,53 @@
+# Engine functions used while materializing the focused Mst_* source slice.
+
+[[data]]
+name = "ItMw_1H_Nailmace_01"
+type = "C_ITEM"
+
+[[data]]
+name = "ItMw_1H_Mace_01"
+type = "C_ITEM"
+
+[[data]]
+name = "ItMw_1H_Club_01"
+type = "C_ITEM"
+
+[[data]]
+name = "ItMw_1H_Sword_Old_01"
+type = "C_ITEM"
+
+[[data]]
+name = "ItFoMuttonRaw"
+type = "C_ITEM"
+
+[[data]]
+name = "ItAt_Meatbug_01"
+type = "C_ITEM"
+
+[[functions]]
+name = "Mdl_ApplyOverlayMds"
+returns = "void"
+
+[[functions]]
+name = "Mdl_SetModelScale"
+returns = "void"
+
+[[functions]]
+name = "Mdl_SetVisual"
+returns = "void"
+
+[[functions]]
+name = "Mdl_SetVisualBody"
+returns = "void"
+
+[[functions]]
+name = "Npc_SetToFightMode"
+returns = "void"
+
+[[functions]]
+name = "CreateInvItems"
+returns = "void"
+
+[[functions]]
+name = "ZS_MM_AllScheduler"
+returns = "void"
