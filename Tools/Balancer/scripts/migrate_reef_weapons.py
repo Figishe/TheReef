@@ -18,6 +18,15 @@ WEAPON_NAMES = {
     "ItRwRf_Bow_Small_02_NAME": "Лук для конника",
     "ItRwRf_Bow_Small_05_NAME": "Костяной лук",
     "ItRwRf_Bow_Long_02_NAME": "Осиновый лук",
+    "ItMwRf_1H_Warhammer_03_NAME": "Тяжёлый молот",
+    "ItMwRf_1H_Axe_03_NAME": "Тяжёлый топор",
+    "ItMwRf_1H_Sword_Bastard_02_NAME": "Полуторный меч",
+    "ItMwRf_2H_Axe_Old_01_NAME": "Старый двуручный топор",
+    "ItMwRf_2H_Sword_Light_02_NAME": "Лёгкий двуручник",
+    "ItMwRf_2H_Axe_Light_01_NAME": "Двуручный боевой топор",
+    "ItRwRf_Bow_Long_03_NAME": "Ивовый лук",
+    "ItRwRf_Bow_Long_06_NAME": "Усиленный длинный лук",
+    "ItRwRf_Bow_War_01_NAME": "Боевой лук",
 }
 
 INSTANCE_MAPPING = {
@@ -47,15 +56,19 @@ def update_reef_text() -> bool:
         / "ReefText.d"
     )
     text = path.read_bytes().decode("cp1251")
-    marker = next(iter(WEAPON_NAMES))
-    if marker in text:
+    missing = {
+        constant: name
+        for constant, name in WEAPON_NAMES.items()
+        if f"const string {constant} " not in text
+    }
+    if not missing:
         return False
 
     constants = "\r\n".join(
         f'const string {constant} = "{name}";'
-        for constant, name in WEAPON_NAMES.items()
+        for constant, name in missing.items()
     )
-    block = f"\r\n\r\n// TheReef weapons\r\n{constants}\r\n"
+    block = f"\r\n{constants}\r\n"
     path.write_bytes((text.rstrip("\r\n") + block).encode("cp1251"))
     return True
 

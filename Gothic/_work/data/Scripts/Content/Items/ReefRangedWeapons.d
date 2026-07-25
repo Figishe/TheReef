@@ -70,3 +70,69 @@ INSTANCE ItRwRf_Bow_Long_02 (C_Item)
 	TEXT[3]				= NAME_Dex_needed;	COUNT[3] = cond_value[2];
 	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
+
+INSTANCE ItRwRf_Bow_Long_03 (C_Item)
+{
+	name				= ItRwRf_Bow_Long_03_NAME;
+
+	mainflag			= ITEM_KAT_FF;
+	flags				= ITEM_BOW;
+	material			= MAT_WOOD;
+
+	value				= 320;
+	damageTotal			= 48;
+	damagetype			= DAM_POINT;
+	munition			= ItAmArrow;
+	cond_atr[2]			= ATR_DEXTERITY;
+	cond_value[2]			= 24;
+	visual				= "ItRw_Bow_Long_03.mms";
+
+	description			= name;
+	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
+	TEXT[3]				= NAME_Dex_needed;	COUNT[3] = cond_value[2];
+	TEXT[5]				= NAME_Value;		COUNT[5] = value;
+};
+
+INSTANCE ItRwRf_Bow_Long_06 (C_Item)
+{
+	name				= ItRwRf_Bow_Long_06_NAME;
+
+	mainflag			= ITEM_KAT_FF;
+	flags				= ITEM_BOW;
+	material			= MAT_WOOD;
+
+	value				= 480;
+	damageTotal			= 58;
+	damagetype			= DAM_POINT;
+	munition			= ItAmArrow;
+	cond_atr[2]			= ATR_DEXTERITY;
+	cond_value[2]			= 29;
+	visual				= "ItRw_Bow_Long_06.mms";
+
+	description			= name;
+	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
+	TEXT[3]				= NAME_Dex_needed;	COUNT[3] = cond_value[2];
+	TEXT[5]				= NAME_Value;		COUNT[5] = value;
+};
+
+INSTANCE ItRwRf_Bow_War_01 (C_Item)
+{
+	name				= ItRwRf_Bow_War_01_NAME;
+
+	mainflag			= ITEM_KAT_FF;
+	flags				= ITEM_BOW;
+	material			= MAT_WOOD;
+
+	value				= 640;
+	damageTotal			= 68;
+	damagetype			= DAM_POINT;
+	munition			= ItAmArrow;
+	cond_atr[2]			= ATR_DEXTERITY;
+	cond_value[2]			= 33;
+	visual				= "ItRw_Bow_War_01.mms";
+
+	description			= name;
+	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
+	TEXT[3]				= NAME_Dex_needed;	COUNT[3] = cond_value[2];
+	TEXT[5]				= NAME_Value;		COUNT[5] = value;
+};

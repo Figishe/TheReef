@@ -182,13 +182,157 @@ INSTANCE ItMwRf_2H_Sword_Old_01 (C_Item)
 	material			= MAT_METAL;
 
 	value				= 1480;
-	damageTotal			= 61;
+	damageTotal			= 55;
 	damagetype			= DAM_EDGE;
 	range				= 150;
 
 	cond_atr[2]			= ATR_STRENGTH;
 	cond_value[2]			= 22;
 	visual				= "ItMw_2H_Sword_Old_01.3DS";
+
+	description			= name;
+	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
+	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
+	TEXT[4]				= NAME_TwoHanded;
+	TEXT[5]				= NAME_Value;		COUNT[5] = value;
+};
+
+INSTANCE ItMwRf_1H_Warhammer_03 (C_Item)
+{
+	name				= ItMwRf_1H_Warhammer_03_NAME;
+
+	mainflag			= ITEM_KAT_NF;
+	flags				= ITEM_AXE;
+	material			= MAT_WOOD;
+
+	value				= 1080;
+	damageTotal			= 52;
+	damagetype			= DAM_BLUNT;
+	range				= 100;
+
+	cond_atr[2]			= ATR_STRENGTH;
+	cond_value[2]			= 25;
+	visual				= "ItMw_1H_Warhammer_03.3DS";
+
+	description			= name;
+	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
+	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
+	TEXT[4]				= NAME_OneHanded;
+	TEXT[5]				= NAME_Value;		COUNT[5] = value;
+};
+
+INSTANCE ItMwRf_1H_Axe_03 (C_Item)
+{
+	name				= ItMwRf_1H_Axe_03_NAME;
+
+	mainflag			= ITEM_KAT_NF;
+	flags				= ITEM_AXE;
+	material			= MAT_WOOD;
+
+	value				= 1160;
+	damageTotal			= 50;
+	damagetype			= DAM_EDGE;
+	range				= 100;
+
+	cond_atr[2]			= ATR_STRENGTH;
+	cond_value[2]			= 27;
+	visual				= "ItMw_1H_Axe_03.3DS";
+
+	description			= name;
+	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
+	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
+	TEXT[4]				= NAME_OneHanded;
+	TEXT[5]				= NAME_Value;		COUNT[5] = value;
+};
+
+INSTANCE ItMwRf_1H_Sword_Bastard_02 (C_Item)
+{
+	name				= ItMwRf_1H_Sword_Bastard_02_NAME;
+
+	mainflag			= ITEM_KAT_NF;
+	flags				= ITEM_SWD;
+	material			= MAT_METAL;
+
+	value				= 1660;
+	damageTotal			= 55;
+	damagetype			= DAM_EDGE;
+	range				= 130;
+
+	cond_atr[2]			= ATR_STRENGTH;
+	cond_value[2]			= 31;
+	visual				= "ItMw_1H_Sword_Bastard_02.3DS";
+
+	description			= name;
+	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
+	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
+	TEXT[4]				= NAME_OneHanded;
+	TEXT[5]				= NAME_Value;		COUNT[5] = value;
+};
+
+INSTANCE ItMwRf_2H_Axe_Old_01 (C_Item)
+{
+	name				= ItMwRf_2H_Axe_Old_01_NAME;
+
+	mainflag			= ITEM_KAT_NF;
+	flags				= ITEM_2HD_AXE;
+	material			= MAT_WOOD;
+
+	value				= 1800;
+	damageTotal			= 49;
+	damagetype			= DAM_EDGE;
+	range				= 150;
+
+	cond_atr[2]			= ATR_STRENGTH;
+	cond_value[2]			= 25;
+	visual				= "ItMw_2H_Axe_Old_01.3DS";
+
+	description			= name;
+	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
+	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
+	TEXT[4]				= NAME_TwoHanded;
+	TEXT[5]				= NAME_Value;		COUNT[5] = value;
+};
+
+INSTANCE ItMwRf_2H_Sword_Light_02 (C_Item)
+{
+	name				= ItMwRf_2H_Sword_Light_02_NAME;
+
+	mainflag			= ITEM_KAT_NF;
+	flags				= ITEM_2HD_SWD;
+	material			= MAT_METAL;
+
+	value				= 1950;
+	damageTotal			= 52;
+	damagetype			= DAM_EDGE;
+	range				= 150;
+
+	cond_atr[2]			= ATR_STRENGTH;
+	cond_value[2]			= 29;
+	visual				= "ItMw_2H_Sword_Light_02.3DS";
+
+	description			= name;
+	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
+	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
+	TEXT[4]				= NAME_TwoHanded;
+	TEXT[5]				= NAME_Value;		COUNT[5] = value;
+};
+
+INSTANCE ItMwRf_2H_Axe_Light_01 (C_Item)
+{
+	name				= ItMwRf_2H_Axe_Light_01_NAME;
+
+	mainflag			= ITEM_KAT_NF;
+	flags				= ITEM_2HD_AXE;
+	material			= MAT_WOOD;
+
+	value				= 2400;
+	damageTotal			= 55;
+	damagetype			= DAM_EDGE;
+	range				= 150;
+
+	cond_atr[2]			= ATR_STRENGTH;
+	cond_value[2]			= 33;
+	visual				= "ItMw_2H_Axe_light_01.3DS";
 
 	description			= name;
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
