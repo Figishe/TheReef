@@ -327,12 +327,20 @@ class BalancerTests(unittest.TestCase):
             & (power["damage_type"] == "edge")
         ].iloc[0]
         self.assertEqual(
-            (median["weapon_instance"], median["normal_power"]),
-            ("SWORD", 64),
+            (
+                median["weapon_instance"],
+                median["normal_power"],
+                median["expected_power"],
+            ),
+            ("SWORD", 64, 68.0),
         )
         self.assertEqual(
-            (explorer["weapon_instance"], explorer["critical_power"]),
-            ("BIG_SWORD", 140),
+            (
+                explorer["weapon_instance"],
+                explorer["expected_power"],
+                explorer["critical_power"],
+            ),
+            ("BIG_SWORD", 90.5, 140),
         )
 
 

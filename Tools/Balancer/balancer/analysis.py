@@ -125,6 +125,8 @@ PLAYER_POWER_COLUMNS = [
     "weapon_name",
     "weapon_damage",
     "weapon_requirement",
+    "critical_chance",
+    "expected_power",
     "normal_power",
     "critical_power",
 ]
@@ -426,6 +428,8 @@ def build_combat_frame(
 def build_player_power_frame(
     progression: pd.DataFrame,
     weapons: pd.DataFrame,
+    melee_critical_chance: float = 0.10,
+    ranged_critical_chance: float = 0.0,
 ) -> pd.DataFrame:
     if progression.empty:
         return pd.DataFrame(columns=PLAYER_POWER_COLUMNS)
@@ -453,8 +457,19 @@ def build_player_power_frame(
                 candidates["_critical_power"] = 2 * candidates["damage"] + (
                     0 if ranged else player_stat
                 )
+                critical_chance = (
+                    ranged_critical_chance if ranged else melee_critical_chance
+                )
+                candidates["_expected_power"] = (
+                    candidates["_normal_power"]
+                    + critical_chance
+                    * (
+                        candidates["_critical_power"]
+                        - candidates["_normal_power"]
+                    )
+                )
                 best = candidates.sort_values(
-                    ["_normal_power", "damage", "required_value", "instance"],
+                    ["_expected_power", "damage", "required_value", "instance"],
                     ascending=[False, False, True, True],
                     kind="stable",
                 ).iloc[0]
@@ -474,6 +489,8 @@ def build_player_power_frame(
                         "weapon_name": best["display_name"],
                         "weapon_damage": int(best["damage"]),
                         "weapon_requirement": int(best["required_value"]),
+                        "critical_chance": critical_chance,
+                        "expected_power": float(best["_expected_power"]),
                         "normal_power": int(best["_normal_power"]),
                         "critical_power": int(best["_critical_power"]),
                     }

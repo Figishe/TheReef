@@ -20,6 +20,8 @@ class BalanceConfig:
     baseline: dict[str, int]
     stages: tuple[StageDefinition, ...] = ()
     combat_presets: tuple[CombatPreset, ...] = ()
+    melee_critical_chance: float = 0.10
+    ranged_critical_chance: float = 0.0
 
 
 def _upper(value: str) -> str:
@@ -33,6 +35,18 @@ def load_config(path: str | Path) -> BalanceConfig:
 
     baseline_raw = raw.get("baseline", {})
     baseline = {stat: int(baseline_raw.get(stat, 0)) for stat in STAT_NAMES}
+    melee_critical_chance = float(
+        baseline_raw.get("melee_critical_chance", 0.10)
+    )
+    ranged_critical_chance = float(
+        baseline_raw.get("ranged_critical_chance", 0.0)
+    )
+    for name, chance in (
+        ("melee_critical_chance", melee_critical_chance),
+        ("ranged_critical_chance", ranged_critical_chance),
+    ):
+        if not 0.0 <= chance <= 1.0:
+            raise ValueError(f"{name} must be between 0 and 1")
 
     items: dict[str, ItemDefinition] = {}
     for entry in raw.get("items", []):
@@ -170,4 +184,6 @@ def load_config(path: str | Path) -> BalanceConfig:
         baseline=baseline,
         stages=tuple(stages),
         combat_presets=tuple(combat_presets),
+        melee_critical_chance=melee_critical_chance,
+        ranged_critical_chance=ranged_critical_chance,
     )

@@ -122,8 +122,17 @@ that includes the character's critical chance.
 The `power` report takes the stage-exit STR/DEX of each
 `rusher`/`median`/`explorer` profile and selects the strongest already placed
 weapon whose requirement that profile satisfies. It reports edge, blunt, and
-point power separately. This is an optimistic arsenal ceiling: weapon
-discovery probability is not yet modelled.
+point power separately. Its primary value is mathematical expected power at
+the configured critical chance:
+
+```text
+expected power = normal power * (1 - critical chance)
+               + critical power * critical chance
+```
+
+The current hero baseline is 10% for melee and 0% for ranged. Normal and
+all-critical power remain in the report as diagnostic extremes. This is an
+optimistic arsenal ceiling: weapon discovery probability is not yet modelled.
 
 ## Interpretation boundaries
 

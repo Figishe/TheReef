@@ -247,7 +247,8 @@ def _player_power_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
         )
         compact[damage_type] = rows.apply(
             lambda row: (
-                f"{row['normal_power']}/{row['critical_power']} "
+                f"{row['expected_power']:.1f} expected "
+                f"[{row['normal_power']}/{row['critical_power']}] "
                 f"{row['weapon_name']} ({row['weapon_damage']})"
             ),
             axis=1,
@@ -316,7 +317,8 @@ def _markdown_report(
         body = "_No player power rows._" if compact.empty else _markdown_table(compact)
         sections.append(
             "## Player damage power\n\n"
-            "_Cells are normal/critical power and the best stat-usable placed weapon._\n\n"
+            "_Cells lead with expected power at the configured critical chance; "
+            "normal/critical extremes are shown in brackets._\n\n"
             f"{body}"
         )
     return "\n\n".join(sections) + "\n"
@@ -352,7 +354,12 @@ def main(argv: list[str] | None = None) -> int:
         combat = build_combat_frame(monsters, config.combat_presets)
     power = pd.DataFrame()
     if args.report in ("power", "all"):
-        power = build_player_power_frame(progression, weapons)
+        power = build_player_power_frame(
+            progression,
+            weapons,
+            melee_critical_chance=config.melee_critical_chance,
+            ranged_critical_chance=config.ranged_critical_chance,
+        )
 
     if args.markdown:
         args.markdown.parent.mkdir(parents=True, exist_ok=True)
@@ -394,7 +401,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.report == "all":
                 print()
             _print_frame(
-                "Player damage power (normal/critical)",
+                "Player damage power (expected [normal/critical])",
                 _player_power_console_frame(power),
             )
     if args.csv:

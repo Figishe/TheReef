@@ -3,44 +3,46 @@ strength = 10
 dexterity = 10
 max_mana = 20
 max_hp = 60
+melee_critical_chance = 0.10
+ranged_critical_chance = 0.0
 
 # Representative builds for monster hits-to-kill. Critical power doubles only
 # weapon damage; strength is added once. Ranged presets ignore strength.
 
 [[combat_presets]]
-name = "early_edge"
+name = "start_short_sword"
 damage_type = "edge"
-strength = 20
-weapon_damage = 30
+strength = 10
+weapon_damage = 15
 
 [[combat_presets]]
-name = "mid_edge"
+name = "planks_wounding_spike"
 damage_type = "edge"
-strength = 30
-weapon_damage = 45
+strength = 12
+weapon_damage = 22
 
 [[combat_presets]]
-name = "late_edge"
+name = "planks_simple_sword"
 damage_type = "edge"
-strength = 40
-weapon_damage = 55
+strength = 16
+weapon_damage = 32
 
 [[combat_presets]]
-name = "late_blunt"
-damage_type = "blunt"
-strength = 40
-weapon_damage = 60
+name = "planks_long_sword"
+damage_type = "edge"
+strength = 19
+weapon_damage = 40
 
 [[combat_presets]]
-name = "mid_bow"
+name = "first_bow"
 damage_type = "point"
-weapon_damage = 48
+weapon_damage = 24
 ranged = true
 
 [[combat_presets]]
-name = "late_bow"
+name = "bone_bow"
 damage_type = "point"
-weapon_damage = 68
+weapon_damage = 36
 ranged = true
 
 # discovery_probability is the chance that a generic playthrough finds and uses
