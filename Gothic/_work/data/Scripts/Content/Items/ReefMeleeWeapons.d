@@ -158,12 +158,12 @@ INSTANCE ItMwRf_1H_Sword_Long_01 (C_Item)
 	material			= MAT_METAL;
 
 	value				= 640;
-	damageTotal			= 40;
+	damageTotal			= 37;
 	damagetype			= DAM_EDGE;
 	range				= 120;
 
 	cond_atr[2]			= ATR_STRENGTH;
-	cond_value[2]			= 19;
+	cond_value[2]			= 20;
 	visual				= "ItMw_1H_Sword_Long_01.3DS";
 
 	description			= name;
