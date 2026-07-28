@@ -238,6 +238,17 @@ func void DIA_Baron_MoleratsDead_Info()
 	DIA_Baron_ProceedButcher(molerat);
 };
 
+func void MIS_Hunt_TakeRemainingMeat(var C_NPC beast, var int meatInstance)
+{
+	if !Npc_IsDead(beast) { return; };
+
+	var int remainingMeat; remainingMeat = Npc_HasItems(beast, meatInstance);
+	if (remainingMeat > 0)
+	{
+		B_GiveInvItems(beast, hero, meatInstance, remainingMeat);
+	};
+};
+
 func void ZS_ButcherDone()
 {
 	SetWorldTimeFrozen(6,30);
@@ -245,6 +256,20 @@ func void ZS_ButcherDone()
     Hunt_Butcher_Active = FALSE;
 	C_ZSInit();
 	AI_StopProcessInfos(self);
+};
+
+func void ZS_ShadowbeastButcherDone()
+{
+	var C_NPC beast; beast = Hlp_GetNpc(Shadowbeast_Hunt);
+	MIS_Hunt_TakeRemainingMeat(beast, ItFoShadowbeastMeatRaw);
+	ZS_ButcherDone();
+};
+
+func void ZS_MoleratButcherDone()
+{
+	var C_NPC beast; beast = Hlp_GetNpc(Molerat_Hunt_1);
+	MIS_Hunt_TakeRemainingMeat(beast, ItFoMoleratMeatRaw);
+	ZS_ButcherDone();
 };
 
 instance DIA_Hunt_Butcher_Molerat (C_INFO)
@@ -295,7 +320,7 @@ func void DIA_Hunt_Butcher_Molerat_Info()
 	AI_PlayAni(other, "T_PLUNDER");
 	AI_Output(self, other, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_10_15"); //Ты - это я. Или я - это ты. Просто чуть позже... Приятного аппетита.
 
-	AI_StartState(self, ZS_ButcherDone, 1, "");
+	AI_StartState(self, ZS_MoleratButcherDone, 1, "");
 };
 
 instance DIA_Shadowbeast_HuntButcherShadowbeast (C_INFO)
@@ -345,7 +370,7 @@ func void DIA_Shadowbeast_HuntButcherShadowbeast_Info()
 	AI_PlayAni(hero, "T_PLUNDER");
 	AI_Output(self, other, "DIA_SHADOWBEAST_HUNT_BUTCHER_SHADOWBEAST_11_00"); //Удачи тебе, человек. В ваших землях она нужна куда больше, чем в наших.
 
-	AI_StartState(self, ZS_ButcherDone, 1, "");
+	AI_StartState(self, ZS_ShadowbeastButcherDone, 1, "");
 };
 
 
