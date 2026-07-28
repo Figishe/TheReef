@@ -64,25 +64,26 @@ func void DIA_Baron_ReachDestroyedBridge_Info()
     AI_Wait(self, 2);
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_00_10"); //Черт! Ни метра не пройти по этой дороге.
 
-    TRIA_Next(Rigger);
     AI_TurnToNpc(Rigger, Baron);
+    TRIA_Next(Rigger);
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_01_05"); //И давно этот мост обвалился?
 
     TRIA_Next(Baron);
-    AI_TurnToNpc(self, Rigger);
-    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_02_10"); //А какая разница? Давайте думать, как быть дальше.
-	AI_TurnToNpc(Baron, hero);
+	AI_TurnToNpc(self, Rigger);
+    AI_Output(self, other, "DIA_BARON_BRIDGE_DESTROYED_02_10"); //А какая разница? Давайте думать, как быть дальше.
+
 
     TRIA_Next(Rigger);
-    AI_TurnToNpc(self, hero);
+	AI_TurnToNpc(self, hero);
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_03_05"); //Может, вернемся к лодке да пройдем еще немного морем?
 
-	AI_TurnToNpc(hero, Rigger);
+	AI_TurnToNpc(hero, self);
     AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_04_15"); //Ты видишь эти скалы? Там даже негде причалить!
 
     TRIA_Next(Baron);
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_05_10"); //Значит, морем не пройти. Ваши идеи?
-	AI_TurnToNpc(hero, Baron);
+	AI_TurnToNpc(hero, self);
+	AI_TurnToNpc(self, hero);
 
     Info_ClearChoices   (DIA_Baron_ReachDestroyedBridge);
 
@@ -665,7 +666,7 @@ func void ZS_DeliverPlanks()
 	AI_Teleport(Rigger, "BRIDGE_REPAIR_RIGGER");
 	AI_Teleport(Baron, "BRIDGE_BARON_PLANKS_DELIVERED");
 	AI_TurnToNpc(Baron, hero);
-	AI_Teleport(hero, "BRIDGE_REPAIR_HERO");	
+	AI_Teleport(hero, "BRIDGE_REPAIR_HERO");
 };
 
 instance DIA_Baron_PlanksFoundButNotDelivered (C_INFO)
