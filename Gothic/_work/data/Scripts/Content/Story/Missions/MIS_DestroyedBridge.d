@@ -865,6 +865,31 @@ func void MIS_Debug_Apply_DestroyedBridgeCompleted()
     MIS_DestroyedBridge_status = MIS_COMPLETED;
 };
 
+func void MIS_Debug_Enter_DestroyedBridge_Barn()
+{
+    MIS_Debug_PrepareActors();
+    MIS_Debug_Clear_DestroyedBridge();
+    MIS_Debug_Apply_DestroyedBridgeReached();
+
+    PlanksFoundInBarn = TRUE;
+    PlanksFoundInGrotto = FALSE;
+    PlanksDelivered = FALSE;
+
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksObserveBarn, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksInBarn, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksFoundInBarn, FALSE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_BarnArmorStatus, TRUE);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_TripleSalary, TRUE);
+
+    Baron.aivar[AIV_PARTYMEMBER] = FALSE;
+    Rigger.aivar[AIV_PARTYMEMBER] = TRUE;
+    Npc_ExchangeRoutine(Baron, "wait_bridge_repair");
+    Npc_ExchangeRoutine(Rigger, "wait_near_barn");
+    AI_Teleport(Baron, "PATH_FOREST_01");
+    AI_Teleport(hero, "SEEK_PLANKS_BARN");
+    AI_Teleport(Rigger, "SEEK_PLANKS_BARN");
+};
+
 func void MIS_Debug_Apply_DestroyedBridge_BarnPlanks()
 {
     MIS_Debug_Apply_DestroyedBridgeReached();

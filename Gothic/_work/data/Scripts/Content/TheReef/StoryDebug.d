@@ -1,4 +1,4 @@
-const string STORY_DEBUG_HELP = "goto story bridge|hunt|slope|wreck|camp|crossbow|foliant";
+const string STORY_DEBUG_HELP = "goto story bridge|barn|hunt|slope|wreck|camp|crossbow|foliant";
 
 func int StoryDebug_ApplyCheckpoint(var string checkpoint)
 {
@@ -7,6 +7,10 @@ func int StoryDebug_ApplyCheckpoint(var string checkpoint)
     if (Hlp_StrCmp(checkpoint, "BRIDGE"))
     {
         StoryDebug_Goto_Bridge();
+    }
+    else if (Hlp_StrCmp(checkpoint, "BARN"))
+    {
+        StoryDebug_Goto_Barn();
     }
     else if (Hlp_StrCmp(checkpoint, "HUNT"))
     {

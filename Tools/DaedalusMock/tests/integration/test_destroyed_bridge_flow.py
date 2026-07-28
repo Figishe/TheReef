@@ -14,6 +14,38 @@ def _setup_pending_barn_delivery(game: TheReefGame) -> None:
     game.goto_wp("SEEK_PLANKS_BARN")
 
 
+def test_barn_story_checkpoint_starts_at_found_planks_dialogue(
+    reefcoast_game: TheReefGame,
+) -> None:
+    game = reefcoast_game
+
+    assert game.interpreter.call("StoryDebug_ApplyCheckpoint", "barn") == 1
+
+    assert game.script.int("MIS_DestroyedBridge_status") == game.script.int(
+        "MIS_ACTIVE"
+    )
+    assert game.script.int("PlanksFoundInBarn") == 1
+    assert game.script.int("PlanksFoundInGrotto") == 0
+    assert game.script.int("PlanksDelivered") == 0
+    assert game.knows_info("DIA_Rigger_GoSeekPlanksInBarn")
+    assert not game.knows_info("DIA_Rigger_PlanksFoundInBarn")
+    assert game.npc("PC_Hero").waypoint == "SEEK_PLANKS_BARN"
+    assert game.npc("NPC_Rigger").waypoint == "SEEK_PLANKS_BARN"
+    assert game.npc("NPC_Rigger").routine == "wait_near_barn"
+
+    opened = game.talk_to("NPC_Rigger").snapshot()
+
+    assert any(
+        event.name == "AI_Output"
+        and "'DIA_RIGGER_PLANKS_IN_BARN_00_05'" in event.arguments
+        for event in opened.events
+    )
+    assert tuple(choice.callback for choice in opened.choices) == (
+        "DIA_Rigger_PlanksDeliveryReady",
+        "DIA_Rigger_PlanksDeliveryPause",
+    )
+
+
 def test_destroyed_bridge_condition_choices_and_followup_state(
     reefcoast_game: TheReefGame,
 ) -> None:

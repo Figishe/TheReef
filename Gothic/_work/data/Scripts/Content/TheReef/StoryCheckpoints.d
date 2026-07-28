@@ -5,6 +5,13 @@ func void StoryDebug_Goto_Bridge()
     MIS_Debug_Enter_DestroyedBridge();
 };
 
+func void StoryDebug_Goto_Barn()
+{
+    MIS_Debug_Finish_Intro();
+    MIS_Debug_Finish_Arrival();
+    MIS_Debug_Enter_DestroyedBridge_Barn();
+};
+
 func void StoryDebug_Goto_Hunt()
 {
     MIS_Debug_Finish_Intro();
