@@ -657,15 +657,23 @@ func void SetPlanksDelivered()
 
 func void ZS_DeliverPlanks()
 {
-	SetPlanksDelivered();
-    PlayVideo("deliver_planks.bik");
-	C_ZSInit();
-	AI_StopProcessInfos(self);
+	PlayVideo("deliver_planks.bik");
 	Npc_ExchangeRoutine(Rigger, "repair_bridge");
 	Npc_ExchangeRoutine(Baron, "planks_delivered");
+
+	SetPlanksDelivered();
+	
+	Rigger.aivar[AIV_INVINCIBLE] = false;
+	Baron.aivar[AIV_INVINCIBLE] = false;
+	hero.aivar[AIV_INVINCIBLE] = false;
+	Npc_ClearAIQueue(Rigger);
+	Npc_ClearAIQueue(Baron);
+	AI_StopProcessInfos(self);
+	
 	AI_Teleport(Rigger, "BRIDGE_REPAIR_RIGGER");
 	AI_Teleport(Baron, "BRIDGE_BARON_PLANKS_DELIVERED");
-	AI_TurnToNpc(Baron, hero);
+
+	AI_WaitTillEnd(hero, Baron);
 	AI_Teleport(hero, "BRIDGE_REPAIR_HERO");
 };
 
@@ -724,6 +732,8 @@ func void DIA_Rigger_PlanksDelivered_Info()
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_DELIVERED_02_05"); //Тут вы наврятли чем-то поможете. Расслабьтесь. Полюбуйтесь пейзажем.
     self.aivar[AIV_PARTYMEMBER] = FALSE;
 	AI_StopProcessInfos(self);
+	AI_WaitTillEnd(Baron, self);
+	AI_StartState(Baron, ZS_Talk, 1, "");
 };
 
 func void B_TriggerBridgeRepairedByRigger()
