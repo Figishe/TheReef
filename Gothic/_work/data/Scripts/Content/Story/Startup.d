@@ -252,6 +252,17 @@ func void SPAWN_CHAPTER_1_5()
 	Wld_InsertNpc(Bloodfly, "ROCK_ABOVE_ARRIVAL_020");
 	Wld_InsertNpc(Bloodfly, "ROCK_ABOVE_ARRIVAL_020");
 
+	Wld_InsertNpc(Waran, "ROCK_ABOVE_ARRIVAL_050");
+
+	Wld_InsertNpc(Snapper, "BARN_MEADOW_034");
+	Wld_InsertNpc(Snapper, "BARN_MEADOW_034");
+
+	Wld_InsertNpc(Snapper, "BARN_MEADOW_025");
+	Wld_InsertNpc(Snapper, "BARN_MEADOW_025");
+	Wld_InsertNpc(Snapper, "BARN_MEADOW_025");
+	Wld_InsertNpc(Snapper, "BARN_MEADOW_025");
+	
+
 	Wld_InsertNpc(GreenGobboClub, "ROCK_ABOVE_ARRIVAL_032");
 	Wld_InsertNpc(GreenGobboClub, "ROCK_ABOVE_ARRIVAL_032");
 	Wld_InsertNpc(GreenGobboClub, "ROCK_ABOVE_ARRIVAL_032");
