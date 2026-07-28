@@ -30,8 +30,8 @@ weapon_damage = 32
 [[combat_presets]]
 name = "planks_long_sword"
 damage_type = "edge"
-strength = 19
-weapon_damage = 40
+strength = 20
+weapon_damage = 37
 
 [[combat_presets]]
 name = "first_bow"
