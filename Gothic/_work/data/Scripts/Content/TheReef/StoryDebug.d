@@ -1,5 +1,25 @@
 const string STORY_DEBUG_HELP = "goto story bridge|barn|hunt|slope|wreck|camp|crossbow|foliant";
 
+func void StoryDebug_PrepareChapterTwoHero()
+{
+    hero.attribute[ATR_STRENGTH] = 20;
+    hero.attribute[ATR_DEXTERITY] = 20;
+
+    if (Npc_HasItems(hero, RF_ARMOR_BARN) == 0)
+    {
+        CreateInvItems(hero, RF_ARMOR_BARN, 1);
+    };
+
+    if (Npc_HasItems(hero, ItMwRf_1H_Sword_01) == 0)
+    {
+        CreateInvItems(hero, ItMwRf_1H_Sword_01, 1);
+    };
+
+    AI_EquipBestMeleeWeapon(hero);
+    AI_EquipBestRangedWeapon(hero);
+    AI_EquipBestArmor(hero);
+};
+
 func int StoryDebug_ApplyCheckpoint(var string checkpoint)
 {
     checkpoint = STR_Upper(checkpoint);
@@ -18,22 +38,27 @@ func int StoryDebug_ApplyCheckpoint(var string checkpoint)
     }
     else if (Hlp_StrCmp(checkpoint, "SLOPE"))
     {
+        StoryDebug_PrepareChapterTwoHero();
         StoryDebug_Goto_Slope();
     }
     else if (Hlp_StrCmp(checkpoint, "WRECK"))
     {
+        StoryDebug_PrepareChapterTwoHero();
         StoryDebug_Goto_Wreck();
     }
     else if (Hlp_StrCmp(checkpoint, "CAMP"))
     {
+        StoryDebug_PrepareChapterTwoHero();
         StoryDebug_Goto_Camp();
     }
     else if (Hlp_StrCmp(checkpoint, "CROSSBOW"))
     {
+        StoryDebug_PrepareChapterTwoHero();
         StoryDebug_Goto_Crossbow();
     }
     else if (Hlp_StrCmp(checkpoint, "FOLIANT"))
     {
+        StoryDebug_PrepareChapterTwoHero();
         StoryDebug_Goto_Foliant();
     }
     else
