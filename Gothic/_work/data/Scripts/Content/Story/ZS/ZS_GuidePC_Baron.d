@@ -1,3 +1,6 @@
+const int BARON_GUIDE_HURRY_COOLDOWN = 8000;
+var int BaronGuideNextHurryAt;
+
 func void B_GuidePC_Baron_SayHurryUp()
 {
 	var int hurryPhraseVariant;
@@ -8,10 +11,17 @@ func void B_GuidePC_Baron_SayHurryUp()
 		hurryPhraseVariant = 0;
 	};
 
+	if (TimerGT() < BaronGuideNextHurryAt)
+	{
+		return;
+	};
+
 	if Hlp_Random(100) > 25 // %
 	{
 		return;
 	};
+
+	BaronGuideNextHurryAt = TimerGT() + BARON_GUIDE_HURRY_COOLDOWN;
 
 	if (hurryPhraseVariant == 0)
 	{
@@ -114,6 +124,7 @@ func void B_GuidePC_Baron_AssessCall ()
 func void ZS_GuidePC_Baron ()
 {
 	PrintDebugNpc		(PD_TA_FRAME,	"ZS_GuidePC_Baron");
+	BaronGuideNextHurryAt = TimerGT() + BARON_GUIDE_HURRY_COOLDOWN;
 	
 	//  Wahrnehmungen aktiv 
 	Npc_PercEnable  	(self, 	PERC_ASSESSENEMY		,	B_GuidePC_Baron_AssessEnemy			);
@@ -175,6 +186,7 @@ func int ZS_GuidePC_Baron_Loop ()
 func int ZS_GuidePC_Baron_End ()
 {	
 	PrintDebugNpc		(PD_TA_FRAME,	"ZS_GuidePC_Baron_End");
+	BaronGuideNextHurryAt = 0;
 
 	//-------- aktive Wahrnehmungen wieder auf Default zurückstellen -------
 	self.senses_range	 = hero.senses_range;
