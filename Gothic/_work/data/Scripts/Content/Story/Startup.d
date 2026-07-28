@@ -115,12 +115,13 @@ func void SPAWN_CHAPTER1()
 	Wld_InsertNpc(Bloodfly, "CAPE_PATH_42");
 	Wld_InsertNpc(Bloodfly, "CAPE_PATH_42");
 
-	Wld_InsertNpc(Minecrawler, "CAPE_GROTTO_05");
+	Wld_InsertNpc(ReefGrottoLurker, "CAPE_GROTTO_05");
 
 	Wld_InsertNpc(Wolf, "FOREST_22");
 	Wld_InsertNpc(Wolf, "FOREST_26");
 	Wld_InsertNpc(Wolf, "FOREST_22");
 
+	Wld_InsertNpc(Bloodfly, "FOREST_033");
 	Wld_InsertNpc(Bloodfly, "FOREST_033");
 	Wld_InsertNpc(Bloodfly, "FOREST_033");
 
@@ -235,7 +236,7 @@ func void SPAWN_CHAPTER_1_5()
 	Wld_InsertNpc(Waran, "DETOUR_PATH_OBA_16");
 
 
-	Wld_InsertNpc(GreenGobboClub, "DETOUR_CLIFF_04");
+	Wld_InsertNpc(BlackGobboMace, "DETOUR_CLIFF_04");
 	Wld_InsertNpc(GreenGobboClub, "DETOUR_CLIFF_04");
 	Wld_InsertNpc(GreenGobboSword, "DETOUR_CLIFF_04");
 	Wld_InsertNpc(GreenGobboSword, "DETOUR_CLIFF_04");

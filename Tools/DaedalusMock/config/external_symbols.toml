@@ -167,6 +167,10 @@ name = "Lurker"
 type = "C_NPC"
 
 [[data]]
+name = "ReefGrottoLurker"
+type = "C_NPC"
+
+[[data]]
 name = "Meatbug"
 type = "C_NPC"
 

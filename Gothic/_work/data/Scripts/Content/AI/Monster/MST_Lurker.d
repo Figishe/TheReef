@@ -69,3 +69,24 @@ INSTANCE Lurker	(Mst_Default_Lurker)
 	Set_Lurker_Visuals();
 	Npc_SetToFistMode(self);
 };
+
+
+/*************************************************************************
+**	TheReef: weakened grotto lurker									**
+*************************************************************************/
+
+INSTANCE ReefGrottoLurker (Mst_Default_Lurker)
+{
+	level							=	8;
+
+	attribute	[ATR_STRENGTH]		=	30;
+	attribute	[ATR_HITPOINTS_MAX]	=	80;
+	attribute	[ATR_HITPOINTS]		=	80;
+
+	protection	[PROT_BLUNT]		=	30;
+	protection	[PROT_EDGE]			=	30;
+	protection	[PROT_FIRE]			=	30;
+
+	Set_Lurker_Visuals();
+	Npc_SetToFistMode(self);
+};
