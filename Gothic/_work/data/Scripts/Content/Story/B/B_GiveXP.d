@@ -49,7 +49,7 @@ func void B_DeathXP(var C_NPC killer)
 		PrintDebugNpc	(PD_ZS_CHECK,	"...Opfer ist entweder nicht bewuﬂtlos oder kein Mensch!");
 
 		var int xp; xp = self.level * XP_PER_LEVEL_DEAD;
-		if (killer != hero)
+		if (Hlp_GetInstanceID(killer) != Hlp_GetInstanceID(hero))
 		{
 			xp = xp / 2;
 		};
