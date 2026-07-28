@@ -1,0 +1,4 @@
+interface:
+  display_name: "Curating Playtests"
+  short_description: "Curate playtest notes into actionable reports"
+  default_prompt: "Use $curating-playtests to collect my playtest notes and turn them into a structured Obsidian report."
