@@ -1,6 +1,11 @@
 func void ZS_Unconscious ()
 {	
-	B_Undying_ProtectUnconscious(self);
+	if (C_NpcIsUndying(self))
+	{
+		B_Undying_KeepAlive(self);
+		AI_ContinueRoutine(self);
+		return;
+	};
 
 	PrintDebugNpc		(PD_ZS_FRAME, "ZS_Unconscious" );				
 	C_ZSInit();
@@ -27,7 +32,6 @@ func void ZS_Unconscious ()
 	AI_StopPointAt 		(self);
 
 	if (C_BodyStateContains(self, BS_SWIM))
-	&& (!C_NpcIsUndying(self))
 	{
 		PrintDebugNpc	(PD_ZS_CHECK, "...NSC ertrinkt!" );				
 		AI_StartState	(self,	ZS_Dead,	0,	"");
@@ -65,8 +69,6 @@ func int ZS_Unconscious_Loop ()
 
 func void ZS_Unconscious_End ()
 {	
-	B_Undying_UnprotectUnconscious(self);
-
 	PrintDebugNpc( PD_ZS_FRAME, "ZS_Unconscious_End" );
 	
 	//-------- Bewuﬂtloser ist ein ORK --------

@@ -2,8 +2,8 @@ func void ZS_Dead ()
 {	
 	if (C_NpcIsUndying(self))
 	{
-		B_Undying_ProtectUnconscious(self);
-		AI_StartState(self, ZS_Unconscious, 1, "");
+		B_Undying_KeepAlive(self);
+		AI_ContinueRoutine(self);
 		return;
 	};
 

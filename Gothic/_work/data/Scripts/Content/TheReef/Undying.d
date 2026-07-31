@@ -5,28 +5,56 @@ func int C_NpcIsUndying(var C_NPC npc)
     return npc.flags & NPC_FLAG_UNDYING;
 };
 
+func int B_Undying_GetMinHitpoints(var C_NPC victim)
+{
+    var int minHitpoints;
+    minHitpoints =
+        (victim.attribute[ATR_HITPOINTS_MAX] + 9) / 10;
+
+    if (minHitpoints < 1)
+    {
+        minHitpoints = 1;
+    };
+
+    return minHitpoints;
+};
+
 func void B_Undying_KeepAlive(var C_NPC victim)
 {
-    if (C_NpcIsUndying(victim))
-    && (victim.attribute[ATR_HITPOINTS] < 1)
+    var int minHitpoints;
+
+    if (!C_NpcIsUndying(victim))
     {
-        victim.attribute[ATR_HITPOINTS] = 1;
+        return;
+    };
+
+    minHitpoints = B_Undying_GetMinHitpoints(victim);
+    if (victim.attribute[ATR_HITPOINTS] < minHitpoints)
+    {
+        victim.attribute[ATR_HITPOINTS] = minHitpoints;
     };
 };
 
 // Called immediately before the engine applies a change to an NPC attribute.
 // HookEngineF restores registers, so prepare the stored HP value instead of EDX:
-// the displaced engine ADD will turn (1 - delta) + delta into exactly 1 HP.
+// the displaced engine ADD will leave an UNDYING NPC at its 10% HP floor.
 func void B_Undying_PrepareHitpointChange(
     var C_NPC victim,
     var int delta
 )
 {
-    if (delta < 0)
-    && (C_NpcIsUndying(victim))
-    && ((victim.attribute[ATR_HITPOINTS] + delta) < 1)
+    var int minHitpoints;
+
+    if (delta >= 0)
+    || (!C_NpcIsUndying(victim))
     {
-        victim.attribute[ATR_HITPOINTS] = 1 - delta;
+        return;
+    };
+
+    minHitpoints = B_Undying_GetMinHitpoints(victim);
+    if ((victim.attribute[ATR_HITPOINTS] + delta) < minHitpoints)
+    {
+        victim.attribute[ATR_HITPOINTS] = minHitpoints - delta;
     };
 };
 
@@ -50,24 +78,4 @@ func void InitUndying()
         7,
         _Undying_BeforeAttributeChange
     );
-};
-
-func void B_Undying_ProtectUnconscious(var C_NPC victim)
-{
-    if (!C_NpcIsUndying(victim))
-    {
-        return;
-    };
-
-    B_Undying_KeepAlive(victim);
-    victim.flags = victim.flags | NPC_FLAG_IMMORTAL;
-};
-
-func void B_Undying_UnprotectUnconscious(var C_NPC victim)
-{
-    if (C_NpcIsUndying(victim))
-    && (victim.flags & NPC_FLAG_IMMORTAL)
-    {
-        victim.flags -= NPC_FLAG_IMMORTAL;
-    };
 };
