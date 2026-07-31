@@ -224,7 +224,9 @@ func void ZS_Attack_End()
 	PrintGlobals			(PD_ZS_CHECK);
 	
 	/* ---- Is the enemy "only" unconscious...  ---- */
-	if ( Npc_IsInState(other, ZS_Unconscious) && (self.fight_tactic != FAI_HUMAN_RANGED))
+	if ( Npc_IsInState(other, ZS_Unconscious)
+	&& !C_NpcIsUndying(other)
+	&& (self.fight_tactic != FAI_HUMAN_RANGED))
 	{
 		PrintDebugNpc		(PD_ZS_CHECK, "...Target unconscious/magically sleeping and NPC is not a pure ranged fighter!" );
 

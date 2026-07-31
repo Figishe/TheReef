@@ -247,6 +247,11 @@ CLASS C_SVM
 	VAR	STRING	RiggerInspectRock07;			// Rigger inspecting the ascent route
 	VAR	STRING	RiggerInspectRock08;			// Rigger inspecting the ascent route
 	VAR	STRING	RiggerInspectRock09;			// Rigger inspecting the ascent route
+	VAR	STRING	RiggerCombatLowHp01;			// Rigger low HP combat shout
+	VAR	STRING	RiggerCombatLowHp02;			// Rigger low HP combat shout
+	VAR	STRING	RiggerCombatLowHp03;			// Rigger low HP combat shout
+	VAR	STRING	RiggerCombatLowHp04;			// Rigger low HP combat shout
+	VAR	STRING	RiggerCombatLowHp05;			// Rigger low HP combat shout
 	VAR	STRING	Om;							// Оммм... (Meditation)
 
 // SC Dialog
@@ -556,6 +561,11 @@ instance SVM_5 (C_SVM)				//Lebenskьnstler, offen, Frцhlich. humorvoller Verarsc
 	RiggerInspectRock07			=	"SVM_5_RiggerInspectRock07";//А здесь?
 	RiggerInspectRock08			=	"SVM_5_RiggerInspectRock08";//Может, тут?
 	RiggerInspectRock09			=	"SVM_5_RiggerInspectRock09";//Надо прикинуть.
+	RiggerCombatLowHp01			=	"SVM_5_RiggerCombatLowHp01";//Чёрт!
+	RiggerCombatLowHp02			=	"SVM_5_RiggerCombatLowHp02";//Помоги!
+	RiggerCombatLowHp03			=	"SVM_5_RiggerCombatLowHp03";//Прикрой!
+	RiggerCombatLowHp04			=	"SVM_5_RiggerCombatLowHp04";//Паскуда!
+	RiggerCombatLowHp05			=	"SVM_5_RiggerCombatLowHp05";//Твою мать!
 	Om							= 	"SVM_5_Om"							;//Оммм...
 };
 

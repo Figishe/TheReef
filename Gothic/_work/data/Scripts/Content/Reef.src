@@ -19,6 +19,7 @@ AI\AI_INTERN\BALANCING.D
 THEREEF\ReefText.d
 THEREEF\LogOnscreen.D
 THEREEF\offsets_G1.D
+THEREEF\Undying.D
 THEREEF\Waypoints.D
 THEREEF\AI_ReadFakeNote.d
 
@@ -128,6 +129,8 @@ AI\ZS_MONSTER\*.D
 STORY\B\B_GIVEDEATHINV.D
 
 AI\ZS_HUMAN\*.D
+
+THEREEF\RiggerUndying.D
 
 AI\ZS_BABE\B_SetBabeDefaultPerceptions.d
 AI\ZS_BABE\B_Babe_ObserveIntruder.d

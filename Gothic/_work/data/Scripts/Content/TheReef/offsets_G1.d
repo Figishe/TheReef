@@ -134,6 +134,7 @@ const int oCAIArrowBase__ReportCollisionToAI_hitVob  =  0;                      
 const int oCAIArrowBase__ReportCollisionToAI_hitWld  =  0;                                 // Does not exist in Gothic 1
 const int oCAIArrowBase__ReportCollisionToAI_collVob =  0;                                 // Does not exist in Gothic 1
 const int oCAIArrowBase__ReportCollisionToAI_collWld =  0;                                 // Does not exist in Gothic 1
+const int oCNpc__ChangeAttribute_apply               =  6871018; //0x68D7EA // Hook len 7
 const int oCNpc__OnDamage_Hit_criticalHit            =  7546035; //0x7324B3 // Hook len 5
 const int oCNpc__OnDamage_Anim_stumbleAniName        =  7620508; //0x74479C // Hook len 5
 const int oCNpc__OnDamage_Anim_gotHitAniName         =  7620670; //0x74483E // Hook len 5

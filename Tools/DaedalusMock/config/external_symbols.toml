@@ -83,6 +83,18 @@ name = "LeGo_ConsoleCommands"
 type = "int"
 
 [[data]]
+name = "EAX"
+type = "int"
+
+[[data]]
+name = "ECX"
+type = "int"
+
+[[data]]
+name = "EDX"
+type = "int"
+
+[[data]]
 name = "EBR_ARMOR_H2"
 type = "C_ITEM"
 
@@ -92,6 +104,14 @@ type = "C_ITEM"
 
 [[data]]
 name = "Fortunos_Keule"
+type = "C_ITEM"
+
+[[data]]
+name = "ItFo_Potion_Health_01"
+type = "C_ITEM"
+
+[[data]]
+name = "ItMwRf_1H_Sword_01"
 type = "C_ITEM"
 
 [[data]]
@@ -207,6 +227,10 @@ name = "ZS_Talk"
 returns = "void"
 
 [[functions]]
+name = "ZS_Attack"
+returns = "void"
+
+[[functions]]
 name = "CC_GotoTime"
 returns = "string"
 
@@ -234,6 +258,10 @@ returns = "int"
 
 [[functions]]
 name = "Npc_IsDead"
+returns = "int"
+
+[[functions]]
+name = "Npc_IsInState"
 returns = "int"
 
 [[functions]]
@@ -423,11 +451,19 @@ name = "LeGo_Init"
 returns = "void"
 
 [[functions]]
+name = "HookEngineF"
+returns = "void"
+
+[[functions]]
 name = "LogOnscreen"
 returns = "void"
 
 [[functions]]
 name = "Mdl_ApplyOverlayMds"
+returns = "void"
+
+[[functions]]
+name = "Mdl_RemoveOverlayMDS"
 returns = "void"
 
 [[functions]]
@@ -451,6 +487,10 @@ name = "MEM_SetModOptTransient"
 returns = "void"
 
 [[functions]]
+name = "FF_ApplyOnceExt"
+returns = "void"
+
+[[functions]]
 name = "MIS_Debug_PrepareActors"
 returns = "void"
 
@@ -469,6 +509,10 @@ returns = "void"
 [[functions]]
 name = "Npc_PercEnable"
 returns = "void"
+
+[[functions]]
+name = "Npc_GetTalentSkill"
+returns = "int"
 
 [[functions]]
 name = "Npc_SetTalentSkill"

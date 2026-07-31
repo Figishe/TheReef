@@ -4,7 +4,8 @@ func void B_Orc_AssessDefeat()
 
 	if	( (Npc_GetPermAttitude( self, victim ) == ATT_HOSTILE )	||(Npc_GetPermAttitude( self, victim ) == ATT_ANGRY ) )
 	{
-		if ( (Hlp_GetInstanceID	(other)) == (Hlp_GetInstanceID	(self)) )	
+		if ( (Hlp_GetInstanceID	(other)) == (Hlp_GetInstanceID	(self))
+		&& !C_NpcIsUndying(victim) )
 		{
 			PrintDebugNpc( PD_ORC_CHECK, "B_Orc_AssessDefeat: Hostile wird gefinished" );
 			AI_TurnToNpc( self, victim );

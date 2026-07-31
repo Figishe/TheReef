@@ -7,7 +7,7 @@ INSTANCE NPC_Rigger(NPC_DEFAULT)
 	level			= 999;
 	voice			= 5;
 	id			    = 102;
-	flags			= NPC_FLAG_IMMORTAL;
+	flags			= NPC_FLAG_UNDYING;
 
 	//--------- abilities --------
 	attribute[ATR_STRENGTH] 	=	20;
@@ -16,8 +16,6 @@ INSTANCE NPC_Rigger(NPC_DEFAULT)
 	attribute[ATR_MANA] 		=	50;
 	attribute[ATR_HITPOINTS_MAX]=	220;
 	attribute[ATR_HITPOINTS] 	=	220;
-	
-	protection[PROT_FIRE]		=	1000;
 	
 	//-------- visuals --------
 	Mdl_SetVisual		(self,"HUMANS.MDS");
@@ -36,6 +34,7 @@ INSTANCE NPC_Rigger(NPC_DEFAULT)
 	//-------- inventory --------
 	EquipItem     (self, Fortunos_Keule);
 	CreateInvItem (self, ItFoSoup);
+	CreateInvItems(self, ItFo_Potion_Health_01, 1000);
 	
 	//-------- ai --------
 	if (ArrivedToReefCoast == TRUE)

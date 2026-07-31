@@ -17,6 +17,7 @@ func void B_MagicHurtNpc (var C_NPC attacker, var int damage)
 	};
 
 	Npc_ChangeAttribute (self,	ATR_HITPOINTS, -effectiveDamage);
+	B_Undying_KeepAlive(self);
 
 	if	Npc_IsDead(self)
 	{

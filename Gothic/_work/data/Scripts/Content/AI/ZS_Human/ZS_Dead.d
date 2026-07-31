@@ -1,5 +1,12 @@
 func void ZS_Dead ()
 {	
+	if (C_NpcIsUndying(self))
+	{
+		B_Undying_ProtectUnconscious(self);
+		AI_StartState(self, ZS_Unconscious, 1, "");
+		return;
+	};
+
 	PrintDebugNpc	(PD_ZS_FRAME, "ZS_Dead" );		
 	PrintGlobals	(PD_ZS_CHECK);
 

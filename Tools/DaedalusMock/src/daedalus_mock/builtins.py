@@ -60,6 +60,7 @@ TIER_B_RECORDED_NOOPS = (
     "Mdl_SetVisual",
     "Mdl_SetVisualBody",
     "Mdl_ApplyOverlayMds",
+    "Mdl_RemoveOverlayMDS",
     "Npc_SetTalentSkill",
     "Npc_SetTalentValue",
     "TRIA_Invite",

@@ -6,9 +6,12 @@ entries = [
     "_intern/Classes.d",
     "AI/AI_Intern/AI_Constants.d",
     "TheReef/ReefText.d",
+    "TheReef/offsets_G1.d",
+    "TheReef/Undying.d",
     "Story/Story_Globals.d",
     "TheReef/TheReefStoryGlobals.d",
     "Story/NPC_Globals.d",
+    "TheReef/RiggerUndying.d",
     "Story/Text.d",
 
     "Items/Food.d",
