@@ -1,22 +1,56 @@
 const int NPC_FLAG_UNDYING = 1 << 2;
+const int UNDYING_MIN_HP_PERCENT = 30;
+const int UNDYING_POST_COMBAT_HP_PERCENT = 80;
 
 func int C_NpcIsUndying(var C_NPC npc)
 {
     return npc.flags & NPC_FLAG_UNDYING;
 };
 
-func int B_Undying_GetMinHitpoints(var C_NPC victim)
+func int B_Undying_GetHitpointsForPercent(
+    var C_NPC victim,
+    var int percent
+)
 {
-    var int minHitpoints;
-    minHitpoints =
-        (victim.attribute[ATR_HITPOINTS_MAX] + 9) / 10;
+    var int hitpoints;
+    hitpoints =
+        ((victim.attribute[ATR_HITPOINTS_MAX] * percent) + 99)
+        / 100;
 
-    if (minHitpoints < 1)
+    if (hitpoints < 1)
     {
-        minHitpoints = 1;
+        hitpoints = 1;
     };
 
-    return minHitpoints;
+    return hitpoints;
+};
+
+func int B_Undying_GetMinHitpoints(var C_NPC victim)
+{
+    return B_Undying_GetHitpointsForPercent(
+        victim,
+        UNDYING_MIN_HP_PERCENT
+    );
+};
+
+func void B_Undying_HealAfterCombat(var C_NPC victim)
+{
+    var int targetHitpoints;
+
+    if (!C_NpcIsUndying(victim))
+    {
+        return;
+    };
+
+    targetHitpoints = B_Undying_GetHitpointsForPercent(
+        victim,
+        UNDYING_POST_COMBAT_HP_PERCENT
+    );
+
+    if (victim.attribute[ATR_HITPOINTS] < targetHitpoints)
+    {
+        victim.attribute[ATR_HITPOINTS] = targetHitpoints;
+    };
 };
 
 func void B_Undying_KeepAlive(var C_NPC victim)
@@ -37,7 +71,7 @@ func void B_Undying_KeepAlive(var C_NPC victim)
 
 // Called immediately before the engine applies a change to an NPC attribute.
 // HookEngineF restores registers, so prepare the stored HP value instead of EDX:
-// the displaced engine ADD will leave an UNDYING NPC at its 10% HP floor.
+// the displaced engine ADD will leave an UNDYING NPC at its configured HP floor.
 func void B_Undying_PrepareHitpointChange(
     var C_NPC victim,
     var int delta

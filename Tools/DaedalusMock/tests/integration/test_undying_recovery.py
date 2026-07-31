@@ -1,0 +1,79 @@
+from pathlib import Path
+
+from daedalus_mock import TheReefGame
+
+
+CONTENT_ROOT = (
+    Path(__file__).resolve().parents[4]
+    / "Gothic"
+    / "_work"
+    / "data"
+    / "Scripts"
+    / "Content"
+)
+
+
+def read_script(relative_path: str) -> str:
+    return (CONTENT_ROOT / relative_path).read_text(encoding="cp1251")
+
+
+def test_undying_damage_stops_at_thirty_percent_hp(
+    reefcoast_game: TheReefGame,
+) -> None:
+    game = reefcoast_game
+    rigger = game.entity("NPC_Rigger").template
+    hitpoints = game.script.int("ATR_HITPOINTS")
+    max_hitpoints = game.script.int("ATR_HITPOINTS_MAX")
+    lethal_delta = -50
+
+    assert rigger["attribute"][max_hitpoints] == 220
+
+    rigger["attribute"][hitpoints] = 80
+    game.interpreter.call(
+        "B_Undying_PrepareHitpointChange",
+        rigger,
+        lethal_delta,
+    )
+
+    # Emulate the displaced engine ADD at 0x68D7EA.
+    rigger["attribute"][hitpoints] += lethal_delta
+
+    assert rigger["attribute"][hitpoints] == 66
+
+
+def test_undying_heals_to_eighty_percent_after_combat(
+    reefcoast_game: TheReefGame,
+) -> None:
+    game = reefcoast_game
+    rigger = game.entity("NPC_Rigger").template
+    hitpoints = game.script.int("ATR_HITPOINTS")
+
+    rigger["attribute"][hitpoints] = 66
+    game.interpreter.call("B_Undying_HealAfterCombat", rigger)
+
+    assert rigger["attribute"][hitpoints] == 176
+
+
+def test_post_combat_heal_never_reduces_current_hp(
+    reefcoast_game: TheReefGame,
+) -> None:
+    game = reefcoast_game
+    rigger = game.entity("NPC_Rigger").template
+    hitpoints = game.script.int("ATR_HITPOINTS")
+
+    rigger["attribute"][hitpoints] = 200
+    game.interpreter.call("B_Undying_HealAfterCombat", rigger)
+
+    assert rigger["attribute"][hitpoints] == 200
+
+
+def test_attack_end_heals_before_vanilla_post_combat_logic() -> None:
+    attack = read_script("AI/ZS_Human/ZS_Attack.d")
+    end = attack.index("func void ZS_Attack_End()")
+    heal = attack.index("B_Undying_HealAfterCombat(self)", end)
+    restore_other = attack.index(
+        "other = Hlp_GetNpc(self.aivar[AIV_LASTTARGET])",
+        end,
+    )
+
+    assert heal < restore_other

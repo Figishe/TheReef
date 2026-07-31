@@ -218,6 +218,7 @@ func int ZS_Attack_Loop()
 func void ZS_Attack_End()
 {	
 	PrintDebugNpc			(PD_ZS_FRAME, "ZS_Attack_End" );		
+	B_Undying_HealAfterCombat(self);
 	
 	other = Hlp_GetNpc(self.aivar[AIV_LASTTARGET]);			//SN: 'other' is sometimes deleted by an unsuccessful Npc_GetNextTarget()!
 
