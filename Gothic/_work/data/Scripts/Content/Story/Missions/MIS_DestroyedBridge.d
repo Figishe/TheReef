@@ -238,11 +238,11 @@ func void DIA_Rigger_DestroyedBridgeStatus_Info()
 	}
 	else if (Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInCapeGrotto))
 	{
-		AI_Output(self, hero, "DIA_RIGGER_DESTROYED_BRIDGE_STATUS_BARN_00_05"); //я в грот не полезу! ≈сли хочешь, можешь осмотреть его сам.
+		AI_Output(self, hero, "DIA_RIGGER_DESTROYED_BRIDGE_STATUS_GROTTO_00_05"); //я в грот не полезу! ≈сли хочешь, можешь осмотреть его сам.
 	}
 	else if (Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInBarn))
 	{
-		AI_Output(self, hero, "DIA_RIGGER_DESTROYED_BRIDGE_STATUS_GROTTO_00_05"); //ќсмотри сарай, € пока умоюсь.
+		AI_Output(self, hero, "DIA_RIGGER_DESTROYED_BRIDGE_STATUS_BARN_00_05"); //ќсмотри сарай, € пока умоюсь.
 	}
 	else
 	{
