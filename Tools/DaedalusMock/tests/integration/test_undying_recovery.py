@@ -77,3 +77,21 @@ def test_attack_end_heals_before_vanilla_post_combat_logic() -> None:
     )
 
     assert heal < restore_other
+
+
+def test_low_hp_svm_uses_the_reachable_fatigue_threshold() -> None:
+    source = read_script("TheReef/RiggerUndying.d")
+    start = source.index("func void RiggerUndying_UpdateLowHpShout()")
+    end = source.index("func void RiggerUndying_Update()", start)
+    update_shout = source[start:end]
+
+    assert "RIGGER_UNDYING_SHOUT_HP_PERCENT" not in source
+    assert (
+        "> (Rigger.attribute[ATR_HITPOINTS_MAX]\n"
+        "            * RIGGER_UNDYING_FATIGUE_HP_PERCENT)"
+    ) in update_shout
+    assert update_shout.index(
+        "!Npc_IsInState(Rigger, ZS_Attack)"
+    ) < update_shout.index(
+        "RIGGER_UNDYING_FATIGUE_HP_PERCENT"
+    )

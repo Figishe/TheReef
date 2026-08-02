@@ -1,6 +1,5 @@
 const int RIGGER_UNDYING_FATIGUE_HP_PERCENT = 50;
 const int RIGGER_UNDYING_RECOVER_HP_PERCENT = 50;
-const int RIGGER_UNDYING_SHOUT_HP_PERCENT = 25;
 const int RIGGER_UNDYING_UPDATE_DELAY_MS = 250;
 const int RIGGER_UNDYING_SHOUT_COOLDOWN_TICKS = 60;
 const int RIGGER_UNDYING_SHOUT_CHANCE_PERCENT = 10;
@@ -115,8 +114,8 @@ func void RiggerUndying_UpdateLowHpShout()
     };
 
     if ((Rigger.attribute[ATR_HITPOINTS] * 100)
-        >= (Rigger.attribute[ATR_HITPOINTS_MAX]
-            * RIGGER_UNDYING_SHOUT_HP_PERCENT))
+        > (Rigger.attribute[ATR_HITPOINTS_MAX]
+            * RIGGER_UNDYING_FATIGUE_HP_PERCENT))
     {
         RiggerUndying_ShoutCooldownTicks = 0;
         return;
