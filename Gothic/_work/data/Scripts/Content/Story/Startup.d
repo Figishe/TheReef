@@ -14,6 +14,9 @@ func void INIT_GLOBAL()
         LeGo_Trialoge |
 		LeGo_ConsoleCommands
     );
+
+    InitUndying();
+    InitRiggerUndying();
 	CC_Register(CC_GotoStory, "goto story", "Apply TheReef story checkpoint");
 	CC_Register(CC_GotoTime, "goto time", "Apply TheReef world time (frozen)");
 
