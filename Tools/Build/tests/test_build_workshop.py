@@ -2,16 +2,21 @@ from pathlib import Path
 import shutil
 from uuid import uuid4
 
+import pytest
+
 from Tools.Build.build_workshop import (
     BuildConfig,
     LauncherBindingConfig,
     UploadConfig,
     bind_launcher_language,
     deploy_workshop,
+    find_mod_videos,
+    find_referenced_videos,
     parse_args,
     prepare_workshop_package,
     render_upload_command,
     resolve_workshop_id,
+    validate_referenced_videos,
 )
 
 
@@ -47,6 +52,28 @@ def test_prepare_workshop_package_writes_language_inis_mapping_and_vm():
                 ]
             ),
             encoding="utf-8",
+        )
+        mission = (
+            repo
+            / "Gothic"
+            / "_work"
+            / "data"
+            / "Scripts"
+            / "Content"
+            / "Story"
+            / "Missions"
+            / "MIS_Test.d"
+        )
+        mission.parent.mkdir(parents=True)
+        mission.write_text(
+            '\n'.join(
+                [
+                    'func void TestCredits() { PlayVideo("Credits.bik"); };',
+                    'func void TestVideo() { PlayVideo("deliver_planks.bik"); };',
+                    '',
+                ]
+            ),
+            encoding="cp1251",
         )
 
         result = prepare_workshop_package(
@@ -86,6 +113,72 @@ def test_prepare_workshop_package_writes_language_inis_mapping_and_vm():
         assert "_work\\DATA\\Scripts\\Content\\Cutscene\\OU.BIN" in vm_text
         assert "_work\\DATA\\Scripts\\Content\\Cutscene\\OU.CSL" in vm_text
         assert "_work\\Data\\Sound\\SPEECH_THEREEF\\*.WAV -r" in vm_text
+        assert "_work\\Data\\Video\\deliver_planks.bik" in vm_text
+        assert "_work\\Data\\Video\\Credits.bik" not in vm_text
+    finally:
+        shutil.rmtree(tmp_path, ignore_errors=True)
+
+
+def test_video_preflight_requires_playvideo_assets_in_both_source_roots():
+    tmp_path = runtime_dir()
+    repo = tmp_path / "repo"
+    gothic = tmp_path / "Gothic"
+    try:
+        mission = (
+            repo
+            / "Gothic"
+            / "_work"
+            / "data"
+            / "Scripts"
+            / "Content"
+            / "Story"
+            / "Missions"
+            / "MIS_Test.d"
+        )
+        mission.parent.mkdir(parents=True)
+        mission.write_text(
+            '\n'.join(
+                [
+                    '// PlayVideo("ignored.bik");',
+                    'func void TestCredits() { PlayVideo("Credits.bik"); };',
+                    'func void TestVideo() { PlayVideo("deliver_planks.bik"); };',
+                    '',
+                ]
+            ),
+            encoding="cp1251",
+        )
+        installed_video = gothic / "_work" / "data" / "Video" / "deliver_planks.bik"
+        installed_video.parent.mkdir(parents=True)
+        installed_video.write_bytes(b"bik")
+
+        assert find_referenced_videos(repo) == (
+            "Credits.bik",
+            "deliver_planks.bik",
+        )
+        assert find_mod_videos(repo) == ("deliver_planks.bik",)
+        with pytest.raises(FileNotFoundError, match="repository.*deliver_planks.bik"):
+            validate_referenced_videos(
+                BuildConfig(repository_root=repo, gothic_root=gothic)
+            )
+
+        repository_video = (
+            repo / "Gothic" / "_work" / "data" / "Video" / "deliver_planks.bik"
+        )
+        repository_video.parent.mkdir(parents=True)
+        repository_video.write_bytes(b"bik")
+        installed_video.unlink()
+        with pytest.raises(
+            FileNotFoundError,
+            match="Gothic build root.*deliver_planks.bik",
+        ):
+            validate_referenced_videos(
+                BuildConfig(repository_root=repo, gothic_root=gothic)
+            )
+
+        installed_video.write_bytes(b"bik")
+        validate_referenced_videos(
+            BuildConfig(repository_root=repo, gothic_root=gothic)
+        )
     finally:
         shutil.rmtree(tmp_path, ignore_errors=True)
 

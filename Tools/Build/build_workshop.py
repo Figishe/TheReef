@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
@@ -11,6 +12,11 @@ DEFAULT_GOTHIC_ROOT = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Gothi
 DEFAULT_TITLE = "The Reef Dev"
 DEFAULT_DESCRIPTION = "Private dev build"
 DEFAULT_TAGS = "Standalone"
+PLAY_VIDEO_PATTERN = re.compile(
+    r'\bPlayVideo\s*\(\s*"([^"\r\n]+\.bik)"',
+    re.IGNORECASE,
+)
+VANILLA_VIDEOS = frozenset({"credits.bik"})
 
 
 @dataclass(frozen=True)
@@ -98,7 +104,11 @@ def prepare_workshop_package(config: BuildConfig) -> BuildResult:
 
     vm_path = vm_dir / f"{Path(config.mod_name).stem}.vm"
     vm_path.write_text(
-        render_vm(config.gothic_root.resolve(), modvdf_dir / config.mod_name),
+        render_vm(
+            config.gothic_root.resolve(),
+            modvdf_dir / config.mod_name,
+            find_mod_videos(repository_root),
+        ),
         encoding="utf-8",
         newline="\r\n",
     )
@@ -155,7 +165,66 @@ def render_language_ini(source_ini: Path, mod_name: str, title: str) -> str:
     return "\n".join(rendered).rstrip() + "\n"
 
 
-def render_vm(gothic_root: Path, mod_path: Path) -> str:
+def find_referenced_videos(repository_root: Path) -> tuple[str, ...]:
+    scripts_root = (
+        repository_root
+        / "Gothic"
+        / "_work"
+        / "data"
+        / "Scripts"
+        / "Content"
+    )
+    references: dict[str, str] = {}
+    if not scripts_root.is_dir():
+        return ()
+
+    for script in scripts_root.rglob("*.d"):
+        text = script.read_bytes().decode("cp1251")
+        uncommented = "\n".join(line.split("//", 1)[0] for line in text.splitlines())
+        for match in PLAY_VIDEO_PATTERN.finditer(uncommented):
+            reference = match.group(1).replace("/", "\\")
+            references.setdefault(reference.casefold(), reference)
+    return tuple(sorted(references.values(), key=str.casefold))
+
+
+def find_mod_videos(repository_root: Path) -> tuple[str, ...]:
+    return tuple(
+        reference
+        for reference in find_referenced_videos(repository_root)
+        if reference.casefold() not in VANILLA_VIDEOS
+    )
+
+
+def validate_referenced_videos(config: BuildConfig) -> None:
+    references = find_mod_videos(config.repository_root.resolve())
+    roots = (
+        (
+            "repository",
+            config.repository_root.resolve() / "Gothic" / "_work" / "data" / "Video",
+        ),
+        (
+            "Gothic build root",
+            config.gothic_root.resolve() / "_work" / "data" / "Video",
+        ),
+    )
+    missing = [
+        f"{label}: {root / reference}"
+        for label, root in roots
+        for reference in references
+        if not (root / reference).is_file()
+    ]
+    if missing:
+        raise FileNotFoundError(
+            "PlayVideo assets must exist in the repository and Gothic build root:\n"
+            + "\n".join(missing)
+        )
+
+
+def render_vm(
+    gothic_root: Path,
+    mod_path: Path,
+    videos: tuple[str, ...] = (),
+) -> str:
     files = [
         r"_work\Data\Scripts\_compiled\REEF.DAT",
         r"_work\Data\Scripts\_compiled\OUINFO.INF",
@@ -171,6 +240,7 @@ def render_vm(gothic_root: Path, mod_path: Path) -> str:
         r"_work\DATA\Scripts\Content\Cutscene\OU.CSL",
         r"_work\Data\Sound\SPEECH_THEREEF\*.WAV -r",
     ]
+    files.extend(rf"_work\Data\Video\{video}" for video in videos)
     body = "\n".join(files)
     return (
         "[BEGINVDF]\n"
@@ -189,6 +259,7 @@ def render_vm(gothic_root: Path, mod_path: Path) -> str:
 
 
 def build_mod_archives(config: BuildConfig, gothic_vdfs: Path | None = None, dry_run: bool = False) -> BuildResult:
+    validate_referenced_videos(config)
     result = prepare_workshop_package(config)
     gothic_vdfs = gothic_vdfs or config.gothic_root / "_work" / "Tools" / "GothicVDFS" / "GothicVDFS.exe"
     for vm_file in result.vm_files:
