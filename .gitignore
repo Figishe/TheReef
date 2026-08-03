@@ -3,6 +3,7 @@
 *.bak
 *.log
 *.venv
+*.egg-info
 *.wav
 *.ogg
 *.zip

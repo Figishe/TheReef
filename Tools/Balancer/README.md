@@ -31,40 +31,34 @@ weapon files plus `ReefItems.d`, `ReefMeleeWeapons.d`, and
 The quantiles use an exact discrete distribution. There is no random sampling,
 so the same world and config always produce the same report.
 
-Install both local tools into the same active Python environment once:
+From the repository root in PowerShell, create the dedicated Python 3.12
+environment for Balancer and install both local tools into it once:
 
 ```powershell
-python -m pip install -e Tools/DaedalusMock -e Tools/Balancer
+py -3.12 -m venv Tools/Balancer/.venv
+Tools\Balancer\.venv\Scripts\python.exe -m pip install -e Tools/DaedalusMock -e Tools/Balancer
 ```
 
 Then run from the repository root:
 
 ```powershell
-python Tools/Balancer/balance.py items
-python Tools/Balancer/balance.py progression
-python Tools/Balancer/balance.py weapons
-python Tools/Balancer/balance.py monsters
-python Tools/Balancer/balance.py combat
-python Tools/Balancer/balance.py power
-python Tools/Balancer/balance.py all
-```
-
-The existing `Tools/TTS/.venv` contains pandas, but DaedalusMock must also be
-installed into it before that interpreter can build weapon reports:
-
-```powershell
-Tools\TTS\.venv\Scripts\python.exe -m pip install -e Tools/DaedalusMock -e Tools/Balancer
-Tools\TTS\.venv\Scripts\python.exe Tools/Balancer/balance.py progression
+Tools\Balancer\.venv\Scripts\python.exe Tools/Balancer/balance.py items
+Tools\Balancer\.venv\Scripts\python.exe Tools/Balancer/balance.py progression
+Tools\Balancer\.venv\Scripts\python.exe Tools/Balancer/balance.py weapons
+Tools\Balancer\.venv\Scripts\python.exe Tools/Balancer/balance.py monsters
+Tools\Balancer\.venv\Scripts\python.exe Tools/Balancer/balance.py combat
+Tools\Balancer\.venv\Scripts\python.exe Tools/Balancer/balance.py power
+Tools\Balancer\.venv\Scripts\python.exe Tools/Balancer/balance.py all
 ```
 
 Optional arguments:
 
 ```powershell
-python Tools/Balancer/balance.py items --world path/to/WORLD.ZEN --config path/to/config.toml
-python Tools/Balancer/balance.py items --csv tmp/balance-items.csv
-python Tools/Balancer/balance.py progression --md tmp/balance-progression.md
-python Tools/Balancer/balance.py weapons --csv tmp/balance-weapons.csv
-python Tools/Balancer/balance.py all --markdown tmp/balance-report.md
+Tools\Balancer\.venv\Scripts\python.exe Tools/Balancer/balance.py items --world path/to/WORLD.ZEN --config path/to/config.toml
+Tools\Balancer\.venv\Scripts\python.exe Tools/Balancer/balance.py items --csv tmp/balance-items.csv
+Tools\Balancer\.venv\Scripts\python.exe Tools/Balancer/balance.py progression --md tmp/balance-progression.md
+Tools\Balancer\.venv\Scripts\python.exe Tools/Balancer/balance.py weapons --csv tmp/balance-weapons.csv
+Tools\Balancer\.venv\Scripts\python.exe Tools/Balancer/balance.py all --markdown tmp/balance-report.md
 ```
 
 `--markdown` (короткая форма `--md`) записывает выбранный отчёт в UTF-8
@@ -206,5 +200,5 @@ a world re-exported from the pre-migration ZEN.
 Run deterministic tests:
 
 ```powershell
-python -m unittest discover -s Tools/Balancer/tests -v
+Tools\Balancer\.venv\Scripts\python.exe -m unittest discover -s Tools/Balancer/tests -v
 ```
