@@ -11119,7 +11119,7 @@ END
 			bbox3DWS=rawFloat:1029.37 5887.22656 30398.752 1076.38879 5966.9126 30480.2168 
 			trafoOSToWSRot=raw:b8620d3ff4c654bfb62583bd8d43223f63e5ef3e52861dbfa89d0a3f3a36993eea1e493f
 			trafoOSToWSPos=vec3:1054.47375 5927.42822 30439.4473
-			vobName=string:ITFOSTRM
+			vobName=string:ITFOSTRS
 			visual=string:
 			showVisual=bool:0
 			visualCamAlign=enum:0
@@ -11131,7 +11131,7 @@ END
 			[]
 			[ai % 0 0]
 			[]
-			itemInstance=string:ITFOSTRM
+			itemInstance=string:ITFOSTRS
 		[]
 		childs543=int:0
 		[% zCVob 12289 576]
@@ -11665,7 +11665,7 @@ END
 			bbox3DWS=rawFloat:4221.75146 2379.16064 26286.6523 4252.03564 2403.92163 26314.4629 
 			trafoOSToWSRot=raw:9b3a7d3f2a3a16befde40abbfa2f163e76027d3f74012a3d21e482bb707029bd33c77f3f
 			trafoOSToWSPos=vec3:4237.08936 2387.94434 26299.873
-			vobName=string:ITFODEXM
+			vobName=string:ITFODEXS
 			visual=string:
 			showVisual=bool:0
 			visualCamAlign=enum:0
@@ -11677,7 +11677,7 @@ END
 			[]
 			[ai % 0 0]
 			[]
-			itemInstance=string:ITFODEXM
+			itemInstance=string:ITFODEXS
 		[]
 		childs568=int:0
 		[% oCItem:zCVob 0 605]
@@ -42196,7 +42196,7 @@ END
 			bbox3DWS=rawFloat:21146.3672 -2316.65308 12992.0146 21212.7285 -2270.46216 13049.1602 
 			trafoOSToWSRot=raw:418e653f84e5e0be735c5ebdc715e23e0728613f1276353ecf83f6bc2a443bbe608f7b3f
 			trafoOSToWSPos=vec3:21181.0566 -2294.16724 13020.4229
-			vobName=string:ITFOSTRM
+			vobName=string:ITFOSTRS
 			visual=string:
 			showVisual=bool:0
 			visualCamAlign=enum:0
@@ -42208,7 +42208,7 @@ END
 			[]
 			[ai % 0 0]
 			[]
-			itemInstance=string:ITFOSTRM
+			itemInstance=string:ITFOSTRS
 		[]
 		childs1994=int:0
 		[% oCItem:zCVob 0 2190]
@@ -42217,7 +42217,7 @@ END
 			bbox3DWS=rawFloat:19119.7363 -295.188507 9445.47266 19147.3535 -275.362976 9472.375 
 			trafoOSToWSRot=raw:0000803f0000008000000000000000000000803f0000000000000080000000800000803f
 			trafoOSToWSPos=vec3:19133.2129 -288.831116 9458.09082
-			vobName=string:ITFODEXM
+			vobName=string:ITFODEXS
 			visual=string:
 			showVisual=bool:0
 			visualCamAlign=enum:0
@@ -42229,7 +42229,7 @@ END
 			[]
 			[ai % 0 0]
 			[]
-			itemInstance=string:ITFODEXM
+			itemInstance=string:ITFODEXS
 		[]
 		childs1995=int:0
 		[% oCItem:zCVob 0 2191]
@@ -42301,7 +42301,7 @@ END
 			bbox3DWS=rawFloat:21020.9863 -2125.04248 10896.0205 21072.5938 -2027.38928 10977.2305 
 			trafoOSToWSRot=raw:db857f3fb0077a3d30567e3b171e62bdd0266d3ff9c3bebed1c3d7bc4d4cbe3e10916d3f
 			trafoOSToWSPos=vec3:21039.623 -2059.53711 10944.832
-			vobName=string:ITFOMANAM
+			vobName=string:ITFOMANAS
 			visual=string:
 			showVisual=bool:0
 			visualCamAlign=enum:0
@@ -42313,7 +42313,7 @@ END
 			[]
 			[ai % 0 0]
 			[]
-			itemInstance=string:ITFOMANAM
+			itemInstance=string:ITFOMANAS
 		[]
 		childs1999=int:0
 		[% oCItem:zCVob 0 2195]
@@ -42806,7 +42806,7 @@ END
 			bbox3DWS=rawFloat:-12081.6592 4053.08301 28822.3242 -12011.3018 4130.29883 28883.2793 
 			trafoOSToWSRot=raw:d8fe4d3ff6c60cbff427653ed449063f44c7f63e87a733bf565d8e3ed29d2e3f2a232d3f
 			trafoOSToWSPos=vec3:-12045.041 4091.94556 28852.0684
-			vobName=string:ITFOSTRM
+			vobName=string:ITFOSTRS
 			visual=string:
 			showVisual=bool:0
 			visualCamAlign=enum:0
@@ -42818,7 +42818,7 @@ END
 			[]
 			[ai % 0 0]
 			[]
-			itemInstance=string:ITFOSTRM
+			itemInstance=string:ITFOSTRS
 		[]
 		childs2024=int:0
 		[% zCVob 12289 2222]
