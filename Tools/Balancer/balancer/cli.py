@@ -35,6 +35,13 @@ WHOLE_NUMBER_MARKDOWN_COLUMNS = {
     "distance_to_wp_m",
     "distance_to_anchor_m",
 }
+ITEM_STAT_MARKDOWN_SECTIONS = (
+    ("STR boosts", "strength"),
+    ("DEX boosts", "dexterity"),
+    ("MANA boosts", "max_mana"),
+    ("HP boosts", "max_hp"),
+)
+ITEM_STAT_COLUMNS = tuple(stat for _, stat in ITEM_STAT_MARKDOWN_SECTIONS)
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -279,6 +286,22 @@ def _markdown_table(frame: pd.DataFrame) -> str:
     return "\n".join((header, separator, *rows))
 
 
+def _item_markdown_body(items: pd.DataFrame) -> str:
+    sections: list[str] = []
+    for title, stat in ITEM_STAT_MARKDOWN_SECTIONS:
+        excluded_columns = {
+            "distance_to_wp_m",
+            *(column for column in ITEM_STAT_COLUMNS if column != stat),
+        }
+        matching = items.loc[
+            items[stat] > 0,
+            [column for column in items.columns if column not in excluded_columns],
+        ]
+        body = "_No matching items._" if matching.empty else _markdown_table(matching)
+        sections.append(f"### {title}\n\n{body}")
+    return "\n\n".join(sections)
+
+
 def _markdown_report(
     report: str,
     items: pd.DataFrame,
@@ -290,7 +313,7 @@ def _markdown_report(
 ) -> str:
     sections: list[str] = ["# TheReef balance report"]
     if report in ("items", "all"):
-        body = "_No matching items._" if items.empty else _markdown_table(items)
+        body = _item_markdown_body(items)
         sections.append(f"## Permanent stat items\n\n{body}")
     if report in ("progression", "all"):
         compact = _progression_console_frame(progression)

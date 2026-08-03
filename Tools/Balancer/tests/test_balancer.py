@@ -18,7 +18,7 @@ from balancer.analysis import (
     build_progression_frame,
     build_weapon_frame,
 )
-from balancer.cli import _markdown_table, main
+from balancer.cli import _item_markdown_body, _markdown_table, main
 from balancer.config import BalanceConfig
 from balancer.config import load_config
 from balancer.models import (
@@ -514,6 +514,66 @@ class ReefCoastRegressionTests(unittest.TestCase):
             )
         finally:
             report_path.unlink(missing_ok=True)
+
+    def test_item_markdown_groups_items_by_boosted_stat(self) -> None:
+        items = pd.DataFrame(
+            [
+                {
+                    "instance": "STR_POTION",
+                    "distance_to_wp_m": 1.5,
+                    "strength": 3,
+                    "dexterity": 0,
+                    "max_mana": 0,
+                    "max_hp": 0,
+                },
+                {
+                    "instance": "MIXED_POTION",
+                    "distance_to_wp_m": 2.5,
+                    "strength": 1,
+                    "dexterity": 0,
+                    "max_mana": 2,
+                    "max_hp": 0,
+                },
+                {
+                    "instance": "HP_POTION",
+                    "distance_to_wp_m": 3.5,
+                    "strength": 0,
+                    "dexterity": 0,
+                    "max_mana": 0,
+                    "max_hp": 5,
+                },
+            ]
+        )
+
+        markdown = _item_markdown_body(items)
+
+        self.assertLess(
+            markdown.index("### STR boosts"), markdown.index("### DEX boosts")
+        )
+        self.assertLess(
+            markdown.index("### DEX boosts"), markdown.index("### MANA boosts")
+        )
+        self.assertLess(
+            markdown.index("### MANA boosts"), markdown.index("### HP boosts")
+        )
+        str_table, remainder = markdown.split("### DEX boosts", maxsplit=1)
+        _, mana_and_hp = remainder.split("### MANA boosts", maxsplit=1)
+        mana_table, hp_table = mana_and_hp.split("### HP boosts", maxsplit=1)
+        self.assertIn("STR_POTION", str_table)
+        self.assertIn("MIXED_POTION", str_table)
+        self.assertNotIn("HP_POTION", str_table)
+        self.assertIn("| instance | strength |", str_table)
+        self.assertNotIn("dexterity", str_table)
+        self.assertNotIn("max_mana", str_table)
+        self.assertNotIn("max_hp", str_table)
+        self.assertNotIn("distance_to_wp_m", markdown)
+        self.assertIn("_No matching items._", remainder)
+        self.assertIn("MIXED_POTION", mana_table)
+        self.assertNotIn("STR_POTION", mana_table)
+        self.assertIn("| instance | max_mana |", mana_table)
+        self.assertNotIn("strength", mana_table)
+        self.assertIn("HP_POTION", hp_table)
+        self.assertIn("| instance | max_hp |", hp_table)
 
     def test_weapon_markdown_uses_compact_gap_columns(self) -> None:
         from contextlib import redirect_stdout
