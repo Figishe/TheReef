@@ -522,7 +522,7 @@ def _quantile_of_weighted_bernoulli(
 def build_progression_frame(
     items: pd.DataFrame, config: BalanceConfig
 ) -> pd.DataFrame:
-    profiles = (("rusher", 0.25), ("median", 0.50), ("explorer", 0.75))
+    profiles = (("rusher", 0.10), ("median", 0.50), ("explorer", 0.90))
     rows: list[dict[str, object]] = []
     for stage in _effective_stages(config):
         entry_items = items[items["stage_order"] < stage.order]

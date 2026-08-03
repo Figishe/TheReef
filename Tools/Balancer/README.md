@@ -12,8 +12,8 @@ assigns them to the nearest configured story anchor, and builds:
 
 - an item-level pandas DataFrame with coordinates, boosts, nearest world
   waypoint, nearest anchor, sector, and chapter;
-- a cumulative stage report for `rusher` (q25), `median` (q50), and
-  `explorer` (q75);
+- a cumulative stage report for `rusher` (q10), `median` (q50), and
+  `explorer` (q90);
 - a weapon-level DataFrame with live Daedalus damage and stat requirements,
   plus entry/exit requirement gaps against all three player profiles.
 - a monster durability report sourced from the `Mst_*` files used by

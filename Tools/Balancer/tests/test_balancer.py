@@ -113,10 +113,10 @@ class BalancerTests(unittest.TestCase):
         self.assertEqual(road["median_strength_exit"], 21)
         self.assertEqual(camp["median_strength_entry"], 21)
         self.assertEqual(camp["median_strength_exit"], 24)
-        # Three independent +2 mana finds at p=.5 produce 2/2/4 at q25/q50/q75.
-        self.assertEqual(camp["rusher_max_mana_exit_gain"], 2)
+        # Three independent +2 mana finds at p=.5 produce 0/2/6 at q10/q50/q90.
+        self.assertEqual(camp["rusher_max_mana_exit_gain"], 0)
         self.assertEqual(camp["median_max_mana_exit_gain"], 2)
-        self.assertEqual(camp["explorer_max_mana_exit_gain"], 4)
+        self.assertEqual(camp["explorer_max_mana_exit_gain"], 6)
 
     def test_sectors_in_one_stage_do_not_imply_an_order(self) -> None:
         base = config()
