@@ -203,8 +203,12 @@ order = 10
 stage = "arrival"
 anchors = [
     "ARRIVAL_PATH_01",
-    "ARRIVAL_PATH_08",
     "ARRIVAL_PATH_04",
+    "ARRIVAL_PATH_05",
+    "ARRIVAL_PATH_06",
+    "ARRIVAL_PATH_07",
+    "ARRIVAL_PATH_08",
+    "DESTROYED_BRIDGE_APPROACH",
     "BRIDGE_OBSERVE_BARON",
 ]
 
@@ -214,6 +218,8 @@ chapter = 1
 order = 15
 stage = "planks"
 anchors = [
+    "BARN_MEADOW_005",
+    "BARN_MEADOW_022",
     "SEEK_PLANKS_OBSERVE_BARN",
     "SEEK_PLANKS_BARN",
 ]
@@ -256,6 +262,8 @@ chapter = 1
 order = 40
 stage = "detour"
 anchors = [
+    "ROAD_PATH_OBA_01",
+    "ROAD_PATH_OBA_05",
     "ROAD_ROCKSLIDE_BARON",
     "SLOPE_APPROACH_RIGGER",
     "SLOPE_RIGGER_BELOW",
