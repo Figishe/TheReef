@@ -20,14 +20,12 @@ instance Molerat_Hunt_1 (Mst_Default_Molerat)
 {
 	Set_Molerat_Visuals();
 	Npc_SetToFistMode(self);
-	CreateInvItems (self, ItFoMoleratMeatRaw, 1);
 };
 
 instance Molerat_Hunt_2 (Mst_Default_Molerat)
 {
 	Set_Molerat_Visuals();
 	Npc_SetToFistMode(self);
-	CreateInvItems (self, ItFoMoleratMeatRaw, 1);
 };
 
 instance Shadowbeast_Hunt	(Mst_Default_Shadowbeast)
@@ -67,8 +65,8 @@ func void DIA_Baron_GoHunt_Info()
 	Npc_ExchangeRoutine(self, "hunt");
     self.aivar[AIV_PARTYMEMBER] = TRUE;
 
-	Wld_InsertNpc(Molerat_Hunt_1, "FP_ROAM_HUNT_MOLERAT1");
-	Wld_InsertNpc(Molerat_Hunt_2, "FP_ROAM_HUNT_MOLERAT2");
+	Wld_InsertNpc(Molerat_Hunt_1, "HUNT_MOLERAT_UNREACHABLE_001");
+	Wld_InsertNpc(Molerat_Hunt_2, "HUNT_MOLERAT_UNREACHABLE_002");
 	Wld_InsertNpc(Shadowbeast_Hunt, "FOREST_13");
 };
 
@@ -213,6 +211,14 @@ func void DIA_Baron_MoleratHoleOutside_Info()
 	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_02_10"); //С них можно добыть жир. Под пузом толстая прослойка. Пригодится, чтобы факела сделать.
     AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self, "molerat_hole");
+
+	var C_NPC molerat1; molerat1 = Hlp_GetNpc(Molerat_Hunt_1);
+	var C_NPC molerat2; molerat2 = Hlp_GetNpc(Molerat_Hunt_2);
+
+	Npc_ClearAIQueue(molerat1);
+	Npc_ClearAIQueue(molerat2);
+	AI_GotoWP(molerat1, "HUNT_MOLERAT_REACHABLE_001");
+	AI_GotoWP(molerat2, "HUNT_MOLERAT_REACHABLE_002");
 };
 
 instance DIA_Baron_MoleratsDead (C_INFO)
@@ -235,6 +241,7 @@ func void DIA_Baron_MoleratsDead_Info()
 {
 	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_CLEARED_00_10"); //Этой добычи нам хватит сполна.
 	var C_NPC molerat; molerat = Hlp_GetNpc(Molerat_Hunt_1);
+	CreateInvItems(molerat,	ItFoMoleratMeatRaw,	HUNT_MOLERAT_MEAT_TOTAL);
 	DIA_Baron_ProceedButcher(molerat);
 };
 
