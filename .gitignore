@@ -28,3 +28,4 @@ Gothic.src
 .worktrees/
 Gothic/_work/data/Scripts/Systen/*
 Gothic/_work/data/Textures/TheReef/Ship/
+tmp/*
