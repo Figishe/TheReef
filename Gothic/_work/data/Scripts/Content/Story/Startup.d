@@ -250,9 +250,9 @@ func void SPAWN_CHAPTER_1_5()
 
 	Wld_InsertNpc(Scavenger, "DETOUR_PATH_OBA_11");
 	Wld_InsertNpc(Scavenger, "DETOUR_PATH_OBA_11");
-	Wld_InsertNpc(YScavenger, "DETOUR_PATH_OBA_11");
-	Wld_InsertNpc(YScavenger, "DETOUR_PATH_OBA_11");
-	Wld_InsertNpc(YScavenger, "DETOUR_PATH_OBA_11");
+	Wld_InsertNpc(Scavenger, "DETOUR_PATH_OBA_11");
+	Wld_InsertNpc(Scavenger, "DETOUR_PATH_OBA_11");
+	Wld_InsertNpc(Scavenger, "DETOUR_PATH_OBA_11");
 
 	Wld_InsertNpc(Waran, "DETOUR_PATH_OBA_16");
 	Wld_InsertNpc(Waran, "DETOUR_PATH_OBA_16");
@@ -304,15 +304,17 @@ func void SPAWN_CHAPTER_1_5()
 
 func void SPAWN_CHAPTER2()
 {
-	Wld_InsertNpc(YScavenger, "DETOUR_WRECK_010");
-	Wld_InsertNpc(YScavenger, "DETOUR_WRECK_010");
-	Wld_InsertNpc(YScavenger, "DETOUR_WRECK_010");
+	//  ---------------------- DETOUR ----------------------
+
+	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_010");
+	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_010");
+	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_010");
 
 	Wld_InsertNpc(Wolf, "DETOUR_WRECK_013");
 	Wld_InsertNpc(Wolf, "DETOUR_WRECK_013");
 	
-	Wld_InsertNpc(YScavenger, "DETOUR_WRECK_033");
-	Wld_InsertNpc(YScavenger, "DETOUR_WRECK_033");
+	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_033");
+	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_033");
 	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_033");
 
 	Wld_InsertNpc(GreenGobboClub, "DETOUR_WRECK_023");
@@ -320,6 +322,16 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(GreenGobboSword, "DETOUR_WRECK_023");
 	Wld_InsertNpc(GreenGobboSword, "DETOUR_WRECK_023");
 	Wld_InsertNpc(GreenGobboSword, "DETOUR_WRECK_023");
+
+	Wld_InsertNpc(Waran, "DETOUR_FORT_003");
+	Wld_InsertNpc(Waran, "DETOUR_FORT_003");
+
+	Wld_InsertNpc(Scavenger, "DETOUR_CAMP_037");
+	Wld_InsertNpc(Scavenger, "DETOUR_CAMP_037");
+	Wld_InsertNpc(Scavenger, "DETOUR_CAMP_037");
+	Wld_InsertNpc(Scavenger, "DETOUR_CAMP_037");
+
+	//  ---------------------- ASCENT ----------------------
 
 	Wld_InsertNpc(Bloodfly, "ASCENT0_PATH_09");
 	Wld_InsertNpc(Bloodfly, "ASCENT0_PATH_09");
@@ -330,10 +342,7 @@ func void SPAWN_CHAPTER2()
 
 	Wld_InsertNpc(Waran, "FP_ROAM_ASCENT0_010");
 
-	Wld_InsertNpc(Meatbug, "CAMP_HORSE_001");
-	Wld_InsertNpc(Meatbug, "CAMP_HORSE_002");
-	Wld_InsertNpc(Meatbug, "CAMP_HORSE_003");
-	Wld_InsertNpc(Meatbug, "CAMP_HORSE_001");
+	//  ---------------------- FORT ----------------------
 
 	Wld_InsertNpc(Harpie_Fort_1, "FORT_HARPIE_01");
 	Wld_InsertNpc(Harpie_Fort_2, "FORT_HARPIE_02");
@@ -360,6 +369,47 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(Snapper, "ROAD_FORT_013");
 	Wld_InsertNpc(Snapper, "ROAD_FORT_013");
 
+	//  ---------------------- CAMP ----------------------
+
+	Wld_InsertNpc(Scavenger, "CAMP_CLIFF_020");
+	Wld_InsertNpc(Scavenger, "CAMP_CLIFF_020");
+	Wld_InsertNpc(Scavenger, "CAMP_CLIFF_020");
+
+	Wld_InsertNpc(Waran, "CAMP_CLIFF_029");
+	Wld_InsertNpc(Waran, "CAMP_CLIFF_029");
+	Wld_InsertNpc(Waran, "CAMP_CLIFF_030");
+	Wld_InsertNpc(Waran, "CAMP_CLIFF_030");
+	Wld_InsertNpc(Waran, "CAMP_CLIFF_034");
+	Wld_InsertNpc(Waran, "CAMP_CLIFF_034");
+
+	//  ---------------------- LAKE ----------------------
+
+	Wld_InsertNpc(Lurker, "LAKE_HERMIT_007");
+	Wld_InsertNpc(Lurker, "LAKE_HERMIT_007");
+
+	Wld_InsertNpc(Lurker, "LAKE_HERMIT_030");
+
+	Wld_InsertNpc(Firewaran, "LAKE_HERMIT_001");
+
+	Wld_InsertNpc(Bloodfly, "LAKE_HERMIT_014");
+	Wld_InsertNpc(Bloodfly, "LAKE_HERMIT_014");
+	Wld_InsertNpc(Bloodfly, "LAKE_HERMIT_014");
+	Wld_InsertNpc(Bloodfly, "LAKE_HERMIT_014");
+
+	Wld_InsertNpc(Lurker, "LAKE_HERMIT_CAVE_007");
+	Wld_InsertNpc(Bloodfly, "LAKE_HERMIT_CAVE_007");
+	Wld_InsertNpc(Bloodfly, "LAKE_HERMIT_CAVE_007");
+	Wld_InsertNpc(Bloodfly, "LAKE_HERMIT_CAVE_007");
+
+	Wld_InsertNpc(Bloodfly, "LAKE_HERMIT_CAVE_031");
+	Wld_InsertNpc(Bloodfly, "LAKE_HERMIT_CAVE_031");
+
+	Wld_InsertNpc(Snapper, "LAKE_HERMIT_CLIFF_003");
+	Wld_InsertNpc(Snapper, "LAKE_HERMIT_CLIFF_003");
+	Wld_InsertNpc(Snapper, "LAKE_HERMIT_CLIFF_003");
+	
+	
+	
 	
 };
 
