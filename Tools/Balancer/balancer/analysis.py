@@ -168,12 +168,14 @@ def _effective_stages(config: BalanceConfig) -> tuple[StageDefinition, ...]:
 
 def _build_location_index(world: ZenWorld, config: BalanceConfig) -> _LocationIndex:
     stages = _effective_stages(config)
-    stage_by_name = {stage.name: stage for stage in stages}
+    stage_by_key = {
+        (stage.chapter, stage.name): stage for stage in stages
+    }
     sector_stage: dict[str, StageDefinition] = {}
     for sector in config.sectors:
         stage_name = sector.stage or sector.name
         try:
-            sector_stage[sector.name] = stage_by_name[stage_name]
+            sector_stage[sector.name] = stage_by_key[(sector.chapter, stage_name)]
         except KeyError as error:
             raise ValueError(
                 f"Sector {sector.name} references unknown stage {stage_name}"
@@ -277,17 +279,21 @@ def build_weapon_frame(
     definitions: dict[str, WeaponDefinition],
     progression: pd.DataFrame,
 ) -> pd.DataFrame:
-    if progression["stage"].duplicated().any():
+    if progression[["chapter", "stage"]].duplicated().any():
         raise ValueError("Progression contains duplicate stages")
-    progression_by_stage = progression.set_index("stage")
+    progression_by_stage = progression.set_index(["chapter", "stage"])
     missing_stages = {
-        stage.name
+        (stage.chapter, stage.name)
         for stage in _effective_stages(config)
-        if stage.name not in progression_by_stage.index
+        if (stage.chapter, stage.name) not in progression_by_stage.index
     }
     if missing_stages:
         raise ValueError(
-            "Progression is missing stages: " + ", ".join(sorted(missing_stages))
+            "Progression is missing stages: "
+            + ", ".join(
+                f"chapter {chapter}: {name}"
+                for chapter, name in sorted(missing_stages)
+            )
         )
 
     location_index = _build_location_index(world, config)
@@ -314,8 +320,9 @@ def build_weapon_frame(
             for column in (entry_column, exit_column):
                 if column not in progression_by_stage.columns:
                     raise ValueError(f"Progression is missing column: {column}")
-            entry_stat = int(progression_by_stage.at[row["stage"], entry_column])
-            exit_stat = int(progression_by_stage.at[row["stage"], exit_column])
+            stage_key = (row["chapter"], row["stage"])
+            entry_stat = int(progression_by_stage.at[stage_key, entry_column])
+            exit_stat = int(progression_by_stage.at[stage_key, exit_column])
             entry_gap = definition.required_value - entry_stat
             exit_gap = definition.required_value - exit_stat
             row[f"{profile}_entry_stat"] = entry_stat
@@ -530,7 +537,8 @@ def build_progression_frame(
         stage_sectors = [
             sector.name
             for sector in config.sectors
-            if (sector.stage or sector.name) == stage.name
+            if sector.chapter == stage.chapter
+            and (sector.stage or sector.name) == stage.name
         ]
         row: dict[str, object] = {
             "chapter": stage.chapter,

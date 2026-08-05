@@ -179,17 +179,17 @@ chapter = 1
 order = 40
 
 [[stages]]
-name = "camp"
+name = "detour"
 chapter = 2
 order = 50
 
 [[stages]]
-name = "hermit"
+name = "headache"
 chapter = 2
 order = 60
 
 [[stages]]
-name = "fort"
+name = "foliant"
 chapter = 2
 order = 70
 
@@ -219,7 +219,6 @@ order = 15
 stage = "planks"
 anchors = [
     "BARN_MEADOW_005",
-    "BARN_MEADOW_022",
     "SEEK_PLANKS_OBSERVE_BARN",
     "SEEK_PLANKS_BARN",
 ]
@@ -274,29 +273,92 @@ anchors = [
 name = "camp"
 chapter = 2
 order = 50
-stage = "camp"
+stage = "detour"
 anchors = [
     "CAMP_REACHED_BARON",
     "CAMP_REACHED_RIGGER",
+    "ROAD_CAMP_03",
+    "DETOUR_CAMP_024",
+    "CAMP_CLIFF_030",
     "REEF_LEVEL0_RIGGER",
     "REEF_LEVEL1_RIGGER",
 ]
 
 [[sectors]]
-name = "hermit"
-chapter = 2
-order = 60
-stage = "hermit"
-anchors = ["HERMIT_BENCH"]
-
-[[sectors]]
 name = "fort"
 chapter = 2
-order = 70
-stage = "fort"
+order = 55
+stage = "foliant"
 anchors = [
+    "ROAD_FORT_001",
+    "ROAD_FORT_012",
+    "DETOUR_FORT_003",
+    "FORT_001",
     "FORT",
     "FORT_HARPIE_01",
     "FORT_HARPIE_02",
     "FORT_HARPIE_03",
+]
+
+[[sectors]]
+name = "lake"
+chapter = 2
+order = 60
+stage = "headache"
+anchors = [
+    "ROAD_TO_HERMIT_003",
+    "LAKE_HERMIT_001",
+    "LAKE_HERMIT_009",
+    "LAKE_HERMIT_CAVE_007",
+]
+
+[[sectors]]
+name = "hermit"
+chapter = 2
+order = 65
+stage = "headache"
+anchors = [
+    "HERMIT_BENCH",
+    "HERMIT_YARD_002",
+    "HERMIT_YARD_008",
+]
+
+[[sectors]]
+name = "bandit_cape"
+chapter = 2
+order = 70
+stage = "foliant"
+anchors = [
+    "ROAD_CH2_CAPE_001",
+    "PATH_CH2_CAPE_006",
+    "CH2_CAPE_001",
+    "CH2_CAPE_008",
+    "CH2_CAPE_023",
+    "CH2_CAPE_UPPER_006",
+]
+
+[[sectors]]
+name = "road_end"
+chapter = 2
+order = 75
+stage = "foliant"
+anchors = [
+    "BARN_MEADOW_022",
+    "BARN_MEADOW_023",
+    "BARN_MEADOW_024",
+    "BARN_MEADOW_031",
+]
+
+[[sectors]]
+name = "ascent"
+chapter = 2
+order = 80
+stage = "foliant"
+anchors = [
+    "ASCENT0_PATH_01",
+    "ASCENT0_PATH_09",
+    "ASCENT0_PATH_18",
+    "ASCENT0_PATH_28",
+    "ASCENT1_PATH_01",
+    "ASCENT1_PATH_04",
 ]

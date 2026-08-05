@@ -74,21 +74,23 @@ def load_config(path: str | Path) -> BalanceConfig:
         )
 
     stages: list[StageDefinition] = []
-    seen_stage_names: set[str] = set()
+    seen_stage_keys: set[tuple[int, str]] = set()
     seen_stage_orders: set[int] = set()
     for entry in raw.get("stages", []):
         name = str(entry["name"])
+        chapter = int(entry["chapter"])
         order = int(entry["order"])
-        if name in seen_stage_names:
-            raise ValueError(f"Duplicate stage name: {name}")
+        stage_key = (chapter, name)
+        if stage_key in seen_stage_keys:
+            raise ValueError(f"Duplicate stage name in chapter {chapter}: {name}")
         if order in seen_stage_orders:
             raise ValueError(f"Duplicate stage order: {order}")
-        seen_stage_names.add(name)
+        seen_stage_keys.add(stage_key)
         seen_stage_orders.add(order)
         stages.append(
             StageDefinition(
                 name=name,
-                chapter=int(entry["chapter"]),
+                chapter=chapter,
                 order=order,
             )
         )
@@ -155,27 +157,21 @@ def load_config(path: str | Path) -> BalanceConfig:
             for sector in sectors
         ]
     else:
-        stage_by_name = {stage.name: stage for stage in stages}
+        stage_by_key = {
+            (stage.chapter, stage.name): stage for stage in stages
+        }
         unknown_stages = {
-            sector.stage
+            (sector.chapter, sector.stage)
             for sector in sectors
-            if sector.stage not in seen_stage_names
+            if (sector.chapter, sector.stage) not in seen_stage_keys
         }
         if unknown_stages:
             raise ValueError(
                 "Sectors reference unknown stages: "
-                + ", ".join(sorted(unknown_stages))
-            )
-        chapter_mismatches = [
-            f"{sector.name} ({sector.chapter} != {stage_by_name[sector.stage].chapter})"
-            for sector in sectors
-            if sector.stage in stage_by_name
-            and sector.chapter != stage_by_name[sector.stage].chapter
-        ]
-        if chapter_mismatches:
-            raise ValueError(
-                "Sector/stage chapter mismatch: "
-                + ", ".join(chapter_mismatches)
+                + ", ".join(
+                    f"chapter {chapter}: {name}"
+                    for chapter, name in sorted(unknown_stages)
+                )
             )
 
     return BalanceConfig(
