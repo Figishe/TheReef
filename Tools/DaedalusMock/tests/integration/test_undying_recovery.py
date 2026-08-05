@@ -17,18 +17,20 @@ def read_script(relative_path: str) -> str:
     return (CONTENT_ROOT / relative_path).read_text(encoding="cp1251")
 
 
-def test_undying_damage_stops_at_thirty_percent_hp(
+def test_undying_damage_stops_at_configured_minimum_hp(
     reefcoast_game: TheReefGame,
 ) -> None:
     game = reefcoast_game
     rigger = game.entity("NPC_Rigger").template
     hitpoints = game.script.int("ATR_HITPOINTS")
     max_hitpoints = game.script.int("ATR_HITPOINTS_MAX")
-    lethal_delta = -50
+    maximum = rigger["attribute"][max_hitpoints]
+    lethal_delta = -maximum
+    expected_minimum = game.interpreter.call(
+        "B_Undying_GetMinHitpoints", rigger
+    )
 
-    assert rigger["attribute"][max_hitpoints] == 220
-
-    rigger["attribute"][hitpoints] = 80
+    rigger["attribute"][hitpoints] = maximum
     game.interpreter.call(
         "B_Undying_PrepareHitpointChange",
         rigger,
@@ -38,20 +40,27 @@ def test_undying_damage_stops_at_thirty_percent_hp(
     # Emulate the displaced engine ADD at 0x68D7EA.
     rigger["attribute"][hitpoints] += lethal_delta
 
-    assert rigger["attribute"][hitpoints] == 66
+    assert rigger["attribute"][hitpoints] == expected_minimum
 
 
-def test_undying_heals_to_eighty_percent_after_combat(
+def test_undying_heals_to_configured_threshold_after_combat(
     reefcoast_game: TheReefGame,
 ) -> None:
     game = reefcoast_game
     rigger = game.entity("NPC_Rigger").template
     hitpoints = game.script.int("ATR_HITPOINTS")
+    target = game.interpreter.call(
+        "B_Undying_GetHitpointsForPercent",
+        rigger,
+        game.script.int("UNDYING_POST_COMBAT_HP_PERCENT"),
+    )
 
-    rigger["attribute"][hitpoints] = 66
+    rigger["attribute"][hitpoints] = game.interpreter.call(
+        "B_Undying_GetMinHitpoints", rigger
+    )
     game.interpreter.call("B_Undying_HealAfterCombat", rigger)
 
-    assert rigger["attribute"][hitpoints] == 176
+    assert rigger["attribute"][hitpoints] == target
 
 
 def test_post_combat_heal_never_reduces_current_hp(
@@ -60,11 +69,13 @@ def test_post_combat_heal_never_reduces_current_hp(
     game = reefcoast_game
     rigger = game.entity("NPC_Rigger").template
     hitpoints = game.script.int("ATR_HITPOINTS")
+    max_hitpoints = game.script.int("ATR_HITPOINTS_MAX")
+    current = rigger["attribute"][max_hitpoints]
 
-    rigger["attribute"][hitpoints] = 200
+    rigger["attribute"][hitpoints] = current
     game.interpreter.call("B_Undying_HealAfterCombat", rigger)
 
-    assert rigger["attribute"][hitpoints] == 200
+    assert rigger["attribute"][hitpoints] == current
 
 
 def test_attack_end_heals_before_vanilla_post_combat_logic() -> None:

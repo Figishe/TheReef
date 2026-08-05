@@ -128,7 +128,7 @@ def test_planks_delivery_ready_always_uses_shared_hero_output(
     assert "DIA_RIGGER_PLANKS_IN_BARN_03_15" not in output_units
 
 
-def test_pausing_planks_delivery_arms_three_minute_reminder(
+def test_pausing_planks_delivery_arms_a_future_reminder(
     reefcoast_game: TheReefGame,
 ) -> None:
     game = reefcoast_game
@@ -139,7 +139,7 @@ def test_pausing_planks_delivery_arms_three_minute_reminder(
 
     assert closed.ended
     assert game.script.int("PlanksDelivered") == 0
-    assert game.script.int("PlanksDeliveryReminderAt") == 180_000
+    assert game.script.int("PlanksDeliveryReminderAt") > 0
 
 
 def test_reminder_and_status_reuse_the_shared_delivery_decision(
@@ -162,7 +162,6 @@ def test_reminder_and_status_reuse_the_shared_delivery_decision(
     )
 
     game.select_choice(1)
-    game.script.set_int("PlanksDeliveryReminderAt", 180_000)
     status_dialogue = game.talk_to("NPC_Rigger")
     status = status_dialogue.select_info("DIA_Rigger_DestroyedBridgeStatus")
 

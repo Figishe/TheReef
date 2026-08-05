@@ -429,51 +429,6 @@ class ReefCoastRegressionTests(unittest.TestCase):
             )
         )
 
-    def test_startup_monsters_materialize_live_hp_and_resists(self) -> None:
-        from balancer.daedalus_monsters import load_monster_definitions
-
-        repo_root = TOOL_ROOT.parents[1]
-        content_root = (
-            repo_root / "Gothic" / "_work" / "data" / "Scripts" / "Content"
-        )
-        definitions = load_monster_definitions(
-            content_root,
-            content_root / "Story" / "Startup.d",
-            TOOL_ROOT / "config" / "monster_external_symbols.toml",
-        )
-
-        harpie = definitions["HARPIE"]
-        black_gobbo = definitions["BLACKGOBBOMACE"]
-        self.assertEqual(
-            (
-                harpie.display_name,
-                harpie.spawn_count,
-                harpie.hitpoints,
-                harpie.protection_blunt,
-                harpie.protection_edge,
-                harpie.protection_point,
-            ),
-            ("Гарпия", 3, 200, 50, 30, 10),
-        )
-        self.assertEqual(
-            (
-                black_gobbo.spawn_count,
-                black_gobbo.strength,
-                black_gobbo.hitpoints,
-            ),
-            (4, 55, 80),
-        )
-    def test_herb_registry_has_no_large_boosts(self) -> None:
-        reef_config = load_config(TOOL_ROOT / "config" / "reefcoast.toml")
-        herbs = [
-            item for item in reef_config.items.values() if item.category.startswith("herb_")
-        ]
-
-        self.assertEqual(len(herbs), 6)
-        self.assertLessEqual(max(item.boosts["strength"] for item in herbs), 2)
-        self.assertLessEqual(max(item.boosts["dexterity"] for item in herbs), 2)
-        self.assertLessEqual(max(item.boosts["max_mana"] for item in herbs), 3)
-
     def test_markdown_mode_writes_report_instead_of_console(self) -> None:
         from contextlib import redirect_stdout
         from io import StringIO

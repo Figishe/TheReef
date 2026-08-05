@@ -51,6 +51,7 @@ def test_dead_hunt_npcs_and_carried_meat_drive_hunt_dialogues(
     _mark_known(game, "DIA_Baron_MoleratsDead")
     game.script.set_int("Hunt_Butcher_Done", 1)
     game.world.give_item("hero", "ItFoMoleratMeatRaw", 2)
+    delivered_meat = game.world.item_count("hero", "ItFoMoleratMeatRaw")
     game.world.place_npc("NPC_Baron", "HUNT_MOLERAT_HOLE")
     game.goto_wp("HUNT_MOLERAT_HOLE")
 
@@ -62,7 +63,10 @@ def test_dead_hunt_npcs_and_carried_meat_drive_hunt_dialogues(
     assert game.knows_info("DIA_Baron_HuntFinallyMeat")
     assert game.script.int("MIS_Hunt_status") == game.script.int("MIS_COMPLETED")
     assert game.world.item_count("hero", "ItFoMoleratMeatRaw") == 0
-    assert game.world.item_count("NPC_Baron", "ItFoMoleratMeatRaw") == 2
+    assert (
+        game.world.item_count("NPC_Baron", "ItFoMoleratMeatRaw")
+        == delivered_meat
+    )
 
 
 def test_eating_all_hunt_meat_fails_the_quest(
@@ -83,12 +87,11 @@ def test_eating_all_hunt_meat_fails_the_quest(
         "molerat_meat",
         "shadowbeast_meat",
         "reward_instance",
-        "reward_count",
     ),
     [
-        (False, 2, 0, "ItFoMoleratMeatRoasted", 2),
-        (True, 2, 4, "ItFoShadowbeastMeatRoasted", 4),
-        (True, 0, 1, "ItFoShadowbeastMeatRoasted", 1),
+        (False, 2, 0, "ItFoMoleratMeatRoasted"),
+        (True, 2, 4, "ItFoShadowbeastMeatRoasted"),
+        (True, 0, 1, "ItFoShadowbeastMeatRoasted"),
     ],
 )
 def test_baron_meat_reward_depends_on_the_total_delivered_hunt_meat(
@@ -97,7 +100,6 @@ def test_baron_meat_reward_depends_on_the_total_delivered_hunt_meat(
     molerat_meat: int,
     shadowbeast_meat: int,
     reward_instance: str,
-    reward_count: int,
 ) -> None:
     game = reefcoast_game
     _prepare_hunt_delivery(game, shadowbeast=shadowbeast)
@@ -111,6 +113,8 @@ def test_baron_meat_reward_depends_on_the_total_delivered_hunt_meat(
     cooked_dialogue = game.talk_to("NPC_Baron").snapshot()
 
     assert cooked_dialogue.ended
-    assert game.world.item_count("hero", reward_instance) == reward_count
+    assert game.world.item_count("hero", reward_instance) == (
+        molerat_meat + shadowbeast_meat
+    )
     assert game.world.item_count("NPC_Baron", "ItFoMoleratMeatRoasted") == 0
     assert game.world.item_count("NPC_Baron", "ItFoShadowbeastMeatRoasted") == 0
