@@ -1,20 +1,24 @@
 const string STORY_DEBUG_HELP = "goto story bridge|barn|hunt|slope|wreck|camp|crossbow|foliant";
 
+func void StoryDebug_EnsureHasItem(var C_NPC npc, var int itemInstance)
+{
+    if (Npc_HasItems(npc, itemInstance) == 0)
+    {
+        CreateInvItems(npc, itemInstance, 1);
+    };
+};
+
 func void StoryDebug_PrepareChapterTwoHero()
 {
-    hero.attribute[ATR_STRENGTH] = 20;
+    hero.attribute[ATR_STRENGTH] = 21;
     hero.attribute[ATR_DEXTERITY] = 20;
 
-    if (Npc_HasItems(hero, RF_ARMOR_BARN) == 0)
-    {
-        CreateInvItems(hero, RF_ARMOR_BARN, 1);
-    };
+    StoryDebug_EnsureHasItem(hero, RF_ARMOR_BARN);
+    StoryDebug_EnsureHasItem(hero, ITMWRF_1H_MACE_01);
+    StoryDebug_EnsureHasItem(hero, ITMWRF_2H_STAFF_03);
+    StoryDebug_EnsureHasItem(hero, ITRWRF_BOW_SMALL_05);                    
 
-    if (Npc_HasItems(hero, ItMwRf_1H_Sword_01) == 0)
-    {
-        CreateInvItems(hero, ItMwRf_1H_Sword_01, 1);
-    };
-
+    NPC_ClearAIQueue(hero);
     AI_EquipBestMeleeWeapon(hero);
     AI_EquipBestRangedWeapon(hero);
     AI_EquipBestArmor(hero);
