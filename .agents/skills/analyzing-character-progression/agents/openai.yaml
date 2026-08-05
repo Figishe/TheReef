@@ -1,0 +1,4 @@
+interface:
+  display_name: "Character Progression Analysis"
+  short_description: "Analyze TheReef character progression"
+  default_prompt: "Use $analyzing-character-progression to analyze the current character progression and explain the important balance risks."
