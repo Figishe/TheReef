@@ -48,6 +48,19 @@ Read `README.md` if needed, but mostly you don't, user does it by hand.
 - When adding scripts, ensure they are reachable through `Reef.src` or an included
   wildcard path.
 
+## Test Policy
+
+- Do not add or expand tests without the user's explicit approval. Before asking
+  for approval, describe exactly which behavior or invariant each proposed test
+  will verify.
+- Tests must not hard-code numeric values taken from live game scripts, balance
+  configs, worlds, or other production content. Routine balance and content
+  tweaks must not require test updates.
+- Prefer structural, relational, and qualitative invariants for production-data
+  tests. If a numerical algorithm itself needs coverage, use isolated test-owned
+  inputs and derive expectations from that test contract rather than copying
+  current production parameters.
+
 ## Narrative Workflow
 
 - Treat `Obsidian` notes as source-of-truth design context unless the user says the
