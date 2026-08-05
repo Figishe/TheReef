@@ -338,6 +338,29 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(Harpie_Fort_1, "FORT_HARPIE_01");
 	Wld_InsertNpc(Harpie_Fort_2, "FORT_HARPIE_02");
 	Wld_InsertNpc(Harpie_Fort_3, "FORT_HARPIE_03");
+
+	Wld_InsertNpc(Firewaran, "FORT_005");
+	Wld_InsertNpc(Firewaran, "FORT_005");
+
+	Wld_InsertNpc(BlackGobboMace, "FORT_019");
+	Wld_InsertNpc(BlackGobboMace, "FORT_019");
+	Wld_InsertNpc(BlackGobboMace, "FORT_020");
+	Wld_InsertNpc(BlackGobboMace, "FORT_020");
+	Wld_InsertNpc(BlackGobboMace, "FORT_020");
+
+	Wld_InsertNpc(BlackGobboMace, "ROAD_FORT_022");
+	Wld_InsertNpc(BlackGobboMace, "ROAD_FORT_022");
+	Wld_InsertNpc(BlackGobboMace, "ROAD_FORT_022");	
+
+	Wld_InsertNpc(Meatbug, "FORT_012");
+	Wld_InsertNpc(Meatbug, "FORT_012");
+	Wld_InsertNpc(Meatbug, "FORT_012");
+
+	Wld_InsertNpc(Snapper, "ROAD_FORT_013");
+	Wld_InsertNpc(Snapper, "ROAD_FORT_013");
+	Wld_InsertNpc(Snapper, "ROAD_FORT_013");
+
+	
 };
 
 func void SPAWN_CHAPTER3()
