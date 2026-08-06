@@ -20,6 +20,15 @@ func void StoryDebug_Goto_Hunt()
     MIS_Debug_Enter_Hunt();
 };
 
+func void StoryDebug_Goto_Detour()
+{
+    MIS_Debug_Finish_Intro();
+    MIS_Debug_Finish_Arrival();
+    MIS_Debug_Finish_DestroyedBridge();
+    MIS_Debug_Finish_Hunt();
+    MIS_Debug_Enter_Detour();
+};
+
 func void StoryDebug_Goto_Slope()
 {
     MIS_Debug_Finish_Intro();

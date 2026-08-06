@@ -1,4 +1,4 @@
-const string STORY_DEBUG_HELP = "goto story bridge|barn|hunt|slope|wreck|camp|crossbow|foliant";
+const string STORY_DEBUG_HELP = "goto story bridge|barn|hunt|detour|slope|wreck|camp|crossbow|foliant";
 
 func void StoryDebug_EnsureHasItem(var C_NPC npc, var int itemInstance)
 {
@@ -8,20 +8,41 @@ func void StoryDebug_EnsureHasItem(var C_NPC npc, var int itemInstance)
     };
 };
 
+func void StoryDebug_EnsureHasItems(var C_NPC npc, var int itemInstance, var int amountNeeded)
+{
+    var int amountHas; amountHas = Npc_HasItems(npc, itemInstance);
+    if (amountHas < amountNeeded)
+    {
+        CreateInvItems(npc, itemInstance, amountNeeded - amountHas);
+    };
+};
+
+func void StoryDebug_PrepareChapterOneHero()
+{
+    hero.attribute[ATR_STRENGTH] = 13;
+    hero.attribute[ATR_DEXTERITY] = 13;
+
+    StoryDebug_EnsureHasItem(hero, RF_ARMOR_BARN);
+    StoryDebug_EnsureHasItem(hero, RF_ARMOR_GROTTO);
+    StoryDebug_EnsureHasItem(hero, ItMwRf_1H_Sword_Short_04);
+    StoryDebug_EnsureHasItem(hero, ITMWRF_2H_STAFF_03);
+    StoryDebug_EnsureHasItem(hero, ItRwRf_Bow_Small_02);
+    StoryDebug_EnsureHasItems(hero, ItAmArrow, 20);
+    StoryDebug_EnsureHasItems(hero, ItFo_Plants_mushroom_02, 5);
+};
+
 func void StoryDebug_PrepareChapterTwoHero()
 {
     hero.attribute[ATR_STRENGTH] = 21;
     hero.attribute[ATR_DEXTERITY] = 20;
 
     StoryDebug_EnsureHasItem(hero, RF_ARMOR_BARN);
+    StoryDebug_EnsureHasItem(hero, RF_ARMOR_GROTTO);
     StoryDebug_EnsureHasItem(hero, ITMWRF_1H_MACE_01);
     StoryDebug_EnsureHasItem(hero, ITMWRF_2H_STAFF_03);
-    StoryDebug_EnsureHasItem(hero, ITRWRF_BOW_SMALL_05);                    
-
-    NPC_ClearAIQueue(hero);
-    AI_EquipBestMeleeWeapon(hero);
-    AI_EquipBestRangedWeapon(hero);
-    AI_EquipBestArmor(hero);
+    StoryDebug_EnsureHasItem(hero, ITRWRF_BOW_SMALL_05);
+    StoryDebug_EnsureHasItems(hero, ItAmArrow, 20);
+    StoryDebug_EnsureHasItems(hero, ItFo_Plants_mushroom_02, 5);
 };
 
 func int StoryDebug_ApplyCheckpoint(var string checkpoint)
@@ -34,11 +55,18 @@ func int StoryDebug_ApplyCheckpoint(var string checkpoint)
     }
     else if (Hlp_StrCmp(checkpoint, "BARN"))
     {
+        StoryDebug_PrepareChapterOneHero();
         StoryDebug_Goto_Barn();
     }
     else if (Hlp_StrCmp(checkpoint, "HUNT"))
     {
+        StoryDebug_PrepareChapterOneHero();
         StoryDebug_Goto_Hunt();
+    }
+    else if (Hlp_StrCmp(checkpoint, "DETOUR"))
+    {
+        StoryDebug_PrepareChapterTwoHero();
+        StoryDebug_Goto_Detour();
     }
     else if (Hlp_StrCmp(checkpoint, "SLOPE"))
     {

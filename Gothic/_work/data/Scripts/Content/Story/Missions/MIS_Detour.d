@@ -748,6 +748,19 @@ func void MIS_Debug_Enter_CampReached()
 	AI_Teleport(Rigger, "CAMP_REACHED_RIGGER");
 };
 
+func void MIS_Debug_Enter_Detour()
+{
+    MIS_Debug_PrepareActors();
+    MIS_Debug_Clear_Detour();
+    MIS_Detour_status = MIS_ACTIVE;
+    Npc_ExchangeRoutine(Baron, "road_rockslide");
+    Npc_ExchangeRoutine(Rigger, "road_rockslide");
+    SetWorldTimeFrozen(16, 30);
+    AI_Teleport(hero, "ROAD_ROCKSLIDE_BARON");
+    AI_Teleport(Baron, "ROAD_ROCKSLIDE_BARON");
+    AI_Teleport(Rigger, "ROAD_ROCKSLIDE_RIGGER");
+};
+
 func void MIS_Debug_Enter_Slope()
 {
     MIS_Debug_PrepareActors();

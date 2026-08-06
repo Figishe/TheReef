@@ -870,6 +870,7 @@ func void MIS_Debug_Apply_DestroyedBridgeCompleted()
     PlanksDelivered = TRUE;
     MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksDelivered, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_TripleSalary, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_BridgeOvercome, TRUE);
 
     B_TriggerBridgeRepairedByRigger();
     MIS_DestroyedBridge_status = MIS_COMPLETED;

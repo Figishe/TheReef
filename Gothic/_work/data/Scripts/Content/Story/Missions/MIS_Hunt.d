@@ -645,7 +645,6 @@ func void MIS_Debug_Finish_Hunt_Molerat()
     MIS_Debug_SetKnowsInfo(DIA_Hunt_Butcher_Molerat, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_GoHunt, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_HuntFinallyMeat, TRUE);
-    MIS_Debug_SetKnowsInfo(DIA_Baron_BridgeOvercome, TRUE);
 
     MIS_Hunt_status = MIS_COMPLETED;
 };
