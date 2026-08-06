@@ -302,7 +302,7 @@ INSTANCE ItMwRf_2H_Sword_Light_02 (C_Item)
 	material			= MAT_METAL;
 
 	value				= 1950;
-	damageTotal			= 52;
+	damageTotal			= 65;
 	damagetype			= DAM_EDGE;
 	range				= 150;
 
