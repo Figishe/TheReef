@@ -331,6 +331,12 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(Scavenger, "DETOUR_CAMP_037");
 	Wld_InsertNpc(Scavenger, "DETOUR_CAMP_037");
 
+	Wld_InsertNpc(GreenGobboSword, "DETOUR_CAMP_040");
+	Wld_InsertNpc(GreenGobboSword, "DETOUR_CAMP_040");
+	Wld_InsertNpc(GreenGobboClub, "DETOUR_CAMP_039");
+	Wld_InsertNpc(GreenGobboClub, "DETOUR_CAMP_039");
+	Wld_InsertNpc(BlackGobboMace, "DETOUR_CAMP_039");
+
 	//  ---------------------- ASCENT ----------------------
 
 	Wld_InsertNpc(Bloodfly, "ASCENT0_PATH_09");
@@ -368,6 +374,13 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(Snapper, "ROAD_FORT_013");
 	Wld_InsertNpc(Snapper, "ROAD_FORT_013");
 	Wld_InsertNpc(Snapper, "ROAD_FORT_013");
+
+	Wld_InsertNpc(Snapper, "ROAD_ABOVE_FORT_016");
+	Wld_InsertNpc(Snapper, "ROAD_ABOVE_FORT_016");
+	Wld_InsertNpc(Snapper, "ROAD_ABOVE_FORT_016");
+	Wld_InsertNpc(Snapper, "ROAD_ABOVE_FORT_015");
+	Wld_InsertNpc(Snapper, "ROAD_ABOVE_FORT_015");
+	Wld_InsertNpc(Snapper, "ROAD_ABOVE_FORT_015");
 
 	//  ---------------------- CAMP ----------------------
 
@@ -408,7 +421,7 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(Snapper, "LAKE_HERMIT_CLIFF_003");
 	Wld_InsertNpc(Snapper, "LAKE_HERMIT_CLIFF_003");
 	
-	
+
 	
 	
 };
