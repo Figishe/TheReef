@@ -316,6 +316,11 @@ func void FinishDetour()
 
 func void TRIGGER_CAMP_FOUND()
 {
+	if (MIS_Detour_status != MIS_ACTIVE)
+    {
+        return;
+    };
+
 	if (!DetourCampSearchStarted || DetourCampFound || DetourCampPrepared)
 	{
 		return;
@@ -329,6 +334,11 @@ func void TRIGGER_CAMP_FOUND()
 
 func void TRIGGER_CAMP_FOUND_NEAR()
 {
+	if (MIS_Detour_status != MIS_ACTIVE)
+    {
+        return;
+    };
+
 	if (DetourCampBenchWaitCommented || DetourCampPrepared)
 	{
 		return;
@@ -342,6 +352,11 @@ func void TRIGGER_CAMP_FOUND_NEAR()
 
 func void TRIGGER_DETOUR_RAIN()
 {
+	if (MIS_Detour_status != MIS_ACTIVE)
+    {
+        return;
+    };
+
 	if (DetourCampPrepared)
 	{
 		return;	
