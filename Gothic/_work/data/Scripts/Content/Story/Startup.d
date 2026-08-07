@@ -421,9 +421,84 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(Snapper, "LAKE_HERMIT_CLIFF_003");
 	Wld_InsertNpc(Snapper, "LAKE_HERMIT_CLIFF_003");
 	
+	//  ---------------------- CAPE ----------------------
 
+	Wld_InsertNpc(Waran, "CH2_CAPE_018");
+	Wld_InsertNpc(Waran, "CH2_CAPE_005");
+	Wld_InsertNpc(Waran, "CH2_CAPE_019");
+	Wld_InsertNpc(Waran, "CH2_CAPE_019");
+	Wld_InsertNpc(Waran, "CH2_CAPE_016");
+	Wld_InsertNpc(Waran, "CH2_CAPE_016");
+
+	Wld_InsertNpc(Scavenger, "CH2_CAPE_027");
+	Wld_InsertNpc(Scavenger, "CH2_CAPE_027");
+	Wld_InsertNpc(Scavenger, "CH2_CAPE_023");
+
+	Wld_InsertNpc(Wolf, "CH2_CAPE_UPPER_006");
+	Wld_InsertNpc(Wolf, "CH2_CAPE_UPPER_006");
+	Wld_InsertNpc(Wolf, "CH2_CAPE_UPPER_006");
+
+	Wld_InsertNpc(Wolf, "CH2_CAPE_UPPER_008");
+	Wld_InsertNpc(Wolf, "CH2_CAPE_UPPER_008");
 	
+	Wld_InsertNpc(Wolf, "CH2_CAPE_UPPER_004");
 	
+	Wld_InsertNpc(Scavenger, "HILL_CH2_CAPE_002");
+	Wld_InsertNpc(Scavenger, "HILL_CH2_CAPE_003");
+	Wld_InsertNpc(Scavenger, "HILL_CH2_CAPE_004");
+	Wld_InsertNpc(Scavenger, "HILL_CH2_CAPE_004");
+
+
+	Wld_InsertNpc(Waran, "FERN_ROCK_027");
+	Wld_InsertNpc(Waran, "FERN_ROCK_026");
+	Wld_InsertNpc(Waran, "FERN_ROCK_006");
+	Wld_InsertNpc(Waran, "FERN_ROCK_006");
+	Wld_InsertNpc(Waran, "FERN_ROCK_006");
+	Wld_InsertNpc(Waran, "FERN_ROCK_001");
+	Wld_InsertNpc(Waran, "FERN_ROCK_001");
+	Wld_InsertNpc(Waran, "FERN_ROCK_001");
+	
+	//  ---------------------- HERMIT ----------------------
+
+	Wld_InsertNpc(Scavenger, "FOREST_ABOVE_HERMIT_019");
+	Wld_InsertNpc(Scavenger, "FOREST_ABOVE_HERMIT_019");
+	Wld_InsertNpc(Scavenger, "FOREST_ABOVE_HERMIT_008");
+	Wld_InsertNpc(Scavenger, "FOREST_ABOVE_HERMIT_008");
+	Wld_InsertNpc(Scavenger, "FOREST_ABOVE_HERMIT_020");
+	Wld_InsertNpc(Scavenger, "FOREST_ABOVE_HERMIT_020");
+
+	Wld_InsertNpc(Wolf, "FOREST_ABOVE_HERMIT_003");
+	Wld_InsertNpc(Wolf, "FOREST_ABOVE_HERMIT_004");
+	Wld_InsertNpc(Wolf, "FOREST_ABOVE_HERMIT_015");
+	Wld_InsertNpc(Wolf, "FOREST_ABOVE_HERMIT_015");
+
+	Wld_InsertNpc(Wolf, "FOREST_ABOVE_HERMIT_007");
+	Wld_InsertNpc(Wolf, "FOREST_ABOVE_HERMIT_007");
+	Wld_InsertNpc(Wolf, "FOREST_ABOVE_HERMIT_008");
+	
+	Wld_InsertNpc(Bloodfly, "FOREST_ABOVE_HERMIT_008");
+	Wld_InsertNpc(Bloodfly, "FOREST_ABOVE_HERMIT_008");
+	Wld_InsertNpc(Bloodfly, "FOREST_ABOVE_HERMIT_009");
+	Wld_InsertNpc(Bloodfly, "FOREST_ABOVE_HERMIT_009");
+
+	Wld_InsertNpc(Snapper, "HERMIT_WASTELAND_018");
+	Wld_InsertNpc(Snapper, "HERMIT_WASTELAND_018");
+	Wld_InsertNpc(Snapper, "HERMIT_WASTELAND_019");
+	Wld_InsertNpc(Snapper, "HERMIT_WASTELAND_019");
+	Wld_InsertNpc(Snapper, "HERMIT_WASTELAND_020");
+
+	Wld_InsertNpc(Scavenger, "ROAD_TO_HERMIT_MEADOW_009");
+	Wld_InsertNpc(Scavenger, "ROAD_TO_HERMIT_MEADOW_009");
+	Wld_InsertNpc(Scavenger, "ROAD_TO_HERMIT_MEADOW_009");
+
+	Wld_InsertNpc(Scavenger, "ROAD_TO_HERMIT_MEADOW_005");
+	Wld_InsertNpc(Scavenger, "ROAD_TO_HERMIT_MEADOW_005");
+
+	Wld_InsertNpc(Waran, "ROAD_TO_HERMIT_MEADOW_016");
+	Wld_InsertNpc(Waran, "ROAD_TO_HERMIT_MEADOW_016");
+	Wld_InsertNpc(Waran, "ROAD_TO_HERMIT_MEADOW_016");
+
+
 };
 
 func void SPAWN_CHAPTER3()
