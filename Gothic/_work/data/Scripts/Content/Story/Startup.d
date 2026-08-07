@@ -455,6 +455,8 @@ func void STARTUP_REEFCOAST ()
 	Wld_InsertNpc(NPC_Baron,"ARRIVAL_BARON");
 	Wld_InsertNpc(NPC_Rigger,"ARRIVAL_RIGGER");
 	Wld_InsertNpc(NPC_Hermit,"HERMIT_BENCH");
+	Wld_InsertNpc(NPC_Vagrant1,"VAGRANT_01");
+	Wld_InsertNpc(NPC_Vagrant2,"VAGRANT_02");
 
 	SPAWN_CHAPTER1();
 	SPAWN_CHAPTER_1_5(); // after bridge repair

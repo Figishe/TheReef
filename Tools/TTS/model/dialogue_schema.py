@@ -21,6 +21,8 @@ SPEAKER_ALIASES = {
     "Ст": "GUARD",
     "Кр": "MOLERAT",
     "Мр": "SHADOWBEAST",
+    "Бр1": "VAGRANT1",
+    "Бр2": "VAGRANT2",
     # Legacy aliases kept for existing dialogue sources.
     "Б": "BARON",
     "К": "RIGGER",
@@ -44,6 +46,8 @@ VOICE_IDS = {
     "GUARD": 6,
     "MOLERAT": 15,
     "SHADOWBEAST": 0,
+    "VAGRANT1": 0,
+    "VAGRANT2": 0,
 }
 
 _UID_RE = re.compile(r"^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$")

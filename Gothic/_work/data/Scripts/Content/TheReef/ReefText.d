@@ -9,6 +9,7 @@ const string NPC_Guard_NAME     = "Стражник";
 const string NPC_Baron_NAME     = "Барон";
 const string NPC_Rigger_NAME    = "Канат";
 const string NPC_Hermit_NAME    = "Отшельник";
+const string NPC_Vagrant_NAME   = "Бродяга";
 
 const string MOBNAME_CORPSE_SAILOR	= "Тело матроса";
 
