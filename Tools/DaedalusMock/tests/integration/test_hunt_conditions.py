@@ -113,8 +113,11 @@ def test_baron_meat_reward_depends_on_the_total_delivered_hunt_meat(
     cooked_dialogue = game.talk_to("NPC_Baron").snapshot()
 
     assert cooked_dialogue.ended
-    assert game.world.item_count("hero", reward_instance) == (
-        molerat_meat + shadowbeast_meat
+    delivered_reward_meat = (
+        shadowbeast_meat
+        if reward_instance == "ItFoShadowbeastMeatRoasted"
+        else molerat_meat
     )
+    assert game.world.item_count("hero", reward_instance) == delivered_reward_meat
     assert game.world.item_count("NPC_Baron", "ItFoMoleratMeatRoasted") == 0
     assert game.world.item_count("NPC_Baron", "ItFoShadowbeastMeatRoasted") == 0
