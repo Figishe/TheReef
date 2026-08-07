@@ -46,8 +46,8 @@ VOICE_IDS = {
     "GUARD": 6,
     "MOLERAT": 15,
     "SHADOWBEAST": 0,
-    "VAGRANT1": 0,
-    "VAGRANT2": 0,
+    "VAGRANT1": 7,
+    "VAGRANT2": 12,
 }
 
 _UID_RE = re.compile(r"^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$")

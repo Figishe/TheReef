@@ -5,16 +5,18 @@ INSTANCE NPC_Vagrant2(NPC_DEFAULT)
 	Npctype			= NPCTYPE_ROGUE;
 	guild			= GIL_NONE;
 	level			= 12;
-	voice			= 0;
+	voice			= 12;
 	id				= 106;
 
 	//-------- abilities --------
-	attribute[ATR_STRENGTH]		= 60;
-	attribute[ATR_DEXTERITY]	= 30;
+	attribute[ATR_STRENGTH]		= 28;
+	attribute[ATR_DEXTERITY]	= 40;
 	attribute[ATR_MANA_MAX]		= 0;
 	attribute[ATR_MANA]			= 0;
 	attribute[ATR_HITPOINTS_MAX] = 184;
 	attribute[ATR_HITPOINTS]	= 184;
+
+	daily_routine	=	Rtn_start_106;
 
 	//-------- visuals: ORG_870_Raeuber --------
 	Mdl_SetVisual(self, "HUMANS.MDS");
@@ -27,8 +29,8 @@ INSTANCE NPC_Vagrant2(NPC_DEFAULT)
 	Npc_SetTalentSkill(self, NPC_TALENT_BOW, 1);
 	Npc_SetTalentSkill(self, NPC_TALENT_1H, 1);
 
-	EquipItem(self, ItMw_1H_Mace_03);
-	EquipItem(self, ItRw_Bow_Long_01);
+	EquipItem(self, ItMwRf_1H_Mace_02);
+	EquipItem(self, ItRwRf_Bow_Long_03);
 	CreateInvItems(self, ItAmArrow, 20);
 };
 

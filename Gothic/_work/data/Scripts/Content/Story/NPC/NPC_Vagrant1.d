@@ -5,16 +5,18 @@ INSTANCE NPC_Vagrant1(NPC_DEFAULT)
 	Npctype			= NPCTYPE_ROGUE;
 	guild			= GIL_NONE;
 	level			= 12;
-	voice			= 0;
+	voice			= 7;
 	id				= 105;
 
 	//-------- abilities --------
-	attribute[ATR_STRENGTH]		= 60;
+	attribute[ATR_STRENGTH]		= 30;
 	attribute[ATR_DEXTERITY]	= 30;
 	attribute[ATR_MANA_MAX]		= 0;
 	attribute[ATR_MANA]			= 0;
 	attribute[ATR_HITPOINTS_MAX] = 184;
 	attribute[ATR_HITPOINTS]	= 184;
+
+	daily_routine	=	Rtn_start_105;
 
 	//-------- visuals: ORG_869_Raeuber --------
 	Mdl_SetVisual(self, "HUMANS.MDS");
@@ -25,12 +27,9 @@ INSTANCE NPC_Vagrant1(NPC_DEFAULT)
 
 	fight_tactic = FAI_HUMAN_STRONG;
 
-	Npc_SetTalentSkill(self, NPC_TALENT_BOW, 1);
-	Npc_SetTalentSkill(self, NPC_TALENT_1H, 1);
+	Npc_SetTalentSkill(self, NPC_TALENT_2H, 1);
 
-	EquipItem(self, ItMw_1H_Mace_03);
-	EquipItem(self, ItRw_Bow_Long_01);
-	CreateInvItems(self, ItAmArrow, 20);
+	EquipItem(self, ItMwRf_2H_Axe_Old_01);
 };
 
 func void Rtn_start_105 ()
