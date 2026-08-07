@@ -29,7 +29,7 @@ INSTANCE NPC_Vagrant2(NPC_DEFAULT)
 	Npc_SetTalentSkill(self, NPC_TALENT_BOW, 1);
 	Npc_SetTalentSkill(self, NPC_TALENT_1H, 1);
 
-	EquipItem(self, ItMwRf_1H_Mace_02);
+	EquipItem(self, ItMwRf_1H_Sword_Long_02);
 	EquipItem(self, ItRwRf_Bow_Long_03);
 	CreateInvItems(self, ItAmArrow, 20);
 };

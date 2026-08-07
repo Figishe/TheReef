@@ -90,6 +90,7 @@ const string ItMwRf_1H_Mace_01_NAME = "Булава";
 const string ItMwRf_1H_Mace_02_NAME = "Жалящая булава";
 const string ItMwRf_1H_Sword_01_NAME = "Простой меч";
 const string ItMwRf_1H_Sword_Long_01_NAME = "Длинный меч";
+const string ItMwRf_1H_Sword_Long_02_NAME = "Меч бастарда";
 const string ItMwRf_2H_Sword_Old_01_NAME = "Ржавый двуручник";
 const string ItRwRf_Bow_Small_02_NAME = "Лук для конника";
 const string ItRwRf_Bow_Small_05_NAME = "Костяной лук";

@@ -173,6 +173,30 @@ INSTANCE ItMwRf_1H_Sword_Long_01 (C_Item)
 	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
 
+INSTANCE ItMwRf_1H_Sword_Long_02 (C_Item)
+{
+	name				= ItMwRf_1H_Sword_Long_02_NAME;
+
+	mainflag			= ITEM_KAT_NF;
+	flags				= ITEM_SWD;
+	material			= MAT_METAL;
+
+	value				= 720;
+	damageTotal			= 42;
+	damagetype			= DAM_EDGE;
+	range				= 120;
+
+	cond_atr[2]			= ATR_STRENGTH;
+	cond_value[2]			= 22;
+	visual				= "ItMw_1H_Sword_Long_02.3DS";
+
+	description			= name;
+	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
+	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
+	TEXT[4]				= NAME_OneHanded;
+	TEXT[5]				= NAME_Value;		COUNT[5] = value;
+};
+
 INSTANCE ItMwRf_2H_Sword_Old_01 (C_Item)
 {
 	name				= ItMwRf_2H_Sword_Old_01_NAME;
