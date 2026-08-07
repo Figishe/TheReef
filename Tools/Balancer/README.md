@@ -8,7 +8,8 @@ breakpoints are recorded in
 [`Obsidian/Tech/Баланс прогрессии и оружия.md`](../../Obsidian/Tech/Баланс%20прогрессии%20и%20оружия.md).
 
 The tool reads direct `oCItem` VOBs and items listed in `oCMobContainer.contains`,
-assigns them to the nearest configured story anchor, and builds:
+plus direct `EquipItem(self, ...)` weapons from explicitly configured lootable
+NPCs, assigns them to the nearest configured story anchor, and builds:
 
 - an item-level pandas DataFrame with coordinates, boosts, nearest world
   waypoint, nearest anchor, sector, and chapter;
@@ -138,7 +139,8 @@ playthrough. Keep these boundaries visible when using its numbers:
   effects, and consumable healing are not included;
 - the `power` report assumes that every usable weapon placed in an already
   reached stage is available to the player; it does not apply item discovery
-  probabilities or model a deliberately skipped equivalent sector;
+  probabilities, model a deliberately skipped equivalent sector, or verify
+  that a configured lootable NPC can actually be killed in the current state;
 - combat presets are named snapshots for comparison, not a second source of
   weapon truth. Update them when the representative live weapons change;
 - `critical_hits` is the artificial case where every strike is critical. It

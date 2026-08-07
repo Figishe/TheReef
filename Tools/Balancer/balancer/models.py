@@ -86,3 +86,10 @@ class SectorDefinition:
     order: int
     anchors: tuple[str, ...]
     stage: str = ""
+
+
+@dataclass(frozen=True)
+class LootableNpcDefinition:
+    instance: str
+    source: Path
+    waypoint: str

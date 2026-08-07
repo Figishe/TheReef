@@ -6,6 +6,20 @@ max_hp = 60
 melee_critical_chance = 0.10
 ranged_critical_chance = 0.0
 
+# Explicitly lootable NPCs whose equipped weapons become available at their
+# world waypoint. This intentionally models only direct EquipItem(self, ...)
+# calls, not general NPC inventories or killability conditions.
+
+[[lootable_npcs]]
+instance = "NPC_Vagrant1"
+source = "Story/NPC/NPC_Vagrant1.d"
+waypoint = "VAGRANT_01"
+
+[[lootable_npcs]]
+instance = "NPC_Vagrant2"
+source = "Story/NPC/NPC_Vagrant2.d"
+waypoint = "VAGRANT_02"
+
 # Representative builds for monster hits-to-kill. Critical power doubles only
 # weapon damage; strength is added once. Ranged presets ignore strength.
 
@@ -327,7 +341,7 @@ anchors = [
 name = "bandit_cape"
 chapter = 2
 order = 70
-stage = "foliant"
+stage = "detour"
 anchors = [
     "ROAD_CH2_CAPE_001",
     "PATH_CH2_CAPE_006",

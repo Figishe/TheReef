@@ -14,6 +14,7 @@ from .analysis import (
     build_weapon_frame,
 )
 from .config import load_config
+from .npc_loot import add_lootable_npc_weapons
 from .zen import parse_zen
 
 
@@ -168,6 +169,7 @@ def _weapon_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
         "stage",
         "sector",
         "nearest_wp",
+        "source",
         "instance",
         "display_name",
         "weapon_type",
@@ -351,6 +353,7 @@ def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     config = load_config(args.config)
     world = parse_zen(args.world)
+    world = add_lootable_npc_weapons(world, args.content_root, config.lootable_npcs)
     items = build_item_frame(world, config)
     progression = build_progression_frame(items, config)
     weapons = pd.DataFrame()

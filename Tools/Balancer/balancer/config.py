@@ -7,6 +7,7 @@ import tomllib
 from .models import (
     CombatPreset,
     ItemDefinition,
+    LootableNpcDefinition,
     STAT_NAMES,
     SectorDefinition,
     StageDefinition,
@@ -22,6 +23,7 @@ class BalanceConfig:
     combat_presets: tuple[CombatPreset, ...] = ()
     melee_critical_chance: float = 0.10
     ranged_critical_chance: float = 0.0
+    lootable_npcs: tuple[LootableNpcDefinition, ...] = ()
 
 
 def _upper(value: str) -> str:
@@ -145,6 +147,21 @@ def load_config(path: str | Path) -> BalanceConfig:
                 ranged=ranged,
             )
         )
+
+    lootable_npcs: list[LootableNpcDefinition] = []
+    seen_lootable_npcs: set[str] = set()
+    for entry in raw.get("lootable_npcs", []):
+        instance = _upper(entry["instance"])
+        if instance in seen_lootable_npcs:
+            raise ValueError(f"Duplicate lootable NPC: {instance}")
+        seen_lootable_npcs.add(instance)
+        lootable_npcs.append(
+            LootableNpcDefinition(
+                instance=instance,
+                source=Path(str(entry["source"])),
+                waypoint=_upper(entry["waypoint"]),
+            )
+        )
     if not items:
         raise ValueError("The item registry is empty")
     if not sectors:
@@ -182,4 +199,5 @@ def load_config(path: str | Path) -> BalanceConfig:
         combat_presets=tuple(combat_presets),
         melee_critical_chance=melee_critical_chance,
         ranged_critical_chance=ranged_critical_chance,
+        lootable_npcs=tuple(lootable_npcs),
     )
