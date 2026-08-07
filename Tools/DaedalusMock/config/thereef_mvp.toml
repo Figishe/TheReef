@@ -15,7 +15,10 @@ entries = [
     "Story/Text.d",
 
     "Items/Food.d",
+    "Items/Ranged_Weapons.d",
     "Items/ReefItems.d",
+    "Items/ReefMeleeWeapons.d",
+    "Items/ReefRangedWeapons.d",
 
     "Story/ZS/ZS_RiggerInspectRock.d",
 
@@ -24,6 +27,8 @@ entries = [
     "Story/NPC/NPC_Guard.d",
     "Story/NPC/NPC_Hermit.d",
     "Story/NPC/NPC_Rigger.d",
+    "Story/NPC/NPC_Vagrant1.d",
+    "Story/NPC/NPC_Vagrant2.d",
     "Story/NPC/PC_Hero.d",
     "Story/NPC/PC_Rockefeller.d",
 
@@ -43,6 +48,7 @@ entries = [
     "Story/Missions/MIS_Headache.d",
     "Story/Missions/MIS_WindCatcher.d",
     "Story/Missions/MIS_Ascent.d",
+    "Story/Missions/MIS_Rivals.d",
     "TheReef/StoryCheckpoints.d",
     "TheReef/StoryDebug.d",
 

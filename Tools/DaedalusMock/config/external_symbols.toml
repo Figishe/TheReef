@@ -111,10 +111,6 @@ name = "ItFo_Potion_Health_01"
 type = "C_ITEM"
 
 [[data]]
-name = "ItMwRf_1H_Sword_01"
-type = "C_ITEM"
-
-[[data]]
 name = "ItMw_1H_Nailmace_01"
 type = "C_ITEM"
 
@@ -127,8 +123,8 @@ name = "ItAt_Bloodfly_01"
 type = "C_ITEM"
 
 [[data]]
-name = "ItAmBolt"
-type = "C_ITEM"
+name = "Value_1H_Sword_01"
+type = "int"
 
 [[data]]
 name = "ItKeLockpick"
@@ -136,10 +132,6 @@ type = "C_ITEM"
 
 [[data]]
 name = "ItMiNugget"
-type = "C_ITEM"
-
-[[data]]
-name = "ItRw_Crossbow_04"
 type = "C_ITEM"
 
 [[data]]
