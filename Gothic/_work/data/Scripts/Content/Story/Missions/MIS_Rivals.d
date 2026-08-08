@@ -110,7 +110,8 @@ func void DIA_Vagrant1_RivalsHeroLegendWreckMoreSurvivors()
 {
 	Info_ClearChoices(DIA_Vagrant1_RivalsFirstMeet);
 	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_MORE_SURVIVORS_00_15"); //А выжило нас много. Повезло нам.
-	DIA_Vagrant1_RivalsAttackHeroInCamp();
+	AI_StopProcessInfos(self);
+	//DIA_Vagrant1_RivalsAttackHeroInCamp();
 };
 
 func void DIA_Vagrant1_RivalsHeroLegendWreckOnlySurvivor()
