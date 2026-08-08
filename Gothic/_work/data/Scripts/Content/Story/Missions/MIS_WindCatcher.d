@@ -2,6 +2,12 @@
 // 						Windcatcher
 // ************************************************************
 
+instance Firewaran_WindCatcher (Mst_Default_FireWaran)
+{
+	Set_FireWaran_Visuals();
+	Npc_SetToFistMode(self);
+};
+
 instance DIA_Hermit_WindcatcherWhatWings (C_INFO)
 {
 	npc			= NPC_Hermit;
@@ -37,9 +43,42 @@ func void DIA_Hermit_WindcatcherWhatWings_Info()
 	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_06_15"); //Ты делаешь эти штуки из крыльев шершней?
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_07_04"); //Да, из них! Берешь да вырываешь крылья! Они тонкие, прочные.
 	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_08_15"); //Никогда бы не подумал, что их крылья кому-то полезны.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_09_04"); //Все полезно, что в рот полезло.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_10_04"); //У озера шершней полно. Прям вот рой!
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_11_04"); //Но там паскудный ящер поселился. Проходу не дает. Изжарит до костей.
 	HermitMutterTheme = MUTTER_WINGS;
 	Knows_GetBFWings = TRUE;
 	AI_Function(other, LearnHowToGetBFWings);
+};
+
+
+instance DIA_Hermit_WindcatcherFirewaranDead (C_INFO)
+{
+	npc			= NPC_Hermit;
+	nr			= 1;
+	condition	= DIA_Hermit_WindcatcherFirewaranDead_Condition;
+	information	= DIA_Hermit_WindcatcherFirewaranDead_Info;
+	permanent	= false;
+	important	= false;
+	description	= "Ящер больше тебя не побеспокоит.";
+};
+
+func int DIA_Hermit_WindcatcherFirewaranDead_Condition()
+{
+	return Npc_KnowsInfo(other, DIA_Hermit_WindcatcherWhatWings)
+		&& Npc_IsDead(Firewaran_WindCatcher);
+};
+
+func void DIA_Hermit_WindcatcherFirewaranDead_Info()
+{
+	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_00_15"); //Ящер больше тебя не побеспокоит.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_01_04"); //А ты что, забил его? Забил?
+	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_02_15"); //Забил.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_03_04"); //А я бы не посмел. Опасные же твари.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_04_04"); //Выручил меня. К озеру ведь подход нужен. Благодарен я тебе.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_05_04"); //Вот, держи, поправь здоровье.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_06_04"); //Пей, пей, я плохого не предлагаю!
+	B_GiveInvItems(self, other, ItFo_Potion_Health_Perma_03, 1);
 };
 
 
@@ -72,6 +111,13 @@ func void DIA_Hermit_WindcatcherDeliverWings_Info()
 	else
 	{
 		AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_REWARD_ASK_00_04"); //И что ты хочешь взамен? Не просто так ведь помог?
+		AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_00_04"); //А я вот свиток написал. Телекинез. Держи, твоим будет.
+		B_GiveInvItems(self, other, ItArScrollTelekinesis, 1);
+		AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_01_04"); //Если что силой не возьмется - так хитростью достанется!
+		AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_02_04"); //Думал шершня так тянуть - а тот рыпается, вырывается.
+		AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_03_15"); //Благодарю. Может и пригодится мне.
+		AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_04_04"); //Только не надо вот с ним носиться как безумец!
+		AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_05_15"); //Да я и подумать не мог...
 	};
 
 	
@@ -90,6 +136,7 @@ func void MIS_Debug_Clear_WindCatcher()
 	HermitMutterTheme = MUTTER_SHIPWRECK;
 	MIS_Debug_SetKnowsInfo(DIA_Hermit_WindcatcherWhatWings, FALSE);
 	MIS_Debug_SetKnowsInfo(DIA_Hermit_WindcatcherDeliverWings, FALSE);
+	MIS_Debug_SetKnowsInfo(DIA_Hermit_WindcatcherFirewaranDead, FALSE);
 };
 
 func void MIS_Debug_Finish_WindCatcher()
@@ -100,4 +147,5 @@ func void MIS_Debug_Finish_WindCatcher()
 	HermitMutterTheme = MUTTER_SHIPWRECK;
 	MIS_Debug_SetKnowsInfo(DIA_Hermit_WindcatcherWhatWings, TRUE);
 	MIS_Debug_SetKnowsInfo(DIA_Hermit_WindcatcherDeliverWings, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Hermit_WindcatcherFirewaranDead, TRUE);
 };

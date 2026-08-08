@@ -17,6 +17,10 @@ type = "C_NPC"
 name = "Mst_Default_Harpie"
 type = "C_NPC"
 
+[[prototypes]]
+name = "Mst_Default_FireWaran"
+type = "C_NPC"
+
 [[types]]
 name = "zCVob"
 fields = [
@@ -132,6 +136,14 @@ type = "C_ITEM"
 
 [[data]]
 name = "ItMiNugget"
+type = "C_ITEM"
+
+[[data]]
+name = "ItFo_Potion_Health_Perma_03"
+type = "C_ITEM"
+
+[[data]]
+name = "ItArScrollTelekinesis"
 type = "C_ITEM"
 
 [[data]]
@@ -532,6 +544,10 @@ returns = "void"
 
 [[functions]]
 name = "Set_Molerat_Visuals"
+returns = "void"
+
+[[functions]]
+name = "Set_FireWaran_Visuals"
 returns = "void"
 
 [[functions]]

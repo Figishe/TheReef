@@ -402,7 +402,7 @@ func void SPAWN_CHAPTER2()
 
 	Wld_InsertNpc(Lurker, "LAKE_HERMIT_030");
 
-	Wld_InsertNpc(Firewaran, "LAKE_HERMIT_001");
+	Wld_InsertNpc(Firewaran_WindCatcher, "LAKE_HERMIT_001");
 
 	Wld_InsertNpc(Bloodfly, "LAKE_HERMIT_014");
 	Wld_InsertNpc(Bloodfly, "LAKE_HERMIT_014");
