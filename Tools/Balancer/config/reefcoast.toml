@@ -251,12 +251,24 @@ anchors = [
 [[sectors]]
 name = "rock_above_arrival"
 chapter = 1
-order = 30
+order = 25
 stage = "planks"
 anchors = [
     "ROCK_ABOVE_ARRIVAL_023",
     "ROCK_ABOVE_ARRIVAL_035",
     "ROCK_ABOVE_ARRIVAL_049",
+]
+
+[[sectors]]
+name = "road_end_ch1"
+chapter = 2
+order = 30
+stage = "planks"
+anchors = [
+    "BARN_MEADOW_022",
+    "BARN_MEADOW_024",
+    "BARN_MEADOW_031",
+    "BARN_MEADOW_034",
 ]
 
 [[sectors]]
@@ -271,17 +283,32 @@ anchors = [
 ]
 
 [[sectors]]
-name = "detour"
+name = "detour_ch1"
 chapter = 1
 order = 40
 stage = "detour"
 anchors = [
     "ROAD_PATH_OBA_01",
     "ROAD_PATH_OBA_05",
+    "DETOUR_PATH_OBA_01",
+    "DETOUR_PATH_OBA_05",
+    "DETOUR_PATH_OBA_12",
     "ROAD_ROCKSLIDE_BARON",
     "SLOPE_APPROACH_RIGGER",
     "SLOPE_RIGGER_BELOW",
     "DETOUR_SHIP_OBSERVE_RIGGER",
+]
+
+[[sectors]]
+name = "detour_ch2"
+chapter = 2
+order = 45
+stage = "detour"
+anchors = [
+    "DETOUR_CAMP_040",
+    "DETOUR_WRECK_010",
+    "DETOUR_WRECK_017",
+    "DETOUR_WRECK_035",
 ]
 
 [[sectors]]
@@ -293,26 +320,29 @@ anchors = [
     "CAMP_REACHED_BARON",
     "CAMP_REACHED_RIGGER",
     "ROAD_CAMP_03",
+    "ROAD_FORT_002",
     "DETOUR_CAMP_024",
+    "CAMP_CLIFF_008",
+    "CAMP_CLIFF_012",
+    "CAMP_CLIFF_016",
+    "CAMP_CLIFF_019",
     "CAMP_CLIFF_030",
-    "REEF_LEVEL0_RIGGER",
-    "REEF_LEVEL1_RIGGER",
+    "DETOUR_CAMP_031",
 ]
 
 [[sectors]]
-name = "fort"
+name = "ascent0"
 chapter = 2
 order = 55
-stage = "foliant"
+stage = "headache"
 anchors = [
-    "ROAD_FORT_001",
-    "ROAD_FORT_012",
-    "DETOUR_FORT_003",
-    "FORT_001",
-    "FORT",
-    "FORT_HARPIE_01",
-    "FORT_HARPIE_02",
-    "FORT_HARPIE_03",
+    "ASCENT0_PATH_01",
+    "ASCENT0_PATH_09",
+    "ASCENT0_PATH_18",
+    "ASCENT0_PATH_28",
+    "ASCENT1_PATH_01",
+    "ASCENT1_PATH_04",
+    "REEF_LEVEL0_RIGGER",
 ]
 
 [[sectors]]
@@ -325,6 +355,12 @@ anchors = [
     "LAKE_HERMIT_001",
     "LAKE_HERMIT_009",
     "LAKE_HERMIT_CAVE_007",
+    "LAKE_HERMIT_CLIFF_006",
+    "ROAD_TO_HERMIT_010",
+    "ROAD_TO_HERMIT_004",
+    "ROAD_TO_HERMIT_MEADOW_020",
+    "LAKE_HERMIT_020",
+    "LAKE_HERMIT_022",
 ]
 
 [[sectors]]
@@ -334,46 +370,143 @@ order = 65
 stage = "headache"
 anchors = [
     "HERMIT_BENCH",
-    "HERMIT_YARD_002",
+    "HERMIT_YARD_003",
     "HERMIT_YARD_008",
+    "ROAD_TO_HERMIT_015",
+    "PATH_HERMIT_006",
+    "HERMIT_WASTELAND_007",
+    "ROAD_TO_HERMIT_015",
+    "LAKE_HERMIT_BALCONY_011",
+    "LAKE_HERMIT_BALCONY_013",
+    "ROAD_TO_HERMIT_MEADOW_003",
+    "ROAD_TO_HERMIT_MEADOW_007",
+    "ROAD_TO_HERMIT_MEADOW_017",
+]
+
+[[sectors]]
+name = "forest_above_hermit"
+chapter = 2
+order = 70
+stage = "headache"
+anchors = [
+    "FOREST_ABOVE_HERMIT_001",
+    "FOREST_ABOVE_HERMIT_005",
+    "FOREST_ABOVE_HERMIT_010",
+    "FOREST_ABOVE_HERMIT_015",
+    "FOREST_ABOVE_HERMIT_021",
+    "FOREST_ABOVE_HERMIT_024",
+]
+
+[[sectors]]
+name = "fern_rock"
+chapter = 2
+order = 72
+stage = "headache"
+anchors = [
+    "FERN_ROCK_003",
+    "FERN_ROCK_007",
+    "FERN_ROCK_010",
+    "FERN_ROCK_014",
+    "FERN_ROCK_018",
+    "FERN_ROCK_022",
+    "FERN_ROCK_028",
 ]
 
 [[sectors]]
 name = "bandit_cape"
 chapter = 2
-order = 70
-stage = "detour"
+order = 75
+stage = "headache"
 anchors = [
-    "ROAD_CH2_CAPE_001",
     "PATH_CH2_CAPE_006",
     "CH2_CAPE_001",
     "CH2_CAPE_008",
+    "CH2_CAPE_019",
     "CH2_CAPE_023",
     "CH2_CAPE_UPPER_006",
+    "CH2_CAPE_UPPER_003",
+    "VAGRANT_01",
+    "VAGRANT_02",
+    "HILL_CH2_CAPE_002",
+    "HILL_CH2_CAPE_006",
 ]
 
 [[sectors]]
-name = "road_end"
-chapter = 2
-order = 75
-stage = "foliant"
-anchors = [
-    "BARN_MEADOW_022",
-    "BARN_MEADOW_023",
-    "BARN_MEADOW_024",
-    "BARN_MEADOW_031",
-]
-
-[[sectors]]
-name = "ascent"
+name = "road_end_ch2"
 chapter = 2
 order = 80
+stage = "headache"
+anchors = [
+    "ROAD_CH2_END_008",
+    "ROAD_CH2_END_011",
+]
+
+
+[[sectors]]
+name = "hermit_wasteland"
+chapter = 2
+order = 85
+stage = "headache"
+anchors = [
+    "HERMIT_WASTELAND_001",
+    "HERMIT_WASTELAND_004",
+    "HERMIT_WASTELAND_009",
+    "HERMIT_WASTELAND_011",
+    "HERMIT_WASTELAND_016",
+    "HERMIT_WASTELAND_020",
+]
+
+
+[[sectors]]
+name = "ascent1"
+chapter = 2
+order = 90
 stage = "foliant"
 anchors = [
-    "ASCENT0_PATH_01",
-    "ASCENT0_PATH_09",
-    "ASCENT0_PATH_18",
-    "ASCENT0_PATH_28",
-    "ASCENT1_PATH_01",
-    "ASCENT1_PATH_04",
+    "REEF_LEVEL1_RIGGER",
+]
+
+[[sectors]]
+name = "road_above_fort"
+chapter = 2
+order = 95
+stage = "foliant"
+anchors = [
+    "ROAD_ABOVE_FORT_014",
+    "ROAD_ABOVE_FORT_016",
+    "ROAD_ABOVE_FORT_017",
+    "ROAD_ABOVE_FORT_025",
+]
+
+
+[[sectors]]
+name = "fort"
+chapter = 2
+order = 100
+stage = "foliant"
+anchors = [
+    "ROAD_FORT_015",
+    "ROAD_FORT_020",
+    "FORT_001",
+    "FORT",
+    "FORT_HARPIE_01",
+    "FORT_HARPIE_02",
+    "FORT_HARPIE_03",
+]
+
+
+[[sectors]]
+name = "fort_roof"
+chapter = 2
+order = 105
+stage = "foliant"
+anchors = [
+    "FORT_ROOF_PATH_001",
+    "FORT_ROOF_PATH_003",
+    "FORT_ROOF",
+    "FORT_ROOF_002",
+    "FORT_OBA_TOP_001",
+    "FORT_OBA_TOP_004",
+    "FORT_OBA_TOP_008",
+    "FORT_OBA_TOP_012",
 ]
