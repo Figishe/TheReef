@@ -261,7 +261,7 @@ anchors = [
 
 [[sectors]]
 name = "road_end_ch1"
-chapter = 2
+chapter = 1
 order = 30
 stage = "planks"
 anchors = [
@@ -372,7 +372,6 @@ anchors = [
     "HERMIT_BENCH",
     "HERMIT_YARD_003",
     "HERMIT_YARD_008",
-    "ROAD_TO_HERMIT_015",
     "PATH_HERMIT_006",
     "HERMIT_WASTELAND_007",
     "ROAD_TO_HERMIT_015",
