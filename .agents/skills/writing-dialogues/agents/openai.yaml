@@ -1,0 +1,4 @@
+interface:
+  display_name: "Writing Dialogues"
+  short_description: "Write character-consistent TheReef dialogue"
+  default_prompt: "Use $writing-dialogues to draft character-consistent dialogue for this TheReef scene."

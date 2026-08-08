@@ -1,0 +1,55 @@
+---
+name: scripting-missions-and-dialogues
+description: Implement TheReef missions and approved dialogue sources in Gothic Daedalus, including C_INFO scripting, conditions, quest state, rewards, journals, AI sequencing, LeGo trialogues, OutputUnit synchronization, TTS generation, and integration validation. Use for technical mission or dialogue implementation after spoken lines are approved. Do not use this skill to author or rewrite dialogue wording; use writing-dialogues first whenever new or changed spoken lines are required.
+---
+
+This skill owns technical implementation. `writing-dialogues` owns all creative dialogue wording and its approval gate.
+
+Do not invent, rewrite, shorten, or smooth spoken lines. Treat approved Markdown under `Obsidian/Story/Dialogues/` as the source of truth for text, order, speaker, mood, and approval state. If implementation needs any new or changed line, stop that part of the work, invoke `writing-dialogues`, present the complete revision, and wait for explicit user approval before continuing.
+
+Read the relevant quest note, approved dialogue source, matching `MIS_*.d`, and surrounding mission flow before editing. Point out source/script mismatches instead of silently choosing one version.
+
+Use `Tools/TTS/.venv/Scripts/python.exe` for TTS project scripts and notebooks. Do not use `py`, system Python, or a base interpreter for them. If that interpreter reports `No Python at ...` under sandboxing, rerun the same venv command with elevation.
+
+## Dialogue source and voice synchronization
+
+- Read `Obsidian/Tech/Формат диалогов.md` before mapping approved Markdown to scripts.
+- Preserve H1/H2 UIDs and the existing ordinal OutputUnit naming scheme.
+- For revised voiced dialogue, run `Tools\TTS\.venv\Scripts\python.exe Tools\TTS\dialogue_sync.py audit --speech-dir "C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\data\SOUND\SPEECH_THEREEF"`; use `--base <ref>` when the pre-edit version is not `HEAD`.
+- Review rename mappings for unchanged rows shifted by insertions or reordering. Dry-run the corresponding `dialogue_sync.py fix` command before adding `--apply`.
+- Treat ambiguous duplicates or reorderings as manual work. Never guess mappings or delete WAV files.
+- Rerun the audit after updating Daedalus and generate TTS only for rows whose `VO` is empty.
+- Keep voice sync, TTS generation, story integration tests, and OutputUnit/GMBT generation independent.
+
+## Daedalus mission and dialogue scripting
+
+- Obtain `.d` placeholders from `Tools/TTS/notebooks/generate_d.ipynb` when appropriate.
+- Do not modify generated OutputUnit names or trailing comments on `AI_Output` calls; OutputUnit generation depends on them.
+- Place mission work under `Gothic/_work/data/Scripts/Content/Story/Missions/` and optional side talks under `.../Story/Dialogues/` following nearby ownership patterns.
+- Represent selectable dialogue with `instance ... (C_INFO)` plus separate matching condition and information functions.
+- Link dependent dialogues primarily with `Npc_KnowsInfo(hero, ANOTHER_DIA_INST)` unless mission state needs a clearer condition.
+- Use `permanent` only to control repeatability. Use `important` only for automatic approach dialogue.
+- Keep condition checks separate from side effects and dialogue execution.
+- Model quest activation, completion, rewards, journals, inventory transfer, and debug reset/finish paths explicitly and consistently with nearby missions.
+- Ensure new scripts are reachable through `Reef.src` or an included wildcard.
+
+## Trialogues and AI sequencing
+
+- For complex three-person scenes, read `lego-trialoge.md` completely and use the LeGo trialogue API.
+- Treat `TRIA_Finish()` participant restoration as asynchronous. Queue post-trialogue combat or movement through the appropriate AI queue.
+- One or two `AI_Output` calls outside `C_INFO` are acceptable only for short world feedback such as trigger reactions; do not use that as the normal dialogue path.
+- Mission scripting may require named waypoints or trigger zones. Use `UPPER_SNAKE_CASE` and tell the user when corresponding ZEN changes remain necessary.
+
+## Win-1251 safety
+
+- Preserve Win-1251 encoding in `.d` files containing Russian text.
+- Do not write Cyrillic through PowerShell heredocs or inline commands.
+- Prefer `apply_patch` for ASCII-only edits. For Russian text, use `Tools/TTS/.venv/Scripts/python.exe` with `encoding='cp1251'`, sourcing text from approved UTF-8 Markdown or Unicode escapes rather than literal Cyrillic in the shell command.
+- After every write, check touched `.d` files for `????`, `\r\r\n`, and unintended changes to `AI_Output` trailing comments. Normalize doubled line endings bytewise to `\r\n` if necessary.
+
+## Validation
+
+- Add or update persistent `Tools/DaedalusMock/tests/integration` coverage only for meaningful behavior, flow, or regression risk. Do not add or expand tests without the user's explicit approval, following the repository test policy.
+- Remove temporary symbol-or-path existence scaffolding before finalizing.
+- Mission and dialogue script changes require `Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\DaedalusMock\tests\integration -q`.
+- Do not run GMBT, `build-OU`, or `scripts/build-ou.bat` by default. Ask the user to generate OutputUnits manually if needed. If the user explicitly requests GMBT, verify the Steam `Scripts` path is a junction both before and after the run.

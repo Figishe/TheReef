@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scripting Missions and Dialogues"
+  short_description: "Implement TheReef mission and dialogue scripts"
+  default_prompt: "Use $scripting-missions-and-dialogues to implement this approved TheReef mission or dialogue flow."

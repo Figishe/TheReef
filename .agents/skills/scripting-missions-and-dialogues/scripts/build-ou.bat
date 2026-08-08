@@ -13,7 +13,7 @@ if not "%ALLOW_AGENT_GMBT_BUILD%"=="1" (
     echo.
     echo If you really want this helper, run:
     echo   set ALLOW_AGENT_GMBT_BUILD=1
-    echo   .agents\skills\missions-and-dialogues\scripts\build-ou.bat
+    echo   .agents\skills\scripting-missions-and-dialogues\scripts\build-ou.bat
     exit /b 2
 )
 
