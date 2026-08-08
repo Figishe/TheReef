@@ -92,7 +92,7 @@ discovery_probability = 0.40
 dexterity = 2
 
 [[items]]
-instance = "ItFoManaS"
+instance = "ItFoProtS"
 category = "herb_s"
 discovery_probability = 0.70
 [items.boosts]
