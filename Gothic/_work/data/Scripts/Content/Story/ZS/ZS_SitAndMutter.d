@@ -82,7 +82,7 @@ func void WindCatcher_OnMutterHeard(var C_NPC speaker)
 		return;
 	};
 
-	if (Npc_GetDistToNpc(speaker, hero) > Dist_WaypointMid)
+	if (Npc_GetDistToNpc(speaker, hero) > Dist_WaypointFar)
 	{
 		return;
 	};
