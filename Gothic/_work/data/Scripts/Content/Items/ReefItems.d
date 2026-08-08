@@ -69,8 +69,8 @@ instance RF_ARMOR_GROTTO(C_Item)
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
 
-	protection [PROT_EDGE]	=	30;
-	protection [PROT_BLUNT] = 	30;
+	protection [PROT_EDGE]	=	25;
+	protection [PROT_BLUNT] = 	25;
 	protection [PROT_POINT] = 	5;
 	protection [PROT_FIRE] 	= 	15;
 	protection [PROT_MAGIC] = 	0;
