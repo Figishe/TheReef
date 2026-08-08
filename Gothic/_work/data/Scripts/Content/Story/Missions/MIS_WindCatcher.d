@@ -90,6 +90,7 @@ instance DIA_Hermit_WindcatcherDeliverWings (C_INFO)
 	information	= DIA_Hermit_WindcatcherDeliverWings_Info;
 	permanent	= false;
 	important	= false;
+	description = "Я принес тебе крылья шершней.";
 };
 
 func int DIA_Hermit_WindcatcherDeliverWings_Condition()
