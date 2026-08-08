@@ -268,23 +268,15 @@ instance ItPl_HeadacheHerb(C_Item)
 	name 				= 	ItPl_HeadacheHerb_NAME;
 
 	mainflag 			= 	ITEM_KAT_FOOD;
-	flags 				= 	ITEM_MULTI;
+	flags 				= 	ITEM_MULTI|ITEM_MISSION;
 
-	value 				= 	Value_Seraphis;
+	value 				= 	Value_Heilkrauter3;
 
-	visual 				= 	"ItFo_Plants_Seraphis_01.3ds";
+	visual 				= 	"ItFo_Plants_Herb_03.3ds";
 	material 			= 	MAT_WOOD;
-	on_state[0]			= 	UseHeadacheHerb;
-	scemeName			= 	"FOOD";
 
 	description			= 	name;
-	TEXT[1]				= 	NAME_Bonus_HP;				COUNT[1]	= HP_Seraphis;
-	TEXT[5]				= 	NAME_Value;					COUNT[5]	= Value_Seraphis;
-};
-
-func void UseHeadacheHerb()
-{
-	Npc_ChangeAttribute(self, ATR_HITPOINTS, HP_Seraphis);
+	TEXT[5]				= 	NAME_Value;					COUNT[5]	= Value_Heilkrauter3;
 };
 
 
