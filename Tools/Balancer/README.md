@@ -14,13 +14,16 @@ NPCs, assigns them to the nearest configured story anchor, and builds:
 - an item-level pandas DataFrame with coordinates, boosts, nearest world
   waypoint, nearest anchor, sector, and chapter;
 - a cumulative stage report for `rusher` (q10), `median` (q50), and
-  `explorer` (q90);
+  `explorer` (q90), including permanent protection gains;
 - a weapon-level DataFrame with live Daedalus damage and stat requirements,
   plus entry/exit requirement gaps against all three player profiles.
 - a monster durability report sourced from the `Mst_*` files used by
   `Story/Startup.d`, plus Harpy and both Black Goblin variants;
 - configurable normal/critical hits-to-kill presets and the best damage power
   currently reachable by each progression profile at every stage exit.
+- a player-survival table that combines cumulative permanent protection with
+  each armor found in the ZEN and reports Wolf, Black Goblin, Snapper, and
+  Harpy hits to kill the player.
 
 Weapon definitions are evaluated directly from the cp1251 Daedalus sources
 through `Tools/DaedalusMock`. There is no generated item-stat registry to
@@ -49,6 +52,7 @@ Tools\Balancer\.venv\Scripts\python.exe Tools/Balancer/balance.py weapons
 Tools\Balancer\.venv\Scripts\python.exe Tools/Balancer/balance.py monsters
 Tools\Balancer\.venv\Scripts\python.exe Tools/Balancer/balance.py combat
 Tools\Balancer\.venv\Scripts\python.exe Tools/Balancer/balance.py power
+Tools\Balancer\.venv\Scripts\python.exe Tools/Balancer/balance.py survival
 Tools\Balancer\.venv\Scripts\python.exe Tools/Balancer/balance.py all
 ```
 
@@ -149,6 +153,10 @@ playthrough. Keep these boundaries visible when using its numbers:
   does not apply an engine minimum-damage floor;
 - startup spawn counts describe `Startup.d`, not every monster that can be
   created later by missions or other scripts.
+- the survival report treats placed armors as explicit equipment alternatives;
+  it does not add their protection together or assign armor-discovery quantiles.
+  Incoming power and damage type come from the live monster definitions; the
+  model does not apply an unverified engine minimum-damage floor.
 
 For balance decisions, use `weapons` to judge whether a find is ahead of the
 player curve, `power` to see the best reachable arsenal at a gate, and

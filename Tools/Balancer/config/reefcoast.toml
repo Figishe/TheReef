@@ -3,6 +3,7 @@ strength = 10
 dexterity = 10
 max_mana = 20
 max_hp = 60
+protection = 0
 melee_critical_chance = 0.10
 ranged_critical_chance = 0.0
 
@@ -95,7 +96,7 @@ instance = "ItFoManaS"
 category = "herb_s"
 discovery_probability = 0.70
 [items.boosts]
-max_mana = 2
+protection = 1
 
 [[items]]
 instance = "ItFoManaM"

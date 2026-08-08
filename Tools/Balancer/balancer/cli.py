@@ -6,11 +6,13 @@ from pathlib import Path
 import pandas as pd
 
 from .analysis import (
+    build_armor_frame,
     build_combat_frame,
     build_item_frame,
     build_monster_frame,
     build_player_power_frame,
     build_progression_frame,
+    build_player_survival_frame,
     build_weapon_frame,
 )
 from .config import load_config
@@ -41,6 +43,7 @@ ITEM_STAT_MARKDOWN_SECTIONS = (
     ("DEX boosts", "dexterity"),
     ("MANA boosts", "max_mana"),
     ("HP boosts", "max_hp"),
+    ("PROT boosts", "protection"),
 )
 ITEM_STAT_COLUMNS = tuple(stat for _, stat in ITEM_STAT_MARKDOWN_SECTIONS)
 
@@ -62,6 +65,7 @@ def _parser() -> argparse.ArgumentParser:
             "monsters",
             "combat",
             "power",
+            "survival",
             "all",
         ),
         default="all",
@@ -128,7 +132,9 @@ def _progression_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
                 f"MANA {row[f'{profile}_max_mana_entry']}"
                 f"→{row[f'{profile}_max_mana_exit']}, "
                 f"HP {row[f'{profile}_max_hp_entry']}"
-                f"→{row[f'{profile}_max_hp_exit']}"
+                f"→{row[f'{profile}_max_hp_exit']}, "
+                f"PROT {row[f'{profile}_protection_entry']}"
+                f"→{row[f'{profile}_protection_exit']}"
             ),
             axis=1,
         )
@@ -206,6 +212,7 @@ def _monster_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
             "spawn_count",
             "strength",
             "hitpoints",
+            "damage_type",
         ]
     ].copy()
     compact["resists"] = frame.apply(
@@ -265,6 +272,41 @@ def _player_power_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
     return compact.reset_index().fillna("-")
 
 
+def _armor_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
+    if frame.empty:
+        return frame
+    return frame[
+        [
+            "chapter", "stage", "sector", "nearest_wp", "source",
+            "instance", "display_name", "protection_blunt",
+            "protection_edge", "protection_point", "protection_fire",
+            "protection_magic",
+        ]
+    ]
+
+
+def _survival_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
+    if frame.empty:
+        return frame
+    index = [
+        "enemy", "enemy_name", "incoming_power", "damage_type", "chapter",
+        "stage", "profile", "hitpoints", "permanent_protection",
+    ]
+    compact = frame[index].drop_duplicates().set_index(index)
+    for armor_instance in frame["armor_instance"].drop_duplicates():
+        rows = frame[frame["armor_instance"] == armor_instance].set_index(index)
+        compact[str(armor_instance)] = rows.apply(
+            lambda row: (
+                ("blocked; " if pd.isna(row["hits_to_kill_player"]) else
+                 f"{int(row['hits_to_kill_player'])} hits; ")
+                + f"DEF {int(row['total_protection'])}; "
+                + f"DMG {int(row['damage_per_hit'])}"
+            ),
+            axis=1,
+        )
+    return compact.reset_index().fillna("-")
+
+
 def _markdown_cell(column: str, value: object) -> str:
     if pd.isna(value):
         return ""
@@ -289,6 +331,10 @@ def _markdown_table(frame: pd.DataFrame) -> str:
 
 
 def _item_markdown_body(items: pd.DataFrame) -> str:
+    items = items.copy()
+    for stat in ITEM_STAT_COLUMNS:
+        if stat not in items.columns:
+            items[stat] = 0
     sections: list[str] = []
     for title, stat in ITEM_STAT_MARKDOWN_SECTIONS:
         excluded_columns = {
@@ -312,6 +358,8 @@ def _markdown_report(
     monsters: pd.DataFrame,
     combat: pd.DataFrame,
     power: pd.DataFrame,
+    armors: pd.DataFrame,
+    survival: pd.DataFrame,
 ) -> str:
     sections: list[str] = ["# TheReef balance report"]
     if report in ("items", "all"):
@@ -346,6 +394,25 @@ def _markdown_report(
             "normal/critical extremes are shown in brackets._\n\n"
             f"{body}"
         )
+    if report in ("survival", "all"):
+        armor_body = (
+            "_No placed armor._"
+            if armors.empty
+            else _markdown_table(_armor_console_frame(armors))
+        )
+        compact = _survival_console_frame(survival)
+        survival_body = (
+            "_No player survival rows._"
+            if compact.empty
+            else _markdown_table(compact)
+        )
+        sections.append(f"## Placed armor\n\n{armor_body}")
+        sections.append(
+            "## Enemy hits to kill player\n\n"
+            "_Each armor cell shows hits to kill, total matching defense, and "
+            "damage per hit. Permanent PROT is added to the equipped armor._\n\n"
+            f"{survival_body}"
+        )
     return "\n\n".join(sections) + "\n"
 
 
@@ -357,16 +424,20 @@ def main(argv: list[str] | None = None) -> int:
     items = build_item_frame(world, config)
     progression = build_progression_frame(items, config)
     weapons = pd.DataFrame()
-    if args.report in ("weapons", "power", "all"):
-        from .daedalus_items import load_weapon_definitions
+    armors = pd.DataFrame()
+    if args.report in ("weapons", "power", "survival", "all"):
+        from .daedalus_items import load_item_definitions
 
-        definitions = load_weapon_definitions(
+        definitions, armor_definitions = load_item_definitions(
             args.item_manifest, args.item_externals
         )
-        weapons = build_weapon_frame(world, config, definitions, progression)
+        if args.report in ("weapons", "power", "all"):
+            weapons = build_weapon_frame(world, config, definitions, progression)
+        if args.report in ("survival", "all"):
+            armors = build_armor_frame(world, config, armor_definitions)
     monsters = pd.DataFrame()
     combat = pd.DataFrame()
-    if args.report in ("monsters", "combat", "all"):
+    if args.report in ("monsters", "combat", "survival", "all"):
         from .daedalus_monsters import load_monster_definitions
 
         monsters = build_monster_frame(
@@ -386,6 +457,9 @@ def main(argv: list[str] | None = None) -> int:
             melee_critical_chance=config.melee_critical_chance,
             ranged_critical_chance=config.ranged_critical_chance,
         )
+    survival = pd.DataFrame()
+    if args.report in ("survival", "all"):
+        survival = build_player_survival_frame(progression, armors, monsters)
 
     if args.markdown:
         args.markdown.parent.mkdir(parents=True, exist_ok=True)
@@ -398,6 +472,8 @@ def main(argv: list[str] | None = None) -> int:
                 monsters,
                 combat,
                 power,
+                armors,
+                survival,
             ),
             encoding="utf-8",
         )
@@ -430,6 +506,15 @@ def main(argv: list[str] | None = None) -> int:
                 "Player damage power (expected [normal/critical])",
                 _player_power_console_frame(power),
             )
+        if args.report in ("survival", "all"):
+            if args.report == "all":
+                print()
+            _print_frame("Placed armor", _armor_console_frame(armors))
+            print()
+            _print_frame(
+                "Enemy hits to kill player",
+                _survival_console_frame(survival),
+            )
     if args.csv:
         if args.report == "all":
             raise SystemExit(
@@ -442,6 +527,7 @@ def main(argv: list[str] | None = None) -> int:
             "monsters": monsters,
             "combat": combat,
             "power": power,
+            "survival": survival,
         }[args.report]
         args.csv.parent.mkdir(parents=True, exist_ok=True)
         selected.to_csv(args.csv, index=False)

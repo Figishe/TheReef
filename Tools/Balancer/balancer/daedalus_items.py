@@ -10,7 +10,7 @@ from daedalus_mock.parser import parse_document
 from daedalus_mock.source_loader import load_manifest
 from daedalus_mock.values import RuntimeObject
 
-from .models import WeaponDefinition
+from .models import ArmorDefinition, WeaponDefinition
 
 
 def _int_field(item: RuntimeObject, name: str) -> int:
@@ -41,10 +41,10 @@ def _weapon_type(flags: int, constants: dict[str, int], *, ranged: bool) -> str:
     return "ranged" if ranged else "melee"
 
 
-def load_weapon_definitions(
+def load_item_definitions(
     manifest_path: str | Path,
     external_symbols_path: str | Path,
-) -> dict[str, WeaponDefinition]:
+) -> tuple[dict[str, WeaponDefinition], dict[str, ArmorDefinition]]:
     corpus = load_manifest(manifest_path)
     modules = [parse_document(document) for document in corpus.documents]
     externals = load_external_symbols(external_symbols_path)
@@ -56,6 +56,7 @@ def load_weapon_definitions(
     constant_names = (
         "ITEM_KAT_NF",
         "ITEM_KAT_FF",
+        "ITEM_KAT_ARMOR",
         "ITEM_SWD",
         "ITEM_AXE",
         "ITEM_2HD_SWD",
@@ -67,14 +68,42 @@ def load_weapon_definitions(
         "DAM_BLUNT",
         "DAM_EDGE",
         "DAM_POINT",
+        "PROT_BLUNT",
+        "PROT_EDGE",
+        "PROT_POINT",
+        "PROT_FIRE",
+        "PROT_MAGIC",
     )
     constants = {
         name: int(interpreter.get_global(name)) for name in constant_names
     }
 
     definitions: dict[str, WeaponDefinition] = {}
+    armors: dict[str, ArmorDefinition] = {}
     for item in interpreter.instances("C_ITEM"):
         mainflag = _int_field(item, "mainflag")
+        if mainflag == constants["ITEM_KAT_ARMOR"]:
+            instance = item.name.upper()
+            armors[instance] = ArmorDefinition(
+                instance=instance,
+                display_name=str(item["name"]),
+                protection_blunt=_array_int_field(
+                    item, "protection", constants["PROT_BLUNT"]
+                ),
+                protection_edge=_array_int_field(
+                    item, "protection", constants["PROT_EDGE"]
+                ),
+                protection_point=_array_int_field(
+                    item, "protection", constants["PROT_POINT"]
+                ),
+                protection_fire=_array_int_field(
+                    item, "protection", constants["PROT_FIRE"]
+                ),
+                protection_magic=_array_int_field(
+                    item, "protection", constants["PROT_MAGIC"]
+                ),
+            )
+            continue
         if mainflag == constants["ITEM_KAT_NF"]:
             required_stat = "strength"
             expected_attribute = constants["ATR_STRENGTH"]
@@ -116,4 +145,12 @@ def load_weapon_definitions(
 
     if not definitions:
         raise ValueError("Daedalus item manifest did not materialize any weapons")
-    return definitions
+    return definitions, armors
+
+
+def load_weapon_definitions(
+    manifest_path: str | Path,
+    external_symbols_path: str | Path,
+) -> dict[str, WeaponDefinition]:
+    weapons, _ = load_item_definitions(manifest_path, external_symbols_path)
+    return weapons

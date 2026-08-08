@@ -8,6 +8,7 @@ import pandas as pd
 
 from .config import BalanceConfig
 from .models import (
+    ArmorDefinition,
     CombatPreset,
     MonsterDefinition,
     STAT_NAMES,
@@ -80,6 +81,25 @@ WEAPON_COLUMNS = [
     "explorer_stage_status",
 ]
 
+ARMOR_COLUMNS = [
+    "object_id",
+    "instance",
+    "display_name",
+    "source",
+    "nearest_wp",
+    "anchor_wp",
+    "sector",
+    "sector_order",
+    "stage",
+    "stage_order",
+    "chapter",
+    "protection_blunt",
+    "protection_edge",
+    "protection_point",
+    "protection_fire",
+    "protection_magic",
+]
+
 MONSTER_COLUMNS = [
     "instance",
     "display_name",
@@ -87,6 +107,7 @@ MONSTER_COLUMNS = [
     "spawn_count",
     "strength",
     "hitpoints",
+    "damage_type",
     "protection_blunt",
     "protection_edge",
     "protection_point",
@@ -129,6 +150,26 @@ PLAYER_POWER_COLUMNS = [
     "expected_power",
     "normal_power",
     "critical_power",
+]
+
+PLAYER_SURVIVAL_COLUMNS = [
+    "chapter",
+    "stage",
+    "stage_order",
+    "profile",
+    "hitpoints",
+    "permanent_protection",
+    "armor_instance",
+    "armor_name",
+    "armor_stage",
+    "armor_protection",
+    "total_protection",
+    "enemy",
+    "enemy_name",
+    "damage_type",
+    "incoming_power",
+    "damage_per_hit",
+    "hits_to_kill_player",
 ]
 
 
@@ -254,7 +295,7 @@ def build_item_frame(world: ZenWorld, config: BalanceConfig) -> pd.DataFrame:
                 "discovery_probability": definition.discovery_probability,
             }
         )
-        row.update(definition.boosts)
+        row.update({stat: int(definition.boosts.get(stat, 0)) for stat in STAT_NAMES})
         rows.append(row)
 
     frame = pd.DataFrame(rows, columns=ITEM_COLUMNS)
@@ -268,6 +309,39 @@ def build_item_frame(world: ZenWorld, config: BalanceConfig) -> pd.DataFrame:
             "instance",
             "object_id",
         ],
+        kind="stable",
+        ignore_index=True,
+    )
+
+
+def build_armor_frame(
+    world: ZenWorld,
+    config: BalanceConfig,
+    definitions: dict[str, ArmorDefinition],
+) -> pd.DataFrame:
+    location_index = _build_location_index(world, config)
+    rows: list[dict[str, object]] = []
+    for obj in world.objects:
+        definition = definitions.get(obj.instance)
+        if definition is None:
+            continue
+        row, _ = _location_fields(obj, location_index)
+        row.update(
+            {
+                "display_name": definition.display_name,
+                "protection_blunt": definition.protection_blunt,
+                "protection_edge": definition.protection_edge,
+                "protection_point": definition.protection_point,
+                "protection_fire": definition.protection_fire,
+                "protection_magic": definition.protection_magic,
+            }
+        )
+        rows.append(row)
+    frame = pd.DataFrame(rows, columns=ARMOR_COLUMNS)
+    if frame.empty:
+        return frame
+    return frame.sort_values(
+        ["stage_order", "sector_order", "instance", "object_id"],
         kind="stable",
         ignore_index=True,
     )
@@ -365,6 +439,7 @@ def build_monster_frame(
             "spawn_count": definition.spawn_count,
             "strength": definition.strength,
             "hitpoints": definition.hitpoints,
+            "damage_type": definition.damage_type,
             "protection_blunt": definition.protection_blunt,
             "protection_edge": definition.protection_edge,
             "protection_point": definition.protection_point,
@@ -386,6 +461,94 @@ def _hits_to_kill(hitpoints: int, damage: int) -> object:
     if damage <= 0:
         return pd.NA
     return math.ceil(hitpoints / damage)
+
+
+def build_player_survival_frame(
+    progression: pd.DataFrame,
+    armors: pd.DataFrame,
+    monsters: pd.DataFrame,
+    *,
+    enemy_instances: tuple[str, ...] = (
+        "WOLF",
+        "BLACKGOBBOMACE",
+        "SNAPPER",
+        "HARPIE",
+    ),
+) -> pd.DataFrame:
+    monster_by_instance = monsters.set_index(monsters["instance"].str.upper())
+    missing = [
+        instance
+        for instance in enemy_instances
+        if instance.upper() not in monster_by_instance.index
+    ]
+    if missing:
+        raise ValueError(f"Monster report is missing {', '.join(missing)}")
+    armor_options = [
+        {
+            "instance": "NONE",
+            "display_name": "No armor",
+            "stage": "start",
+            "stage_order": -1,
+            "protection_edge": 0,
+        }
+    ]
+    if not armors.empty:
+        for _, armor in armors.drop_duplicates("instance").iterrows():
+            armor_options.append(
+                {
+                    "instance": armor["instance"],
+                    "display_name": armor["display_name"],
+                    "stage": armor["stage"],
+                    "stage_order": int(armor["stage_order"]),
+                    "protection_edge": int(armor["protection_edge"]),
+                }
+            )
+
+    rows: list[dict[str, object]] = []
+    for enemy_instance in enemy_instances:
+        enemy = monster_by_instance.loc[enemy_instance.upper()]
+        incoming_power = int(enemy["strength"])
+        damage_type = str(enemy["damage_type"])
+        armor_protection_column = f"protection_{damage_type}"
+        for stage in progression.itertuples(index=False):
+            for profile in ("rusher", "median", "explorer"):
+                hitpoints = int(getattr(stage, f"{profile}_max_hp_exit"))
+                permanent = int(getattr(stage, f"{profile}_protection_exit"))
+                for armor in armor_options:
+                    if int(armor["stage_order"]) > int(stage.stage_order):
+                        continue
+                    armor_row = (
+                        None
+                        if armor["instance"] == "NONE"
+                        else armors[armors["instance"] == armor["instance"]].iloc[0]
+                    )
+                    armor_protection = (
+                        0
+                        if armor_row is None
+                        else int(armor_row[armor_protection_column])
+                    )
+                    total_protection = armor_protection + permanent
+                    damage = max(incoming_power - total_protection, 0)
+                    rows.append({
+                        "chapter": int(stage.chapter),
+                        "stage": stage.stage,
+                        "stage_order": int(stage.stage_order),
+                        "profile": profile,
+                        "hitpoints": hitpoints,
+                        "permanent_protection": permanent,
+                        "armor_instance": armor["instance"],
+                        "armor_name": armor["display_name"],
+                        "armor_stage": armor["stage"],
+                        "armor_protection": armor_protection,
+                        "total_protection": total_protection,
+                        "enemy": enemy["instance"],
+                        "enemy_name": enemy["display_name"],
+                        "damage_type": damage_type,
+                        "incoming_power": incoming_power,
+                        "damage_per_hit": damage,
+                        "hits_to_kill_player": _hits_to_kill(hitpoints, damage),
+                    })
+    return pd.DataFrame(rows, columns=PLAYER_SURVIVAL_COLUMNS)
 
 
 def build_combat_frame(
@@ -565,7 +728,7 @@ def build_progression_frame(
                     gain = _quantile_of_weighted_bernoulli(samples, quantile)
                     row[f"{profile_name}_{stat}_{boundary}_gain"] = gain
                     row[f"{profile_name}_{stat}_{boundary}"] = (
-                        config.baseline[stat] + gain
+                        config.baseline.get(stat, 0) + gain
                     )
         rows.append(row)
     return pd.DataFrame(rows)

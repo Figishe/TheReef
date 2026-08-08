@@ -110,6 +110,9 @@ def load_monster_definitions(
         "PROT_FIRE",
         "PROT_FLY",
         "PROT_MAGIC",
+        "DAM_BLUNT",
+        "DAM_EDGE",
+        "DAM_POINT",
     )
     constants = {
         name: int(interpreter.get_global(name)) for name in constant_names
@@ -161,6 +164,13 @@ def load_monster_definitions(
             ),
             protection_magic=_array_int_field(
                 npc, "protection", constants["PROT_MAGIC"]
+            ),
+            damage_type=(
+                "blunt"
+                if int(npc["damagetype"]) & constants["DAM_BLUNT"]
+                else "point"
+                if int(npc["damagetype"]) & constants["DAM_POINT"]
+                else "edge"
             ),
         )
     return definitions

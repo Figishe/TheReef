@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
-STAT_NAMES = ("strength", "dexterity", "max_mana", "max_hp")
+STAT_NAMES = ("strength", "dexterity", "max_mana", "max_hp", "protection")
 
 
 @dataclass(frozen=True)
@@ -48,6 +48,17 @@ class WeaponDefinition:
 
 
 @dataclass(frozen=True)
+class ArmorDefinition:
+    instance: str
+    display_name: str
+    protection_blunt: int
+    protection_edge: int
+    protection_point: int
+    protection_fire: int
+    protection_magic: int
+
+
+@dataclass(frozen=True)
 class MonsterDefinition:
     instance: str
     display_name: str
@@ -61,6 +72,7 @@ class MonsterDefinition:
     protection_fire: int
     protection_fly: int
     protection_magic: int
+    damage_type: str = "edge"
 
 
 @dataclass(frozen=True)
