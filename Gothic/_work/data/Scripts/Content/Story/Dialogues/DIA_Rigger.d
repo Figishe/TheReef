@@ -38,7 +38,7 @@ instance DIA_Rigger_MetHermit (C_INFO)
 
 func int DIA_Rigger_MetHermit_Condition()
 {
-	return Npc_KnowsInfo(other, DIA_Hermit_HermitIntro);
+	return Npc_KnowsInfo(other, DIA_Hermit_AsceticStory);
 };
 
 func void DIA_Rigger_MetHermit_Info()
@@ -49,6 +49,13 @@ func void DIA_Rigger_MetHermit_Info()
 	AI_Output(hero, self, "DIA_RIGGER_MET_HERMIT_03_15"); //Кажется, ему нет дела до наживы. Старик выжил из ума.
 	AI_Output(hero, self, "DIA_RIGGER_MET_HERMIT_04_15"); //Постоянно что-то бормочет. Будто взволнован крушением.
 	AI_Output(self, other, "DIA_RIGGER_MET_HERMIT_05_05"); //Может, он видел, что произошло с кораблем.
+	AI_Output(hero, self, "DIA_RIGGER_HERMIT_WAS_A_MAGE_00_15"); //Оказывается, отшельник был магом.
+	AI_Output(self, other, "DIA_RIGGER_HERMIT_WAS_A_MAGE_01_05"); //Как это - "был"?
+	AI_Output(hero, self, "DIA_RIGGER_HERMIT_WAS_A_MAGE_02_15"); //Раньше изучал магию, а потом решил уйти жить на отшибе.
+	if Npc_HasItems(other, ItWrMagicFoliant)
+	{
+		AI_Output(self, other, "DIA_RIGGER_HERMIT_WAS_A_MAGE_03_05"); //Так может ОН объяснит, о чем эта чертова книга?
+	};
 };
 
 

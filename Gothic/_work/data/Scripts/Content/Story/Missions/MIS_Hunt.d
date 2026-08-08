@@ -572,7 +572,9 @@ instance DIA_Baron_CookedMolerat (C_INFO)
 
 func int DIA_Baron_CookedMolerat_Condition()
 {
-	return Npc_HasItems(self, ItFoMoleratMeatRoasted) && !Npc_HasItems(self, ItFoShadowbeastMeatRoasted);
+	return (MIS_Headache_status != MIS_ACTIVE)
+		&& Npc_HasItems(self, ItFoMoleratMeatRoasted)
+		&& !Npc_HasItems(self, ItFoShadowbeastMeatRoasted);
 };
 
 func void DIA_Baron_CookedMolerat_Info()
@@ -597,7 +599,8 @@ instance DIA_Baron_CookedShadowbeast (C_INFO)
 
 func int DIA_Baron_CookedShadowbeast_Condition()
 {
-	return Npc_HasItems(self, ItFoShadowbeastMeatRoasted);
+	return (MIS_Headache_status != MIS_ACTIVE)
+		&& Npc_HasItems(self, ItFoShadowbeastMeatRoasted);
 };
 
 func void DIA_Baron_CookedShadowbeast_Info()

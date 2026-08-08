@@ -59,7 +59,7 @@ instance DIA_Rigger_HiringConcerns (C_INFO)
 	nr			= 4;
 	condition	= DIA_Rigger_HiringConcerns_Condition;
 	information	= DIA_Rigger_HiringConcerns_Info;
-	permanent	= 1;
+	permanent	= 0;
 	important 	= 0;
     description = "Тебя не смущает, что Барон взял именно нас?";
 };
@@ -93,7 +93,7 @@ instance DIA_Rigger_RiggerPayment (C_INFO)
 	nr			= 4;
 	condition	= DIA_Rigger_RiggerPayment_Condition;
 	information	= DIA_Rigger_RiggerPayment_Info;
-	permanent	= 1;
+	permanent	= 0;
 	important 	= 0;
     description = "Как ты ввязался в эту авантюру?";
 };

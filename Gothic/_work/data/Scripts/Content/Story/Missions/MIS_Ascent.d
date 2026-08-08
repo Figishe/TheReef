@@ -163,7 +163,7 @@ func void DIA_Rigger_AscentIsRiggerScared_Info()
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_IS_RIGGER_SCARED_02_05"); //Может, какой-то маг этот корабль и погубил. Специально, чтобы никто не добрался до груза!
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_IS_RIGGER_SCARED_03_05"); //А мы лезем, как дураки, сами не знаем, куда и зачем!
 	
-	if Npc_KnowsInfo(other, DIA_Rigger_HermitWasAMage)
+	if Npc_KnowsInfo(other, DIA_Rigger_MetHermit)
 	{
 		AI_Output(self, other, "DIA_RIGGER_ASCENT_IS_RIGGER_SCARED_04_05"); //Кстати, ты же говорил что тот отшельник - он был магом.
 		AI_Output(self, other, "DIA_RIGGER_ASCENT_IS_RIGGER_SCARED_05_05"); //А что, если это его книга? А что, если это он погубил корабль?
@@ -290,7 +290,8 @@ instance DIA_Hermit_FoliantHermitComment (C_INFO)
 
 func int DIA_Hermit_FoliantHermitComment_Condition()
 {
-	return Npc_HasItems(other, ItWrMagicFoliant);
+	return Npc_HasItems(other, ItWrMagicFoliant)
+		&& Npc_KnowsInfo(other, DIA_Hermit_AsceticStory);
 };
 
 var int FoliantHermitComment_Chicken;
@@ -365,34 +366,6 @@ func void DIA_Hermit_FoliantAbsurd_Info()
 };
 
 
-instance DIA_Rigger_HermitWasAMage (C_INFO)
-{
-	npc			= NPC_Rigger;
-	nr			= 1;
-	condition	= DIA_Rigger_HermitWasAMage_Condition;
-	information	= DIA_Rigger_HermitWasAMage_Info;
-	permanent	= false;
-	important	= false;
-	description = "Оказывается, отшельник был магом."; 
-};
-
-func int DIA_Rigger_HermitWasAMage_Condition()
-{
-	return Npc_KnowsInfo(other, DIA_Hermit_AsceticStory) && Npc_KnowsInfo(other, DIA_Rigger_MetHermit);
-};
-
-func void DIA_Rigger_HermitWasAMage_Info()
-{
-	AI_Output(hero, self, "DIA_RIGGER_HERMIT_WAS_A_MAGE_00_15"); //Оказывается, отшельник был магом.
-	AI_Output(self, other, "DIA_RIGGER_HERMIT_WAS_A_MAGE_01_05"); //Как это - "был"?
-	AI_Output(hero, self, "DIA_RIGGER_HERMIT_WAS_A_MAGE_02_15"); //Раньше изучал магию, а потом решил уйти жить на отшибе.
-	if Npc_HasItems(other, ItWrMagicFoliant)
-	{
-		AI_Output(self, other, "DIA_RIGGER_HERMIT_WAS_A_MAGE_03_05"); //Так может ОН объяснит, о чем эта чертова книга?
-	};
-};
-
-
 // ---------------------- Foliant Quotes -------------------------------
 
 
@@ -443,7 +416,8 @@ instance DIA_Rigger_FoliantQuoteHermit (C_INFO)
 
 func int DIA_Rigger_FoliantQuoteHermit_Condition()
 {
-	return Npc_KnowsInfo(other, DIA_Hermit_FoliantHermitComment);
+	return Npc_KnowsInfo(other, DIA_Hermit_FoliantHermitComment)
+		&& Npc_KnowsInfo(other, DIA_Rigger_MetHermit);
 };
 
 func void DIA_Rigger_FoliantInterpretTreasureChest_Info()
