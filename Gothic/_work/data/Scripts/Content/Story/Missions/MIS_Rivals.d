@@ -119,3 +119,28 @@ func void DIA_Vagrant1_RivalsHeroLegendWreckOnlySurvivor()
 	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_ONLY_SURVIVOR_00_15"); //А выжил я один. Повезло мне.
 	DIA_Vagrant1_RivalsAttackHeroInCamp();
 };
+
+instance DIA_Hermit_RivalsHermitComment (C_INFO)
+{
+	npc			= NPC_Hermit;
+	nr			= 1;
+	condition	= DIA_Hermit_RivalsHermitComment_Condition;
+	information	= DIA_Hermit_RivalsHermitComment_Info;
+	permanent	= FALSE;
+	important	= FALSE;
+	description = "Недалеко на мысу встали охотники.";
+};
+
+func int DIA_Hermit_RivalsHermitComment_Condition()
+{
+	return Npc_KnowsInfo(hero, DIA_Vagrant1_RivalsFirstMeet);
+};
+
+func void DIA_Hermit_RivalsHermitComment_Info()
+{
+	AI_Output(hero, self, "DIA_HERMIT_RIVALS_HERMIT_COMMENT_00_15"); //Недалеко на мысу встали охотники.
+	AI_Output(self, other, "DIA_HERMIT_RIVALS_HERMIT_COMMENT_01_04"); //Охотников тут не бывает.
+	AI_Output(hero, self, "DIA_HERMIT_RIVALS_HERMIT_COMMENT_02_15"); //Говорят, пришли, потому что местность дикая и зверья много.
+	AI_Output(self, other, "DIA_HERMIT_RIVALS_HERMIT_COMMENT_03_04"); //Люди всякое говорят. А ты слушай больше!
+	AI_Output(self, other, "DIA_HERMIT_RIVALS_HERMIT_COMMENT_04_04"); //Как знал - сбегутся на корабль этот. Как знал ведь!
+};
