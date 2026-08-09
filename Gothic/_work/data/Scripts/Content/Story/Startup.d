@@ -310,8 +310,8 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_010");
 	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_010");
 
-	Wld_InsertNpc(Wolf, "DETOUR_WRECK_013");
-	Wld_InsertNpc(Wolf, "DETOUR_WRECK_013");
+	Wld_InsertNpc(Wolf, "DETOUR_WRECK_015");
+	Wld_InsertNpc(Wolf, "DETOUR_WRECK_015");
 	
 	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_033");
 	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_033");
@@ -497,7 +497,7 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(Waran, "ROAD_TO_HERMIT_MEADOW_016");
 	Wld_InsertNpc(Waran, "ROAD_TO_HERMIT_MEADOW_016");
 	Wld_InsertNpc(Waran, "ROAD_TO_HERMIT_MEADOW_016");
-
+	
 
 };
 
