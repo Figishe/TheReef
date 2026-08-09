@@ -9,7 +9,7 @@ PROTOTYPE Mst_Default_Scavenger(C_Npc)
 	aivar[AIV_MM_REAL_ID]			= 	ID_SCAVENGER;
 	level							=	5;
 //---------------------------------------------------------
-	attribute	[ATR_STRENGTH]		=	18;
+	attribute	[ATR_STRENGTH]		=	26;
 	attribute	[ATR_DEXTERITY]		=	8;
 	
 	attribute	[ATR_HITPOINTS_MAX]	=	90;
