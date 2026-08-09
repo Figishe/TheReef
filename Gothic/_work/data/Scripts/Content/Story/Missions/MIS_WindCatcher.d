@@ -108,7 +108,7 @@ func void DIA_Hermit_WindcatcherDeliverWings_Info()
 	if Npc_KnowsInfo(other, DIA_Hermit_HerbsStolen)
 	{
 		AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_HERBS_TOLERATED_00_04"); //Там взял, тут принес. Равновесие, благодать.
-	}
+	};
 
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_00_04"); //А я вот свиток написал. Телекинез. Держи, твоим будет.
 	B_GiveInvItems(self, other, ItArScrollTelekinesis, 1);
