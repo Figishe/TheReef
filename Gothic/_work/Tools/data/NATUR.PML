@@ -3,10 +3,10 @@ ver 1
 zCArchiverGeneric
 ASCII
 saveGame 0
-date 2.8.2026 22:50:30
+date 9.8.2026 12:58:55
 user efimplotnikov
 END
-objects 82       
+objects 96       
 END
 
 [% zCMaterial 17408 0]
@@ -891,7 +891,7 @@ END
 []
 [% zCMaterial 17408 55]
 	name=string:RFODWAMOUNTAINCLOSE02
-	matGroup=enum:0
+	matGroup=enum:2
 	color=color:76 74 60 255
 	smoothAngle=float:60
 	texture=string:RFODWAMOUNTAINCLOSE02.TGA
@@ -907,7 +907,7 @@ END
 []
 [% zCMaterial 17408 56]
 	name=string:RFODWAMOUNTAINCLOSE05
-	matGroup=enum:0
+	matGroup=enum:2
 	color=color:65 64 52 255
 	smoothAngle=float:60
 	texture=string:RFODWAMOUNTAINCLOSE05.TGA
@@ -939,7 +939,7 @@ END
 []
 [% zCMaterial 17408 58]
 	name=string:RFODWAMOUNTAINCLOSE03
-	matGroup=enum:0
+	matGroup=enum:2
 	color=color:63 62 49 255
 	smoothAngle=float:60
 	texture=string:RFODWAMOUNTAINCLOSE03.TGA
@@ -955,7 +955,7 @@ END
 []
 [% zCMaterial 17408 59]
 	name=string:RFODWAMOUNTAINCLOSE04
-	matGroup=enum:0
+	matGroup=enum:2
 	color=color:61 61 50 255
 	smoothAngle=float:60
 	texture=string:RFODWAMOUNTAINCLOSE04.TGA
@@ -1308,9 +1308,233 @@ END
 [% zCMaterial 17408 81]
 	name=string:OW_LOB_TREEGROUP_V3_1
 	matGroup=enum:0
-	color=color:16 16 12 255
+	color=color:32 23 14 255
 	smoothAngle=float:60
-	texture=string:MOWODIRT02.TGA
+	texture=string:MOWOTREETOP02.TGA
+	texScale=string:256 256
+	texAniFPS=float:0
+	texAniMapMode=enum:0
+	texAniMapDir=string:9.9999997e-005 0
+	noCollDet=bool:1
+	noLightmap=bool:0
+	lodDontCollapse=bool:0
+	detailObject=string:
+	defaultMapping=rawFloat:2.34375 2.34375 
+[]
+[% zCMaterial 17408 82]
+	name=string:OW_LOB_TREEGROUP_V2_2
+	matGroup=enum:3
+	color=color:53 48 33 255
+	smoothAngle=float:60
+	texture=string:MOWOBARK03.TGA
+	texScale=string:256 256
+	texAniFPS=float:0
+	texAniMapMode=enum:0
+	texAniMapDir=string:9.9999997e-005 0
+	noCollDet=bool:0
+	noLightmap=bool:0
+	lodDontCollapse=bool:0
+	detailObject=string:
+	defaultMapping=rawFloat:2.34375 2.34375 
+[]
+[% zCMaterial 17408 83]
+	name=string:OW_LOB_TREEGROUP_V3_2
+	matGroup=enum:3
+	color=color:53 48 33 255
+	smoothAngle=float:60
+	texture=string:MOWOBARK03.TGA
+	texScale=string:256 256
+	texAniFPS=float:0
+	texAniMapMode=enum:0
+	texAniMapDir=string:9.9999997e-005 0
+	noCollDet=bool:0
+	noLightmap=bool:0
+	lodDontCollapse=bool:0
+	detailObject=string:
+	defaultMapping=rawFloat:2.34375 2.34375 
+[]
+[% zCMaterial 17408 84]
+	name=string:OW_LOB_TREEGROUP_V1_1
+	matGroup=enum:3
+	color=color:53 48 33 255
+	smoothAngle=float:60
+	texture=string:MOWOBARK03.TGA
+	texScale=string:256 256
+	texAniFPS=float:0
+	texAniMapMode=enum:0
+	texAniMapDir=string:9.9999997e-005 0
+	noCollDet=bool:0
+	noLightmap=bool:0
+	lodDontCollapse=bool:0
+	detailObject=string:
+	defaultMapping=rawFloat:2.34375 2.34375 
+[]
+[% zCMaterial 17408 85]
+	name=string:OW_FOREST_TREE_V1_1
+	matGroup=enum:0
+	color=color:32 23 14 255
+	smoothAngle=float:60
+	texture=string:MOWOTREETOP02.TGA
+	texScale=string:256 256
+	texAniFPS=float:0
+	texAniMapMode=enum:0
+	texAniMapDir=string:9.9999997e-005 0
+	noCollDet=bool:1
+	noLightmap=bool:0
+	lodDontCollapse=bool:0
+	detailObject=string:
+	defaultMapping=rawFloat:2.34375 2.34375 
+[]
+[% zCMaterial 17408 86]
+	name=string:OW_LOW_LOB_BUSH_V5_1
+	matGroup=enum:0
+	color=color:9 24 3 255
+	smoothAngle=float:60
+	texture=string:MOWOBUSH02.TGA
+	texScale=string:256 256
+	texAniFPS=float:0
+	texAniMapMode=enum:0
+	texAniMapDir=string:9.9999997e-005 0
+	noCollDet=bool:1
+	noLightmap=bool:0
+	lodDontCollapse=bool:0
+	detailObject=string:
+	defaultMapping=rawFloat:2.34375 2.34375 
+[]
+[% zCMaterial 17408 87]
+	name=string:OW_FOREST_TREE_V4_1
+	matGroup=enum:0
+	color=color:32 23 14 255
+	smoothAngle=float:60
+	texture=string:MOWOTREETOP02.TGA
+	texScale=string:256 256
+	texAniFPS=float:0
+	texAniMapMode=enum:0
+	texAniMapDir=string:9.9999997e-005 0
+	noCollDet=bool:1
+	noLightmap=bool:0
+	lodDontCollapse=bool:0
+	detailObject=string:
+	defaultMapping=rawFloat:2.34375 2.34375 
+[]
+[% zCMaterial 17408 88]
+	name=string:OW_FOREST_TREE_V4_3
+	matGroup=enum:0
+	color=color:49 41 26 255
+	smoothAngle=float:60
+	texture=string:MOWOTREETOP01.TGA
+	texScale=string:256 256
+	texAniFPS=float:0
+	texAniMapMode=enum:0
+	texAniMapDir=string:9.9999997e-005 0
+	noCollDet=bool:1
+	noLightmap=bool:0
+	lodDontCollapse=bool:0
+	detailObject=string:
+	defaultMapping=rawFloat:2.34375 2.34375 
+[]
+[% zCMaterial 17408 89]
+	name=string:OW_FOREST_TREE_V3_1
+	matGroup=enum:0
+	color=color:49 41 26 255
+	smoothAngle=float:60
+	texture=string:MOWOTREETOP01.TGA
+	texScale=string:256 256
+	texAniFPS=float:0
+	texAniMapMode=enum:0
+	texAniMapDir=string:9.9999997e-005 0
+	noCollDet=bool:1
+	noLightmap=bool:0
+	lodDontCollapse=bool:0
+	detailObject=string:
+	defaultMapping=rawFloat:2.34375 2.34375 
+[]
+[% zCMaterial 17408 90]
+	name=string:SWAMP_TREE_DEAD_04_01
+	matGroup=enum:3
+	color=color:53 48 32 255
+	smoothAngle=float:60
+	texture=string:MOWOBARK04.TGA
+	texScale=string:256 256
+	texAniFPS=float:0
+	texAniMapMode=enum:0
+	texAniMapDir=string:9.9999997e-005 0
+	noCollDet=bool:0
+	noLightmap=bool:0
+	lodDontCollapse=bool:0
+	detailObject=string:
+	defaultMapping=rawFloat:2.34375 2.34375 
+[]
+[% zCMaterial 17408 91]
+	name=string:SWAMP_TREE_DEAD_04_02
+	matGroup=enum:3
+	color=color:53 48 33 255
+	smoothAngle=float:60
+	texture=string:MOWOBARK03.TGA
+	texScale=string:256 256
+	texAniFPS=float:0
+	texAniMapMode=enum:0
+	texAniMapDir=string:9.9999997e-005 0
+	noCollDet=bool:0
+	noLightmap=bool:0
+	lodDontCollapse=bool:0
+	detailObject=string:
+	defaultMapping=rawFloat:2.34375 2.34375 
+[]
+[% zCMaterial 17408 92]
+	name=string:SWAMP_TREE_DEAD_02
+	matGroup=enum:0
+	color=color:21 21 16 255
+	smoothAngle=float:60
+	texture=string:MOWODIRT01.TGA
+	texScale=string:256 256
+	texAniFPS=float:0
+	texAniMapMode=enum:0
+	texAniMapDir=string:9.9999997e-005 0
+	noCollDet=bool:1
+	noLightmap=bool:0
+	lodDontCollapse=bool:0
+	detailObject=string:
+	defaultMapping=rawFloat:2.34375 2.34375 
+[]
+[% zCMaterial 17408 93]
+	name=string:SWAMP_TREE_DEAD_01
+	matGroup=enum:3
+	color=color:53 48 33 255
+	smoothAngle=float:60
+	texture=string:MOWOBARK03.TGA
+	texScale=string:256 256
+	texAniFPS=float:0
+	texAniMapMode=enum:0
+	texAniMapDir=string:9.9999997e-005 0
+	noCollDet=bool:0
+	noLightmap=bool:0
+	lodDontCollapse=bool:0
+	detailObject=string:
+	defaultMapping=rawFloat:2.34375 2.34375 
+[]
+[% zCMaterial 17408 94]
+	name=string:SWAMP_TREE_DEAD_078
+	matGroup=enum:3
+	color=color:53 48 33 255
+	smoothAngle=float:60
+	texture=string:MOWOBARK03.TGA
+	texScale=string:256 256
+	texAniFPS=float:0
+	texAniMapMode=enum:0
+	texAniMapDir=string:9.9999997e-005 0
+	noCollDet=bool:0
+	noLightmap=bool:0
+	lodDontCollapse=bool:0
+	detailObject=string:
+	defaultMapping=rawFloat:2.34375 2.34375 
+[]
+[% zCMaterial 17408 95]
+	name=string:SWAMP_TREE_DEAD_079
+	matGroup=enum:0
+	color=color:63 61 38 255
+	smoothAngle=float:60
+	texture=string:MOWOBUSH03.TGA
 	texScale=string:256 256
 	texAniFPS=float:0
 	texAniMapMode=enum:0
