@@ -183,7 +183,7 @@ name = "Lurker"
 type = "C_NPC"
 
 [[data]]
-name = "ReefGrottoLurker"
+name = "YoungLurker"
 type = "C_NPC"
 
 [[data]]

@@ -72,21 +72,23 @@ INSTANCE Lurker	(Mst_Default_Lurker)
 
 
 /*************************************************************************
-**	TheReef: weakened grotto lurker									**
+**	TheReef: young lurker for Chapter 1							**
 *************************************************************************/
 
-INSTANCE ReefGrottoLurker (Mst_Default_Lurker)
+INSTANCE YoungLurker (Mst_Default_Lurker)
 {
+	name							=	"Øíûæîê";
 	level							=	8;
 
-	attribute	[ATR_STRENGTH]		=	30;
-	attribute	[ATR_HITPOINTS_MAX]	=	80;
-	attribute	[ATR_HITPOINTS]		=	80;
+	attribute	[ATR_STRENGTH]		=	20;
+	attribute	[ATR_HITPOINTS_MAX]	=	60;
+	attribute	[ATR_HITPOINTS]		=	60;
 
-	protection	[PROT_BLUNT]		=	30;
-	protection	[PROT_EDGE]			=	30;
-	protection	[PROT_FIRE]			=	30;
+	protection	[PROT_BLUNT]		=	20;
+	protection	[PROT_EDGE]			=	20;
+	protection	[PROT_FIRE]			=	20;
 
 	Set_Lurker_Visuals();
+	Mdl_SetModelScale(self, 0.8, 0.8, 0.8);
 	Npc_SetToFistMode(self);
 };

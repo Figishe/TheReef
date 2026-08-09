@@ -102,7 +102,7 @@ func void SPAWN_CHAPTER1()
 	Wld_InsertNpc(GreenGobboClub, "BARN_03");
 	Wld_InsertNpc(GreenGobboClub, "BARN_01");
 
-	Wld_InsertNpc(Lurker, "CAPE_BAY_002");
+	Wld_InsertNpc(YoungLurker, "CAPE_BAY_002");
 
 	Wld_InsertNpc(GreenGobboSword, "CAPE_PATH_27");
 	Wld_InsertNpc(GreenGobboClub, "CAPE_PATH_27");
@@ -118,7 +118,7 @@ func void SPAWN_CHAPTER1()
 	Wld_InsertNpc(Bloodfly, "CAPE_PATH_42");
 	Wld_InsertNpc(Bloodfly, "CAPE_PATH_42");
 
-	Wld_InsertNpc(ReefGrottoLurker, "CAPE_GROTTO_05");
+	Wld_InsertNpc(YoungLurker, "CAPE_GROTTO_05");
 
 	Wld_InsertNpc(Wolf, "FOREST_22");
 	Wld_InsertNpc(Wolf, "FOREST_26");
@@ -156,7 +156,7 @@ func void SPAWN_CHAPTER1()
 	Wld_InsertNpc(Waran, "FOREST_078");
 	Wld_InsertNpc(Waran, "FOREST_078");
 
-	Wld_InsertNpc(Lurker, "FOREST_082");
+	Wld_InsertNpc(YoungLurker, "FOREST_082");
 
 	Wld_InsertNpc(Bloodfly, "FOREST_18");
 	Wld_InsertNpc(Bloodfly, "FOREST_18");
@@ -166,8 +166,8 @@ func void SPAWN_CHAPTER1()
 	Wld_InsertNpc(Bloodfly, "FOREST_08");
 	Wld_InsertNpc(Bloodfly, "FOREST_08");
 
-	Wld_InsertNpc(Lurker, "FOREST_POND_01");
-	Wld_InsertNpc(Lurker, "FOREST_POND_01");
+	Wld_InsertNpc(YoungLurker, "FOREST_POND_01");
+	Wld_InsertNpc(YoungLurker, "FOREST_POND_01");
 	Wld_InsertNpc(Bloodfly, "FOREST_POND_02");
 	Wld_InsertNpc(Bloodfly, "FOREST_POND_02");
 	Wld_InsertNpc(Bloodfly, "FOREST_POND_02");
@@ -188,7 +188,7 @@ func void SPAWN_CHAPTER1()
 	Wld_InsertNpc(Waran, "FOREST_CANYON_027");
 
 	
-	Wld_InsertNpc(Lurker, "FOREST_POND_07");
+	Wld_InsertNpc(YoungLurker, "FOREST_POND_07");
 
 	Wld_InsertNpc(Waran, "ROAD_PATH_BACK_GROVE_17");
 	Wld_InsertNpc(Waran, "ROAD_PATH_BACK_GROVE_17");
