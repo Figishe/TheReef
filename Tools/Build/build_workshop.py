@@ -231,6 +231,7 @@ def render_vm(
         r"_work\Data\Worlds\TheReef\REEFINTRO.ZEN",
         r"_work\Data\Worlds\TheReef\REEFCOAST.ZEN",
         r"_work\Data\Meshes\_compiled\RF_*.MRM",
+        r"_work\Data\Meshes\_compiled\OW_*TREE*.MRM",
         r"_work\Data\Meshes\_compiled\DOOR_WOODEN_STATIC.MRM",
         r"_work\Data\Meshes\_compiled\RF_*.MSH",
         r"_work\Data\Textures\_compiled\RF*-C.TEX",
