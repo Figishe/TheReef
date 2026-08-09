@@ -459,8 +459,6 @@ func void SPAWN_CHAPTER2()
 
 	Wld_InsertNpc(Scavenger, "FOREST_ABOVE_HERMIT_019");
 	Wld_InsertNpc(Scavenger, "FOREST_ABOVE_HERMIT_019");
-	Wld_InsertNpc(Scavenger, "FOREST_ABOVE_HERMIT_008");
-	Wld_InsertNpc(Scavenger, "FOREST_ABOVE_HERMIT_008");
 	Wld_InsertNpc(Scavenger, "FOREST_ABOVE_HERMIT_020");
 	Wld_InsertNpc(Scavenger, "FOREST_ABOVE_HERMIT_020");
 
