@@ -36,6 +36,9 @@ Use `Tools/TTS/.venv/Scripts/python.exe` for TTS project scripts and notebooks. 
 ## Trialogues and AI sequencing
 
 - For complex three-person scenes, read `lego-trialoge.md` completely and use the LeGo trialogue API.
+- Plan participant orientation in semantic focus beats, not per line. Prefer head-only `AI_LookAtNpc` for visible targets and reserve blocking `AI_TurnToNpc` for staging, targets outside the viewing cone, and deliberate sustained confrontation. Do not use Gothic 1 `AI_Quicklook`; its required animation is missing and the shipped scripts treat it as non-functional.
+- Keep a look target across adjacent lines with the same addressee. Retarget or queue `AI_StopLookAt` only when the focus beat ends; do not make participants oscillate on every speaker change.
+- Queue named-participant orientation before the corresponding `TRIA_Next`, because the LeGo implementation defers participant swapping through the hero AI queue.
 - Treat `TRIA_Finish()` participant restoration as asynchronous. Queue post-trialogue combat or movement through the appropriate AI queue.
 - One or two `AI_Output` calls outside `C_INFO` are acceptable only for short world feedback such as trigger reactions; do not use that as the normal dialogue path.
 - Mission scripting may require named waypoints or trigger zones. Use `UPPER_SNAKE_CASE` and tell the user when corresponding ZEN changes remain necessary.
