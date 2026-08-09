@@ -213,6 +213,7 @@ func void DIA_Rigger_Hello_Info()
         AI_Wait(hero, 5);
 
         AI_StopProcessInfos(self);
+        hero.aivar[AIV_IMPORTANT] = FALSE;
         AI_Teleport(hero,"TO_REEFCOAST");
     };
 };
