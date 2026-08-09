@@ -414,9 +414,6 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(Bloodfly, "LAKE_HERMIT_CAVE_007");
 	Wld_InsertNpc(Bloodfly, "LAKE_HERMIT_CAVE_007");
 
-	Wld_InsertNpc(Bloodfly, "LAKE_HERMIT_CAVE_031");
-	Wld_InsertNpc(Bloodfly, "LAKE_HERMIT_CAVE_031");
-
 	Wld_InsertNpc(Snapper, "LAKE_HERMIT_CLIFF_003");
 	Wld_InsertNpc(Snapper, "LAKE_HERMIT_CLIFF_003");
 	Wld_InsertNpc(Snapper, "LAKE_HERMIT_CLIFF_003");
