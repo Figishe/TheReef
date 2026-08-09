@@ -68,7 +68,7 @@ instance DIA_Baron_ArrivalCargo (C_INFO)
 
 func int DIA_Baron_ArrivalCargo_Condition()
 {
-	return Npc_KnowsInfo(hero, DIA_Baron_ArrivalBoat);
+	return (Npc_KnowsInfo(hero, DIA_Baron_ArrivalBoat) && (MIS_Detour_status == MIS_INACTIVE));
 };
 
 func void DIA_Baron_ArrivalCargo_Info()
