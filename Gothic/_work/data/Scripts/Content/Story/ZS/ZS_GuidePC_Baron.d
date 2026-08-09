@@ -37,7 +37,7 @@ func void B_GuidePC_Baron_SayHurryUp()
 	}
 	else if (hurryPhraseVariant == 3)
 	{
-		AI_Output (self, NULL, "DIA_BARON_BARON_HURRY_UP_03_10"); //¬перЄд!
+		AI_Output (self, NULL, "DIA_BARON_BARON_HURRY_UP_03_10"); //¬пер?д!
 	}
 	else if (hurryPhraseVariant == 4)
 	{

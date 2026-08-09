@@ -69,7 +69,7 @@ instance DIA_Rigger_CommentSecrecyOrder (C_INFO)
 	information	= DIA_Rigger_CommentSecrecyOrder_Info;
 	permanent	= false;
 	important	= false;
-	description = "Я нашёл приказ о грузе."; 
+	description = "Я нашел приказ о грузе."; 
 };
 
 func int DIA_Rigger_CommentSecrecyOrder_Condition()
@@ -96,7 +96,7 @@ instance DIA_Rigger_CommentWeatherReport (C_INFO)
 	information	= DIA_Rigger_CommentWeatherReport_Info;
 	permanent	= false;
 	important	= false;
-	description = "Я нашёл записи штурмана."; 
+	description = "Я нашел записи штурмана."; 
 };
 
 func int DIA_Rigger_CommentWeatherReport_Condition()
@@ -125,7 +125,7 @@ instance DIA_Rigger_CommentSailorLetter (C_INFO)
 	information	= DIA_Rigger_CommentSailorLetter_Info;
 	permanent	= false;
 	important	= false;
-	description = "Я нашёл письмо матроса."; 
+	description = "Я нашел письмо матроса."; 
 };
 
 func int DIA_Rigger_CommentSailorLetter_Condition()

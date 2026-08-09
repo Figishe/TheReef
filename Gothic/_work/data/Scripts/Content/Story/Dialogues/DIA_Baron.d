@@ -45,7 +45,7 @@ instance DIA_Baron_CommentSecrecyOrder (C_INFO)
 	information	= DIA_Baron_CommentSecrecyOrder_Info;
 	permanent	= false;
 	important	= false;
-	description = "Я нашёл приказ о грузе."; 
+	description = "Я нашел приказ о грузе."; 
 };
 
 func int DIA_Baron_CommentSecrecyOrder_Condition()
@@ -73,7 +73,7 @@ instance DIA_Baron_CommentWeatherReport (C_INFO)
 	information	= DIA_Baron_CommentWeatherReport_Info;
 	permanent	= false;
 	important	= false;
-	description = "Я нашёл записи штурмана."; 
+	description = "Я нашел записи штурмана."; 
 };
 
 func int DIA_Baron_CommentWeatherReport_Condition()

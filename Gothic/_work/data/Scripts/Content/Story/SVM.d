@@ -561,7 +561,7 @@ instance SVM_5 (C_SVM)				//Lebenskьnstler, offen, Frцhlich. humorvoller Verarsc
 	RiggerInspectRock07			=	"SVM_5_RiggerInspectRock07";//А здесь?
 	RiggerInspectRock08			=	"SVM_5_RiggerInspectRock08";//Может, тут?
 	RiggerInspectRock09			=	"SVM_5_RiggerInspectRock09";//Надо прикинуть.
-	RiggerCombatLowHp01			=	"SVM_5_RiggerCombatLowHp01";//Чёрт!
+	RiggerCombatLowHp01			=	"SVM_5_RiggerCombatLowHp01";//Черт!
 	RiggerCombatLowHp02			=	"SVM_5_RiggerCombatLowHp02";//Помоги!
 	RiggerCombatLowHp03			=	"SVM_5_RiggerCombatLowHp03";//Прикрой!
 	RiggerCombatLowHp04			=	"SVM_5_RiggerCombatLowHp04";//Паскуда!

@@ -111,7 +111,7 @@ func void DIA_Rigger_ArrivalRigger_Info()
 		AI_WaitTillEnd(Baron, Rigger);
 		AI_Wait(Rigger, 1);
 		AI_TurnToNpc(Baron, Rigger);
-		AI_Output(Baron, hero, "DIA_RIGGER_ARRIVAL_RIGGER_05_10"); //Идёмте! От этих водорослей уже тошнит.
+		AI_Output(Baron, hero, "DIA_RIGGER_ARRIVAL_RIGGER_05_10"); //Идемте! От этих водорослей уже тошнит.
 		AI_WaitTillEnd(Rigger, Baron);
 	AI_StopProcessInfos(self);
 	AI_ContinueRoutine(Baron);
