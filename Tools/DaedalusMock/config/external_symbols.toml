@@ -17,10 +17,6 @@ type = "C_NPC"
 name = "Mst_Default_Harpie"
 type = "C_NPC"
 
-[[prototypes]]
-name = "Mst_Default_FireWaran"
-type = "C_NPC"
-
 [[types]]
 name = "zCVob"
 fields = [
@@ -168,10 +164,6 @@ type = "C_NPC"
 
 [[data]]
 name = "Bloodfly"
-type = "C_NPC"
-
-[[data]]
-name = "Firewaran"
 type = "C_NPC"
 
 [[data]]
@@ -547,11 +539,11 @@ name = "Set_Molerat_Visuals"
 returns = "void"
 
 [[functions]]
-name = "Set_FireWaran_Visuals"
+name = "Set_Shadowbeast_Visuals"
 returns = "void"
 
 [[functions]]
-name = "Set_Shadowbeast_Visuals"
+name = "ZS_MM_AllScheduler"
 returns = "void"
 
 [[functions]]

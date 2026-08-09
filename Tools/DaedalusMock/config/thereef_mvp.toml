@@ -5,6 +5,7 @@ entries = [
     "_intern/Constants.d",
     "_intern/Classes.d",
     "AI/AI_Intern/AI_Constants.d",
+    "AI/AI_Intern/AI_MM_Constants.d",
     "TheReef/ReefText.d",
     "TheReef/offsets_G1.d",
     "TheReef/Undying.d",
@@ -19,6 +20,8 @@ entries = [
     "Items/ReefItems.d",
     "Items/ReefMeleeWeapons.d",
     "Items/ReefRangedWeapons.d",
+
+    "AI/Monster/MST_FireWaran.d",
 
     "Story/ZS/ZS_RiggerInspectRock.d",
 

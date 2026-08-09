@@ -33,8 +33,15 @@ func void StoryDebug_PrepareChapterOneHero()
 
 func void StoryDebug_PrepareChapterTwoHero()
 {
-    hero.attribute[ATR_STRENGTH] = 21;
+    // Median at the chapter 2 detour entry in the Balancer progression report.
+    hero.attribute[ATR_STRENGTH] = 23;
     hero.attribute[ATR_DEXTERITY] = 20;
+    hero.attribute[ATR_MANA_MAX] = 20;
+    hero.attribute[ATR_MANA] = 20;
+    hero.attribute[ATR_HITPOINTS_MAX] = 60;
+    hero.attribute[ATR_HITPOINTS] = 60;
+    hero.protection[PROT_EDGE] = 10;
+    hero.protection[PROT_BLUNT] = 10;
 
     StoryDebug_EnsureHasItem(hero, RF_ARMOR_BARN);
     StoryDebug_EnsureHasItem(hero, RF_ARMOR_GROTTO);

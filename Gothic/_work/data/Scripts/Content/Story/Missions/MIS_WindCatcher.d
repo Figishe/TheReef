@@ -2,12 +2,6 @@
 // 						Windcatcher
 // ************************************************************
 
-instance Firewaran_WindCatcher (Mst_Default_FireWaran)
-{
-	Set_FireWaran_Visuals();
-	Npc_SetToFistMode(self);
-};
-
 instance DIA_Hermit_WindcatcherWhatWings (C_INFO)
 {
 	npc			= NPC_Hermit;

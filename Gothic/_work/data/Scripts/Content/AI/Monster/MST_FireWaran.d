@@ -71,3 +71,9 @@ INSTANCE FireWaran	(Mst_Default_FireWaran)
 	Set_FireWaran_Visuals();
 	Npc_SetToFistMode(self);
 };
+
+INSTANCE Firewaran_WindCatcher (Mst_Default_FireWaran)
+{
+	Set_FireWaran_Visuals();
+	Npc_SetToFistMode(self);
+};
