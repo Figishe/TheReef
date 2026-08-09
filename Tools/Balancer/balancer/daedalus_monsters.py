@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import warnings
 
+from daedalus_mock.ast import InstanceDecl, Module
 from daedalus_mock.builtins import UnimplementedBuiltinWarning
 from daedalus_mock.interpreter import Interpreter
 from daedalus_mock.linker import Linker, load_external_symbols
@@ -20,7 +21,12 @@ INSERT_NPC_RE = re.compile(
     re.IGNORECASE,
 )
 INSTANCE_RE = re.compile(
-    r"\bINSTANCE\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(",
+    r"\bINSTANCE\s+([A-Za-z_][A-Za-z0-9_]*)\s*"
+    r"\(\s*([A-Za-z_][A-Za-z0-9_]*)\s*\)",
+    re.IGNORECASE,
+)
+PROTOTYPE_RE = re.compile(
+    r"\bPROTOTYPE\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(",
     re.IGNORECASE,
 )
 FORCED_INSTANCES = ("HARPIE", "BLACKGOBBOMACE", "BLACKGOBBOWARRIOR")
@@ -51,22 +57,68 @@ def _startup_spawns(startup_path: Path) -> Counter[str]:
     return Counter(match.upper() for match in INSERT_NPC_RE.findall(text))
 
 
-def _selected_mst_sources(
+def _instance_parents(path: Path) -> dict[str, str]:
+    text = path.read_bytes().decode("cp1251")
+    return {
+        instance.upper(): parent.upper()
+        for instance, parent in INSTANCE_RE.findall(text)
+    }
+
+
+def _selected_monster_sources(
     content_root: Path, startup_instances: set[str]
-) -> tuple[tuple[str, ...], dict[str, str]]:
+) -> tuple[tuple[str, ...], dict[str, str], set[str]]:
     wanted = startup_instances | set(FORCED_INSTANCES)
     sources: list[str] = []
     instance_source: dict[str, str] = {}
+    local_sources: set[str] = set()
+    mst_instances: dict[Path, dict[str, str]] = {}
+    prototype_source: dict[str, Path] = {}
     mst_root = content_root / "AI" / "Monster"
     for path in sorted(mst_root.glob("MST_*.d"), key=lambda item: item.name.casefold()):
         text = path.read_bytes().decode("cp1251")
-        declared = {name.upper() for name in INSTANCE_RE.findall(text)}
-        if not declared.intersection(wanted):
+        declared = _instance_parents(path)
+        mst_instances[path] = declared
+        for prototype in PROTOTYPE_RE.findall(text):
+            prototype_source[prototype.upper()] = path
+
+    selected_mst_paths = {
+        path
+        for path, declared in mst_instances.items()
+        if set(declared).intersection(wanted)
+    }
+    for path in selected_mst_paths:
+        relative = path.relative_to(content_root).as_posix()
+        for instance in mst_instances[path]:
+            instance_source[instance] = relative
+
+    missing = {
+        instance
+        for instance in wanted.difference(instance_source)
+        if not instance.startswith("NPC_")
+        and not instance.startswith("HARPIE_")
+    }
+    mission_root = content_root / "Story" / "Missions"
+    for path in sorted(mission_root.glob("*.d"), key=lambda item: item.name.casefold()):
+        declared = _instance_parents(path)
+        selected = set(declared).intersection(missing)
+        if not selected:
             continue
         relative = path.relative_to(content_root).as_posix()
-        sources.append(relative)
-        for instance in declared:
+        local_sources.add(relative)
+        for instance in selected:
             instance_source[instance] = relative
+            parent_path = prototype_source.get(declared[instance])
+            if parent_path is None:
+                raise ValueError(
+                    f"Mission monster {instance} inherits unknown prototype "
+                    f"{declared[instance]}"
+                )
+            selected_mst_paths.add(parent_path)
+
+    for path in sorted(selected_mst_paths, key=lambda item: item.name.casefold()):
+        sources.append(path.relative_to(content_root).as_posix())
+    sources.extend(sorted(local_sources, key=str.casefold))
 
     missing = sorted(
         instance
@@ -77,10 +129,32 @@ def _selected_mst_sources(
     )
     if missing:
         raise ValueError(
-            "Startup monster instances have no Mst_* declaration: "
+            "Startup monster instances have no Mst_* or mission declaration: "
             + ", ".join(missing)
         )
-    return tuple(sources), instance_source
+    return tuple(sources), instance_source, local_sources
+
+
+def _monster_modules(
+    documents: tuple,
+    content_root: Path,
+    local_sources: set[str],
+    wanted: set[str],
+) -> list[Module]:
+    modules: list[Module] = []
+    for document in documents:
+        module = parse_document(document)
+        relative = document.path.resolve().relative_to(content_root).as_posix()
+        if relative in local_sources:
+            declarations = tuple(
+                declaration
+                for declaration in module.declarations
+                if isinstance(declaration, InstanceDecl)
+                and any(name.upper() in wanted for name in declaration.names)
+            )
+            module = Module(path=module.path, declarations=declarations)
+        modules.append(module)
+    return modules
 
 
 def load_monster_definitions(
@@ -91,11 +165,14 @@ def load_monster_definitions(
     root = Path(content_root).resolve(strict=True)
     startup = Path(startup_path).resolve(strict=True)
     spawn_counts = _startup_spawns(startup)
-    mst_sources, instance_source = _selected_mst_sources(root, set(spawn_counts))
+    wanted = set(spawn_counts) | set(FORCED_INSTANCES)
+    monster_sources, instance_source, local_sources = _selected_monster_sources(
+        root, set(spawn_counts)
+    )
 
     loader = SourceLoader(root, encoding="cp1251")
-    documents = loader.load_entries((*BASE_SOURCES, *mst_sources))
-    modules = [parse_document(document) for document in documents]
+    documents = loader.load_entries((*BASE_SOURCES, *monster_sources))
+    modules = _monster_modules(documents, root, local_sources, wanted)
     externals = load_external_symbols(external_symbols_path)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", UnimplementedBuiltinWarning)
