@@ -94,7 +94,7 @@ instance DIA_Rigger_AscentFoliantFound (C_INFO)
 
 func int DIA_Rigger_AscentFoliantFound_Condition()
 {
-	return Npc_GetDistToWP(self, "REEF_LEVEL1_RIGGER") <= Dist_WaypointMid;
+	return Npc_GetDistToWP(self, "REEF_LEVEL1_RIGGER_FOLIANT") <= Dist_WaypointMid;
 };
 
 func void DIA_Rigger_AscentFoliantFound_Info()
@@ -178,6 +178,7 @@ func void DIA_Rigger_AscentFoliantResearchAgree_Info()
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_RESEARCH_AGREE_01_05"); //Спасибо тебе. Не хочу я об этом думать сам.
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_RESEARCH_AGREE_02_05"); //Как чего узнаешь - возвращайся.
 	AI_StopProcessInfos(self);
+	Npc_ExchangeRoutine(self, "reef_level1");
 	MIS_Hunt_BaronCooksMeat();
 };
 
