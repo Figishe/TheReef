@@ -35,6 +35,27 @@ func int DIA_Baron_TryAbortIfHeadache()
 	return false;
 };
 
+func void DIA_Baron_ReceiveHeadacheHerbs()
+{
+	var int remainingHerbs;
+
+	B_GiveInvItems(other, self, ItPl_HeadacheHerb, 1);
+
+	remainingHerbs = Npc_HasItems(other, ItPl_HeadacheHerb);
+	if (remainingHerbs > 0)
+	{
+		Npc_RemoveInvItems(other, ItPl_HeadacheHerb, remainingHerbs);
+		CreateInvItems(other, ItFo_Plants_Herb_03, remainingHerbs);
+	};
+
+	Npc_RemoveInvItems(self, ItPl_HeadacheHerb, 1);
+	CreateInvItems(self, ItFo_Plants_Herb_03, 1);
+	AI_StandUp(self);
+	AI_UseItem(self, ItFo_Plants_Herb_03);
+	Mdl_ApplyOverlayMds(self, "Humans_Militia.mds");
+	MIS_Headache_status = MIS_COMPLETED;
+};
+
 // ----------------------------- Written note comments -------------------------------
 
 instance DIA_Baron_CommentSecrecyOrder (C_INFO)

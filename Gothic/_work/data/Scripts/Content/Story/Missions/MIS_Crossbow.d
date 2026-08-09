@@ -92,6 +92,15 @@ func void DIA_Rigger_AscentToMiddle_Info()
     AI_StopProcessInfos(self);
 };
 
+func void DIA_Baron_CrossbowHeadache_Info()
+{
+	AI_Output(self, other, "DIA_BARON_CROSSBOW_HEADACHE_00_10"); //И без того голова раскалывается, а тут еще эти твари!
+	AI_Output(self, other, "DIA_BARON_CROSSBOW_HEADACHE_01_10"); //Ты нашел мне что-нибудь от головы?
+	AI_Output(hero, self, "DIA_BARON_HERBS_DELIVERED_00_15"); //Я принес тебе целебных трав.
+	AI_Output(self, other, "DIA_BARON_HERBS_DELIVERED_01_10"); //Ну наконец! Давай сюда.
+	DIA_Baron_ReceiveHeadacheHerbs();
+};
+
 
 instance DIA_Baron_CrossbowStolen (C_INFO)
 {
@@ -127,6 +136,7 @@ func void DIA_Baron_CrossbowStolen_Info()
 	AI_Output(self, other, "DIA_BARON_CROSSBOW_STOLEN_03_10"); //Сверху на скалах - развалины старого форта. Думаю, они гнездятся там.
 	AI_Output(self, other, "DIA_BARON_CROSSBOW_STOLEN_04_10"); //Наверняка и утащили туда!
 
+    DIA_Baron_CrossbowHeadache_Info();
     DIA_Rigger_AscentToMiddle_Info();
 };
 
@@ -179,6 +189,8 @@ func void DIA_Baron_CrossbowLucky_Info()
         AI_Output(self, other, "DIA_BARON_CROSSBOW_LUCKY_05_05"); //Вы охотьтесь на кого хотите, но гарпий я есть точно не буду!
     };
 
+    TRIA_Next(Baron);
+    DIA_Baron_CrossbowHeadache_Info();
     DIA_Rigger_AscentToMiddle_Info();
 };
 

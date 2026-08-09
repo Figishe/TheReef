@@ -127,25 +127,9 @@ func int DIA_Baron_HerbsDelivered_Condition()
 
 func void DIA_Baron_HerbsDelivered_Info()
 {
-	var int remainingHerbs;
-
 	AI_Output(hero, self, "DIA_BARON_HERBS_DELIVERED_00_15"); //Я принес тебе целебных трав.
 	AI_Output(self, other, "DIA_BARON_HERBS_DELIVERED_01_10"); //Ну наконец! Давай сюда.
-	B_GiveInvItems(other, self, ItPl_HeadacheHerb, 1);
-
-	remainingHerbs = Npc_HasItems(other, ItPl_HeadacheHerb);
-	if (remainingHerbs > 0)
-	{
-		Npc_RemoveInvItems(other, ItPl_HeadacheHerb, remainingHerbs);
-		CreateInvItems(other, ItFo_Plants_Herb_03, remainingHerbs);
-	};
-
-	Npc_RemoveInvItems(self, ItPl_HeadacheHerb, 1);
-	CreateInvItems(self, ItFo_Plants_Herb_03, 1);
-	AI_StandUp(self);
-	AI_UseItem(self, ItFo_Plants_Herb_03);
-	Mdl_ApplyOverlayMds	(self,"Humans_Militia.mds");
-	MIS_Headache_status = MIS_COMPLETED;
+	DIA_Baron_ReceiveHeadacheHerbs();
 	AI_StopProcessInfos(self);
 };
 
