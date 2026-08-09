@@ -7,6 +7,7 @@ var int BridgeRepaired;
 var int RopeBridgeObserved;
 var int RopeBridgeEarthquakeTriggered;
 var int PlanksDeliveryReminderAt;
+var int PlanksIdeasWhereAsked;
 
 const int PLANKS_DELIVERY_REMINDER_DELAY = 180000;
 
@@ -173,37 +174,6 @@ func void DIA_Rigger_ReachDestroyedBridge_Info()
 	Rigger.aivar[AIV_PARTYMEMBER] = TRUE;
 };
 
-instance DIA_Rigger_PlanksIdeasWhere (C_INFO)
-{
-	npc			= NPC_Rigger;
-	nr			= 1;
-	condition	= DIA_Rigger_PlanksIdeasWhere_Condition;
-	information	= DIA_Rigger_PlanksIdeasWhere_Info;
-	permanent	= 1;
-	important	= 0;
-	description = "Где будем искать доски?";
-};
-
-func int DIA_Rigger_PlanksIdeasWhere_Condition()
-{
-	if (PlanksFoundInBarn | PlanksFoundInGrotto | PlanksDelivered) { return FALSE; };
-	if !Npc_KnowsInfo(hero, DIA_Rigger_ReachDestroyedBridge) { return FALSE; };
-	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksOnCape) { return FALSE; };
-	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInCapeGrotto) { return FALSE; };
-	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksObserveBarn) { return FALSE; };
-	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInBarn) { return FALSE; };
-	return TRUE;
-};
-
-func void DIA_Rigger_PlanksIdeasWhere_Info()
-{
-	AI_Output(other, self, "DIA_RIGGER_PLANKS_IDEAS_WHERE_00_15"); //Где будем искать доски?
-	AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_01_05"); //Даже не знаю.
-	AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_02_05"); //На побережье шторм вынес бревна - но это не годится. Они вымокшие насквозь.
-	AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_03_05"); //Веревки такой вес не выдержат. Нам бы что-то сухое.
-	AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_04_05"); //Пойдем, пройдемся. По пути подумаем.
-};
-
 instance DIA_Rigger_DestroyedBridgeStatus (C_INFO)
 {
 	npc			= NPC_Rigger;
@@ -243,6 +213,14 @@ func void DIA_Rigger_DestroyedBridgeStatus_Info()
 	else if (Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInBarn))
 	{
 		AI_Output(self, hero, "DIA_RIGGER_DESTROYED_BRIDGE_STATUS_BARN_00_05"); //Осмотри сарай, я пока умоюсь.
+	}
+	else if (!PlanksIdeasWhereAsked)
+	{
+		PlanksIdeasWhereAsked = TRUE;
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_01_05"); //Даже не знаю.
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_02_05"); //На побережье шторм вынес бревна - но это не годится. Они вымокшие насквозь.
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_03_05"); //Веревки такой вес не выдержат. Нам бы что-то сухое.
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_04_05"); //Пойдем, пройдемся. По пути подумаем.
 	}
 	else
 	{
@@ -829,7 +807,6 @@ func void MIS_Debug_Clear_DestroyedBridge()
     MIS_DestroyedBridge_status = MIS_INACTIVE;
     MIS_Debug_SetKnowsInfo(DIA_Baron_ReachDestroyedBridge, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_ReachDestroyedBridge, FALSE);
-    MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksIdeasWhere, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksObserveBarn, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksOnCape, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_GoSeekPlanksInCapeGrotto, FALSE);
@@ -853,6 +830,7 @@ func void MIS_Debug_Clear_DestroyedBridge()
     DestroyedBridge_IdeasProposed = 0;
     Rigger_SearchPlanksTooFarComment = FALSE;
     PlanksDeliveryReminderAt = 0;
+    PlanksIdeasWhereAsked = FALSE;
 };
 
 func void MIS_Debug_Apply_DestroyedBridgeReached()
@@ -863,7 +841,7 @@ func void MIS_Debug_Apply_DestroyedBridgeReached()
     DestroyedBridge_IdeasProposed = 3;
     MIS_Debug_SetKnowsInfo(DIA_Baron_ReachDestroyedBridge, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_ReachDestroyedBridge, TRUE);
-    MIS_Debug_SetKnowsInfo(DIA_Rigger_PlanksIdeasWhere, TRUE);
+    PlanksIdeasWhereAsked = TRUE;
 };
 
 func void MIS_Debug_Apply_DestroyedBridgeCompleted()
