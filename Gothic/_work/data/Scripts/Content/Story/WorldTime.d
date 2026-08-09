@@ -178,6 +178,17 @@ func void RunWorldTimeUntilFrozen(var int hour, var int minute) {
     FF_ApplyOnce(WorldTime_UpdateAutoFreeze);
 };
 
+func void RestoreWorldTimeControl() {
+    if (WorldTime_IsAutoFreezePending())
+    {
+        UnfreezeWorldTime();
+        FF_ApplyOnce(WorldTime_UpdateAutoFreeze);
+        return;
+    };
+
+    FreezeWorldTime();
+};
+
 func void StartWorldTimeTransition(var int startHour, var int startMinute, var int stopHour, var int stopMinute) {
     if (!WorldTime_IsValidClock(startHour, startMinute))
     {

@@ -21,7 +21,7 @@ func void INIT_GLOBAL()
 	CC_Register(CC_GotoTime, "goto time", "Apply TheReef world time (frozen)");
 
     LogOnscreenEnabled = TRUE;  // Disable on release
-    FreezeWorldTime();
+    RestoreWorldTimeControl();
 };
 
 //-------- eigentliche Startup des Spiels --------
