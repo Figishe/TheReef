@@ -795,6 +795,7 @@ func void DIA_Baron_BridgeOvercome_Info()
     AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_03_05"); //Часть веревки и правда ушла на мост. Но у меня еще достаточно.
 
     TRIA_Next(Baron);
+    AI_TurnToNpc(Rigger, Baron);
     AI_TurnToNpc(other, Baron);
     AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_04_10"); //Лучше бы ее не расходовать каждые сто метров.
 
