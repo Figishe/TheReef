@@ -9,7 +9,7 @@ PROTOTYPE Mst_Default_Scavenger(C_Npc)
 	aivar[AIV_MM_REAL_ID]			= 	ID_SCAVENGER;
 	level							=	5;
 //---------------------------------------------------------
-	attribute	[ATR_STRENGTH]		=	26;
+	attribute	[ATR_STRENGTH]		=	40;
 	attribute	[ATR_DEXTERITY]		=	8;
 	
 	attribute	[ATR_HITPOINTS_MAX]	=	90;
@@ -74,7 +74,6 @@ INSTANCE Scavenger	(Mst_Default_Scavenger)
 	Set_Scavenger_Visuals();
 	Npc_SetToFistMode(self);
 
-	CreateInvItems (self, ItFoMuttonRaw, 2);
 };
 
 
@@ -105,6 +104,5 @@ INSTANCE YScavenger	(Mst_Default_Scavenger)
 
 	Npc_SetToFistMode(self);
 
-	CreateInvItems (self, ItFoMuttonRaw, 1);
 };
 

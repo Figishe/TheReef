@@ -19,6 +19,7 @@ const string RF_ARMOR_GROTTO_DESC = "Этот доспех я нашел в тайнике сквозного гро
 
 const string RF_ARMOR_BARN_NAME = "Рабочие штаны";
 const string RF_ARMOR_BARN_DESC = "Прочные штаны хотя бы защитят от укуса";
+const string RF_ARMOR_RIGGER_NAME = "Одежда Каната";
 
 
 const string ItFoMoleratMeatRaw_NAME = "Сырое мясо кротокрыса";
