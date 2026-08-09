@@ -109,17 +109,14 @@ func void DIA_Hermit_WindcatcherDeliverWings_Info()
 	{
 		AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_HERBS_TOLERATED_00_04"); //Там взял, тут принес. Равновесие, благодать.
 	}
-	else
-	{
-		AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_REWARD_ASK_00_04"); //И что ты хочешь взамен? Не просто так ведь помог?
-		AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_00_04"); //А я вот свиток написал. Телекинез. Держи, твоим будет.
-		B_GiveInvItems(self, other, ItArScrollTelekinesis, 1);
-		AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_01_04"); //Если что силой не возьмется - так хитростью достанется!
-		AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_02_04"); //Думал шершня так тянуть - а тот рыпается, вырывается.
-		AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_03_15"); //Благодарю. Может и пригодится мне.
-		AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_04_04"); //Только не надо вот с ним носиться как безумец!
-		AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_05_15"); //Да я и подумать не мог...
-	};
+
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_00_04"); //А я вот свиток написал. Телекинез. Держи, твоим будет.
+	B_GiveInvItems(self, other, ItArScrollTelekinesis, 1);
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_01_04"); //Если что силой не возьмется - так хитростью достанется!
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_02_04"); //Думал шершня так тянуть - а тот рыпается, вырывается.
+	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_03_15"); //Благодарю. Может и пригодится мне.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_04_04"); //Только не надо вот с ним носиться как безумец!
+	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_05_15"); //Да я и подумать не мог...
 
 	
 	MIS_WindCatcher_status = MIS_COMPLETED;
