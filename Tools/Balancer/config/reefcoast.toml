@@ -34,19 +34,19 @@ weapon_damage = 15
 name = "planks_wounding_spike"
 damage_type = "edge"
 strength = 12
-weapon_damage = 22
+weapon_damage = 18
 
 [[combat_presets]]
 name = "planks_simple_sword"
 damage_type = "edge"
 strength = 16
-weapon_damage = 32
+weapon_damage = 25
 
 [[combat_presets]]
 name = "planks_long_sword"
 damage_type = "edge"
 strength = 20
-weapon_damage = 37
+weapon_damage = 33
 
 [[combat_presets]]
 name = "first_bow"
