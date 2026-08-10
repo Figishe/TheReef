@@ -331,6 +331,10 @@ name = "AI_GotoWP"
 returns = "void"
 
 [[functions]]
+name = "AI_LookAtNpc"
+returns = "void"
+
+[[functions]]
 name = "AI_Output"
 returns = "void"
 
@@ -360,6 +364,10 @@ returns = "void"
 
 [[functions]]
 name = "AI_StartState"
+returns = "void"
+
+[[functions]]
+name = "AI_StopLookAt"
 returns = "void"
 
 [[functions]]
@@ -596,6 +604,10 @@ returns = "void"
 
 [[functions]]
 name = "TA_WashSelf"
+returns = "void"
+
+[[functions]]
+name = "TRIA_Barrier"
 returns = "void"
 
 [[functions]]
