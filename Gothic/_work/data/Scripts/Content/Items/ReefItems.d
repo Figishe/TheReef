@@ -794,7 +794,7 @@ instance ItFoProtS(C_Item)
 
 func void UseProtS()
 {
-	var string msg; msg = ConcatStrings(ConcatStrings(NAME_Prot_Edge, " + "), IntToString(Protection_UP_S));
+	var string msg; msg = ConcatStrings(ConcatStrings(NAME_Prot_Edge, " +"), IntToString(Protection_UP_S));
 	
 	PrintScreen	(msg, -1,-1,"FONT_OLD_20_WHITE.TGA",_TIME_MESSAGE_RAISEATTRIBUTE);
 
