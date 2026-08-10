@@ -280,7 +280,9 @@ func int DIA_Rigger_WreckFirstImpression_Condition()
 
 func void DIA_Rigger_WreckFirstImpression_Info()
 {
+	Wld_SendTrigger("CAM_DETOUR_SHIP_OBSERVE");
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_00_05"); //Черт! Это он? 
+	AI_Wait(Rigger, 4);
 	AI_Output(hero, Rigger, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_01_15"); //Такое ни с чем не спутаешь.
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_02_05"); //Да тут пол сотни метров! Это невозможно!
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_03_05"); //Шторм конечно был, но чтобы так! Это что за волна такая?
