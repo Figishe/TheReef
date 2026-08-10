@@ -79,6 +79,7 @@ INSTANCE YoungLurker (Mst_Default_Lurker)
 {
 	name							=	"Ўныжок";
 	level							=	8;
+	fight_tactic					=	FAI_SCAVENGER;
 
 	attribute	[ATR_STRENGTH]		=	20;
 	attribute	[ATR_HITPOINTS_MAX]	=	60;
