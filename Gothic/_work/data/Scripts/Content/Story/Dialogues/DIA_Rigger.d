@@ -80,7 +80,7 @@ func int DIA_Rigger_CommentSecrecyOrder_Condition()
 func void DIA_Rigger_CommentSecrecyOrder_Info()
 {
 	AI_Output(hero, self, "DIA_RIGGER_COMMENT_SECRECY_ORDER_00_15"); //Я нашел приказ о грузе.
-	AI_ReadFakeNote(self, 1);
+	AI_ReadFakeScroll(self, 1);
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_SECRECY_ORDER_01_05"); //Значит, перевозка была секретной.
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_SECRECY_ORDER_02_05"); //Приятно узнать, что это было тайной для всех. А не только для нас двоих.
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_SECRECY_ORDER_03_05"); //Значит, Барон не просто так держит нас за дураков. У него есть "основания".
@@ -107,7 +107,7 @@ func int DIA_Rigger_CommentWeatherReport_Condition()
 func void DIA_Rigger_CommentWeatherReport_Info()
 {
 	AI_Output(hero, self, "DIA_RIGGER_COMMENT_WEATHER_REPORT_00_15"); //Я нашел записи штурмана.
-	AI_ReadFakeNote(self, 1);
+	AI_ReadFakeScroll(self, 1);
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_01_05"); //Когда вода отступает от берега - жди большую волну.
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_02_05"); //Я видал такие волны под десять метров.
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_03_05"); //Под десять. Они огромные!
@@ -138,6 +138,6 @@ func void DIA_Rigger_CommentSailorLetter_Info()
 	AI_Output(hero, self, "DIA_RIGGER_COMMENT_SAILOR_LETTER_00_15"); //Я нашел письмо матроса.
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_SAILOR_LETTER_01_05"); //Думаешь, можно прочесть?
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_SAILOR_LETTER_02_05"); //А, впрочем, уже не важно. Давай.
-	AI_ReadFakeNote(self, 1);
+	AI_ReadFakeScroll(self, 1);
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_SAILOR_LETTER_03_05"); //Жаль мужика. Что тут еще скажешь.
 };

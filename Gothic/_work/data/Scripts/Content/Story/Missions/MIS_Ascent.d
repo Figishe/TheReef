@@ -323,7 +323,7 @@ func void DIA_Hermit_FoliantHermitComment_Info()
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_03_04"); //Много историй, да все вьются вокруг да около.
 	HermitMutterTheme = MUTTER_FOLIANT;
 
-	AI_ReadFakeNote(self, 1);
+	AI_ReadFakeBook(self, 1);
 
 	AI_Output(hero, self, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_04_15"); //Ну что там?
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_05_04"); //Маги написали, маги.

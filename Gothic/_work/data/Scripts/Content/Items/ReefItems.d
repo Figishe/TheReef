@@ -801,3 +801,40 @@ func void UseProtS()
 	self.protection	[PROT_EDGE]	+= Protection_UP_S;
 	self.protection	[PROT_BLUNT] += Protection_UP_S;
 }; 
+
+
+instance FakeBook(C_Item)
+{	
+	name 					=	"";
+
+	mainflag 				=	ITEM_KAT_DOCS;
+	flags 					=	ITEM_MISSION;	
+
+	hp 						=	5;
+	hp_max 					=	5;
+	weight 					=	1;
+	value 					=	0;
+
+	visual 					=	"ItWr_Book_02_03.3ds";
+	material 				=	MAT_LEATHER;
+	
+	scemeName				=	"MAPSEALED";	
+};
+
+instance FakeMap(C_Item)
+{	
+	name 					=	"";
+
+	mainflag 				=	ITEM_KAT_DOCS;
+	flags 					=	ITEM_MISSION;	
+
+	hp 						=	5;
+	hp_max 					=	5;
+	weight 					=	1;
+	value 					=	0;
+
+	visual 					=	"ItWr_Map_01.3ds";
+	material 				=	MAT_LEATHER;
+	
+	scemeName				=	"MAPSEALED";	
+};
