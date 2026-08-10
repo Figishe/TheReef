@@ -346,7 +346,7 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(Waran, "ASCENT0_PATH_18");
 	Wld_InsertNpc(Waran, "ASCENT0_PATH_19");
 
-	Wld_InsertNpc(Waran, "FP_ROAM_ASCENT0_010");
+	Wld_InsertNpc(Lurker, "FP_ROAM_ASCENT0_010");
 
 	//  ---------------------- FORT ----------------------
 
