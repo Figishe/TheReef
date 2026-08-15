@@ -18,11 +18,11 @@ COORDINATE_SPACE = args[2].lower() if len(args) >= 3 else "world"
 if COORDINATE_SPACE not in {"local", "world"}:
     raise ValueError(f"Unknown coordinate space: {COORDINATE_SPACE}")
 
-# Maya FBX files are imported as centimeter scenes with a 0.01 object scale.
-# Local-space 3DS export omits the object matrix (and that unit conversion),
-# while use_scene_unit adds the centimeter multiplier back. Compensate only
-# in local space; world space already gets the 0.01 from the object matrix.
-UNIT_SCALE_FACTOR = 0.01 if COORDINATE_SPACE == "local" else 1.0
+# The Maya proxy pre-rebases local-space exports around the selected root's
+# local rotate pivot. Both modes can therefore bake the FBX object matrix:
+# world keeps scene placement, while local contains only the inverse pivot plus
+# the Maya-to-Blender axis/unit conversion. Baking avoids a rotated 3DS matrix.
+UNIT_SCALE_FACTOR = 1.0
 
 if not os.path.isfile(FBX_PATH):
     raise FileNotFoundError(FBX_PATH)
@@ -62,7 +62,7 @@ bpy.ops.export_scene.max3ds(
     axis_up='Z',
     use_scene_unit=True,
     scale_factor=UNIT_SCALE_FACTOR,
-    use_apply_transform=(COORDINATE_SPACE == "world"),
+    use_apply_transform=True,
     use_images=False,
 )
 

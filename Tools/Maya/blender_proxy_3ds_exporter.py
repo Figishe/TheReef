@@ -62,6 +62,158 @@ def parse_export_options(options_string):
     return options
 
 
+def selected_root_transforms():
+    selected_nodes = cmds.ls(selection=True, long=True, objectsOnly=True) or []
+    selected_transforms = []
+
+    for node in selected_nodes:
+        if cmds.nodeType(node) == "transform":
+            transform = node
+        else:
+            parents = cmds.listRelatives(node, parent=True, fullPath=True) or []
+            if not parents:
+                continue
+            transform = parents[0]
+
+        if transform not in selected_transforms:
+            selected_transforms.append(transform)
+
+    return [
+        transform
+        for transform in selected_transforms
+        if not any(
+            transform.startswith(other + "|")
+            for other in selected_transforms
+            if other != transform
+        )
+    ]
+
+
+def export_local_space_fbx(temp_fbx):
+    original_selection = cmds.ls(selection=True, long=True) or []
+    roots = selected_root_transforms()
+
+    if len(roots) != 1:
+        raise RuntimeError(
+            "Local space export requires exactly one selected root transform. "
+            "Group multiple meshes under one transform before exporting."
+        )
+
+    source_root = roots[0]
+    local_pivot = cmds.xform(
+        source_root,
+        query=True,
+        objectSpace=True,
+        rotatePivot=True,
+    )
+    duplicate_root = None
+    export_root = None
+
+    try:
+        duplicate_root = cmds.duplicate(
+            source_root,
+            returnRootsOnly=True,
+            renameChildren=True,
+        )[0]
+        duplicate_root_uuid = cmds.ls(duplicate_root, uuid=True)[0]
+
+        if cmds.listRelatives(duplicate_root, parent=True, fullPath=True):
+            duplicate_root = cmds.parent(duplicate_root, world=True)[0]
+
+        # Remove scene placement from the duplicate and offset its contents by
+        # the inverse local pivot. The offset is frozen into mesh vertices below
+        # because the 3DS format can otherwise retain it in an object track.
+        cmds.xform(duplicate_root, objectSpace=True, pivots=(0.0, 0.0, 0.0))
+        local_export_matrix = [
+            1.0, 0.0, 0.0, 0.0,
+            0.0, 1.0, 0.0, 0.0,
+            0.0, 0.0, 1.0, 0.0,
+            -local_pivot[0], -local_pivot[1], -local_pivot[2], 1.0,
+        ]
+        cmds.xform(duplicate_root, worldSpace=True, matrix=local_export_matrix)
+
+        mesh_shapes = cmds.listRelatives(
+            duplicate_root,
+            allDescendents=True,
+            fullPath=True,
+            type="mesh",
+        ) or []
+        direct_shapes = cmds.listRelatives(
+            duplicate_root,
+            shapes=True,
+            fullPath=True,
+            type="mesh",
+        ) or []
+        mesh_shapes.extend(direct_shapes)
+
+        mesh_transforms = []
+        for shape in mesh_shapes:
+            parents = cmds.listRelatives(shape, parent=True, fullPath=True) or []
+            if parents and parents[0] not in mesh_transforms:
+                mesh_transforms.append(parents[0])
+
+        if not mesh_transforms:
+            raise RuntimeError("Local space selection contains no polygon meshes.")
+
+        # Detach deepest meshes first, preserve their evaluated world matrices,
+        # then freeze those matrices into vertex positions. This also supports a
+        # selected group containing several material-separated mesh transforms.
+        mesh_transforms.sort(key=lambda node: node.count("|"), reverse=True)
+        baked_meshes = []
+        baked_mesh_uuids = []
+        for mesh_transform in mesh_transforms:
+            baked_mesh_uuids.append(cmds.ls(mesh_transform, uuid=True)[0])
+            if cmds.listRelatives(mesh_transform, parent=True, fullPath=True):
+                mesh_transform = cmds.parent(mesh_transform, world=True)[0]
+            cmds.makeIdentity(
+                mesh_transform,
+                apply=True,
+                translate=True,
+                rotate=True,
+                scale=True,
+                normal=0,
+            )
+            baked_meshes.append(mesh_transform)
+
+        export_root = cmds.group(empty=True, world=True, name="localSpaceExport")
+        for mesh_transform in baked_meshes:
+            cmds.parent(mesh_transform, export_root)
+
+        if duplicate_root_uuid in baked_mesh_uuids:
+            duplicate_root = None
+        elif cmds.objExists(duplicate_root):
+            cmds.delete(duplicate_root)
+            duplicate_root = None
+
+        cmds.select(export_root, replace=True)
+        cmds.file(
+            temp_fbx,
+            force=True,
+            options="v=0;",
+            typ="FBX export",
+            pr=True,
+            es=True,
+        )
+
+        om.MGlobal.displayInfo(
+            "Prepared local-space FBX around local rotate pivot "
+            f"({local_pivot[0]:.6f}, {local_pivot[1]:.6f}, {local_pivot[2]:.6f})"
+        )
+    finally:
+        if export_root and cmds.objExists(export_root):
+            cmds.delete(export_root)
+        if duplicate_root and cmds.objExists(duplicate_root):
+            cmds.delete(duplicate_root)
+
+        existing_selection = [
+            node for node in original_selection if cmds.objExists(node)
+        ]
+        if existing_selection:
+            cmds.select(existing_selection, replace=True)
+        else:
+            cmds.select(clear=True)
+
+
 class Blender3dsTranslator(ompx.MPxFileTranslator):
     kPluginTranslatorTypeName = "3DS via Blender"
 
@@ -97,8 +249,15 @@ class Blender3dsTranslator(ompx.MPxFileTranslator):
             mel.eval('FBXProperty "Export|IncludeGrp|CameraGrp|Camera" -v 0;')
             mel.eval('FBXProperty "Export|IncludeGrp|LightGrp|Light" -v 0;')
 
-            cmds.file(temp_fbx, force=True, options="v=0;", typ="FBX export", pr=True, 
-                      es=is_selection, ea=not is_selection)
+            if coordinate_space == "local":
+                if not is_selection:
+                    raise RuntimeError(
+                        "Local space is available only for Export Selection."
+                    )
+                export_local_space_fbx(temp_fbx)
+            else:
+                cmds.file(temp_fbx, force=True, options="v=0;", typ="FBX export", pr=True,
+                          es=is_selection, ea=not is_selection)
 
             blender_exe = r"C:\Program Files (x86)\Steam\steamapps\common\Blender\blender.exe"  
             
