@@ -223,6 +223,113 @@ func void DIA_Baron_CrossbowReturn_Info()
     AI_StopProcessInfos(self);
 };
 
+instance DIA_Baron_DutyProposal (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 1;
+	condition	= DIA_Baron_DutyProposal_Condition;
+	information	= DIA_Baron_DutyProposal_Info;
+	permanent	= false;
+	important	= true;
+};
+
+func int DIA_Baron_DutyProposal_Condition()
+{
+	return Npc_KnowsInfo(other, DIA_Baron_CrossbowReturn);
+};
+
+func void DIA_Baron_DutyProposal_Info()
+{
+	AI_Output(self, other, "DIA_BARON_DUTY_PROPOSAL_00_10"); //Слушай, а ты не хочешь пойти на службу в мой замок?
+	AI_Output(self, other, "DIA_BARON_DUTY_PROPOSAL_01_10"); //Я бы помог тебе устроиться. И жалованьем бы не обделил.
+	AI_Output(hero, self, "DIA_BARON_DUTY_PROPOSAL_02_15"); //Я подумаю над этим предложением.
+	AI_Output(self, other, "DIA_BARON_DUTY_PROPOSAL_03_10"); //Подумай, у тебя есть время.
+	AI_Output(self, other, "DIA_BARON_DUTY_PROPOSAL_04_10"); //Но я тебе так скажу - заканчивай промышлять в порту непонятно чем.
+	AI_Output(self, other, "DIA_BARON_DUTY_PROPOSAL_05_10"); //Ты толковый парень, а губишь свою жизнь. Ты же понимаешь, что тебя могли отправить в рудниковую долину?
+	AI_Output(hero, self, "DIA_BARON_DUTY_PROPOSAL_06_15"); //Я все понимаю.
+	AI_Output(self, other, "DIA_BARON_DUTY_PROPOSAL_07_10"); //Хорошо, иди. Узнай, как там прогресс у Каната.
+	AI_StopProcessInfos(self);
+};
+
+instance DIA_Rigger_BaronUnarmedFact (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 1;
+	condition	= DIA_Rigger_BaronUnarmedFact_Condition;
+	information	= DIA_Rigger_BaronUnarmedFact_Info;
+	permanent	= false;
+	important	= false;
+	description = "Барон остался без своего арбалета.";
+};
+
+func int DIA_Rigger_BaronUnarmedFact_Condition()
+{
+	if (MIS_Crossbow_status != MIS_ACTIVE) { return false; };
+	if !Npc_KnowsInfo(other, DIA_Baron_CrossbowStolen) { return false; };
+	if !Npc_KnowsInfo(other, DIA_Rigger_AscentFoliantFound) { return false; };
+	return C_RiggerFarEnoughFromBaronForPrivate();
+};
+
+func void DIA_Rigger_BaronUnarmedFact_Info()
+{
+	AI_Output(hero, self, "DIA_RIGGER_BARON_UNARMED_FACT_00_15"); //Барон остался без своего арбалета.
+	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_FACT_01_05"); //Я заметил. И что ты думаешь на этот счет?
+
+	Info_ClearChoices(DIA_Rigger_BaronUnarmedFact);
+
+	Info_AddChoice(DIA_Rigger_BaronUnarmedFact, "Теперь, если гарпии нападут снова - нам всем придётся тяжело.", DIA_Rigger_BaronUnarmedDangerous_Info);
+
+	if RiggerFoolBaronPlayerAgreed
+	{
+		Info_AddChoice(DIA_Rigger_BaronUnarmedFact, "Теперь, когда он ослаб, мы можем навязать свои правила!", DIA_Rigger_BaronUnarmedFool_Info);
+	};
+};
+
+func void DIA_Rigger_BaronUnarmedSearchCrossbow_Info()
+{
+	AI_Output(hero, self, "DIA_RIGGER_BARON_UNARMED_SEARCH_CROSSBOW_00_15"); //Думаешь, стоит поискать его арбалет?
+
+	if RiggerMoral_IsScared()
+	{
+		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_FEAR_00_05"); //Барон с арбалетом за спиной мне не нравится. Но стая гарпий нравится еще меньше.
+		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_FEAR_01_05"); //На корабле черт его знает, что нас ждет. Лучше туда лезть вооруженными.
+	}
+	else if (RiggerMoral_IsGreedy() && RiggerFoolBaronPlayerAgreed)
+	{
+		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_GREED_00_05"); //Барон с арбалетом за спиной мне не нравится. Барон без арбалета - не нравится чуть меньше.
+		AI_RiggerMoral_AddGreed(self, 5);
+		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_GREED_01_05"); //С гарпиями как-нибудь справимся. А дальше - сам подумай - слабость Барона только нам на пользу!
+	}
+	else
+	{
+		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_NEUTRAL_00_05"); //Не знаю, сложно сказать, что хуже - опасные гарпии или Барон с арбалетом у тебя за спиной.
+		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_NEUTRAL_01_05"); //Еще этот чертов фолиант...
+	};
+
+	AI_StopProcessInfos(self);
+};
+
+
+func void DIA_Rigger_BaronUnarmedFool_Info()
+{
+	Info_ClearChoices(DIA_Rigger_BaronUnarmedFact);
+	AI_Output(hero, self, "DIA_RIGGER_BARON_UNARMED_FOOL_00_15"); //Теперь, когда он ослаб, мы можем навязать свои правила!
+	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_FOOL_01_05"); //Верно. Но я бы повременил с этим.
+	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_FOOL_02_05"); //Понимаешь, эта книга очень меня беспокоит...
+	DIA_Rigger_BaronUnarmedSearchCrossbow_Info();
+};
+
+func void DIA_Rigger_BaronUnarmedDangerous_Info()
+{
+	Info_ClearChoices(DIA_Rigger_BaronUnarmedFact);
+	AI_Output(hero, self, "DIA_RIGGER_BARON_UNARMED_DANGEROUS_00_15"); //Теперь, если гарпии нападут снова - нам всем придется тяжело.
+	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_DANGEROUS_01_05"); //Верно. Черт его знает, что там на корабле.
+	AI_RiggerMoral_AddFear(self, 5);
+	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_DANGEROUS_02_05"); //Я уверен, что гарпии уже облюбовали его. И разорвут любого, кто приблизится.
+	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_DANGEROUS_03_05"); //В ближний бой ох как не хочется лезть!
+	DIA_Rigger_BaronUnarmedSearchCrossbow_Info();
+};
+
 // ------------------ Debug -------------------
 
 func void MIS_Debug_Apply_CrossbowStolen()

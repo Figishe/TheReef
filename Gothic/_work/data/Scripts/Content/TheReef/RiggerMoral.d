@@ -2,6 +2,7 @@ var int RiggerMoral_GreedScore;
 var int RiggerMoral_FearScore;
 
 const int RIGGER_MORAL_MAX_SCORE = 100;
+const int RIGGER_MORAL_PERCENT_NEUTRAL = 20;
 
 const string RIGGER_MORAL_COMMAND_USAGE =
     "rigger moral <neg/pos value>";
@@ -25,6 +26,23 @@ func int RiggerMoral_GetPercent()
     };
 
     return percent;
+};
+
+func int RiggerMoral_IsNeutral()
+{
+    var int percent; percent = RiggerMoral_GetPercent();
+    // no time searching for int abs func
+    return (percent >= -RIGGER_MORAL_PERCENT_NEUTRAL && percent <= RIGGER_MORAL_PERCENT_NEUTRAL);
+};
+
+func int RiggerMoral_IsScared()
+{
+    return (RiggerMoral_GetPercent() < -RIGGER_MORAL_PERCENT_NEUTRAL);
+};
+
+func int RiggerMoral_IsGreedy()
+{
+    return (RiggerMoral_GetPercent() > RIGGER_MORAL_PERCENT_NEUTRAL);
 };
 
 func void RiggerMoral_LogValues(var int percent)

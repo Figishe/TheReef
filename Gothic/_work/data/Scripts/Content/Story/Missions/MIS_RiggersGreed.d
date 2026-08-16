@@ -1,4 +1,4 @@
-var int RiggerFoolBaronAnswered;
+var int RiggerFoolBaronPlayerAgreed;
 var int RiggerGreedLootFoundByHero;
 
 func int C_RiggerFarEnoughFromBaronForPrivate()
@@ -166,6 +166,7 @@ func void DIA_Rigger_FoolBaron_Info()
 func void DIA_Rigger_FoolBaronAgree()
 {
 	Info_ClearChoices(DIA_Rigger_FoolBaron);
+	RiggerFoolBaronPlayerAgreed = TRUE;
 	AI_Output(hero, Rigger, "DIA_RIGGER_FOOL_BARON_AGREE_00_15"); //Пожалуй, ты прав.
 	AI_RiggerMoral_AddGreed(Rigger, 25);
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_AGREE_01_05"); //Я рад, что мы понимаем друг друга.
@@ -179,7 +180,7 @@ func void DIA_Rigger_FoolBaronDecline()
 	AI_Output(hero, Rigger, "DIA_RIGGER_FOOL_BARON_DECLINE_00_15"); //Я предпочту синицу в руках.
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_DECLINE_01_05"); //Ладно, я понял твою позицию. Но ты поразмысли над моими словами.
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_DECLINE_02_05"); //Ведь твоя синица - это лишь слово барона.
-	RiggerFoolBaronAnswered = TRUE;
+	RiggerFoolBaronPlayerAgreed = FALSE;
 	AI_StopProcessInfos(Rigger);
 };
 
@@ -564,7 +565,7 @@ func void MIS_Debug_Clear_RiggersGreed()
     MIS_Debug_SetKnowsInfo(DIA_Rigger_RiggerPayment, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_FoolBaron, FALSE);
 
-    RiggerFoolBaronAnswered = FALSE;
+    RiggerFoolBaronPlayerAgreed = FALSE;
 	RiggerGreedLootFoundByHero = 0;
 };
 
@@ -572,6 +573,6 @@ func void MIS_Debug_Finish_RiggersGreed()
 {
     MIS_Debug_SetKnowsInfo(DIA_Rigger_TripleSalary, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_FoolBaron, TRUE);
-    RiggerFoolBaronAnswered = TRUE;
+    RiggerFoolBaronPlayerAgreed = true;
 };
 

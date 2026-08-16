@@ -474,7 +474,7 @@ func void DIA_Rigger_FoliantQuoteHermit_Info()
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_05_05"); //Достали из моря?
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_06_05"); //Слушай, я начинаю понимать!
 
-	if (RiggerMoral_FearScore <= RiggerMoral_GreedScore)
+	if (!RiggerMoral_IsScared())
 	{
 		DIA_Rigger_FoliantInterpretTreasureChest_Info();
 	}

@@ -755,6 +755,8 @@ func void MIS_Debug_Finish_Detour()
     DetourCampFound = TRUE;
     DetourCampPrepared = TRUE;
     MIS_Detour_status = MIS_COMPLETED;
+
+	RiggerFoolBaronPlayerAgreed = true;
 };
 
 func void MIS_Debug_Enter_CampReached()
