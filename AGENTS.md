@@ -47,6 +47,7 @@ Read `README.md` if needed, but mostly you don't, user does it by hand.
 - Prefer following nearby script patterns before introducing new helpers.
 - When adding scripts, ensure they are reachable through `Reef.src` or an included
   wildcard path.
+- Keywords are written in lower-case (`func`, `int`, `instance`, `true`, `false`), even when there are lots of legacy `UPPERCASE` writings.
 
 ## Test Policy
 
