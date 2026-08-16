@@ -345,11 +345,11 @@ func void TRIGGER_GROTTO_PLANKS_FOUND()
 	if (!GrottoPlanksAmbushSpawned)
 	{
 		GrottoPlanksAmbushSpawned = TRUE;
-		Wld_InsertNpc(GreenGobboSword, "CAPE_GROTTO_UPPER_03");
-		Wld_InsertNpc(GreenGobboClub, "CAPE_GROTTO_UPPER_03");
-		Wld_InsertNpc(GreenGobboSword, "CAPE_GROTTO_UPPER_03");
-		Wld_InsertNpc(GreenGobboClub, "CAPE_GROTTO_UPPER_03");
-		Wld_InsertNpc(GreenGobboSword, "CAPE_GROTTO_UPPER_03");
+		Wld_InsertNpc(GreenGobboSword, "CAPE_GROTTO_04");
+		Wld_InsertNpc(GreenGobboClub, "CAPE_GROTTO_04");
+		Wld_InsertNpc(GreenGobboSword, "CAPE_GROTTO_04");
+		Wld_InsertNpc(GreenGobboClub, "CAPE_GROTTO_04");
+		Wld_InsertNpc(GreenGobboSword, "CAPE_GROTTO_04");
 	};
 };
 
