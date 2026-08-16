@@ -19,7 +19,7 @@ func void INIT_GLOBAL()
     InitRiggerUndying();
 	CC_Register(CC_GotoStory, "goto story", "Apply TheReef story checkpoint");
 	CC_Register(CC_GotoTime, "goto time", "Apply TheReef world time (frozen)");
-	CC_Register(CC_RiggerMoral, "rigger moral", "Display Rigger moral HUD value");
+	CC_Register(CC_RiggerMoral, "rigger moral", "Change Rigger moral score");
 
     LogOnscreenEnabled = TRUE;  // Disable on release
     RestoreWorldTimeControl();

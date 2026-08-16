@@ -34,8 +34,6 @@ const int RIGGER_MORAL_HUD_ICON_SIZE_PX = 56;
 const int RIGGER_MORAL_HUD_ICON_GAP_PX = 20;
 const int RIGGER_MORAL_HUD_DIVIDER_WIDTH_PX = 24;
 const int RIGGER_MORAL_HUD_DIVIDER_HEIGHT_PX = 42;
-const string RIGGER_MORAL_HUD_COMMAND_USAGE =
-    "rigger moral <value from -100 to 100>";
 
 var int _RiggerMoralHUD_Back;
 var int _RiggerMoralHUD_Fear;

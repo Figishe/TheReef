@@ -3,6 +3,9 @@ var int RiggerMoral_FearScore;
 
 const int RIGGER_MORAL_MAX_SCORE = 100;
 
+const string RIGGER_MORAL_COMMAND_USAGE =
+    "rigger moral <neg/pos value>";
+
 func int RiggerMoral_GetPercent()
 {
     var int diff;
@@ -72,19 +75,19 @@ func string CC_RiggerMoral(var string param)
 {
     if (STR_SplitCount(param, " ") != 2)
     {
-        return RIGGER_MORAL_HUD_COMMAND_USAGE;
+        return RIGGER_MORAL_COMMAND_USAGE;
     };
 
     var string valueArg; valueArg = STR_Split(param, " ", 1);
 
     if (Hlp_StrCmp(STR_Upper(valueArg), "HELP"))
     {
-        return RIGGER_MORAL_HUD_COMMAND_USAGE;
+        return RIGGER_MORAL_COMMAND_USAGE;
     };
 
     if (!_RiggerMoralHUD_IsSignedInteger(valueArg))
     {
-        return RIGGER_MORAL_HUD_COMMAND_USAGE;
+        return RIGGER_MORAL_COMMAND_USAGE;
     };
 
     var int score; score = STR_ToInt(valueArg);
@@ -102,7 +105,7 @@ func string CC_RiggerMoral(var string param)
     DisplayRiggerMoral(RiggerMoral_GetPercent());
 
     return ConcatStrings(
-        "Rigger moral HUD displayed: ",
-        IntToString(_RiggerMoralHUD_Value)
+        "Rigger moral %: ",
+        IntToString(RiggerMoral_GetPercent())
     );
 };
