@@ -604,8 +604,8 @@ func void MIS_Debug_Enter_Foliant()
 	Npc_ExchangeRoutine(Baron, "headache_camp");
 	Npc_ExchangeRoutine(Rigger, "reef_level1_show_foliant");
 	SetWorldTimeFrozen(17, 30);
-	AI_Teleport(hero, "REEF_LEVEL1_RIGGER");
-	AI_Teleport(Rigger, "REEF_LEVEL1_RIGGER");
+	AI_Teleport(hero, "REEF_LEVEL1_RIGGER_FOLIANT");
+	AI_Teleport(Rigger, "REEF_LEVEL1_RIGGER_FOLIANT");
 	AI_Teleport(Baron, "CAMP_REACHED_BARON");
 };
 
