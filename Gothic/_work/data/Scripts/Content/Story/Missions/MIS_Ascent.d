@@ -423,7 +423,8 @@ instance DIA_Rigger_FoliantQuoteHermit (C_INFO)
 func int DIA_Rigger_FoliantQuoteHermit_Condition()
 {
 	return Npc_KnowsInfo(other, DIA_Hermit_FoliantHermitComment)
-		&& Npc_KnowsInfo(other, DIA_Rigger_MetHermit);
+		&& Npc_KnowsInfo(other, DIA_Rigger_MetHermit)
+		&& C_RiggerFarEnoughFromBaronForPrivate();
 };
 
 func void DIA_Rigger_FoliantInterpretTreasureChest_Info()
