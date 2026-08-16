@@ -391,30 +391,3 @@ func int _RiggerMoralHUD_IsSignedInteger(var string value)
 
     return TRUE;
 };
-
-func string CC_RiggerMoral(var string param)
-{
-    if (STR_SplitCount(param, " ") != 2)
-    {
-        return RIGGER_MORAL_HUD_COMMAND_USAGE;
-    };
-
-    var string valueArg; valueArg = STR_Split(param, " ", 1);
-
-    if (Hlp_StrCmp(STR_Upper(valueArg), "HELP"))
-    {
-        return RIGGER_MORAL_HUD_COMMAND_USAGE;
-    };
-
-    if (!_RiggerMoralHUD_IsSignedInteger(valueArg))
-    {
-        return RIGGER_MORAL_HUD_COMMAND_USAGE;
-    };
-
-    DisplayRiggerMoral(STR_ToInt(valueArg));
-
-    return ConcatStrings(
-        "Rigger moral HUD displayed: ",
-        IntToString(_RiggerMoralHUD_Value)
-    );
-};

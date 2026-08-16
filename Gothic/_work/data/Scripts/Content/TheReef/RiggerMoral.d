@@ -68,3 +68,41 @@ func void AI_RiggerMoral_AddFear(var C_NPC npc, var int fear)
     AI_Function_I(npc, RiggerMoral_AddFear, fear);
 };
 
+func string CC_RiggerMoral(var string param)
+{
+    if (STR_SplitCount(param, " ") != 2)
+    {
+        return RIGGER_MORAL_HUD_COMMAND_USAGE;
+    };
+
+    var string valueArg; valueArg = STR_Split(param, " ", 1);
+
+    if (Hlp_StrCmp(STR_Upper(valueArg), "HELP"))
+    {
+        return RIGGER_MORAL_HUD_COMMAND_USAGE;
+    };
+
+    if (!_RiggerMoralHUD_IsSignedInteger(valueArg))
+    {
+        return RIGGER_MORAL_HUD_COMMAND_USAGE;
+    };
+
+    var int score; score = STR_ToInt(valueArg);
+
+    RiggerMoral_FearScore = 0;
+    RiggerMoral_GreedScore = 0;
+
+    if score > 0 { 
+        RiggerMoral_GreedScore = score; 
+    }
+    else {
+        RiggerMoral_FearScore = score;
+    };
+
+    DisplayRiggerMoral(RiggerMoral_GetPercent());
+
+    return ConcatStrings(
+        "Rigger moral HUD displayed: ",
+        IntToString(_RiggerMoralHUD_Value)
+    );
+};
