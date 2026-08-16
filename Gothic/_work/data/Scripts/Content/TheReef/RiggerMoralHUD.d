@@ -8,6 +8,7 @@
  * and coin-purse icons flank the bar. Pixel dimensions use an explicit
  * 2x scale because LeGo pixel views do not inherit SystemPack UI scaling.
  * The displayed value animates from its current state to the new target.
+ * A metal I-shaped center divider is always rendered above both fills.
  *
  * Public API:
  * - DisplayRiggerMoral(value) caches and displays a normalized value.
@@ -31,6 +32,8 @@ const int RIGGER_MORAL_HUD_FILL_HEIGHT_PX = 24;
 const int RIGGER_MORAL_HUD_Y_PERCENT = 38;
 const int RIGGER_MORAL_HUD_ICON_SIZE_PX = 56;
 const int RIGGER_MORAL_HUD_ICON_GAP_PX = 20;
+const int RIGGER_MORAL_HUD_DIVIDER_WIDTH_PX = 24;
+const int RIGGER_MORAL_HUD_DIVIDER_HEIGHT_PX = 42;
 const string RIGGER_MORAL_HUD_COMMAND_USAGE =
     "rigger moral <value from -100 to 100>";
 
@@ -39,6 +42,7 @@ var int _RiggerMoralHUD_Fear;
 var int _RiggerMoralHUD_Greed;
 var int _RiggerMoralHUD_FearIcon;
 var int _RiggerMoralHUD_GreedIcon;
+var int _RiggerMoralHUD_Divider;
 var int _RiggerMoralHUD_Value;
 var int _RiggerMoralHUD_DisplayValue;
 var int _RiggerMoralHUD_AnimationSourceValue;
@@ -71,11 +75,17 @@ func void _RiggerMoralHUD_DeleteViews()
         View_Delete(_RiggerMoralHUD_GreedIcon);
     };
 
+    if (Hlp_IsValidHandle(_RiggerMoralHUD_Divider))
+    {
+        View_Delete(_RiggerMoralHUD_Divider);
+    };
+
     _RiggerMoralHUD_Back = 0;
     _RiggerMoralHUD_Fear = 0;
     _RiggerMoralHUD_Greed = 0;
     _RiggerMoralHUD_FearIcon = 0;
     _RiggerMoralHUD_GreedIcon = 0;
+    _RiggerMoralHUD_Divider = 0;
 };
 
 func void _RiggerMoralHUD_EnsureCreated()
@@ -85,6 +95,7 @@ func void _RiggerMoralHUD_EnsureCreated()
     && (Hlp_IsValidHandle(_RiggerMoralHUD_Greed))
     && (Hlp_IsValidHandle(_RiggerMoralHUD_FearIcon))
     && (Hlp_IsValidHandle(_RiggerMoralHUD_GreedIcon))
+    && (Hlp_IsValidHandle(_RiggerMoralHUD_Divider))
     {
         return;
     };
@@ -97,6 +108,7 @@ func void _RiggerMoralHUD_EnsureCreated()
     _RiggerMoralHUD_Greed = View_CreatePxl(0, 0, 1, 1);
     _RiggerMoralHUD_FearIcon = View_CreatePxl(0, 0, 1, 1);
     _RiggerMoralHUD_GreedIcon = View_CreatePxl(0, 0, 1, 1);
+    _RiggerMoralHUD_Divider = View_CreatePxl(0, 0, 1, 1);
 
     View_SetTexture(_RiggerMoralHUD_Back, "BAR_BACK.TGA");
     View_SetTexture(_RiggerMoralHUD_Fear, "BAR_HEALTH.TGA");
@@ -109,12 +121,17 @@ func void _RiggerMoralHUD_EnsureCreated()
         _RiggerMoralHUD_GreedIcon,
         "RF_UI_RIGGER_MORAL_GREED.TGA"
     );
+    View_SetTexture(
+        _RiggerMoralHUD_Divider,
+        "RF_UI_RIGGER_MORAL_DIVIDER.TGA"
+    );
 
     View_Close(_RiggerMoralHUD_Back);
     View_Close(_RiggerMoralHUD_Fear);
     View_Close(_RiggerMoralHUD_Greed);
     View_Close(_RiggerMoralHUD_FearIcon);
     View_Close(_RiggerMoralHUD_GreedIcon);
+    View_Close(_RiggerMoralHUD_Divider);
 };
 
 func void _RiggerMoralHUD_Layout()
@@ -161,6 +178,21 @@ func void _RiggerMoralHUD_Layout()
         left + (RIGGER_MORAL_HUD_WIDTH_PX * RIGGER_MORAL_HUD_SCALE)
             + (RIGGER_MORAL_HUD_ICON_GAP_PX * RIGGER_MORAL_HUD_SCALE),
         iconTop
+    );
+
+    View_ResizePxl(
+        _RiggerMoralHUD_Divider,
+        RIGGER_MORAL_HUD_DIVIDER_WIDTH_PX * RIGGER_MORAL_HUD_SCALE,
+        RIGGER_MORAL_HUD_DIVIDER_HEIGHT_PX * RIGGER_MORAL_HUD_SCALE
+    );
+    View_MoveToPxl(
+        _RiggerMoralHUD_Divider,
+        (Print_Screen[PS_X] / 2)
+            - ((RIGGER_MORAL_HUD_DIVIDER_WIDTH_PX
+                * RIGGER_MORAL_HUD_SCALE) / 2),
+        ((Print_Screen[PS_Y] * RIGGER_MORAL_HUD_Y_PERCENT) / 100)
+            - ((RIGGER_MORAL_HUD_DIVIDER_HEIGHT_PX
+                * RIGGER_MORAL_HUD_SCALE) / 2)
     );
 };
 
@@ -209,6 +241,11 @@ func void _RiggerMoralHUD_UpdateFill()
         View_MoveToPxl(_RiggerMoralHUD_Greed, centerX, fillY);
         View_Open(_RiggerMoralHUD_Greed);
         View_Top(_RiggerMoralHUD_Greed);
+    };
+
+    if (Hlp_IsValidHandle(_RiggerMoralHUD_Divider))
+    {
+        View_Top(_RiggerMoralHUD_Divider);
     };
 };
 
@@ -275,6 +312,11 @@ func void HideRiggerMoral()
     {
         View_Close(_RiggerMoralHUD_GreedIcon);
     };
+
+    if (Hlp_IsValidHandle(_RiggerMoralHUD_Divider))
+    {
+        View_Close(_RiggerMoralHUD_Divider);
+    };
 };
 
 func void ShowRiggerMoral()
@@ -289,6 +331,8 @@ func void ShowRiggerMoral()
     View_Open(_RiggerMoralHUD_GreedIcon);
     View_Top(_RiggerMoralHUD_GreedIcon);
     _RiggerMoralHUD_StartAnimation();
+    View_Open(_RiggerMoralHUD_Divider);
+    View_Top(_RiggerMoralHUD_Divider);
 
     FF_RemoveAll(HideRiggerMoral);
     FF_ApplyExt(HideRiggerMoral, RIGGER_MORAL_HUD_DURATION_MS, 1);
