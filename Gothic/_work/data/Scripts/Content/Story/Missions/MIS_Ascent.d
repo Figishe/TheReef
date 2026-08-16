@@ -111,12 +111,18 @@ func void DIA_Rigger_AscentFoliantFound_Info()
 
 var int AscentWhyFoliantScaryAsked;
 var int AscentIsRiggerScaredAsked;
+var int AscentDontWorryAsked;
 
 func void DIA_Rigger_AscentFoliantFound_AddChoices()
 {
 	Info_ClearChoices(DIA_Rigger_AscentFoliantFound);
 
 	Info_AddChoice(DIA_Rigger_AscentFoliantFound, "(КОНЕЦ) Я разузнаю, что это за книга.", DIA_Rigger_AscentFoliantResearchAgree_Info);
+
+	if !(AscentDontWorryAsked)
+	{
+		Info_AddChoice(DIA_Rigger_AscentFoliantFound, "Канат, это всего лишь какая-то ученая книга.", DIA_Rigger_AscentDontWorry_Info);
+	};
 
 	if !(AscentIsRiggerScaredAsked)
 	{
@@ -156,6 +162,17 @@ func void DIA_Rigger_AscentWhyFoliantScary_Info()
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_WHY_FOLIANT_SCARY_03_05"); //Что, если на корабле магический капкан? Что, если только заклинание из книги позволит пройти?
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_WHY_FOLIANT_SCARY_04_05"); //Мы не знаем, что там наверху. А Барон явно знает. И без него туда соваться опасно!
 	DIA_Rigger_AscentFoliantFound_AddChoices();
+};
+
+func void DIA_Rigger_AscentDontWorry_Info()
+{
+	AI_Output(hero, self, "DIA_RIGGER_ASCENT_FOLIANT_DONT_WORRY_00_15"); //Канат, это всего лишь какая-то ученая книга.
+	AI_WaitTillEnd(self, hero);
+	AI_Output(hero, self, "DIA_RIGGER_ASCENT_FOLIANT_DONT_WORRY_01_15"); //Мало ли что там в ящиках еще возили. Корабль же не из-за книги разбился.
+	AI_RiggerMoral_AddFear(self, -15);
+	AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_DONT_WORRY_02_05"); //Думаешь, обычная книга?
+	AI_Output(hero, self, "DIA_RIGGER_ASCENT_FOLIANT_DONT_WORRY_03_15"); //Ну, не обычная, конечно. Маги что-то там написали. Но это не повод волноваться.
+	AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_DONT_WORRY_04_05"); //Хочется в это верить.
 };
 
 func void DIA_Rigger_AscentIsRiggerScared_Info()
@@ -564,6 +581,7 @@ func void MIS_Debug_Clear_Ascent()
 	AscentLevel = 0;
 	AscentWhyFoliantScaryAsked = FALSE;
 	AscentIsRiggerScaredAsked = FALSE;
+	AscentDontWorryAsked = false;
 	FoliantBaronComment_MageAlive = FALSE;
 	FoliantBaronComment_MagicTrap = FALSE;
 	FoliantBaronComment_MagicCargo = FALSE;
