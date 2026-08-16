@@ -131,6 +131,7 @@ STORY\B\B_GIVEDEATHINV.D
 AI\ZS_HUMAN\*.D
 
 THEREEF\RiggerUndying.D
+THEREEF\RiggerMoralHUD.D
 
 AI\ZS_BABE\B_SetBabeDefaultPerceptions.d
 AI\ZS_BABE\B_Babe_ObserveIntruder.d

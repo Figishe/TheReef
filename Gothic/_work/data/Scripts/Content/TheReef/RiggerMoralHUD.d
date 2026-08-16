@@ -1,0 +1,376 @@
+/**
+ * Rigger moral HUD prototype.
+ *
+ * Displays an already normalized fear/greed balance in the range
+ * [-100, 100]. Negative values fill the red fear half to the left;
+ * positive values fill the yellow greed half to the right. The HUD
+ * never changes the story-owned moral value. Compact generated skull
+ * and coin-purse icons flank the bar. Pixel dimensions use an explicit
+ * 2x scale because LeGo pixel views do not inherit SystemPack UI scaling.
+ * The displayed value animates from its current state to the new target.
+ *
+ * Public API:
+ * - DisplayRiggerMoral(value) caches and displays a normalized value.
+ * - ShowRiggerMoral() displays the last cached value without changing it.
+ * - HideRiggerMoral() hides the HUD immediately.
+ * - CC_RiggerMoral(param) exposes "rigger moral <value>" for debugging.
+ *
+ * Every display call restarts the five-second visibility timeout.
+ */
+
+const int RIGGER_MORAL_HUD_MIN = -100;
+const int RIGGER_MORAL_HUD_MAX = 100;
+const int RIGGER_MORAL_HUD_DURATION_MS = 5000;
+const int RIGGER_MORAL_HUD_ANIMATION_DURATION_MS = 750;
+const int RIGGER_MORAL_HUD_SCALE = 2;
+
+const int RIGGER_MORAL_HUD_WIDTH_PX = 360;
+const int RIGGER_MORAL_HUD_HEIGHT_PX = 28;
+const int RIGGER_MORAL_HUD_FILL_HALF_WIDTH_PX = 166;
+const int RIGGER_MORAL_HUD_FILL_HEIGHT_PX = 24;
+const int RIGGER_MORAL_HUD_Y_PERCENT = 38;
+const int RIGGER_MORAL_HUD_ICON_SIZE_PX = 56;
+const int RIGGER_MORAL_HUD_ICON_GAP_PX = 20;
+const string RIGGER_MORAL_HUD_COMMAND_USAGE =
+    "rigger moral <value from -100 to 100>";
+
+var int _RiggerMoralHUD_Back;
+var int _RiggerMoralHUD_Fear;
+var int _RiggerMoralHUD_Greed;
+var int _RiggerMoralHUD_FearIcon;
+var int _RiggerMoralHUD_GreedIcon;
+var int _RiggerMoralHUD_Value;
+var int _RiggerMoralHUD_DisplayValue;
+var int _RiggerMoralHUD_AnimationSourceValue;
+var int _RiggerMoralHUD_AnimationStartMs;
+
+func void _RiggerMoralHUD_DeleteViews()
+{
+    if (Hlp_IsValidHandle(_RiggerMoralHUD_Back))
+    {
+        View_Delete(_RiggerMoralHUD_Back);
+    };
+
+    if (Hlp_IsValidHandle(_RiggerMoralHUD_Fear))
+    {
+        View_Delete(_RiggerMoralHUD_Fear);
+    };
+
+    if (Hlp_IsValidHandle(_RiggerMoralHUD_Greed))
+    {
+        View_Delete(_RiggerMoralHUD_Greed);
+    };
+
+    if (Hlp_IsValidHandle(_RiggerMoralHUD_FearIcon))
+    {
+        View_Delete(_RiggerMoralHUD_FearIcon);
+    };
+
+    if (Hlp_IsValidHandle(_RiggerMoralHUD_GreedIcon))
+    {
+        View_Delete(_RiggerMoralHUD_GreedIcon);
+    };
+
+    _RiggerMoralHUD_Back = 0;
+    _RiggerMoralHUD_Fear = 0;
+    _RiggerMoralHUD_Greed = 0;
+    _RiggerMoralHUD_FearIcon = 0;
+    _RiggerMoralHUD_GreedIcon = 0;
+};
+
+func void _RiggerMoralHUD_EnsureCreated()
+{
+    if (Hlp_IsValidHandle(_RiggerMoralHUD_Back))
+    && (Hlp_IsValidHandle(_RiggerMoralHUD_Fear))
+    && (Hlp_IsValidHandle(_RiggerMoralHUD_Greed))
+    && (Hlp_IsValidHandle(_RiggerMoralHUD_FearIcon))
+    && (Hlp_IsValidHandle(_RiggerMoralHUD_GreedIcon))
+    {
+        return;
+    };
+
+    _RiggerMoralHUD_DeleteViews();
+    Print_GetScreenSize();
+
+    _RiggerMoralHUD_Back = View_CreatePxl(0, 0, 1, 1);
+    _RiggerMoralHUD_Fear = View_CreatePxl(0, 0, 1, 1);
+    _RiggerMoralHUD_Greed = View_CreatePxl(0, 0, 1, 1);
+    _RiggerMoralHUD_FearIcon = View_CreatePxl(0, 0, 1, 1);
+    _RiggerMoralHUD_GreedIcon = View_CreatePxl(0, 0, 1, 1);
+
+    View_SetTexture(_RiggerMoralHUD_Back, "BAR_BACK.TGA");
+    View_SetTexture(_RiggerMoralHUD_Fear, "BAR_HEALTH.TGA");
+    View_SetTexture(_RiggerMoralHUD_Greed, "BAR_MISC.TGA");
+    View_SetTexture(
+        _RiggerMoralHUD_FearIcon,
+        "RF_UI_RIGGER_MORAL_FEAR.TGA"
+    );
+    View_SetTexture(
+        _RiggerMoralHUD_GreedIcon,
+        "RF_UI_RIGGER_MORAL_GREED.TGA"
+    );
+
+    View_Close(_RiggerMoralHUD_Back);
+    View_Close(_RiggerMoralHUD_Fear);
+    View_Close(_RiggerMoralHUD_Greed);
+    View_Close(_RiggerMoralHUD_FearIcon);
+    View_Close(_RiggerMoralHUD_GreedIcon);
+};
+
+func void _RiggerMoralHUD_Layout()
+{
+    var int left;
+    var int top;
+    var int iconTop;
+
+    Print_GetScreenSize();
+
+    left = (Print_Screen[PS_X]
+        - (RIGGER_MORAL_HUD_WIDTH_PX * RIGGER_MORAL_HUD_SCALE)) / 2;
+    top = ((Print_Screen[PS_Y] * RIGGER_MORAL_HUD_Y_PERCENT) / 100)
+        - ((RIGGER_MORAL_HUD_HEIGHT_PX * RIGGER_MORAL_HUD_SCALE) / 2);
+    iconTop = ((Print_Screen[PS_Y] * RIGGER_MORAL_HUD_Y_PERCENT) / 100)
+        - ((RIGGER_MORAL_HUD_ICON_SIZE_PX * RIGGER_MORAL_HUD_SCALE) / 2);
+
+    View_ResizePxl(
+        _RiggerMoralHUD_Back,
+        RIGGER_MORAL_HUD_WIDTH_PX * RIGGER_MORAL_HUD_SCALE,
+        RIGGER_MORAL_HUD_HEIGHT_PX * RIGGER_MORAL_HUD_SCALE
+    );
+    View_MoveToPxl(_RiggerMoralHUD_Back, left, top);
+
+    View_ResizePxl(
+        _RiggerMoralHUD_FearIcon,
+        RIGGER_MORAL_HUD_ICON_SIZE_PX * RIGGER_MORAL_HUD_SCALE,
+        RIGGER_MORAL_HUD_ICON_SIZE_PX * RIGGER_MORAL_HUD_SCALE
+    );
+    View_MoveToPxl(
+        _RiggerMoralHUD_FearIcon,
+        left - (RIGGER_MORAL_HUD_ICON_GAP_PX * RIGGER_MORAL_HUD_SCALE)
+            - (RIGGER_MORAL_HUD_ICON_SIZE_PX * RIGGER_MORAL_HUD_SCALE),
+        iconTop
+    );
+
+    View_ResizePxl(
+        _RiggerMoralHUD_GreedIcon,
+        RIGGER_MORAL_HUD_ICON_SIZE_PX * RIGGER_MORAL_HUD_SCALE,
+        RIGGER_MORAL_HUD_ICON_SIZE_PX * RIGGER_MORAL_HUD_SCALE
+    );
+    View_MoveToPxl(
+        _RiggerMoralHUD_GreedIcon,
+        left + (RIGGER_MORAL_HUD_WIDTH_PX * RIGGER_MORAL_HUD_SCALE)
+            + (RIGGER_MORAL_HUD_ICON_GAP_PX * RIGGER_MORAL_HUD_SCALE),
+        iconTop
+    );
+};
+
+func void _RiggerMoralHUD_UpdateFill()
+{
+    var int centerX;
+    var int fillY;
+    var int magnitude;
+    var int width;
+
+    centerX = Print_Screen[PS_X] / 2;
+    fillY = ((Print_Screen[PS_Y] * RIGGER_MORAL_HUD_Y_PERCENT) / 100)
+        - ((RIGGER_MORAL_HUD_FILL_HEIGHT_PX
+            * RIGGER_MORAL_HUD_SCALE) / 2);
+
+    magnitude = _RiggerMoralHUD_DisplayValue;
+    if (magnitude < 0)
+    {
+        magnitude = -magnitude;
+    };
+
+    width = (RIGGER_MORAL_HUD_FILL_HALF_WIDTH_PX
+        * RIGGER_MORAL_HUD_SCALE * magnitude) / 100;
+
+    View_Close(_RiggerMoralHUD_Fear);
+    View_Close(_RiggerMoralHUD_Greed);
+
+    if (_RiggerMoralHUD_DisplayValue < 0)
+    {
+        View_ResizePxl(
+            _RiggerMoralHUD_Fear,
+            width,
+            RIGGER_MORAL_HUD_FILL_HEIGHT_PX * RIGGER_MORAL_HUD_SCALE
+        );
+        View_MoveToPxl(_RiggerMoralHUD_Fear, centerX - width, fillY);
+        View_Open(_RiggerMoralHUD_Fear);
+        View_Top(_RiggerMoralHUD_Fear);
+    }
+    else if (_RiggerMoralHUD_DisplayValue > 0)
+    {
+        View_ResizePxl(
+            _RiggerMoralHUD_Greed,
+            width,
+            RIGGER_MORAL_HUD_FILL_HEIGHT_PX * RIGGER_MORAL_HUD_SCALE
+        );
+        View_MoveToPxl(_RiggerMoralHUD_Greed, centerX, fillY);
+        View_Open(_RiggerMoralHUD_Greed);
+        View_Top(_RiggerMoralHUD_Greed);
+    };
+};
+
+func void _RiggerMoralHUD_UpdateAnimation()
+{
+    var int elapsed; elapsed = Timer() - _RiggerMoralHUD_AnimationStartMs;
+
+    if (elapsed >= RIGGER_MORAL_HUD_ANIMATION_DURATION_MS)
+    {
+        _RiggerMoralHUD_DisplayValue = _RiggerMoralHUD_Value;
+        _RiggerMoralHUD_UpdateFill();
+        FF_RemoveAll(_RiggerMoralHUD_UpdateAnimation);
+        return;
+    };
+
+    _RiggerMoralHUD_DisplayValue = _RiggerMoralHUD_AnimationSourceValue
+        + (((_RiggerMoralHUD_Value - _RiggerMoralHUD_AnimationSourceValue)
+            * elapsed) / RIGGER_MORAL_HUD_ANIMATION_DURATION_MS);
+
+    _RiggerMoralHUD_UpdateFill();
+};
+
+func void _RiggerMoralHUD_StartAnimation()
+{
+    FF_RemoveAll(_RiggerMoralHUD_UpdateAnimation);
+
+    _RiggerMoralHUD_AnimationSourceValue = _RiggerMoralHUD_DisplayValue;
+    _RiggerMoralHUD_AnimationStartMs = Timer();
+    _RiggerMoralHUD_UpdateFill();
+
+    if (_RiggerMoralHUD_DisplayValue == _RiggerMoralHUD_Value)
+    {
+        return;
+    };
+
+    FF_ApplyExt(_RiggerMoralHUD_UpdateAnimation, 0, -1);
+};
+
+func void HideRiggerMoral()
+{
+    FF_RemoveAll(_RiggerMoralHUD_UpdateAnimation);
+
+    if (Hlp_IsValidHandle(_RiggerMoralHUD_Back))
+    {
+        View_Close(_RiggerMoralHUD_Back);
+    };
+
+    if (Hlp_IsValidHandle(_RiggerMoralHUD_Fear))
+    {
+        View_Close(_RiggerMoralHUD_Fear);
+    };
+
+    if (Hlp_IsValidHandle(_RiggerMoralHUD_Greed))
+    {
+        View_Close(_RiggerMoralHUD_Greed);
+    };
+
+    if (Hlp_IsValidHandle(_RiggerMoralHUD_FearIcon))
+    {
+        View_Close(_RiggerMoralHUD_FearIcon);
+    };
+
+    if (Hlp_IsValidHandle(_RiggerMoralHUD_GreedIcon))
+    {
+        View_Close(_RiggerMoralHUD_GreedIcon);
+    };
+};
+
+func void ShowRiggerMoral()
+{
+    _RiggerMoralHUD_EnsureCreated();
+    _RiggerMoralHUD_Layout();
+
+    View_Open(_RiggerMoralHUD_Back);
+    View_Top(_RiggerMoralHUD_Back);
+    View_Open(_RiggerMoralHUD_FearIcon);
+    View_Top(_RiggerMoralHUD_FearIcon);
+    View_Open(_RiggerMoralHUD_GreedIcon);
+    View_Top(_RiggerMoralHUD_GreedIcon);
+    _RiggerMoralHUD_StartAnimation();
+
+    FF_RemoveAll(HideRiggerMoral);
+    FF_ApplyExt(HideRiggerMoral, RIGGER_MORAL_HUD_DURATION_MS, 1);
+};
+
+func void DisplayRiggerMoral(var int value)
+{
+    if (value < RIGGER_MORAL_HUD_MIN)
+    {
+        value = RIGGER_MORAL_HUD_MIN;
+    }
+    else if (value > RIGGER_MORAL_HUD_MAX)
+    {
+        value = RIGGER_MORAL_HUD_MAX;
+    };
+
+    _RiggerMoralHUD_Value = value;
+    ShowRiggerMoral();
+};
+
+func int _RiggerMoralHUD_IsSignedInteger(var string value)
+{
+    var int len; len = STR_Len(value);
+
+    if (len <= 0)
+    {
+        return FALSE;
+    };
+
+    var int i; i = 0;
+
+    if (STR_GetCharAt(value, 0) == 45)
+    {
+        if (len == 1)
+        {
+            return FALSE;
+        };
+
+        i = 1;
+    };
+
+    var int loopStart; loopStart = MEM_StackPos.position;
+
+    if (i < len)
+    {
+        var int chr; chr = STR_GetCharAt(value, i);
+
+        if ((chr < 48) || (chr > 57))
+        {
+            return FALSE;
+        };
+
+        i += 1;
+        MEM_StackPos.position = loopStart;
+    };
+
+    return TRUE;
+};
+
+func string CC_RiggerMoral(var string param)
+{
+    if (STR_SplitCount(param, " ") != 2)
+    {
+        return RIGGER_MORAL_HUD_COMMAND_USAGE;
+    };
+
+    var string valueArg; valueArg = STR_Split(param, " ", 1);
+
+    if (Hlp_StrCmp(STR_Upper(valueArg), "HELP"))
+    {
+        return RIGGER_MORAL_HUD_COMMAND_USAGE;
+    };
+
+    if (!_RiggerMoralHUD_IsSignedInteger(valueArg))
+    {
+        return RIGGER_MORAL_HUD_COMMAND_USAGE;
+    };
+
+    DisplayRiggerMoral(STR_ToInt(valueArg));
+
+    return ConcatStrings(
+        "Rigger moral HUD displayed: ",
+        IntToString(_RiggerMoralHUD_Value)
+    );
+};

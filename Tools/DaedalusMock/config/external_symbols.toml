@@ -230,6 +230,10 @@ returns = "void"
 name = "CC_GotoTime"
 returns = "string"
 
+[[functions]]
+name = "CC_RiggerMoral"
+returns = "string"
+
 # Stateful/query engine API
 
 [[functions]]
