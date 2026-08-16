@@ -20,6 +20,7 @@ func void DIA_Rigger_AscentBaseCargo_Info()
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_BASE_CARGO_00_05"); //Смотри, как грузы раскидало.
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_BASE_CARGO_01_05"); //Видишь, сколько ящиков? Может, все ценное в них, и далеко лезть не придется?
 	AI_Output(hero, self, "DIA_RIGGER_ASCENT_BASE_CARGO_02_15"); //Думаешь, все золото тебе под ноги насыпало?
+	AI_RiggerMoral_AddGreed(self, 10);
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_BASE_CARGO_03_05"); //Думаю, надо осмотреть то, до чего можем дотянуться сразу.
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_BASE_CARGO_04_05"); //Ладно, все равно лезть придется. А тут так, может, пару монет прикарманим.
     AI_StopProcessInfos(self);
@@ -134,6 +135,7 @@ func void DIA_Rigger_AscentFoliantGive_Info()
 	AI_Output(hero, self, "DIA_RIGGER_ASCENT_FOLIANT_GIVE_00_15"); //Что за книга? Дай посмотреть.
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_GIVE_01_05"); //Держи.
 	B_GiveInvItems(self, other, ItWrMagicFoliant, 1);
+	AI_RiggerMoral_AddFear(self, 35);
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_GIVE_02_05"); //Не хочу разводить панику, но у меня мурашки от этих рун.
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_GIVE_03_05"); //Я в магии ничего не смыслю. И всегда ее обходил стороной.
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_GIVE_04_05"); //А тут - прямо посреди грузов - эта книга!
@@ -148,6 +150,7 @@ func void DIA_Rigger_AscentWhyFoliantScary_Info()
 {
 	AscentWhyFoliantScaryAsked = true;
 	AI_Output(hero, self, "DIA_RIGGER_ASCENT_WHY_FOLIANT_SCARY_00_15"); //Что такого в этой книге?
+	AI_RiggerMoral_AddFear(self, 5);
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_WHY_FOLIANT_SCARY_01_05"); //Вот именно - а что такого в этой книге? Я не знаю, ты не знаешь. Магические письмена!
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_WHY_FOLIANT_SCARY_02_05"); //Барон тоже не дурак. Он будто знает, что ситуация под его полным контролем.
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_WHY_FOLIANT_SCARY_03_05"); //Что, если на корабле магический капкан? Что, если только заклинание из книги позволит пройти?
@@ -159,6 +162,7 @@ func void DIA_Rigger_AscentIsRiggerScared_Info()
 {
 	AscentIsRiggerScaredAsked = true;
 	AI_Output(hero, self, "DIA_RIGGER_ASCENT_IS_RIGGER_SCARED_00_15"); //А ты боишься?
+	AI_RiggerMoral_AddFear(self, 5);
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_IS_RIGGER_SCARED_01_05"); //Да не боюсь я! Просто я видал, на что маги способны.
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_IS_RIGGER_SCARED_02_05"); //Может, какой-то маг этот корабль и погубил. Специально, чтобы никто не добрался до груза!
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_IS_RIGGER_SCARED_03_05"); //А мы лезем, как дураки, сами не знаем, куда и зачем!
@@ -399,6 +403,7 @@ func void DIA_Rigger_FoliantQuoteBaron_Info()
 	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_BARON_08_15"); //Маг подчиняется ему. Он указал место крушения, и, очевидно, он бы предупредил о магических капканах, которые сам расставил.
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_BARON_09_05"); //Что же этот маг тогда сам не пошел с нами сюда?
 	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_BARON_10_15"); //Он выжил, но он истощен. Телепортация дорого ему стоила.
+	AI_RiggerMoral_AddFear(self, -20);
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_BARON_11_05"); //Ладно, если маг подчиняется Барону, то все не так плохо.
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_BARON_12_05"); //Это лучше, чем неизвестный маг в истории про странное кораблекрушение.
 };
@@ -425,6 +430,7 @@ func void DIA_Rigger_FoliantInterpretTreasureChest_Info()
 {
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_00_05"); //Тут ведь в этих водах много лет назад затонул торговый корабль.
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_01_05"); //Тогда все говорили, что он был гружен сокровищами.
+	AI_RiggerMoral_AddGreed(self, 30);
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_02_05"); //Помнишь, все еще облизывались в кабаке? Думали, вот бы занырнуть к нему да вытащить все это золото.
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_03_05"); //Ну да, только никто на такую глубину не занырнет!
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_04_05"); //Может, они смогли достать эти сокровища с помощью магии?
@@ -447,6 +453,7 @@ func void DIA_Rigger_FoliantInterpretTreasureChest_Info()
 func void DIA_Rigger_FoliantInterpretChainedBeast_Info()
 {
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_CHAINED_BEAST_00_05"); //Сам подумай - маги, цепи, крушение. Что-то недоброе.
+	AI_RiggerMoral_AddFear(self, 30);
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_CHAINED_BEAST_01_05"); //Они что, пытались заковать в цепи морскую бестию?
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_CHAINED_BEAST_02_05"); //Непонятно, правда, как они собирались утаить ТАКОЙ груз.
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_CHAINED_BEAST_03_05"); //Разве что они поймали детеныша бестии.
@@ -466,9 +473,15 @@ func void DIA_Rigger_FoliantQuoteHermit_Info()
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_05_05"); //Достали из моря?
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_06_05"); //Слушай, я начинаю понимать!
 
-	// TODO: Fear/Greed branch condition
-	DIA_Rigger_FoliantInterpretTreasureChest_Info();
-	DIA_Rigger_FoliantInterpretChainedBeast_Info();
+	if (RiggerMoral_FearScore <= RiggerMoral_GreedScore)
+	{
+		DIA_Rigger_FoliantInterpretTreasureChest_Info();
+	}
+	else
+	{
+		DIA_Rigger_FoliantInterpretChainedBeast_Info();
+	};
+	
 };
 
 // ------------------------- Level II: Ropes ready -----------------------------

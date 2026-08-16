@@ -150,6 +150,7 @@ func void DIA_Baron_RoadRockslideIdeasClimb()
 	AI_TurnToNpc(self, hero);
 	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_02_05"); //Берегу веревку? А ничего, что я берегу и нас всех?
 	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_03_05"); //Это тебе не скала-монолит. Это завал! Там любая глыба может покатиться дальше, как только ты за нее схватишься.
+	AI_RiggerMoral_AddFear(self, 10);
 	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_04_05"); //Я и так чуть не сорвался, пока перелезал ущелье. Нужно отдохнуть.
 	TRIA_Next(Baron);
 	AI_TurnToNpc(self, hero);
@@ -285,6 +286,7 @@ func void DIA_Rigger_WreckFirstImpression_Info()
 	AI_Wait(Rigger, 4);
 	AI_Output(hero, Rigger, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_01_15"); //Такое ни с чем не спутаешь.
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_02_05"); //Да тут пол сотни метров! Это невозможно!
+	AI_RiggerMoral_AddFear(Rigger, 50);
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_03_05"); //Шторм конечно был, но чтобы так! Это что за волна такая?
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_04_05"); //Добраться до груза будет сложнее, чем я думал.
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_05_05"); //Я вернусь назад за бароном. У меня появились к нему некоторые вопросы.
@@ -643,6 +645,7 @@ func void DIA_Baron_CampReached_Reef()
 	AI_TurnToNpc(Baron, Rigger);
 	TRIA_Next(Rigger);
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_REEF_02_05"); //Слабо в это верится. Я много штормов повидал. 
+	AI_RiggerMoral_AddFear(self, 10);
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_REEF_03_05"); //Мачты ломало, борта выворачивало, людей смывало. Но чтобы судно закинуло на скалу?
 
 	TRIA_Next(Baron);
@@ -669,6 +672,8 @@ func void DIA_Baron_CampReached_Cargo()
 	AI_TurnToNpc(Baron, Rigger);
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_CARGO_03_10"); //Я тебе уже все объяснил по пути сюда. И повторяться я не намерен.
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_CARGO_04_10"); //Хочешь больше золота? Ты его получишь, не сомневайся. Но не надо нервировать меня своими комментариями!
+	AI_WaitTillEnd(Rigger, self);
+	AI_RiggerMoral_AddGreed(Rigger, 10);
 
 	DIA_Baron_CampReached_AfterUncomfortableQuestion();
 };
@@ -684,6 +689,7 @@ func void DIA_Baron_CampReached_WreckSurvivor()
 	AI_TurnToNpc(Rigger, Baron);
 	AI_TurnToNpc(Baron, Rigger);
 	TRIA_Next(Rigger);
+	AI_RiggerMoral_AddFear(self, 10);
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_WRECK_SURVIVOR_02_05"); //Не представляю, как можно выжить в таком крушении. И где же этот выживший?
 
 	TRIA_Next(Baron);

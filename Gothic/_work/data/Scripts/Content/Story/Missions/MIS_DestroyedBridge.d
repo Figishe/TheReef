@@ -271,6 +271,7 @@ func void DIA_Rigger_GoSeekPlanksObserveBarn_Info()
 {
 	AI_GotoNpc(self, other);
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_OBSERVE_BARN_00_05"); //Там какая-то хижина, левее от дороги! Давай осмотрим ее.
+	AI_RiggerMoral_AddGreed(self, 5);
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_OBSERVE_BARN_01_05"); //Никто уже не обидится, если мы украдем там доску-другую.
 	Npc_ExchangeRoutine(self, "follow_seek_planks_SEEK_PLANKS_OBSERVE_BARN");
     AI_StopProcessInfos(self);
@@ -296,6 +297,7 @@ func void DIA_Rigger_GoSeekPlanksOnCape_Info()
 	AI_GotoNpc(self, other);
     AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_00_05"); //Идем на мыс? Хорошая идея.
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_01_05"); //Там есть сквозной грот. Я слышал байки о том, как там укрывался один пират.
+	AI_RiggerMoral_AddGreed(self, 5);
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_02_05"); //Может, он оставил и нам подарок?
 	Npc_ExchangeRoutine(self, "follow_seek_planks_SEEK_PLANKS_CAPE");
     AI_StopProcessInfos(self);
@@ -321,6 +323,7 @@ func void DIA_Rigger_GoSeekPlanksInCapeGrotto_Info()
 	AI_GotoNpc(self, other);
 	AI_Output(self, hero, "DIA_RIGGER_CAPE_GROTTO_ENTER_00_05"); //Береги голову! А то, знаешь, камень сверху отвалится и убьет.
 	AI_Output(self, hero, "DIA_RIGGER_CAPE_GROTTO_ENTER_01_05"); //Не люблю я эти пещеры. Не дышится мне в них. То ли дело в шторм, да на мачте привязанным!
+	AI_RiggerMoral_AddFear(self, 5);
 	AI_Output(self, hero, "DIA_RIGGER_CAPE_GROTTO_ENTER_02_05"); //Я тут, пожалуй, подожду. Ты глянь, есть там чего или нет.
 	AI_Output(hero, self, "DIA_RIGGER_CAPE_GROTTO_ENTER_03_15"); //Ладно, я зайду. А ты - берегись летучих мышей!
     AI_StopProcessInfos(self);
