@@ -1,5 +1,5 @@
 /**
- * Rigger moral HUD prototype.
+ * Rigger moral HUD.
  *
  * Displays an already normalized fear/greed balance in the range
  * [-100, 100]. Negative values fill the red fear half to the left;
@@ -21,15 +21,15 @@
 
 const int RIGGER_MORAL_HUD_MIN = -100;
 const int RIGGER_MORAL_HUD_MAX = 100;
-const int RIGGER_MORAL_HUD_DURATION_MS = 5000;
-const int RIGGER_MORAL_HUD_ANIMATION_DURATION_MS = 750;
+const int RIGGER_MORAL_HUD_DURATION_MS = 7000;
+const int RIGGER_MORAL_HUD_ANIMATION_DURATION_MS = 1500;
 const int RIGGER_MORAL_HUD_SCALE = 2;
 
 const int RIGGER_MORAL_HUD_WIDTH_PX = 360;
 const int RIGGER_MORAL_HUD_HEIGHT_PX = 28;
 const int RIGGER_MORAL_HUD_FILL_HALF_WIDTH_PX = 166;
 const int RIGGER_MORAL_HUD_FILL_HEIGHT_PX = 24;
-const int RIGGER_MORAL_HUD_Y_PERCENT = 38;
+const int RIGGER_MORAL_HUD_Y_PERCENT = 18;
 const int RIGGER_MORAL_HUD_ICON_SIZE_PX = 56;
 const int RIGGER_MORAL_HUD_ICON_GAP_PX = 20;
 const int RIGGER_MORAL_HUD_DIVIDER_WIDTH_PX = 24;

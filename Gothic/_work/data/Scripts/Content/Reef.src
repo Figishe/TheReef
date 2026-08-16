@@ -25,6 +25,8 @@ THEREEF\AI_UseFakeItem.d
 
 STORY\STORY_GLOBALS.D
 THEREEF\TheReefStoryGlobals.d
+THEREEF\RiggerMoralHUD.D
+THEREEF\RiggerMoral.D
 STORY\NPC_Globals.D
 THEREEF\StoryDebugRuntime.D
 STORY\LOG_CONSTANTS.D
@@ -131,7 +133,6 @@ STORY\B\B_GIVEDEATHINV.D
 AI\ZS_HUMAN\*.D
 
 THEREEF\RiggerUndying.D
-THEREEF\RiggerMoralHUD.D
 
 AI\ZS_BABE\B_SetBabeDefaultPerceptions.d
 AI\ZS_BABE\B_Babe_ObserveIntruder.d

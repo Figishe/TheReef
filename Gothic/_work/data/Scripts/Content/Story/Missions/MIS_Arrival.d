@@ -22,6 +22,8 @@ func void DIA_Baron_ArrivalBoat_Info()
 		AI_WaitTillEnd(Baron, Rigger);
 		AI_TurnToNpc(Baron, Rigger);
 		AI_Output(Baron, hero, "DIA_BARON_ARRIVAL_GOAL_02_10"); //Я ищу корабль, который потерпел крушение. На нем перевозили ценный груз. Мне нужно вернуть его.
+		AI_WaitTillEnd(Rigger, Baron);
+		AI_RiggerMoral_AddGreed(Rigger, 15);
 		AI_TurnToNpc(Baron, hero);
 		AI_Output(hero, Baron, "DIA_BARON_ARRIVAL_GOAL_03_15"); //Корабль? А откуда ты знаешь, что он разбился здесь?
 		AI_Output(Baron, hero, "DIA_BARON_ARRIVAL_GOAL_04_10"); //У меня есть свои источники. А вам эти детали ни к чему. Ваша задача - помочь мне добраться до корабля раньше, чем до него доберутся мародеры.
@@ -105,6 +107,7 @@ func void DIA_Rigger_ArrivalRigger_Info()
 		AI_Output(other, self, "DIA_RIGGER_ARRIVAL_RIGGER_01_15"); //И не говори. Скажи спасибо, что мы еще не кормим рыб.
 		AI_Output(self, other, "DIA_RIGGER_ARRIVAL_RIGGER_02_05"); //Я в тебе и не сомневался. Стал бы я иначе рекомендовать именно ТЕБЯ Барону!
 		AI_Output(other, self, "DIA_RIGGER_ARRIVAL_RIGGER_03_15"); //Как видишь, мы пока живы. Но нам еще предстоит обратный путь.
+		AI_RiggerMoral_AddFear(self, 20);
 		AI_Output(self, other, "DIA_RIGGER_ARRIVAL_RIGGER_04_05"); //Об этом я пока предпочитаю не задумываться.
 
 		AI_TurnToNpc(Baron, hero);
