@@ -84,6 +84,7 @@ func void DIA_Rigger_CommentSecrecyOrder_Info()
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_SECRECY_ORDER_01_05"); //Значит, перевозка была секретной.
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_SECRECY_ORDER_02_05"); //Приятно узнать, что это было тайной для всех. А не только для нас двоих.
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_SECRECY_ORDER_03_05"); //Значит, Барон не просто так держит нас за дураков. У него есть "основания".
+	AI_RiggerMoral_AddGreed(self, 20);
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_SECRECY_ORDER_04_05"); //Там что-то крайне секретное и крайне ценное, зуб даю!
 };
 
@@ -111,6 +112,7 @@ func void DIA_Rigger_CommentWeatherReport_Info()
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_01_05"); //Когда вода отступает от берега - жди большую волну.
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_02_05"); //Я видал такие волны под десять метров.
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_03_05"); //Под десять. Они огромные!
+	AI_RiggerMoral_AddFear(self, 5);
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_04_05"); //Но этот корабль закинуло сильно выше. Страшно подумать, что за волна такая.
 	AI_Output(hero, self, "DIA_RIGGER_COMMENT_WEATHER_REPORT_05_15"); //Такие волны чем ближе к берегу - тем выше. Если бы они отошли от берега - у них был бы шанс.
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_06_05"); //Но капитан решил, что приказ важнее жизней команды. Так всегда и бывает.
