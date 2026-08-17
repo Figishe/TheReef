@@ -6,6 +6,7 @@ import subprocess
 import os
 import tempfile
 import sys
+import time
 
 OPTIONS_SCRIPT_NAME = "blender3dsExportOptions"
 DEFAULT_OPTIONS = "localSpace=0"
@@ -233,6 +234,7 @@ class Blender3dsTranslator(ompx.MPxFileTranslator):
         return "3ds"
 
     def writer(self, fileObject, optionsString, accessMode):
+        total_started_at = time.perf_counter()
         output_path = fileObject.fullName()
         options = parse_export_options(optionsString)
         coordinate_space = "local" if options.get("localSpace") == "1" else "world"
@@ -249,6 +251,7 @@ class Blender3dsTranslator(ompx.MPxFileTranslator):
             mel.eval('FBXProperty "Export|IncludeGrp|CameraGrp|Camera" -v 0;')
             mel.eval('FBXProperty "Export|IncludeGrp|LightGrp|Light" -v 0;')
 
+            fbx_started_at = time.perf_counter()
             if coordinate_space == "local":
                 if not is_selection:
                     raise RuntimeError(
@@ -258,6 +261,10 @@ class Blender3dsTranslator(ompx.MPxFileTranslator):
             else:
                 cmds.file(temp_fbx, force=True, options="v=0;", typ="FBX export", pr=True,
                           es=is_selection, ea=not is_selection)
+            om.MGlobal.displayInfo(
+                "[3DS exporter timing] Maya FBX preparation/export: "
+                f"{time.perf_counter() - fbx_started_at:.3f} s"
+            )
 
             blender_exe = r"C:\Program Files (x86)\Steam\steamapps\common\Blender\blender.exe"  
             
@@ -279,7 +286,12 @@ class Blender3dsTranslator(ompx.MPxFileTranslator):
                 f"Launching Blender to convert {output_path} ({coordinate_space} space)..."
             )
             
+            blender_started_at = time.perf_counter()
             result = subprocess.run(command, check=True, capture_output=True, text=True)
+            om.MGlobal.displayInfo(
+                "[3DS exporter timing] Blender process: "
+                f"{time.perf_counter() - blender_started_at:.3f} s"
+            )
             
             if result.stdout:
                 for line in result.stdout.splitlines():
@@ -296,6 +308,10 @@ class Blender3dsTranslator(ompx.MPxFileTranslator):
                 raise RuntimeError(error_msg)
 
             om.MGlobal.displayInfo(f"Successfully exported: {output_path}")
+            om.MGlobal.displayInfo(
+                "[3DS exporter timing] Total: "
+                f"{time.perf_counter() - total_started_at:.3f} s"
+            )
 
         except subprocess.CalledProcessError as e:
             om.MGlobal.displayError("Blender process crashed!")
