@@ -8,6 +8,7 @@ from tqdm import tqdm
 
 from model.dialogue_model import DialogueModel
 from model.file_utils import get_versioned_dir, get_versioned_file
+from model.audio_postprocessing import SilenceTrimConfig, trim_leading_silence
 
 import pandas as pd
 import sounddevice as sd
@@ -15,10 +16,20 @@ import numpy as np
 
 class TtsInference:
 
-    def __init__(self, model, path_to_samples: str, out_path: str):
+    def __init__(
+        self,
+        model,
+        path_to_samples: str,
+        out_path: str,
+        *,
+        trim_silence: bool = True,
+        silence_trim_config: SilenceTrimConfig | None = None,
+    ):
         self.model = model
         self.path_to_samples = path_to_samples
         self.out_path = out_path
+        self.trim_silence = trim_silence
+        self.silence_trim_config = silence_trim_config or SilenceTrimConfig()
 
     BATCH_SIZE = 8
 
@@ -91,7 +102,14 @@ class TtsInference:
 
             try:
                 out_path = get_versioned_file(out_path)
-                sf.write(out_path, wavs[j], sr)
+                audio = wavs[j]
+                if self.trim_silence:
+                    audio, _ = trim_leading_silence(
+                        audio,
+                        sr,
+                        self.silence_trim_config,
+                    )
+                sf.write(out_path, audio, sr)
                 results.append(out_path)
             except Exception as e:
                 print(f"\n?? Save failed {vo_name}: {e}")
