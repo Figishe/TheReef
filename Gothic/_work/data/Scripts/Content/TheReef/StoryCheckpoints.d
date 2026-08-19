@@ -67,7 +67,7 @@ func void StoryDebug_Goto_Crossbow()
     MIS_Headache_status = MIS_ACTIVE;
     MIS_WindCatcher_status = MIS_ACTIVE;
     MIS_Ascent_status = MIS_ACTIVE;
-    AscentLevel = 1;
+    MIS_Ascent_Level = 1;
     MIS_Debug_SetKnowsInfo(DIA_Hermit_HerbsAsk, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Hermit_HerbsStolen, FALSE);
     if (Npc_HasItems(hero, ItPl_HeadacheHerb) > 0)

@@ -71,7 +71,7 @@ func void TRIGGER_HARPIE_ATTACK()
 // part of Ascent mission, placed here for linking fix
 func void DIA_Rigger_AscentToMiddle_Info()
 {
-    AscentLevel = 1;
+    MIS_Ascent_Level = 1;
     TRIA_Next(Rigger);
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_TO_MIDDLE_00_05"); //А я только закончил с лестницей, слышу - шум у лагеря.
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_TO_MIDDLE_01_05"); //Ну я и рванул сюда!

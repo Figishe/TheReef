@@ -1,3 +1,46 @@
+instance Harpie_Ship_1 (Mst_Default_Harpie)
+{
+	Set_Harpie_Visuals();
+	Npc_SetToFistMode(self);
+};
+
+instance Harpie_Ship_2 (Mst_Default_Harpie)
+{
+	Set_Harpie_Visuals();
+	Npc_SetToFistMode(self);
+};
+
+instance Harpie_Ship_3 (Mst_Default_Harpie)
+{
+	Set_Harpie_Visuals();
+	Npc_SetToFistMode(self);
+};
+
+instance Harpie_Ship_4 (Mst_Default_Harpie)
+{
+	Set_Harpie_Visuals();
+	Npc_SetToFistMode(self);
+};
+
+instance Harpie_Ship_5 (Mst_Default_Harpie)
+{
+	Set_Harpie_Visuals();
+	Npc_SetToFistMode(self);
+};
+
+instance Harpie_Ship_6 (Mst_Default_Harpie)
+{
+	Set_Harpie_Visuals();
+	Npc_SetToFistMode(self);
+};
+
+instance Harpie_Ship_7 (Mst_Default_Harpie)
+{
+	Set_Harpie_Visuals();
+	Npc_SetToFistMode(self);
+};
+
+
 instance DIA_Rigger_AscentBaseCargo (C_INFO)
 {
 	npc			= NPC_Rigger;
@@ -11,7 +54,7 @@ instance DIA_Rigger_AscentBaseCargo (C_INFO)
 func int DIA_Rigger_AscentBaseCargo_Condition()
 {
     if (MIS_Ascent_status != MIS_ACTIVE) { return FALSE; };
-    if (AscentLevel > 0) { return FALSE; };
+    if (MIS_Ascent_Level > 0) { return FALSE; };
 	return Npc_GetDistToWP(Rigger, "REEF_LEVEL0_RIGGER") <= Dist_WaypointMid;
 };
 
@@ -40,7 +83,7 @@ instance DIA_Rigger_AscentStatusBaseRigger (C_INFO)
 
 func int DIA_Rigger_AscentStatusBaseRigger_Condition()
 {
-	return (MIS_Ascent_status == MIS_ACTIVE) && (AscentLevel == 0);
+	return (MIS_Ascent_status == MIS_ACTIVE) && (MIS_Ascent_Level == 0);
 };
 
 func void DIA_Rigger_AscentStatusBaseRigger_Info()
@@ -64,7 +107,7 @@ instance DIA_Baron_AscentStatusMiddleBaron (C_INFO)
 
 func int DIA_Baron_AscentStatusMiddleBaron_Condition()
 {
-	return (MIS_Ascent_status == MIS_ACTIVE) && (AscentLevel == 1) && (MIS_Headache_status != MIS_ACTIVE);
+	return (MIS_Ascent_status == MIS_ACTIVE) && (MIS_Ascent_Level == 1) && (MIS_Headache_status != MIS_ACTIVE);
 };
 
 func void DIA_Baron_AscentStatusMiddleBaron_Info()
@@ -203,6 +246,23 @@ func void DIA_Rigger_AscentFoliantResearchAgree_Info()
 	MIS_Hunt_BaronCooksMeat();
 };
 
+//   ---------------------- Rigger prepares ropes ---------------------------
+
+var int Ascent_Level2RopesShown;
+
+func void MIS_Ascent_ShowLevel2Ropes()
+{
+	if Ascent_Level2RopesShown { return; };
+	Wld_SendTrigger("MOVER_LEVEL2_ROPES");
+	Ascent_Level2RopesShown = true;
+};
+
+func void MIS_Ascent_HideLevel2Ropes()
+{
+	if !Ascent_Level2RopesShown { return; };
+	Wld_SendTrigger("MOVER_LEVEL2_ROPES");
+	Ascent_Level2RopesShown = false;
+};
 
 //   ---------------------- Baron comments Foliant ---------------------------
 
@@ -252,6 +312,8 @@ func void DIA_Baron_FoliantBaronComment_AddChoices()
 
 func void DIA_Baron_FoliantBaronComment_Info()
 {
+	MIS_Ascent_ShowLevel2Ropes();
+
 	AI_Output(hero, self, "DIA_BARON_FOLIANT_BARON_COMMENT_00_15"); //Мы нашли эту книгу на скале.
 	if DIA_Baron_TryAbortIfHeadache() { return; };
 
@@ -338,6 +400,8 @@ func void DIA_Hermit_FoliantHermitComment_AddOptions()
 
 func void DIA_Hermit_FoliantHermitComment_Info()
 {
+	MIS_Ascent_ShowLevel2Ropes();
+
 	AI_Output(hero, self, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_00_15"); //Можешь прочитать, что написано в этой книге?
 	AI_Output(hero, self, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_01_15"); //Мы нашли ее в месте крушения.
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_02_04"); //Книги, книги, книги.
@@ -555,6 +619,8 @@ func void DIA_Baron_AscentLevel2LetsGo_Info()
 {
 	AI_Output(hero, self, "DIA_BARON_ASCENT_LEVEL2_LETS_GO_00_15"); //Канат проложил путь наверх.
 	AI_Output(hero, self, "DIA_BARON_ASCENT_LEVEL2_LETS_GO_01_15"); //Он готов закинуть нас туда на веревках.
+	AI_WaitTillEnd(self, hero);
+	AI_StandUp(self);
 	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_LETS_GO_02_10"); //Тогда что же мы медлим? Вперед!
 	if (MIS_Crossbow_status == MIS_ACTIVE)
 	{
@@ -562,15 +628,32 @@ func void DIA_Baron_AscentLevel2LetsGo_Info()
 		MIS_Crossbow_status = MIS_FAILED;
 	};
 	
-	AI_StopProcessInfos(self);
-	AI_Function(self, StartChapterThree);
+	AI_Wait(self, 0.3);
+	AI_StartState(self, ZS_StartChapterThree, 1, "");
 };
 
-func void StartChapterThree()
+func void ZS_StartChapterThree()
 {
 	MIS_Ascent_status = MIS_COMPLETED;
+	MIS_Ascent_Level = 2;
+
+	MIS_Ascent_HideLevel2Ropes();
+	Npc_ExchangeRoutine(Rigger, "ascent_level2");
+	Npc_ExchangeRoutine(Baron, "ascent_level2");
+	SetWorldTimeFrozen(19, 00);
+	PlayVideo("ascent.bik");
 	B_Kapitelwechsel(3);
-	// TODO: bik, repositioning, etc
+
+	Rigger.aivar[AIV_INVINCIBLE] = false;
+	Baron.aivar[AIV_INVINCIBLE] = false;
+	hero.aivar[AIV_INVINCIBLE] = false;
+	Npc_ClearAIQueue(Rigger);
+	Npc_ClearAIQueue(Baron);
+	AI_StopProcessInfos(self);
+
+	AI_Teleport(hero, "REEF_LEVEL2_HERO");
+	AI_Teleport(Baron, "REEF_LEVEL2_BARON");
+	AI_Teleport(Rigger, "REEF_LEVEL2_RIGGER");
 };
 
 // ------------------ Debug -------------------
@@ -578,7 +661,7 @@ func void StartChapterThree()
 func void MIS_Debug_Clear_Ascent()
 {
 	MIS_Ascent_status = MIS_INACTIVE;
-	AscentLevel = 0;
+	MIS_Ascent_Level = 0;
 	AscentWhyFoliantScaryAsked = FALSE;
 	AscentIsRiggerScaredAsked = FALSE;
 	AscentDontWorryAsked = false;
@@ -595,6 +678,7 @@ func void MIS_Debug_Clear_Ascent()
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_FoliantQuoteHermit, FALSE);
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_AscentLevel2RopesReady, FALSE);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_AscentLevel2LetsGo, FALSE);
+	MIS_Ascent_HideLevel2Ropes();
 };
 
 func void MIS_Debug_Enter_Foliant()
@@ -618,7 +702,7 @@ func void MIS_Debug_Enter_Foliant()
 	};
 	CreateInvItems(Rigger, ItWrMagicFoliant, 1);
 	MIS_Ascent_status = MIS_ACTIVE;
-	AscentLevel = 1;
+	MIS_Ascent_Level = 1;
 	MIS_Debug_PrepareActors();
 	Npc_ExchangeRoutine(Baron, "headache_camp");
 	Npc_ExchangeRoutine(Rigger, "reef_level1_show_foliant");
@@ -631,7 +715,7 @@ func void MIS_Debug_Enter_Foliant()
 func void MIS_Debug_Finish_Ascent()
 {
 	MIS_Ascent_status = MIS_COMPLETED;
-	AscentLevel = 2;
+	MIS_Ascent_Level = 2;
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_AscentFoliantFound, TRUE);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_FoliantBaronComment, TRUE);
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_FoliantQuoteBaron, TRUE);

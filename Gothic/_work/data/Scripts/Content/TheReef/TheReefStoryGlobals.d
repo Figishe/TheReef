@@ -25,7 +25,7 @@ var int MIS_Detour_status;
 var int MIS_Headache_status;
 var int MIS_WindCatcher_status;
 var int MIS_Ascent_status;
-var int AscentLevel;
+var int MIS_Ascent_Level;
 var int MIS_Crossbow_status;
 
 var int NecklaceEquipped;

@@ -499,7 +499,13 @@ func void SPAWN_CHAPTER2()
 
 func void SPAWN_CHAPTER3()
 {
-	
+	Wld_InsertNpc(Harpie_Ship_1, "SHIP_HARPIE_001");
+	Wld_InsertNpc(Harpie_Ship_2, "SHIP_HARPIE_002");
+	Wld_InsertNpc(Harpie_Ship_3, "SHIP_HARPIE_003");
+	Wld_InsertNpc(Harpie_Ship_4, "SHIP_HARPIE_004");
+	Wld_InsertNpc(Harpie_Ship_5, "SHIP_HARPIE_005");
+	Wld_InsertNpc(Harpie_Ship_6, "SHIP_HARPIE_006");
+	Wld_InsertNpc(Harpie_Ship_7, "SHIP_HARPIE_007");
 };
 
 

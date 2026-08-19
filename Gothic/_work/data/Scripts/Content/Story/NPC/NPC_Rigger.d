@@ -182,3 +182,10 @@ func void Rtn_reef_level1_102 ()
 	TA_Stand			(00,00,	23,00,"REEF_LEVEL1_RIGGER");
 	TA_Stand			(23,00,	24,00,"REEF_LEVEL1_RIGGER");
 };
+
+func void Rtn_reef_level2_102 ()
+{
+	TA_Stand			(00,00,	23,00,"REEF_LEVEL2_RIGGER");
+	TA_Stand			(23,00,	24,00,"REEF_LEVEL2_RIGGER");
+};
+
