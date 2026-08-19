@@ -97,7 +97,7 @@ func void DIA_Rigger_AscentStatusBaseRigger_Info()
 instance DIA_Baron_AscentStatusMiddleBaron (C_INFO)
 {
 	npc			= NPC_Baron;
-	nr			= 1;
+	nr			= 2;
 	condition	= DIA_Baron_AscentStatusMiddleBaron_Condition;
 	information	= DIA_Baron_AscentStatusMiddleBaron_Info;
 	permanent	= true;
@@ -638,8 +638,8 @@ func void ZS_StartChapterThree()
 	MIS_Ascent_Level = 2;
 
 	MIS_Ascent_HideLevel2Ropes();
-	Npc_ExchangeRoutine(Rigger, "ascent_level2");
-	Npc_ExchangeRoutine(Baron, "ascent_level2");
+	Npc_ExchangeRoutine(Rigger, "reef_level2");
+	Npc_ExchangeRoutine(Baron, "reef_level2");
 	SetWorldTimeFrozen(19, 00);
 	PlayVideo("ascent.bik");
 	B_Kapitelwechsel(3);
@@ -654,6 +654,142 @@ func void ZS_StartChapterThree()
 	AI_Teleport(hero, "REEF_LEVEL2_HERO");
 	AI_Teleport(Baron, "REEF_LEVEL2_BARON");
 	AI_Teleport(Rigger, "REEF_LEVEL2_RIGGER");
+};
+
+// ------------------------- Level II: Harpies -----------------------------
+
+func void DIA_AscentLevel2Harpies_StartHeroFirstMovement()
+{
+	AI_StopProcessInfos(Rigger);
+	Npc_ExchangeRoutine(Baron, "attack_ship_harpies_follow_hero");
+	Npc_ExchangeRoutine(Rigger, "attack_ship_harpies_follow_hero");
+};
+
+func void DIA_AscentLevel2Harpies_StartBaronFirstMovement()
+{
+	AI_StopProcessInfos(Rigger);
+	Npc_ExchangeRoutine(Baron, "attack_ship_harpies_lead");
+	Npc_ExchangeRoutine(Rigger, "attack_ship_harpies_follow_baron");
+};
+
+func void DIA_Baron_AscentLevel2HarpiesCrossbow_Info()
+{
+	TRIA_Next(Baron);
+	AI_LookAtNpc(self, Rigger);
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_CROSSBOW_00_10"); //Гарпии - не помеха.
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_CROSSBOW_01_10"); //Пара болтов - и они будут бултыхаться в море.
+	AI_StopLookAt(self);
+	AI_TurnToNpc(self, hero);
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_CROSSBOW_02_10"); //Вперёд! Держитесь за мной!
+
+	TRIA_Finish();
+	AI_Function(hero, DIA_AscentLevel2Harpies_StartBaronFirstMovement);
+};
+
+func void DIA_Baron_AscentLevel2HarpiesAttackHeroFirst_Info()
+{
+	Info_ClearChoices(DIA_Rigger_AscentLevel2HarpiesReport);
+	AI_TurnToNpc(other, self);
+	AI_LookAtNpc(Rigger, hero);
+	AI_Output(other, self, "DIA_BARON_ASCENT_LEVEL2_HARPIES_ATTACK_HERO_1ST_00_15"); //Я пойду впереди.
+	AI_LookAtNpc(self, Rigger);
+	AI_WaitTillEnd(Rigger, hero);
+	AI_LookAtNpc(Rigger, Baron);
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_ATTACK_HERO_1ST_01_10"); //Вот видите? Даже не пришлось тянуть жребий.
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_ATTACK_HERO_1ST_02_10"); //Мы пойдём следом.
+	AI_WaitTillEnd(Rigger, self);
+	AI_StopLookAt(self);
+	AI_StopLookAt(Rigger);
+
+	TRIA_Finish();
+	AI_Function(hero, DIA_AscentLevel2Harpies_StartHeroFirstMovement);
+};
+
+func void DIA_Baron_AscentLevel2HarpiesAttackBaronFirst_Info()
+{
+	Info_ClearChoices(DIA_Rigger_AscentLevel2HarpiesReport);
+	AI_LookAtNpc(Rigger, hero);
+	AI_TurnToNpc(hero, self);
+	AI_Output(other, self, "DIA_BARON_ASCENT_LEVEL2_HARPIES_ATTACK_BARON_1ST_00_15"); //Я тоже первым не хочу.
+	AI_WaitTillEnd(Rigger, hero);
+	AI_LookAtNpc(Rigger, self);
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_ATTACK_BARON_1ST_01_10"); //Вы же не решили отказаться от миссии в последний момент?
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_ATTACK_BARON_1ST_02_10"); //Ладно, я пойду впереди. Не отставайте!
+	AI_WaitTillEnd(Rigger, self);
+	AI_StopLookAt(Rigger);
+
+	TRIA_Finish();
+	AI_Function(hero, DIA_AscentLevel2Harpies_StartBaronFirstMovement);
+};
+
+func void DIA_Baron_AscentLevel2HarpiesNoCrossbow_Info()
+{
+	AI_WaitTillEnd(Baron, self);
+	AI_LookAtNpc(Baron, self);
+	TRIA_Next(Baron);
+	TRIA_Wait();
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_NO_CROSSBOW_00_10"); //Придётся пробиваться. Других вариантов нет.
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_NO_CROSSBOW_01_10"); //Главное - не давайте им себя окружить.
+
+	TRIA_Next(Rigger);
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_LETS_ATTACK_00_05"); //Я первым не полезу туда. А вы уж между собой решайте.
+
+	TRIA_Next(Baron);
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_LETS_ATTACK_01_10"); //Ладно, не лезь, никто тебя палками и не гонит.
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_LETS_ATTACK_02_10"); //Ты, главное, верёвки береги.
+	AI_LookAtNpc(self, hero);
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_LETS_ATTACK_03_10"); //Ну что?
+	AI_TurnToNpc(self, hero);
+	AI_WaitTillEnd(Rigger, self);
+	AI_TurnToNpc(Rigger, hero);
+
+	Info_AddChoice(DIA_Rigger_AscentLevel2HarpiesReport, "Я пойду впереди.", DIA_Baron_AscentLevel2HarpiesAttackHeroFirst_Info);
+	Info_AddChoice(DIA_Rigger_AscentLevel2HarpiesReport, "Я тоже первым не хочу.", DIA_Baron_AscentLevel2HarpiesAttackBaronFirst_Info);
+};
+
+instance DIA_Rigger_AscentLevel2HarpiesReport (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 1;
+	condition	= DIA_Rigger_AscentLevel2HarpiesReport_Condition;
+	information	= DIA_Rigger_AscentLevel2HarpiesReport_Info;
+	permanent	= false;
+	important	= true;
+};
+
+func int DIA_Rigger_AscentLevel2HarpiesReport_Condition()
+{
+	return (MIS_Ascent_Level == 2)
+		&& (Npc_GetDistToWP(Rigger, "REEF_LEVEL2_RIGGER") <= Dist_WaypointMid)
+		&& (Npc_GetDistToWP(Baron, "REEF_LEVEL2_BARON") <= Dist_WaypointMid);
+};
+
+func void DIA_Rigger_AscentLevel2HarpiesReport_Info()
+{
+	Info_ClearChoices(DIA_Rigger_AscentLevel2HarpiesReport);
+
+	TRIA_Invite(Baron);
+	TRIA_Start();
+
+	AI_TurnToNpc(self, Baron);
+
+	TRIA_Next(Baron);
+	TRIA_Wait();
+	AI_TurnToNpc(self, hero);
+	AI_LookAtNpc(self, Rigger);
+
+	TRIA_Next(Rigger);
+	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_HARPIES_REPORT_00_05"); //Дальше я вперёд вас не полезу. Там гарпии.
+	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_HARPIES_REPORT_01_05"); //Они меня одного раздерут.
+
+	if (Npc_HasItems(Baron, ItRw_Crossbow_Baron) > 0)
+	{
+		DIA_Baron_AscentLevel2HarpiesCrossbow_Info();
+	}
+	else
+	{
+		DIA_Baron_AscentLevel2HarpiesNoCrossbow_Info();
+	};
 };
 
 // ------------------ Debug -------------------
@@ -678,6 +814,7 @@ func void MIS_Debug_Clear_Ascent()
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_FoliantQuoteHermit, FALSE);
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_AscentLevel2RopesReady, FALSE);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_AscentLevel2LetsGo, FALSE);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_AscentLevel2HarpiesReport, FALSE);
 	MIS_Ascent_HideLevel2Ropes();
 };
 
@@ -710,6 +847,51 @@ func void MIS_Debug_Enter_Foliant()
 	AI_Teleport(hero, "REEF_LEVEL1_RIGGER_FOLIANT");
 	AI_Teleport(Rigger, "REEF_LEVEL1_RIGGER_FOLIANT");
 	AI_Teleport(Baron, "CAMP_REACHED_BARON");
+};
+
+func void MIS_Debug_Enter_Ascent2()
+{
+	MIS_Debug_Clear_Ascent();
+
+	if (Npc_HasItems(hero, ItWrMagicFoliant) > 0)
+	{
+		Npc_RemoveInvItems(hero, ItWrMagicFoliant, Npc_HasItems(hero, ItWrMagicFoliant));
+	};
+	if (Npc_HasItems(Baron, ItWrMagicFoliant) > 0)
+	{
+		Npc_RemoveInvItems(Baron, ItWrMagicFoliant, Npc_HasItems(Baron, ItWrMagicFoliant));
+	};
+	if (Npc_HasItems(NPC_Hermit, ItWrMagicFoliant) > 0)
+	{
+		Npc_RemoveInvItems(NPC_Hermit, ItWrMagicFoliant, Npc_HasItems(NPC_Hermit, ItWrMagicFoliant));
+	};
+	if (Npc_HasItems(Rigger, ItWrMagicFoliant) > 0)
+	{
+		Npc_RemoveInvItems(Rigger, ItWrMagicFoliant, Npc_HasItems(Rigger, ItWrMagicFoliant));
+	};
+	CreateInvItems(Baron, ItWrMagicFoliant, 1);
+
+	MIS_Ascent_status = MIS_ACTIVE;
+	MIS_Ascent_Level = 1;
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_AscentBaseCargo, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_AscentFoliantFound, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_FoliantBaronComment, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_FoliantQuoteBaron, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_DutyProposal, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_AscentLevel2RopesReady, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_AscentLevel2LetsGo, FALSE);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_AscentLevel2HarpiesReport, FALSE);
+	MIS_Ascent_ShowLevel2Ropes();
+
+	MIS_Debug_PrepareActors();
+	PrepareDetourCamp();
+	Mdl_ApplyOverlayMds(Baron, "Humans_Militia.mds");
+	Npc_ExchangeRoutine(Baron, "headache_camp");
+	Npc_ExchangeRoutine(Rigger, "reef_level1");
+	SetWorldTimeFrozen(17, 30);
+	AI_Teleport(hero, "CAMP_REACHED_BARON");
+	AI_Teleport(Baron, "CAMP_REACHED_BARON");
+	AI_Teleport(Rigger, "REEF_LEVEL1_RIGGER");
 };
 
 func void MIS_Debug_Finish_Ascent()

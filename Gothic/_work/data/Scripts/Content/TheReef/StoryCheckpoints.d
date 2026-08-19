@@ -95,3 +95,16 @@ func void StoryDebug_Goto_Foliant()
     MIS_Debug_Apply_CrossbowStolen();
     MIS_Debug_Enter_Foliant();
 };
+
+func void StoryDebug_Goto_Ascent2()
+{
+    MIS_Debug_Finish_Intro();
+    MIS_Debug_Finish_Arrival();
+    MIS_Debug_Finish_DestroyedBridge();
+    MIS_Debug_Finish_Hunt();
+    MIS_Debug_Finish_Detour();
+    MIS_Debug_Finish_Headache();
+    MIS_Debug_Finish_WindCatcher();
+    MIS_Debug_Apply_CrossbowStolen();
+    MIS_Debug_Enter_Ascent2();
+};

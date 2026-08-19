@@ -189,3 +189,15 @@ func void Rtn_reef_level2_102 ()
 	TA_Stand			(23,00,	24,00,"REEF_LEVEL2_RIGGER");
 };
 
+func void Rtn_attack_ship_harpies_follow_hero_102 ()
+{
+	TA_FollowPC			(00,00,	23,00,"SHIP_WINCH_RIGGER");
+	TA_FollowPC			(23,00,	24,00,"SHIP_WINCH_RIGGER");
+};
+
+func void Rtn_attack_ship_harpies_follow_baron_102 ()
+{
+	TA_FollowBaron		(00,00,	23,00,"SHIP_WINCH_RIGGER");
+	TA_FollowBaron		(23,00,	24,00,"SHIP_WINCH_RIGGER");
+};
+
