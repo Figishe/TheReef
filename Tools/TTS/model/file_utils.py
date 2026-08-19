@@ -1,25 +1,24 @@
 import os
 
-def get_versioned_dir(base_dir):
-    if not os.path.exists(base_dir):
-        return base_dir
-
-    version = 2
-    while True:
-        new_dir = f"{base_dir}_v{version}"
-        if not os.path.exists(new_dir):
-            return new_dir
-        version += 1
 
 def get_versioned_file(path):
-    if not os.path.exists(path):
+    base, ext = os.path.splitext(path)
+    directory = os.path.dirname(path) or "."
+    base_name = os.path.basename(base)
+    version_prefix = f"{base_name}_v"
+    max_version = 1 if os.path.exists(path) else 0
+
+    if os.path.isdir(directory):
+        for filename in os.listdir(directory):
+            candidate_base, candidate_ext = os.path.splitext(filename)
+            if candidate_ext != ext or not candidate_base.startswith(version_prefix):
+                continue
+
+            suffix = candidate_base[len(version_prefix):]
+            if suffix.isdigit():
+                max_version = max(max_version, int(suffix))
+
+    if max_version == 0:
         return path
 
-    base, ext = os.path.splitext(path)
-    version = 2
-
-    while True:
-        new_path = f"{base}_v{version}{ext}"
-        if not os.path.exists(new_path):
-            return new_path
-        version += 1
+    return f"{base}_v{max_version + 1}{ext}"

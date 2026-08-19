@@ -7,7 +7,7 @@ from qwen_tts import Qwen3TTSModel
 from tqdm import tqdm
 
 from model.dialogue_model import DialogueModel
-from model.file_utils import get_versioned_dir, get_versioned_file
+from model.file_utils import get_versioned_file
 from model.audio_postprocessing import SilenceTrimConfig, trim_leading_silence
 
 import pandas as pd
@@ -93,7 +93,7 @@ class TtsInference:
 
             dir_key = (character, section)
             if dir_key not in section_dirs:
-                path = get_versioned_dir(f"{self.out_path}/{character}/{section}")
+                path = os.path.join(self.out_path, character, section)
                 os.makedirs(path, exist_ok=True)
                 section_dirs[dir_key] = path
 
