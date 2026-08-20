@@ -838,3 +838,14 @@ instance FakeMap(C_Item)
 	
 	scemeName				=	"MAPSEALED";	
 };
+
+instance RiggerToken(C_Item)
+{	
+	name 					=	"Счастливая монета Каната";
+
+	mainflag 				=	ITEM_KAT_DOCS;
+	flags 					=	ITEM_MISSION;	
+
+	visual 					=	"ItMi_Stuff_OldCoin_01.3DS";
+	material 				=	MAT_METAL;
+};

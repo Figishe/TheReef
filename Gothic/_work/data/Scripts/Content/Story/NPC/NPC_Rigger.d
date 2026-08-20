@@ -34,6 +34,7 @@ INSTANCE NPC_Rigger(NPC_DEFAULT)
 	//-------- inventory --------
 	EquipItem     (self, Fortunos_Keule);
 	CreateInvItem (self, ItFoSoup);
+	CreateInvItem (self, RiggerToken);
 	CreateInvItems(self, ItFo_Potion_Health_01, 1000);
 	
 	//-------- ai --------
@@ -213,9 +214,9 @@ func void Rtn_cargo_blocked_door_follow_baron_102 ()
 	TA_FollowBaron		(23,00,	24,00,"SHIP_BLOCKED_DOOR_INSIDE_RIGGER");
 };
 
-func void Rtn_ship_door_outside_102 ()
+func void Rtn_ship_door_open_102 ()
 {
-	TA_Stand			(00,00,	23,00,"SHIP_BLOCKED_DOOR_OUTSIDE_RIGGER");
-	TA_Stand			(23,00,	24,00,"SHIP_BLOCKED_DOOR_OUTSIDE_RIGGER");
+	TA_Stand			(00,00,	23,00,"SHIP_BLOCKED_DOOR_INSIDE_RIGGER");
+	TA_Stand			(23,00,	24,00,"SHIP_BLOCKED_DOOR_INSIDE_RIGGER");
 };
 

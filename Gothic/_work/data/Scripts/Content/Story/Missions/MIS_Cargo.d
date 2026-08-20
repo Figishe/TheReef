@@ -1,20 +1,56 @@
-var int CargoShipDoorTried;
+var int Cargo_ShipDoorTried;
 
 func int CARGO_SHIP_DOOR_USE_CONDITION()
 {
-	//if (Hlp_GetInstanceID(self) != hero)
-    //{
-    //    return true;
-    //};
+	if !Npc_IsPlayer(self)
+    {
+        return true;
+    };
 
-	CargoShipDoorTried = TRUE;
 	AI_Output(hero, NULL, "DIA_HERO_SHIP_DOOR_USE_COMMENT_00_15"); //Не поддается.
+
+	if !Cargo_ShipDoorTried
+	{
+		AI_Wait(hero, 0.5);
+		AI_Function(hero, MIS_Cargo_ShipDoorTried);
+	};
+
 	return false;
+};
+
+func void MIS_Cargo_ShipDoorTried()
+{
+	Cargo_ShipDoorTried = true;
+};	
+
+func void Cargo_RiggerClimbOutDone()
+{
+	Npc_ExchangeRoutine(self, "ship_door_open");
+	AI_ContinueRoutine(self);
+};
+
+func void ZS_Cargo_RiggerClimbOut()
+{
+	C_ZSInit();
+	Npc_PercDisable(self, PERC_ASSESSTALK);
+	AI_SetWalkmode(self, NPC_RUN);
+	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_CLIMB");
+	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_CLIMB_001");
+	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_CLIMB_002");
+	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_CLIMB_003");
+	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_CLIMB_004");
+	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_OUTSIDE_RIGGER");
+	AI_AlignToWP(self);
+	AI_UseMob(self, "DOOR", 1);
+	AI_UseMob(self, "DOOR", -1);
+	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_INSIDE_RIGGER");
+	AI_Function(self, Cargo_RiggerClimbOutDone);
 };
 
 func void Cargo_StartRiggerClimbOut()
 {
-	Npc_ExchangeRoutine(Rigger, "ship_door_outside");
+	Npc_ClearAIQueue(Rigger);
+	AI_StartState(Rigger, ZS_Cargo_RiggerClimbOut, 1, "");
 };
 
 instance DIA_Baron_ShipDoorBlocked (C_INFO)
@@ -29,7 +65,7 @@ instance DIA_Baron_ShipDoorBlocked (C_INFO)
 
 func int DIA_Baron_ShipDoorBlocked_Condition()
 {
-	return (MIS_Cargo_status == MIS_ACTIVE) && CargoShipDoorTried;
+	return (MIS_Cargo_status == MIS_ACTIVE) && Cargo_ShipDoorTried;
 };
 
 func void DIA_Baron_ShipDoorBlocked_Info()
@@ -49,6 +85,7 @@ func void DIA_Baron_ShipDoorBlocked_Info()
 	AI_StopLookAt(self);
 
 	TRIA_Finish();
+	AI_StopProcessInfos(self);
 	AI_Function(hero, Cargo_StartRiggerClimbOut);
 };
 
@@ -57,7 +94,7 @@ func void DIA_Baron_ShipDoorBlocked_Info()
 func void MIS_Debug_Clear_Cargo()
 {
 	MIS_Cargo_status = MIS_INACTIVE;
-	CargoShipDoorTried = FALSE;
+	Cargo_ShipDoorTried = FALSE;
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipDoorBlocked, FALSE);
 };
 
@@ -85,7 +122,7 @@ func void MIS_Debug_Enter_CargoShipDoor()
 func void MIS_Debug_Finish_Cargo()
 {
 	MIS_Cargo_status = MIS_COMPLETED;
-	CargoShipDoorTried = TRUE;
+	Cargo_ShipDoorTried = TRUE;
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipDoorBlocked, TRUE);
-	Npc_ExchangeRoutine(Rigger, "ship_door_outside");
+	Npc_ExchangeRoutine(Rigger, "ship_door_open");
 };
