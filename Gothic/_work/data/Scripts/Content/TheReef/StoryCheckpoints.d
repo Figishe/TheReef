@@ -106,5 +106,21 @@ func void StoryDebug_Goto_Ascent2()
     MIS_Debug_Finish_Headache();
     MIS_Debug_Finish_WindCatcher();
     MIS_Debug_Apply_CrossbowStolen();
+    MIS_Crossbow_status = MIS_FAILED;
     MIS_Debug_Enter_Ascent2();
+};
+
+func void StoryDebug_Goto_ShipDoor()
+{
+    MIS_Debug_Finish_Intro();
+    MIS_Debug_Finish_Arrival();
+    MIS_Debug_Finish_DestroyedBridge();
+    MIS_Debug_Finish_Hunt();
+    MIS_Debug_Finish_Detour();
+    MIS_Debug_Finish_Headache();
+    MIS_Debug_Finish_WindCatcher();
+    MIS_Debug_Apply_CrossbowStolen();
+    MIS_Crossbow_status = MIS_FAILED;
+    MIS_Debug_Finish_Ascent();
+    MIS_Debug_Enter_CargoShipDoor();
 };

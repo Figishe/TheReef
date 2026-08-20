@@ -661,15 +661,15 @@ func void ZS_StartChapterThree()
 func void DIA_AscentLevel2Harpies_StartHeroFirstMovement()
 {
 	AI_StopProcessInfos(Rigger);
-	Npc_ExchangeRoutine(Baron, "attack_ship_harpies_follow_hero");
-	Npc_ExchangeRoutine(Rigger, "attack_ship_harpies_follow_hero");
+	Npc_ExchangeRoutine(Baron, "cargo_blocked_door_follow_hero");
+	Npc_ExchangeRoutine(Rigger, "cargo_blocked_door_follow_hero");
 };
 
 func void DIA_AscentLevel2Harpies_StartBaronFirstMovement()
 {
 	AI_StopProcessInfos(Rigger);
-	Npc_ExchangeRoutine(Baron, "attack_ship_harpies_lead");
-	Npc_ExchangeRoutine(Rigger, "attack_ship_harpies_follow_baron");
+	Npc_ExchangeRoutine(Baron, "cargo_blocked_door_lead");
+	Npc_ExchangeRoutine(Rigger, "cargo_blocked_door_follow_baron");
 };
 
 func void DIA_Baron_AscentLevel2HarpiesCrossbow_Info()
@@ -773,6 +773,9 @@ func int DIA_Rigger_AscentLevel2HarpiesReport_Condition()
 
 func void DIA_Rigger_AscentLevel2HarpiesReport_Info()
 {
+	MIS_Ascent_status = MIS_COMPLETED;
+	MIS_Cargo_status = MIS_ACTIVE;
+
 	Info_ClearChoices(DIA_Rigger_AscentLevel2HarpiesReport);
 
 	TRIA_Invite(Baron);
