@@ -214,6 +214,12 @@ func void Rtn_cargo_blocked_door_follow_baron_102 ()
 	TA_FollowBaron		(23,00,	24,00,"SHIP_BLOCKED_DOOR_INSIDE_RIGGER");
 };
 
+
+func void Rtn_cargo_blocked_door_stay_102 ()
+{
+	TA_Stand		(00,00,	23,00,"SHIP_BLOCKED_DOOR_INSIDE_RIGGER");
+	TA_Stand		(23,00,	24,00,"SHIP_BLOCKED_DOOR_INSIDE_RIGGER");
+};
 func void Rtn_reach_ship_winch_102 ()
 {
 	TA_FollowBaron			(00,00,	23,00,"SHIP_WINCH_RIGGER");

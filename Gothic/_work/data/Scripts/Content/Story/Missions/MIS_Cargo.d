@@ -62,10 +62,13 @@ func void MIS_Cargo_ShipDoorTried()
 func void Cargo_RiggerClimbOutDone()
 {
 	LogOnscreen("Cargo_RiggerClimbOutDone");
+	
+	Npc_ClearAIQueue(Rigger);
 	Npc_ExchangeRoutine(Rigger, "reach_ship_winch");
 	AI_ContinueRoutine(Rigger);
-	Npc_ExchangeRoutine(Baron, "reach_ship_winch");
+	
 	Npc_ClearAIQueue(Baron);
+	Npc_ExchangeRoutine(Baron, "reach_ship_winch");
 	AI_ContinueRoutine(Baron);
 };
 
@@ -80,14 +83,14 @@ func void ZS_Cargo_RiggerClimbOut()
 	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_CLIMB_003");
 	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_CLIMB_004");
 	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_OUTSIDE_RIGGER");
-	AI_Output(self, hero, "DIA_RIGGER_SHIP_DOOR_UNBLOCKED_00_05");
+	AI_Output(self, null, "DIA_RIGGER_SHIP_DOOR_UNBLOCKED_00_05"); //Балкой привалило.
+	AI_Function_NS(self, Snd_Play3D, self, "PILLAR_CRASH");
 	AI_Wait(self, 1);
 	AI_AlignToWP(self);
 	AI_UseMob(self, "DOOR", 1);
 	AI_UseMob(self, "DOOR", -1);
-	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_INSIDE_RIGGER");
 	AI_WaitTillEnd(Baron, self);
-	AI_Output(Baron, hero, "DIA_RIGGER_SHIP_DOOR_UNBLOCKED_01_10");
+	AI_Output(Baron, null, "DIA_RIGGER_SHIP_DOOR_UNBLOCKED_01_10"); //Вперёд, на корму.
 	AI_WaitTillEnd(self, Baron);
 	AI_Function(self, Cargo_RiggerClimbOutDone);
 };
@@ -115,6 +118,9 @@ func int DIA_Baron_ShipDoorBlocked_Condition()
 
 func void DIA_Baron_ShipDoorBlocked_Info()
 {
+	Npc_ExchangeRoutine(Rigger, "cargo_blocked_door_stay");
+	AI_ContinueRoutine(Rigger);
+
 	TRIA_Invite(Rigger);
 	TRIA_Start();
 
@@ -131,6 +137,7 @@ func void DIA_Baron_ShipDoorBlocked_Info()
 
 	TRIA_Finish();
 	AI_StopProcessInfos(self);
+
 	AI_Function(hero, Cargo_StartRiggerClimbOut);
 };
 
