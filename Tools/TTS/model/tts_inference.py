@@ -1,4 +1,5 @@
 import os
+import re
 
 import torch
 import soundfile as sf
@@ -156,8 +157,38 @@ class TtsInference:
         df = df[df[DialogueModel.APPROVED_VO].isna()]
         self.generate(df)
 
-    def generate_single(self, df, vo_name: str, text_override: str = None, mood_override: str = None, n_attempts: int = 8):
-        df_fixed_line = df[df[DialogueModel.VO_NAME] == vo_name]
+    @staticmethod
+    def _normalize_line_lookup(text: str) -> str:
+        text = re.sub(r"[,.]", "", str(text).casefold())
+        return " ".join(text.split())
+
+    def generate_single(
+        self,
+        df,
+        vo_name: str | None = None,
+        text_override: str = None,
+        mood_override: str = None,
+        n_attempts: int = 8,
+        *,
+        line_text: str | None = None,
+    ):
+        if (vo_name is None) == (line_text is None):
+            raise ValueError("Specify exactly one of vo_name or line_text")
+
+        if line_text is not None:
+            normalized_line = self._normalize_line_lookup(line_text)
+            normalized_lines = df[DialogueModel.LINE].map(self._normalize_line_lookup)
+            df_fixed_line = df[normalized_lines == normalized_line]
+        else:
+            df_fixed_line = df[df[DialogueModel.VO_NAME] == vo_name]
+
+        if df_fixed_line.empty:
+            selector = f"line_text={line_text!r}" if line_text is not None else f"vo_name={vo_name!r}"
+            raise ValueError(f"Dialogue line not found for {selector}")
+        if len(df_fixed_line) > 1:
+            vo_names = ", ".join(df_fixed_line[DialogueModel.VO_NAME].tolist())
+            raise ValueError(f"Dialogue line is ambiguous; matching VO names: {vo_names}")
+
         if text_override is not None:
             df_fixed_line = df_fixed_line.copy()
             df_fixed_line[DialogueModel.LINE_TTS] = text_override
