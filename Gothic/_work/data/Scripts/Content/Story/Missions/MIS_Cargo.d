@@ -1,5 +1,41 @@
 var int Cargo_ShipDoorTried;
 
+
+instance DIA_Baron_ShipHarpiesDefeated (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 1;
+	condition	= DIA_Baron_ShipHarpiesDefeated_Condition;
+	information	= DIA_Baron_ShipHarpiesDefeated_Info;
+	permanent	= false;
+	important	= true;
+};
+
+func int DIA_Baron_ShipHarpiesDefeated_Condition()
+{
+	if (MIS_Cargo_status != MIS_ACTIVE) { return false; };
+	return  (Npc_GetDistToWP(Rigger, "SHIP_BLOCKED_DOOR_INSIDE_RIGGER") <= Dist_WaypointFar)
+		&& (Npc_GetDistToWP(Baron, "SHIP_BLOCKED_DOOR_INSIDE_BARON") <= Dist_WaypointFar);
+
+};
+
+func void DIA_Baron_ShipHarpiesDefeated_Info()
+{
+	AI_TurnToNpc(Rigger, Baron);
+	TRIA_Invite(Rigger);
+	TRIA_Start();
+	AI_Output(self, other, "DIA_BARON_SHIP_HARPIES_DEFEATED_00_10"); //Остальные твари решили не высовываться. Тем лучше для них.
+	AI_Output(self, other, "DIA_BARON_SHIP_HARPIES_DEFEATED_01_10"); //Идем, нам нужно выбраться на корму.
+	TRIA_Next(Rigger);
+	AI_Output(self, other, "DIA_BARON_SHIP_HARPIES_DEFEATED_02_05"); //На корму? А груз не в трюме?
+	TRIA_Next(Baron);
+	AI_LookAtNpc(self, Rigger);
+	AI_Output(self, other, "DIA_BARON_SHIP_HARPIES_DEFEATED_03_10"); //Вы все увидите.
+	TRIA_Finish();
+	AI_StopProcessInfos(self);
+};
+
+
 func int CARGO_SHIP_DOOR_USE_CONDITION()
 {
 	if !Npc_IsPlayer(self)
@@ -7,7 +43,7 @@ func int CARGO_SHIP_DOOR_USE_CONDITION()
         return true;
     };
 
-	AI_Output(hero, NULL, "DIA_HERO_SHIP_DOOR_USE_COMMENT_00_15"); //Не поддается.
+	AI_Output(hero, NULL, "DIA_BARON_SHIP_DOOR_USE_COMMENT_00_15"); //Не поддается.
 
 	if !Cargo_ShipDoorTried
 	{
@@ -25,8 +61,12 @@ func void MIS_Cargo_ShipDoorTried()
 
 func void Cargo_RiggerClimbOutDone()
 {
-	Npc_ExchangeRoutine(self, "ship_door_open");
-	AI_ContinueRoutine(self);
+	LogOnscreen("Cargo_RiggerClimbOutDone");
+	Npc_ExchangeRoutine(Rigger, "reach_ship_winch");
+	AI_ContinueRoutine(Rigger);
+	Npc_ExchangeRoutine(Baron, "reach_ship_winch");
+	Npc_ClearAIQueue(Baron);
+	AI_ContinueRoutine(Baron);
 };
 
 func void ZS_Cargo_RiggerClimbOut()
@@ -40,10 +80,15 @@ func void ZS_Cargo_RiggerClimbOut()
 	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_CLIMB_003");
 	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_CLIMB_004");
 	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_OUTSIDE_RIGGER");
+	AI_Output(self, hero, "DIA_RIGGER_SHIP_DOOR_UNBLOCKED_00_05");
+	AI_Wait(self, 1);
 	AI_AlignToWP(self);
 	AI_UseMob(self, "DOOR", 1);
 	AI_UseMob(self, "DOOR", -1);
 	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_INSIDE_RIGGER");
+	AI_WaitTillEnd(Baron, self);
+	AI_Output(Baron, hero, "DIA_RIGGER_SHIP_DOOR_UNBLOCKED_01_10");
+	AI_WaitTillEnd(self, Baron);
 	AI_Function(self, Cargo_RiggerClimbOutDone);
 };
 
@@ -65,7 +110,7 @@ instance DIA_Baron_ShipDoorBlocked (C_INFO)
 
 func int DIA_Baron_ShipDoorBlocked_Condition()
 {
-	return (MIS_Cargo_status == MIS_ACTIVE) && Cargo_ShipDoorTried;
+	return (MIS_Cargo_status == MIS_ACTIVE) && Cargo_ShipDoorTried && Npc_KnowsInfo(hero, DIA_Baron_ShipHarpiesDefeated);
 };
 
 func void DIA_Baron_ShipDoorBlocked_Info()
@@ -124,5 +169,5 @@ func void MIS_Debug_Finish_Cargo()
 	MIS_Cargo_status = MIS_COMPLETED;
 	Cargo_ShipDoorTried = TRUE;
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipDoorBlocked, TRUE);
-	Npc_ExchangeRoutine(Rigger, "ship_door_open");
+	Npc_ExchangeRoutine(Rigger, "reach_ship_winch");
 };
