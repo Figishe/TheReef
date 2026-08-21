@@ -1,4 +1,4 @@
-const string STORY_DEBUG_HELP = "goto story bridge|barn|hunt|detour|slope|wreck|camp|crossbow|foliant|ascent2|ship_door";
+const string STORY_DEBUG_HELP = "goto story bridge|barn|hunt|detour|slope|wreck|camp|crossbow|foliant|ascent2|ship_door|chain";
 
 func void StoryDebug_EnsureHasItem(var C_NPC npc, var int itemInstance)
 {
@@ -109,6 +109,11 @@ func int StoryDebug_ApplyCheckpoint(var string checkpoint)
     {
         StoryDebug_PrepareChapterTwoHero();
         StoryDebug_Goto_ShipDoor();
+    }
+    else if (Hlp_StrCmp(checkpoint, "CHAIN"))
+    {
+        StoryDebug_PrepareChapterTwoHero();
+        StoryDebug_Goto_Chain();
     }
     else
     {

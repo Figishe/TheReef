@@ -1,5 +1,10 @@
 var int CHAIN_CHOICE_ACTIVE;
 
+func int CARGO_SHIP_WINCH_USE_CONDITION()
+{
+    return CARGO_CHAIN_WINCH_USE_CONDITION();
+};
+
 
 func int EVT_WINCH_S1()
 {

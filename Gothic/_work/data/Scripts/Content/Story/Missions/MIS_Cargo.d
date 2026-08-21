@@ -1,4 +1,7 @@
 var int Cargo_ShipDoorTried;
+var int Cargo_ChainWinchTried;
+var int Cargo_ChainTryIgnored;
+var int Cargo_ChainResolved;
 
 
 instance DIA_Baron_ShipHarpiesDefeated (C_INFO)
@@ -141,13 +144,254 @@ func void DIA_Baron_ShipDoorBlocked_Info()
 	AI_Function(hero, Cargo_StartRiggerClimbOut);
 };
 
+// ------------------ Ship chain -------------------
+
+instance DIA_Baron_ChainFirstLook (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 1;
+	condition	= DIA_Baron_ChainFirstLook_Condition;
+	information	= DIA_Baron_ChainFirstLook_Info;
+	permanent	= false;
+	important	= true;
+};
+
+func int DIA_Baron_ChainFirstLook_Condition()
+{
+	if (MIS_Cargo_status != MIS_ACTIVE) { return false; };
+	if !Npc_KnowsInfo(hero, DIA_Baron_ShipDoorBlocked) { return false; };
+
+	return  (Npc_GetDistToWP(hero, "SHIP_WINCH_HERO") <= Dist_WaypointFar)
+		&& (Npc_GetDistToWP(Baron, "SHIP_WINCH_BARON") <= Dist_WaypointFar)
+		&& (Npc_GetDistToWP(Rigger, "SHIP_WINCH_RIGGER") <= Dist_WaypointFar);
+};
+
+func void DIA_Baron_ChainFirstLook_Info()
+{
+	AI_Output(self, other, "DIA_BARON_CHAIN_FIRST_LOOK_00_10"); //Боцман! Проверь лебедку. Это по твоей части.
+	AI_Output(self, other, "DIA_BARON_CHAIN_FIRST_LOOK_01_10"); //Сможешь поднять груз?
+	AI_Output(other, self, "DIA_BARON_CHAIN_FIRST_LOOK_02_15"); //Посмотрю, выйдет ли.
+	AI_StopProcessInfos(self);
+};
+
+func void MIS_Cargo_SetChainWinchTried()
+{
+	Cargo_ChainWinchTried = true;
+};
+
+func int CARGO_CHAIN_WINCH_USE_CONDITION()
+{
+	if !Npc_IsPlayer(self)
+	{
+		return true;
+	};
+
+	if (MIS_Cargo_status != MIS_ACTIVE)
+	{
+		return true;
+	};
+
+	if Npc_KnowsInfo(hero, DIA_Baron_ChainFirstLook)
+	&& !Cargo_ChainWinchTried
+	&& !Cargo_ChainTryIgnored
+	&& !Cargo_ChainResolved
+	{
+		AI_Output(hero, NULL, "DIA_RIGGER_CHAIN_STUCK_REPORT_00_15"); //Заклинило.
+		AI_Wait(hero, 0.5);
+		AI_Function(hero, MIS_Cargo_SetChainWinchTried);
+	};
+
+	return false;
+};
+
+func void MIS_Cargo_StartChainDescent()
+{
+	Npc_ClearAIQueue(Baron);
+	Npc_ExchangeRoutine(Baron, "cargo_chain_follow_hero");
+	AI_ContinueRoutine(Baron);
+
+	Npc_ClearAIQueue(Rigger);
+	Npc_ExchangeRoutine(Rigger, "cargo_chain_follow_baron");
+	AI_ContinueRoutine(Rigger);
+};
+
+func void MIS_Cargo_PlayChainNeedDescent(var int winchTried)
+{
+	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_00_10"); //На удачу тут полагаться не стоит.
+
+	if winchTried
+	{
+		AI_Output(other, self, "DIA_BARON_CHAIN_NEED_DESCENT_01_15"); //Если ее заклинило, а мы надавим - цепь может оборваться.
+	}
+	else
+	{
+		AI_Output(other, self, "DIA_BARON_CHAIN_NEED_DESCENT_02_15"); //Нам не видно, как идет цепь. Если будем поднимать вслепую - груз может сорваться.
+	};
+
+	AI_Output(other, self, "DIA_BARON_CHAIN_NEED_DESCENT_03_15"); //Тут нужно больше времени, чтобы разобраться.
+
+	TRIA_Next(Rigger);
+	TRIA_Wait();
+	AI_LookAtNpc(self, other);
+	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_04_05"); //Тебе виднее, конечно.
+
+	TRIA_Next(Baron);
+	TRIA_Wait();
+	AI_LookAtNpc(self, other);
+	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_05_10"); //Нужно спускаться под корабль и смотреть на состояние цепи.
+
+	TRIA_Next(Rigger);
+	TRIA_Wait();
+	AI_LookAtNpc(self, Rigger);
+	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_00_05"); //Так а что там на цепи?
+
+	TRIA_Next(Baron);
+	TRIA_Wait();
+	AI_LookAtNpc(self, Rigger);
+	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_01_10"); //Там - тот груз, ради которого мы здесь.
+
+	TRIA_Next(Rigger);
+	TRIA_Wait();
+	AI_LookAtNpc(self, Rigger);
+	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_02_05"); //Груз на цепи? Что это за груз такой? Золотой якорь?
+
+	TRIA_Next(Baron);
+	TRIA_Wait();
+	AI_LookAtNpc(self, Rigger);
+	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_03_10"); //Даже не знаю, что на это отвечать.
+
+	TRIA_Next(Rigger);
+	TRIA_Wait();
+	AI_LookAtNpc(self, Rigger);
+	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_04_05"); //Если на цепи что-то и было, то это что-то теперь болтается под кораблем.
+	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_05_05"); //Если вообще не сорвалось в море.
+	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_06_05"); //Похоже, это единственный вариант узнать, что же там такое.
+
+	TRIA_Next(Baron);
+	TRIA_Wait();
+	AI_LookAtNpc(self, Rigger);
+	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_07_10"); //Без болтовни! Время идет. За дело.
+	AI_StopLookAt(self);
+};
+
+instance DIA_Baron_ChainStuckReport (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 1;
+	condition	= DIA_Baron_ChainStuckReport_Condition;
+	information	= DIA_Baron_ChainStuckReport_Info;
+	permanent	= false;
+	important	= true;
+};
+
+func int DIA_Baron_ChainStuckReport_Condition()
+{
+	return (MIS_Cargo_status == MIS_ACTIVE)
+		&& Cargo_ChainWinchTried
+		&& !Cargo_ChainTryIgnored
+		&& !Cargo_ChainResolved
+		&& Npc_KnowsInfo(hero, DIA_Baron_ChainFirstLook)
+		&& (Npc_GetDistToNpc(Rigger, Baron) <= Dist_WaypointFar);
+};
+
+func void DIA_Baron_ChainStuckReport_Info()
+{
+	Cargo_ChainResolved = true;
+
+	TRIA_Invite(Rigger);
+	TRIA_Start();
+
+
+	TRIA_Next(Rigger);
+	TRIA_Wait();
+	AI_LookAtNpc(self, Rigger);
+	AI_Output(self, other, "DIA_RIGGER_CHAIN_STUCK_REPORT_01_05"); //Давай крутанем сильнее! Может, цепь проскочит.
+
+	TRIA_Next(Baron);
+	TRIA_Wait();
+	AI_LookAtNpc(self, Rigger);
+	AI_Output(self, other, "DIA_RIGGER_CHAIN_STUCK_REPORT_02_10"); //Нет! Лебедку не трогать!
+
+	MIS_Cargo_PlayChainNeedDescent(true);
+
+	TRIA_Finish();
+	AI_StopProcessInfos(self);
+	AI_Function(hero, MIS_Cargo_StartChainDescent);
+};
+
+func void TRIGGER_SHIP_DESCENT()
+{
+	if (MIS_Cargo_status != MIS_ACTIVE) {
+		LogOnscreen("TRIGGER_SHIP_DESCENT: MIS_Cargo not active");
+		return;
+	};
+
+	if !Npc_KnowsInfo(hero, DIA_Baron_ChainFirstLook) {
+		LogOnscreen("TRIGGER_SHIP_DESCENT: No first look dialogue");
+		return;
+	};
+
+	if Cargo_ChainWinchTried || Cargo_ChainTryIgnored || Cargo_ChainResolved {
+		LogOnscreen("TRIGGER_SHIP_DESCENT: not actual anymore");
+		return;
+	};
+
+	LogOnscreen("TRIGGER_SHIP_DESCENT: set Cargo_ChainTryIgnored");
+	Cargo_ChainTryIgnored = true;
+	AI_Output(hero, NULL, "DIA_BARON_CHAIN_BETTER_GO_DOWN_00_15"); //Лучше посмотрю, что там снизу!
+	MIS_Cargo_StartChainDescent();
+};
+
+instance DIA_Baron_ChainOrderIgnored (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 1;
+	condition	= DIA_Baron_ChainOrderIgnored_Condition;
+	information	= DIA_Baron_ChainOrderIgnored_Info;
+	permanent	= false;
+	important	= true;
+};
+
+func int DIA_Baron_ChainOrderIgnored_Condition()
+{
+	return (MIS_Cargo_status == MIS_ACTIVE)
+		&& Cargo_ChainTryIgnored
+		&& !Cargo_ChainResolved
+		&& (Npc_GetDistToNpc(Rigger, Baron) <= Dist_WaypointFar);
+};
+
+func void DIA_Baron_ChainOrderIgnored_Info()
+{
+	Cargo_ChainResolved = true;
+
+	TRIA_Invite(Rigger);
+	TRIA_Start();
+
+	AI_Output(self, other, "DIA_BARON_CHAIN_ORDER_IGNORED_00_10"); //Ты решил меня проигнорировать?
+	AI_Output(other, self, "DIA_BARON_CHAIN_ORDER_IGNORED_01_15"); //Поднимать груз вслепую небезопасно.
+	AI_Output(self, other, "DIA_BARON_CHAIN_ORDER_IGNORED_02_10"); //Впрочем, решение и правда было поспешным.
+	AI_Output(self, other, "DIA_BARON_CHAIN_ORDER_IGNORED_03_10"); //Пожалуй, я соглашусь.
+
+	MIS_Cargo_PlayChainNeedDescent(false);
+
+	TRIA_Finish();
+	AI_StopProcessInfos(self);
+	AI_Function(hero, MIS_Cargo_StartChainDescent);
+};
+
 // ------------------ Debug -------------------
 
 func void MIS_Debug_Clear_Cargo()
 {
 	MIS_Cargo_status = MIS_INACTIVE;
 	Cargo_ShipDoorTried = FALSE;
+	Cargo_ChainWinchTried = FALSE;
+	Cargo_ChainTryIgnored = FALSE;
+	Cargo_ChainResolved = FALSE;
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipDoorBlocked, FALSE);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainFirstLook, FALSE);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainStuckReport, FALSE);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainOrderIgnored, FALSE);
 };
 
 func void MIS_Debug_Enter_CargoShipDoor()
@@ -171,10 +415,30 @@ func void MIS_Debug_Enter_CargoShipDoor()
 	AI_Teleport(Rigger, "SHIP_BLOCKED_DOOR_INSIDE_RIGGER");
 };
 
+func void MIS_Debug_Enter_CargoChain()
+{
+	MIS_Debug_PrepareActors();
+	MIS_Debug_Clear_Cargo();
+	Kapitel = 3;
+	MIS_Cargo_status = MIS_ACTIVE;
+	Cargo_ShipDoorTried = TRUE;
+	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipHarpiesDefeated, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipDoorBlocked, TRUE);
+	Npc_ExchangeRoutine(Baron, "reach_ship_winch");
+	Npc_ExchangeRoutine(Rigger, "reach_ship_winch");
+	SetWorldTimeFrozen(19, 00);
+	AI_Teleport(hero, "SHIP_WINCH_HERO");
+	AI_Teleport(Baron, "SHIP_WINCH_BARON");
+	AI_Teleport(Rigger, "SHIP_WINCH_RIGGER");
+};
+
 func void MIS_Debug_Finish_Cargo()
 {
 	MIS_Cargo_status = MIS_COMPLETED;
 	Cargo_ShipDoorTried = TRUE;
+	Cargo_ChainWinchTried = TRUE;
+	Cargo_ChainResolved = TRUE;
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipDoorBlocked, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainFirstLook, TRUE);
 	Npc_ExchangeRoutine(Rigger, "reach_ship_winch");
 };
