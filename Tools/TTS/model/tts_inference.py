@@ -29,7 +29,10 @@ class TtsInference:
         self.path_to_samples = path_to_samples
         self.out_path = out_path
         self.trim_silence = trim_silence
-        self.silence_trim_config = silence_trim_config or SilenceTrimConfig()
+        self.silence_trim_config = silence_trim_config or SilenceTrimConfig(
+            mode="rms",
+            threshold_dbfs=-70.0,
+        )
 
     BATCH_SIZE = 8
 

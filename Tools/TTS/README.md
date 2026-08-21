@@ -32,6 +32,11 @@ audio. The older sustained-energy detector is still available:
 Tools\TTS\.venv\Scripts\python.exe Tools\TTS\trim_leading_silence.py Tools\TTS\vo --mode rms --threshold-dbfs -45
 ```
 
+New audio produced by `TtsInference` is automatically trimmed with the
+sustained-energy detector at `-70 dBFS`, using a 10 ms analysis window,
+20 ms minimum sustained signal, and 20 ms of preserved pre-roll. Pass an
+explicit `SilenceTrimConfig` to override these generation defaults.
+
 Automatic trimming can be disabled for an experiment with:
 
 ```python
