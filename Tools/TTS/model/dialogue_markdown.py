@@ -215,8 +215,5 @@ def parse_dialogue_file(path: str | Path) -> ParsedDialogueFile:
     for dialogue in dialogues:
         if not dialogue.sections:
             raise _error(source, dialogue.line_number, f"dialogue has no sections: {dialogue.uid}")
-        for section in dialogue.sections:
-            if not section.has_table:
-                raise _error(source, section.line_number, f"section has no dialogue table: {section.uid}")
 
     return ParsedDialogueFile(source=source, dialogues=dialogues)
