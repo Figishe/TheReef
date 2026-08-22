@@ -3,7 +3,7 @@
 	url = git@github.com:Lehona/Ikarus.git
 [submodule "Gothic/_work/data/Scripts/Content/LeGo"]
 	path = Gothic/_work/data/Scripts/Content/LeGo
-	url = https://github.com/Lehona/LeGo.git
+	url = git@github.com:Figishe/LeGo.git
 [submodule "Obsidian"]
 	path = Obsidian
 	url = git@github.com:Figishe/TheReefObsidianVault.git
