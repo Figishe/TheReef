@@ -161,17 +161,23 @@ func int DIA_Baron_ChainFirstLook_Condition()
 	if !Npc_KnowsInfo(hero, DIA_Baron_ShipDoorBlocked) { return false; };
 
 	return  (Npc_GetDistToWP(hero, "SHIP_WINCH_HERO") <= Dist_WaypointFar)
-		&& (Npc_GetDistToWP(Baron, "SHIP_WINCH_BARON") <= Dist_WaypointFar)
+		&& (Npc_GetDistToWP(Baron, "SHIP_WINCH_BARON") <= Dist_WaypointMid)
 		&& (Npc_GetDistToWP(Rigger, "SHIP_WINCH_RIGGER") <= Dist_WaypointFar);
 };
 
 func void DIA_Baron_ChainFirstLook_Info()
 {
+	Wld_SendTrigger("CAM_SHIP_WINCH_FIRSTLOOK");
+	AI_GotoWP(self, "SHIP_WINCH_BARON");
+	AI_AlignToWP(self);
+	AI_GotoWP(Rigger, "SHIP_WINCH_RIGGER");
+	AI_AlignToWP(Rigger);
+	AI_Wait(self, 1);
 	AI_Output(self, other, "DIA_BARON_CHAIN_FIRST_LOOK_00_10"); //Боцман! Проверь лебедку. Это по твоей части.
 	AI_Output(self, other, "DIA_BARON_CHAIN_FIRST_LOOK_01_10"); //Сможешь поднять груз?
 	AI_Output(other, self, "DIA_BARON_CHAIN_FIRST_LOOK_02_15"); //Посмотрю, выйдет ли.
 	AI_StopProcessInfos(self);
-};
+};	
 
 func void MIS_Cargo_SetChainWinchTried()
 {
