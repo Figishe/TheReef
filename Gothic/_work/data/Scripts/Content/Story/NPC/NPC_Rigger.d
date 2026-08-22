@@ -238,6 +238,12 @@ func void Rtn_ship_descent_cliff_102 ()
 	TA_FollowBaron			(23,00,	24,00,"SHIP_DESCENT_CLIFF_RIGGER");
 };
 
+func void Rtn_ship_fetch_ropes_102 ()
+{
+	TA_Stand				(00,00,	23,00,"SHIP_WINCH_RIGGER");
+	TA_Stand				(23,00,	24,00,"SHIP_WINCH_RIGGER");
+};
+
 func void Rtn_ship_grotto_102 ()
 {
 	TA_Smalltalk			(00,00,	23,00,"SHIP_GROTTO_RIGGER");

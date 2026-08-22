@@ -398,6 +398,107 @@ func void TRIGGER_SHIP_DESCENT_CAVE_CLIFF()
 };
 
 
+instance DIA_Rigger_ShipDescent (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 1;
+	condition	= DIA_Rigger_ShipDescent_Condition;
+	information	= DIA_Rigger_ShipDescent_Info;
+	permanent	= false;
+	important	= true;
+};
+
+func int DIA_Rigger_ShipDescent_Condition()
+{
+	if (MIS_Cargo_status != MIS_ACTIVE) { return false; };
+	if Cargo_CaveDescentPassed { return false; };
+
+	return (Npc_GetDistToWP(Rigger, "SHIP_DESCENT_CLIFF_RIGGER") <= Dist_WaypointFar)
+		&& (Npc_GetDistToWP(Baron, "SHIP_DESCENT_CLIFF_BARON") <= Dist_WaypointFar);
+};
+
+func void DIA_Rigger_ShipDescent_Info()
+{
+	TRIA_Invite(Baron);
+	TRIA_Start();
+
+	Wld_SendTrigger("CAM_SHIP_DESCENT_CLIFF_APPROACH");
+	
+	AI_GotoWP(hero, "SHIP_DESCENT_CLIFF_HERO");
+	AI_GotoWP(self, "SHIP_DESCENT_CLIFF_RIGGER");
+	AI_AlignToWP(self);
+	AI_PointAt(self, "SHIP_DESCENT_CAVE_ENTRANCE");
+	AI_Wait(self, 2);
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_00_05"); //Пещера, кажется, ведет вниз...
+	AI_StopPointAt(self);
+
+	TRIA_Next(Baron);
+	TRIA_Wait();
+	AI_GotoWP(self, "SHIP_DESCENT_CAVE_ENTRANCE");
+	AI_WaitTillEnd(hero, self);
+	AI_TurnToNpc(hero, self);
+	AI_Wait(self, 0.5);
+	AI_TurnToNpc(self, Baron); // TRIA swap magic
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_01_10"); //Оттуда веет холодом. Значит, воздух проходит и там где-то есть второй выход.
+
+	TRIA_Next(Rigger);
+	TRIA_Wait();
+	AI_TurnToNpc(self, Baron);
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_02_05"); //Я через пещеру ни за что не полезу первым!
+
+	TRIA_Next(Baron);
+	TRIA_Wait();
+	AI_LookAtNpc(self, Baron); // TRIA swap magic
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_03_10"); //Давай, готовь тогда веревки. Здесь по скале спуститься можно?
+
+	TRIA_Next(Rigger);
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_04_05"); //Спуститься можно. Но нужно время.
+
+	TRIA_Next(Baron);
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_05_10"); //Время, время... Времени мало. Скоро и солнце зайдет.
+	AI_LookAtNpc(self, hero);
+
+	TRIA_Next(Rigger);
+	TRIA_Wait();
+	AI_TurnToNpc(self, other);
+	AI_WaitTillEnd(other, self);
+	AI_StopLookAt(self);
+	AI_TurnToNpc(other, self);
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_06_05"); //Что скажешь? Проверишь пока, может, есть путь через пещеру?
+	AI_Output(other, self, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_07_15"); //Ну, меня пещеры не пугают.
+
+	TRIA_Next(Baron);
+	TRIA_Wait();
+	AI_StopLookAt(self);
+	AI_WaitTillEnd(other, self);
+	AI_TurnToNpc(self, other);
+	AI_TurnToNpc(other, self);
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_08_10"); //Тогда проверь, есть ли там спуск. Вдруг это будет проще.
+	AI_LookAtNpc(self, Baron); // TRIA swap magic
+
+	TRIA_Next(Rigger);
+	TRIA_Wait();
+	AI_TurnToNpc(self, Baron);
+	AI_TurnToNpc(Baron, self);
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_RIGGER_PLAN_00_05"); //А я тогда корабельные ванты использую для спуска. Думаю, получится сделать из них лестницу.
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_RIGGER_PLAN_01_05"); //В общем, я назад на корабль - и обратно.
+
+	TRIA_Next(Baron);
+	TRIA_Wait();
+	AI_TurnToNpc(self, Baron); // TRIA swap magic
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_RIGGER_PLAN_02_10"); //Поторопись! Клянусь Инносом, если ты будешь шариться там, чтобы прикарманить что-то...
+
+	TRIA_Next(Rigger);
+	TRIA_Wait();
+	AI_LookAtNpc(self, Baron);
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_RIGGER_PLAN_03_05"); //Да понял я, понял! Я ни о чем таком и не думал.
+
+	AI_StopLookAt(self);
+	TRIA_Finish();
+	AI_StopProcessInfos(self);
+
+	Npc_ExchangeRoutine(self, "ship_fetch_ropes");
+};
 
 // ------------------ Debug -------------------
 
@@ -407,10 +508,23 @@ func void MIS_Debug_Clear_Cargo()
 	Cargo_ShipDoorTried = false;
 	Cargo_ChainWinchTried = false;
 	Cargo_ChainTryIgnored = false;
+	Cargo_CaveDescentPassed = false;
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipDoorBlocked, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainFirstLook, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainStuckReport, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainOrderIgnored, false);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_ShipDescent, false);
+};
+
+func void MIS_Debug_Cargo_ClearHarpies()
+{
+	B_KillNpc(Harpie_Ship_1);
+	B_KillNpc(Harpie_Ship_2);
+	B_KillNpc(Harpie_Ship_3);
+	B_KillNpc(Harpie_Ship_4);
+	B_KillNpc(Harpie_Ship_5);
+	B_KillNpc(Harpie_Ship_6);
+	B_KillNpc(Harpie_Ship_7);
 };
 
 func void MIS_Debug_Enter_CargoShipDoor()
@@ -419,13 +533,7 @@ func void MIS_Debug_Enter_CargoShipDoor()
 	MIS_Debug_Clear_Cargo();
 	Kapitel = 3;
 	MIS_Cargo_status = MIS_ACTIVE;
-	B_KillNpc(Harpie_Ship_1);
-	B_KillNpc(Harpie_Ship_2);
-	B_KillNpc(Harpie_Ship_3);
-	B_KillNpc(Harpie_Ship_4);
-	B_KillNpc(Harpie_Ship_5);
-	B_KillNpc(Harpie_Ship_6);
-	B_KillNpc(Harpie_Ship_7);
+	MIS_Debug_Cargo_ClearHarpies();
 	Npc_ExchangeRoutine(Baron, "cargo_blocked_door_follow_hero");
 	Npc_ExchangeRoutine(Rigger, "cargo_blocked_door_follow_hero");
 	SetWorldTimeFrozen(19, 00);
@@ -441,6 +549,7 @@ func void MIS_Debug_Enter_CargoChain()
 	Kapitel = 3;
 	MIS_Cargo_status = MIS_ACTIVE;
 	Cargo_ShipDoorTried = TRUE;
+	MIS_Debug_Cargo_ClearHarpies();
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipHarpiesDefeated, TRUE);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipDoorBlocked, TRUE);
 	Npc_ExchangeRoutine(Baron, "reach_ship_winch");
@@ -451,13 +560,39 @@ func void MIS_Debug_Enter_CargoChain()
 	AI_Teleport(Rigger, "SHIP_WINCH_RIGGER");
 };
 
+
+func void MIS_Debug_Enter_CargoShipDescent()
+{
+	MIS_Debug_PrepareActors();
+	MIS_Debug_Clear_Cargo();
+	Kapitel = 3;
+	MIS_Cargo_status = MIS_ACTIVE;
+	Cargo_ShipDoorTried = true;
+	Cargo_ChainWinchTried = true;
+	Cargo_CaveDescentPassed = false;
+	MIS_Debug_Cargo_ClearHarpies();
+	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipHarpiesDefeated, true);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipDoorBlocked, true);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainFirstLook, true);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainStuckReport, true);
+	Npc_ExchangeRoutine(Baron, "ship_descent_cliff");
+	Npc_ExchangeRoutine(Rigger, "ship_descent_cliff");
+	SetWorldTimeFrozen(19, 00);
+	AI_Teleport(hero, "SHIP_DESCENT_CLIFF_HERO");
+	AI_Teleport(Baron, "SHIP_DESCENT_CLIFF_BARON");
+	AI_Teleport(Rigger, "SHIP_DESCENT_CLIFF_RIGGER");
+};
+
 func void MIS_Debug_Finish_Cargo()
 {
 	MIS_Cargo_status = MIS_COMPLETED;
 	Cargo_ShipDoorTried = true;
 	Cargo_ChainWinchTried = true;
+	Cargo_CaveDescentPassed = true;
+	MIS_Debug_Cargo_ClearHarpies();
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipDoorBlocked, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainFirstLook, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainStuckReport, true);
-	Npc_ExchangeRoutine(Rigger, "reach_ship_winch");
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_ShipDescent, true);
+	Npc_ExchangeRoutine(Rigger, "ship_fetch_ropes");
 };
