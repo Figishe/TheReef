@@ -1,7 +1,6 @@
 var int Cargo_ShipDoorTried;
 var int Cargo_ChainWinchTried;
 var int Cargo_ChainTryIgnored;
-var int Cargo_ChainResolved;
 
 
 instance DIA_Baron_ShipHarpiesDefeated (C_INFO)
@@ -179,7 +178,7 @@ func void MIS_Cargo_SetChainWinchTried()
 	Cargo_ChainWinchTried = true;
 };
 
-func int CARGO_CHAIN_WINCH_USE_CONDITION()
+func int CARGO_SHIP_WINCH_USE_CONDITION()
 {
 	if !Npc_IsPlayer(self)
 	{
@@ -188,13 +187,10 @@ func int CARGO_CHAIN_WINCH_USE_CONDITION()
 
 	if (MIS_Cargo_status != MIS_ACTIVE)
 	{
-		return true;
+		return false;
 	};
 
-	if Npc_KnowsInfo(hero, DIA_Baron_ChainFirstLook)
-	&& !Cargo_ChainWinchTried
-	&& !Cargo_ChainTryIgnored
-	&& !Cargo_ChainResolved
+	if !Cargo_ChainWinchTried
 	{
 		AI_Output(hero, NULL, "DIA_RIGGER_CHAIN_STUCK_REPORT_00_15"); //Заклинило.
 		AI_Wait(hero, 0.5);
@@ -289,15 +285,13 @@ func int DIA_Baron_ChainStuckReport_Condition()
 	return (MIS_Cargo_status == MIS_ACTIVE)
 		&& Cargo_ChainWinchTried
 		&& !Cargo_ChainTryIgnored
-		&& !Cargo_ChainResolved
 		&& Npc_KnowsInfo(hero, DIA_Baron_ChainFirstLook)
+		&& !Npc_KnowsInfo(hero, DIA_Baron_ChainOrderIgnored)
 		&& (Npc_GetDistToNpc(Rigger, Baron) <= Dist_WaypointFar);
 };
 
 func void DIA_Baron_ChainStuckReport_Info()
 {
-	Cargo_ChainResolved = true;
-
 	TRIA_Invite(Rigger);
 	TRIA_Start();
 
@@ -331,7 +325,7 @@ func void TRIGGER_SHIP_DESCENT()
 		return;
 	};
 
-	if Cargo_ChainWinchTried || Cargo_ChainTryIgnored || Cargo_ChainResolved {
+	if Cargo_ChainWinchTried || Cargo_ChainTryIgnored {
 		LogOnscreen("TRIGGER_SHIP_DESCENT: not actual anymore");
 		return;
 	};
@@ -356,14 +350,11 @@ func int DIA_Baron_ChainOrderIgnored_Condition()
 {
 	return (MIS_Cargo_status == MIS_ACTIVE)
 		&& Cargo_ChainTryIgnored
-		&& !Cargo_ChainResolved
 		&& (Npc_GetDistToNpc(Rigger, Baron) <= Dist_WaypointFar);
 };
 
 func void DIA_Baron_ChainOrderIgnored_Info()
 {
-	Cargo_ChainResolved = true;
-
 	TRIA_Invite(Rigger);
 	TRIA_Start();
 
@@ -384,14 +375,13 @@ func void DIA_Baron_ChainOrderIgnored_Info()
 func void MIS_Debug_Clear_Cargo()
 {
 	MIS_Cargo_status = MIS_INACTIVE;
-	Cargo_ShipDoorTried = FALSE;
-	Cargo_ChainWinchTried = FALSE;
-	Cargo_ChainTryIgnored = FALSE;
-	Cargo_ChainResolved = FALSE;
-	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipDoorBlocked, FALSE);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainFirstLook, FALSE);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainStuckReport, FALSE);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainOrderIgnored, FALSE);
+	Cargo_ShipDoorTried = false;
+	Cargo_ChainWinchTried = false;
+	Cargo_ChainTryIgnored = false;
+	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipDoorBlocked, false);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainFirstLook, false);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainStuckReport, false);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainOrderIgnored, false);
 };
 
 func void MIS_Debug_Enter_CargoShipDoor()
@@ -435,10 +425,10 @@ func void MIS_Debug_Enter_CargoChain()
 func void MIS_Debug_Finish_Cargo()
 {
 	MIS_Cargo_status = MIS_COMPLETED;
-	Cargo_ShipDoorTried = TRUE;
-	Cargo_ChainWinchTried = TRUE;
-	Cargo_ChainResolved = TRUE;
-	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipDoorBlocked, TRUE);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainFirstLook, TRUE);
+	Cargo_ShipDoorTried = true;
+	Cargo_ChainWinchTried = true;
+	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipDoorBlocked, true);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainFirstLook, true);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainStuckReport, true);
 	Npc_ExchangeRoutine(Rigger, "reach_ship_winch");
 };
