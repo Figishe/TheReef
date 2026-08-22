@@ -190,6 +190,9 @@ STORY\Missions\MIS_Crossbow.D
 STORY\Missions\MIS_Headache.D
 STORY\Missions\MIS_WindCatcher.D
 STORY\Missions\MIS_Ascent.D
+STORY\Missions\MIS_Cargo.D
+STORY\Missions\MIS_Final.D
+STORY\Events\ShipChainWinch.d
 STORY\Missions\*.D
 THEREEF\StoryCheckpoints.D
 THEREEF\StoryDebug.D

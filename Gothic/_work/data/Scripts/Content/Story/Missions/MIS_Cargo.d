@@ -207,28 +207,6 @@ func void MIS_Cargo_SetChainWinchTried()
 	Cargo_ChainWinchTried = true;
 };
 
-func int CARGO_SHIP_WINCH_USE_CONDITION()
-{
-	if !Npc_IsPlayer(self)
-	{
-		return true;
-	};
-
-	if (MIS_Cargo_status != MIS_ACTIVE)
-	{
-		return false;
-	};
-
-	if !Cargo_ChainWinchTried
-	{
-		AI_Output(hero, NULL, "DIA_RIGGER_CHAIN_STUCK_REPORT_00_15"); //Заклинило.
-		AI_Wait(hero, 0.5);
-		AI_Function(hero, MIS_Cargo_SetChainWinchTried);
-	};
-
-	return false;
-};
-
 func void MIS_Cargo_StartChainDescent()
 {
 	Npc_ClearAIQueue(Baron);

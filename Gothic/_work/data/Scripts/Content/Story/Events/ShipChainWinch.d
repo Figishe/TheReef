@@ -1,9 +1,36 @@
 var int CHAIN_CHOICE_ACTIVE;
 
 
+func int CARGO_SHIP_WINCH_USE_CONDITION()
+{
+	if !Npc_IsPlayer(self)
+	{
+		return true;
+	};
+
+	if (Final_GrottoTrialogueFinished)
+	{
+		return true;
+	};
+
+	if (MIS_Cargo_status != MIS_ACTIVE)
+	{
+		return false;
+	};
+
+	if !Cargo_ChainWinchTried
+	{
+		AI_Output(hero, NULL, "DIA_RIGGER_CHAIN_STUCK_REPORT_00_15"); //Заклинило.
+		AI_Wait(hero, 0.5);
+		AI_Function(hero, MIS_Cargo_SetChainWinchTried);
+	};
+
+	return false;
+};
+
 func int EVT_WINCH_S1()
 {
-    G_PrintScreen	("EVT_WINCH_S1");
+    LogOnscreen	("EVT_WINCH_S1");
 
     CHAIN_CHOICE_ACTIVE = 1;
 
