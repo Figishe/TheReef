@@ -155,3 +155,25 @@ func void StoryDebug_Goto_ShipDescent()
     MIS_Debug_Finish_Ascent();
     MIS_Debug_Enter_CargoShipDescent();
 };
+
+func void StoryDebug_Goto_Final(var int greedScore, var int fearScore)
+{
+    StoryDebug_Goto_ShipDescent();
+    MIS_Debug_Finish_Cargo();
+    MIS_Debug_Enter_Final(greedScore, fearScore);
+};
+
+func void StoryDebug_Goto_FinalGreed()
+{
+    StoryDebug_Goto_Final(100, 0);
+};
+
+func void StoryDebug_Goto_FinalNeutral()
+{
+    StoryDebug_Goto_Final(0, 0);
+};
+
+func void StoryDebug_Goto_FinalFear()
+{
+    StoryDebug_Goto_Final(0, 100);
+};

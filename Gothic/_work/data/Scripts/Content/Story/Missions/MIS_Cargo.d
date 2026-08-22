@@ -410,6 +410,8 @@ func void TRIGGER_SHIP_DESCENT_CAVE_CLIFF()
 
 	LogOnscreen("TRIGGER_SHIP_DESCENT_CAVE_CLIFF: Passed!");
 	Cargo_CaveDescentPassed = true;
+	MIS_Cargo_status = MIS_COMPLETED;
+	MIS_Final_status = MIS_ACTIVE;
 
 	Npc_ExchangeRoutine(Baron, "ship_grotto");
 	Npc_ExchangeRoutine(Rigger, "ship_grotto");
