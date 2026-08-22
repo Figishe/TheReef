@@ -551,6 +551,10 @@ name = "Set_Shadowbeast_Visuals"
 returns = "void"
 
 [[functions]]
+name = "Snd_Play3D"
+returns = "void"
+
+[[functions]]
 name = "ZS_MM_AllScheduler"
 returns = "void"
 

@@ -267,7 +267,6 @@ stage = "planks"
 anchors = [
     "BARN_MEADOW_022",
     "BARN_MEADOW_024",
-    "BARN_MEADOW_031",
     "BARN_MEADOW_034",
 ]
 
