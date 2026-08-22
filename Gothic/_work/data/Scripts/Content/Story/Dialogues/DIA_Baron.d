@@ -14,7 +14,14 @@ instance DIA_Baron_EXIT (C_INFO)
 
 func int DIA_Baron_EXIT_Condition()
 {
-	return 1;
+	if (Final_GrottoDialogueStarted && !Final_GrottoDialogueFinished) { 
+		// final dialogues are implemented as separate C_INFO, 
+		// but they should not be ignored and act like Options.
+		// Removing EXIT in this case forces 'option' behaviour.
+		return false; 
+	};
+
+	return true;
 };
 
 func void DIA_Baron_EXIT_Info()
