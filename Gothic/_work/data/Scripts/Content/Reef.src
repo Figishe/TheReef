@@ -25,6 +25,7 @@ THEREEF\AI_UseFakeItem.d
 
 STORY\STORY_GLOBALS.D
 THEREEF\TheReefStoryGlobals.d
+THEREEF\Antistuck.d
 THEREEF\RiggerMoralHUD.D
 THEREEF\RiggerMoral.D
 STORY\NPC_Globals.D
