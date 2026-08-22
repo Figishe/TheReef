@@ -192,6 +192,9 @@ func void DIA_Baron_ChainFirstLook_Info()
 	AI_AlignToWP(self);
 	AI_GotoWP(Rigger, "SHIP_WINCH_RIGGER");
 	AI_AlignToWP(Rigger);
+	AI_TurnToNpc(self, hero);
+	AI_WaitTillEnd(hero, self);
+	AI_TurnToNpc(hero, self);
 	AI_Wait(self, 1);
 	AI_Output(self, other, "DIA_BARON_CHAIN_FIRST_LOOK_00_10"); //Боцман! Проверь лебедку. Это по твоей части.
 	AI_Output(self, other, "DIA_BARON_CHAIN_FIRST_LOOK_01_10"); //Сможешь поднять груз?
