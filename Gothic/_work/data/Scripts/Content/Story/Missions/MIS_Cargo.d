@@ -413,6 +413,8 @@ func void TRIGGER_SHIP_DESCENT_CAVE_CLIFF()
 	MIS_Cargo_status = MIS_COMPLETED;
 	MIS_Final_status = MIS_ACTIVE;
 
+	Wld_SendTrigger("MOVER_RATLINES");
+	
 	Npc_ExchangeRoutine(Baron, "ship_grotto");
 	Npc_ExchangeRoutine(Rigger, "ship_grotto");
 	Npc_ClearAIQueue(Baron);
