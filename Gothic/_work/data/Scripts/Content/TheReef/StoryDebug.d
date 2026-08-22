@@ -17,39 +17,61 @@ func void StoryDebug_EnsureHasItems(var C_NPC npc, var int itemInstance, var int
     };
 };
 
-func void StoryDebug_PrepareChapterOneHero()
+func void StoryDebug_PrepareHeroForChapter(var int chapter)
 {
-    hero.attribute[ATR_STRENGTH] = 13;
-    hero.attribute[ATR_DEXTERITY] = 13;
+    if (chapter == 1)
+    {
+        hero.attribute[ATR_STRENGTH] = 13;
+        hero.attribute[ATR_DEXTERITY] = 13;
 
-    StoryDebug_EnsureHasItem(hero, RF_ARMOR_BARN);
-    StoryDebug_EnsureHasItem(hero, RF_ARMOR_GROTTO);
-    StoryDebug_EnsureHasItem(hero, ItMwRf_1H_Sword_Short_04);
-    StoryDebug_EnsureHasItem(hero, ITMWRF_2H_STAFF_03);
-    StoryDebug_EnsureHasItem(hero, ItRwRf_Bow_Small_02);
-    StoryDebug_EnsureHasItems(hero, ItAmArrow, 20);
-    StoryDebug_EnsureHasItems(hero, ItFo_Plants_mushroom_02, 5);
-};
+        StoryDebug_EnsureHasItem(hero, RF_ARMOR_BARN);
+        StoryDebug_EnsureHasItem(hero, RF_ARMOR_GROTTO);
+        StoryDebug_EnsureHasItem(hero, ItMwRf_1H_Sword_Short_04);
+        StoryDebug_EnsureHasItem(hero, ITMWRF_2H_STAFF_03);
+        StoryDebug_EnsureHasItem(hero, ItRwRf_Bow_Small_02);
+        StoryDebug_EnsureHasItems(hero, ItAmArrow, 20);
+        StoryDebug_EnsureHasItems(hero, ItFo_Plants_mushroom_02, 5);
+    }
+    else if (chapter == 2)
+    {
+        // Median at the chapter 2 detour entry in the Balancer progression report.
+        hero.attribute[ATR_STRENGTH] = 23;
+        hero.attribute[ATR_DEXTERITY] = 20;
+        hero.attribute[ATR_MANA_MAX] = 20;
+        hero.attribute[ATR_MANA] = 20;
+        hero.attribute[ATR_HITPOINTS_MAX] = 60;
+        hero.attribute[ATR_HITPOINTS] = 60;
+        hero.protection[PROT_EDGE] = 10;
+        hero.protection[PROT_BLUNT] = 10;
 
-func void StoryDebug_PrepareChapterTwoHero()
-{
-    // Median at the chapter 2 detour entry in the Balancer progression report.
-    hero.attribute[ATR_STRENGTH] = 23;
-    hero.attribute[ATR_DEXTERITY] = 20;
-    hero.attribute[ATR_MANA_MAX] = 20;
-    hero.attribute[ATR_MANA] = 20;
-    hero.attribute[ATR_HITPOINTS_MAX] = 60;
-    hero.attribute[ATR_HITPOINTS] = 60;
-    hero.protection[PROT_EDGE] = 10;
-    hero.protection[PROT_BLUNT] = 10;
+        StoryDebug_EnsureHasItem(hero, RF_ARMOR_BARN);
+        StoryDebug_EnsureHasItem(hero, RF_ARMOR_GROTTO);
+        StoryDebug_EnsureHasItem(hero, ITMWRF_1H_MACE_01);
+        StoryDebug_EnsureHasItem(hero, ITMWRF_2H_STAFF_03);
+        StoryDebug_EnsureHasItem(hero, ITRWRF_BOW_SMALL_05);
+        StoryDebug_EnsureHasItems(hero, ItAmArrow, 20);
+        StoryDebug_EnsureHasItems(hero, ItFo_Plants_mushroom_02, 5);
+    }
+    else if (chapter == 3)
+    {
+        // Median at the chapter 3 entry (foliant stage exit) in the Balancer progression report.
+        hero.attribute[ATR_STRENGTH] = 32;
+        hero.attribute[ATR_DEXTERITY] = 27;
+        hero.attribute[ATR_MANA_MAX] = 20;
+        hero.attribute[ATR_MANA] = 20;
+        hero.attribute[ATR_HITPOINTS_MAX] = 65;
+        hero.attribute[ATR_HITPOINTS] = 65;
+        hero.protection[PROT_EDGE] = 27;
+        hero.protection[PROT_BLUNT] = 27;
 
-    StoryDebug_EnsureHasItem(hero, RF_ARMOR_BARN);
-    StoryDebug_EnsureHasItem(hero, RF_ARMOR_GROTTO);
-    StoryDebug_EnsureHasItem(hero, ITMWRF_1H_MACE_01);
-    StoryDebug_EnsureHasItem(hero, ITMWRF_2H_STAFF_03);
-    StoryDebug_EnsureHasItem(hero, ITRWRF_BOW_SMALL_05);
-    StoryDebug_EnsureHasItems(hero, ItAmArrow, 20);
-    StoryDebug_EnsureHasItems(hero, ItFo_Plants_mushroom_02, 5);
+        StoryDebug_EnsureHasItem(hero, RF_ARMOR_BARN);
+        StoryDebug_EnsureHasItem(hero, RF_ARMOR_GROTTO);
+        StoryDebug_EnsureHasItem(hero, ITMWRF_1H_MACE_01);
+        StoryDebug_EnsureHasItem(hero, ITMWRF_2H_STAFF_03);
+        StoryDebug_EnsureHasItem(hero, ITRWRF_BOW_SMALL_05);
+        StoryDebug_EnsureHasItems(hero, ItAmArrow, 20);
+        StoryDebug_EnsureHasItems(hero, ItFo_Plants_mushroom_02, 5);
+    };
 };
 
 func int StoryDebug_ApplyCheckpoint(var string checkpoint)
@@ -62,57 +84,57 @@ func int StoryDebug_ApplyCheckpoint(var string checkpoint)
     }
     else if (Hlp_StrCmp(checkpoint, "BARN"))
     {
-        StoryDebug_PrepareChapterOneHero();
+        StoryDebug_PrepareHeroForChapter(1);
         StoryDebug_Goto_Barn();
     }
     else if (Hlp_StrCmp(checkpoint, "HUNT"))
     {
-        StoryDebug_PrepareChapterOneHero();
+        StoryDebug_PrepareHeroForChapter(1);
         StoryDebug_Goto_Hunt();
     }
     else if (Hlp_StrCmp(checkpoint, "DETOUR"))
     {
-        StoryDebug_PrepareChapterTwoHero();
+        StoryDebug_PrepareHeroForChapter(2);
         StoryDebug_Goto_Detour();
     }
     else if (Hlp_StrCmp(checkpoint, "SLOPE"))
     {
-        StoryDebug_PrepareChapterTwoHero();
+        StoryDebug_PrepareHeroForChapter(2);
         StoryDebug_Goto_Slope();
     }
     else if (Hlp_StrCmp(checkpoint, "WRECK"))
     {
-        StoryDebug_PrepareChapterTwoHero();
+        StoryDebug_PrepareHeroForChapter(2);
         StoryDebug_Goto_Wreck();
     }
     else if (Hlp_StrCmp(checkpoint, "CAMP"))
     {
-        StoryDebug_PrepareChapterTwoHero();
+        StoryDebug_PrepareHeroForChapter(2);
         StoryDebug_Goto_Camp();
     }
     else if (Hlp_StrCmp(checkpoint, "CROSSBOW"))
     {
-        StoryDebug_PrepareChapterTwoHero();
+        StoryDebug_PrepareHeroForChapter(2);
         StoryDebug_Goto_Crossbow();
     }
     else if (Hlp_StrCmp(checkpoint, "FOLIANT"))
     {
-        StoryDebug_PrepareChapterTwoHero();
+        StoryDebug_PrepareHeroForChapter(2);
         StoryDebug_Goto_Foliant();
     }
     else if (Hlp_StrCmp(checkpoint, "ASCENT2"))
     {
-        StoryDebug_PrepareChapterTwoHero();
+        StoryDebug_PrepareHeroForChapter(2);
         StoryDebug_Goto_Ascent2();
     }
     else if (Hlp_StrCmp(checkpoint, "SHIP_DOOR"))
     {
-        StoryDebug_PrepareChapterTwoHero();
+        StoryDebug_PrepareHeroForChapter(3);
         StoryDebug_Goto_ShipDoor();
     }
     else if (Hlp_StrCmp(checkpoint, "CHAIN"))
     {
-        StoryDebug_PrepareChapterTwoHero();
+        StoryDebug_PrepareHeroForChapter(3);
         StoryDebug_Goto_Chain();
     }
     else
