@@ -1,5 +1,5 @@
-var int Final_GrottoDialogueStarted;
-var int Final_GrottoDialogueFinished;
+var int Final_GrottoTrialogueStarted;
+var int Final_GrottoTrialogueFinished;
 
 // ------------------ First view of the Sea Egg -------------------
 
@@ -22,7 +22,7 @@ func int DIA_Rigger_Egg_Condition()
 
 func void DIA_Rigger_Egg_Info()
 {
-	Final_GrottoDialogueStarted = true;
+	Final_GrottoTrialogueStarted = true;
 
 	TRIA_Invite(Baron);
 	TRIA_Start();
@@ -182,7 +182,7 @@ func void DIA_Rigger_Egg_Info()
 func int MIS_Final_CanDiscussEgg()
 {
 	if (MIS_Final_status != MIS_ACTIVE) { return false; };
-	if Final_GrottoDialogueFinished { return false; };
+	if Final_GrottoTrialogueFinished { return false; };
 	if !Npc_KnowsInfo(hero, DIA_Rigger_Egg) { return false; };
 	return (Npc_GetDistToNpc(Rigger, Baron) <= Dist_WaypointFar);
 };
@@ -213,7 +213,7 @@ instance DIA_Baron_FinalTrialogeStart (C_INFO)
 
 func int DIA_Baron_FinalTrialogeStart_Condition()
 {
-	return Final_GrottoDialogueStarted && !Final_GrottoDialogueFinished;
+	return Final_GrottoTrialogueStarted && !Final_GrottoTrialogueFinished;
 };
 
 func void DIA_Baron_FinalTrialogeStart_Info() {};
@@ -973,7 +973,7 @@ func void DIA_Baron_EggLetsUseWinch_Info()
 		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_NEUTRAL_03_10"); //Закончили. За дело.
 	};
 
-	Final_GrottoDialogueFinished = true;
+	Final_GrottoTrialogueFinished = true;
 	TRIA_Finish();
 	AI_StopProcessInfos(self);
 };
@@ -983,8 +983,8 @@ func void DIA_Baron_EggLetsUseWinch_Info()
 func void MIS_Debug_Clear_Final()
 {
 	MIS_Final_status = MIS_INACTIVE;
-	Final_GrottoDialogueStarted = false;
-	Final_GrottoDialogueFinished = false;
+	Final_GrottoTrialogueStarted = false;
+	Final_GrottoTrialogueFinished = false;
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_Egg, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionNature, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionShape, false);
@@ -1022,6 +1022,6 @@ func void MIS_Debug_Enter_Final(var int greedScore, var int fearScore)
 func void MIS_Debug_Finish_Final()
 {
 	MIS_Final_status = MIS_COMPLETED;
-	Final_GrottoDialogueStarted = true;
-	Final_GrottoDialogueFinished = true;
+	Final_GrottoTrialogueStarted = true;
+	Final_GrottoTrialogueFinished = true;
 };
