@@ -1,6 +1,7 @@
 var int Cargo_ShipDoorTried;
 var int Cargo_ChainWinchTried;
 var int Cargo_ChainTryIgnored;
+var int Cargo_CaveDescentPassed;
 
 
 instance DIA_Baron_ShipHarpiesDefeated (C_INFO)
@@ -209,11 +210,11 @@ func int CARGO_SHIP_WINCH_USE_CONDITION()
 func void MIS_Cargo_StartChainDescent()
 {
 	Npc_ClearAIQueue(Baron);
-	Npc_ExchangeRoutine(Baron, "cargo_chain_follow_hero");
+	Npc_ExchangeRoutine(Baron, "ship_descent_cliff");
 	AI_ContinueRoutine(Baron);
 
 	Npc_ClearAIQueue(Rigger);
-	Npc_ExchangeRoutine(Rigger, "cargo_chain_follow_baron");
+	Npc_ExchangeRoutine(Rigger, "ship_descent_cliff");
 	AI_ContinueRoutine(Rigger);
 };
 
@@ -375,6 +376,28 @@ func void DIA_Baron_ChainOrderIgnored_Info()
 	AI_StopProcessInfos(self);
 	AI_Function(hero, MIS_Cargo_StartChainDescent);
 };
+
+
+func void TRIGGER_SHIP_DESCENT_CAVE_CLIFF()
+{
+	if Cargo_CaveDescentPassed
+	{
+		LogOnscreen("TRIGGER_SHIP_DESCENT_CAVE_CLIFF: Already passed, ignore");
+		return;
+	};
+
+	LogOnscreen("TRIGGER_SHIP_DESCENT_CAVE_CLIFF: Passed!");
+	Cargo_CaveDescentPassed = true;
+
+	Npc_ExchangeRoutine(Baron, "ship_grotto");
+	Npc_ExchangeRoutine(Rigger, "ship_grotto");
+	Npc_ClearAIQueue(Baron);
+	Npc_ClearAIQueue(Rigger);
+	AI_Teleport(Baron, "SHIP_GROTTO_BARON");
+	AI_Teleport(Rigger, "SHIP_GROTTO_RIGGER");
+};
+
+
 
 // ------------------ Debug -------------------
 

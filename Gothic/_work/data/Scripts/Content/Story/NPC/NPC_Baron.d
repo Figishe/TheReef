@@ -182,5 +182,17 @@ func void Rtn_reach_ship_winch_101 ()
 	TA_GuidePC_Baron	(23,00,	24,00,"SHIP_WINCH_BARON");
 };
 
+func void Rtn_ship_descent_cliff_101 ()
+{
+	TA_GuidePC_Baron			(00,00,	23,00,"SHIP_DESCENT_CLIFF_BARON");
+	TA_GuidePC_Baron			(23,00,	24,00,"SHIP_DESCENT_CLIFF_BARON");
+};
+
+func void Rtn_ship_grotto_101 ()
+{
+	TA_Smalltalk			(00,00,	23,00,"SHIP_GROTTO_BARON");
+	TA_Smalltalk			(23,00,	24,00,"SHIP_GROTTO_BARON");
+};
+
 
 
