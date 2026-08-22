@@ -1,7 +1,22 @@
 var int Cargo_ShipDoorTried;
+var int Cargo_ShipDoorUnblocked;
 var int Cargo_ChainWinchTried;
 var int Cargo_ChainTryIgnored;
 var int Cargo_CaveDescentPassed;
+
+
+func int Cargo_Ship_CountAliveHarpies()
+{
+	var int counter; counter = 0;
+	if !Npc_IsDead(Harpie_Ship_1) { counter += 1; };
+	if !Npc_IsDead(Harpie_Ship_2) { counter += 1; };
+	if !Npc_IsDead(Harpie_Ship_3) { counter += 1; };
+	if !Npc_IsDead(Harpie_Ship_4) { counter += 1; };
+	if !Npc_IsDead(Harpie_Ship_5) { counter += 1; };
+	if !Npc_IsDead(Harpie_Ship_6) { counter += 1; };
+	if !Npc_IsDead(Harpie_Ship_7) { counter += 1; };
+	return counter;
+};
 
 
 instance DIA_Baron_ShipHarpiesDefeated (C_INFO)
@@ -17,6 +32,8 @@ instance DIA_Baron_ShipHarpiesDefeated (C_INFO)
 func int DIA_Baron_ShipHarpiesDefeated_Condition()
 {
 	if (MIS_Cargo_status != MIS_ACTIVE) { return false; };
+	if Cargo_Ship_CountAliveHarpies() > 2 { return false; };
+
 	return  (Npc_GetDistToWP(Rigger, "SHIP_BLOCKED_DOOR_INSIDE_RIGGER") <= Dist_WaypointFar)
 		&& (Npc_GetDistToWP(Baron, "SHIP_BLOCKED_DOOR_INSIDE_BARON") <= Dist_WaypointFar);
 
@@ -73,6 +90,8 @@ func void Cargo_RiggerClimbOutDone()
 	Npc_ClearAIQueue(Baron);
 	Npc_ExchangeRoutine(Baron, "reach_ship_winch");
 	AI_ContinueRoutine(Baron);
+
+	Cargo_ShipDoorUnblocked = true;
 };
 
 func void ZS_Cargo_RiggerClimbOut()
@@ -395,6 +414,9 @@ func void TRIGGER_SHIP_DESCENT_CAVE_CLIFF()
 	Npc_ClearAIQueue(Rigger);
 	AI_Teleport(Baron, "SHIP_GROTTO_BARON");
 	AI_Teleport(Rigger, "SHIP_GROTTO_RIGGER");
+
+	AI_Wait(hero, 2);
+	AI_Output(hero, null, "DIA_RIGGER_SHIP_DESCENT_CAVE_SLOPE_00_15"); //Подняться тут назад будет непросто.
 };
 
 
@@ -501,12 +523,99 @@ func void DIA_Rigger_ShipDescent_Info()
 	Npc_ExchangeRoutine(self, "ship_fetch_ropes");
 };
 
+
+// ------------------ Status -------------------
+
+
+instance DIA_Baron_CargoStatus (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 5;
+	condition	= DIA_Baron_CargoStatus_Condition;
+	information	= DIA_Baron_CargoStatus_Info;
+	permanent	= true;
+	important	= false;
+	description = "Каков план?";
+
+};
+
+func int DIA_Baron_CargoStatus_Condition()
+{
+	return MIS_Cargo_status == MIS_ACTIVE;
+};
+
+func void DIA_Baron_CargoStatus_Info()
+{
+	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	
+	if (Cargo_CaveDescentPassed)
+	{
+		// TODO:
+	} else if (Npc_KnowsInfo(hero, DIA_Rigger_ShipDescent))
+	{
+		AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_STATUS_ROPES_01_10"); //Пока он возится с веревками, проверь эту пещеру!
+	} else if (Npc_KnowsInfo(hero, DIA_Baron_ChainOrderIgnored) || Npc_KnowsInfo(hero, DIA_Baron_ChainStuckReport)) {
+		AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_STATUS_START_01_10"); //Ищем путь вниз, к цепи!
+	} else if Npc_KnowsInfo(hero, DIA_Baron_ChainFirstLook) {
+		AI_Output(self, other, "DIA_BARON_CHAIN_STATUS_B_00_10"); //Проверь лебедку.
+	} else if Cargo_ShipDoorUnblocked {
+		AI_Output(self, other, "DIA_BARON_SHIP_STATUS_B_02_10"); //На корму!
+	} else if Npc_KnowsInfo(hero, DIA_Baron_ShipHarpiesDefeated) {
+		AI_Output(self, other, "DIA_BARON_SHIP_STATUS_B_01_10"); //Нужно выбраться на палубу!
+	} else {
+		AI_Output(self, other, "DIA_BARON_SHIP_STATUS_B_00_10"); //Нужно перебить гарпий и попасть на корабль.
+	};
+};
+
+
+instance DIA_Rigger_CargoStatus (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 5;
+	condition	= DIA_Rigger_CargoStatus_Condition;
+	information	= DIA_Rigger_CargoStatus_Info;
+	permanent	= true;
+	important	= false;
+	description = "Ну что?";
+};
+
+func int DIA_Rigger_CargoStatus_Condition()
+{
+	return MIS_Cargo_status == MIS_ACTIVE;
+};
+
+func void DIA_Rigger_CargoStatus_Info()
+{
+	AI_Output(hero, self, "DIA_HERO_ASK_RIGGER_STATUS_00_15"); //Ну что?
+	
+	if (Cargo_CaveDescentPassed)
+	{
+		// TODO:
+	} else if (Npc_KnowsInfo(hero, DIA_Rigger_ShipDescent))
+	{
+		AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_STATUS_ROPES_00_05"); //Я займусь веревками, а ты попробуй через пещеру.
+	} else if (Npc_KnowsInfo(hero, DIA_Baron_ChainOrderIgnored) || Npc_KnowsInfo(hero, DIA_Baron_ChainStuckReport)) {
+		AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_STATUS_START_00_05"); //Надо понять, как можно спуститься под корабль.
+	} else if Npc_KnowsInfo(hero, DIA_Baron_ChainFirstLook) {
+		AI_Output(self, other, "DIA_RIGGER_CHAIN_STATUS_R_00_05"); //Крутани лебедку.
+	} else if Cargo_ShipDoorUnblocked {
+		AI_Output(self, other, "DIA_RIGGER_SHIP_STATUS_R_02_05"); //Похоже, Барон знает, где именно тот груз.
+	} else if Npc_KnowsInfo(hero, DIA_Baron_ShipHarpiesDefeated) {
+		AI_Output(self, other, "DIA_RIGGER_SHIP_STATUS_R_01_05"); //Жив остался. Уже неплохо. Лезем дальше.
+	} else {
+		AI_RiggerMoral_AddFear(self, 5);
+		AI_Output(self, other, "DIA_RIGGER_SHIP_STATUS_R_00_05"); //Не хочется мне лезть к гарпиям. Но придется.
+	};
+
+};
+
 // ------------------ Debug -------------------
 
 func void MIS_Debug_Clear_Cargo()
 {
 	MIS_Cargo_status = MIS_INACTIVE;
 	Cargo_ShipDoorTried = false;
+	Cargo_ShipDoorUnblocked = false;
 	Cargo_ChainWinchTried = false;
 	Cargo_ChainTryIgnored = false;
 	Cargo_CaveDescentPassed = false;
@@ -549,6 +658,8 @@ func void MIS_Debug_Enter_CargoChain()
 	MIS_Debug_Clear_Cargo();
 	Kapitel = 3;
 	MIS_Cargo_status = MIS_ACTIVE;
+	Cargo_ShipDoorTried = true;
+	Cargo_ShipDoorUnblocked = true;
 	Cargo_ShipDoorTried = TRUE;
 	MIS_Debug_Cargo_ClearHarpies();
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipHarpiesDefeated, TRUE);
@@ -569,6 +680,7 @@ func void MIS_Debug_Enter_CargoShipDescent()
 	Kapitel = 3;
 	MIS_Cargo_status = MIS_ACTIVE;
 	Cargo_ShipDoorTried = true;
+	Cargo_ShipDoorUnblocked = true;
 	Cargo_ChainWinchTried = true;
 	Cargo_CaveDescentPassed = false;
 	MIS_Debug_Cargo_ClearHarpies();
@@ -588,6 +700,7 @@ func void MIS_Debug_Finish_Cargo()
 {
 	MIS_Cargo_status = MIS_COMPLETED;
 	Cargo_ShipDoorTried = true;
+	Cargo_ShipDoorUnblocked = true;
 	Cargo_ChainWinchTried = true;
 	Cargo_CaveDescentPassed = true;
 	MIS_Debug_Cargo_ClearHarpies();
