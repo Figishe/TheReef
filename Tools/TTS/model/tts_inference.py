@@ -119,26 +119,35 @@ class TtsInference:
                 print(f"\n?? Save failed {vo_name}: {e}")
 
 
-    def process_group(self, group, speaker, mood, section_dirs, results):
+    def process_group(self, group, speaker, mood, section_dirs, results, batch_size, pbar):
         try:
             ref_audio, ref_text = self.load_reference_cached(speaker, mood)
         except Exception as e:
             print(f"\n? Reference load failed [{speaker}/{mood}]: {e}")
+            pbar.update(len(group))
+            pbar.set_postfix(saved=len(results), refresh=False)
             return
 
-        for batch in self.split_batches(group, self.BATCH_SIZE):
+        for batch in self.split_batches(group, batch_size):
             texts = batch[DialogueModel.LINE_TTS].tolist()
 
             try:
                 wavs, sr = self.generate_batch(texts, ref_audio, ref_text)
             except Exception as e:
                 print(f"\n? Batch failed [{speaker}/{mood}]: {e}")
-                continue
+            else:
+                self.save_batch(batch, wavs, sr, section_dirs, results)
+            finally:
+                pbar.update(len(batch))
+                pbar.set_postfix(saved=len(results), refresh=False)
 
-            self.save_batch(batch, wavs, sr, section_dirs, results)
 
+    def generate(self, df, batch_size: int | None = None):
+        if batch_size is None:
+            batch_size = self.BATCH_SIZE
+        if batch_size <= 0:
+            raise ValueError("batch_size must be greater than zero")
 
-    def generate(self, df):
         df = df.sort_values(by=[DialogueModel.SECTION, DialogueModel.LINE_ID]).reset_index(drop=True)
 
         section_dirs = {}
@@ -146,10 +155,10 @@ class TtsInference:
 
         grouped = df.groupby([DialogueModel.CHARACTER, DialogueModel.MOOD])
 
-        with tqdm(total=len(grouped), desc="Voice groups") as pbar:
+        with tqdm(total=len(df), desc="WAV generation", unit="line") as pbar:
+            pbar.set_postfix(saved=0, refresh=False)
             for (speaker, mood), group in grouped:
-                self.process_group(group, speaker, mood, section_dirs, results)
-                pbar.update(1)
+                self.process_group(group, speaker, mood, section_dirs, results, batch_size, pbar)
 
         return results
 
@@ -178,7 +187,7 @@ class TtsInference:
         if line_text is not None:
             normalized_line = self._normalize_line_lookup(line_text)
             normalized_lines = df[DialogueModel.LINE].map(self._normalize_line_lookup)
-            df_fixed_line = df[normalized_lines == normalized_line]
+            df_fixed_line = df[normalized_lines.str.contains(normalized_line, regex=False)]
         else:
             df_fixed_line = df[df[DialogueModel.VO_NAME] == vo_name]
 
@@ -200,13 +209,36 @@ class TtsInference:
         df_repeated = pd.concat([df_fixed_line] * n_attempts, ignore_index=True)
         self.generate(df_repeated)
 
-    def generate_sections(self, df, section_re: str, n_attempts: int = 1, skip_approved: bool = True):
-        if skip_approved:
+    def generate_sections(
+        self,
+        df,
+        section_re: str,
+        n_attempts: int = 1,
+        skip_approved: bool = True,
+        batch_size: int | None = None,
+        min_approved_score: float | None = None,
+    ):
+        if min_approved_score is not None:
+            approvals = df[DialogueModel.APPROVED_VO]
+            missing_approval = approvals.isna() | approvals.astype("string").str.strip().eq("")
+            score_text = approvals.astype("string").str.extract(
+                r"^\s*(\d+(?:[.,]\d+)?)",
+                expand=False,
+            )
+            approval_scores = pd.to_numeric(
+                score_text.str.replace(",", "."),
+                errors="coerce",
+            )
+            df = df[missing_approval | approval_scores.lt(min_approved_score)]
+        elif skip_approved:
             df = df[df[DialogueModel.APPROVED_VO].isna()]
 
         df_sections = df[df[DialogueModel.SECTION].str.contains(section_re)]
         df_repeated = pd.concat([df_sections] * n_attempts, ignore_index=True)
-        self.generate(df_repeated)
+        if batch_size is None:
+            self.generate(df_repeated)
+        else:
+            self.generate(df_repeated, batch_size=batch_size)
 
     def stream_realtime_voice(self, text, ref_audio=None, ref_text=None, **kwargs):
         samplerate = 24000 
