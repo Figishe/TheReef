@@ -1,5 +1,14 @@
-var int CHAIN_CHOICE_ACTIVE;
+var int ShipChainWinch_ChoiceActive;
 
+func void CARGO_SHIP_WINCH_USE_REPAIR_SOUND()
+{
+    Snd_Play3D(hero, "CS_IAO_ME_WO");
+};
+
+func void CARGO_SHIP_WINCH_USE_REPAIR_SOUND_DELAYED(var int delayMs)
+{
+    FF_ApplyOnceExtGT(CARGO_SHIP_WINCH_USE_REPAIR_SOUND, delayMs, 1);
+};
 
 func int CARGO_SHIP_WINCH_USE_CONDITION()
 {
@@ -8,14 +17,33 @@ func int CARGO_SHIP_WINCH_USE_CONDITION()
 		return true;
 	};
 
-	if (Final_GrottoTrialogueFinished)
-	{
-		return true;
-	};
-
-	if (MIS_Cargo_status != MIS_ACTIVE)
+    if (MIS_Ascent_status != MIS_COMPLETED)
 	{
 		return false;
+	};
+
+	if (Final_GrottoTrialogueFinished)
+	{
+        if !Final_ShipChainWinch_Repaired
+        {
+            AI_GotoFP(hero, "FP_SHIP_WINCH_USE");
+            AI_AlignToFP(hero);
+            AI_Output(hero, null, "DIA_HERO_WINCH_NEEDS_REPAIR_00_15"); //Заклинило. Понадобится смазка.
+            
+            if Npc_HasItems(hero, ItMi_Alchemy_Moleratlubric_01) {
+                AI_Function_I(other, CARGO_SHIP_WINCH_USE_REPAIR_SOUND_DELAYED, 950);
+                AI_PlayAni	( self, "T_BORINGKICK");
+                AI_Wait(hero, 0.5);
+                AI_Function(hero, MIS_Final_SetChainWinchRepaired);
+            };
+            
+            return false;
+        } else {
+            Npc_RemoveInvItems(hero, ItMi_Alchemy_Moleratlubric_01, 1);
+            
+            return true;
+        };
+
 	};
 
 	if !Cargo_ChainWinchTried
@@ -23,6 +51,7 @@ func int CARGO_SHIP_WINCH_USE_CONDITION()
 		AI_Output(hero, NULL, "DIA_RIGGER_CHAIN_STUCK_REPORT_00_15"); //Заклинило.
 		AI_Wait(hero, 0.5);
 		AI_Function(hero, MIS_Cargo_SetChainWinchTried);
+        return false;
 	};
 
 	return false;
@@ -32,7 +61,7 @@ func int EVT_WINCH_S1()
 {
     LogOnscreen	("EVT_WINCH_S1");
 
-    CHAIN_CHOICE_ACTIVE = 1;
+    ShipChainWinch_ChoiceActive = 1;
 
     var C_NPC her; 	her = Hlp_GetNpc(PC_Hero); 
 	
@@ -46,7 +75,7 @@ func int EVT_WINCH_S1()
 
 func int DIA_CHAIN_Choice_Condition()
 {
-    if (CHAIN_CHOICE_ACTIVE == 1)
+    if (ShipChainWinch_ChoiceActive == 1)
     {
         return TRUE;
     };
@@ -54,20 +83,22 @@ func int DIA_CHAIN_Choice_Condition()
 
 func void DIA_CHAIN_Lower_Info()
 {
+    ShipChainWinch_ChoiceActive = false;
     AI_StopProcessInfos(self);
     Wld_SendTrigger ("CAM_CHAIN");
-    Wld_SendTrigger ("LOWER");
-
-    CHAIN_CHOICE_ACTIVE = 0;
+    Wld_SendTrigger ("CHAIN_LOWER");
+    AI_Wait(hero, 3);
+    AI_Teleport(hero, "REEFOUTRO");
 };
 
 func void DIA_CHAIN_Drop_Info()
 {
+    ShipChainWinch_ChoiceActive = false;
     AI_StopProcessInfos(self);
     Wld_SendTrigger ("CAM_CHAIN");
-    Wld_SendTrigger ("DROP");
-
-    CHAIN_CHOICE_ACTIVE = 0;
+    Wld_SendTrigger ("CHAIN_DROP");
+    AI_Wait(hero, 3);
+    AI_Teleport(hero, "REEFOUTRO");
 };
 
 INSTANCE DIA_CHAIN_Lower (C_INFO)

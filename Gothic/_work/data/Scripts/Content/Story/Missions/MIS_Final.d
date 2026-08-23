@@ -1,5 +1,6 @@
 var int Final_GrottoTrialogueStarted;
 var int Final_GrottoTrialogueFinished;
+var int Final_ShipChainWinch_Repaired;
 
 // ------------------ First view of the Sea Egg -------------------
 
@@ -978,6 +979,14 @@ func void DIA_Baron_EggLetsUseWinch_Info()
 	AI_StopProcessInfos(self);
 };
 
+
+func void MIS_Final_SetChainWinchRepaired()
+{
+	PrintScreen(WINCH_REPAIRED_TEXT, -1, _YPOS_MESSAGE_GIVEN, "FONT_OLD_10_WHITE.TGA", _TIME_MESSAGE_GIVEN);
+	Final_ShipChainWinch_Repaired = true;
+};
+
+
 // ------------------ Debug -------------------
 
 func void MIS_Debug_Clear_Final()
@@ -1011,6 +1020,7 @@ func void MIS_Debug_Enter_Final(var int greedScore, var int fearScore)
 	Npc_ExchangeRoutine(Baron, "ship_grotto");
 	Npc_ExchangeRoutine(Rigger, "ship_grotto");
 	SetWorldTimeFrozen(19, 00);
+	CreateInvItems(hero, ItMi_Alchemy_Moleratlubric_01, 1);
 	AI_Teleport(hero, "SHIP_GROTTO_HERO");
 	AI_Teleport(Baron, "SHIP_GROTTO_BARON");
 	AI_Teleport(Rigger, "SHIP_GROTTO_RIGGER");
