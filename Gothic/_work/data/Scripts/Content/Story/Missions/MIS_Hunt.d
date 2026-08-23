@@ -4,13 +4,15 @@ HUNT MEAT BALANCE
 +-------------------------+------------------------+------------------------+------------------------+
 | Hunt route              | Eat all meat raw       | Eat some meat raw      | Deliver all meat       |
 +-------------------------+------------------------+------------------------+------------------------+
-| Molerats only           | +2 STR, quest failed   | up to +3 STR           | +4 STR later           |
+| Molerats, extra meat    | +2 STR, quest failed   | up to +3 STR           | +4 STR later           |
+| Molerats, meat + fat    | +1 STR, quest failed   | n/a                    | +2 STR later + fat     |
 | Molerats + shadowbeast  | +6 STR, quest failed   | up to +7 STR           | +8 STR later           |
 +-------------------------+------------------------+------------------------+------------------------+
 
 The partial option shows the best case: eat all but one raw piece, then receive
-one cooked portion from Baron. A full delivery gives the larger cooked reward.
-Raw cuts and cooked portions are gameplay units, not a 1:1 mass conversion.
+one cooked portion from Baron. Choosing molerat fat leaves only one raw portion,
+so the later cooked reward is smaller. Raw cuts and cooked portions are gameplay
+units, not a 1:1 mass conversion.
 */
 
 var int Hunt_Butcher_Active;
@@ -241,7 +243,6 @@ func void DIA_Baron_MoleratsDead_Info()
 {
 	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_CLEARED_00_10"); //Этой добычи нам хватит сполна.
 	var C_NPC molerat; molerat = Hlp_GetNpc(Molerat_Hunt_1);
-	CreateInvItems(molerat,	ItFoMoleratMeatRaw,	HUNT_MOLERAT_MEAT_TOTAL);
 	DIA_Baron_ProceedButcher(molerat);
 };
 
@@ -274,8 +275,6 @@ func void ZS_ShadowbeastButcherDone()
 
 func void ZS_MoleratButcherDone()
 {
-	var C_NPC beast; beast = Hlp_GetNpc(Molerat_Hunt_1);
-	MIS_Hunt_TakeRemainingMeat(beast, ItFoMoleratMeatRaw);
 	ZS_ButcherDone();
 };
 
@@ -316,6 +315,23 @@ func void DIA_Hunt_Butcher_Molerat_KickSoundDelayed(var int delayMs)
 	FF_ApplyOnceExtGT(DIA_Hunt_Butcher_Molerat_KickSound, delayMs, 1);
 };
 
+func void DIA_Hunt_Butcher_Molerat_TakeMoreMeat()
+{
+	Info_ClearChoices(DIA_Hunt_Butcher_Molerat);
+	AI_PlayAni(other, "T_PLUNDER");
+	CreateInvItems(other, ItFoMoleratMeatRaw, HUNT_MOLERAT_MEAT_TOTAL);
+	AI_StartState(self, ZS_MoleratButcherDone, 1, "");
+};
+
+func void DIA_Hunt_Butcher_Molerat_TakeMeatAndFat()
+{
+	Info_ClearChoices(DIA_Hunt_Butcher_Molerat);
+	AI_PlayAni(other, "T_PLUNDER");
+	CreateInvItems(other, ItFoMoleratMeatRaw, HUNT_MOLERAT_MEAT_TOTAL - 1);
+	CreateInvItems(other, ItMi_Alchemy_Moleratlubric_01, 1);
+	AI_StartState(self, ZS_MoleratButcherDone, 1, "");
+};
+
 func void DIA_Hunt_Butcher_Molerat_Info()
 {
 	// Wld_SendTrigger("CAM_BUTCHER");
@@ -337,10 +353,11 @@ func void DIA_Hunt_Butcher_Molerat_Info()
 	AI_Output(self, other, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_07_15"); //А тобой командуют, как ручной шавкой.
 	AI_Output(self, other, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_08_15"); //Один приказал - и ты уже роешься у меня в брюхе, пока он бережет свои чистые ручки.
 	AI_Output(other, self, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_09_15"); //Да что ты вообще можешь обо мне знать? Ты просто груда мяса и костей. Тварь без мозгов и сознания.
-	AI_PlayAni(other, "T_PLUNDER");
 	AI_Output(self, other, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_10_15"); //Ты - это я. Или я - это ты. Просто чуть позже... Приятного аппетита.
 
-	AI_StartState(self, ZS_MoleratButcherDone, 1, "");
+	Info_ClearChoices(DIA_Hunt_Butcher_Molerat);
+	Info_AddChoice(DIA_Hunt_Butcher_Molerat, "Забрать побольше мяса", DIA_Hunt_Butcher_Molerat_TakeMoreMeat);
+	Info_AddChoice(DIA_Hunt_Butcher_Molerat, "Забрать мясо и жир", DIA_Hunt_Butcher_Molerat_TakeMeatAndFat);
 };
 
 instance DIA_Shadowbeast_HuntButcherShadowbeast (C_INFO)
