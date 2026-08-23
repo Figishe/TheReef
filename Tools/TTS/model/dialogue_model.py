@@ -23,6 +23,31 @@ from model.dialogue_schema import (
 from model.tts_corrections import apply_tts_corrections, load_tts_corrections
 
 
+def filter_dialogue_sections(
+    df: pd.DataFrame,
+    section_re: str,
+    *,
+    skip_approved: bool = True,
+    min_approved_score: float | None = None,
+) -> pd.DataFrame:
+    if min_approved_score is not None:
+        approvals = df[APPROVED_VO]
+        missing_approval = approvals.isna() | approvals.astype("string").str.strip().eq("")
+        score_text = approvals.astype("string").str.extract(
+            r"^\s*(\d+(?:[.,]\d+)?)",
+            expand=False,
+        )
+        approval_scores = pd.to_numeric(
+            score_text.str.replace(",", "."),
+            errors="coerce",
+        )
+        df = df[missing_approval | approval_scores.lt(min_approved_score)]
+    elif skip_approved:
+        df = df[df[APPROVED_VO].isna()]
+
+    return df[df[SECTION].str.contains(section_re)].copy()
+
+
 class DialogueModel:
     LINE = LINE
     LINE_TTS = LINE_TTS
@@ -39,6 +64,20 @@ class DialogueModel:
 
     def __init__(self, df: pd.DataFrame):
         self.df = df
+
+    def filter_sections(
+        self,
+        section_re: str,
+        *,
+        skip_approved: bool = True,
+        min_approved_score: float | None = None,
+    ) -> pd.DataFrame:
+        return filter_dialogue_sections(
+            self.df,
+            section_re,
+            skip_approved=skip_approved,
+            min_approved_score=min_approved_score,
+        )
 
     @classmethod
     def from_repository(cls) -> "DialogueModel":

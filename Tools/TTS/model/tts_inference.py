@@ -7,7 +7,7 @@ from qwen_tts import Qwen3TTSModel
 
 from tqdm import tqdm
 
-from model.dialogue_model import DialogueModel
+from model.dialogue_model import DialogueModel, filter_dialogue_sections
 from model.file_utils import get_versioned_file
 from model.audio_postprocessing import SilenceTrimConfig, trim_leading_silence
 
@@ -218,22 +218,12 @@ class TtsInference:
         batch_size: int | None = None,
         min_approved_score: float | None = None,
     ):
-        if min_approved_score is not None:
-            approvals = df[DialogueModel.APPROVED_VO]
-            missing_approval = approvals.isna() | approvals.astype("string").str.strip().eq("")
-            score_text = approvals.astype("string").str.extract(
-                r"^\s*(\d+(?:[.,]\d+)?)",
-                expand=False,
-            )
-            approval_scores = pd.to_numeric(
-                score_text.str.replace(",", "."),
-                errors="coerce",
-            )
-            df = df[missing_approval | approval_scores.lt(min_approved_score)]
-        elif skip_approved:
-            df = df[df[DialogueModel.APPROVED_VO].isna()]
-
-        df_sections = df[df[DialogueModel.SECTION].str.contains(section_re)]
+        df_sections = filter_dialogue_sections(
+            df,
+            section_re,
+            skip_approved=skip_approved,
+            min_approved_score=min_approved_score,
+        )
         df_repeated = pd.concat([df_sections] * n_attempts, ignore_index=True)
         if batch_size is None:
             self.generate(df_repeated)
