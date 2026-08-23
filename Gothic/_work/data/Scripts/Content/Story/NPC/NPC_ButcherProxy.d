@@ -35,9 +35,8 @@ instance Hunt_ButcherProxy (Npc_Default)
 	
 	Mdl_SetVisual		(self,"HUMANS.MDS");
 	Mdl_ApplyOverlayMds	(self,"Humans_Tired.mds");
-	Mdl_SetVisualBody (self,"hum_body_Naked0",3,1,"Hum_Head_Pony", 109,  1, VLK_ARMOR_L);
 
-	Mdl_SetModelScale		(self, 0.01, 0.01, 0.01);
+	Mdl_SetModelScale		(self, 0.01, 0.6, 0.01);
 	
 	self.aivar[AIV_IMPORTANT] = TRUE;
 	self.aivar[AIV_INVINCIBLE] = TRUE;

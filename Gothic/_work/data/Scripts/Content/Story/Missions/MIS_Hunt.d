@@ -305,6 +305,17 @@ func int DIA_Hunt_Butcher_Molerat_Condition()
     return (Npc_GetDistToNpc(hero, proxy) < 500);
 };
 
+func void DIA_Hunt_Butcher_Molerat_KickSound()
+{
+    Snd_Play3D(hero, "CS_IAM_UD_FL_A3");
+};
+
+func void DIA_Hunt_Butcher_Molerat_KickSoundDelayed(var int delayMs)
+{
+	
+	FF_ApplyOnceExtGT(DIA_Hunt_Butcher_Molerat_KickSound, delayMs, 1);
+};
+
 func void DIA_Hunt_Butcher_Molerat_Info()
 {
 	// Wld_SendTrigger("CAM_BUTCHER");
@@ -312,6 +323,7 @@ func void DIA_Hunt_Butcher_Molerat_Info()
 	AI_TurnToNpc(hero, self);
     AI_PlayAni(hero, "T_PLUNDER");
 
+	AI_LookAt(other, "HUNT_MOLERAT_BUTCHER");
     AI_Output(other, self, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_00_15"); //Бедная животина, отродясь тут людей не видала.
     AI_Output(other, self, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_01_15"); //Но мяско, да пожарить!
 	AI_PlayAni(other, "T_PLUNDER");
@@ -319,6 +331,7 @@ func void DIA_Hunt_Butcher_Molerat_Info()
 	AI_Output(other, self, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_03_15"); //Чего?..
 	AI_Output(self, other, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_04_15"); //Ну так что? Стоило оно того?
 	AI_Output(other, self, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_05_15"); //Ты вообще сдох.
+	AI_Function_I(other, DIA_Hunt_Butcher_Molerat_KickSoundDelayed, 950);
 	AI_PlayAni(other, "T_BORINGKICK");
 	AI_Output(self, other, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_06_15"); //Зато жил свободно. Грязно, голодно - но свободно.
 	AI_Output(self, other, "DIA_MOLERAT_HUNT_BUTCHER_MOLERAT_07_15"); //А тобой командуют, как ручной шавкой.
@@ -360,6 +373,7 @@ func void DIA_Shadowbeast_HuntButcherShadowbeast_Info()
 {
 	AI_GotoNpc(hero, self);
 	AI_TurnToNpc(hero, self);
+	AI_LookAt(other, "HUNT_MOLERAT_BUTCHER");
 	AI_Output(hero, self, "DIA_SHADOWBEAST_HUNT_BUTCHER_SHADOWBEAST_00_15"); //Вот же громадина... Скольких ты тут порвал?
 	AI_PlayAni(hero, "T_SEARCH");
 	AI_Output(self, hero, "DIA_SHADOWBEAST_HUNT_BUTCHER_SHADOWBEAST_01_00"); //Меньше, чем ты думаешь.
