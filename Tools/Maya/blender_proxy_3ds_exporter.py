@@ -250,6 +250,15 @@ class Blender3dsTranslator(ompx.MPxFileTranslator):
             mel.eval('FBXProperty "Export|IncludeGrp|Animation" -v 0;')
             mel.eval('FBXProperty "Export|IncludeGrp|CameraGrp|Camera" -v 0;')
             mel.eval('FBXProperty "Export|IncludeGrp|LightGrp|Light" -v 0;')
+            # The Blender converter consumes static polygon geometry only.
+            # Avoid traversing and serializing Maya history, deformers, and
+            # other data that cannot affect the resulting Gothic 3DS file.
+            mel.eval("FBXExportIncludeChildren -v true;")
+            mel.eval("FBXExportInputConnections -v false;")
+            mel.eval("FBXExportConstraints -v false;")
+            mel.eval("FBXExportSkins -v false;")
+            mel.eval("FBXExportShapes -v false;")
+            mel.eval("FBXExportAudio -v false;")
 
             fbx_started_at = time.perf_counter()
             if coordinate_space == "local":
