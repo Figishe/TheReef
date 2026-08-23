@@ -38,19 +38,18 @@ INSTANCE NPC_Rigger(NPC_DEFAULT)
 	CreateInvItems(self, ItFo_Potion_Health_01, 1000);
 	
 	//-------- ai --------
-	if (ArrivedToReefCoast == TRUE)
-    {
-        daily_routine = Rtn_arrival_102;
-    }
-    else
-    {
+	if LoadedToReefOutro {
+		daily_routine = Rtn_outro_102;
+	} else if ArrivedToReefCoast {
+        daily_routine = Rtn_arrival_102;	
+	} else {
         daily_routine = Rtn_start_102;
     };
 	senses			=	SENSE_HEAR | SENSE_SEE |SENSE_SMELL;
 	senses_range	=	2000;
 };
 
-FUNC VOID Rtn_start_102 ()
+func void Rtn_start_102 ()
 {	
 	TA_Stand			(00,00,	23,00,"BAY_RIGGER");    
 	TA_Stand			(23,00,	24,00,"BAY_RIGGER");     
@@ -250,3 +249,14 @@ func void Rtn_ship_grotto_102 ()
 	TA_Smalltalk			(23,00,	24,00,"SHIP_GROTTO_RIGGER");
 };
 
+func void Rtn_ship_grotto_dead_102 ()
+{
+	TA_Stand			(00,00,	23,00,"SHIP_GROTTO_RIGGER_DEAD");
+	TA_Stand			(23,00,	24,00,"SHIP_GROTTO_RIGGER_DEAD");
+};
+
+func void Rtn_outro_102 ()
+{	
+	TA_FollowPC			(00,00,	23,00,"SHIP_GROTTO_RIGGER");    
+	TA_FollowPC			(23,00,	24,00,"SHIP_GROTTO_RIGGER");     
+};

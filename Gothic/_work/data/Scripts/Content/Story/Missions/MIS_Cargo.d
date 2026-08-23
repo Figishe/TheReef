@@ -694,4 +694,5 @@ func void MIS_Debug_Finish_Cargo()
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainStuckReport, true);
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_ShipDescent, true);
 	Npc_ExchangeRoutine(Rigger, "ship_fetch_ropes");
+	Wld_SendTrigger("MOVER_RATLINES");
 };

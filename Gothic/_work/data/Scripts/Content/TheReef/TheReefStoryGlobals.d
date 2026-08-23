@@ -1,5 +1,7 @@
 
 var int ArrivedToReefCoast;
+var int LoadedToReefOutro;
+
 var string DbgStorySkipStage;
 var int DbgStoryCheckpointApplied;
 

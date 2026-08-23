@@ -43,12 +43,11 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	CreateInvItem (self, ItFoSoup);
 	
 	//-------- ai --------
-	if (ArrivedToReefCoast == TRUE)
-    {
+	if LoadedToReefOutro {
+		daily_routine = Rtn_outro_101;
+	} else if ArrivedToReefCoast {
         daily_routine = Rtn_arrival_101;
-    }
-    else
-    {
+	} else {
         daily_routine = Rtn_start_101;
     };
 	senses			=	SENSE_HEAR | SENSE_SEE |SENSE_SMELL;
@@ -194,5 +193,10 @@ func void Rtn_ship_grotto_101 ()
 	TA_Smalltalk			(23,00,	24,00,"SHIP_GROTTO_BARON");
 };
 
+func void Rtn_outro_101 ()
+{
+	TA_FollowPC			(00,00,	23,00,"SHIP_GROTTO_BARON");
+	TA_FollowPC			(23,00,	24,00,"SHIP_GROTTO_BARON");
+};
 
 

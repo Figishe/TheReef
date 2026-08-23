@@ -156,24 +156,31 @@ func void StoryDebug_Goto_ShipDescent()
     MIS_Debug_Enter_CargoShipDescent();
 };
 
-func void StoryDebug_Goto_Final(var int greedScore, var int fearScore)
+func void StoryDebug_Goto_Final_Grotto(var int greedScore, var int fearScore)
 {
     StoryDebug_Goto_ShipDescent();
     MIS_Debug_Finish_Cargo();
-    MIS_Debug_Enter_Final(greedScore, fearScore);
+    MIS_Debug_Enter_Final_Grotto(greedScore, fearScore);
 };
 
-func void StoryDebug_Goto_FinalGreed()
+func void StoryDebug_Goto_Final_GrottoGreed()
 {
-    StoryDebug_Goto_Final(100, 0);
+    StoryDebug_Goto_Final_Grotto(100, 0);
 };
 
-func void StoryDebug_Goto_FinalNeutral()
+func void StoryDebug_Goto_Final_GrottoNeutral()
 {
-    StoryDebug_Goto_Final(0, 0);
+    StoryDebug_Goto_Final_Grotto(0, 0);
 };
 
-func void StoryDebug_Goto_FinalFear()
+func void StoryDebug_Goto_Final_GrottoFear()
 {
-    StoryDebug_Goto_Final(0, 100);
+    StoryDebug_Goto_Final_Grotto(0, 100);
+};
+
+func void StoryDebug_Goto_Final_Winch()
+{
+    StoryDebug_Goto_ShipDescent();
+    MIS_Debug_Finish_Cargo();
+    MIS_Debug_Enter_Final_Winch();
 };

@@ -22,6 +22,11 @@ func int CARGO_SHIP_WINCH_USE_CONDITION()
 		return false;
 	};
 
+    if Final_EggDecision != EGG_STILL_HANGING
+    {
+        return false;
+    };
+
 	if (Final_GrottoTrialogueFinished)
 	{
         if !Final_ShipChainWinch_Repaired
@@ -84,21 +89,24 @@ func int DIA_CHAIN_Choice_Condition()
 func void DIA_CHAIN_Lower_Info()
 {
     ShipChainWinch_ChoiceActive = false;
+    Final_EggDecision = EGG_LOWERED;
     AI_StopProcessInfos(self);
     Wld_SendTrigger ("CAM_CHAIN");
     Wld_SendTrigger ("CHAIN_LOWER");
     AI_Wait(hero, 3);
-    AI_Teleport(hero, "REEFOUTRO");
+
+    MIS_Final_TransitionToOutro();
 };
 
 func void DIA_CHAIN_Drop_Info()
 {
     ShipChainWinch_ChoiceActive = false;
+    Final_EggDecision = EGG_DROPPED;
     AI_StopProcessInfos(self);
     Wld_SendTrigger ("CAM_CHAIN");
     Wld_SendTrigger ("CHAIN_DROP");
     AI_Wait(hero, 3);
-    AI_Teleport(hero, "REEFOUTRO");
+    MIS_Final_TransitionToOutro();
 };
 
 INSTANCE DIA_CHAIN_Lower (C_INFO)

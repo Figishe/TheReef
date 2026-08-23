@@ -1,4 +1,4 @@
-const string STORY_DEBUG_HELP = "goto story bridge|barn|hunt|detour|slope|wreck|camp|crossbow|foliant|ascent2|ship_door|chain|ship_descent|final_greed|final_neutral|final_fear";
+const string STORY_DEBUG_HELP = "goto story bridge|barn|hunt|detour|slope|wreck|camp|crossbow|foliant|ascent2|ship_door|chain|ship_descent|final_greed|final_neutral|final_fear|final_winch";
 
 func void StoryDebug_EnsureHasItem(var C_NPC npc, var int itemInstance)
 {
@@ -145,17 +145,22 @@ func int StoryDebug_ApplyCheckpoint(var string checkpoint)
     else if (Hlp_StrCmp(checkpoint, "FINAL_GREED"))
     {
         StoryDebug_PrepareHeroForChapter(3);
-        StoryDebug_Goto_FinalGreed();
+        StoryDebug_Goto_Final_GrottoGreed();
     }
     else if (Hlp_StrCmp(checkpoint, "FINAL_NEUTRAL"))
     {
         StoryDebug_PrepareHeroForChapter(3);
-        StoryDebug_Goto_FinalNeutral();
+        StoryDebug_Goto_Final_GrottoNeutral();
     }
     else if (Hlp_StrCmp(checkpoint, "FINAL_FEAR"))
     {
         StoryDebug_PrepareHeroForChapter(3);
-        StoryDebug_Goto_FinalFear();
+        StoryDebug_Goto_Final_GrottoFear();
+    }
+    else if (Hlp_StrCmp(checkpoint, "FINAL_WINCH"))
+    {
+        StoryDebug_PrepareHeroForChapter(3);
+        StoryDebug_Goto_Final_Winch();
     }
     else
     {
