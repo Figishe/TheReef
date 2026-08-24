@@ -118,7 +118,7 @@ func void DIA_Baron_BridgeDestroyedIdea1()
 	AI_ReadFakeMap(hero, 1);
 
     AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_02_15"); //На карте здесь единственный путь.
-    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_03_10"); //Видишь? Если бы его можно было обойти - тут бы вообще не строили мост.
+    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_03_10"); //Видишь? Если бы его так просто было обойти - тут бы вообще не строили мост.
 
     DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea();
 };
