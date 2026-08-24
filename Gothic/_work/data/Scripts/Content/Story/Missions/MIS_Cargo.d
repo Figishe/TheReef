@@ -197,7 +197,7 @@ func void DIA_Baron_ChainFirstLook_Info()
 	AI_TurnToNpc(hero, self);
 	AI_Wait(self, 1);
 	AI_Output(self, other, "DIA_BARON_CHAIN_FIRST_LOOK_00_10"); //Боцман! Проверь лебедку. Это по твоей части.
-	AI_Output(self, other, "DIA_BARON_CHAIN_FIRST_LOOK_01_10"); //Сможешь поднять груз?
+	AI_Output(self, other, "DIA_BARON_CHAIN_FIRST_LOOK_01_10"); //Есть ход цепи? Груз на ней закреплён?
 	AI_Output(other, self, "DIA_BARON_CHAIN_FIRST_LOOK_02_15"); //Посмотрю, выйдет ли.
 	AI_StopProcessInfos(self);
 };	
