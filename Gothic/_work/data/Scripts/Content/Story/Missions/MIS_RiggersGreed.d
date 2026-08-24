@@ -1,5 +1,6 @@
 var int RiggerFoolBaronPlayerAgreed;
 var int RiggerGreedLootFoundByHero;
+var int RiggerGreedRingTakenFromCorpse;
 
 func int C_RiggerFarEnoughFromBaronForPrivate()
 {
@@ -262,6 +263,7 @@ func void DIA_Rigger_GreedRingCorpse_Info()
 {
 	Info_ClearChoices(DIA_Rigger_GreedRingFound);
 	Info_ClearChoices(DIA_Rigger_GreedRingEquipped);
+	RiggerGreedRingTakenFromCorpse = true;
 	AI_Output(hero, self, "DIA_RIGGER_GREED_RING_CORPSE_00_15"); //Снял с мертвеца.
 	AI_Output(self, other, "DIA_RIGGER_GREED_RING_CORPSE_01_05"); //Фу.
 	AI_Output(hero, self, "DIA_RIGGER_GREED_RING_CORPSE_02_15"); //А что, ему-то больше не носить.
@@ -358,7 +360,7 @@ instance DIA_Rigger_GreedAskToShare (C_INFO)
 
 func int DIA_Rigger_GreedAskToShare_Condition()
 {
-	return (RiggerGreedLootFoundByHero >= 2);
+	return ((RiggerGreedLootFoundByHero >= 2) && !RiggerGreedRingTakenFromCorpse);
 };
 
 func void DIA_Rigger_GreedAskToShare_Info()
@@ -567,6 +569,7 @@ func void MIS_Debug_Clear_RiggersGreed()
 
     RiggerFoolBaronPlayerAgreed = FALSE;
 	RiggerGreedLootFoundByHero = 0;
+	RiggerGreedRingTakenFromCorpse = false;
 };
 
 func void MIS_Debug_Finish_RiggersGreed()
