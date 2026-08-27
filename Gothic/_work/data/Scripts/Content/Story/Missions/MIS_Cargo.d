@@ -100,7 +100,6 @@ func void ZS_Cargo_RiggerClimbOut()
 	Npc_PercDisable(self, PERC_ASSESSTALK);
 	AI_SetWalkmode(self, NPC_RUN);
 	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_CLIMB");
-	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_CLIMB_001");
 	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_CLIMB_002");
 	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_CLIMB_003");
 	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_CLIMB_004");
