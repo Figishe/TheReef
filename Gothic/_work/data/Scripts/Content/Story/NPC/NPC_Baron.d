@@ -145,18 +145,6 @@ func void Rtn_reef_level2_101 ()
 	TA_Stand			(23,00,	24,00,"REEF_LEVEL2_BARON");
 };
 
-func void Rtn_attack_ship_harpies_follow_hero_101 ()
-{
-	TA_FollowPC			(00,00,	23,00,"SHIP_WINCH_BARON");
-	TA_FollowPC			(23,00,	24,00,"SHIP_WINCH_BARON");
-};
-
-func void Rtn_attack_ship_harpies_lead_101 ()
-{
-	TA_GuidePC_Baron	(00,00,	23,00,"SHIP_WINCH_BARON");
-	TA_GuidePC_Baron	(23,00,	24,00,"SHIP_WINCH_BARON");
-};
-
 func void Rtn_cargo_blocked_door_follow_hero_101 ()
 {
 	TA_FollowPC			(00,00,	23,00,"SHIP_BLOCKED_DOOR_INSIDE_BARON");
