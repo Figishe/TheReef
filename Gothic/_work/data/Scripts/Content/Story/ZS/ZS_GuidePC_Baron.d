@@ -37,7 +37,7 @@ func void B_GuidePC_Baron_SayHurryUp()
 	}
 	else if (hurryPhraseVariant == 3)
 	{
-		AI_Output (self, NULL, "DIA_BARON_BARON_HURRY_UP_03_10"); //¬пер?д!
+		AI_Output (self, NULL, "DIA_BARON_BARON_HURRY_UP_03_10"); //¬перед!
 	}
 	else if (hurryPhraseVariant == 4)
 	{
@@ -156,13 +156,19 @@ func int ZS_GuidePC_Baron_Loop ()
 	PrintDebugNpc		(PD_TA_LOOP,	"ZS_GuidePC_Baron_Loop");
 	PrintGlobals		(PD_TA_CHECK);
 
+	var int distStayAtFinalPoint; distStayAtFinalPoint = PERC_DIST_DIALOG;
+	if Hlp_StrCmp(self.wp, "SHIP_BLOCKED_DOOR_INSIDE_BARON")
+	{
+		distStayAtFinalPoint = 2; // @HACK: fix Baron stuck below the target WP on ship level 1
+	};
+
 	// --- Hero is stuck behind
-	if (Npc_GetDistToNpc(self, hero) > PERC_DIST_DIALOG && !heroAdvancedFurther)
+	if (Npc_GetDistToNpc(self, hero) > PERC_DIST_DIALOG  && !heroAdvancedFurther)
 	{
 		B_GuidePC_Baron_AssessPlayer();
 	}
 	// --- Goal not reached 
-	else if (distToWpSelf > PERC_DIST_DIALOG)
+	else if (distToWpSelf > distStayAtFinalPoint)
 	{
 		PrintDebugNpc	(PD_TA_CHECK,	"...Ziel noch zu weit entfernt!");
 		if	!C_BodyStateContains(self, BS_SWIM)
