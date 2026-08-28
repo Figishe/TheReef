@@ -60,6 +60,7 @@ func void TRIGGER_HARPIE_ATTACK()
     {
         Wld_InsertItem(ItRw_Crossbow_Baron, "NEST_CROSSBOW");
         Npc_RemoveInvItem(Baron, ItRw_Crossbow_Baron);
+		Baron.fight_tactic	=	FAI_HUMAN_STRONG;
         MIS_Crossbow_status = MIS_ACTIVE;
     };
 
@@ -218,6 +219,7 @@ func void DIA_Baron_CrossbowReturn_Info()
 	AI_Output(hero, self, "DIA_BARON_CROSSBOW_RETURN_03_15"); //Ну, я всякое в жизни повидал. Есть вещи и пострашнее гарпий.
 	AI_Output(self, other, "DIA_BARON_CROSSBOW_RETURN_04_10"); //Спасибо тебе. Без арбалета в таких местах опасно.
     B_GiveInvItems(other, self, ItRw_Crossbow_Baron, 1);
+	Baron.fight_tactic	=	FAI_HUMAN_RANGED;
     MIS_Crossbow_status = MIS_COMPLETED;
     AI_EquipBestRangedWeapon(self);
     AI_StopProcessInfos(self);
@@ -337,6 +339,7 @@ func void MIS_Debug_Apply_CrossbowStolen()
 	HarpiesAttackedCamp = TRUE;
 	HeroDefeatedHarpiesInFortEarlier = FALSE;
 	MIS_Crossbow_status = MIS_ACTIVE;
+	Baron.fight_tactic	=	FAI_HUMAN_STRONG;
 	MIS_Debug_SetKnowsInfo(DIA_Baron_CrossbowStolen, TRUE);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_CrossbowLucky, FALSE);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_CrossbowReturn, FALSE);
@@ -381,5 +384,6 @@ func void MIS_Debug_Finish_Crossbow()
 	};
 	CreateInvItems(Baron, ItRw_Crossbow_Baron, 1);
 	EquipItem(Baron, ItRw_Crossbow_Baron);
+	Baron.fight_tactic	=	FAI_HUMAN_RANGED;
 	MIS_Crossbow_status = MIS_COMPLETED;
 };
