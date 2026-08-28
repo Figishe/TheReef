@@ -1,5 +1,6 @@
 from collections import Counter
 from pathlib import Path
+import re
 
 import pandas as pd
 
@@ -80,11 +81,12 @@ class DialogueModel:
         )
 
     @classmethod
-    def from_repository(cls) -> "DialogueModel":
+    def from_repository(cls, section_re: str | None = None) -> "DialogueModel":
         repo_root = Path(__file__).resolve().parents[3]
         return cls.from_directory(
             repo_root / "Obsidian" / "Story" / "Dialogues",
             tts_corrections_path=repo_root / "Obsidian" / "Story" / "Dialogue TTS corrections.md",
+            section_re=section_re,
         )
 
     @classmethod
@@ -93,6 +95,7 @@ class DialogueModel:
         root: str | Path,
         *,
         tts_corrections_path: str | Path,
+        section_re: str | None = None,
     ) -> "DialogueModel":
         source_root = Path(root)
         corrections = load_tts_corrections(tts_corrections_path)
@@ -105,6 +108,15 @@ class DialogueModel:
             parsed = parse_dialogue_file(path)
             source_path = path.relative_to(source_root).as_posix()
             for dialogue in parsed.dialogues:
+                sections = [
+                    section
+                    for section in dialogue.sections
+                    if section_re is None
+                    or re.search(section_re, compose_section_id(dialogue.uid, section.uid))
+                ]
+                if not sections:
+                    continue
+
                 dialogue_speaker = cls._get_section_speaker(
                     pd.Series(
                         parse_actor_token(row.actor_token)[0]
@@ -120,7 +132,7 @@ class DialogueModel:
                         f"{dialogue.uid} for NPC {dialogue_speaker} (already in {previous})"
                     )
                 dialogue_sources[dialogue_key] = path
-                for section in dialogue.sections:
+                for section in sections:
                     section_id = compose_section_id(dialogue.uid, section.uid)
                     section_speaker = cls._get_section_speaker(
                         pd.Series(parse_actor_token(row.actor_token)[0] for row in section.rows)
