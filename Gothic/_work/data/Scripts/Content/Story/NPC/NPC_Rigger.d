@@ -46,7 +46,7 @@ INSTANCE NPC_Rigger(NPC_DEFAULT)
         daily_routine = Rtn_start_102;
     };
 	senses			=	SENSE_HEAR | SENSE_SEE |SENSE_SMELL;
-	senses_range	=	2000;
+	senses_range	=	HAI_DIST_ASSESS_MONSTER;
 };
 
 func void Rtn_start_102 ()
@@ -200,7 +200,6 @@ func void Rtn_cargo_blocked_door_follow_baron_102 ()
 	TA_FollowBaron		(00,00,	23,00,"SHIP_BLOCKED_DOOR_INSIDE_RIGGER");
 	TA_FollowBaron		(23,00,	24,00,"SHIP_BLOCKED_DOOR_INSIDE_RIGGER");
 };
-
 
 func void Rtn_cargo_blocked_door_stay_102 ()
 {

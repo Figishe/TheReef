@@ -629,31 +629,39 @@ func void DIA_Baron_AscentLevel2LetsGo_Info()
 	};
 	
 	AI_Wait(self, 0.3);
-	AI_StartState(self, ZS_StartChapterThree, 1, "");
+	AI_StopProcessInfos(Baron);
+	AI_Function(self, Ascent2Pre);
 };
 
-func void ZS_StartChapterThree()
+func void Ascent2Pre()
 {
 	MIS_Ascent_status = MIS_COMPLETED;
 	MIS_Ascent_Level = 2;
 
-	MIS_Ascent_HideLevel2Ropes();
+	Npc_ClearAIQueue(Rigger);
+	Npc_ClearAIQueue(Baron);
+	AI_Teleport(Rigger, "REEF_LEVEL2_RIGGER");
+	AI_Teleport(Baron, "REEF_LEVEL2_BARON");
+	
 	Npc_ExchangeRoutine(Rigger, "reef_level2");
 	Npc_ExchangeRoutine(Baron, "reef_level2");
+
 	SetWorldTimeFrozen(19, 00);
-	PlayVideo("ascent.bik");
-	B_Kapitelwechsel(3);
 
 	Rigger.aivar[AIV_INVINCIBLE] = false;
 	Baron.aivar[AIV_INVINCIBLE] = false;
 	hero.aivar[AIV_INVINCIBLE] = false;
-	Npc_ClearAIQueue(Rigger);
-	Npc_ClearAIQueue(Baron);
-	AI_StopProcessInfos(self);
 
+	Rigger.senses_range = 400; // @HACK: Rigger prioritizes Harpie perception otherwise
+
+	AI_Function(hero, Ascent2Post);
+};
+
+func void Ascent2Post()
+{
+	PlayVideo("ascent.bik");
+	MIS_Ascent_HideLevel2Ropes();
 	AI_Teleport(hero, "REEF_LEVEL2_HERO");
-	AI_Teleport(Baron, "REEF_LEVEL2_BARON");
-	AI_Teleport(Rigger, "REEF_LEVEL2_RIGGER");
 };
 
 // ------------------------- Level II: Harpies -----------------------------
@@ -663,6 +671,7 @@ func void DIA_AscentLevel2Harpies_StartHeroFirstMovement()
 	AI_StopProcessInfos(Rigger);
 	Npc_ExchangeRoutine(Baron, "cargo_blocked_door_follow_hero");
 	Npc_ExchangeRoutine(Rigger, "cargo_blocked_door_follow_hero");
+	B_Kapitelwechsel(3);
 };
 
 func void DIA_AscentLevel2Harpies_StartBaronFirstMovement()
@@ -670,6 +679,7 @@ func void DIA_AscentLevel2Harpies_StartBaronFirstMovement()
 	AI_StopProcessInfos(Rigger);
 	Npc_ExchangeRoutine(Baron, "cargo_blocked_door_lead");
 	Npc_ExchangeRoutine(Rigger, "cargo_blocked_door_follow_baron");
+	B_Kapitelwechsel(3);
 };
 
 func void DIA_Baron_AscentLevel2HarpiesCrossbow_Info()
@@ -775,6 +785,8 @@ func void DIA_Rigger_AscentLevel2HarpiesReport_Info()
 {
 	MIS_Ascent_status = MIS_COMPLETED;
 	MIS_Cargo_status = MIS_ACTIVE;
+
+	Rigger.senses_range = HAI_DIST_ASSESS_MONSTER; // restore Rigger default perc range
 
 	Info_ClearChoices(DIA_Rigger_AscentLevel2HarpiesReport);
 
