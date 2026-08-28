@@ -34,13 +34,15 @@ func int DIA_Baron_ShipHarpiesDefeated_Condition()
 	if (MIS_Cargo_status != MIS_ACTIVE) { return false; };
 	if Cargo_Ship_CountAliveHarpies() > 2 { return false; };
 
-	return  (Npc_GetDistToWP(Rigger, "SHIP_BLOCKED_DOOR_INSIDE_RIGGER") <= Dist_WaypointFar)
-		&& (Npc_GetDistToWP(Baron, "SHIP_BLOCKED_DOOR_INSIDE_BARON") <= Dist_WaypointFar);
+	return  (Npc_GetDistToWP(Rigger, "SHIP_BLOCKED_DOOR_INSIDE_RIGGER") <= Dist_WaypointMid)
+		&& (Npc_GetDistToWP(Baron, "SHIP_BLOCKED_DOOR_INSIDE_BARON") <= Dist_WaypointMid);
 
 };
 
 func void DIA_Baron_ShipHarpiesDefeated_Info()
 {
+	Npc_ExchangeRoutine(Baron, "cargo_blocked_door_lead");
+	Npc_ExchangeRoutine(Rigger, "cargo_blocked_door_stay");
 	AI_TurnToNpc(Rigger, Baron);
 	TRIA_Invite(Rigger);
 	TRIA_Start();
@@ -53,6 +55,7 @@ func void DIA_Baron_ShipHarpiesDefeated_Info()
 	AI_Output(self, other, "DIA_BARON_SHIP_HARPIES_DEFEATED_03_10"); //Вы все увидите.
 	TRIA_Finish();
 	AI_StopProcessInfos(self);
+	AI_ContinueRoutine(self);
 };
 
 
@@ -63,6 +66,11 @@ func int CARGO_SHIP_DOOR_USE_CONDITION()
         return true;
     };
 
+	if Cargo_ShipDoorUnblocked
+	{
+		return true;
+	};
+
 	AI_Output(hero, NULL, "DIA_BARON_SHIP_DOOR_USE_COMMENT_00_15"); //Не поддается.
 
 	if !Cargo_ShipDoorTried
@@ -72,6 +80,18 @@ func int CARGO_SHIP_DOOR_USE_CONDITION()
 	};
 
 	return false;
+};
+
+func int LADDER_SHIP_L0L1_INVISIBLE_CLIMB_CONDITION()
+{
+	if (Hlp_GetInstanceID(self) == Hlp_GetInstanceID(Baron))
+	{
+		// @HACK: Baron should not use this climb at all, but if he do - teleport
+		AI_Teleport(self, "SHIP_BLOCKED_DOOR_INSIDE_BARON");
+		return false;
+	};
+
+	return true;
 };
 
 func void MIS_Cargo_ShipDoorTried()
