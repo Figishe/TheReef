@@ -2,6 +2,19 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "setup-gmdk-textures",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/Tools/Setup/setup_gmdk_textures.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
     "label": "Link Gothic Data (PS)",
     "type": "process",
     "command": "powershell.exe",
