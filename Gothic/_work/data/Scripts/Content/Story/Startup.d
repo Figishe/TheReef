@@ -21,7 +21,6 @@ func void INIT_GLOBAL()
 	CC_Register(CC_GotoTime, "goto time", "Apply TheReef world time (frozen)");
 	CC_Register(CC_RiggerMoral, "rigger moral", "Change Rigger moral score");
 
-    LogOnscreenEnabled = TRUE;  // Disable on release
     RestoreWorldTimeControl();
 
 	B_InitMonsterAttitudes ();

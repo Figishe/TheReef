@@ -8,6 +8,7 @@ var int DbgStoryCheckpointApplied;
 func void InitTheReefDebugConfig()
 {
 	DbgStorySkipStage = MEM_GetModOpt("THEREEF_DEBUG", "DbgStorySkipStage");
+	LogOnscreenEnabled = STR_ToInt( MEM_GetModOpt("THEREEF_DEBUG", "LogOnscreenEnabled") );
 };
 
 func void RememberTheReefDebugStage(var string stage)
