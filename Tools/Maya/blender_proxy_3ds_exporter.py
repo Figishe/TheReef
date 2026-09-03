@@ -275,7 +275,15 @@ class Blender3dsTranslator(ompx.MPxFileTranslator):
                 f"{time.perf_counter() - fbx_started_at:.3f} s"
             )
 
-            blender_exe = r"C:\Program Files (x86)\Steam\steamapps\common\Blender\blender.exe"  
+            if sys.platform == "win32":
+                blender_exe = r"C:\Program Files (x86)\Steam\steamapps\common\Blender\blender.exe"
+            elif sys.platform == "darwin":
+                blender_exe = os.path.expanduser(
+                    "~/Library/Application Support/Steam/steamapps/common/"
+                    "Blender/Blender.app/Contents/MacOS/Blender"
+                )
+            else:
+                blender_exe = "blender"
             
             plugin_path = cmds.pluginInfo("blender_proxy_3ds_exporter", query=True, path=True)
             plugin_dir = os.path.dirname(plugin_path)
