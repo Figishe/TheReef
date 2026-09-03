@@ -153,6 +153,18 @@ func void DIA_Baron_Intro_Accepted()
 
 };
 
+// Finish the dialogue and its ZS_Talk cleanup before unloading its NPCs.
+func void MIS_Intro_TransitionToCoast()
+{
+    if (!InfoManager_HasFinished()) { return; };
+    if (Npc_IsInState(Rigger, ZS_Talk)) { return; };
+    if (hero.aivar[AIV_INVINCIBLE]) { return; };
+    if (hero.aivar[AIV_IMPORTANT]) { return; };
+
+    FF_Remove(MIS_Intro_TransitionToCoast);
+    AI_Teleport(hero, "TO_REEFCOAST");
+};
+
 instance DIA_Rigger_Hello (C_INFO)
 {
 	npc			= NPC_Rigger;
@@ -213,8 +225,7 @@ func void DIA_Rigger_Hello_Info()
         AI_Wait(hero, 5);
 
         AI_StopProcessInfos(self);
-        hero.aivar[AIV_IMPORTANT] = FALSE;
-        AI_Teleport(hero,"TO_REEFCOAST");
+        FF_ApplyOnceExt(MIS_Intro_TransitionToCoast, 100, -1);
     };
 };
 
