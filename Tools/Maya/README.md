@@ -19,6 +19,9 @@ Tested with:
 The exporter locates Steam Blender automatically on Windows and macOS. On Linux,
 the `blender` executable must be available in `PATH`.
 
+The Maya-to-3DS centimeter conversion is applied explicitly by the conversion
+script and does not depend on Blender's saved scene unit settings.
+
 ## Installation in Maya
 
 1. Open `Windows > Settings/Preferences > Plug-in Manager`.

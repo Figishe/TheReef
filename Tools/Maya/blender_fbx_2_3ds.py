@@ -133,8 +133,10 @@ def install_fast_3ds_triangle_extractor():
 # The Maya proxy pre-rebases local-space exports around the selected root's
 # local rotate pivot. Both modes can therefore bake the FBX object matrix:
 # world keeps scene placement, while local contains only the inverse pivot plus
-# the Maya-to-Blender axis/unit conversion. Baking avoids a rotated 3DS matrix.
-UNIT_SCALE_FACTOR = 1.0
+# the Maya-to-Blender axis/unit conversion. Maya FBX imports carry a 0.01 unit
+# scale, so compensate explicitly instead of depending on Blender's saved scene
+# unit settings. Baking avoids a rotated 3DS matrix.
+UNIT_SCALE_FACTOR = 100.0
 
 if not os.path.isfile(FBX_PATH):
     raise FileNotFoundError(FBX_PATH)
@@ -186,7 +188,7 @@ bpy.ops.export_scene.max3ds(
     object_filter={'MESH'},
     axis_forward='Y',
     axis_up='Z',
-    use_scene_unit=True,
+    use_scene_unit=False,
     scale_factor=UNIT_SCALE_FACTOR,
     use_apply_transform=True,
     use_images=False,
