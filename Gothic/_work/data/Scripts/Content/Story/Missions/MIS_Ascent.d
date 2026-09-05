@@ -510,6 +510,7 @@ func int DIA_Rigger_FoliantQuoteHermit_Condition()
 
 func void DIA_Rigger_FoliantInterpretTreasureChest_Info()
 {
+	RiggerFoliantTheory = RIGGER_FOLIANT_THEORY_TREASURE;
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_00_05"); //“ут ведь в этих водах много лет назад затонул торговый корабль.
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_01_05"); //“огда все говорили, что он был гружен сокровищами.
 	AI_RiggerMoral_AddGreed(self, 30);
@@ -534,6 +535,7 @@ func void DIA_Rigger_FoliantInterpretTreasureChest_Info()
 
 func void DIA_Rigger_FoliantInterpretChainedBeast_Info()
 {
+	RiggerFoliantTheory = RIGGER_FOLIANT_THEORY_BEAST;
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_CHAINED_BEAST_00_05"); //—ам подумай - маги, цепи, крушение. „то-то недоброе.
 	AI_RiggerMoral_AddFear(self, 30);
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_CHAINED_BEAST_01_05"); //ќни что, пытались заковать в цепи морскую бестию?
@@ -678,6 +680,7 @@ func void MIS_Debug_Clear_Ascent()
 	FoliantBaronComment_MagicCargo = FALSE;
 	FoliantHermitComment_Chicken = FALSE;
 	FoliantHermitComment_Chains = FALSE;
+	RiggerFoliantTheory = RIGGER_FOLIANT_THEORY_NONE;
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_AscentBaseCargo, FALSE);
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_AscentFoliantFound, FALSE);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_FoliantBaronComment, FALSE);

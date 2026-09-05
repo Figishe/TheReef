@@ -55,6 +55,12 @@ var int Read_SailorLetter;
 var int Read_WinchFaultReport;
 var int Read_CaptainChainLog;
 
+var int RiggerFoliantTheory;
+
+const int RIGGER_FOLIANT_THEORY_NONE = 0;
+const int RIGGER_FOLIANT_THEORY_TREASURE = 1;
+const int RIGGER_FOLIANT_THEORY_BEAST = 2;
+
 var int Knows_GetBFWings;
 var int WindCatcherHeardMutter;
 

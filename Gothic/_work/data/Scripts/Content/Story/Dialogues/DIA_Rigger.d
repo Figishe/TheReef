@@ -143,3 +143,116 @@ func void DIA_Rigger_CommentSailorLetter_Info()
 	AI_ReadFakeScroll(self, 1);
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_SAILOR_LETTER_03_05"); //Жаль мужика. Что тут еще скажешь.
 };
+
+
+instance DIA_Rigger_CommentWinchReport (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 7;
+	condition	= DIA_Rigger_CommentWinchReport_Condition;
+	information	= DIA_Rigger_CommentWinchReport_Info;
+	permanent	= false;
+	important	= false;
+	description = "Я нашёл ведомость о лебёдке.";
+};
+
+func int DIA_Rigger_CommentWinchReport_Condition()
+{
+	return Npc_HasItems(other, ItWrReefWinchFaultReport)
+		&& Read_WinchFaultReport
+		&& !Npc_KnowsInfo(other, DIA_Rigger_Egg);
+};
+
+func void DIA_Rigger_CommentWinchReportNoCargo_Info()
+{
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_NO_CARGO_00_05"); //И что это значит? Что груза на борту нет?
+	AI_PlayAni(self, "R_SCRATCHHEAD");
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_NO_CARGO_01_05"); //А зачем мы тогда лезем туда?
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_NO_CARGO_02_05"); //Да нет, это было бы слишком глупо.
+	AI_Output(hero, self, "DIA_RIGGER_COMMENT_WINCH_REPORT_NO_CARGO_03_15"); //Если бы они не смогли поднять груз на корабль, то и не вышли бы в море.
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_NO_CARGO_04_05"); //Да, должно быть, починили. Раз уж этот груз так важен.
+};
+
+func void DIA_Rigger_CommentWinchReportFearTheory_Info()
+{
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_FEAR_THEORY_00_05"); //Если я прав, то они ловили морскую бестию.
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_FEAR_THEORY_01_05"); //А цепь у них что, была вместо удочки?
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_FEAR_THEORY_02_05"); //Неудивительно, что заклинило.
+};
+
+func void DIA_Rigger_CommentWinchReportGreedTheory_Info()
+{
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_GREED_THEORY_00_05"); //Если я все же прав, то они пытались поднять сундуки с золотом.
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_GREED_THEORY_01_05"); //Ну неужели не смогли?
+};
+
+func void DIA_Rigger_CommentWinchReport_Info()
+{
+	AI_Output(hero, self, "DIA_RIGGER_COMMENT_WINCH_REPORT_00_15"); //Я нашел ведомость о лебедке.
+	AI_ReadFakeScroll(self, 1);
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_01_05"); //До ремонта лебедки груз не поднять...
+
+	if (RiggerFoliantTheory == RIGGER_FOLIANT_THEORY_NONE)
+	{
+		DIA_Rigger_CommentWinchReportNoCargo_Info();
+	}
+	else if (RiggerFoliantTheory == RIGGER_FOLIANT_THEORY_BEAST)
+	{
+		DIA_Rigger_CommentWinchReportFearTheory_Info();
+	}
+	else if (RiggerFoliantTheory == RIGGER_FOLIANT_THEORY_TREASURE)
+	{
+		DIA_Rigger_CommentWinchReportGreedTheory_Info();
+	};
+};
+
+
+instance DIA_Rigger_CommentCaptainLog (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 8;
+	condition	= DIA_Rigger_CommentCaptainLog_Condition;
+	information	= DIA_Rigger_CommentCaptainLog_Info;
+	permanent	= false;
+	important	= false;
+	description = "Я нашёл записи капитана.";
+};
+
+func int DIA_Rigger_CommentCaptainLog_Condition()
+{
+	return Npc_HasItems(other, ItWrReefCaptainChainLog)
+		&& Read_CaptainChainLog
+		&& !Npc_KnowsInfo(other, DIA_Rigger_Egg);
+};
+
+func void DIA_Rigger_CommentCaptainLogGreedTheory_Info()
+{
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_GREED_THEORY_00_05"); //Почему маг не хотел поднимать сокровища на борт?
+	AI_Output(hero, self, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_GREED_THEORY_01_15"); //Похоже, он что-то знал.
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_GREED_THEORY_02_05"); //Сундуки что, были прокляты?
+};
+
+func void DIA_Rigger_CommentCaptainLogFearTheory_Info()
+{
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_FEAR_THEORY_00_05"); //Бестию морскую цепью тащили?
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_FEAR_THEORY_01_05"); //Хотя это еще как посмотреть, кто бы кого потащил!
+	AI_Output(hero, self, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_FEAR_THEORY_02_15"); //А что тут смотреть - итоги мы видим.
+};
+
+func void DIA_Rigger_CommentCaptainLog_Info()
+{
+	AI_Output(hero, self, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_00_15"); //Я нашел записи капитана.
+	AI_ReadFakeScroll(self, 1);
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_01_05"); //Оставить груз за бортом... Цепь бьет по корпусу...
+	AI_PlayAni(self, "R_SCRATCHHEAD");
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_02_05"); //Ничего не понимаю.
+
+	if (RiggerFoliantTheory == RIGGER_FOLIANT_THEORY_TREASURE)
+	{
+		DIA_Rigger_CommentCaptainLogGreedTheory_Info();
+	}
+	else if (RiggerFoliantTheory == RIGGER_FOLIANT_THEORY_BEAST)
+	{
+		DIA_Rigger_CommentCaptainLogFearTheory_Info();
+	};
+};
