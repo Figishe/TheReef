@@ -1,5 +1,81 @@
 # TheReef TTS tools
 
+## Overview
+
+This directory contains the dialogue voice-over pipeline. It reads the canonical
+Markdown dialogue tables from `Obsidian/Story/Dialogues`, applies global
+pronunciation substitutions from `Obsidian/Story/Dialogue TTS corrections.md`,
+derives deterministic `DIA_...` output names, and supports:
+
+- Qwen TTS generation (`notebooks/generate_tts.ipynb` and
+  `generate_tts_realtime.ipynb`);
+- Daedalus `AI_Output` generation (`notebooks/generate_d.ipynb`);
+- WAV-to-BIK conversion (`notebooks/generate_bik.ipynb`);
+- dialogue/script/WAV synchronization audits (`dialogue_sync.py`);
+- leading-silence inspection and correction (`trim_leading_silence.py`).
+
+Install the Python dependencies from `requirements.txt` into `Tools/TTS/.venv`
+before using the notebooks or command-line tools. The examples below assume the
+repository root as the working directory.
+
+## Dialogue and voice audit
+
+Run the read-only audit after editing dialogue Markdown, Daedalus dialogue
+scripts, or existing voice files:
+
+macOS:
+
+```bash
+Tools/TTS/.venv/bin/python Tools/TTS/dialogue_sync.py audit
+```
+
+Windows:
+
+```powershell
+Tools\TTS\.venv\Scripts\python.exe Tools\TTS\dialogue_sync.py audit
+```
+
+The audit builds the current dialogue model and checks three layers:
+
+- **Git baseline (default `HEAD`)**: reports stale non-empty VO approvals when
+  spoken content or pronunciation changes, and suggests safe WAV renames when
+  unchanged lines receive new generated output names after reordering;
+- **Daedalus scripts**: checks missing and unexpected `AI_Output` calls, the
+  speaker (`hero`/`other` versus NPC), and the subtitle comment against the
+  Markdown line;
+- **WAV inventory**: checks missing approved and unapproved recordings,
+  unapproved recordings that already exist, and WAV files with no dialogue row.
+
+Errors make the command exit with code 1; warnings and informational findings
+do not. If the Git baseline cannot be read, that comparison is skipped with a
+warning while the script and WAV audits still run.
+
+Audit options:
+
+- `--base <ref>` compares against another commit, branch, or tag instead of
+  `HEAD`; use the pre-edit ref when `HEAD` already contains the dialogue change;
+- `--scripts-root <path>` scans another `.d` file or directory recursively;
+- `--speech-dir <path>` scans another speech directory recursively.
+
+Relative override paths are resolved from the repository root. For a linked
+Gothic installation, for example:
+
+```powershell
+Tools\TTS\.venv\Scripts\python.exe Tools\TTS\dialogue_sync.py audit --base HEAD^ --speech-dir "C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\data\SOUND\SPEECH_THEREEF"
+```
+
+`fix` runs the same audit and prints the safe repair plan without modifying
+files:
+
+```powershell
+Tools\TTS\.venv\Scripts\python.exe Tools\TTS\dialogue_sync.py fix
+```
+
+After reviewing that plan, add `--apply` to clear stale approval cells in the
+Markdown tables and rename WAV files whose generated names changed. It does not
+rewrite Daedalus scripts or create missing audio. `--base`, `--scripts-root`, and
+`--speech-dir` work with `fix` as well.
+
 ## Leading-silence correction
 
 `TtsInference` trims leading silence from newly generated WAV files by default.
