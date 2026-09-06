@@ -69,6 +69,13 @@ def _finding_sort_key(finding: Finding) -> tuple[str, int, str, str]:
     )
 
 
+def _message_detail(label: str, value: str) -> str:
+    lines = value.splitlines() or [""]
+    if len(lines) == 1:
+        return f"{label}: {lines[0]}"
+    return f"{label}:\n" + "\n".join(f"  {line}" for line in lines)
+
+
 def _script_paths(script_roots: Iterable[str | Path]) -> list[Path]:
     paths: set[Path] = set()
     for root_value in script_roots:
@@ -119,7 +126,7 @@ def audit_scripts(df: pd.DataFrame, script_roots: Iterable[str | Path]) -> tuple
                     row,
                     Severity.WARNING,
                     "MISSING_SCRIPT_OUTPUT",
-                    "Dialogue output is missing from the scripts.",
+                    _message_detail("dialogue text", str(row["line"])),
                 )
             )
             continue
@@ -136,8 +143,11 @@ def audit_scripts(df: pd.DataFrame, script_roots: Iterable[str | Path]) -> tuple
                 Finding(
                     Severity.ERROR,
                     "SCRIPT_TEXT_MISMATCH",
-                    f"Script comment for {vo_name}: expected {expected_comment!r}, "
-                    f"actual {actual_comment!r}; dialogue source {dialogue_location}.",
+                    "Script comment does not match the dialogue.\n"
+                    + _message_detail("expected", expected_comment)
+                    + "\n"
+                    + _message_detail("actual", actual_comment)
+                    + f"\ndialogue source: {dialogue_location}",
                     source_path=occurrence.source_path,
                     source_line=occurrence.source_line,
                     vo_name=vo_name,

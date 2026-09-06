@@ -93,50 +93,38 @@ def _finding_key(finding: Finding) -> tuple[int, str, int, str, str]:
     )
 
 
-def _ancestor_named(path: Path, *names: str) -> Path:
-    expected = {name.casefold() for name in names}
-    for candidate in (path, *path.parents):
-        if candidate.name.casefold() in expected:
-            return candidate
-    return path
-
-
-def _display_path(
-    source_path: str,
-    repository_root: Path,
-    scripts_root: Path,
-    speech_dir: Path,
-) -> str:
+def _display_path(source_path: str, repository_root: Path) -> str:
     path = Path(source_path)
     if not path.is_absolute():
+        dialogue_path = repository_root / "Obsidian" / "Story" / "Dialogues" / path
+        if dialogue_path.exists():
+            return dialogue_path.relative_to(repository_root).as_posix()
+        if (repository_root / path).exists():
+            return path.as_posix()
         return source_path
 
-    display_roots = (
-        _ancestor_named(scripts_root, "Scripts"),
-        _ancestor_named(speech_dir, "Sound", "Sounds"),
-        repository_root,
-    )
-    for display_root in display_roots:
-        try:
-            return path.relative_to(display_root).as_posix()
-        except ValueError:
-            continue
-    return source_path
+    try:
+        return path.relative_to(repository_root).as_posix()
+    except ValueError:
+        return source_path
 
 
 def _print_finding(
     finding: Finding,
     repository_root: Path,
-    scripts_root: Path,
-    speech_dir: Path,
 ) -> None:
     location = ""
     if finding.source_path:
-        location = f" {_display_path(finding.source_path, repository_root, scripts_root, speech_dir)}"
+        location = f" {_display_path(finding.source_path, repository_root)}"
         if finding.source_line is not None:
             location += f":{finding.source_line}"
-    voice = f" [{finding.vo_name}]" if finding.vo_name else ""
-    print(f"{finding.severity.value.upper()} {finding.code}{location}{voice}: {finding.message}")
+    print(f"{finding.severity.value.upper()} {finding.code}{location}")
+    if finding.vo_name:
+        print(f"  OU: {finding.vo_name}")
+    message_lines = finding.message.splitlines() or [""]
+    for line in message_lines:
+        print(f"  {line}")
+    print()
 
 
 def _print_fix_plan(changes: DialogueChanges) -> None:
@@ -217,7 +205,7 @@ def main(
 
     ordered = sorted(findings, key=_finding_key)
     for finding in ordered:
-        _print_finding(finding, root, scripts_root, speech_dir)
+        _print_finding(finding, root)
 
     counts = {severity: 0 for severity in Severity}
     for finding in ordered:
