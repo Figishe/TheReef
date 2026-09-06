@@ -12,7 +12,7 @@ const string NPC_Hermit_NAME    = "Отшельник";
 const string NPC_Vagrant_NAME   = "Бродяга";
 
 const string MOBNAME_CORPSE_SAILOR	= "Тело матроса";
-const string WINCH_REPAIRED_TEXT = "Лебёдка починена";
+const string WINCH_REPAIRED_TEXT = "Лебедка починена";
 
 const string RF_ARMOR_GROTTO_NAME = "Доспех из грота";
 const string RF_ARMOR_GROTTO_DESC = "Этот доспех я нашел в тайнике сквозного грота";

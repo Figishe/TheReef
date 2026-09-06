@@ -753,7 +753,7 @@ instance DIA_Baron_EggQuestionStormKnown (C_INFO)
 	information	= DIA_Baron_EggQuestionStormKnown_Info;
 	permanent	= false;
 	important	= false;
-	description = "Штурман заметил, как вода отступила от берега ещё до крушения.";
+	description = "Штурман заметил, как вода отступила от берега еще до крушения.";
 };
 
 func int DIA_Baron_EggQuestionStormKnown_Condition()

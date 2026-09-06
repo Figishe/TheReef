@@ -279,7 +279,7 @@ func void DIA_Rigger_BaronUnarmedFact_Info()
 
 	Info_ClearChoices(DIA_Rigger_BaronUnarmedFact);
 
-	Info_AddChoice(DIA_Rigger_BaronUnarmedFact, "Теперь, если гарпии нападут снова - нам всем придётся тяжело.", DIA_Rigger_BaronUnarmedDangerous_Info);
+	Info_AddChoice(DIA_Rigger_BaronUnarmedFact, "Теперь, если гарпии нападут снова - нам всем придется тяжело.", DIA_Rigger_BaronUnarmedDangerous_Info);
 
 	if RiggerFoolBaronPlayerAgreed
 	{

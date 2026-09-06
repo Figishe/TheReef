@@ -153,7 +153,7 @@ instance DIA_Rigger_CommentWinchReport (C_INFO)
 	information	= DIA_Rigger_CommentWinchReport_Info;
 	permanent	= false;
 	important	= false;
-	description = "Я нашёл ведомость о лебёдке.";
+	description = "Я нашел ведомость о лебедке.";
 };
 
 func int DIA_Rigger_CommentWinchReport_Condition()
@@ -215,7 +215,7 @@ instance DIA_Rigger_CommentCaptainLog (C_INFO)
 	information	= DIA_Rigger_CommentCaptainLog_Info;
 	permanent	= false;
 	important	= false;
-	description = "Я нашёл записи капитана.";
+	description = "Я нашел записи капитана.";
 };
 
 func int DIA_Rigger_CommentCaptainLog_Condition()

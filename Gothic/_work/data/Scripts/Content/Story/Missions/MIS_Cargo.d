@@ -324,7 +324,7 @@ func void ZS_Cargo_RiggerClimbOut()
 	AI_UseMob(self, "DOOR", 1);
 	AI_UseMob(self, "DOOR", -1);
 	AI_WaitTillEnd(Baron, self);
-	AI_Output(Baron, null, "DIA_RIGGER_SHIP_DOOR_UNBLOCKED_01_10"); //Вперёд, на корму.
+	AI_Output(Baron, null, "DIA_RIGGER_SHIP_DOOR_UNBLOCKED_01_10"); //Вперед, на корму.
 	AI_WaitTillEnd(self, Baron);
 	AI_Function(self, Cargo_RiggerClimbOutDone);
 };
@@ -410,7 +410,7 @@ func void DIA_Baron_ChainFirstLook_Info()
 	AI_TurnToNpc(hero, self);
 	AI_Wait(self, 1);
 	AI_Output(self, other, "DIA_BARON_CHAIN_FIRST_LOOK_00_10"); //Боцман! Проверь лебедку. Это по твоей части.
-	AI_Output(self, other, "DIA_BARON_CHAIN_FIRST_LOOK_01_10"); //Есть ход цепи? Груз на ней закреплён?
+	AI_Output(self, other, "DIA_BARON_CHAIN_FIRST_LOOK_01_10"); //Есть ход цепи? Груз на ней закреплен?
 	AI_Output(other, self, "DIA_BARON_CHAIN_FIRST_LOOK_02_15"); //Посмотрю, выйдет ли.
 	AI_StopProcessInfos(self);
 };	
