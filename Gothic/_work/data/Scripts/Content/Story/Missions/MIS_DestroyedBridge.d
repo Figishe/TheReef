@@ -383,7 +383,7 @@ func void DIA_Rigger_PlanksFoundInGrotto_Info()
 	};
 
 	AI_Output(hero, self, "DIA_RIGGER_PLANKS_IN_GROTTO_01_15"); //Там и правда скрывался пират. Остались ящики, бочки.
-	AI_Output(self, hero, "DIA_RIGGER_PLANKS_IN_GROTTO_02_05"); //Пойдет на доски. Готов тащить?
+	AI_Output(self, hero, "DIA_RIGGER_PLANKS_IN_GROTTO_02_05"); //На доски пойдет. Готов тащить?
 	Info_ClearChoices(DIA_Rigger_PlanksFoundInGrotto);
 	Info_AddChoice(DIA_Rigger_PlanksFoundInGrotto, "(СЦЕНА) Готов, потащили.", DIA_Rigger_PlanksDeliveryReady);
 	Info_AddChoice(DIA_Rigger_PlanksFoundInGrotto, "Хочу еще немного осмотреться тут.", DIA_Rigger_PlanksDeliveryPause);
