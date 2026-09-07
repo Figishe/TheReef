@@ -1,4 +1,4 @@
-INSTANCE NPC_Vagrant2(NPC_DEFAULT)
+INSTANCE NPC_VagrantArcher(NPC_DEFAULT)
 {
 	//-------- primary data --------
 	name			= NPC_Vagrant_NAME;

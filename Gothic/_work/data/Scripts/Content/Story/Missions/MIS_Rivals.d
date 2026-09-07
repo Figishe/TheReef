@@ -1,6 +1,6 @@
 instance DIA_Vagrant1_RivalsFirstMeet (C_INFO)
 {
-	npc         = NPC_Vagrant1;
+	npc         = NPC_VagrantLeader;
 	nr          = 1;
 	condition   = DIA_Vagrant1_RivalsFirstMeet_Condition;
 	information = DIA_Vagrant1_RivalsFirstMeet_Info;
@@ -15,8 +15,8 @@ func int DIA_Vagrant1_RivalsFirstMeet_Condition()
 
 func void DIA_Vagrant1_RivalsFirstMeet_Info()
 {
-	var C_NPC Vagrant1; Vagrant1 = Hlp_GetNpc(NPC_Vagrant1);
-	var C_NPC Vagrant2; Vagrant2 = Hlp_GetNpc(NPC_Vagrant2);
+	var C_NPC Vagrant1; Vagrant1 = Hlp_GetNpc(NPC_VagrantLeader);
+	var C_NPC Vagrant2; Vagrant2 = Hlp_GetNpc(NPC_VagrantArcher);
 
 	TRIA_Invite(Vagrant2);
 	TRIA_Start();
@@ -41,8 +41,8 @@ func void DIA_Vagrant1_RivalsFirstMeet_Info()
 
 func void DIA_Vagrant1_RivalsStartAttack()
 {
-	var C_NPC Vagrant1; Vagrant1 = Hlp_GetNpc(NPC_Vagrant1);
-	var C_NPC Vagrant2; Vagrant2 = Hlp_GetNpc(NPC_Vagrant2);
+	var C_NPC Vagrant1; Vagrant1 = Hlp_GetNpc(NPC_VagrantLeader);
+	var C_NPC Vagrant2; Vagrant2 = Hlp_GetNpc(NPC_VagrantArcher);
 
 	Npc_SetPermAttitude(Vagrant1, ATT_HOSTILE);
 	Npc_SetPermAttitude(Vagrant2, ATT_HOSTILE);
@@ -57,8 +57,8 @@ func void DIA_Vagrant1_RivalsStartAttack()
 
 func void DIA_Vagrant1_RivalsAttackHeroInCamp()
 {
-	var C_NPC Vagrant1; Vagrant1 = Hlp_GetNpc(NPC_Vagrant1);
-	var C_NPC Vagrant2; Vagrant2 = Hlp_GetNpc(NPC_Vagrant2);
+	var C_NPC Vagrant1; Vagrant1 = Hlp_GetNpc(NPC_VagrantLeader);
+	var C_NPC Vagrant2; Vagrant2 = Hlp_GetNpc(NPC_VagrantArcher);
 
 	Info_ClearChoices(DIA_Vagrant1_RivalsFirstMeet);
 
@@ -89,8 +89,8 @@ func void DIA_Vagrant1_RivalsHeroLegendNaive()
 
 func void DIA_Vagrant1_RivalsHeroLegendSurvived()
 {
-	var C_NPC Vagrant1; Vagrant1 = Hlp_GetNpc(NPC_Vagrant1);
-	var C_NPC Vagrant2; Vagrant2 = Hlp_GetNpc(NPC_Vagrant2);
+	var C_NPC Vagrant1; Vagrant1 = Hlp_GetNpc(NPC_VagrantLeader);
+	var C_NPC Vagrant2; Vagrant2 = Hlp_GetNpc(NPC_VagrantArcher);
 
 	Info_ClearChoices(DIA_Vagrant1_RivalsFirstMeet);
 	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_SURVIVED_00_15"); //Да, мне удалось уцелеть при крушении.
