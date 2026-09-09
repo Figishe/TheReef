@@ -184,6 +184,7 @@ func void DIA_Rigger_AscentFoliantGive_Info()
 	AI_Output(hero, self, "DIA_RIGGER_ASCENT_FOLIANT_GIVE_00_15"); //Что за книга? Дай посмотреть.
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_GIVE_01_05"); //Держи.
 	B_GiveInvItems(self, other, ItWrMagicFoliant, 1);
+	MIS_Rivals_MoveToSpy();
 	AI_RiggerMoral_AddFear(self, 35);
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_GIVE_02_05"); //Не хочу разводить панику, но у меня мурашки от этих рун.
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_GIVE_03_05"); //Я в магии ничего не смыслю. И всегда ее обходил стороной.
@@ -598,6 +599,7 @@ func void DIA_Rigger_AscentLevel2RopesReady_Info()
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_ROPES_READY_04_05"); //Так что перед этим соберите все необходимое вам на вершине!
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_ROPES_READY_05_05"); //По десять раз я не собираюсь вас тягать туда-сюда!
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_ROPES_READY_06_05"); //Собирайтесь. И пусть Барон тащит сюда свою задницу!
+	MIS_Rivals_PrepareNegotiation();
 };
 
 
@@ -670,6 +672,7 @@ func void Ascent2Post()
 
 func void MIS_Debug_Clear_Ascent()
 {
+	MIS_Debug_Clear_Rivals();
 	MIS_Ascent_status = MIS_INACTIVE;
 	MIS_Ascent_Level = 0;
 	AscentWhyFoliantScaryAsked = FALSE;
