@@ -7,8 +7,7 @@ Markdown dialogue tables from `Obsidian/Story/Dialogues`, applies global
 pronunciation substitutions from `Obsidian/Story/Dialogue TTS corrections.md`,
 derives deterministic `DIA_...` output names, and supports:
 
-- Qwen TTS generation (`notebooks/generate_tts.ipynb` and
-  `generate_tts_realtime.ipynb`);
+- Qwen TTS generation (`notebooks/generate_tts.ipynb`);
 - Daedalus `AI_Output` generation (`notebooks/generate_d.ipynb`);
 - WAV-to-BIK conversion (`notebooks/generate_bik.ipynb`);
 - dialogue/script/WAV synchronization audits (`dialogue_sync.py`);
