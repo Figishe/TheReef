@@ -27,7 +27,8 @@ Use `Tools/TTS/.venv/Scripts/python.exe` for TTS project scripts and notebooks. 
 - Do not modify generated OutputUnit names or trailing comments on `AI_Output` calls; OutputUnit generation depends on them.
 - Place mission work under `Gothic/_work/data/Scripts/Content/Story/Missions/` and optional side talks under `.../Story/Dialogues/` following nearby ownership patterns.
 - Represent selectable dialogue with `instance ... (C_INFO)` plus separate matching condition and information functions.
-- Link dependent dialogues primarily with `Npc_KnowsInfo(hero, ANOTHER_DIA_INST)` unless mission state needs a clearer condition.
+- Treat `C_INFO` knowledge as the single source of truth for whether dialogue content was heard. Gate every dialogue-dependent condition with `Npc_KnowsInfo(hero, ANOTHER_DIA_INST)`; do not introduce new booleans for that
+- A one-shot `C_INFO` with `permanent = false` disables itself after playback;
 - Use `permanent` only to control repeatability. Use `important` only for automatic approach dialogue.
 - Keep condition checks separate from side effects and dialogue execution.
 - Model quest activation, completion, rewards, journals, inventory transfer, and debug reset/finish paths explicitly and consistently with nearby missions.
