@@ -31,8 +31,8 @@ entries = [
     "Story/NPC/NPC_Guard.d",
     "Story/NPC/NPC_Hermit.d",
     "Story/NPC/NPC_Rigger.d",
-    "Story/NPC/NPC_Vagrant1.d",
-    "Story/NPC/NPC_Vagrant2.d",
+    "Story/NPC/NPC_VagrantLeader.d",
+    "Story/NPC/NPC_VagrantArcher.d",
     "Story/NPC/PC_Hero.d",
     "Story/NPC/PC_Rockefeller.d",
 

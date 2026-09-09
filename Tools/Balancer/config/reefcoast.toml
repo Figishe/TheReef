@@ -12,13 +12,13 @@ ranged_critical_chance = 0.0
 # calls, not general NPC inventories or killability conditions.
 
 [[lootable_npcs]]
-instance = "NPC_Vagrant1"
-source = "Story/NPC/NPC_Vagrant1.d"
+instance = "NPC_VagrantLeader"
+source = "Story/NPC/NPC_VagrantLeader.d"
 waypoint = "VAGRANT_01"
 
 [[lootable_npcs]]
-instance = "NPC_Vagrant2"
-source = "Story/NPC/NPC_Vagrant2.d"
+instance = "NPC_VagrantArcher"
+source = "Story/NPC/NPC_VagrantArcher.d"
 waypoint = "VAGRANT_02"
 
 # Representative builds for monster hits-to-kill. Critical power doubles only
