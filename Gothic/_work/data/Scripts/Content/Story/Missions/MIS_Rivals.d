@@ -15,32 +15,12 @@ const int RIVALS_RESULT_CAMP_DEFEAT = 2;
 const int RIVALS_RESULT_RETREATED = 3;
 const int RIVALS_RESULT_BARON_CROSSBOW = 4;
 
-var int RivalsMet;
-var int RivalsMetAtCape;
 var int RivalsLegend;
 var int RivalsConflict;
 var int RivalsFightActive;
-var int RivalsFightAtCamp;
-var int RivalsHeroEscaped;
-var int RivalsHeroStartedCampFight;
 var int RivalsMovedToSpy;
-var int RivalsSpyMet;
-var int RivalsWatchAscentDone;
 var int RivalsNegotiationPrepared;
-var int RivalsNegotiationStarted;
 var int RivalsResult;
-
-var int RivalsBaronWarned;
-var int RivalsBaronInitialCommentDone;
-var int RivalsBaronEarlyDefeatCommentDone;
-var int RivalsBaronSpyCommentDone;
-var int RivalsBaronFinalCommentDone;
-
-var int RivalsRiggerInitialCommentDone;
-var int RivalsRiggerEarlyDefeatCommentDone;
-var int RivalsRiggerLegendCommentDone;
-var int RivalsRiggerBaronCommentDone;
-var int RivalsRiggerFinalCommentDone;
 
 
 // -----------------------------------------------------------------------------
@@ -86,6 +66,33 @@ func void Rtn_rivals_retired_106()
 func int MIS_Rivals_BaronHasCrossbow()
 {
 	return Npc_HasItems(Baron, ItRw_Crossbow_Baron) > 0;
+};
+
+func int MIS_Rivals_Met()
+{
+	return Npc_KnowsInfo(hero, DIA_Vagrant1_RivalsFirstMeet)
+		|| Npc_KnowsInfo(hero, DIA_Vagrant1_RivalsSpyFirstMeet)
+		|| Npc_KnowsInfo(hero, DIA_Vagrant1_RivalsSpySecondMeet)
+		|| RivalsNegotiationPrepared
+		|| Npc_KnowsInfo(hero, DIA_Baron_RivalsNegotiate)
+		|| (RivalsResult != RIVALS_RESULT_NONE);
+};
+
+func int MIS_Rivals_SpyMet()
+{
+	return Npc_KnowsInfo(hero, DIA_Vagrant1_RivalsSpyFirstMeet)
+		|| Npc_KnowsInfo(hero, DIA_Vagrant1_RivalsSpySecondMeet);
+};
+
+func int MIS_Rivals_NegotiationStarted()
+{
+	return Npc_KnowsInfo(hero, DIA_Baron_RivalsNegotiate);
+};
+
+func int MIS_Rivals_BaronWarned()
+{
+	return Npc_KnowsInfo(hero, DIA_Baron_RivalsNotifyPeaceful)
+		|| Npc_KnowsInfo(hero, DIA_Baron_RivalsNotifyAggressive);
 };
 
 func int MIS_Rivals_BothAlive()
@@ -210,7 +217,7 @@ func void MIS_Rivals_Monitor()
 		return;
 	};
 
-	if RivalsFightAtCamp
+	if MIS_Rivals_NegotiationStarted()
 	{
 		if Npc_IsDead(Vagrant1) && Npc_IsDead(Vagrant2)
 		{
@@ -231,7 +238,6 @@ func void MIS_Rivals_Monitor()
 	&& (Npc_GetDistToNpc(Vagrant1, hero) > HAI_DIST_ABORT_RANGED)
 	&& (Npc_GetDistToNpc(Vagrant2, hero) > HAI_DIST_ABORT_RANGED)
 	{
-		RivalsHeroEscaped = true;
 		RivalsFightActive = false;
 	};
 };
@@ -248,7 +254,6 @@ func void MIS_Rivals_StartInitialFight()
 
 	MIS_Rivals_SetPermanentHostile();
 	RivalsFightActive = true;
-	RivalsFightAtCamp = false;
 	MIS_Rivals_StartMonitor();
 
 	Npc_SetTarget(Vagrant1, hero);
@@ -264,7 +269,6 @@ func void MIS_Rivals_StartCampFight()
 
 	MIS_Rivals_SetPermanentHostile();
 	RivalsFightActive = true;
-	RivalsFightAtCamp = true;
 	RivalsNegotiationPrepared = false;
 	MIS_Rivals_StartMonitor();
 
@@ -294,7 +298,7 @@ instance DIA_Vagrant1_RivalsFirstMeet (C_INFO)
 
 func int DIA_Vagrant1_RivalsFirstMeet_Condition()
 {
-	if RivalsMet || RivalsMovedToSpy || (RivalsResult != RIVALS_RESULT_NONE)
+	if MIS_Rivals_Met() || RivalsMovedToSpy
 	{
 		return false;
 	};
@@ -315,8 +319,6 @@ func void DIA_Vagrant1_RivalsFirstMeet_Info()
 	var C_NPC Vagrant1; Vagrant1 = Hlp_GetNpc(NPC_VagrantLeader);
 	var C_NPC Vagrant2; Vagrant2 = Hlp_GetNpc(NPC_VagrantArcher);
 
-	RivalsMet = true;
-	RivalsMetAtCape = true;
 	MIS_Rivals_StartMonitor();
 
 	TRIA_Invite(Vagrant2);
@@ -502,7 +504,8 @@ instance DIA_Hermit_RivalsHermitComment (C_INFO)
 
 func int DIA_Hermit_RivalsHermitComment_Condition()
 {
-	return RivalsMetAtCape && !RivalsConflict;
+	return Npc_KnowsInfo(hero, DIA_Vagrant1_RivalsFirstMeet)
+		&& !RivalsConflict;
 };
 
 func void DIA_Hermit_RivalsHermitComment_Info()
@@ -514,38 +517,70 @@ func void DIA_Hermit_RivalsHermitComment_Info()
 	AI_Output(self, other, "DIA_HERMIT_RIVALS_HERMIT_COMMENT_04_04"); //Как знал - сбегутся на корабль этот. Как знал ведь!
 };
 
+func int DIA_Rivals_Hidden_Condition()
+{
+	return false;
+};
+
+instance DIA_Baron_RivalsNotifyPeaceful (C_INFO)
+{
+	npc = NPC_Baron;
+	condition = DIA_Rivals_Hidden_Condition;
+	information = DIA_Baron_RivalsNotifyPeaceful_Info;
+	permanent = false;
+};
+
+instance DIA_Baron_RivalsNotifySpy (C_INFO)
+{
+	npc = NPC_Baron;
+	condition = DIA_Rivals_Hidden_Condition;
+	information = DIA_Baron_RivalsNotifySpy_Info;
+	permanent = false;
+};
+
+instance DIA_Baron_RivalsNotifyAggressiveDefeated (C_INFO)
+{
+	npc = NPC_Baron;
+	condition = DIA_Rivals_Hidden_Condition;
+	information = DIA_Baron_RivalsNotifyAggressiveDefeated_Info;
+	permanent = false;
+};
+
+instance DIA_Baron_RivalsNotifyAggressive (C_INFO)
+{
+	npc = NPC_Baron;
+	condition = DIA_Rivals_Hidden_Condition;
+	information = DIA_Baron_RivalsNotifyAggressive_Info;
+	permanent = false;
+};
+
 func int MIS_Rivals_HasBaronComment()
 {
-	if RivalsNegotiationStarted
+	if MIS_Rivals_NegotiationStarted()
 	{
 		return false;
 	};
 
-	if !RivalsBaronInitialCommentDone && RivalsMet
+	if !Npc_KnowsInfo(hero, DIA_Baron_RivalsNotifyPeaceful)
+	&& !Npc_KnowsInfo(hero, DIA_Baron_RivalsNotifyAggressive)
+	&& MIS_Rivals_Met()
 	{
 		return true;
 	};
 
-	if RivalsBaronInitialCommentDone
-	&& !RivalsBaronEarlyDefeatCommentDone
+	if Npc_KnowsInfo(hero, DIA_Baron_RivalsNotifyAggressive)
+	&& !Npc_KnowsInfo(hero, DIA_Baron_RivalsNotifyAggressiveDefeated)
 	&& (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT)
 	{
 		return true;
 	};
 
-	if !RivalsBaronSpyCommentDone
-	&& RivalsSpyMet
-	&& RivalsBaronWarned
+	if !Npc_KnowsInfo(hero, DIA_Baron_RivalsNotifySpy)
+	&& MIS_Rivals_SpyMet()
+	&& MIS_Rivals_BaronWarned()
 	&& !RivalsConflict
 	{
 		return true;
-	};
-
-	if RivalsBaronInitialCommentDone
-	&& !RivalsBaronEarlyDefeatCommentDone
-	&& (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT)
-	{
-		Info_AddChoice(DIA_Baron_RivalsComments, "Они нас не побеспокоят. Я позаботился об этом.", DIA_Baron_RivalsNotifyAggressiveDefeated);
 	};
 
 	return false;
@@ -571,24 +606,32 @@ func void DIA_Baron_RivalsComments_AddChoices()
 {
 	Info_ClearChoices(DIA_Baron_RivalsComments);
 
-	if !RivalsBaronInitialCommentDone
+	if !Npc_KnowsInfo(hero, DIA_Baron_RivalsNotifyPeaceful)
+	&& !Npc_KnowsInfo(hero, DIA_Baron_RivalsNotifyAggressive)
 	{
 		if RivalsConflict
 		{
-			Info_AddChoice(DIA_Baron_RivalsComments, "Я встретил двух бродяг на мысу.", DIA_Baron_RivalsNotifyAggressive);
+			Info_AddChoice(DIA_Baron_RivalsComments, "Я встретил двух бродяг на мысу.", DIA_Baron_RivalsNotifyAggressive_Info);
 		}
 		else
 		{
-			Info_AddChoice(DIA_Baron_RivalsComments, "Я встретил двух охотников.", DIA_Baron_RivalsNotifyPeaceful);
+			Info_AddChoice(DIA_Baron_RivalsComments, "Я встретил двух охотников.", DIA_Baron_RivalsNotifyPeaceful_Info);
 		};
 	};
 
-	if !RivalsBaronSpyCommentDone
-	&& RivalsSpyMet
-	&& RivalsBaronWarned
+	if Npc_KnowsInfo(hero, DIA_Baron_RivalsNotifyAggressive)
+	&& !Npc_KnowsInfo(hero, DIA_Baron_RivalsNotifyAggressiveDefeated)
+	&& (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT)
+	{
+		Info_AddChoice(DIA_Baron_RivalsComments, "Они нас не побеспокоят. Я позаботился об этом.", DIA_Baron_RivalsNotifyAggressiveDefeated_Info);
+	};
+
+	if !Npc_KnowsInfo(hero, DIA_Baron_RivalsNotifySpy)
+	&& MIS_Rivals_SpyMet()
+	&& MIS_Rivals_BaronWarned()
 	&& !RivalsConflict
 	{
-		Info_AddChoice(DIA_Baron_RivalsComments, "Охотники наблюдают за нами.", DIA_Baron_RivalsNotifySpy);
+		Info_AddChoice(DIA_Baron_RivalsComments, "Охотники наблюдают за нами.", DIA_Baron_RivalsNotifySpy_Info);
 	};
 
 	Info_AddChoice(DIA_Baron_RivalsComments, DIALOG_BACK, DIA_Baron_RivalsComments_Back);
@@ -606,8 +649,9 @@ func void DIA_Baron_RivalsComments_Back()
 	AI_StopProcessInfos(self);
 };
 
-func void DIA_Baron_RivalsNotifyPeaceful()
+func void DIA_Baron_RivalsNotifyPeaceful_Info()
 {
+	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsNotifyPeaceful, true);
 	Info_ClearChoices(DIA_Baron_RivalsComments);
 	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_PEACEFUL_00_15"); //Я встретил двух охотников.
 	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_PEACEFUL_01_10"); //Охотников? Откуда здесь охотники?
@@ -615,13 +659,12 @@ func void DIA_Baron_RivalsNotifyPeaceful()
 	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_PEACEFUL_03_10"); //Нам тут лишние глаза не нужны. Оставь их в покое.
 	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_PEACEFUL_04_10"); //Если попробуют сунуться к кораблю - придется объяснить им, что их тут не ждут.
 
-	RivalsBaronWarned = true;
-	RivalsBaronInitialCommentDone = true;
 	DIA_Baron_RivalsComments_AddChoices();
 };
 
-func void DIA_Baron_RivalsNotifySpy()
+func void DIA_Baron_RivalsNotifySpy_Info()
 {
+	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsNotifySpy, true);
 	Info_ClearChoices(DIA_Baron_RivalsComments);
 	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_SPY_00_15"); //Охотники наблюдают за нами.
 	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_SPY_01_10"); //Какого хрена им нужно?
@@ -630,12 +673,12 @@ func void DIA_Baron_RivalsNotifySpy()
 	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_SPY_04_10"); //Ничего хорошего для нас. Как минимум - лишние глаза. А может и сами они мародеры.
 	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_SPY_05_10"); //Я вот больше во второе верю. Будь начеку.
 
-	RivalsBaronSpyCommentDone = true;
 	DIA_Baron_RivalsComments_AddChoices();
 };
 
-func void DIA_Baron_RivalsNotifyAggressiveDefeated()
+func void DIA_Baron_RivalsNotifyAggressiveDefeated_Info()
 {
+	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsNotifyAggressiveDefeated, true);
 	Info_ClearChoices(DIA_Baron_RivalsComments);
 	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_DEFEATED_00_15"); //Они нас не побеспокоят. Я позаботился об этом.
 	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_DEFEATED_01_10"); //Ты? В одиночку одолел двоих?
@@ -643,19 +686,16 @@ func void DIA_Baron_RivalsNotifyAggressiveDefeated()
 	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_DEFEATED_03_10"); //Надеюсь, ты не морочишь мне голову выдумками.
 	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_DEFEATED_04_10"); //Но если все и правда так - это вызывает уважение.
 
-	RivalsBaronEarlyDefeatCommentDone = true;
 	DIA_Baron_RivalsComments_AddChoices();
 };
 
-func void DIA_Baron_RivalsNotifyAggressive()
+func void DIA_Baron_RivalsNotifyAggressive_Info()
 {
+	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsNotifyAggressive, true);
 	Info_ClearChoices(DIA_Baron_RivalsComments);
 	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_00_15"); //Я встретил двух бродяг на мысу.
 	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_01_15"); //Они пытались вызнать о корабле, а потом напали на меня.
 	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_02_10"); //Кто бы мог подумать? Мародеры уже здесь.
-
-	RivalsBaronWarned = true;
-	RivalsBaronInitialCommentDone = true;
 
 	if (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT)
 	{
@@ -664,7 +704,7 @@ func void DIA_Baron_RivalsNotifyAggressive()
 		AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_DEFEATED_02_15"); //Это было непросто, но тут уж либо они, либо я.
 		AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_DEFEATED_03_10"); //Надеюсь, ты не морочишь мне голову выдумками.
 		AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_DEFEATED_04_10"); //Но если все и правда так - это вызывает уважение.
-		RivalsBaronEarlyDefeatCommentDone = true;
+		MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsNotifyAggressiveDefeated, true);
 	}
 	else
 	{
@@ -678,21 +718,97 @@ func void DIA_Baron_RivalsNotifyAggressive()
 	DIA_Baron_RivalsComments_AddChoices();
 };
 
+instance DIA_Rigger_RivalsNotifyPeaceful (C_INFO)
+{
+	npc = NPC_Rigger;
+	condition = DIA_Rivals_Hidden_Condition;
+	information = DIA_Rigger_RivalsNotifyPeaceful_Info;
+	permanent = false;
+};
+
+instance DIA_Rigger_RivalsNotifyAggressiveDefeated (C_INFO)
+{
+	npc = NPC_Rigger;
+	condition = DIA_Rivals_Hidden_Condition;
+	information = DIA_Rigger_RivalsNotifyAggressiveDefeated_Info;
+	permanent = false;
+};
+
+instance DIA_Rigger_RivalsNotifyAggressive (C_INFO)
+{
+	npc = NPC_Rigger;
+	condition = DIA_Rivals_Hidden_Condition;
+	information = DIA_Rigger_RivalsNotifyAggressive_Info;
+	permanent = false;
+};
+
+instance DIA_Rigger_RivalsCommentSurvivors (C_INFO)
+{
+	npc = NPC_Rigger;
+	condition = DIA_Rivals_Hidden_Condition;
+	information = DIA_Rigger_RivalsCommentSurvivors_Info;
+	permanent = false;
+};
+
+instance DIA_Rigger_RivalsCommentTruth (C_INFO)
+{
+	npc = NPC_Rigger;
+	condition = DIA_Rivals_Hidden_Condition;
+	information = DIA_Rigger_RivalsCommentTruth_Info;
+	permanent = false;
+};
+
+instance DIA_Rigger_RivalsCommentBaron (C_INFO)
+{
+	npc = NPC_Rigger;
+	condition = DIA_Rivals_Hidden_Condition;
+	information = DIA_Rigger_RivalsCommentBaron_Info;
+	permanent = false;
+};
+
+instance DIA_Rigger_RivalsCrossbowComment (C_INFO)
+{
+	npc = NPC_Rigger;
+	condition = DIA_Rivals_Hidden_Condition;
+	information = DIA_Rigger_RivalsCrossbowComment_Info;
+	permanent = false;
+};
+
+instance DIA_Rigger_RivalsKilledCampComment (C_INFO)
+{
+	npc = NPC_Rigger;
+	condition = DIA_Rivals_Hidden_Condition;
+	information = DIA_Rigger_RivalsKilledCampComment_Info;
+	permanent = false;
+};
+
+instance DIA_Rigger_RivalsRetiredComment (C_INFO)
+{
+	npc = NPC_Rigger;
+	condition = DIA_Rivals_Hidden_Condition;
+	information = DIA_Rigger_RivalsRetiredComment_Info;
+	permanent = false;
+};
+
 func int MIS_Rivals_HasRiggerComment()
 {
-	if !RivalsNegotiationStarted && !RivalsRiggerInitialCommentDone && RivalsMet
+	if !MIS_Rivals_NegotiationStarted()
+	&& !Npc_KnowsInfo(hero, DIA_Rigger_RivalsNotifyPeaceful)
+	&& !Npc_KnowsInfo(hero, DIA_Rigger_RivalsNotifyAggressive)
+	&& MIS_Rivals_Met()
 	{
 		return true;
 	};
 
-	if RivalsRiggerInitialCommentDone
-	&& !RivalsRiggerEarlyDefeatCommentDone
+	if Npc_KnowsInfo(hero, DIA_Rigger_RivalsNotifyAggressive)
+	&& !Npc_KnowsInfo(hero, DIA_Rigger_RivalsNotifyAggressiveDefeated)
 	&& (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT)
 	{
 		return true;
 	};
 
-	if !RivalsRiggerLegendCommentDone
+	if !Npc_KnowsInfo(hero, DIA_Rigger_RivalsCommentSurvivors)
+	&& !Npc_KnowsInfo(hero, DIA_Rigger_RivalsCommentTruth)
 	&& ((RivalsLegend == RIVALS_LEGEND_SURVIVORS)
 	 || (RivalsLegend == RIVALS_LEGEND_TRUTH)
 	 || (RivalsLegend == RIVALS_LEGEND_LOOTING))
@@ -700,15 +816,17 @@ func int MIS_Rivals_HasRiggerComment()
 		return true;
 	};
 
-	if !RivalsRiggerBaronCommentDone
-	&& RivalsBaronWarned
+	if !Npc_KnowsInfo(hero, DIA_Rigger_RivalsCommentBaron)
+	&& MIS_Rivals_BaronWarned()
 	&& !RivalsConflict
-	&& !RivalsNegotiationStarted
+	&& !MIS_Rivals_NegotiationStarted()
 	{
 		return true;
 	};
 
-	if !RivalsRiggerFinalCommentDone
+	if !Npc_KnowsInfo(hero, DIA_Rigger_RivalsCrossbowComment)
+	&& !Npc_KnowsInfo(hero, DIA_Rigger_RivalsKilledCampComment)
+	&& !Npc_KnowsInfo(hero, DIA_Rigger_RivalsRetiredComment)
 	&& ((RivalsResult == RIVALS_RESULT_CAMP_DEFEAT)
 	 || (RivalsResult == RIVALS_RESULT_RETREATED)
 	 || (RivalsResult == RIVALS_RESULT_BARON_CROSSBOW))
@@ -739,57 +857,65 @@ func void DIA_Rigger_RivalsCommentMore_AddChoices()
 {
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
 
-	if !RivalsNegotiationStarted && !RivalsRiggerInitialCommentDone
+	if !MIS_Rivals_NegotiationStarted()
+	&& !Npc_KnowsInfo(hero, DIA_Rigger_RivalsNotifyPeaceful)
+	&& !Npc_KnowsInfo(hero, DIA_Rigger_RivalsNotifyAggressive)
 	{
 		if RivalsConflict
 		{
-			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Я встретил двух бродяг на мысу.", DIA_Rigger_RivalsNotifyAggressive);
+			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Я встретил двух бродяг на мысу.", DIA_Rigger_RivalsNotifyAggressive_Info);
 		}
 		else
 		{
-			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Я встретил двух охотников на мысу.", DIA_Rigger_RivalsNotifyPeaceful);
+			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Я встретил двух охотников на мысу.", DIA_Rigger_RivalsNotifyPeaceful_Info);
 		};
 	};
 
-	if RivalsRiggerInitialCommentDone
-	&& !RivalsRiggerEarlyDefeatCommentDone
+	if Npc_KnowsInfo(hero, DIA_Rigger_RivalsNotifyAggressive)
+	&& !Npc_KnowsInfo(hero, DIA_Rigger_RivalsNotifyAggressiveDefeated)
 	&& (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT)
 	{
-		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Они больше нас не потревожат.", DIA_Rigger_RivalsNotifyAggressiveDefeated);
+		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Они больше нас не потревожат.", DIA_Rigger_RivalsNotifyAggressiveDefeated_Info);
 	};
 
-	if !RivalsRiggerLegendCommentDone && (RivalsLegend == RIVALS_LEGEND_SURVIVORS)
+	if !Npc_KnowsInfo(hero, DIA_Rigger_RivalsCommentSurvivors)
+	&& !Npc_KnowsInfo(hero, DIA_Rigger_RivalsCommentTruth)
+	&& (RivalsLegend == RIVALS_LEGEND_SURVIVORS)
 	{
-		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Я прикинулся выжившим с корабля.", DIA_Rigger_RivalsCommentSurvivors);
+		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Я прикинулся выжившим с корабля.", DIA_Rigger_RivalsCommentSurvivors_Info);
 	};
 
-	if !RivalsRiggerLegendCommentDone
+	if !Npc_KnowsInfo(hero, DIA_Rigger_RivalsCommentSurvivors)
+	&& !Npc_KnowsInfo(hero, DIA_Rigger_RivalsCommentTruth)
 	&& ((RivalsLegend == RIVALS_LEGEND_TRUTH) || (RivalsLegend == RIVALS_LEGEND_LOOTING))
 	{
-		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Спрашивали, сколько людей со мной.", DIA_Rigger_RivalsCommentTruth);
+		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Спрашивали, сколько людей со мной.", DIA_Rigger_RivalsCommentTruth_Info);
 	};
 
-	if !RivalsRiggerBaronCommentDone
-	&& RivalsBaronWarned
+	if !Npc_KnowsInfo(hero, DIA_Rigger_RivalsCommentBaron)
+	&& MIS_Rivals_BaronWarned()
 	&& !RivalsConflict
-	&& !RivalsNegotiationStarted
+	&& !MIS_Rivals_NegotiationStarted()
 	{
-		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Барон велел оставить их в покое.", DIA_Rigger_RivalsCommentBaron);
+		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Барон велел оставить их в покое.", DIA_Rigger_RivalsCommentBaron_Info);
 	};
 
-	if !RivalsRiggerFinalCommentDone && (RivalsResult == RIVALS_RESULT_BARON_CROSSBOW)
+	if !Npc_KnowsInfo(hero, DIA_Rigger_RivalsCrossbowComment)
+	&& (RivalsResult == RIVALS_RESULT_BARON_CROSSBOW)
 	{
-		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Барон застрелил их.", DIA_Rigger_RivalsCrossbowComment);
+		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Барон застрелил их.", DIA_Rigger_RivalsCrossbowComment_Info);
 	};
 
-	if !RivalsRiggerFinalCommentDone && (RivalsResult == RIVALS_RESULT_CAMP_DEFEAT)
+	if !Npc_KnowsInfo(hero, DIA_Rigger_RivalsKilledCampComment)
+	&& (RivalsResult == RIVALS_RESULT_CAMP_DEFEAT)
 	{
-		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Мы прикончили их.", DIA_Rigger_RivalsKilledCampComment);
+		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Мы прикончили их.", DIA_Rigger_RivalsKilledCampComment_Info);
 	};
 
-	if !RivalsRiggerFinalCommentDone && (RivalsResult == RIVALS_RESULT_RETREATED)
+	if !Npc_KnowsInfo(hero, DIA_Rigger_RivalsRetiredComment)
+	&& (RivalsResult == RIVALS_RESULT_RETREATED)
 	{
-		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Они предпочли убраться подальше.", DIA_Rigger_RivalsRetiredComment);
+		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Они предпочли убраться подальше.", DIA_Rigger_RivalsRetiredComment_Info);
 	};
 
 	Info_AddChoice(DIA_Rigger_RivalsCommentMore, DIALOG_BACK, DIA_Rigger_RivalsCommentMore_Back);
@@ -807,31 +933,32 @@ func void DIA_Rigger_RivalsCommentMore_Back()
 	AI_StopProcessInfos(self);
 };
 
-func void DIA_Rigger_RivalsNotifyPeaceful()
+func void DIA_Rigger_RivalsNotifyPeaceful_Info()
 {
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsNotifyPeaceful, true);
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
 	AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_PEACEFUL_00_15"); //Я встретил двух охотников на мысу.
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_PEACEFUL_01_05"); //И на кого они охотятся? На корабельные сундуки?
 	AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_PEACEFUL_02_15"); //Думаешь, они тоже на корабль пришли лезть?
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_PEACEFUL_03_05"); //А ты сам подумай, что дороже - пара волчьих шкур или золото из трюма?
 
-	RivalsRiggerInitialCommentDone = true;
 	DIA_Rigger_RivalsCommentMore_AddChoices();
 };
 
-func void DIA_Rigger_RivalsNotifyAggressiveDefeated()
+func void DIA_Rigger_RivalsNotifyAggressiveDefeated_Info()
 {
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsNotifyAggressiveDefeated, true);
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
 	AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_00_15"); //Они больше нас не потревожат.
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_01_05"); //Ты что, убил их?
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_02_05"); //Ладно, не хочу знать.
 
-	RivalsRiggerEarlyDefeatCommentDone = true;
 	DIA_Rigger_RivalsCommentMore_AddChoices();
 };
 
-func void DIA_Rigger_RivalsNotifyAggressive()
+func void DIA_Rigger_RivalsNotifyAggressive_Info()
 {
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsNotifyAggressive, true);
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
 	AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_00_15"); //Я встретил двух бродяг на мысу.
 	AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_01_15"); //Хотели разузнать больше о крушении, а потом напали на меня!
@@ -844,7 +971,7 @@ func void DIA_Rigger_RivalsNotifyAggressive()
 		AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_00_15"); //Они больше нас не потревожат.
 		AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_01_05"); //Ты что, убил их?
 		AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_02_05"); //Ладно, не хочу знать.
-		RivalsRiggerEarlyDefeatCommentDone = true;
+		MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsNotifyAggressiveDefeated, true);
 	}
 	else
 	{
@@ -856,12 +983,12 @@ func void DIA_Rigger_RivalsNotifyAggressive()
 		AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_RUNAWAY_04_05"); //Вот пусть он теперь и решает этот вопрос.
 	};
 
-	RivalsRiggerInitialCommentDone = true;
 	DIA_Rigger_RivalsCommentMore_AddChoices();
 };
 
-func void DIA_Rigger_RivalsCommentSurvivors()
+func void DIA_Rigger_RivalsCommentSurvivors_Info()
 {
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsCommentSurvivors, true);
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
 	AI_Output(hero, self, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_SURVIVORS_00_15"); //Я прикинулся выжившим с корабля.
 	AI_Output(hero, self, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_SURVIVORS_01_15"); //Поверили. Спрашивали, сколько людей выжило.
@@ -870,24 +997,24 @@ func void DIA_Rigger_RivalsCommentSurvivors()
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_SURVIVORS_04_05"); //Разумно. Может, побоятся соваться ближе.
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_SURVIVORS_05_05"); //Еще тут их не хватало.
 
-	RivalsRiggerLegendCommentDone = true;
 	DIA_Rigger_RivalsCommentMore_AddChoices();
 };
 
-func void DIA_Rigger_RivalsCommentTruth()
+func void DIA_Rigger_RivalsCommentTruth_Info()
 {
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsCommentTruth, true);
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
 	AI_Output(hero, self, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_TRUTH_00_15"); //Спрашивали, сколько людей со мной.
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_TRUTH_01_05"); //Значит, прикидывают, сколько голов стоит между ними и кораблем.
 	AI_Output(hero, self, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_TRUTH_02_15"); //Я сказал, что я не один.
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_TRUTH_03_05"); //Может, это немного поумерит их пыл.
 
-	RivalsRiggerLegendCommentDone = true;
 	DIA_Rigger_RivalsCommentMore_AddChoices();
 };
 
-func void DIA_Rigger_RivalsCommentBaron()
+func void DIA_Rigger_RivalsCommentBaron_Info()
 {
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsCommentBaron, true);
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
 	AI_Output(hero, self, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_BARON_00_15"); //Барон велел оставить их в покое.
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_BARON_01_05"); //Не хочет наживать еще одну проблему. Его можно понять.
@@ -904,23 +1031,23 @@ func void DIA_Rigger_RivalsCommentBaron()
 		AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_OPINION_BARON_GUARDS_01_05"); //Вот пусть он лучше арбалет держит наготове!
 	};
 
-	RivalsRiggerBaronCommentDone = true;
 	DIA_Rigger_RivalsCommentMore_AddChoices();
 };
 
-func void DIA_Rigger_RivalsCrossbowComment()
+func void DIA_Rigger_RivalsCrossbowComment_Info()
 {
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsCrossbowComment, true);
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
 	AI_Output(hero, self, "DIA_RIGGER_RIVALS_DEFEATED_CROSSBOW_COMMENT_00_15"); //Барон застрелил их.
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_CROSSBOW_COMMENT_01_05"); //Вот же жуть. Не знаю, кого мне больше стоило опасаться.
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_CROSSBOW_COMMENT_02_05"); //Двух незнакомцев или одного "хорошего знакомого" с арбалетом.
 
-	RivalsRiggerFinalCommentDone = true;
 	DIA_Rigger_RivalsCommentMore_AddChoices();
 };
 
-func void DIA_Rigger_RivalsKilledCampComment()
+func void DIA_Rigger_RivalsKilledCampComment_Info()
 {
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsKilledCampComment, true);
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
 	AI_Output(hero, self, "DIA_RIGGER_RIVALS_DEFEATED_KILLED_CAMP_COMMENT_00_15"); //Мы прикончили их.
 	AI_Output(hero, self, "DIA_RIGGER_RIVALS_DEFEATED_KILLED_CAMP_COMMENT_01_15"); //Они решили прийти к нам в лагерь и требовать свою долю.
@@ -928,12 +1055,12 @@ func void DIA_Rigger_RivalsKilledCampComment()
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_KILLED_CAMP_COMMENT_03_05"); //Честно скажу, не думал, что в этой глуши хоть кто-то будет кроме нас.
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_KILLED_CAMP_COMMENT_04_05"); //День еще не закончился, а тут уже два трупа. Жуть.
 
-	RivalsRiggerFinalCommentDone = true;
 	DIA_Rigger_RivalsCommentMore_AddChoices();
 };
 
-func void DIA_Rigger_RivalsRetiredComment()
+func void DIA_Rigger_RivalsRetiredComment_Info()
 {
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsRetiredComment, true);
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
 	AI_Output(hero, self, "DIA_RIGGER_RIVALS_DEFEATED_RETIRED_COMMENT_00_15"); //Они предпочли убраться подальше.
 	AI_Output(hero, self, "DIA_RIGGER_RIVALS_DEFEATED_RETIRED_COMMENT_01_15"); //Сначала пришли в лагерь, чтобы требовать свою долю. Только потом осознали, что перевес сил не в их пользу.
@@ -941,7 +1068,6 @@ func void DIA_Rigger_RivalsRetiredComment()
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_RETIRED_COMMENT_03_05"); //Да уж. Но хотя бы без кровопролития.
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_RETIRED_COMMENT_04_05"); //Надеюсь, они не устроят нам засаду на пути назад.
 
-	RivalsRiggerFinalCommentDone = true;
 	DIA_Rigger_RivalsCommentMore_AddChoices();
 };
 
@@ -988,15 +1114,13 @@ instance DIA_Vagrant1_RivalsSpyFirstMeet (C_INFO)
 func int DIA_Vagrant1_RivalsSpyFirstMeet_Condition()
 {
 	return RivalsMovedToSpy
-		&& !RivalsMetAtCape
-		&& !RivalsSpyMet
+		&& !Npc_KnowsInfo(hero, DIA_Vagrant1_RivalsFirstMeet)
 		&& !RivalsConflict
 		&& (RivalsResult == RIVALS_RESULT_NONE);
 };
 
 func void DIA_Vagrant1_RivalsSpyFirstMeet_Info()
 {
-	RivalsMet = true;
 	MIS_Rivals_StartMonitor();
 
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_00_07"); //Ты что тут делаешь?
@@ -1016,7 +1140,6 @@ func void DIA_Vagrant1_RivalsSpyLegendSnappers()
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_LEGEND_SNAPPERS_00_07"); //Шел бы ты мимо. Спугнешь нам всю дичь.
 	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_LEGEND_SNAPPERS_01_15"); //А на кого вы тут охотитесь?
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_LEGEND_SNAPPERS_02_07"); //На глорхов. Я бы на твоем месте держался подальше.
-	RivalsSpyMet = true;
 };
 
 func void DIA_Vagrant1_RivalsSpyFirstMeetHonest()
@@ -1044,7 +1167,6 @@ func void DIA_Vagrant1_RivalsSpyFirstMeetBraveFight()
 	Info_ClearChoices(DIA_Vagrant1_RivalsSpyFirstMeet);
 	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_BRAVE_FIGHT_00_15"); //Попробуй, если смелый.
 	RivalsConflict = true;
-	RivalsSpyMet = true;
 	AI_EquipBestMeleeWeapon(hero);
 	AI_DrawWeapon(hero);
 	AI_StopProcessInfos(self);
@@ -1074,8 +1196,7 @@ instance DIA_Vagrant1_RivalsSpySecondMeet (C_INFO)
 func int DIA_Vagrant1_RivalsSpySecondMeet_Condition()
 {
 	return RivalsMovedToSpy
-		&& RivalsMetAtCape
-		&& !RivalsSpyMet
+		&& Npc_KnowsInfo(hero, DIA_Vagrant1_RivalsFirstMeet)
 		&& !RivalsConflict
 		&& (RivalsResult == RIVALS_RESULT_NONE);
 };
@@ -1100,8 +1221,7 @@ instance DIA_Vagrant2_RivalsSpyWatchAscent (C_INFO)
 func int DIA_Vagrant2_RivalsSpyWatchAscent_Condition()
 {
 	return RivalsMovedToSpy
-		&& RivalsSpyMet
-		&& !RivalsWatchAscentDone
+		&& MIS_Rivals_SpyMet()
 		&& !RivalsConflict
 		&& (RivalsResult == RIVALS_RESULT_NONE);
 };
@@ -1122,7 +1242,6 @@ func void DIA_Vagrant2_RivalsSpyWatchAscent_Info()
 		AI_Output(self, other, "DIA_VAGRANT2_RIVALS_SPY_WATCH_ASCENT_04_12"); //Выходит, вы неплохо подготовились.
 	};
 
-	RivalsWatchAscentDone = true;
 };
 
 
@@ -1146,7 +1265,7 @@ func void MIS_Rivals_PrepareNegotiation()
 	var C_NPC Vagrant2; Vagrant2 = Hlp_GetNpc(NPC_VagrantArcher);
 
 	if RivalsNegotiationPrepared
-	|| RivalsNegotiationStarted
+	|| MIS_Rivals_NegotiationStarted()
 	|| (RivalsResult != RIVALS_RESULT_NONE)
 	{
 		return;
@@ -1158,7 +1277,6 @@ func void MIS_Rivals_PrepareNegotiation()
 		return;
 	};
 
-	RivalsMet = true;
 	MIS_Rivals_SetTemporaryNeutral();
 	Npc_ClearAIQueue(Vagrant1);
 	Npc_ClearAIQueue(Vagrant2);
@@ -1167,7 +1285,7 @@ func void MIS_Rivals_PrepareNegotiation()
 	AI_Teleport(Vagrant1, "CAMP_HARPIE_01");
 	AI_Teleport(Vagrant2, "CAMP_HARPIE_03");
 
-	if RivalsConflict && RivalsBaronWarned && MIS_Rivals_BaronHasCrossbow()
+	if RivalsConflict && MIS_Rivals_BaronWarned() && MIS_Rivals_BaronHasCrossbow()
 	{
 		RivalsResult = RIVALS_RESULT_BARON_CROSSBOW;
 		AI_Function(Vagrant1, MIS_Rivals_BaronKillsLeader);
@@ -1176,6 +1294,14 @@ func void MIS_Rivals_PrepareNegotiation()
 	};
 
 	RivalsNegotiationPrepared = true;
+};
+
+instance DIA_Baron_RivalsNegotiateHeroGuiltyRage (C_INFO)
+{
+	npc = NPC_Baron;
+	condition = DIA_Rivals_Hidden_Condition;
+	information = DIA_Baron_RivalsNegotiateHeroGuiltyRage_Info;
+	permanent = false;
 };
 
 instance DIA_Baron_RivalsNegotiate (C_INFO)
@@ -1191,7 +1317,6 @@ instance DIA_Baron_RivalsNegotiate (C_INFO)
 func int DIA_Baron_RivalsNegotiate_Condition()
 {
 	return RivalsNegotiationPrepared
-		&& !RivalsNegotiationStarted
 		&& MIS_Rivals_BothAlive();
 };
 
@@ -1324,13 +1449,13 @@ func void DIA_Baron_RivalsNegotiateHeroGuiltyDisagree()
 	DIA_Baron_RivalsNegotiateHeroGuiltyPayment();
 };
 
-func void DIA_Baron_RivalsNegotiateHeroGuiltyRage()
+func void DIA_Baron_RivalsNegotiateHeroGuiltyRage_Info()
 {
 	var C_NPC Vagrant1; Vagrant1 = Hlp_GetNpc(NPC_VagrantLeader);
 	var C_NPC Vagrant2; Vagrant2 = Hlp_GetNpc(NPC_VagrantArcher);
 
+	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsNegotiateHeroGuiltyRage, true);
 	Info_ClearChoices(DIA_Baron_RivalsNegotiate);
-	RivalsHeroStartedCampFight = true;
 	AI_EquipBestMeleeWeapon(other);
 	AI_DrawWeapon(other);
 	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_RAGE_00_15"); //Скоро ты будешь просить о пощаде.
@@ -1350,7 +1475,6 @@ func void DIA_Baron_RivalsNegotiate_Info()
 	var C_NPC Vagrant1; Vagrant1 = Hlp_GetNpc(NPC_VagrantLeader);
 	var C_NPC Vagrant2; Vagrant2 = Hlp_GetNpc(NPC_VagrantArcher);
 
-	RivalsNegotiationStarted = true;
 	TRIA_Invite(Vagrant1);
 	TRIA_Invite(Vagrant2);
 	TRIA_Start();
@@ -1366,7 +1490,7 @@ func void DIA_Baron_RivalsNegotiate_Info()
 
 		Info_ClearChoices(DIA_Baron_RivalsNegotiate);
 		Info_AddChoice(DIA_Baron_RivalsNegotiate, "Это правда. И раз они сами явились - могу повторить.", DIA_Baron_RivalsNegotiateHeroGuiltyAgree);
-		Info_AddChoice(DIA_Baron_RivalsNegotiate, "Скоро ты будешь просить о пощаде.", DIA_Baron_RivalsNegotiateHeroGuiltyRage);
+		Info_AddChoice(DIA_Baron_RivalsNegotiate, "Скоро ты будешь просить о пощаде.", DIA_Baron_RivalsNegotiateHeroGuiltyRage_Info);
 		Info_AddChoice(DIA_Baron_RivalsNegotiate, "Зачем бы я мог лезть в неравный бой? Всё было иначе.", DIA_Baron_RivalsNegotiateHeroGuiltyDisagree);
 	}
 	else
@@ -1392,20 +1516,18 @@ instance DIA_Baron_RivalsDefeatedAfterCamp (C_INFO)
 
 func int DIA_Baron_RivalsDefeatedAfterCamp_Condition()
 {
-	return (RivalsResult == RIVALS_RESULT_CAMP_DEFEAT)
-		&& !RivalsBaronFinalCommentDone;
+	return (RivalsResult == RIVALS_RESULT_CAMP_DEFEAT);
 };
 
 func void DIA_Baron_RivalsDefeatedEnding()
 {
 	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_ENDING_00_10"); //Да, они точно тут не охотились. Очевидно, пришли за грузом с корабля.
 	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_ENDING_01_10"); //Я надеюсь, что теперь уж никто не пойдет по нашим следам.
-	RivalsBaronFinalCommentDone = true;
 };
 
 func void DIA_Baron_RivalsDefeatedAfterCamp_Info()
 {
-	if RivalsHeroStartedCampFight
+	if Npc_KnowsInfo(hero, DIA_Baron_RivalsNegotiateHeroGuiltyRage)
 	{
 		AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_HERO_RAGE_00_10"); //На этот раз повезло! Но какого черта ты их спровоцировал?
 		AI_Output(hero, self, "DIA_BARON_RIVALS_DEFEATED_HERO_RAGE_01_15"); //Если драки не избежать, то...
@@ -1433,7 +1555,6 @@ instance DIA_Baron_RivalsDefeatedCrossbow (C_INFO)
 func int DIA_Baron_RivalsDefeatedCrossbow_Condition()
 {
 	return (RivalsResult == RIVALS_RESULT_BARON_CROSSBOW)
-		&& !RivalsBaronFinalCommentDone
 		&& MIS_Rivals_BothDead();
 };
 
@@ -1455,40 +1576,35 @@ func void MIS_Debug_Clear_Rivals()
 {
 	FF_Remove(MIS_Rivals_Monitor);
 
-	RivalsMet = false;
-	RivalsMetAtCape = false;
 	RivalsLegend = RIVALS_LEGEND_NONE;
 	RivalsConflict = false;
 	RivalsFightActive = false;
-	RivalsFightAtCamp = false;
-	RivalsHeroEscaped = false;
-	RivalsHeroStartedCampFight = false;
 	RivalsMovedToSpy = false;
-	RivalsSpyMet = false;
-	RivalsWatchAscentDone = false;
 	RivalsNegotiationPrepared = false;
-	RivalsNegotiationStarted = false;
 	RivalsResult = RIVALS_RESULT_NONE;
-
-	RivalsBaronWarned = false;
-	RivalsBaronInitialCommentDone = false;
-	RivalsBaronEarlyDefeatCommentDone = false;
-	RivalsBaronSpyCommentDone = false;
-	RivalsBaronFinalCommentDone = false;
-	RivalsRiggerInitialCommentDone = false;
-	RivalsRiggerEarlyDefeatCommentDone = false;
-	RivalsRiggerLegendCommentDone = false;
-	RivalsRiggerBaronCommentDone = false;
-	RivalsRiggerFinalCommentDone = false;
 
 	MIS_Debug_SetKnowsInfo(DIA_Vagrant1_RivalsFirstMeet, false);
 	MIS_Debug_SetKnowsInfo(DIA_Hermit_RivalsHermitComment, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsComments, false);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsNotifyPeaceful, false);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsNotifySpy, false);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsNotifyAggressiveDefeated, false);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsNotifyAggressive, false);
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsCommentMore, false);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsNotifyPeaceful, false);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsNotifyAggressiveDefeated, false);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsNotifyAggressive, false);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsCommentSurvivors, false);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsCommentTruth, false);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsCommentBaron, false);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsCrossbowComment, false);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsKilledCampComment, false);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsRetiredComment, false);
 	MIS_Debug_SetKnowsInfo(DIA_Vagrant1_RivalsSpyFirstMeet, false);
 	MIS_Debug_SetKnowsInfo(DIA_Vagrant1_RivalsSpySecondMeet, false);
 	MIS_Debug_SetKnowsInfo(DIA_Vagrant2_RivalsSpyWatchAscent, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsNegotiate, false);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsNegotiateHeroGuiltyRage, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsDefeatedAfterCamp, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsDefeatedCrossbow, false);
 };
