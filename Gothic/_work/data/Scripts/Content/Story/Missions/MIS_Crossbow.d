@@ -387,3 +387,9 @@ func void MIS_Debug_Finish_Crossbow()
 	Baron.fight_tactic	=	FAI_HUMAN_RANGED;
 	MIS_Crossbow_status = MIS_COMPLETED;
 };
+
+func void MIS_Debug_Fail_Crossbow()
+{
+	MIS_Debug_Apply_CrossbowStolen();
+	MIS_Crossbow_status = MIS_FAILED;
+};

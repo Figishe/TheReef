@@ -673,7 +673,6 @@ func void Ascent2Post()
 
 func void MIS_Debug_Clear_Ascent()
 {
-	MIS_Debug_Clear_Rivals();
 	MIS_Ascent_status = MIS_INACTIVE;
 	MIS_Ascent_Level = 0;
 	AscentWhyFoliantScaryAsked = FALSE;

@@ -922,7 +922,9 @@ func void MIS_Debug_Finish_DestroyedBridge()
 {
     MIS_Debug_Apply_DestroyedBridge_BarnPlanks();
 	MIS_Debug_Apply_DestroyedBridgeCompleted();
-	MIS_Debug_SetKnowsInfo(DIA_Rigger_TripleSalary, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_TripleSalary, true);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_GrottoArmorStatus, true);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_GrottoArmorFoundAlone, true);
 };
 
 func void MIS_Debug_Enter_DestroyedBridge()

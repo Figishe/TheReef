@@ -29,6 +29,7 @@ var int MIS_Headache_status;
 var int MIS_WindCatcher_status;
 var int MIS_Ascent_status;
 var int MIS_Ascent_Level;
+var int MIS_Rivals_Status;
 var int MIS_Crossbow_status;
 var int MIS_Cargo_status;
 var int MIS_Final_status;

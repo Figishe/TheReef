@@ -313,6 +313,7 @@ func void FinishDetour()
 	MIS_Detour_status = MIS_COMPLETED;
 	MIS_Headache_status = MIS_ACTIVE;
 	MIS_Ascent_status = MIS_ACTIVE;
+	MIS_Rivals_Status = MIS_ACTIVE; // hero could meet them earlier but this time of state switching is ok for current usages
 
 	Npc_ExchangeRoutine(Baron, "headache_camp");
 	Npc_ExchangeRoutine(Rigger, "reef_level0");
@@ -757,6 +758,7 @@ func void MIS_Debug_Finish_Detour()
     MIS_Detour_status = MIS_COMPLETED;
 
 	RiggerFoolBaronPlayerAgreed = true;
+	MIS_Rivals_Status = MIS_ACTIVE;
 };
 
 func void MIS_Debug_Enter_CampReached()

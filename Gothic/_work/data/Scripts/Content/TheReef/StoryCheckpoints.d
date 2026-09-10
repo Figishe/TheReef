@@ -1,3 +1,24 @@
+func void StoryDebug_FinishChapter(var int chapter)
+{
+    if chapter >= 1
+    {
+        MIS_Debug_Finish_Intro();
+        MIS_Debug_Finish_Arrival();
+        MIS_Debug_Finish_DestroyedBridge();
+        MIS_Debug_Finish_Hunt();
+    };
+
+    if chapter >= 2
+    {
+        MIS_Debug_Finish_Detour();
+        MIS_Debug_Finish_Headache();
+        MIS_Debug_Finish_WindCatcher();
+        MIS_Debug_Finish_Rivals();
+        MIS_Debug_Fail_Crossbow();
+        MIS_Debug_Finish_Ascent();
+    };
+};
+
 func void StoryDebug_Goto_Bridge()
 {
     MIS_Debug_Finish_Intro();
@@ -22,46 +43,31 @@ func void StoryDebug_Goto_Hunt()
 
 func void StoryDebug_Goto_Detour()
 {
-    MIS_Debug_Finish_Intro();
-    MIS_Debug_Finish_Arrival();
-    MIS_Debug_Finish_DestroyedBridge();
-    MIS_Debug_Finish_Hunt();
+    StoryDebug_FinishChapter(1);
     MIS_Debug_Enter_Detour();
 };
 
 func void StoryDebug_Goto_Slope()
 {
-    MIS_Debug_Finish_Intro();
-    MIS_Debug_Finish_Arrival();
-    MIS_Debug_Finish_DestroyedBridge();
-    MIS_Debug_Finish_Hunt();
+    StoryDebug_FinishChapter(1);
     MIS_Debug_Enter_Slope();
 };
 
 func void StoryDebug_Goto_Wreck()
 {
-    MIS_Debug_Finish_Intro();
-    MIS_Debug_Finish_Arrival();
-    MIS_Debug_Finish_DestroyedBridge();
-    MIS_Debug_Finish_Hunt();
+    StoryDebug_FinishChapter(1);
     MIS_Debug_Enter_Wreck();
 };
 
 func void StoryDebug_Goto_Camp()
 {
-    MIS_Debug_Finish_Intro();
-    MIS_Debug_Finish_Arrival();
-    MIS_Debug_Finish_DestroyedBridge();
-    MIS_Debug_Finish_Hunt();
+    StoryDebug_FinishChapter(1);
     MIS_Debug_Enter_CampReached();
 };
 
 func void StoryDebug_Goto_Crossbow()
 {
-    MIS_Debug_Finish_Intro();
-    MIS_Debug_Finish_Arrival();
-    MIS_Debug_Finish_DestroyedBridge();
-    MIS_Debug_Finish_Hunt();
+    StoryDebug_FinishChapter(1);
     MIS_Debug_Finish_Detour();
 
     MIS_Headache_status = MIS_ACTIVE;
@@ -84,10 +90,7 @@ func void StoryDebug_Goto_Crossbow()
 
 func void StoryDebug_Goto_Foliant()
 {
-    MIS_Debug_Finish_Intro();
-    MIS_Debug_Finish_Arrival();
-    MIS_Debug_Finish_DestroyedBridge();
-    MIS_Debug_Finish_Hunt();
+    StoryDebug_FinishChapter(1);
     MIS_Debug_Finish_Detour();
     MIS_Debug_Finish_Headache();
 
@@ -98,61 +101,30 @@ func void StoryDebug_Goto_Foliant()
 
 func void StoryDebug_Goto_Ascent2()
 {
-    MIS_Debug_Finish_Intro();
-    MIS_Debug_Finish_Arrival();
-    MIS_Debug_Finish_DestroyedBridge();
-    MIS_Debug_Finish_Hunt();
+    StoryDebug_FinishChapter(1);
     MIS_Debug_Finish_Detour();
     MIS_Debug_Finish_Headache();
     MIS_Debug_Finish_WindCatcher();
-    MIS_Debug_Apply_CrossbowStolen();
-    MIS_Crossbow_status = MIS_FAILED;
+    MIS_Debug_Fail_Crossbow();
     MIS_Debug_Enter_Ascent2();
 };
 
 func void StoryDebug_Goto_ShipDoor()
 {
-    MIS_Debug_Finish_Intro();
-    MIS_Debug_Finish_Arrival();
-    MIS_Debug_Finish_DestroyedBridge();
-    MIS_Debug_Finish_Hunt();
-    MIS_Debug_Finish_Detour();
-    MIS_Debug_Finish_Headache();
-    MIS_Debug_Finish_WindCatcher();
-    MIS_Debug_Apply_CrossbowStolen();
-    MIS_Crossbow_status = MIS_FAILED;
-    MIS_Debug_Finish_Ascent();
+    StoryDebug_FinishChapter(2);
     MIS_Debug_Enter_CargoShipDoor();
 };
 
 func void StoryDebug_Goto_Chain()
 {
-    MIS_Debug_Finish_Intro();
-    MIS_Debug_Finish_Arrival();
-    MIS_Debug_Finish_DestroyedBridge();
-    MIS_Debug_Finish_Hunt();
-    MIS_Debug_Finish_Detour();
-    MIS_Debug_Finish_Headache();
-    MIS_Debug_Finish_WindCatcher();
-    MIS_Debug_Apply_CrossbowStolen();
-    MIS_Crossbow_status = MIS_FAILED;
-    MIS_Debug_Finish_Ascent();
+    StoryDebug_FinishChapter(2);
     MIS_Debug_Enter_CargoChain();
 };
 
 
 func void StoryDebug_Goto_ShipDescent()
 {
-    MIS_Debug_Finish_Intro();
-    MIS_Debug_Finish_Arrival();
-    MIS_Debug_Finish_DestroyedBridge();
-    MIS_Debug_Finish_Hunt();
-    MIS_Debug_Finish_Detour();
-    MIS_Debug_Finish_Headache();
-    MIS_Debug_Finish_WindCatcher();
-    MIS_Debug_Apply_CrossbowStolen();
-    MIS_Crossbow_status = MIS_FAILED;
-    MIS_Debug_Finish_Ascent();
+    StoryDebug_FinishChapter(2);
     MIS_Debug_Enter_CargoShipDescent();
 };
 
