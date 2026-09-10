@@ -37,3 +37,27 @@ func void Rtn_start_105 ()
 	TA_Smalltalk			(00,00,	23,00,"VAGRANT_01");    
 	TA_Smalltalk			(23,00,	24,00,"VAGRANT_01");     
 };
+
+func void Rtn_shot_105 ()
+{	
+	TA_Smalltalk			(00,00,	23,00,"VAGRANT_SHOT_01");    
+	TA_Smalltalk			(23,00,	24,00,"VAGRANT_SHOT_01");     
+};
+
+func void Rtn_rivals_spy_105()
+{
+	TA_Stand(00,00, 23,00, "VAGRANT_SPY_01");
+	TA_Stand(23,00, 24,00, "VAGRANT_SPY_01");
+};
+
+func void Rtn_rivals_camp_105()
+{
+	TA_Stand(00,00, 23,00, "CAMP_VAGRANT_01");
+	TA_Stand(23,00, 24,00, "CAMP_VAGRANT_01");
+};
+
+func void Rtn_rivals_retired_105()
+{
+	TA_Stand(00,00, 23,00, "VAGRANT_01");
+	TA_Stand(23,00, 24,00, "VAGRANT_01");
+};

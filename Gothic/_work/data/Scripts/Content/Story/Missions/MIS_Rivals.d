@@ -32,44 +32,8 @@ var int RivalsRiggerBaronCommentDone;
 var int RivalsRiggerFinalCommentDone;
 
 // -----------------------------------------------------------------------------
-// Routines and shared helpers
+// Shared helpers
 // -----------------------------------------------------------------------------
-
-func void Rtn_rivals_spy_105()
-{
-	TA_Stand(00,00, 23,00, "VAGRANT_SPY_01");
-	TA_Stand(23,00, 24,00, "VAGRANT_SPY_01");
-};
-
-func void Rtn_rivals_spy_106()
-{
-	TA_Stand(00,00, 23,00, "VAGRANT_SPY_02");
-	TA_Stand(23,00, 24,00, "VAGRANT_SPY_02");
-};
-
-func void Rtn_rivals_camp_105()
-{
-	TA_Stand(00,00, 23,00, "CAMP_HARPIE_01");
-	TA_Stand(23,00, 24,00, "CAMP_HARPIE_01");
-};
-
-func void Rtn_rivals_camp_106()
-{
-	TA_Stand(00,00, 23,00, "CAMP_HARPIE_03");
-	TA_Stand(23,00, 24,00, "CAMP_HARPIE_03");
-};
-
-func void Rtn_rivals_retired_105()
-{
-	TA_Stand(00,00, 23,00, "VAGRANT_01");
-	TA_Stand(23,00, 24,00, "VAGRANT_01");
-};
-
-func void Rtn_rivals_retired_106()
-{
-	TA_Stand(00,00, 23,00, "VAGRANT_02");
-	TA_Stand(23,00, 24,00, "VAGRANT_02");
-};
 
 func int MIS_Rivals_BaronHasCrossbow()
 {
@@ -1174,16 +1138,6 @@ func void DIA_Vagrant2_RivalsSpyWatchAscent_Info()
 // Final negotiations at the camp
 // -----------------------------------------------------------------------------
 
-func void MIS_Rivals_BaronKillsLeader()
-{
-	B_KillNpc(NPC_VagrantLeader);
-};
-
-func void MIS_Rivals_BaronKillsArcher()
-{
-	B_KillNpc(NPC_VagrantArcher);
-};
-
 func void MIS_Rivals_PrepareNegotiation()
 {
 	var C_NPC Vagrant1; Vagrant1 = Hlp_GetNpc(NPC_VagrantLeader);
@@ -1209,10 +1163,10 @@ func void MIS_Rivals_PrepareNegotiation()
 	if RivalsConflict && MIS_Rivals_BaronInitialReportTold() && MIS_Rivals_BaronHasCrossbow()
 	{
 		RivalsResult = RIVALS_RESULT_BARON_CROSSBOW;
-		AI_Teleport(Vagrant1, "VAGRANT_SHOT_01");
-		AI_Teleport(Vagrant2, "VAGRANT_SHOT_02");
-		AI_Function(Vagrant1, MIS_Rivals_BaronKillsLeader);
-		AI_Function(Vagrant2, MIS_Rivals_BaronKillsArcher);
+		Npc_ExchangeRoutine(Vagrant1, "shot");
+		Npc_ExchangeRoutine(Vagrant2, "shot");
+		B_KillNpc(NPC_VagrantLeader);
+		B_KillNpc(NPC_VagrantArcher);
 		return;
 	};
 
