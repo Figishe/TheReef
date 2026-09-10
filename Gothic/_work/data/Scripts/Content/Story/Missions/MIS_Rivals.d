@@ -347,8 +347,8 @@ func void DIA_Vagrant1_RivalsHeroLegendReach()
 	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_REACH_00_15"); //Я не с корабля. Но как раз вот хочу добраться до него.
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_REACH_01_07"); //До корабля? Думаешь разграбить его, так?
 
-	Info_AddChoice(DIA_Vagrant1_RivalsFirstMeet, "Мы тут с миссией. Нам нужно попасть на корабль и вернуть с него важный груз.", DIA_Vagrant1_RivalsHeroLegendTruth);
-	Info_AddChoice(DIA_Vagrant1_RivalsFirstMeet, "На корабле нетронутый груз. Почему бы и нет.", DIA_Vagrant1_RivalsHeroLegendLooting);
+	Info_AddChoice(DIA_Vagrant1_RivalsFirstMeet, "Мы тут с миссией.", DIA_Vagrant1_RivalsHeroLegendTruth);
+	Info_AddChoice(DIA_Vagrant1_RivalsFirstMeet, "Почему бы и нет.", DIA_Vagrant1_RivalsHeroLegendLooting);
 };
 
 func void DIA_Vagrant1_RivalsHeroLegendTruth()
@@ -449,8 +449,8 @@ func void DIA_Vagrant1_RivalsHeroLegendSurvived()
 	TRIA_Next(Vagrant1);
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_SURVIVED_04_07"); //И сколько ваших еще выжило?
 
-	Info_AddChoice(DIA_Vagrant1_RivalsFirstMeet, "Выживших много. Повезло, что корабль не развалился прямо в воде.", DIA_Vagrant1_RivalsHeroLegendWreckMoreSurvivors);
-	Info_AddChoice(DIA_Vagrant1_RivalsFirstMeet, "А выжил я один. Повезло мне.", DIA_Vagrant1_RivalsHeroLegendWreckOnlySurvivor);
+	Info_AddChoice(DIA_Vagrant1_RivalsFirstMeet, "Выживших много.", DIA_Vagrant1_RivalsHeroLegendWreckMoreSurvivors);
+	Info_AddChoice(DIA_Vagrant1_RivalsFirstMeet, "А выжил я один.", DIA_Vagrant1_RivalsHeroLegendWreckOnlySurvivor);
 };
 
 func void DIA_Vagrant1_RivalsHeroLegendWreckMoreSurvivors()
@@ -607,13 +607,14 @@ func int DIA_Baron_RivalsComments_Condition()
 func void DIA_Baron_RivalsComments_AddChoices()
 {
 	Info_ClearChoices(DIA_Baron_RivalsComments);
+	Info_AddChoice(DIA_Baron_RivalsComments, DIALOG_BACK, DIA_Baron_RivalsComments_Back);
 
 
 	if MIS_Rivals_BaronInitialReportTold()
 	&& !RivalsBaronEarlyDefeatCommentDone
 	&& (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT)
 	{
-		Info_AddChoice(DIA_Baron_RivalsComments, "Они нас не побеспокоят. Я позаботился об этом.", DIA_Baron_RivalsNotifyAggressiveDefeated);
+		Info_AddChoice(DIA_Baron_RivalsComments, "Они нас не побеспокоят.", DIA_Baron_RivalsNotifyAggressiveDefeated);
 	};
 
 	if !RivalsBaronSpyCommentDone
@@ -623,8 +624,6 @@ func void DIA_Baron_RivalsComments_AddChoices()
 	{
 		Info_AddChoice(DIA_Baron_RivalsComments, "Охотники наблюдают за нами.", DIA_Baron_RivalsNotifySpy);
 	};
-
-	Info_AddChoice(DIA_Baron_RivalsComments, DIALOG_BACK, DIA_Baron_RivalsComments_Back);
 };
 
 func void DIA_Baron_RivalsComments_Info()
@@ -803,6 +802,7 @@ func int DIA_Rigger_RivalsCommentMore_Condition()
 func void DIA_Rigger_RivalsCommentMore_AddChoices()
 {
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
+	Info_AddChoice(DIA_Rigger_RivalsCommentMore, DIALOG_BACK, DIA_Rigger_RivalsCommentMore_Back);
 
 
 	if MIS_Rivals_RiggerInitialReportTold()
@@ -849,8 +849,6 @@ func void DIA_Rigger_RivalsCommentMore_AddChoices()
 	{
 		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Они предпочли убраться подальше.", DIA_Rigger_RivalsRetiredComment);
 	};
-
-	Info_AddChoice(DIA_Rigger_RivalsCommentMore, DIALOG_BACK, DIA_Rigger_RivalsCommentMore_Back);
 };
 
 func void DIA_Rigger_RivalsCommentMore_Info()
