@@ -3,10 +3,10 @@ ver 1
 zCArchiverGeneric
 ASCII
 saveGame 0
-date 5.9.2026 22:8:7
+date 10.9.2026 14:7:2
 user Figishe
 END
-objects 237      
+objects 243      
 END
 
 [% oCWorld:zCWorld 64513 0]
@@ -3092,7 +3092,7 @@ END
 				wpName=string:REEFOUTRO
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-3363.6416 1932.23865 -4468.78516
+				position=vec3:-3363.6416 1923.78589 -4468.78516
 				direction=vec3:-0.759724736 0 0.650244832
 			[]
 			[waypoint5 zCWaypoint 0 153]
@@ -3113,10 +3113,10 @@ END
 				wpName=string:WINDCATCHER_BLOODFLY_03
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-4348.24805 166.973679 -12575.9629
+				position=vec3:-4348.24805 166.973694 -12575.9629
 				direction=vec3:-0.629319787 0 0.777145326
 			[]
-			numWays=int:112
+			numWays=int:119
 			[wayl0 zCWaypoint 0 156]
 				wpName=string:SHIP_DESCENT_CLIFF_RIGGER
 				waterDepth=int:0
@@ -3135,14 +3135,14 @@ END
 				wpName=string:SHIP_DESCENT_CLIFF_HERO
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:1636.30762 2254.00073 -11549.2295
+				position=vec3:1636.30762 2254.00098 -11549.2295
 				direction=vec3:-0.477758676 0 -0.878337264
 			[]
 			[wayr1 zCWaypoint 0 159]
 				wpName=string:REEF_LEVEL2_005
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:1439.02808 2254.00073 -11507.2959
+				position=vec3:1439.02808 2254.00098 -11507.2959
 				direction=vec3:-0.974192619 0 -0.225717917
 			[]
 			[wayl2 § 0 158]
@@ -3183,7 +3183,7 @@ END
 				wpName=string:SHIP_WINCH_HERO
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:2921.67041 2758.93188 -11902.6807
+				position=vec3:2921.67041 2757.20557 -11902.6807
 				direction=vec3:0.802559853 0 -0.596544445
 			[]
 			[wayr8 § 0 160]
@@ -3247,7 +3247,7 @@ END
 				wpName=string:SHIP_BLOCKED_DOOR_CLIMB_003
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:3370.10181 3000.42334 -10810.1064
+				position=vec3:3370.10181 3000.4231 -10810.1064
 				direction=vec3:0.256872088 0 -0.966445506
 			[]
 			[wayr14 § 0 165]
@@ -3256,7 +3256,7 @@ END
 				wpName=string:SHIP_BLOCKED_DOOR_CLIMB_002
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:3419.42969 2997.55054 -10577.4629
+				position=vec3:3419.94629 2998.03174 -10576.8418
 				direction=vec3:-0.931284606 0 -0.364292532
 			[]
 			[wayr15 § 0 170]
@@ -3331,7 +3331,7 @@ END
 				wpName=string:SHIP_HARPIE_007
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:2779.71753 2520.83228 -9496.24316
+				position=vec3:2779.71753 2520.83252 -9496.24316
 				direction=vec3:0.439641565 0 -0.898173273
 			[]
 			[wayr25 zCWaypoint 0 179]
@@ -3345,7 +3345,7 @@ END
 				wpName=string:SHIP_HARPIE_004
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:3127.06055 2496.93604 -9139.43066
+				position=vec3:3127.06055 2496.93579 -9139.43066
 				direction=vec3:0.396610469 0 -0.917986989
 			[]
 			[wayr26 § 0 178]
@@ -3381,7 +3381,7 @@ END
 				wpName=string:REEF_LEVEL0_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:1179.10779 181.253326 -5716.83496
+				position=vec3:1179.10779 181.253311 -5716.83496
 				direction=vec3:0.939691603 0 -0.342019916
 			[]
 			[wayr30 § 0 183]
@@ -3390,7 +3390,7 @@ END
 				wpName=string:SLOPE_APPROACH_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:845.928467 866.048157 -4000.26611
+				position=vec3:845.928467 866.048096 -4000.26611
 				direction=vec3:0 0 1
 			[]
 			[wayr31 zCWaypoint 0 186]
@@ -3413,21 +3413,21 @@ END
 				wpName=string:SEEK_PLANKS_FOREST
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-2057.03662 -50.8268738 -3097.34375
+				position=vec3:-2057.03662 -50.8268585 -3097.34375
 				direction=vec3:-0.98162663 0 -0.190808699
 			[]
 			[wayr33 zCWaypoint 0 189]
 				wpName=string:BRIDGE_BARON_PLANKS_DELIVERED
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-893.445618 15.0916748 -2926.54565
+				position=vec3:-893.445618 15.091671 -2926.54565
 				direction=vec3:0.999987006 0.000139233496 0.00511091202
 			[]
 			[wayl34 zCWaypoint 0 190]
 				wpName=string:BRIDGE_BARON
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-839 1.82636261 -2835
+				position=vec3:-839 1.82638168 -2835
 				direction=vec3:0.866025329 0 0.499999911
 			[]
 			[wayr34 § 0 189]
@@ -3445,7 +3445,7 @@ END
 				wpName=string:BRIDGE_REPAIR_HERO
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-725.217285 9.11249542 -3037.51904
+				position=vec3:-725.217285 9.11249924 -3037.51904
 				direction=vec3:0 0 1
 			[]
 			[wayr36 § 0 191]
@@ -3463,7 +3463,7 @@ END
 				wpName=string:BRIDGE_REPAIRED_BARON
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-555.893005 210.71138 -3664.46826
+				position=vec3:-555.893005 210.711411 -3664.46826
 				direction=vec3:0 0 1
 			[]
 			[wayr38 § 0 191]
@@ -3472,7 +3472,7 @@ END
 				wpName=string:BRIDGE_REPAIRED_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-456.689728 164.875015 -3534.05298
+				position=vec3:-456.689728 164.875 -3534.05298
 				direction=vec3:-0.761159897 0.203952238 0.615661502
 			[]
 			[wayr39 § 0 191]
@@ -3510,14 +3510,14 @@ END
 				wpName=string:SEEK_PLANKS_CAPE_GROTTO
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:1497 283.562469 -2060
+				position=vec3:1497 283.5625 -2060
 				direction=vec3:-5.96046448e-008 0 -0.999999702
 			[]
 			[wayl44 zCWaypoint 0 200]
 				wpName=string:WP01
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-833.612671 -22.9370728 -2197.302
+				position=vec3:-833.612671 -22.9370575 -2197.302
 				direction=vec3:0 0 1
 			[]
 			[wayr44 § 0 198]
@@ -3528,7 +3528,7 @@ END
 				wpName=string:SEEK_PLANKS_BARN
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-1277 277.676514 -977
+				position=vec3:-1277 277.676483 -977
 				direction=vec3:0 0 1
 			[]
 			[wayl46 § 0 191]
@@ -3598,7 +3598,7 @@ END
 				wpName=string:BRIDGE_OBSERVE_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-601.773254 -0.953582764 -2977.26025
+				position=vec3:-601.773254 -0.953552246 -2977.26025
 				direction=vec3:0.190808922 0 -0.981627226
 			[]
 			[wayl56 § 0 193]
@@ -3627,7 +3627,7 @@ END
 				wpName=string:HUNT_MOLERAT_BUTCHER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-2870.96216 -165.781342 -2324.51318
+				position=vec3:-2870.96216 -165.781311 -2324.51318
 				direction=vec3:-0.156434536 0 -0.987687886
 			[]
 			[wayl62 § 0 194]
@@ -3640,7 +3640,7 @@ END
 				wpName=string:DETOUR_SHIP_OBSERVE_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:2351.5769 47.8488388 -4168.13428
+				position=vec3:2351.5769 47.8488655 -4168.13428
 				direction=vec3:-0.642787337 0 -0.766044021
 			[]
 			[wayl64 § 0 209]
@@ -3649,7 +3649,7 @@ END
 				wpName=string:EKAHF
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:189.25769 116.356415 -5099.71826
+				position=vec3:189.25769 116.3564 -5099.71826
 				direction=vec3:0.642787397 0 -0.766044199
 			[]
 			[wayl65 § 0 184]
@@ -3660,7 +3660,7 @@ END
 				wpName=string:CAMP_REACHED_BARON
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-397.867004 46.5212631 -5709.60742
+				position=vec3:-397.867004 46.5212708 -5709.60742
 				direction=vec3:0.642787397 0 -0.766044199
 			[]
 			[wayr66 § 0 210]
@@ -3678,7 +3678,7 @@ END
 				wpName=string:CAMP_REACHED_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-389.450195 44.0687828 -5793.47266
+				position=vec3:-389.450195 44.0687904 -5793.47266
 				direction=vec3:0 0 1
 			[]
 			[wayr68 § 0 212]
@@ -3693,7 +3693,7 @@ END
 				wpName=string:HERMIT_BENCH
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-3090.55688 147.145081 -8940.35352
+				position=vec3:-3090.55688 -93.1839294 -8940.35352
 				direction=vec3:0 0 1
 			[]
 			[wayl71 § 0 213]
@@ -3702,7 +3702,7 @@ END
 				wpName=string:CAMP_HARPIE_01
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-257.41684 26.1784897 -6072.65723
+				position=vec3:-257.41684 26.1784973 -6072.65723
 				direction=vec3:0 0 1
 			[]
 			[wayl72 § 0 213]
@@ -3724,7 +3724,7 @@ END
 				wpName=string:CAMP_HARPIE_03
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-484.861359 62.8149452 -5245.35498
+				position=vec3:-484.861359 62.8149376 -5245.35498
 				direction=vec3:0.224951014 0 -0.974369705
 			[]
 			[wayl75 § 0 210]
@@ -3802,14 +3802,14 @@ END
 				wpName=string:VAGRANT_02
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-2022.96558 75.0548553 -11823.7881
+				position=vec3:-1979.55603 103.03537 -12737.4541
 				direction=vec3:0.963133574 0 0.268925726
 			[]
 			[wayr84 zCWaypoint 0 226]
 				wpName=string:VAGRANT_01
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-1908.81323 70.5948639 -11800.4639
+				position=vec3:-1801.27161 101.547195 -12718.6182
 				direction=vec3:-0.995336354 0 0.0961802751
 			[]
 			[wayl85 § 0 225]
@@ -3818,7 +3818,7 @@ END
 				wpName=string:PATH_001
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-2460.34033 109.124313 -9568.73926
+				position=vec3:-3019.80151 230.13945 -9963.54688
 				direction=vec3:-0.216089576 0 -0.976373613
 			[]
 			[wayl86 § 0 227]
@@ -3943,7 +3943,7 @@ END
 				wpName=string:SHIP_GROTTO_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:3830.44751 469.53949 -12151.5615
+				position=vec3:3830.44751 469.539429 -12151.5615
 				direction=vec3:-0.925032437 0 -0.379888028
 			[]
 			[wayr108 zCWaypoint 0 235]
@@ -3969,6 +3969,64 @@ END
 			[wayl111 § 0 161]
 			[]
 			[wayr111 § 0 157]
+			[]
+			[wayl112 zCWaypoint 0 237]
+				wpName=string:VAGRANT_SPY_02
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-1779.30713 401.968262 -9588.28711
+				direction=vec3:0.403672934 0 0.914903581
+			[]
+			[wayr112 zCWaypoint 0 238]
+				wpName=string:VAGRANT_SPY_01
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-2164.7417 402.320221 -9766.07813
+				direction=vec3:-0.305030584 0 -0.952342689
+			[]
+			[wayl113 § 0 225]
+			[]
+			[wayr113 § 0 238]
+			[]
+			[wayl114 zCWaypoint 0 239]
+				wpName=string:VAGRANT_SHOT_01
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-510.137787 47.0318947 -6212.53906
+				direction=vec3:0.546394348 0 0.837528169
+			[]
+			[wayr114 zCWaypoint 0 240]
+				wpName=string:VAGRANT_SHOT_02
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-401.449188 27.3068161 -6557.46875
+				direction=vec3:0.190397814 0 0.981707036
+			[]
+			[wayl115 § 0 239]
+			[]
+			[wayr115 § 0 215]
+			[]
+			[wayl116 zCWaypoint 0 241]
+				wpName=string:CAMP_VAGRANT_02
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-455.312469 40.4598999 -5794.23486
+				direction=vec3:0.322530061 0 0.94655931
+			[]
+			[wayr116 § 0 211]
+			[]
+			[wayl117 § 0 241]
+			[]
+			[wayr117 zCWaypoint 0 242]
+				wpName=string:CAMP_VAGRANT_01
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:-313.615265 36.9592209 -5794.40186
+				direction=vec3:-0.788354576 0 0.615221441
+			[]
+			[wayl118 § 0 211]
+			[]
+			[wayr118 § 0 242]
 			[]
 		[]
 	[]
