@@ -27,7 +27,6 @@ var int RivalsBaronInitialCommentDone;
 var int RivalsBaronEarlyDefeatCommentDone;
 var int RivalsBaronSpyCommentDone;
 
-var int RivalsRiggerInitialCommentDone;
 var int RivalsRiggerEarlyDefeatCommentDone;
 var int RivalsRiggerLegendCommentDone;
 var int RivalsRiggerBaronCommentDone;
@@ -610,7 +609,6 @@ func void DIA_Baron_RivalsComments_Info()
 func void DIA_Baron_RivalsComments_Back()
 {
 	Info_ClearChoices(DIA_Baron_RivalsComments);
-	AI_StopProcessInfos(self);
 };
 
 func void DIA_Baron_RivalsNotifyPeaceful()
@@ -682,23 +680,61 @@ func void DIA_Baron_RivalsNotifyAggressive()
 	DIA_Baron_RivalsComments_AddChoices();
 };
 
+func int MIS_Rivals_RiggerInitialReportTold()
+{
+	return Npc_KnowsInfo(hero, DIA_Rigger_RivalsInitialPeaceful)
+		|| Npc_KnowsInfo(hero, DIA_Rigger_RivalsInitialAggressive);
+};
+
+instance DIA_Rigger_RivalsInitialPeaceful (C_INFO)
+{
+	npc = NPC_Rigger;
+	nr = 1;
+	condition = DIA_Rigger_RivalsInitialPeaceful_Condition;
+	information = DIA_Rigger_RivalsNotifyPeaceful;
+	permanent = false;
+	important = false;
+	description = "Я встретил двух охотников на мысу.";
+};
+
+func int DIA_Rigger_RivalsInitialPeaceful_Condition()
+{
+	return !MIS_Rivals_NegotiationStarted()
+		&& !MIS_Rivals_RiggerInitialReportTold()
+		&& MIS_Rivals_Met()
+		&& !RivalsConflict;
+};
+
+instance DIA_Rigger_RivalsInitialAggressive (C_INFO)
+{
+	npc = NPC_Rigger;
+	nr = 1;
+	condition = DIA_Rigger_RivalsInitialAggressive_Condition;
+	information = DIA_Rigger_RivalsNotifyAggressive;
+	permanent = false;
+	important = false;
+	description = "Я встретил двух бродяг на мысу.";
+};
+
+func int DIA_Rigger_RivalsInitialAggressive_Condition()
+{
+	return !MIS_Rivals_NegotiationStarted()
+		&& !MIS_Rivals_RiggerInitialReportTold()
+		&& MIS_Rivals_Met()
+		&& RivalsConflict;
+};
+
 func int MIS_Rivals_HasRiggerComment()
 {
-	if !MIS_Rivals_NegotiationStarted()
-	&& !RivalsRiggerInitialCommentDone
-	&& MIS_Rivals_Met()
-	{
-		return true;
-	};
-
-	if RivalsRiggerInitialCommentDone
+	if MIS_Rivals_RiggerInitialReportTold()
 	&& !RivalsRiggerEarlyDefeatCommentDone
 	&& (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT)
 	{
 		return true;
 	};
 
-	if !RivalsRiggerLegendCommentDone
+	if MIS_Rivals_RiggerInitialReportTold()
+	&& !RivalsRiggerLegendCommentDone
 	&& ((RivalsLegend == RIVALS_LEGEND_SURVIVORS)
 	 || (RivalsLegend == RIVALS_LEGEND_TRUTH)
 	 || (RivalsLegend == RIVALS_LEGEND_LOOTING))
@@ -706,7 +742,8 @@ func int MIS_Rivals_HasRiggerComment()
 		return true;
 	};
 
-	if !RivalsRiggerBaronCommentDone
+	if MIS_Rivals_RiggerInitialReportTold()
+	&& !RivalsRiggerBaronCommentDone
 	&& RivalsBaronInitialCommentDone
 	&& !RivalsConflict
 	&& !MIS_Rivals_NegotiationStarted()
@@ -745,38 +782,30 @@ func void DIA_Rigger_RivalsCommentMore_AddChoices()
 {
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
 
-	if !MIS_Rivals_NegotiationStarted()
-	&& !RivalsRiggerInitialCommentDone
-	{
-		if RivalsConflict
-		{
-			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Я встретил двух бродяг на мысу.", DIA_Rigger_RivalsNotifyAggressive);
-		}
-		else
-		{
-			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Я встретил двух охотников на мысу.", DIA_Rigger_RivalsNotifyPeaceful);
-		};
-	};
 
-	if RivalsRiggerInitialCommentDone
+	if MIS_Rivals_RiggerInitialReportTold()
 	&& !RivalsRiggerEarlyDefeatCommentDone
 	&& (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT)
 	{
 		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Они больше нас не потревожат.", DIA_Rigger_RivalsNotifyAggressiveDefeated);
 	};
 
-	if !RivalsRiggerLegendCommentDone && (RivalsLegend == RIVALS_LEGEND_SURVIVORS)
+	if MIS_Rivals_RiggerInitialReportTold()
+	&& !RivalsRiggerLegendCommentDone
+	&& (RivalsLegend == RIVALS_LEGEND_SURVIVORS)
 	{
 		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Я прикинулся выжившим с корабля.", DIA_Rigger_RivalsCommentSurvivors);
 	};
 
-	if !RivalsRiggerLegendCommentDone
+	if MIS_Rivals_RiggerInitialReportTold()
+	&& !RivalsRiggerLegendCommentDone
 	&& ((RivalsLegend == RIVALS_LEGEND_TRUTH) || (RivalsLegend == RIVALS_LEGEND_LOOTING))
 	{
 		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Спрашивали, сколько людей со мной.", DIA_Rigger_RivalsCommentTruth);
 	};
 
-	if !RivalsRiggerBaronCommentDone
+	if MIS_Rivals_RiggerInitialReportTold()
+	&& !RivalsRiggerBaronCommentDone
 	&& RivalsBaronInitialCommentDone
 	&& !RivalsConflict
 	&& !MIS_Rivals_NegotiationStarted()
@@ -811,7 +840,6 @@ func void DIA_Rigger_RivalsCommentMore_Info()
 func void DIA_Rigger_RivalsCommentMore_Back()
 {
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
-	AI_StopProcessInfos(self);
 };
 
 func void DIA_Rigger_RivalsNotifyPeaceful()
@@ -822,8 +850,6 @@ func void DIA_Rigger_RivalsNotifyPeaceful()
 	AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_PEACEFUL_02_15"); //Думаешь, они тоже на корабль пришли лезть?
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_PEACEFUL_03_05"); //А ты сам подумай, что дороже - пара волчьих шкур или золото из трюма?
 
-	RivalsRiggerInitialCommentDone = true;
-	DIA_Rigger_RivalsCommentMore_AddChoices();
 };
 
 func void DIA_Rigger_RivalsNotifyAggressiveDefeated()
@@ -863,8 +889,6 @@ func void DIA_Rigger_RivalsNotifyAggressive()
 		AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_RUNAWAY_04_05"); //Вот пусть он теперь и решает этот вопрос.
 	};
 
-	RivalsRiggerInitialCommentDone = true;
-	DIA_Rigger_RivalsCommentMore_AddChoices();
 };
 
 func void DIA_Rigger_RivalsCommentSurvivors()
@@ -1161,19 +1185,21 @@ func void MIS_Rivals_PrepareNegotiation()
 	MIS_Rivals_SetTemporaryNeutral();
 	Npc_ClearAIQueue(Vagrant1);
 	Npc_ClearAIQueue(Vagrant2);
-	Npc_ExchangeRoutine(Vagrant1, "rivals_camp");
-	Npc_ExchangeRoutine(Vagrant2, "rivals_camp");
-	AI_Teleport(Vagrant1, "CAMP_HARPIE_01");
-	AI_Teleport(Vagrant2, "CAMP_HARPIE_03");
 
 	if RivalsConflict && RivalsBaronInitialCommentDone && MIS_Rivals_BaronHasCrossbow()
 	{
 		RivalsResult = RIVALS_RESULT_BARON_CROSSBOW;
+		AI_Teleport(Vagrant1, "VAGRANT_SHOT_01");
+		AI_Teleport(Vagrant2, "VAGRANT_SHOT_02");
 		AI_Function(Vagrant1, MIS_Rivals_BaronKillsLeader);
 		AI_Function(Vagrant2, MIS_Rivals_BaronKillsArcher);
 		return;
 	};
 
+	Npc_ExchangeRoutine(Vagrant1, "rivals_camp");
+	Npc_ExchangeRoutine(Vagrant2, "rivals_camp");
+	AI_Teleport(Vagrant1, "CAMP_HARPIE_01");
+	AI_Teleport(Vagrant2, "CAMP_HARPIE_03");
 	RivalsNegotiationPrepared = true;
 };
 
@@ -1460,7 +1486,6 @@ func void MIS_Debug_Clear_Rivals()
 	RivalsBaronInitialCommentDone = false;
 	RivalsBaronEarlyDefeatCommentDone = false;
 	RivalsBaronSpyCommentDone = false;
-	RivalsRiggerInitialCommentDone = false;
 	RivalsRiggerEarlyDefeatCommentDone = false;
 	RivalsRiggerLegendCommentDone = false;
 	RivalsRiggerBaronCommentDone = false;
@@ -1469,6 +1494,8 @@ func void MIS_Debug_Clear_Rivals()
 	MIS_Debug_SetKnowsInfo(DIA_Vagrant1_RivalsFirstMeet, false);
 	MIS_Debug_SetKnowsInfo(DIA_Hermit_RivalsHermitComment, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsComments, false);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsInitialPeaceful, false);
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsInitialAggressive, false);
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_RivalsCommentMore, false);
 	MIS_Debug_SetKnowsInfo(DIA_Vagrant1_RivalsSpyFirstMeet, false);
 	MIS_Debug_SetKnowsInfo(DIA_Vagrant1_RivalsSpySecondMeet, false);
