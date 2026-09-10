@@ -27,8 +27,10 @@ Use `Tools/TTS/.venv/Scripts/python.exe` for TTS project scripts and notebooks. 
 - Do not modify generated OutputUnit names or trailing comments on `AI_Output` calls; OutputUnit generation depends on them.
 - Place mission work under `Gothic/_work/data/Scripts/Content/Story/Missions/` and optional side talks under `.../Story/Dialogues/` following nearby ownership patterns.
 - Represent selectable dialogue with `instance ... (C_INFO)` plus separate matching condition and information functions.
-- Treat `C_INFO` knowledge as the single source of truth for whether dialogue content was heard. Gate every dialogue-dependent condition with `Npc_KnowsInfo(hero, ANOTHER_DIA_INST)`; do not introduce new booleans for that
-- A one-shot `C_INFO` with `permanent = false` disables itself after playback;
+- Treat `C_INFO` knowledge as the single source of truth for whether a real standalone dialogue was heard. Gate dependencies on that dialogue with `Npc_KnowsInfo(hero, ANOTHER_DIA_INST)`; do not mirror its `told` state in mission booleans such as `*Done`, `*Told`, `*Met`, or `*Started`.
+- A one-shot `C_INFO` with `permanent = false` already disables itself after playback; never add a redundant boolean for that purpose.
+- `Info_AddChoice` callbacks are not `C_INFO`: `Npc_KnowsInfo` cannot track them. A selected choice disappears from the current in-memory choice list, so no per-choice flags are needed while that list is built once and used in one uninterrupted dialogue session. If a permanent menu is cleared and rebuilt on re-entry, persist completed choice callbacks with ordinary booleans, counters, or arrays as appropriate.
+- Never create hidden or otherwise fake `C_INFO` instances solely to store choice state, and never mutate `oCInfo.told` through Ikarus during normal gameplay. Direct `told` mutation is reserved for debug/checkpoint tooling.
 - Use `permanent` only to control repeatability. Use `important` only for automatic approach dialogue.
 - Keep condition checks separate from side effects and dialogue execution.
 - Model quest activation, completion, rewards, journals, inventory transfer, and debug reset/finish paths explicitly and consistently with nearby missions.
