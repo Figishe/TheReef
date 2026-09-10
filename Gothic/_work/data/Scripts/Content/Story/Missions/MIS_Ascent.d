@@ -273,7 +273,7 @@ instance DIA_Baron_FoliantBaronComment (C_INFO)
 	nr			= 1;
 	condition	= DIA_Baron_FoliantBaronComment_Condition;
 	information	= DIA_Baron_FoliantBaronComment_Info;
-	permanent	= true;
+	permanent	= false;
 	important	= false;
 	description = "Мы нашли эту книгу на скале.";
 };
