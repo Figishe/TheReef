@@ -135,6 +135,10 @@ name = "ItMiNugget"
 type = "C_ITEM"
 
 [[data]]
+name = "ItMi_Alchemy_Moleratlubric_01"
+type = "C_ITEM"
+
+[[data]]
 name = "ItFo_Potion_Health_Perma_03"
 type = "C_ITEM"
 
