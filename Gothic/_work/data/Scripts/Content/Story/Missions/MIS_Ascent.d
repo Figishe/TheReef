@@ -469,7 +469,8 @@ instance DIA_Rigger_FoliantQuoteBaron (C_INFO)
 
 func int DIA_Rigger_FoliantQuoteBaron_Condition()
 {
-	return Npc_KnowsInfo(other, DIA_Baron_FoliantBaronComment);
+	return Npc_KnowsInfo(hero, DIA_Baron_FoliantBaronComment)
+		|| (Npc_HasItems(Baron, ItWrMagicFoliant) > 0);
 };
 
 func void DIA_Rigger_FoliantQuoteBaron_Info()
@@ -587,7 +588,7 @@ func int DIA_Rigger_AscentLevel2RopesReady_Condition()
 	// Hero should be able to quote all characters before ascending,
 	// Still only Baron's words are enough for Rigger to proceed
 
-	return Npc_KnowsInfo(other, DIA_Rigger_FoliantQuoteBaron) || Npc_KnowsInfo(other, DIA_Rigger_FoliantQuoteHermit);
+	return Npc_KnowsInfo(hero, DIA_Rigger_FoliantQuoteBaron) || Npc_KnowsInfo(hero, DIA_Rigger_FoliantQuoteHermit);
 };
 
 func void DIA_Rigger_AscentLevel2RopesReady_Info()
