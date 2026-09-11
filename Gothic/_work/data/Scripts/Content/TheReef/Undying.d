@@ -2,6 +2,10 @@ const int NPC_FLAG_UNDYING = 1 << 2;
 const int UNDYING_MIN_HP_PERCENT = 30;
 const int UNDYING_POST_COMBAT_HP_PERCENT = 80;
 
+const int ON_DAMAGE_VICTIM_STACK_OFFSET = 104; // 0x68
+const int DAMAGE_RESULT_IS_DEAD = 1 << 2;
+const int DAMAGE_RESULT_IS_UNCONSCIOUS = 1 << 3;
+
 func int C_NpcIsUndying(var C_NPC npc)
 {
     return npc.flags & NPC_FLAG_UNDYING;
@@ -103,6 +107,68 @@ func void _Undying_BeforeAttributeChange()
 
     victim = _^(ECX);
     B_Undying_PrepareHitpointChange(victim, EDX);
+};
+
+func void _InstantDeath_BeforeUnconsciousCheck()
+{
+    var int resultFlagsAddress;
+    var int resultFlags;
+    var int victimPtr;
+    var C_NPC victim;
+
+    resultFlagsAddress =
+        EDI + oSDamageDescriptor_resultFlags_offset;
+    resultFlags = MEM_ReadByte(resultFlagsAddress);
+
+    if (!(resultFlags & DAMAGE_RESULT_IS_UNCONSCIOUS))
+    {
+        return;
+    };
+
+    victimPtr = MEM_ReadInt(ESP + ON_DAMAGE_VICTIM_STACK_OFFSET);
+    if (!victimPtr)
+    {
+        return;
+    };
+
+    victim = _^(victimPtr);
+    if (!victim.aivar[AIV_INSTANT_DEATH])
+    {
+        return;
+    };
+
+    resultFlags =
+        (resultFlags - DAMAGE_RESULT_IS_UNCONSCIOUS)
+        | DAMAGE_RESULT_IS_DEAD;
+    MEM_WriteByte(resultFlagsAddress, resultFlags);
+};
+
+func int C_InstantDeathHookAddressIsCompatible()
+{
+    return
+        (MEM_ReadByte(oCNpc__OnDamage_beforeUnconsciousCheck + 0) == 138)
+        && (MEM_ReadByte(oCNpc__OnDamage_beforeUnconsciousCheck + 1) == 135)
+        && (MEM_ReadByte(oCNpc__OnDamage_beforeUnconsciousCheck + 2) == 136)
+        && (MEM_ReadByte(oCNpc__OnDamage_beforeUnconsciousCheck + 3) == 0)
+        && (MEM_ReadByte(oCNpc__OnDamage_beforeUnconsciousCheck + 4) == 0)
+        && (MEM_ReadByte(oCNpc__OnDamage_beforeUnconsciousCheck + 5) == 0);
+};
+
+func void InitInstantDeath()
+{
+    if (!C_InstantDeathHookAddressIsCompatible())
+    {
+        PrintDebug(
+            "INSTANT_DEATH: incompatible GothicMod.exe; hook disabled"
+        );
+        return;
+    };
+
+    HookEngineF(
+        oCNpc__OnDamage_beforeUnconsciousCheck,
+        6,
+        _InstantDeath_BeforeUnconsciousCheck
+    );
 };
 
 func void InitUndying()

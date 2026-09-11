@@ -16,6 +16,7 @@ func void INIT_GLOBAL()
     );
 
     InitUndying();
+    InitInstantDeath();
     InitRiggerUndying();
 	CC_Register(CC_GotoStory, "goto story", "Apply TheReef story checkpoint");
 	CC_Register(CC_GotoTime, "goto time", "Apply TheReef world time (frozen)");
@@ -122,4 +123,3 @@ func void INIT_TESTREEFOUTRO ()
 {
     INIT_REEFOUTRO();
 };
-

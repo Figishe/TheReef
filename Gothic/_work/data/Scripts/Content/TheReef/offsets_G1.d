@@ -138,6 +138,7 @@ const int oCNpc__ChangeAttribute_apply               =  6871018; //0x68D7EA // H
 const int oCNpc__OnDamage_Hit_criticalHit            =  7546035; //0x7324B3 // Hook len 5
 const int oCNpc__OnDamage_Anim_stumbleAniName        =  7620508; //0x74479C // Hook len 5
 const int oCNpc__OnDamage_Anim_gotHitAniName         =  7620670; //0x74483E // Hook len 5
+const int oCNpc__OnDamage_beforeUnconsciousCheck     =  7629974; //0x746C96 // Hook len 6
 const int oCNpc__SetWeaponMode_player                =  6907265; //0x696581 // Hook len 6
 const int oCNpc__SetWeaponMode2_walkmode             =  6905437; //0x695E5D // Hook len 6
 const int oCNpc__EV_AttackRun_playerTurn             =  0;                                 // Does not exist in Gothic 1
@@ -160,6 +161,7 @@ const int zCVob_trafoObjToWorld_offset               = 60;  //0x003C
 const int oCNpc_hitChance_offset                     = 0;                                  // Does not exist in Gothic 1
 
 const int oSDamageDescriptor_origin_offset           = 8;   //0x0008
+const int oSDamageDescriptor_resultFlags_offset      = 136; //0x0088
 
 const int oCItem_effect_offset                       = 0;                                  // Does not exist in Gothic 1
 

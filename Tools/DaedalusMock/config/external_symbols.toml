@@ -95,6 +95,14 @@ name = "EDX"
 type = "int"
 
 [[data]]
+name = "EDI"
+type = "int"
+
+[[data]]
+name = "ESP"
+type = "int"
+
+[[data]]
 name = "EBR_ARMOR_H2"
 type = "C_ITEM"
 
@@ -291,6 +299,18 @@ returns = "int"
 [[functions]]
 name = "MEM_InstToPtr"
 returns = "int"
+
+[[functions]]
+name = "MEM_ReadByte"
+returns = "int"
+
+[[functions]]
+name = "MEM_ReadInt"
+returns = "int"
+
+[[functions]]
+name = "MEM_WriteByte"
+returns = "void"
 
 [[functions]]
 name = "ConcatStrings"
@@ -649,4 +669,3 @@ returns = "void"
 [[functions]]
 name = "DisplayRiggerMoral"
 returns = "void"
-

@@ -16,6 +16,8 @@ INSTANCE NPC_VagrantArcher(NPC_DEFAULT)
 	attribute[ATR_HITPOINTS_MAX] = 184;
 	attribute[ATR_HITPOINTS]	= 184;
 
+	self.aivar[AIV_INSTANT_DEATH] = true;
+
 	daily_routine	=	Rtn_start_106;
 
 	//-------- visuals: ORG_870_Raeuber --------
