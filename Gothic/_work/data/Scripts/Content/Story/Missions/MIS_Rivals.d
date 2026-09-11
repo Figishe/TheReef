@@ -223,7 +223,7 @@ instance DIA_VagrantLeader_RivalsFirstMeet (C_INFO)
 
 func int DIA_VagrantLeader_RivalsFirstMeet_Condition()
 {
-	return !RivalsMovedToSpy;
+	return !RivalsMovedToSpy && MIS_Rivals_BothAlive();
 };
 
 func void DIA_VagrantLeader_RivalsFirstMeet_AddChoices()
@@ -849,7 +849,7 @@ func void MIS_Rivals_MoveToSpy()
 		return;
 	};
 
-	if Npc_IsDead(VagrantLeader) || Npc_IsDead(VagrantArcher)
+	if !MIS_Rivals_BothAlive()
 	{
 		return;
 	};
@@ -875,6 +875,7 @@ instance DIA_VagrantLeader_RivalsSpyFirstMeet (C_INFO)
 func int DIA_VagrantLeader_RivalsSpyFirstMeet_Condition()
 {
 	return RivalsMovedToSpy
+	    && MIS_Rivals_BothAlive()
 		&& !Npc_KnowsInfo(hero, DIA_VagrantLeader_RivalsFirstMeet)
 		&& !RivalsConflict
 		&& (RivalsResult == RIVALS_RESULT_NONE);
