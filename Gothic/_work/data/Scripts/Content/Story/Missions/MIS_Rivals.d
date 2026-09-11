@@ -76,12 +76,18 @@ func void MIS_Rivals_SetPermanentHostile()
 
 	RivalsConflict = true;
 
+	VagrantLeader.guild = GIL_ORG;
+	VagrantArcher.guild = GIL_ORG;
+
 	Npc_SetPermAttitude(VagrantLeader, ATT_HOSTILE);
 	Npc_SetPermAttitude(VagrantArcher, ATT_HOSTILE);
 };
 
 func void MIS_Rivals_SetTemporaryNeutral()
 {
+
+	VagrantLeader.guild = GIL_NONE;
+	VagrantArcher.guild = GIL_NONE;
 
 	if !Npc_IsDead(VagrantLeader)
 	{
@@ -1344,6 +1350,8 @@ func void MIS_Debug_Clear_Rivals()
 	RivalsNegotiationPrepared = false;
 	RivalsResult = RIVALS_RESULT_NONE;
 	MIS_Rivals_Status = MIS_INACTIVE;
+	VagrantLeader.guild = GIL_ORG;
+	VagrantArcher.guild = GIL_ORG;
 
 	RivalsBaronEarlyDefeatCommentDone = false;
 	RivalsBaronSpyCommentDone = false;
@@ -1377,6 +1385,8 @@ func void MIS_Debug_Finish_Rivals()
 	RivalsNegotiationPrepared = true;
 	RivalsResult = RIVALS_RESULT_CAMP_DEFEAT;
 	MIS_Rivals_Status = MIS_COMPLETED;
+	VagrantLeader.guild = GIL_ORG;
+	VagrantArcher.guild = GIL_ORG;
 
 	RivalsBaronEarlyDefeatCommentDone = false;
 	RivalsBaronSpyCommentDone = true;

@@ -26,6 +26,8 @@ func void INIT_GLOBAL()
 
 	B_InitMonsterAttitudes ();
 	B_InitGuildAttitudes();
+	Wld_SetGuildAttitude(GIL_EBR, ATT_HOSTILE, GIL_ORG);
+	Wld_SetGuildAttitude(GIL_ORG, ATT_HOSTILE, GIL_EBR);
 	B_InitNpcGlobals();
 };	
 
