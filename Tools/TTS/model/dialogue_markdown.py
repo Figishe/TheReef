@@ -73,7 +73,12 @@ def split_table_row(raw: str) -> list[str]:
 
 
 def _is_stage_direction_row(actor: str, line: str, approved: str) -> bool:
-    return not actor and not approved and bool(_EMPHASIZED_LINE_RE.fullmatch(line.strip()))
+    text = line.strip()
+    return (
+        not actor
+        and not approved
+        and ("*" in text or bool(_EMPHASIZED_LINE_RE.fullmatch(text)))
+    )
 
 
 def _normalize_header_cells(cells: list[str]) -> list[str]:
