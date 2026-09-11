@@ -2,7 +2,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 import re
 
-from model.dialogue_schema import parse_actor_token, validate_uid
+from model.dialogue_schema import parse_actor_token, validate_section_uid, validate_uid
 
 
 TABLE_HEADER = ["Кто", "Реплика", "VO"]
@@ -146,7 +146,7 @@ def parse_dialogue_file(path: str | Path) -> ParsedDialogueFile:
                 raise _error(source, line_number, "section before dialogue")
             uid_text = raw[3:].strip()
             try:
-                uid = validate_uid(uid_text)
+                uid = validate_section_uid(uid_text)
             except ValueError as exc:
                 raise _error(source, line_number, str(exc)) from exc
             if uid == "main":

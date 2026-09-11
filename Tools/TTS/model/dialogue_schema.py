@@ -51,6 +51,7 @@ VOICE_IDS = {
 }
 
 _UID_RE = re.compile(r"^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$")
+_SECTION_UID_RE = re.compile(r"^[a-z0-9]+(?:_[a-z0-9]+)*$")
 
 
 def validate_uid(uid: str) -> str:
@@ -60,9 +61,16 @@ def validate_uid(uid: str) -> str:
     return value
 
 
+def validate_section_uid(uid: str) -> str:
+    value = uid.strip()
+    if not _SECTION_UID_RE.fullmatch(value):
+        raise ValueError(f"Section UID must use lowercase ASCII snake_case: {uid!r}")
+    return value
+
+
 def compose_section_id(dialogue_uid: str, section_uid: str) -> str:
     dialogue = validate_uid(dialogue_uid)
-    section = validate_uid(section_uid)
+    section = validate_section_uid(section_uid)
     if section == "main":
         return dialogue
     return f"{dialogue}_{section}"
