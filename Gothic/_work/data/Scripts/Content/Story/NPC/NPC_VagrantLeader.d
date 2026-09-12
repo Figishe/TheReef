@@ -17,6 +17,7 @@ INSTANCE NPC_VagrantLeader(NPC_DEFAULT)
 	attribute[ATR_HITPOINTS]	= 184;
 
 	self.aivar[AIV_INSTANT_DEATH] = true;
+	self.senses_range = HAI_DIST_ABORT_MELEE;
 
 	daily_routine	=	Rtn_start_105;
 

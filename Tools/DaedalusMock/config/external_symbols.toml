@@ -239,6 +239,10 @@ name = "ZS_Attack"
 returns = "void"
 
 [[functions]]
+name = "ZS_Flee"
+returns = "void"
+
+[[functions]]
 name = "CC_GotoTime"
 returns = "string"
 

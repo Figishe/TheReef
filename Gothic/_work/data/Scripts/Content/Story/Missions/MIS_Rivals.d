@@ -100,37 +100,29 @@ func void MIS_Rivals_SetTemporaryNeutral()
 	};
 };
 
-func void MIS_Rivals_RetireCurrentNpc()
+func void MIS_Rivals_Retire(var C_NPC slf)
 {
-	self.senses_range = 0;
-	Npc_ExchangeRoutine(self, "rivals_retired");
-};
-
-func void MIS_Rivals_SendAway(var C_NPC slf, var string waypoint)
-{
+	Npc_ExchangeRoutine(slf, "rivals_retired");
 	Npc_ClearAIQueue(slf);
 	slf.level = 0; // to be scared of hero (see C_AmIWeaker check)
-	AI_SetWalkmode(slf, NPC_RUN);
-	AI_GotoWP(slf, waypoint);
-	AI_Function(slf, MIS_Rivals_RetireCurrentNpc);
+	AI_StartState	(slf,	ZS_Flee,	0,	"");
 };
 
 func void MIS_Rivals_ResolveEarlyDefeat()
 {
 	LogOnscreen("Rivals: early defeat");
 
-
 	MIS_Rivals_SetPermanentHostile();
 	RivalsResult = RIVALS_RESULT_EARLY_DEFEAT;
 
 	if !Npc_IsDead(VagrantLeader)
 	{
-		MIS_Rivals_SendAway(VagrantLeader, "VAGRANT_01");
+		MIS_Rivals_Retire(VagrantLeader);
 	};
 
 	if !Npc_IsDead(VagrantArcher)
 	{
-		MIS_Rivals_SendAway(VagrantArcher, "VAGRANT_02");
+		MIS_Rivals_Retire(VagrantArcher);
 	};
 };
 
@@ -161,7 +153,8 @@ func void MIS_Rivals_Monitor()
 		};
 	};
 
-	if Npc_IsDead(VagrantLeader) || Npc_IsDead(VagrantArcher)
+	if (RivalsResult == RIVALS_RESULT_NONE)
+	&& (Npc_IsDead(VagrantLeader) || Npc_IsDead(VagrantArcher))
 	{
 		if MIS_Rivals_NegotiationStarted()
 		{
@@ -1070,8 +1063,8 @@ func void MIS_Rivals_FinishRetreat()
 	RivalsResult = RIVALS_RESULT_RETREATED;
 	MIS_Rivals_Status = MIS_COMPLETED;
 	RivalsNegotiationPrepared = false;
-	MIS_Rivals_SendAway(VagrantLeader, "VAGRANT_01");
-	MIS_Rivals_SendAway(VagrantArcher, "VAGRANT_02");
+	MIS_Rivals_Retire(VagrantLeader);
+	MIS_Rivals_Retire(VagrantArcher);
 	AI_Output(Baron, hero, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_06_10"); //Пусть только посмеют...
 	AI_RemoveWeapon(Baron);
 };
