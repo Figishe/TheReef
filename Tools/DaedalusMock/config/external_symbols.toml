@@ -103,6 +103,10 @@ name = "ESP"
 type = "int"
 
 [[data]]
+name = "ESI"
+type = "int"
+
+[[data]]
 name = "EBR_ARMOR_H2"
 type = "C_ITEM"
 
@@ -306,10 +310,6 @@ returns = "int"
 
 [[functions]]
 name = "MEM_ReadByte"
-returns = "int"
-
-[[functions]]
-name = "MEM_ReadInt"
 returns = "int"
 
 [[functions]]
