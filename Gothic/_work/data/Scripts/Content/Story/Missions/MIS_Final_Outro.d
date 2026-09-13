@@ -125,7 +125,6 @@ func void MIS_Final_OutroMonitorBaronDefeated()
 
 func void MIS_Final_OutroStartBaronFightAlone()
 {
-	Baron.flags = 0;
 	Npc_SetPermAttitude(Baron, ATT_HOSTILE);
 	Npc_SetTarget(Baron, hero);
 	AI_StartState(Baron, ZS_Attack, 0, "");
@@ -155,6 +154,8 @@ instance DIA_Baron_OutroChainLoweredIntro (C_INFO)
 
 func int DIA_Baron_OutroChainLoweredIntro_Condition()
 {
+	if Npc_GetDistToNpc(self, hero) > 300 { return false; };
+
 	return !Final_BaronKilledBeforeOutro
 		&& (Final_EggDecision == EGG_LOWERED);
 };
@@ -217,6 +218,8 @@ instance DIA_Baron_OutroRiggerDeadFear (C_INFO)
 
 func int DIA_Baron_OutroRiggerDeadFear_Condition()
 {
+	if Npc_GetDistToNpc(self, hero) > PERC_DIST_DIALOG { return false; };
+
 	return (Final_EggDecision == EGG_LOWERED)
 		&& Npc_IsDead(Rigger)
 		&& RiggerMoral_IsScared();
@@ -242,6 +245,8 @@ instance DIA_Baron_OutroRiggerDeadGreed (C_INFO)
 
 func int DIA_Baron_OutroRiggerDeadGreed_Condition()
 {
+	if Npc_GetDistToNpc(self, hero) > PERC_DIST_DIALOG { return false; };
+
 	return (Final_EggDecision == EGG_LOWERED)
 		&& Npc_IsDead(Rigger)
 		&& RiggerMoral_IsGreedy();
@@ -420,6 +425,8 @@ instance DIA_Baron_OutroChainDroppedRiggerAlive (C_INFO)
 
 func int DIA_Baron_OutroChainDroppedRiggerAlive_Condition()
 {
+	if Npc_GetDistToNpc(self, hero) > PERC_DIST_DIALOG { return false; };
+
 	return (Final_EggDecision == EGG_DROPPED)
 		&& !Npc_IsDead(Rigger);
 };
@@ -430,6 +437,7 @@ func void DIA_Baron_OutroChainDroppedRiggerAlive_Info()
 	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_DROPPED_RIGGER_ALIVE_01_10"); //Артефакт теперь на дне!
 	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_DROPPED_RIGGER_ALIVE_02_10"); //Ты уже покойник.
 	AI_StopProcessInfos(self);
+	AI_WaitTillEnd(hero, self);
 	AI_Function(hero, MIS_Final_OutroStartBaronFightWithRigger);
 };
 
@@ -445,6 +453,8 @@ instance DIA_Baron_OutroChainDroppedRiggerDead (C_INFO)
 
 func int DIA_Baron_OutroChainDroppedRiggerDead_Condition()
 {
+	if Npc_GetDistToNpc(self, hero) > PERC_DIST_DIALOG { return false; };
+
 	return (Final_EggDecision == EGG_DROPPED)
 		&& Npc_IsDead(Rigger);
 };
@@ -456,6 +466,7 @@ func void DIA_Baron_OutroChainDroppedRiggerDead_Info()
 	AI_Output(hero, self, "DIA_BARON_OUTRO_CHAIN_DROPPED_RIGGER_DEAD_02_15"); //Где Канат?
 	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_DROPPED_RIGGER_DEAD_03_10"); //Кормит рыб! И ты сейчас отправишься за ним!
 	AI_StopProcessInfos(self);
+	AI_WaitTillEnd(hero, self);
 	AI_Function(hero, MIS_Final_OutroStartBaronFightAlone);
 };
 
@@ -487,6 +498,7 @@ func void DIA_Baron_OutroHeroDecisionRevenge_Info()
 	AI_WaitTillEnd(self, hero);
 	AI_Output(self, other, "DIA_BARON_OUTRO_HERO_DECISION_REVENGE_01_10"); //Идиот! Как ты посмел поднять оружие против меня?
 	AI_StopProcessInfos(self);
+	AI_WaitTillEnd(hero, self);
 	AI_Function(hero, MIS_Final_OutroStartBaronFightAlone);
 };
 
