@@ -54,6 +54,9 @@ func void StoryDebug_PrepareHeroForChapter(var int chapter)
     }
     else if (chapter == 3)
     {
+        // Force debug invulnerability without toggling an already active god mode.
+        hero.flags = hero.flags | NPC_FLAG_IMMORTAL;
+
         // Median at the chapter 3 entry (foliant stage exit) in the Balancer progression report.
         hero.attribute[ATR_STRENGTH] = 32;
         hero.attribute[ATR_DEXTERITY] = 27;
@@ -68,7 +71,9 @@ func void StoryDebug_PrepareHeroForChapter(var int chapter)
         StoryDebug_EnsureHasItem(hero, RF_ARMOR_GROTTO);
         StoryDebug_EnsureHasItem(hero, ITMWRF_1H_MACE_01);
         StoryDebug_EnsureHasItem(hero, ITMWRF_2H_STAFF_03);
+        StoryDebug_EnsureHasItem(hero, ITMWRF_2H_SWORD_LIGHT_02);
         StoryDebug_EnsureHasItem(hero, ITRWRF_BOW_SMALL_05);
+        StoryDebug_EnsureHasItem(hero, ITRWRF_BOW_LONG_03);
         StoryDebug_EnsureHasItems(hero, ItAmArrow, 20);
         StoryDebug_EnsureHasItems(hero, ItFo_Plants_mushroom_02, 5);
     };

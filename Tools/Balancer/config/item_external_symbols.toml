@@ -9,6 +9,10 @@ type = "string"
 name = "MAX_SPELL"
 type = "int"
 
+[[data]]
+name = "LogOnscreenEnabled"
+type = "int"
+
 [[functions]]
 name = "MEM_SetModOptTransient"
 returns = "void"
