@@ -1,3 +1,9 @@
+func void MIS_Final_EndGameCutscene()
+{
+    PlayVideo("Credits.bik");
+    ExitGame();
+};
+
 func void MIS_Final_TransitionToOutro()
 {
 	Final_BaronKilledBeforeOutro = Npc_IsDead(Baron);
@@ -119,9 +125,13 @@ func void MIS_Final_OutroMonitorBaronDefeated()
 {
 	if !Npc_IsDead(Baron) { return; };
 
+    LogOnscreen("Outro: Baron is dead");
 	FF_Remove(MIS_Final_OutroMonitorBaronDefeated);
+    AI_Wait(hero, 1);
 	AI_Output(hero, null, "DIA_HERO_OUTRO_BARON_DEFEATED_00_15"); //Вот и все.
-	// TODO: Select and start the matching outro cinematic after 5 seconds.
+    AI_Wait(hero, 1);
+    AI_Function(hero, MIS_Final_EndGameCutscene);
+    
 };
 
 func void MIS_Final_OutroBaronAttacksHero()
