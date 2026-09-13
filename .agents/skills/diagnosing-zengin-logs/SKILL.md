@@ -9,13 +9,15 @@ Start from the reported symptom and a frozen copy of the runtime evidence. Apply
 
 ## Isolate the log first
 
-1. Before reading, searching, tailing, or parsing the installed log, run `.agents/skills/diagnosing-zengin-logs/scripts/snapshot-zspy-log.ps1` from the repository root.
-2. By default the source is `C:\Program Files (x86)\Steam\steamapps\common\Gothic\system\zSPYdefault.log` and snapshots go to the ignored `tmp\zspy-crashes\` directory.
-3. Analyze only the returned snapshot path. The installed `zSPYdefault.log` is a cumulative live file and may continue changing while Gothic or zSpy runs.
+1. Before reading, searching, tailing, or parsing the installed log, create a frozen snapshot from the repository root:
+   - when PowerShell is available, run `.agents/skills/diagnosing-zengin-logs/scripts/snapshot-zspy-log.ps1`;
+   - otherwise, including on macOS without PowerShell, run `python3 .agents/skills/diagnosing-zengin-logs/scripts/snapshot-zspy-log.py`.
+2. Both scripts copy only the bytes present when the source is opened and place snapshots in the ignored `tmp/zspy-crashes/` directory. Their platform defaults are `C:\Program Files (x86)\Steam\steamapps\common\Gothic\system\zSPYdefault.log` on Windows and `/Volumes/Gothic/system/zspy.log` on macOS.
+3. Analyze only the returned snapshot path. The installed source log is a cumulative live file and may continue changing while Gothic or zSpy runs.
 4. Never clear, truncate, move, rename, or delete the installed log as part of diagnosis. Copying it is authorized by the diagnostic request; destructive rotation or cleanup requires a separate explicit request.
 5. Report the source modification time, captured byte count, snapshot path, and hash so the evidence can be identified later.
 
-If the default installation does not exist, resolve the active Gothic installation from repository launch configuration before asking the user. Pass the discovered path through `-SourcePath` rather than changing the script default.
+If the default installation does not exist, resolve the active Gothic installation from repository launch configuration before asking the user. Pass the discovered path through `-SourcePath` for PowerShell or `--source-path` for Python rather than changing the script default. Do not install PowerShell merely to take a snapshot.
 
 ## Locate the reported reproduction
 
