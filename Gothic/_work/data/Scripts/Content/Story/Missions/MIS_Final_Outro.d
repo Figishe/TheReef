@@ -1,7 +1,7 @@
 func void MIS_Final_EndGameCutscene()
 {
     PlayVideo("Credits.bik");
-    ExitGame();
+    //ExitGame();
 };
 
 func void MIS_Final_TransitionToOutro()
