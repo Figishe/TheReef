@@ -16,6 +16,7 @@ func void INIT_GLOBAL()
     );
 
     InitUndying();
+    InitDialogueSubtitles();
     InitInstantDeath();
     InitRiggerUndying();
 	CC_Register(CC_GotoStory, "goto story", "Apply TheReef story checkpoint");
