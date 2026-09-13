@@ -8,7 +8,6 @@ var int Final_EggDecision;
 const int EGG_STILL_HANGING = 0;
 const int EGG_LOWERED		= 1;
 const int EGG_DROPPED 		= 2;
-const int EGG_ABANDONED 	= 3;
 
 // ------------------ First view of the Sea Egg -------------------
 
@@ -992,89 +991,4 @@ func void MIS_Final_SetChainWinchRepaired()
 {
 	PrintScreen(WINCH_REPAIRED_TEXT, -1, _YPOS_MESSAGE_GIVEN, "FONT_OLD_20_WHITE.TGA", _TIME_MESSAGE_GIVEN);
 	Final_ShipChainWinch_Repaired = true;
-};
-
-// ------------------ Debug -------------------
-
-func void MIS_Debug_Clear_Final()
-{
-	MIS_Final_status = MIS_INACTIVE;
-	Final_EggDecision = EGG_STILL_HANGING;
-	Final_GrottoTrialogueStarted = false;
-	Final_GrottoTrialogueFinished = false;
-	Final_BaronKilledBeforeOutro = false;
-	MIS_Debug_SetKnowsInfo(DIA_Rigger_Egg, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionNature, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionShape, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionBreak, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionPower, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggCallbackSecrecy, false);
-	MIS_Debug_SetKnowsInfo(DIA_Rigger_EggCallbackSailorLetter, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionTransport, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionStormKnown, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionStormUnknown, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggLetsUseWinch, false);
-};
-
-func void MIS_Debug_Enter_Final_Grotto(var int greedScore, var int fearScore)
-{
-	MIS_Debug_PrepareActors();
-	MIS_Debug_Clear_Final();
-	Kapitel = 3;
-	MIS_Cargo_status = MIS_COMPLETED;
-	MIS_Final_status = MIS_ACTIVE;
-	Final_EggDecision = EGG_STILL_HANGING;
-	RiggerMoral_GreedScore = greedScore;
-	RiggerMoral_FearScore = fearScore;
-	DisplayRiggerMoral(RiggerMoral_GetPercent());
-	Npc_ExchangeRoutine(Baron, "ship_grotto");
-	Npc_ExchangeRoutine(Rigger, "ship_grotto");
-	SetWorldTimeFrozen(19, 00);
-	CreateInvItems(hero, ItMi_Alchemy_Moleratlubric_01, 1);
-	AI_Teleport(hero, "SHIP_GROTTO_HERO");
-	AI_Teleport(Baron, "SHIP_GROTTO_BARON");
-	AI_Teleport(Rigger, "SHIP_GROTTO_RIGGER");
-	Final_GrottoTrialogueStarted = false;
-	Final_GrottoTrialogueFinished = false;
-	MIS_Debug_SetKnowsInfo(DIA_Rigger_FoliantQuoteHermit, true);
-	MIS_Debug_SetKnowsInfo(DIA_Rigger_GreedNecklaceFound, true);
-	MIS_Debug_SetKnowsInfo(DIA_Rigger_GreedRingFound, true);
-};
-
-func void MIS_Debug_Enter_Final_Winch()
-{
-	MIS_Debug_PrepareActors();
-	MIS_Debug_Clear_Final();
-	Kapitel = 3;
-	MIS_Cargo_status = MIS_COMPLETED;
-	MIS_Final_status = MIS_ACTIVE;
-	Final_EggDecision = EGG_STILL_HANGING;
-	DisplayRiggerMoral(RiggerMoral_GetPercent());
-	Npc_ExchangeRoutine(Baron, "ship_grotto");
-	Npc_ExchangeRoutine(Rigger, "ship_grotto");
-	Final_GrottoTrialogueStarted = true;
-	Final_GrottoTrialogueFinished = true;
-	SetWorldTimeFrozen(19, 00);
-	CreateInvItems(hero, ItMi_Alchemy_Moleratlubric_01, 1);
-	AI_Teleport(hero, "SHIP_WINCH_HERO");
-	AI_Teleport(Baron, "SHIP_GROTTO_BARON");
-	AI_Teleport(Rigger, "SHIP_GROTTO_RIGGER");
-	MIS_Debug_SetKnowsInfo(DIA_Rigger_Egg, true);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionNature, true);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionShape, true);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionBreak, true);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionPower, true);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggCallbackSecrecy, true);
-	MIS_Debug_SetKnowsInfo(DIA_Rigger_EggCallbackSailorLetter, true);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionTransport, true);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionStormKnown, true);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionStormUnknown, true);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggLetsUseWinch, true);
-};
-
-func void MIS_Debug_Finish_Final()
-{
-	MIS_Final_status = MIS_COMPLETED;
-	Final_GrottoTrialogueStarted = true;
-	Final_GrottoTrialogueFinished = true;
 };

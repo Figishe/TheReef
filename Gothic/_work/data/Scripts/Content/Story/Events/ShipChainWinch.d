@@ -89,6 +89,7 @@ func int DIA_CHAIN_Choice_Condition()
 func void DIA_CHAIN_Lower_Info()
 {
     ShipChainWinch_ChoiceActive = false;
+    LogOnscreen("Decision: EGG_LOWERED");
     Final_EggDecision = EGG_LOWERED;
     AI_StopProcessInfos(self);
     Wld_SendTrigger ("CAM_CHAIN");
@@ -101,6 +102,7 @@ func void DIA_CHAIN_Lower_Info()
 func void DIA_CHAIN_Drop_Info()
 {
     ShipChainWinch_ChoiceActive = false;
+    LogOnscreen("Decision: EGG_DROPPED");
     Final_EggDecision = EGG_DROPPED;
     AI_StopProcessInfos(self);
     Wld_SendTrigger ("CAM_CHAIN");
