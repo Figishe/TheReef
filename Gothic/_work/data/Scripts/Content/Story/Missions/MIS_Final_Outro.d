@@ -460,6 +460,7 @@ func void DIA_Baron_OutroChainDroppedRiggerAlive_Info()
 	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_DROPPED_RIGGER_ALIVE_02_10"); //Ты уже покойник.
 	AI_StopProcessInfos(self);
 	AI_WaitTillEnd(hero, self);
+    AI_DrawWeapon(hero);
 	AI_Function(hero, MIS_Final_OutroStartBaronFightWithRigger);
 };
 
@@ -489,6 +490,7 @@ func void DIA_Baron_OutroChainDroppedRiggerDead_Info()
 	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_DROPPED_RIGGER_DEAD_03_10"); //Кормит рыб! И ты сейчас отправишься за ним!
 	AI_StopProcessInfos(self);
 	AI_WaitTillEnd(hero, self);
+    AI_DrawWeapon(hero);
 	AI_Function(hero, MIS_Final_OutroStartBaronFightAlone);
 };
 
@@ -515,8 +517,8 @@ func int DIA_Baron_OutroHeroDecisionRevenge_Condition()
 
 func void DIA_Baron_OutroHeroDecisionRevenge_Info()
 {
+    AI_DrawWeapon(hero);
 	AI_Output(hero, self, "DIA_BARON_OUTRO_HERO_DECISION_REVENGE_00_15"); //Ты ответишь за смерть Каната!
-	AI_DrawWeapon(hero);
 	AI_WaitTillEnd(self, hero);
 	AI_Output(self, other, "DIA_BARON_OUTRO_HERO_DECISION_REVENGE_01_10"); //Идиот! Как ты посмел поднять оружие против меня?
 	AI_StopProcessInfos(self);
