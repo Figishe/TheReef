@@ -176,10 +176,10 @@ instance DIA_Baron_OutroChainLoweredIntro (C_INFO)
 
 func int DIA_Baron_OutroChainLoweredIntro_Condition()
 {
-	if Npc_GetDistToNpc(self, hero) > 300 { return false; };
-
-	return !Final_BaronKilledBeforeOutro
-		&& (Final_EggDecision == EGG_LOWERED);
+	if Npc_GetDistToNpc(self, hero) > PERC_DIST_DIALOG { return false; };
+    if Npc_IsDead(Rigger) && !MIS_Final_OutroRiggerDeathExplained() { return false; };
+    if MIS_Final_OutroRiggerDeathExplained() { return false; }; // DIA_Baron_OutroChainLoweredIntro_Info starts seamlessly in this case 
+	return (Final_EggDecision == EGG_LOWERED);
 };
 
 func void DIA_Rigger_OutroChainLoweredRiggerAlive_Info()
@@ -549,7 +549,8 @@ func void DIA_Baron_OutroHeroDecisionObey_Info()
 	AI_Output(hero, self, "DIA_BARON_OUTRO_HERO_DECISION_OBEY_00_15"); //Я за лодкой.
 	AI_Output(hero, self, "DIA_BARON_OUTRO_HERO_DECISION_OBEY_01_15"); //По спокойной воде привести ее сюда - не проблема.
 	AI_StopProcessInfos(self);
-	// TODO: Select and start the matching outro cinematic.
+	AI_WaitTillEnd(hero, self);
+	AI_Function(hero, MIS_Final_EndGameCutscene);
 };
 
 // ------------------ Debug -------------------
