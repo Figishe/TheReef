@@ -29,6 +29,7 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
     fight_tactic	=	FAI_HUMAN_RANGED;
 	
 	self.aivar[AIV_IMPORTANT] = TRUE;
+	self.aivar[AIV_INSTANT_DEATH] = true;
 
 	//-------- talente --------
 		

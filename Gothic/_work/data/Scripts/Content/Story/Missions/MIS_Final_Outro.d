@@ -62,6 +62,7 @@ func void MIS_Final_StartupOutro()
 	{
 		Wld_InsertNpc(NPC_Baron, "SHIP_GROTTO_BARON");
 		Baron = Hlp_GetNpc(NPC_Baron);
+        Baron.flags = Baron.flags - (Baron.flags & NPC_FLAG_IMMORTAL);
 
 		if RiggerMoral_IsGreedy() || RiggerMoral_IsScared()
 		{
