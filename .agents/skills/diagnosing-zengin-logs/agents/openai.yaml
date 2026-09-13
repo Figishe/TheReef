@@ -1,0 +1,4 @@
+interface:
+  display_name: "ZenGin Log Diagnosis"
+  short_description: "Diagnose Gothic ZenGin problems from runtime logs"
+  default_prompt: "Use $diagnosing-zengin-logs to isolate the relevant runtime log and diagnose the reported Gothic problem or reproduction."

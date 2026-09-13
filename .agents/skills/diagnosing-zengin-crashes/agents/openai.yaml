@@ -1,4 +1,0 @@
-interface:
-  display_name: "ZenGin Crash Diagnosis"
-  short_description: "Isolate and diagnose Gothic ZenGin crashes"
-  default_prompt: "Use $diagnosing-zengin-crashes to isolate the current zSpy log and diagnose the latest Gothic crash."
