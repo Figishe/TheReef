@@ -3,7 +3,7 @@ INSTANCE NPC_Rigger(NPC_DEFAULT)
 	//-------- primary data --------
 	name			= NPC_Rigger_NAME;
 	Npctype			= NPCTYPE_FRIEND;
-	guild			= GIL_VLK;
+	guild			= GIL_SLD;
 	level			= 999;
 	voice			= 5;
 	id			    = 102;

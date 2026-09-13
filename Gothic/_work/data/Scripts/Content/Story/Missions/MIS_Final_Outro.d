@@ -123,8 +123,9 @@ func void MIS_Final_OutroMonitorBaronDefeated()
 	// TODO: Select and start the matching outro cinematic after 5 seconds.
 };
 
-func void MIS_Final_OutroStartBaronFightAlone()
+func void MIS_Final_OutroBaronAttacksHero()
 {
+    hero.guild = GIL_ORG;
 	Npc_SetPermAttitude(Baron, ATT_HOSTILE);
 	Npc_SetTarget(Baron, hero);
 	AI_StartState(Baron, ZS_Attack, 0, "");
@@ -133,9 +134,19 @@ func void MIS_Final_OutroStartBaronFightAlone()
 
 func void MIS_Final_OutroStartBaronFightWithRigger()
 {
+    LogOnscreen("Outro: fight 2 vs 1");
+    Rigger.guild = GIL_ORG;
+    Npc_PercDisable(Rigger, PERC_ASSESSPLAYER);
+    Npc_ClearAIQueue(Rigger);
 	Npc_SetTarget(Rigger, Baron);
     AI_StartState(Rigger, ZS_Attack, 0, "");
-    MIS_Final_OutroStartBaronFightAlone();
+    MIS_Final_OutroBaronAttacksHero();
+};
+
+func void MIS_Final_OutroStartBaronFightAlone()
+{
+    LogOnscreen("Outro: fight 1 vs 1");
+    MIS_Final_OutroBaronAttacksHero();
 };
 
 // -----------------------------------------------------------------------------
