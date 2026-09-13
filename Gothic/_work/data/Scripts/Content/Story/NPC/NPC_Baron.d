@@ -14,8 +14,8 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	attribute[ATR_DEXTERITY] 	=	100;
 	attribute[ATR_MANA_MAX] 	=	50;
 	attribute[ATR_MANA] 		=	50;
-	attribute[ATR_HITPOINTS_MAX]=	220;
-	attribute[ATR_HITPOINTS] 	=	220;
+	attribute[ATR_HITPOINTS_MAX]=	180;
+	attribute[ATR_HITPOINTS] 	=	180;
 	
 	protection[PROT_FIRE]		=	1000;
 	
@@ -24,7 +24,7 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	Mdl_SetVisual		(self,"HUMANS.MDS");
 	Mdl_ApplyOverlayMds	(self,"Humans_Militia.mds");
 	//			body mesh     ,bdytex,skin,head mesh     ,headtex,teethtex,ruestung	
-	Mdl_SetVisualBody (self,"hum_body_Naked0", 0, 1,"Hum_Head_FatBald", 79,  1, EBR_ARMOR_H2);
+	Mdl_SetVisualBody (self,"hum_body_Naked0", 0, 1,"Hum_Head_FatBald", 79,  1, REEF_ARMOR_BARON);
 
     fight_tactic	=	FAI_HUMAN_RANGED;
 	

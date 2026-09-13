@@ -94,6 +94,38 @@ instance RF_ARMOR_GROTTO(C_Item)
 };
 
 
+instance REEF_ARMOR_BARON(C_Item)
+{
+	name 					=	REEF_ARMOR_BARON_NAME;
+
+	mainflag 				=	ITEM_KAT_ARMOR;
+	flags 					=	0;
+
+	protection [PROT_EDGE]	=	65;
+	protection [PROT_BLUNT] = 	65;
+	protection [PROT_POINT] = 	8;
+	protection [PROT_FIRE] 	= 	40;
+	protection [PROT_MAGIC] = 	3;
+
+	value 					=	1950;
+
+	wear 					=	WEAR_TORSO;
+    ownerGuild 				= 	GIL_EBR;
+
+	visual 					=	"ebrh2.3ds";
+	visual_change 			=	"Hum_EBRS_ARMOR2.asc";
+	visual_skin 			=	0;
+	material 				=	MAT_METAL;
+
+	description				=	name;
+	//TEXT[0]				=	"";
+	TEXT[1]					=	NAME_Prot_Edge;			COUNT[1]	= protection	[PROT_EDGE];
+	TEXT[2]					=	NAME_Prot_Point;		COUNT[2]	= protection	[PROT_POINT];
+	TEXT[3] 				=	NAME_Prot_Fire;			COUNT[3]	= protection	[PROT_FIRE];
+	TEXT[4]					=	NAME_Prot_Magic;		COUNT[4]	= protection	[PROT_MAGIC];
+	TEXT[5]					=	NAME_Value;				COUNT[5]	= value;
+};
+
 instance RF_ARMOR_RIGGER(C_Item)
 {
 	name 					= RF_ARMOR_RIGGER_NAME;
