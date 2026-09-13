@@ -7,7 +7,7 @@ func void TRIGGER_OUT_OF_BOUNDS()
         LogOnscreen("Antistuck: PC");
 		AI_Teleport(self, Baron.wp);
 	} else if self.Npctype == NPCTYPE_FRIEND {
-        LogOnscreen("Antistuck: NPC");
+        LogToFile(ConcatStrings("Antistuck: NPC ", self.name));
         Npc_ClearAIQueue(self);
         AI_Teleport(self, self.wp);
     };
