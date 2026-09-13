@@ -501,7 +501,7 @@ func void DIA_Baron_OutroChainDroppedRiggerDead_Info()
 instance DIA_Baron_OutroHeroDecisionRevenge (C_INFO)
 {
 	npc = NPC_Baron;
-	nr = 1;
+	nr = 2;
 	condition = DIA_Baron_OutroHeroDecisionRevenge_Condition;
 	information = DIA_Baron_OutroHeroDecisionRevenge_Info;
 	permanent = false;
@@ -536,7 +536,7 @@ instance DIA_Baron_OutroHeroDecisionObey (C_INFO)
 	information = DIA_Baron_OutroHeroDecisionObey_Info;
 	permanent = false;
 	important = false;
-	description = "Я за лодкой.";
+	description = "(ФИНАЛ) Я за лодкой.";
 };
 
 func int DIA_Baron_OutroHeroDecisionObey_Condition()
