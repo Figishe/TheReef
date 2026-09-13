@@ -117,7 +117,7 @@ func string CC_RiggerMoral(var string param)
         RiggerMoral_GreedScore = score; 
     }
     else {
-        RiggerMoral_FearScore = score;
+        RiggerMoral_FearScore = -score;
     };
 
     DisplayRiggerMoral(RiggerMoral_GetPercent());
