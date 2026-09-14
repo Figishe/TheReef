@@ -555,9 +555,18 @@ var int Final_CutsceneStarted;
 
 func void MIS_Final_ProcessCutsceneInfos()
 {
-	Wld_InsertNpc(Final_StorytellerProxy, "FINAL_OUTRO_01");
+	var C_NPC proxy; proxy = Hlp_GetNpc(Final_StorytellerProxy);
+	if !Hlp_IsValidNpc(proxy) { return; };
+
+	FF_Remove(MIS_Final_ProcessCutsceneInfos);
 	Wld_SendTrigger("CAM_FINAL_OUTRO");
-	Ai_ProcessInfos(hero);
+	Ai_ProcessInfos(proxy);
+};
+
+func void MIS_Final_InsertCutsceneProxy()
+{
+	Wld_InsertNpc(Final_StorytellerProxy, "FINAL_OUTRO_01");
+	FF_ApplyExtGT(MIS_Final_ProcessCutsceneInfos, 100, -1);
 };
 
 func void MIS_Final_EndGameCutscene()
@@ -565,15 +574,15 @@ func void MIS_Final_EndGameCutscene()
 	DiaCAM_Disable();
 	Final_CutsceneStarted = true;
 	AI_Teleport(hero, "FINAL_OUTRO_01");
-	FF_ApplyOnceExtGT(MIS_Final_ProcessCutsceneInfos, 100, 1);
+	FF_ApplyOnceExtGT(MIS_Final_InsertCutsceneProxy, 100, 1);
     //PlayVideo("Credits.bik");
     //ExitGame();
 };
 
 func void MIS_Final_FinishCutscene()
 {
-	AI_StopProcessInfos(hero);
-	Wld_SendUntrigger("CAM_FINAL_OUTRO");
+	var C_NPC proxy; proxy = Hlp_GetNpc(Final_StorytellerProxy);
+	AI_StopProcessInfos(proxy);
 	DiaCAM_Enable();
 };
 
@@ -607,7 +616,7 @@ func void Rtn_start_107 ()
 
 instance DIA_FinalCutscene (C_INFO)
 {
-    npc         = PC_Hero;
+    npc         = Final_StorytellerProxy;
     nr          = 1;
     condition   = DIA_FinalCutscene_Condition;
     information = DIA_FinalCutscene_Info;
@@ -623,17 +632,21 @@ func int DIA_FinalCutscene_Condition()
 
 func void DIA_FinalCutscene_Info()
 {
-	var C_NPC proxy; 	proxy = Hlp_GetNpc(Final_StorytellerProxy); 
-	AI_Output(proxy, hero, "DIA_BARON_CRIMINAL_08_15"); //Дайте мне все объяснить! Я не преступник!
-	AI_Output(hero, hero, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
-	AI_Output(proxy, hero, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
-	AI_Output(proxy, hero, "DIA_BARON_CRIMINAL_08_15"); //Дайте мне все объяснить! Я не преступник!
-	AI_Output(hero, hero, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
-	AI_Output(proxy, hero, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
-	AI_Output(proxy, hero, "DIA_BARON_CRIMINAL_08_15"); //Дайте мне все объяснить! Я не преступник!
-	AI_Output(hero, hero, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
-	AI_Output(proxy, hero, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
-	AI_WaitTillEnd(hero, proxy);
+	TRIA_Start();
+
+	AI_Output(other, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+
+	AI_Output(self, other, "DIA_BARON_CRIMINAL_08_15"); //Дайте мне все объяснить! Я не преступник!
+	AI_Output(self, other, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
+	AI_Output(self, other, "DIA_BARON_CRIMINAL_08_15"); //Дайте мне все объяснить! Я не преступник!
+	AI_Output(self, other, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
+	AI_Output(self, other, "DIA_BARON_CRIMINAL_08_15"); //Дайте мне все объяснить! Я не преступник!
+	AI_Output(self, other, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
+
+	AI_Output(other, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	AI_Output(other, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	
+	TRIA_Finish();
 	AI_Function(hero, MIS_Final_FinishCutscene);
 };
 
