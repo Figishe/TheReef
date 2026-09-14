@@ -178,21 +178,17 @@ func int DIA_Baron_OutroChainLoweredIntro_Condition()
 
 func void DIA_Rigger_OutroChainLoweredRiggerAlive_Info()
 {
-	AI_TurnToNpc(Rigger, self);
 	TRIA_Next(Rigger);
-	TRIA_Wait();
-	AI_LookAtNpc(self, Rigger);
 	AI_Output(self, other, "DIA_RIGGER_OUTRO_CHAIN_LOWERED_RIGGER_ALIVE_00_05"); //И что теперь? Просто доставляем его назад?
 
 	TRIA_Next(Baron);
-	TRIA_Wait();
-	AI_LookAtNpc(self, Rigger);
+	TRIA_Barrier();
+	AI_TurnToNpc(self, Rigger);
 	AI_Output(self, other, "DIA_RIGGER_OUTRO_CHAIN_LOWERED_RIGGER_ALIVE_01_10"); //Да. И там мы расходимся.
-    AI_StopLookAt(self);
-
+	AI_TurnToNpc(self, hero);
+	
 	TRIA_Next(Rigger);
-	TRIA_Wait();
-	AI_LookAtNpc(self, hero);
+	AI_TurnToNpc(self, hero);
 	AI_Output(self, other, "DIA_RIGGER_OUTRO_CHAIN_LOWERED_RIGGER_ALIVE_02_05"); //Отлично. Боцман, давай, теперь нам нужна лодка!
 	AI_StopLookAt(self);
 };
@@ -212,8 +208,6 @@ func void DIA_Baron_OutroChainLoweredIntro_Info()
 	if !Npc_IsDead(Rigger)
 	{
 		DIA_Rigger_OutroChainLoweredRiggerAlive_Info();
-		TRIA_Next(Baron);
-		TRIA_Wait();
 		TRIA_Finish();
 	};
 };
