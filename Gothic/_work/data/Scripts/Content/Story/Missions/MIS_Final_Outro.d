@@ -124,7 +124,7 @@ func void MIS_Final_OutroMonitorBaronDefeated()
     AI_Wait(hero, 1);
 	AI_Output(hero, null, "DIA_HERO_OUTRO_BARON_DEFEATED_00_15"); //Вот и все.
     AI_Wait(hero, 1);
-    AI_Function(hero, MIS_Final_EndGameCutscene);
+    AI_Function(hero, MIS_Final_StartCutscene);
     
 };
 
@@ -186,7 +186,7 @@ func void DIA_Rigger_OutroChainLoweredRiggerAlive_Info()
 	AI_TurnToNpc(self, Rigger);
 	AI_Output(self, other, "DIA_RIGGER_OUTRO_CHAIN_LOWERED_RIGGER_ALIVE_01_10"); //Да. И там мы расходимся.
 	AI_TurnToNpc(self, hero);
-	
+
 	TRIA_Next(Rigger);
 	AI_TurnToNpc(self, hero);
 	AI_Output(self, other, "DIA_RIGGER_OUTRO_CHAIN_LOWERED_RIGGER_ALIVE_02_05"); //Отлично. Боцман, давай, теперь нам нужна лодка!
@@ -538,7 +538,7 @@ func void DIA_Baron_OutroHeroDecisionObey_Info()
 	AI_Output(hero, self, "DIA_BARON_OUTRO_HERO_DECISION_OBEY_01_15"); //По спокойной воде привести ее сюда - не проблема.
 	AI_StopProcessInfos(self);
 	AI_WaitTillEnd(hero, self);
-	AI_Function(hero, MIS_Final_EndGameCutscene);
+	AI_Function(hero, MIS_Final_StartCutscene);
 };
 
 // -----------------------------------------------------------------------------
@@ -547,81 +547,46 @@ func void DIA_Baron_OutroHeroDecisionObey_Info()
 
 var int Final_CutsceneStarted;
 
-func void MIS_Final_ProcessCutsceneInfos()
+func void MIS_Final_StartCutsceneInfos()
 {
-	var C_NPC proxy; proxy = Hlp_GetNpc(Final_StorytellerProxy);
-	if !Hlp_IsValidNpc(proxy) { return; };
-	if Npc_GetDistToNpc(proxy, hero) > PERC_DIST_DIALOG { return; };
-
-	FF_Remove(MIS_Final_ProcessCutsceneInfos);
-	Ai_ProcessInfos(proxy);
-};
-
-func void MIS_Final_InsertCutsceneProxy()
-{
-	Wld_InsertNpc(Final_StorytellerProxy, "FINAL_OUTRO_01");
-	FF_ApplyExtGT(MIS_Final_ProcessCutsceneInfos, 100, -1);
+	LogMessage("MIS_Final_StartCutsceneInfos");
+	Ai_ProcessInfos(hero);
 };
 
 func void MIS_Final_TeleportToCutscene()
 {
+	LogMessage("MIS_Final_TeleportToCutscene");
 	AI_Teleport(hero, "FINAL_OUTRO_01");
-	FF_ApplyOnceExtGT(MIS_Final_InsertCutsceneProxy, 100, 1);
+	// Hero AI queue cleared after teleporting so add ai task delayed
+	FF_ApplyOnceExtGT(MIS_Final_StartCutsceneInfos, 100, 1);
 };
 
 func void MIS_Final_StartCutsceneCamera()
 {
+	LogMessage("MIS_Final_StartCutsceneCamera");
 	Wld_SendTrigger("CAM_FINAL_OUTRO");
 	FF_ApplyOnceExtGT(MIS_Final_TeleportToCutscene, 100, 1);
 };
 
-func void MIS_Final_EndGameCutscene()
+func void MIS_Final_StartCutscene()
 {
+	LogMessage("MIS_Final_StartCutscene");
 	DiaCAM_Disable();
 	Final_CutsceneStarted = true;
 	FF_ApplyOnceExtGT(MIS_Final_StartCutsceneCamera, 100, 1);
-    //PlayVideo("Credits.bik");
-    //ExitGame();
 };
 
 func void MIS_Final_FinishCutscene()
 {
-	var C_NPC proxy; proxy = Hlp_GetNpc(Final_StorytellerProxy);
-	AI_StopProcessInfos(proxy);
+	AI_StopProcessInfos(hero);
 	DiaCAM_Enable();
-};
-
-instance Final_StorytellerProxy (Npc_Default)
-{	
-	name =							"Рассказчик";
-	npctype =						npctype_Main;
-	guild =							GIL_NONE;      
-	level =							1000;
-	voice =							7;
-	id =							107;
-	
-	Mdl_SetVisual		(self,"HUMANS.MDS");
-	Mdl_ApplyOverlayMds	(self,"Humans_Tired.mds");
-
-	Mdl_SetModelScale		(self, 0.01, 0.6, 0.01);
-	
-	self.aivar[AIV_IMPORTANT] = TRUE;
-	self.aivar[AIV_INVINCIBLE] = TRUE;
-	
-	fight_tactic	=	FAI_HUMAN_COWARD;                           
-	senses = SENSE_SEE|SENSE_HEAR|SENSE_SMELL;
-	daily_routine = Rtn_start_107;
-};
-
-func void Rtn_start_107 ()
-{
-	TA_Min	(self,23,00,06,00,ZS_DialogueProxy,"FINAL_OUTRO_01");
-	TA_Min	(self,23,00,06,00,ZS_DialogueProxy,"FINAL_OUTRO_01");
+	PlayVideo("Credits.bik");
+    //ExitGame();
 };
 
 instance DIA_FinalCutscene (C_INFO)
 {
-    npc         = Final_StorytellerProxy;
+    npc         = PC_Hero;
     nr          = 1;
     condition   = DIA_FinalCutscene_Condition;
     information = DIA_FinalCutscene_Info;
@@ -637,21 +602,16 @@ func int DIA_FinalCutscene_Condition()
 
 func void DIA_FinalCutscene_Info()
 {
-	TRIA_Start();
-
-	AI_Output(other, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
-
-	AI_Output(self, other, "DIA_BARON_CRIMINAL_08_15"); //Дайте мне все объяснить! Я не преступник!
-	AI_Output(self, other, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
-	AI_Output(self, other, "DIA_BARON_CRIMINAL_08_15"); //Дайте мне все объяснить! Я не преступник!
-	AI_Output(self, other, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
-	AI_Output(self, other, "DIA_BARON_CRIMINAL_08_15"); //Дайте мне все объяснить! Я не преступник!
-	AI_Output(self, other, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
-
-	AI_Output(other, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
-	AI_Output(other, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	AI_Output(hero, hero, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	AI_Output(hero, hero, "DIA_BARON_CRIMINAL_08_15"); //Дайте мне все объяснить! Я не преступник!
+	AI_Output(hero, hero, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
+	AI_Output(hero, hero, "DIA_BARON_CRIMINAL_08_15"); //Дайте мне все объяснить! Я не преступник!
+	AI_Output(hero, hero, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
+	AI_Output(hero, hero, "DIA_BARON_CRIMINAL_08_15"); //Дайте мне все объяснить! Я не преступник!
+	AI_Output(hero, hero, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
+	AI_Output(hero, hero, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	AI_Output(hero, hero, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
 	
-	TRIA_Finish();
 	AI_Function(hero, MIS_Final_FinishCutscene);
 };
 
