@@ -557,9 +557,9 @@ func void MIS_Final_ProcessCutsceneInfos()
 {
 	var C_NPC proxy; proxy = Hlp_GetNpc(Final_StorytellerProxy);
 	if !Hlp_IsValidNpc(proxy) { return; };
+	if Npc_GetDistToNpc(proxy, hero) > PERC_DIST_DIALOG { return; };
 
 	FF_Remove(MIS_Final_ProcessCutsceneInfos);
-	Wld_SendTrigger("CAM_FINAL_OUTRO");
 	Ai_ProcessInfos(proxy);
 };
 
@@ -569,12 +569,23 @@ func void MIS_Final_InsertCutsceneProxy()
 	FF_ApplyExtGT(MIS_Final_ProcessCutsceneInfos, 100, -1);
 };
 
+func void MIS_Final_TeleportToCutscene()
+{
+	AI_Teleport(hero, "FINAL_OUTRO_01");
+	FF_ApplyOnceExtGT(MIS_Final_InsertCutsceneProxy, 100, 1);
+};
+
+func void MIS_Final_StartCutsceneCamera()
+{
+	Wld_SendTrigger("CAM_FINAL_OUTRO");
+	FF_ApplyOnceExtGT(MIS_Final_TeleportToCutscene, 100, 1);
+};
+
 func void MIS_Final_EndGameCutscene()
 {
 	DiaCAM_Disable();
 	Final_CutsceneStarted = true;
-	AI_Teleport(hero, "FINAL_OUTRO_01");
-	FF_ApplyOnceExtGT(MIS_Final_InsertCutsceneProxy, 100, 1);
+	FF_ApplyOnceExtGT(MIS_Final_StartCutsceneCamera, 100, 1);
     //PlayVideo("Credits.bik");
     //ExitGame();
 };
