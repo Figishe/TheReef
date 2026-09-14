@@ -3,10 +3,10 @@ ver 1
 zCArchiverGeneric
 ASCII
 saveGame 0
-date 23.8.2026 15:20:9
-user efimplotnikov
+date 14.9.2026 9:37:34
+user Figishe
 END
-objects 236      
+objects 243      
 END
 
 [% oCWorld:zCWorld 64513 0]
@@ -31,8 +31,169 @@ END
 			[ai % 0 0]
 			[]
 		[]
-		childs1=int:86
-		[% zCVob 12289 3]
+		childs1=int:87
+		[% zCCSCamera:zCVob 30720 3]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:10496.8145 1336.40552 6380.68311 10496.8145 1336.40552 6380.68311 
+			trafoOSToWSRot=raw:0f9b013f000000003cc45cbf000000000000803f000000003cc45c3f000000000f9b013f
+			trafoOSToWSPos=vec3:10496.8145 1336.40552 6380.68311
+			vobName=string:CAM_FINAL_OUTRO
+			visual=string:
+			showVisual=bool:1
+			visualCamAlign=enum:0
+			cdStatic=bool:0
+			cdDyn=bool:0
+			staticVob=bool:0
+			dynShadow=enum:0
+			[visual % 0 0]
+			[]
+			[ai % 0 0]
+			[]
+			camTrjFOR=enum:0
+			targetTrjFOR=enum:0
+			loopMode=enum:0
+			splLerpMode=enum:1
+			ignoreFORVobRotCam=bool:0
+			ignoreFORVobRotTarget=bool:0
+			adaptToSurroundings=bool:0
+			easeToFirstKey=bool:0
+			easeFromLastKey=bool:0
+			totalTime=float:1000
+			autoCamFocusVobName=string:
+			autoCamPlayerMovable=bool:1
+			autoCamUntriggerOnLastKey=bool:1
+			autoCamUntriggerOnLastKeyDelay=float:0
+			numPos=int:2
+			numTargets=int:1
+			[% zCCamTrj_KeyFrame:zCVob 34560 4]
+				pack=int:0
+				presetName=string:
+				bbox3DWS=rawFloat:14020.2178 1267.29065 27230.5625 14020.2178 1267.29065 27230.5625 
+				trafoOSToWSRot=raw:81ff7f3f0000000000000000000000000000803f00000000000000000000000081ff7f3f
+				trafoOSToWSPos=vec3:11040.2119 1267.29065 7666.35107
+				vobName=string:KEY_POS_1
+				visual=string:
+				showVisual=bool:1
+				visualCamAlign=enum:0
+				cdStatic=bool:0
+				cdDyn=bool:0
+				staticVob=bool:0
+				dynShadow=enum:0
+				[visual % 0 0]
+				[]
+				[ai % 0 0]
+				[]
+				time=float:0
+				angleRollDeg=float:0
+				camFOVScale=float:1
+				motionType=enum:1
+				motionTypeFOV=enum:1
+				motionTypeRoll=enum:1
+				motionTypeTimeScale=enum:1
+				tension=float:0
+				bias=float:0
+				continuity=float:0
+				timeScale=float:1
+				timeIsFixed=bool:0
+				originalPose=raw:81ff7f3f0000000000000000d9802c46000000000000803f000000004d699e44000000000000000081ff7f3fcf92ef450000000000000000000000000000803f
+			[]
+			[% zCCamTrj_KeyFrame:zCVob 34560 5]
+				pack=int:0
+				presetName=string:
+				bbox3DWS=rawFloat:13214.6572 1605.33948 28680.4219 13214.6572 1605.33948 28680.4219 
+				trafoOSToWSRot=raw:81ff7f3f0000000000000000000000000000803f00000000000000000000000081ff7f3f
+				trafoOSToWSPos=vec3:11111.959 1605.33948 8181.6543
+				vobName=string:KEY_POS_2
+				visual=string:
+				showVisual=bool:1
+				visualCamAlign=enum:0
+				cdStatic=bool:0
+				cdDyn=bool:0
+				staticVob=bool:0
+				dynShadow=enum:0
+				[visual % 0 0]
+				[]
+				[ai % 0 0]
+				[]
+				time=float:1000
+				angleRollDeg=float:0
+				camFOVScale=float:1
+				motionType=enum:1
+				motionTypeFOV=enum:1
+				motionTypeRoll=enum:1
+				motionTypeTimeScale=enum:1
+				tension=float:0
+				bias=float:0
+				continuity=float:0
+				timeScale=float:1
+				timeIsFixed=bool:0
+				originalPose=raw:81ff7f3f0000000000000000d69f2d46000000000000803f00000000ddaac844000000000000000081ff7f3f3cadff450000000000000000000000000000803f
+			[]
+			[% zCCamTrj_KeyFrame:zCVob 34560 6]
+				pack=int:0
+				presetName=string:
+				bbox3DWS=rawFloat:9266.07813 1343.53857 3818.78491 9266.07813 1343.53857 3818.78491 
+				trafoOSToWSRot=raw:81ff7f3f0000000000000000000000000000803f00000000000000000000000081ff7f3f
+				trafoOSToWSPos=vec3:3425.83618 1343.53857 -11760.2373
+				vobName=string:KEY_TARGET_1
+				visual=string:
+				showVisual=bool:1
+				visualCamAlign=enum:0
+				cdStatic=bool:0
+				cdDyn=bool:0
+				staticVob=bool:0
+				dynShadow=enum:0
+				[visual % 0 0]
+				[]
+				[ai % 0 0]
+				[]
+				time=float:0
+				angleRollDeg=float:0
+				camFOVScale=float:1
+				motionType=enum:1
+				motionTypeFOV=enum:1
+				motionTypeRoll=enum:1
+				motionTypeTimeScale=enum:1
+				tension=float:0
+				bias=float:0
+				continuity=float:0
+				timeScale=float:1
+				timeIsFixed=bool:0
+				originalPose=raw:81ff7f3f0000000000000000611d5645000000000000803f000000003cf1a744000000000000000081ff7f3ff3c037c60000000000000000000000000000803f
+			[]
+		[]
+		childs2=int:4
+		[% § 0 6]
+		[]
+		childs3=int:0
+		[% § 0 5]
+		[]
+		childs4=int:0
+		[% § 0 4]
+		[]
+		childs5=int:0
+		[% zCVob 12289 7]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:10664.126 1031.25 7507.93115 12196.9932 1127.09595 9040.79688 
+			trafoOSToWSRot=raw:cf9a013f00000000cec35cbf000000000000803f00000000cec35c3f00000000cf9a013f
+			trafoOSToWSPos=vec3:11430.5596 1079.17297 8274.36426
+			vobName=string:
+			visual=string:NC_OREHEAP_FENCE.3DS
+			showVisual=bool:1
+			visualCamAlign=enum:0
+			cdStatic=bool:0
+			cdDyn=bool:1
+			staticVob=bool:0
+			dynShadow=enum:0
+			[visual zCProgMeshProto 0 8]
+			[]
+			[ai % 0 0]
+			[]
+		[]
+		childs6=int:0
+		[% zCVob 12289 9]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:2445.8335 -544.161865 -12434.1797 3393.92822 86.3565826 -11576.3271 
@@ -46,13 +207,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCProgMeshProto 0 4]
+			[visual zCProgMeshProto 0 10]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs2=int:0
-		[% zCCSCamera:zCVob 30720 5]
+		childs7=int:0
+		[% zCCSCamera:zCVob 30720 11]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:3009.85376 2872.53467 -12390.2666 3009.85376 2872.53467 -12390.2666 
@@ -86,7 +247,7 @@ END
 			autoCamUntriggerOnLastKeyDelay=float:0
 			numPos=int:2
 			numTargets=int:2
-			[% zCCamTrj_KeyFrame:zCVob 34560 6]
+			[% zCCamTrj_KeyFrame:zCVob 34560 12]
 				pack=int:0
 				presetName=string:
 				bbox3DWS=rawFloat:2886.95264 3011.20605 -12499.749 2886.95264 3011.20605 -12499.749 
@@ -118,7 +279,7 @@ END
 				timeIsFixed=bool:0
 				originalPose=raw:0000803f00000000000000003e6f3445000000000000803f000000004c333c4500000000000000000000803fff4e43c60000000000000000000000000000803f
 			[]
-			[% zCCamTrj_KeyFrame:zCVob 34560 7]
+			[% zCCamTrj_KeyFrame:zCVob 34560 13]
 				pack=int:0
 				presetName=string:
 				bbox3DWS=rawFloat:2259.84058 270.344971 -13396.6064 2259.84058 270.344971 -13396.6064 
@@ -150,7 +311,7 @@ END
 				timeIsFixed=bool:0
 				originalPose=raw:0000803f0000000000000000733d0d45000000000000803f00000000282c874300000000000000000000803f6d5251c60000000000000000000000000000803f
 			[]
-			[% zCCamTrj_KeyFrame:zCVob 34560 8]
+			[% zCCamTrj_KeyFrame:zCVob 34560 14]
 				pack=int:0
 				presetName=string:
 				bbox3DWS=rawFloat:3036.75708 2872.53467 -12304.1338 3036.75708 2872.53467 -12304.1338 
@@ -182,7 +343,7 @@ END
 				timeIsFixed=bool:0
 				originalPose=raw:0000803f00000000000000001dcc3d45000000000000803f000000008e88334500000000000000000000803f894040c60000000000000000000000000000803f
 			[]
-			[% zCCamTrj_KeyFrame:zCVob 34560 9]
+			[% zCCamTrj_KeyFrame:zCVob 34560 15]
 				pack=int:0
 				presetName=string:
 				bbox3DWS=rawFloat:2459.55981 273.554352 -13115.876 2459.55981 273.554352 -13115.876 
@@ -215,20 +376,20 @@ END
 				originalPose=raw:0000803f0000000000000000f5b81945000000000000803f00000000f5c6884300000000000000000000803f81ef4cc60000000000000000000000000000803f
 			[]
 		[]
-		childs3=int:4
-		[% § 0 9]
+		childs8=int:4
+		[% § 0 15]
 		[]
-		childs4=int:0
-		[% § 0 7]
+		childs9=int:0
+		[% § 0 13]
 		[]
-		childs5=int:0
-		[% § 0 8]
+		childs10=int:0
+		[% § 0 14]
 		[]
-		childs6=int:0
-		[% § 0 6]
+		childs11=int:0
+		[% § 0 12]
 		[]
-		childs7=int:0
-		[% zCMover:zCTrigger:zCVob 39936 10]
+		childs12=int:0
+		[% zCMover:zCTrigger:zCVob 39936 16]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:3000.63525 2385.32764 -12616.4443 3000.63525 2385.32764 -12616.4443 
@@ -273,8 +434,8 @@ END
 			sfxUnlock=string:
 			sfxUseLocked=string:
 		[]
-		childs8=int:1
-		[% zCMover:zCTrigger:zCVob 39936 11]
+		childs13=int:1
+		[% zCMover:zCTrigger:zCVob 39936 17]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:3000.63525 2385.32764 -12616.4443 3000.63525 2385.32764 -12616.4443 
@@ -319,8 +480,8 @@ END
 			sfxUnlock=string:
 			sfxUseLocked=string:
 		[]
-		childs9=int:1
-		[% zCVob 12289 12]
+		childs14=int:1
+		[% zCVob 12289 18]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:2909.29565 1965.16675 -12598.9199 2985.19604 2551.06006 -12560.1367 
@@ -334,13 +495,13 @@ END
 			cdDyn=bool:0
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCProgMeshProto 0 13]
+			[visual zCProgMeshProto 0 19]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs10=int:1
-		[% zCVob 12289 14]
+		childs15=int:1
+		[% zCVob 12289 20]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:2893.19214 1396.49036 -12592.9365 2950.20386 1981.32886 -12527.5732 
@@ -354,13 +515,13 @@ END
 			cdDyn=bool:0
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 13]
+			[visual § 0 19]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs11=int:1
-		[% zCVob 12289 15]
+		childs16=int:1
+		[% zCVob 12289 21]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:2870.31299 1203.45398 -12582.0508 2949.74414 1313.40356 -12502.8926 
@@ -374,17 +535,17 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCProgMeshProto 0 16]
+			[visual zCProgMeshProto 0 22]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs12=int:0
-		[% zCMover:zCTrigger:zCVob 39936 17]
+		childs17=int:0
+		[% zCMover:zCTrigger:zCVob 39936 23]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:5230.99072 -710.19458 -10345.4951 5230.99072 -710.19458 -10345.4951 
-			trafoOSToWSRot=raw:0517683f00000000e00dd83e00000080cbff7f3f00000000e00dd8be000000800517683f
+			trafoOSToWSRot=raw:0317683f00000000df0dd83e00000080c9ff7f3f00000000df0dd8be000000800317683f
 			trafoOSToWSPos=vec3:5230.99072 -710.194702 -10345.4951
 			vobName=string:MOVER_RATLINES
 			visual=string:
@@ -425,8 +586,8 @@ END
 			sfxUnlock=string:
 			sfxUseLocked=string:
 		[]
-		childs13=int:1
-		[% oCMobLadder:oCMobInter:oCMOB:zCVob 35585 18]
+		childs18=int:1
+		[% oCMobLadder:oCMobInter:oCMOB:zCVob 35585 24]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:5246.06494 -724.311584 -10288.5801 5310.95898 365.95636 -10240.1875 
@@ -440,7 +601,7 @@ END
 			cdDyn=bool:0
 			staticVob=bool:0
 			dynShadow=enum:1
-			[visual zCModel 0 19]
+			[visual zCModel 0 25]
 			[]
 			[ai % 0 0]
 			[]
@@ -462,11 +623,11 @@ END
 			onStateFunc=string:
 			rewind=bool:0
 		[]
-		childs14=int:1
-		[% zCVob 12289 20]
+		childs19=int:1
+		[% zCVob 12289 26]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:5136.83203 -735.493774 -10366.5781 5419.71338 342.584229 -10134.8584 
+			bbox3DWS=rawFloat:5275.73779 -731.554077 -10271.7354 5276.01709 -731.354126 -10271.4561 
 			trafoOSToWSRot=raw:d2154b3f000000000d7e1b3f0000000099f27f3f000000000d7e1bbf00000000d2154b3f
 			trafoOSToWSPos=vec3:5275.87744 -731.454102 -10271.5957
 			vobName=string:
@@ -477,13 +638,13 @@ END
 			cdDyn=bool:0
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCProgMeshProto 0 21]
+			[visual zCProgMeshProto 0 27]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs15=int:0
-		[% zCCSCamera:zCVob 30720 22]
+		childs20=int:0
+		[% zCCSCamera:zCVob 30720 28]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:1344.51465 2133.15845 -13761.4834 1344.51465 2133.15845 -13761.4834 
@@ -517,7 +678,7 @@ END
 			autoCamUntriggerOnLastKeyDelay=float:0
 			numPos=int:2
 			numTargets=int:1
-			[% zCCamTrj_KeyFrame:zCVob 34560 23]
+			[% zCCamTrj_KeyFrame:zCVob 34560 29]
 				pack=int:0
 				presetName=string:
 				bbox3DWS=rawFloat:1361.57727 2151.84961 -13564.2715 1361.57727 2151.84961 -13564.2715 
@@ -549,7 +710,7 @@ END
 				timeIsFixed=bool:0
 				originalPose=raw:0000803f00000000000000007932aa44000000000000803f00000000987d064500000000000000000000803f16f153c60000000000000000000000000000803f
 			[]
-			[% zCCamTrj_KeyFrame:zCVob 34560 24]
+			[% zCCamTrj_KeyFrame:zCVob 34560 30]
 				pack=int:0
 				presetName=string:
 				bbox3DWS=rawFloat:1602.2627 2290.50024 -12098.1943 1602.2627 2290.50024 -12098.1943 
@@ -581,7 +742,7 @@ END
 				timeIsFixed=bool:0
 				originalPose=raw:0000803f00000000000000006848c844000000000000803f0000000001280f4500000000000000000000803fc7083dc60000000000000000000000000000803f
 			[]
-			[% zCCamTrj_KeyFrame:zCVob 34560 25]
+			[% zCCamTrj_KeyFrame:zCVob 34560 31]
 				pack=int:0
 				presetName=string:
 				bbox3DWS=rawFloat:1688.82642 2256.15942 -11633.877 1688.82642 2256.15942 -11633.877 
@@ -614,17 +775,17 @@ END
 				originalPose=raw:0000803f0000000000000000721ad344000000000000803f000000008d020d4500000000000000000000803f82c735c60000000000000000000000000000803f
 			[]
 		[]
-		childs16=int:3
-		[% § 0 25]
+		childs21=int:3
+		[% § 0 31]
 		[]
-		childs17=int:0
-		[% § 0 24]
+		childs22=int:0
+		[% § 0 30]
 		[]
-		childs18=int:0
-		[% § 0 23]
+		childs23=int:0
+		[% § 0 29]
 		[]
-		childs19=int:0
-		[% zCVobSpot:zCVob 12289 26]
+		childs24=int:0
+		[% zCVobSpot:zCVob 12289 32]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:3835.34863 421.856506 -12221.2344 3835.34863 421.856506 -12221.2344 
@@ -643,8 +804,8 @@ END
 			[ai % 0 0]
 			[]
 		[]
-		childs20=int:0
-		[% zCVobSpot:zCVob 12289 27]
+		childs25=int:0
+		[% zCVobSpot:zCVob 12289 33]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:3741.57446 421.856506 -11977.0986 3741.57446 421.856506 -11977.0986 
@@ -663,8 +824,8 @@ END
 			[ai % 0 0]
 			[]
 		[]
-		childs21=int:0
-		[% zCCSCamera:zCVob 30720 28]
+		childs26=int:0
+		[% zCCSCamera:zCVob 30720 34]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:3512.37476 2928.57544 -13027.3652 3512.37476 2928.57544 -13027.3652 
@@ -698,7 +859,7 @@ END
 			autoCamUntriggerOnLastKeyDelay=float:0
 			numPos=int:3
 			numTargets=int:2
-			[% zCCamTrj_KeyFrame:zCVob 34560 29]
+			[% zCCamTrj_KeyFrame:zCVob 34560 35]
 				pack=int:0
 				presetName=string:
 				bbox3DWS=rawFloat:3530.64966 2711.17798 -12890.8213 3530.64966 2711.17798 -12890.8213 
@@ -730,7 +891,7 @@ END
 				timeIsFixed=bool:0
 				originalPose=raw:516f743f00000000171498be65aa5c45000000000000803f00000000d97229451714983e00000000516f743f496b49c60000000000000000000000000000803f
 			[]
-			[% zCCamTrj_KeyFrame:zCVob 34560 30]
+			[% zCCamTrj_KeyFrame:zCVob 34560 36]
 				pack=int:0
 				presetName=string:
 				bbox3DWS=rawFloat:3449.24829 2911.64209 -12785.3447 3449.24829 2911.64209 -12785.3447 
@@ -762,7 +923,7 @@ END
 				timeIsFixed=bool:0
 				originalPose=raw:c8fd7f3f0000000000000000f9935745000000000000803f0000000046fa35450000000000000000c8fd7f3f61c547c60000000000000000000000000000803f
 			[]
-			[% zCCamTrj_KeyFrame:zCVob 34560 31]
+			[% zCCamTrj_KeyFrame:zCVob 34560 37]
 				pack=int:0
 				presetName=string:
 				bbox3DWS=rawFloat:3236.2522 2920.04272 -12217.4863 3236.2522 2920.04272 -12217.4863 
@@ -794,7 +955,7 @@ END
 				timeIsFixed=bool:0
 				originalPose=raw:c8fd7f3f000000000000000009444a45000000000000803f00000000af8036450000000000000000c8fd7f3ff2e53ec60000000000000000000000000000803f
 			[]
-			[% zCCamTrj_KeyFrame:zCVob 34560 32]
+			[% zCCamTrj_KeyFrame:zCVob 34560 38]
 				pack=int:0
 				presetName=string:
 				bbox3DWS=rawFloat:3474.30322 2657.3313 -12753.7422 3474.30322 2657.3313 -12753.7422 
@@ -826,7 +987,7 @@ END
 				timeIsFixed=bool:0
 				originalPose=raw:c8fd7f3f0000000000000000da245945000000000000803f000000004d1526450000000000000000c8fd7f3ff84647c60000000000000000000000000000803f
 			[]
-			[% zCCamTrj_KeyFrame:zCVob 34560 33]
+			[% zCCamTrj_KeyFrame:zCVob 34560 39]
 				pack=int:0
 				presetName=string:
 				bbox3DWS=rawFloat:3249.74658 2890.4812 -12023.2432 3249.74658 2890.4812 -12023.2432 
@@ -859,23 +1020,23 @@ END
 				originalPose=raw:8ffb7f3f0000000000000000f21b4b45000000000000803f00000000b3a7344500000000000000008ffb7f3ff9dc3bc60000000000000000000000000000803f
 			[]
 		[]
-		childs22=int:5
-		[% § 0 31]
+		childs27=int:5
+		[% § 0 37]
 		[]
-		childs23=int:0
-		[% § 0 33]
+		childs28=int:0
+		[% § 0 39]
 		[]
-		childs24=int:0
-		[% § 0 30]
+		childs29=int:0
+		[% § 0 36]
 		[]
-		childs25=int:0
-		[% § 0 32]
+		childs30=int:0
+		[% § 0 38]
 		[]
-		childs26=int:0
-		[% § 0 29]
+		childs31=int:0
+		[% § 0 35]
 		[]
-		childs27=int:0
-		[% oCTriggerScript:zCTrigger:zCVob 24577 34]
+		childs32=int:0
+		[% oCTriggerScript:zCTrigger:zCVob 24577 40]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:2130.76465 2390.43848 -11710.7178 2730.76465 2990.43848 -11110.7178 
@@ -903,8 +1064,8 @@ END
 			fireDelaySec=float:0
 			scriptFunc=string:TRIGGER_SHIP_DESCENT
 		[]
-		childs28=int:1
-		[% zCVob 12289 35]
+		childs33=int:1
+		[% zCVob 12289 41]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:3141.28101 2656.85083 -12590.6152 3206.50146 2828.26245 -12014.9043 
@@ -918,13 +1079,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 13]
+			[visual § 0 19]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs29=int:0
-		[% oCMobWheel:oCMobInter:oCMOB:zCVob 35585 36]
+		childs34=int:0
+		[% oCMobWheel:oCMobInter:oCMOB:zCVob 35585 42]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:3063.58301 2716.7981 -12135.6426 3256.66284 2872.63867 -11992.9316 
@@ -938,7 +1099,7 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:1
-			[visual zCModel 0 37]
+			[visual zCModel 0 43]
 			[]
 			[ai % 0 0]
 			[]
@@ -960,8 +1121,8 @@ END
 			onStateFunc=string:EVT_WINCH
 			rewind=bool:0
 		[]
-		childs30=int:0
-		[% oCMobDoor:oCMobInter:oCMOB:zCVob 64513 38]
+		childs35=int:0
+		[% oCMobDoor:oCMobInter:oCMOB:zCVob 64513 44]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:3070.22192 2614.71899 -10748.5107 3211.31592 2828.83667 -10676.1523 
@@ -975,7 +1136,7 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:1
-			[visual zCModel 0 39]
+			[visual zCModel 0 45]
 			[]
 			[ai % 0 0]
 			[]
@@ -1000,8 +1161,8 @@ END
 			keyInstance=string:
 			pickLockStr=string:
 		[]
-		childs31=int:0
-		[% oCMobLadder:oCMobInter:oCMOB:zCVob 35585 40]
+		childs36=int:0
+		[% oCMobLadder:oCMobInter:oCMOB:zCVob 35585 46]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:3441.52026 2611.15845 -10626.2773 3471.88086 3104.14551 -10534.7275 
@@ -1015,7 +1176,7 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:1
-			[visual zCModel 0 41]
+			[visual zCModel 0 47]
 			[]
 			[ai % 0 0]
 			[]
@@ -1037,8 +1198,8 @@ END
 			onStateFunc=string:
 			rewind=bool:0
 		[]
-		childs32=int:2
-		[% zCVob 12289 42]
+		childs37=int:2
+		[% zCVob 12289 48]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:3331.26929 2552.9314 -10736.1924 3464.98413 2837.70728 -10458.7705 
@@ -1052,13 +1213,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCProgMeshProto 0 43]
+			[visual zCProgMeshProto 0 49]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs33=int:0
-		[% zCVob 12289 44]
+		childs38=int:0
+		[% zCVob 12289 50]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:3335.8313 2714.50342 -10716.79 3543.14258 3019.12817 -10415.707 
@@ -1072,16 +1233,16 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 43]
+			[visual § 0 49]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs34=int:0
-		[% zCVob 12289 45]
+		childs39=int:0
+		[% zCVob 12289 51]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:782.691528 102.571457 -7238.24707 970.429443 175.011475 -7097.10498 
+			bbox3DWS=rawFloat:877.993591 73.3068542 -7172.75098 878.216125 73.5235138 -7172.51367 
 			trafoOSToWSRot=raw:2002df3de9151cbc54777ebfb87eb2bd9f067fbf00000000717f7dbfda6cb13d38dcdfbd
 			trafoOSToWSPos=vec3:878.104858 73.415184 -7172.63232
 			vobName=string:
@@ -1092,13 +1253,13 @@ END
 			cdDyn=bool:0
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCProgMeshProto 0 46]
+			[visual zCProgMeshProto 0 52]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs35=int:0
-		[% oCMobContainer:oCMobInter:oCMOB:zCVob 64513 47]
+		childs40=int:0
+		[% oCMobContainer:oCMobInter:oCMOB:zCVob 64513 53]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:863.314453 131.738281 -6979.47998 965.808838 247.762085 -6880.38965 
@@ -1112,7 +1273,7 @@ END
 			cdDyn=bool:0
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCModel 0 48]
+			[visual zCModel 0 54]
 			[]
 			[ai % 0 0]
 			[]
@@ -1138,8 +1299,8 @@ END
 			pickLockStr=string:
 			contains=string:
 		[]
-		childs36=int:1
-		[% oCMobContainer:oCMobInter:oCMOB:zCVob 64513 49]
+		childs41=int:1
+		[% oCMobContainer:oCMobInter:oCMOB:zCVob 64513 55]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:963.160339 130.52179 -7288.04639 1060.57397 246.545593 -7186.39648 
@@ -1153,7 +1314,7 @@ END
 			cdDyn=bool:0
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCModel 0 50]
+			[visual zCModel 0 56]
 			[]
 			[ai % 0 0]
 			[]
@@ -1179,8 +1340,8 @@ END
 			pickLockStr=string:
 			contains=string:
 		[]
-		childs37=int:0
-		[% oCItem:zCVob 0 51]
+		childs42=int:0
+		[% oCItem:zCVob 0 57]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:666.176392 165.630051 -6148.80615 675.84021 172.454544 -6141.49463 
@@ -1200,8 +1361,8 @@ END
 			[]
 			itemInstance=string:SIGNET_RING
 		[]
-		childs38=int:0
-		[% oCItem:zCVob 0 52]
+		childs43=int:0
+		[% oCItem:zCVob 0 58]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:606.033386 144.82605 -6221.80225 627.606201 147.718613 -6197.98193 
@@ -1221,8 +1382,8 @@ END
 			[]
 			itemInstance=string:NECKLACE
 		[]
-		childs39=int:0
-		[% zCVob 12289 53]
+		childs44=int:0
+		[% zCVob 12289 59]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:554.358826 118.05407 -6291.83643 676.833679 176.833176 -6114.15039 
@@ -1236,13 +1397,13 @@ END
 			cdDyn=bool:0
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCProgMeshProto 0 54]
+			[visual zCProgMeshProto 0 60]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs40=int:0
-		[% zCMover:zCTrigger:zCVob 39936 55]
+		childs45=int:0
+		[% zCMover:zCTrigger:zCVob 39936 61]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:1163.21436 -1533.85547 -6048.9917 1163.21436 -1533.85547 -6048.9917 
@@ -1287,8 +1448,8 @@ END
 			sfxUnlock=string:
 			sfxUseLocked=string:
 		[]
-		childs41=int:1
-		[% oCMobLadder:oCMobInter:oCMOB:zCVob 35585 56]
+		childs46=int:1
+		[% oCMobLadder:oCMobInter:oCMOB:zCVob 35585 62]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:1143.40515 159.354935 -6065.55713 1204.15161 649.680542 -6010.65039 
@@ -1302,7 +1463,7 @@ END
 			cdDyn=bool:0
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCModel 0 57]
+			[visual zCModel 0 63]
 			[]
 			[ai % 0 0]
 			[]
@@ -1324,8 +1485,8 @@ END
 			onStateFunc=string:
 			rewind=bool:0
 		[]
-		childs42=int:0
-		[% oCTriggerScript:zCTrigger:zCVob 24577 58]
+		childs47=int:0
+		[% oCTriggerScript:zCTrigger:zCVob 24577 64]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-3771.43262 -34.0601654 -8360.61914 -992.632568 389.939819 -7659.57959 
@@ -1353,8 +1514,8 @@ END
 			fireDelaySec=float:0
 			scriptFunc=string:TRIGGER_DETOUR_RAIN
 		[]
-		childs43=int:1
-		[% oCTriggerScript:zCTrigger:zCVob 24577 59]
+		childs48=int:1
+		[% oCTriggerScript:zCTrigger:zCVob 24577 65]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-3780.74561 -2.61654663 -8380.40039 -1001.94446 421.383545 -7679.36182 
@@ -1382,8 +1543,8 @@ END
 			fireDelaySec=float:0
 			scriptFunc=string:TRIGGER_HARPIE_ATTACK
 		[]
-		childs44=int:0
-		[% oCTriggerScript:zCTrigger:zCVob 24577 60]
+		childs49=int:0
+		[% oCTriggerScript:zCTrigger:zCVob 24577 66]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-701.801758 -124.533096 -6248.95654 -101.802124 299.466919 -5648.95654 
@@ -1411,8 +1572,8 @@ END
 			fireDelaySec=float:0
 			scriptFunc=string:TRIGGER_CAMP_FOUND
 		[]
-		childs45=int:0
-		[% oCMobItemSlot:oCMobInter:oCMOB:zCVob 35585 61]
+		childs50=int:0
+		[% oCMobItemSlot:oCMobInter:oCMOB:zCVob 35585 67]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-843.851013 20.0158157 -6056.39063 -715.532593 70.3207397 -5856.88477 
@@ -1426,7 +1587,7 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCModel 0 62]
+			[visual zCModel 0 68]
 			[]
 			[ai % 0 0]
 			[]
@@ -1451,8 +1612,8 @@ END
 			[insertedItem % 0 0]
 			[]
 		[]
-		childs46=int:0
-		[% zCVob 12289 63]
+		childs51=int:0
+		[% zCVob 12289 69]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-2121.49268 -17.1681213 -6677.32275 -28.5700073 574.544189 -4466.24707 
@@ -1466,13 +1627,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCProgMeshProto 0 64]
+			[visual zCProgMeshProto 0 70]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs47=int:0
-		[% oCTriggerScript:zCTrigger:zCVob 24577 65]
+		childs52=int:0
+		[% oCTriggerScript:zCTrigger:zCVob 24577 71]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:896.239624 372.162109 -4010.40552 1730.23962 796.162109 -3610.40552 
@@ -1500,8 +1661,8 @@ END
 			fireDelaySec=float:0
 			scriptFunc=string:TRIGGER_SLOPE_HERO
 		[]
-		childs48=int:0
-		[% oCTriggerScript:zCTrigger:zCVob 24577 66]
+		childs53=int:0
+		[% oCTriggerScript:zCTrigger:zCVob 24577 72]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:919.641357 339.944336 -4006.80835 1753.64136 763.944336 -3606.80835 
@@ -1529,8 +1690,8 @@ END
 			fireDelaySec=float:0
 			scriptFunc=string:TRIGGER_SLOPE_RIGGER
 		[]
-		childs49=int:0
-		[% zCVob 12289 67]
+		childs54=int:0
+		[% zCVob 12289 73]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-2034.75891 -372.151154 -3127.71777 -1250.69873 73.9866638 -2459.29248 
@@ -1544,13 +1705,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCProgMeshProto 0 68]
+			[visual zCProgMeshProto 0 74]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs50=int:0
-		[% zCVob 12289 69]
+		childs55=int:0
+		[% zCVob 12289 75]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-2023.41711 -365.426941 -3744.19946 -1245.58777 257.383972 -2981.53027 
@@ -1564,13 +1725,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 68]
+			[visual § 0 74]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs51=int:0
-		[% oCTriggerScript:zCTrigger:zCVob 24577 70]
+		childs56=int:0
+		[% oCTriggerScript:zCTrigger:zCVob 24577 76]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-548.338867 -309.896606 -1501.41284 -213.338623 114.103394 -1226.41113 
@@ -1598,8 +1759,8 @@ END
 			fireDelaySec=float:0
 			scriptFunc=string:TRIGGER_DEAD_FISH
 		[]
-		childs52=int:0
-		[% zCVob 12289 71]
+		childs57=int:0
+		[% zCVob 12289 77]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-2952.57837 -48.1825714 -2739.81934 -2952.57837 -48.1825714 -2739.81934 
@@ -1618,8 +1779,8 @@ END
 			[ai % 0 0]
 			[]
 		[]
-		childs53=int:0
-		[% zCCSCamera:zCVob 30720 72]
+		childs58=int:0
+		[% zCCSCamera:zCVob 30720 78]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-3138.98364 2.40772629 -2181.65015 -3138.98364 2.40772629 -2181.65015 
@@ -1653,7 +1814,7 @@ END
 			autoCamUntriggerOnLastKeyDelay=float:0
 			numPos=int:2
 			numTargets=int:0
-			[% zCCamTrj_KeyFrame:zCVob 34560 73]
+			[% zCCamTrj_KeyFrame:zCVob 34560 79]
 				pack=int:0
 				presetName=string:
 				bbox3DWS=rawFloat:-3138.98364 2.40772629 -2181.65015 -3138.98364 2.40772629 -2181.65015 
@@ -1685,7 +1846,7 @@ END
 				timeIsFixed=bool:0
 				originalPose=raw:0000803f0000000000000000bd2f44c5000000000000803f0000000030181a4000000000000000000000803f675a08c50000000000000000000000000000803f
 			[]
-			[% zCCamTrj_KeyFrame:zCVob 34560 74]
+			[% zCCamTrj_KeyFrame:zCVob 34560 80]
 				pack=int:0
 				presetName=string:
 				bbox3DWS=rawFloat:-3004.14429 -88.1828232 -2755.32813 -3004.14429 -88.1828232 -2755.32813 
@@ -1718,14 +1879,14 @@ END
 				originalPose=raw:0000803f00000000000000004fc23bc5000000000000803f000000009b5db0c200000000000000000000803f40352cc50000000000000000000000000000803f
 			[]
 		[]
-		childs54=int:2
-		[% § 0 74]
+		childs59=int:2
+		[% § 0 80]
 		[]
-		childs55=int:0
-		[% § 0 73]
+		childs60=int:0
+		[% § 0 79]
 		[]
-		childs56=int:0
-		[% zCVobSpot:zCVob 12289 75]
+		childs61=int:0
+		[% zCVobSpot:zCVob 12289 81]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-3089.71509 -79.262413 -2623.58447 -3089.71509 -79.262413 -2623.58447 
@@ -1744,8 +1905,8 @@ END
 			[ai % 0 0]
 			[]
 		[]
-		childs57=int:0
-		[% zCVobSpot:zCVob 12289 76]
+		childs62=int:0
+		[% zCVobSpot:zCVob 12289 82]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-3150.69824 -56.4189415 -2340.47607 -3150.69824 -56.4189415 -2340.47607 
@@ -1764,8 +1925,8 @@ END
 			[ai % 0 0]
 			[]
 		[]
-		childs58=int:0
-		[% zCVob 12289 77]
+		childs63=int:0
+		[% zCVob 12289 83]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-2434.71045 33.6068726 -1712.14575 -245.821808 625.319214 323.177612 
@@ -1779,13 +1940,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 64]
+			[visual § 0 70]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs59=int:0
-		[% zCVob 12289 78]
+		childs64=int:0
+		[% zCVob 12289 84]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-1176.81812 225.705399 -364.287018 -1010.87549 429.077087 -223.815445 
@@ -1799,13 +1960,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCProgMeshProto 0 79]
+			[visual zCProgMeshProto 0 85]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs60=int:0
-		[% zCVob 12289 80]
+		childs65=int:0
+		[% zCVob 12289 86]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-5676.62451 -232.461395 -5349.65332 -3213.35205 1625.43274 -3001.86426 
@@ -1819,13 +1980,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCProgMeshProto 0 81]
+			[visual zCProgMeshProto 0 87]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs61=int:0
-		[% zCVob 12289 82]
+		childs66=int:0
+		[% zCVob 12289 88]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-4552.9668 -218.020126 -3803.49683 -2089.69458 1639.87402 -1455.70776 
@@ -1839,16 +2000,16 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 81]
+			[visual § 0 87]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs62=int:0
-		[% zCVobAnimate:zCVob 12289 83]
+		childs67=int:0
+		[% zCVobAnimate:zCVob 12289 89]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:-25.998951 -173.464447 -2196.33423 1658.64551 -40.9578094 824.45636 
+			bbox3DWS=rawFloat:-1527.29712 -208.929306 -3703.06763 2016.47656 139.889557 2342.37573 
 			trafoOSToWSRot=raw:abfa7f3f64114bbc6f56503bc00561bb3373a8bce1f17f3f09f449bc3eed7fbfebcaa8bc
 			trafoOSToWSPos=vec3:1493.45349 -138.030975 -693.69989
 			vobName=string:
@@ -1859,14 +2020,14 @@ END
 			cdDyn=bool:0
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCMorphMesh 0 84]
+			[visual zCMorphMesh 0 90]
 			[]
 			[ai % 0 0]
 			[]
 			startOn=bool:1
 		[]
-		childs63=int:0
-		[% oCTriggerScript:zCTrigger:zCVob 24577 85]
+		childs68=int:0
+		[% oCTriggerScript:zCTrigger:zCVob 24577 91]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:393.842529 -254.937866 -2094.13184 728.842529 169.062134 -1819.13171 
@@ -1894,8 +2055,8 @@ END
 			fireDelaySec=float:0
 			scriptFunc=string:TRIGGER_GROTTO_PLANKS_FOUND
 		[]
-		childs64=int:0
-		[% zCVobStartpoint:zCVob 12289 86]
+		childs69=int:0
+		[% zCVobStartpoint:zCVob 12289 92]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:65 -119 62 65 -119 62 
@@ -1914,8 +2075,8 @@ END
 			[ai % 0 0]
 			[]
 		[]
-		childs65=int:0
-		[% oCTriggerScript:zCTrigger:zCVob 24577 87]
+		childs70=int:0
+		[% oCTriggerScript:zCTrigger:zCVob 24577 93]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-2034.60059 92.0621338 -544.871948 -1699.60034 516.062134 -269.87027 
@@ -1943,8 +2104,8 @@ END
 			fireDelaySec=float:0
 			scriptFunc=string:TRIGGER_BARN_PLANKS_FOUND
 		[]
-		childs66=int:0
-		[% zCVob 12289 88]
+		childs71=int:0
+		[% zCVob 12289 94]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-1931.73828 273.308472 -424.039673 -1851.89478 384.091431 -344.196106 
@@ -1958,13 +2119,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 16]
+			[visual § 0 22]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs67=int:0
-		[% zCVobSpot:zCVob 12289 89]
+		childs72=int:0
+		[% zCVobSpot:zCVob 12289 95]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-1366 267 -906 -1366 267 -906 
@@ -1983,11 +2144,11 @@ END
 			[ai % 0 0]
 			[]
 		[]
-		childs68=int:0
-		[% zCVob 12289 90]
+		childs73=int:0
+		[% zCVob 12289 96]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:-2715.35693 -153.904114 -3365.82788 -1074.88293 1348.52063 -1503.27161 
+			bbox3DWS=rawFloat:-2715.35693 -153.904053 -3365.82788 -1074.88281 1348.52063 -1503.27173 
 			trafoOSToWSRot=raw:ab30893daf900b3c646a7fbf30910b3ce0fa7f3f983d153c5c6a7f3f653f15bc1b08893d
 			trafoOSToWSPos=vec3:-1866.51062 -109.711884 -2262.31226
 			vobName=string:
@@ -1998,13 +2159,13 @@ END
 			cdDyn=bool:0
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCProgMeshProto 0 91]
+			[visual zCProgMeshProto 0 97]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs69=int:0
-		[% zCZoneVobFarPlane:zCVob 12289 92]
+		childs74=int:0
+		[% zCZoneVobFarPlane:zCVob 12289 98]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-5932.99951 -1642 -6926.00049 4409.99951 4919 7382 
@@ -2025,11 +2186,11 @@ END
 			vobFarPlaneZ=float:20000
 			innerRangePerc=float:0.699999988
 		[]
-		childs70=int:0
-		[% zCVobAnimate:zCVob 12289 93]
+		childs75=int:0
+		[% zCVobAnimate:zCVob 12289 99]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:-825.134644 -132.819656 -4788.32324 1213.64331 -37.9847221 -1593.01038 
+			bbox3DWS=rawFloat:-2499.44165 -162.616669 -6475.32178 1752.16504 113.307144 -60.9693298 
 			trafoOSToWSRot=raw:569c7d3ff0740a3e48048ebce8fd8e3cf0a39f391df67f3fe0700a3e53a67dbfa3e606bb
 			trafoOSToWSPos=vec3:865.703125 -102.076508 -3099.04272
 			vobName=string:
@@ -2040,14 +2201,14 @@ END
 			cdDyn=bool:0
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCMorphMesh 0 94]
+			[visual zCMorphMesh 0 100]
 			[]
 			[ai % 0 0]
 			[]
 			startOn=bool:1
 		[]
-		childs71=int:0
-		[% zCMover:zCTrigger:zCVob 39936 95]
+		childs76=int:0
+		[% zCMover:zCTrigger:zCVob 39936 101]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-860.476196 -638.925232 -3527.64453 -427.606842 -527.482239 -3052.33862 
@@ -2061,7 +2222,7 @@ END
 			cdDyn=bool:1
 			staticVob=bool:1
 			dynShadow=enum:0
-			[visual zCProgMeshProto 0 96]
+			[visual zCProgMeshProto 0 102]
 			[]
 			[ai % 0 0]
 			[]
@@ -2092,8 +2253,8 @@ END
 			sfxUnlock=string:
 			sfxUseLocked=string:
 		[]
-		childs72=int:0
-		[% zCVob 12289 97]
+		childs77=int:0
+		[% zCVob 12289 103]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-3901.90942 -249.878296 -3335.70874 -3360.87207 196.259521 -2643.47339 
@@ -2107,13 +2268,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 68]
+			[visual § 0 74]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs73=int:0
-		[% zCVob 12289 98]
+		childs78=int:0
+		[% zCVob 12289 104]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-3970.13208 -543.711426 -2669.86499 -3210.70313 207.526016 -1891.64331 
@@ -2127,13 +2288,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 68]
+			[visual § 0 74]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs74=int:0
-		[% zCVob 12289 99]
+		childs79=int:0
+		[% zCVob 12289 105]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-1694.04602 -260.717255 -2843.19214 -1130.86841 185.420563 -2134.11572 
@@ -2147,13 +2308,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 68]
+			[visual § 0 74]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs75=int:0
-		[% zCVob 12289 100]
+		childs80=int:0
+		[% zCVob 12289 106]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-1838.51294 -154.908081 -2491.28247 -1275.33533 291.229736 -1782.20581 
@@ -2167,13 +2328,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 68]
+			[visual § 0 74]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs76=int:0
-		[% zCVob 12289 101]
+		childs81=int:0
+		[% zCVob 12289 107]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-1680.39063 -567.430176 -3725.9668 -783.855835 231.063721 -3031.76367 
@@ -2187,13 +2348,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 68]
+			[visual § 0 74]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs77=int:0
-		[% zCVob 12289 102]
+		childs82=int:0
+		[% zCVob 12289 108]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-2913.24634 -250.998398 -3081.18237 -2350.0686 195.13942 -2372.10571 
@@ -2207,13 +2368,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 68]
+			[visual § 0 74]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs78=int:0
-		[% oCMobItemSlot:oCMobInter:oCMOB:zCVob 35585 103]
+		childs83=int:0
+		[% oCMobItemSlot:oCMobInter:oCMOB:zCVob 35585 109]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-3305.17139 88.9195099 -9005.90625 -3208.35913 139.224426 -8810.08496 
@@ -2227,7 +2388,7 @@ END
 			cdDyn=bool:0
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCModel 0 104]
+			[visual zCModel 0 110]
 			[]
 			[ai % 0 0]
 			[]
@@ -2252,8 +2413,8 @@ END
 			[insertedItem % 0 0]
 			[]
 		[]
-		childs79=int:0
-		[% oCItem:zCVob 0 105]
+		childs84=int:0
+		[% oCItem:zCVob 0 111]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-3484.29126 128.774826 -8440.73438 -3413.22778 146.719009 -8377.99121 
@@ -2273,8 +2434,8 @@ END
 			[]
 			itemInstance=string:ITPL_HEADACHEHERB
 		[]
-		childs80=int:0
-		[% oCItem:zCVob 0 106]
+		childs85=int:0
+		[% oCItem:zCVob 0 112]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-3152.06592 98.5832748 -8703.00977 -3085.04858 116.30365 -8629.42871 
@@ -2294,8 +2455,8 @@ END
 			[]
 			itemInstance=string:ITPL_HEADACHEHERB
 		[]
-		childs81=int:0
-		[% oCMobItemSlot:oCMobInter:oCMOB:zCVob 35585 107]
+		childs86=int:0
+		[% oCMobItemSlot:oCMobInter:oCMOB:zCVob 35585 113]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-494.663116 506.199585 -4635.375 -307.224579 556.504517 -4567.04346 
@@ -2309,7 +2470,7 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCModel 0 108]
+			[visual zCModel 0 114]
 			[]
 			[ai % 0 0]
 			[]
@@ -2334,8 +2495,8 @@ END
 			[insertedItem % 0 0]
 			[]
 		[]
-		childs82=int:0
-		[% zCVob 12289 109]
+		childs87=int:0
+		[% zCVob 12289 115]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-2840.31299 513.27124 -5632.58936 -1896.38562 1206.06738 -4746.11768 
@@ -2349,13 +2510,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 68]
+			[visual § 0 74]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs83=int:0
-		[% zCVob 12289 110]
+		childs88=int:0
+		[% zCVob 12289 116]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-1695.04822 510.807281 -5937.5332 -831.351135 956.945068 -5094.60498 
@@ -2369,13 +2530,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 68]
+			[visual § 0 74]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs84=int:0
-		[% zCVob 12289 111]
+		childs89=int:0
+		[% zCVob 12289 117]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-1787.97925 289.842194 -6423.61084 -1123.15369 942.708984 -5546.14404 
@@ -2389,13 +2550,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 68]
+			[visual § 0 74]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs85=int:0
-		[% zCVob 12289 112]
+		childs90=int:0
+		[% zCVob 12289 118]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-3426.19897 1265.2771 -6243.67139 -3104.53369 1360.61902 -5961.02148 
@@ -2409,13 +2570,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCProgMeshProto 0 113]
+			[visual zCProgMeshProto 0 119]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs86=int:0
-		[% oCItem:zCVob 0 114]
+		childs91=int:0
+		[% oCItem:zCVob 0 120]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:2915.60767 2540.00073 -8960.5957 2961.60571 2545.25415 -8905.35352 
@@ -2435,8 +2596,8 @@ END
 			[]
 			itemInstance=string:ITWRREEFCAPTAINCHAINLOG
 		[]
-		childs87=int:0
-		[% oCItem:zCVob 0 115]
+		childs92=int:0
+		[% oCItem:zCVob 0 121]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:679.858032 131.330917 -5925.03369 725.856079 136.584213 -5869.79102 
@@ -2456,8 +2617,8 @@ END
 			[]
 			itemInstance=string:ITWRREEFNAVIGATORWEATHERLOG
 		[]
-		childs88=int:0
-		[% oCItem:zCVob 0 116]
+		childs93=int:0
+		[% oCItem:zCVob 0 122]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:764.592224 131.550766 -6053.47119 810.590271 136.804062 -5998.22852 
@@ -2477,8 +2638,8 @@ END
 			[]
 			itemInstance=string:ITWRREEFSECRECYORDER
 		[]
-		childs89=int:0
-		[% oCItem:zCVob 0 117]
+		childs94=int:0
+		[% oCItem:zCVob 0 123]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:1289.16064 566.293884 -7067.50928 1335.15869 571.54718 -7012.2666 
@@ -2498,11 +2659,11 @@ END
 			[]
 			itemInstance=string:ITWRREEFSAILORLETTER
 		[]
-		childs90=int:0
-		[% zCVob 12289 118]
+		childs95=int:0
+		[% zCVob 12289 124]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:833.930969 119.532257 -7106.97266 1084.20691 165.183334 -6871.0708 
+			bbox3DWS=rawFloat:945.455994 128.410248 -6979.55029 945.726501 128.61026 -6979.27979 
 			trafoOSToWSRot=raw:925ef0be00000000d908623f000000000000803f00000000d90862bf00000000925ef0be
 			trafoOSToWSPos=vec3:945.591248 128.510254 -6979.41504
 			vobName=string:
@@ -2513,16 +2674,16 @@ END
 			cdDyn=bool:0
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCProgMeshProto 0 119]
+			[visual zCProgMeshProto 0 125]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs91=int:0
-		[% zCVob 12289 120]
+		childs96=int:0
+		[% zCVob 12289 126]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:942.462769 119.15979 -7381.95068 1122.90857 152.545029 -7195.19531 
+			bbox3DWS=rawFloat:976.790405 123.646843 -7366.18115 976.990356 123.84684 -7365.98096 
 			trafoOSToWSRot=raw:0900803f00000000000090b2000000000000803f000000000000f433000000000900803f
 			trafoOSToWSPos=vec3:976.890381 123.746841 -7366.08105
 			vobName=string:
@@ -2533,16 +2694,16 @@ END
 			cdDyn=bool:0
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCProgMeshProto 0 121]
+			[visual zCProgMeshProto 0 127]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs92=int:0
-		[% zCVob 12289 122]
+		childs97=int:0
+		[% zCVob 12289 128]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:1053.69836 60.9612198 -7629.11328 1190.73413 198.920761 -7436.33984 
+			bbox3DWS=rawFloat:1138.93433 69.7724762 -7514.09619 1139.15356 70.0371857 -7513.84033 
 			trafoOSToWSRot=raw:f9567f3ffd087a3d21f11a3d1db08e3dd14273bf2f779bbe6a9e8e3cd3699c3e9ab873bf
 			trafoOSToWSPos=vec3:1139.04395 69.9048309 -7513.96826
 			vobName=string:
@@ -2553,13 +2714,13 @@ END
 			cdDyn=bool:0
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCProgMeshProto 0 123]
+			[visual zCProgMeshProto 0 129]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs93=int:0
-		[% zCVob 12289 124]
+		childs98=int:0
+		[% zCVob 12289 130]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-3953.68164 -443.228333 -1835.51086 -3194.25269 308.009155 -1057.28918 
@@ -2573,13 +2734,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 68]
+			[visual § 0 74]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs94=int:0
-		[% zCVob 12289 125]
+		childs99=int:0
+		[% zCVob 12289 131]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-3299.12427 -527.515503 -1812.35181 -2539.69531 223.72197 -1034.13013 
@@ -2593,13 +2754,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 68]
+			[visual § 0 74]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs95=int:0
-		[% zCVob 12289 126]
+		childs100=int:0
+		[% zCVob 12289 132]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-3619.46387 -428.227264 -1315.32239 -2686.00024 323.010193 -444.272797 
@@ -2613,13 +2774,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 68]
+			[visual § 0 74]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs96=int:0
-		[% zCVob 12289 127]
+		childs101=int:0
+		[% zCVob 12289 133]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-4103.4541 -440.669556 -1110.62732 -3328.99072 310.567902 -399.495789 
@@ -2633,13 +2794,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 68]
+			[visual § 0 74]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs97=int:0
-		[% zCVob 12289 128]
+		childs102=int:0
+		[% zCVob 12289 134]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-4546.37451 -465.732056 -1430.76624 -3795.55615 285.505402 -606.076172 
@@ -2653,13 +2814,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 68]
+			[visual § 0 74]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs98=int:0
-		[% zCVob 12289 129]
+		childs103=int:0
+		[% zCVob 12289 135]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-4429.3623 -555.836853 -1792.08264 -3584.72144 195.400604 -1020.18121 
@@ -2673,13 +2834,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 68]
+			[visual § 0 74]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs99=int:0
-		[% zCVob 12289 130]
+		childs104=int:0
+		[% zCVob 12289 136]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-3785.1582 -94.2103958 -1559.56848 -2921.51758 438.095276 -756.38208 
@@ -2693,13 +2854,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 68]
+			[visual § 0 74]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs100=int:0
-		[% zCMover:zCTrigger:zCVob 39936 131]
+		childs105=int:0
+		[% zCMover:zCTrigger:zCVob 39936 137]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:5459.67334 2037.698 -8713.47656 5459.67334 2037.698 -8713.47656 
@@ -2744,8 +2905,8 @@ END
 			sfxUnlock=string:
 			sfxUseLocked=string:
 		[]
-		childs101=int:1
-		[% zCVob 12289 132]
+		childs106=int:1
+		[% zCVob 12289 138]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:5434.03369 1447.20386 -8761.91699 5474.03369 2031.70386 -8741.91699 
@@ -2759,13 +2920,13 @@ END
 			cdDyn=bool:0
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 13]
+			[visual § 0 19]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs102=int:0
-		[% zCVob 12289 133]
+		childs107=int:0
+		[% zCVob 12289 139]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:4394.64941 1894.85022 -9558.55664 5085.40137 2728.38647 -8927.79395 
@@ -2779,13 +2940,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 4]
+			[visual § 0 10]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs103=int:0
-		[% zCVob 12289 134]
+		childs108=int:0
+		[% zCVob 12289 140]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:3601.09814 2240.04126 -9621.06836 4291.8501 3073.57739 -8990.30566 
@@ -2799,13 +2960,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 4]
+			[visual § 0 10]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs104=int:0
-		[% zCVob 12289 135]
+		childs109=int:0
+		[% zCVob 12289 141]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:3674.9375 -141.183838 -9203.2959 4365.68945 692.352234 -8572.5332 
@@ -2819,13 +2980,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 4]
+			[visual § 0 10]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs105=int:0
-		[% zCVob 12289 136]
+		childs110=int:0
+		[% zCVob 12289 142]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:3625.04663 2285.7688 -10446.2441 4363.74854 3119.30493 -9804.38281 
@@ -2839,13 +3000,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 4]
+			[visual § 0 10]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs106=int:0
-		[% zCVob 12289 137]
+		childs111=int:0
+		[% zCVob 12289 143]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:4566.75146 2070.96167 -10262.5732 5399.42041 2904.4978 -9498.08887 
@@ -2859,13 +3020,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 4]
+			[visual § 0 10]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs107=int:0
-		[% zCVob 12289 138]
+		childs112=int:0
+		[% zCVob 12289 144]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:4074.05884 2023.93628 -10424.252 4950.2124 2739.79443 -9799.1709 
@@ -2879,13 +3040,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 4]
+			[visual § 0 10]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs108=int:0
-		[% zCVob 12289 139]
+		childs113=int:0
+		[% zCVob 12289 145]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:3468.38916 2734.66821 -10263.8545 4395.51465 3339.22583 -9363.96777 
@@ -2899,13 +3060,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 4]
+			[visual § 0 10]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs109=int:0
-		[% zCVob 12289 140]
+		childs114=int:0
+		[% zCVob 12289 146]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:3141.26392 2566.04395 -11009.3926 3381.09521 2672.72217 -10755.4082 
@@ -2919,13 +3080,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual zCProgMeshProto 0 141]
+			[visual zCProgMeshProto 0 147]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs110=int:0
-		[% oCTriggerScript:zCTrigger:zCVob 24577 142]
+		childs115=int:0
+		[% oCTriggerScript:zCTrigger:zCVob 24577 148]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:3085.97363 1223.36768 -10875.8428 3385.97363 1523.36768 -10575.8428 
@@ -2953,8 +3114,8 @@ END
 			fireDelaySec=float:0
 			scriptFunc=string:TRIGGER_SHIP_DESCENT_CAVE_CLIFF
 		[]
-		childs111=int:0
-		[% zCVob 12289 143]
+		childs116=int:0
+		[% zCVob 12289 149]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:4717.354 971.860901 -10494.0713 5680.42969 1607.30359 -9534.37109 
@@ -2968,13 +3129,13 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 4]
+			[visual § 0 10]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs112=int:0
-		[% oCTriggerScript:zCTrigger:zCVob 24577 144]
+		childs117=int:0
+		[% oCTriggerScript:zCTrigger:zCVob 24577 150]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:-2525.21094 -851.844482 -12565.8965 13472.8047 -51.8320313 3434.09863 
@@ -3002,8 +3163,8 @@ END
 			fireDelaySec=float:0
 			scriptFunc=string:TRIGGER_OUT_OF_BOUNDS
 		[]
-		childs113=int:0
-		[% zCVob 12289 145]
+		childs118=int:0
+		[% zCVob 12289 151]
 			pack=int:0
 			presetName=string:
 			bbox3DWS=rawFloat:3150.71362 2715.83032 -12530.3799 3248.30811 2822.50854 -12263.6533 
@@ -3017,926 +3178,933 @@ END
 			cdDyn=bool:1
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual § 0 141]
+			[visual § 0 147]
 			[]
 			[ai % 0 0]
 			[]
 		[]
-		childs114=int:0
+		childs119=int:0
 	[]
 	[WayNet % 0 0]
-		[% zCWayNet 0 146]
+		[% zCWayNet 0 152]
 			waynetVersion=int:1
-			numWaypoints=int:8
-			[waypoint0 zCWaypoint 0 147]
+			numWaypoints=int:9
+			[waypoint0 zCWaypoint 0 153]
+				wpName=string:FINAL_OUTRO_01
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:11543.4873 1123.3645 8252.83594
+				direction=vec3:-0.996259153 0 0.0861806348
+			[]
+			[waypoint1 zCWaypoint 0 154]
 				wpName=string:FORT_HARPIE_01
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-2955 1179.47888 -5024
 				direction=vec3:0.939692378 0 -0.342020035
 			[]
-			[waypoint1 zCWaypoint 0 148]
+			[waypoint2 zCWaypoint 0 155]
 				wpName=string:FORT_HARPIE_02
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-2713 1179.47888 -5096
 				direction=vec3:0 0 1
 			[]
-			[waypoint2 zCWaypoint 0 149]
+			[waypoint3 zCWaypoint 0 156]
 				wpName=string:FORT_HARPIE_03
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-2703 1179.47888 -4867
 				direction=vec3:0.342019975 0 -0.939692318
 			[]
-			[waypoint3 zCWaypoint 0 150]
+			[waypoint4 zCWaypoint 0 157]
 				wpName=string:NEST_CROSSBOW
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-3242.59595 1328.44165 -6103.75684
 				direction=vec3:0 0 1
 			[]
-			[waypoint4 zCWaypoint 0 151]
+			[waypoint5 zCWaypoint 0 158]
 				wpName=string:SHIP_GROTTO_RIGGER_DEAD
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:2950.84912 -5.34715319 -12073.2705
+				position=vec3:2950.86768 -3.95754242 -12073.2529
 				direction=vec3:-0.828993797 0 -0.559187055
 			[]
-			[waypoint5 zCWaypoint 0 152]
+			[waypoint6 zCWaypoint 0 159]
 				wpName=string:WINDCATCHER_BLOODFLY_01
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-4440.52588 170.289139 -12591.1563
 				direction=vec3:0 0 1
 			[]
-			[waypoint6 zCWaypoint 0 153]
+			[waypoint7 zCWaypoint 0 160]
 				wpName=string:WINDCATCHER_BLOODFLY_02
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-4569.41113 171.897583 -12569.5059
 				direction=vec3:0.629211247 0.0285887439 0.776708663
 			[]
-			[waypoint7 zCWaypoint 0 154]
+			[waypoint8 zCWaypoint 0 161]
 				wpName=string:WINDCATCHER_BLOODFLY_03
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-4348.24805 166.973679 -12575.9629
+				position=vec3:-4348.24805 166.973694 -12575.9629
 				direction=vec3:-0.629319787 0 0.777145326
 			[]
 			numWays=int:112
-			[wayl0 zCWaypoint 0 155]
+			[wayl0 zCWaypoint 0 162]
 				wpName=string:SHIP_DESCENT_CLIFF_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1539.78918 2254.00098 -11867.7451
 				direction=vec3:0.946098566 0 -0.323838592
 			[]
-			[wayr0 zCWaypoint 0 156]
+			[wayr0 zCWaypoint 0 163]
 				wpName=string:SHIP_DESCENT_CAVE_ENTRANCE
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1794.23645 2254.00098 -11960.4424
 				direction=vec3:0.999874055 0 0.0153516736
 			[]
-			[wayl1 zCWaypoint 0 157]
+			[wayl1 zCWaypoint 0 164]
 				wpName=string:SHIP_DESCENT_CLIFF_HERO
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:1636.30762 2254.00073 -11549.2295
+				position=vec3:1636.30762 2254.00098 -11549.2295
 				direction=vec3:-0.477758676 0 -0.878337264
 			[]
-			[wayr1 zCWaypoint 0 158]
+			[wayr1 zCWaypoint 0 165]
 				wpName=string:REEF_LEVEL2_005
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:1439.02808 2254.00073 -11507.2959
+				position=vec3:1439.02808 2254.00098 -11507.2959
 				direction=vec3:-0.974192619 0 -0.225717917
 			[]
-			[wayl2 § 0 157]
+			[wayl2 § 0 164]
 			[]
-			[wayr2 zCWaypoint 0 159]
+			[wayr2 zCWaypoint 0 166]
 				wpName=string:REEF_LEVEL2_004
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:2693.48071 2670.65894 -11357.7783
 				direction=vec3:-0.933297753 0 -0.359103471
 			[]
-			[wayl3 § 0 155]
+			[wayl3 § 0 162]
 			[]
-			[wayr3 zCWaypoint 0 160]
+			[wayr3 zCWaypoint 0 167]
 				wpName=string:SHIP_DESCENT_CLIFF_BARON
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1738.87097 2254.00073 -11769.6084
 				direction=vec3:-0.82959646 0 -0.558222055
 			[]
-			[wayl4 § 0 157]
+			[wayl4 § 0 164]
 			[]
-			[wayr4 § 0 160]
+			[wayr4 § 0 167]
 			[]
-			[wayl5 § 0 157]
+			[wayl5 § 0 164]
 			[]
-			[wayr5 § 0 155]
+			[wayr5 § 0 162]
 			[]
-			[wayl6 § 0 158]
+			[wayl6 § 0 165]
 			[]
-			[wayr6 § 0 155]
+			[wayr6 § 0 162]
 			[]
-			[wayl7 § 0 158]
+			[wayl7 § 0 165]
 			[]
-			[wayr7 § 0 160]
+			[wayr7 § 0 167]
 			[]
-			[wayl8 zCWaypoint 0 161]
+			[wayl8 zCWaypoint 0 168]
 				wpName=string:SHIP_WINCH_HERO
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:2935.73804 2758.93188 -11913.5498
 				direction=vec3:0.802559853 0 -0.596544445
 			[]
-			[wayr8 § 0 159]
+			[wayr8 § 0 166]
 			[]
-			[wayl9 zCWaypoint 0 162]
+			[wayl9 zCWaypoint 0 169]
 				wpName=string:SHIP_BLOCKED_DOOR_OUTSIDE_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3152.89868 2621.42065 -10948.3564
 				direction=vec3:-0.460571736 0 0.887568295
 			[]
-			[wayr9 zCWaypoint 0 163]
+			[wayr9 zCWaypoint 0 170]
 				wpName=string:SHIP_BLOCKED_DOOR_INSIDE_BARON
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3082.82715 2619.61816 -10474.6221
 				direction=vec3:0.416409254 0 -0.909122407
 			[]
-			[wayl10 § 0 162]
+			[wayl10 § 0 169]
 			[]
-			[wayr10 zCWaypoint 0 164]
+			[wayr10 zCWaypoint 0 171]
 				wpName=string:SHIP_BLOCKED_DOOR_CLIMB_004
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3524.77271 2637.91138 -11151.5967
 				direction=vec3:-0.780082226 0 0.625667334
 			[]
-			[wayl11 zCWaypoint 0 165]
+			[wayl11 zCWaypoint 0 172]
 				wpName=string:REEF_LEVEL2_002
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3616.70093 2535.66406 -9691.93555
 				direction=vec3:-0.993282497 0 -0.115714289
 			[]
-			[wayr11 zCWaypoint 0 166]
+			[wayr11 zCWaypoint 0 173]
 				wpName=string:SHIP_BLOCKED_DOOR_CLIMB
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3644.38867 2613.68384 -10412.541
 				direction=vec3:-0.183184877 0 -0.983078539
 			[]
-			[wayl12 zCWaypoint 0 167]
+			[wayl12 zCWaypoint 0 174]
 				wpName=string:SHIP_BLOCKED_DOOR_INSIDE_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3429.14063 2608.84009 -10398.7236
 				direction=vec3:-0.350898117 0 -0.936389744
 			[]
-			[wayr12 § 0 166]
+			[wayr12 § 0 173]
 			[]
-			[wayl13 § 0 164]
+			[wayl13 § 0 171]
 			[]
-			[wayr13 zCWaypoint 0 168]
+			[wayr13 zCWaypoint 0 175]
 				wpName=string:REEF_LEVEL2_003
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3108.40723 2628.14185 -11045.3828
 				direction=vec3:-0.069656916 0 -0.997570992
 			[]
-			[wayl14 zCWaypoint 0 169]
+			[wayl14 zCWaypoint 0 176]
 				wpName=string:SHIP_BLOCKED_DOOR_CLIMB_003
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:3370.10181 3000.42334 -10810.1064
+				position=vec3:3370.10181 3000.4231 -10810.1064
 				direction=vec3:0.256872088 0 -0.966445506
 			[]
-			[wayr14 § 0 164]
+			[wayr14 § 0 171]
 			[]
-			[wayl15 zCWaypoint 0 170]
+			[wayl15 zCWaypoint 0 177]
 				wpName=string:SHIP_BLOCKED_DOOR_CLIMB_002
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:3419.42969 2997.55054 -10577.4629
+				position=vec3:3419.51636 2997.6311 -10577.3584
 				direction=vec3:-0.931284606 0 -0.364292532
 			[]
-			[wayr15 § 0 169]
+			[wayr15 § 0 176]
 			[]
-			[wayl16 zCWaypoint 0 171]
+			[wayl16 zCWaypoint 0 178]
 				wpName=string:SHIP_BLOCKED_DOOR_CLIMB_001
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3547.20679 2640.08179 -10579.6855
 				direction=vec3:-0.943871915 0 -0.330250472
 			[]
-			[wayr16 § 0 170]
+			[wayr16 § 0 177]
 			[]
-			[wayl17 § 0 166]
+			[wayl17 § 0 173]
 			[]
-			[wayr17 § 0 171]
+			[wayr17 § 0 178]
 			[]
-			[wayl18 § 0 162]
+			[wayl18 § 0 169]
 			[]
-			[wayr18 § 0 168]
+			[wayr18 § 0 175]
 			[]
-			[wayl19 § 0 163]
+			[wayl19 § 0 170]
 			[]
-			[wayr19 zCWaypoint 0 172]
+			[wayr19 zCWaypoint 0 179]
 				wpName=string:SHIP_HARPIE_003
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3175.71338 2566.79932 -10153.7969
 				direction=vec3:0.601166725 0 0.799123645
 			[]
-			[wayl20 § 0 168]
+			[wayl20 § 0 175]
 			[]
-			[wayr20 zCWaypoint 0 173]
+			[wayr20 zCWaypoint 0 180]
 				wpName=string:SHIP_WINCH_BARON
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3244.50537 2743.06909 -11813.6758
 				direction=vec3:-0.48419261 0 -0.874943972
 			[]
-			[wayl21 § 0 168]
+			[wayl21 § 0 175]
 			[]
-			[wayr21 zCWaypoint 0 174]
+			[wayr21 zCWaypoint 0 181]
 				wpName=string:SHIP_WINCH_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3067.9563 2723.56836 -11690.8984
 				direction=vec3:0.148570672 0 -0.988877058
 			[]
-			[wayl22 § 0 161]
+			[wayl22 § 0 168]
 			[]
-			[wayr22 § 0 174]
+			[wayr22 § 0 181]
 			[]
-			[wayl23 § 0 161]
+			[wayl23 § 0 168]
 			[]
-			[wayr23 § 0 173]
+			[wayr23 § 0 180]
 			[]
-			[wayl24 zCWaypoint 0 175]
+			[wayl24 zCWaypoint 0 182]
 				wpName=string:SHIP_HARPIE_006
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3439.66919 2491.073 -9047.93652
 				direction=vec3:-0.414364636 0 -0.91011095
 			[]
-			[wayr24 zCWaypoint 0 176]
+			[wayr24 zCWaypoint 0 183]
 				wpName=string:SHIP_HARPIE_001
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3508.56421 2514.27026 -9381.46484
 				direction=vec3:0.664010823 0 -0.747722924
 			[]
-			[wayl25 zCWaypoint 0 177]
+			[wayl25 zCWaypoint 0 184]
 				wpName=string:SHIP_HARPIE_007
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:2779.71753 2520.83228 -9496.24316
+				position=vec3:2779.71753 2520.83252 -9496.24316
 				direction=vec3:0.439641565 0 -0.898173273
 			[]
-			[wayr25 zCWaypoint 0 178]
+			[wayr25 zCWaypoint 0 185]
 				wpName=string:SHIP_HARPIE_005
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3000.30762 2546.63965 -9868.80176
 				direction=vec3:0.664005876 0 -0.747727275
 			[]
-			[wayl26 zCWaypoint 0 179]
+			[wayl26 zCWaypoint 0 186]
 				wpName=string:SHIP_HARPIE_004
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:3127.06055 2496.93604 -9139.43066
+				position=vec3:3127.06055 2496.93579 -9139.43066
 				direction=vec3:0.396610469 0 -0.917986989
 			[]
-			[wayr26 § 0 177]
+			[wayr26 § 0 184]
 			[]
-			[wayl27 § 0 179]
+			[wayl27 § 0 186]
 			[]
-			[wayr27 § 0 175]
+			[wayr27 § 0 182]
 			[]
-			[wayl28 zCWaypoint 0 180]
+			[wayl28 zCWaypoint 0 187]
 				wpName=string:L1
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1221.35706 615.952087 -6110.73975
 				direction=vec3:0.45399034 0 -0.89100647
 			[]
-			[wayr28 zCWaypoint 0 181]
+			[wayr28 zCWaypoint 0 188]
 				wpName=string:REEF_LEVEL1_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1617.73254 615.952148 -6845.58887
 				direction=vec3:0 0 1
 			[]
-			[wayl29 zCWaypoint 0 182]
+			[wayl29 zCWaypoint 0 189]
 				wpName=string:L0
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1128.70898 181.253342 -6013.4707
 				direction=vec3:0.70710665 0 -0.707106769
 			[]
-			[wayr29 § 0 180]
+			[wayr29 § 0 187]
 			[]
-			[wayl30 zCWaypoint 0 183]
+			[wayl30 zCWaypoint 0 190]
 				wpName=string:REEF_LEVEL0_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:1179.10779 181.253326 -5716.83496
+				position=vec3:1179.10779 181.253311 -5716.83496
 				direction=vec3:0.939691603 0 -0.342019916
 			[]
-			[wayr30 § 0 182]
+			[wayr30 § 0 189]
 			[]
-			[wayl31 zCWaypoint 0 184]
+			[wayl31 zCWaypoint 0 191]
 				wpName=string:SLOPE_APPROACH_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:845.928467 866.048157 -4000.26611
+				position=vec3:845.928467 866.048096 -4000.26611
 				direction=vec3:0 0 1
 			[]
-			[wayr31 zCWaypoint 0 185]
+			[wayr31 zCWaypoint 0 192]
 				wpName=string:SLOPE_RIGGER_BELOW
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:2268.29224 139.367157 -3585.25195
 				direction=vec3:0 0 1
 			[]
-			[wayl32 zCWaypoint 0 186]
+			[wayl32 zCWaypoint 0 193]
 				wpName=string:ROAD_ROCKSLIDE_BARON
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-482.594849 557.095459 -4488.33838
 				direction=vec3:0.190808982 0 0.981626034
 			[]
-			[wayr32 § 0 184]
+			[wayr32 § 0 191]
 			[]
-			[wayl33 zCWaypoint 0 187]
+			[wayl33 zCWaypoint 0 194]
 				wpName=string:SEEK_PLANKS_FOREST
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-2057.03662 -50.8268738 -3097.34375
+				position=vec3:-2057.03662 -50.8268585 -3097.34375
 				direction=vec3:-0.98162663 0 -0.190808699
 			[]
-			[wayr33 zCWaypoint 0 188]
+			[wayr33 zCWaypoint 0 195]
 				wpName=string:BRIDGE_BARON_PLANKS_DELIVERED
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-893.445618 15.0916748 -2926.54565
+				position=vec3:-893.445618 15.091671 -2926.54565
 				direction=vec3:0.999987006 0.000139233496 0.00511091202
 			[]
-			[wayl34 zCWaypoint 0 189]
+			[wayl34 zCWaypoint 0 196]
 				wpName=string:BRIDGE_BARON
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-839 1.82636261 -2835
+				position=vec3:-839 1.82638168 -2835
 				direction=vec3:0.866025329 0 0.499999911
 			[]
-			[wayr34 § 0 188]
+			[wayr34 § 0 195]
 			[]
-			[wayl35 zCWaypoint 0 190]
+			[wayl35 zCWaypoint 0 197]
 				wpName=string:BRIDGE_REPAIR_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-789 10.247982 -2991
 				direction=vec3:0 0 1
 			[]
-			[wayr35 § 0 188]
+			[wayr35 § 0 195]
 			[]
-			[wayl36 zCWaypoint 0 191]
+			[wayl36 zCWaypoint 0 198]
 				wpName=string:BRIDGE_REPAIR_HERO
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-725.217285 9.11249542 -3037.51904
+				position=vec3:-725.217285 9.11250305 -3037.51904
 				direction=vec3:0 0 1
 			[]
-			[wayr36 § 0 190]
+			[wayr36 § 0 197]
 			[]
-			[wayl37 zCWaypoint 0 192]
+			[wayl37 zCWaypoint 0 199]
 				wpName=string:BRIDGE_OBSERVE_BARON
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-646.225769 8.65856552 -3034.18799
+				position=vec3:-646.225769 8.65856171 -3034.18799
 				direction=vec3:0.838670433 0 -0.544639111
 			[]
-			[wayr37 § 0 191]
+			[wayr37 § 0 198]
 			[]
-			[wayl38 zCWaypoint 0 193]
+			[wayl38 zCWaypoint 0 200]
 				wpName=string:BRIDGE_REPAIRED_BARON
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-555.893005 210.71138 -3664.46826
+				position=vec3:-555.893005 210.711411 -3664.46826
 				direction=vec3:0 0 1
 			[]
-			[wayr38 § 0 190]
+			[wayr38 § 0 197]
 			[]
-			[wayl39 zCWaypoint 0 194]
+			[wayl39 zCWaypoint 0 201]
 				wpName=string:BRIDGE_REPAIRED_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-456.689728 164.875015 -3534.05298
+				position=vec3:-456.689728 164.874985 -3534.05298
 				direction=vec3:-0.761159897 0.203952238 0.615661502
 			[]
-			[wayr39 § 0 190]
+			[wayr39 § 0 197]
 			[]
-			[wayl40 § 0 194]
+			[wayl40 § 0 201]
 			[]
-			[wayr40 § 0 193]
+			[wayr40 § 0 200]
 			[]
-			[wayl41 zCWaypoint 0 195]
+			[wayl41 zCWaypoint 0 202]
 				wpName=string:HUNT_MOLERAT_HOLE
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-2334.20679 -56.2264252 -3193.9978
 				direction=vec3:-0.992099345 0.104273811 0.0697565749
 			[]
-			[wayr41 zCWaypoint 0 196]
+			[wayr41 zCWaypoint 0 203]
 				wpName=string:HUNT_MOLERAT_HOLE_INSIDE
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-3210.62573 -52.0504913 -3005.51514
 				direction=vec3:0 0 1
 			[]
-			[wayl42 § 0 187]
+			[wayl42 § 0 194]
 			[]
-			[wayr42 § 0 195]
+			[wayr42 § 0 202]
 			[]
-			[wayl43 zCWaypoint 0 197]
+			[wayl43 zCWaypoint 0 204]
 				wpName=string:SEEK_PLANKS_CAPE
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:270 251.784348 -2003.00012
 				direction=vec3:0.734203219 0.318165123 0.599761724
 			[]
-			[wayr43 zCWaypoint 0 198]
+			[wayr43 zCWaypoint 0 205]
 				wpName=string:SEEK_PLANKS_CAPE_GROTTO
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:1497 283.562469 -2060
+				position=vec3:1497 283.5625 -2060
 				direction=vec3:-5.96046448e-008 0 -0.999999702
 			[]
-			[wayl44 zCWaypoint 0 199]
+			[wayl44 zCWaypoint 0 206]
 				wpName=string:WP01
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-833.612671 -22.9370728 -2197.302
+				position=vec3:-833.612671 -22.9370575 -2197.302
 				direction=vec3:0 0 1
 			[]
-			[wayr44 § 0 197]
+			[wayr44 § 0 204]
 			[]
-			[wayl45 § 0 199]
+			[wayl45 § 0 206]
 			[]
-			[wayr45 zCWaypoint 0 200]
+			[wayr45 zCWaypoint 0 207]
 				wpName=string:SEEK_PLANKS_BARN
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-1277 277.676514 -977
+				position=vec3:-1277 277.676483 -977
 				direction=vec3:0 0 1
 			[]
-			[wayl46 § 0 190]
+			[wayl46 § 0 197]
 			[]
-			[wayr46 § 0 187]
+			[wayr46 § 0 194]
 			[]
-			[wayl47 zCWaypoint 0 201]
+			[wayl47 zCWaypoint 0 208]
 				wpName=string:ARRIVAL_BARON
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:95 -136.465927 -117
 				direction=vec3:-0.499999702 0.224143863 0.836516261
 			[]
-			[wayr47 zCWaypoint 0 202]
+			[wayr47 zCWaypoint 0 209]
 				wpName=string:ARRIVAL_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:46 -147.176117 -144
 				direction=vec3:0.258818924 0 0.965925217
 			[]
-			[wayl48 § 0 190]
+			[wayl48 § 0 197]
 			[]
-			[wayr48 § 0 189]
+			[wayr48 § 0 196]
 			[]
-			[wayl49 § 0 199]
+			[wayl49 § 0 206]
 			[]
-			[wayr49 § 0 189]
+			[wayr49 § 0 196]
 			[]
-			[wayl50 § 0 202]
+			[wayl50 § 0 209]
 			[]
-			[wayr50 zCWaypoint 0 203]
+			[wayr50 zCWaypoint 0 210]
 				wpName=string:SEEK_PLANKS_ARRIVAL_BAY
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-150 -95.3257751 -904
 				direction=vec3:0 0 1
 			[]
-			[wayl51 § 0 201]
+			[wayl51 § 0 208]
 			[]
-			[wayr51 § 0 203]
+			[wayr51 § 0 210]
 			[]
-			[wayl52 § 0 199]
+			[wayl52 § 0 206]
 			[]
-			[wayr52 § 0 203]
+			[wayr52 § 0 210]
 			[]
-			[wayl53 § 0 196]
+			[wayl53 § 0 203]
 			[]
-			[wayr53 zCWaypoint 0 204]
+			[wayr53 zCWaypoint 0 211]
 				wpName=string:WP2432
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-3092.24487 -164.851028 -2453.47339
 				direction=vec3:0 0 1
 			[]
-			[wayl54 § 0 200]
+			[wayl54 § 0 207]
 			[]
-			[wayr54 zCWaypoint 0 205]
+			[wayr54 zCWaypoint 0 212]
 				wpName=string:TOT
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-865.523987 271.253174 -590.911377
 				direction=vec3:0 0 1
 			[]
-			[wayl55 § 0 192]
+			[wayl55 § 0 199]
 			[]
-			[wayr55 zCWaypoint 0 206]
+			[wayr55 zCWaypoint 0 213]
 				wpName=string:BRIDGE_OBSERVE_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-601.773254 -0.953582764 -2977.26025
+				position=vec3:-601.773254 -0.953556061 -2977.26025
 				direction=vec3:0.190808922 0 -0.981627226
 			[]
-			[wayl56 § 0 192]
+			[wayl56 § 0 199]
 			[]
-			[wayr56 § 0 190]
+			[wayr56 § 0 197]
 			[]
-			[wayl57 § 0 192]
+			[wayl57 § 0 199]
 			[]
-			[wayr57 § 0 189]
+			[wayr57 § 0 196]
 			[]
-			[wayl58 § 0 206]
+			[wayl58 § 0 213]
 			[]
-			[wayr58 § 0 189]
+			[wayr58 § 0 196]
 			[]
-			[wayl59 § 0 206]
+			[wayl59 § 0 213]
 			[]
-			[wayr59 § 0 199]
+			[wayr59 § 0 206]
 			[]
-			[wayl60 § 0 199]
+			[wayl60 § 0 206]
 			[]
-			[wayr60 § 0 192]
+			[wayr60 § 0 199]
 			[]
-			[wayl61 § 0 204]
+			[wayl61 § 0 211]
 			[]
-			[wayr61 zCWaypoint 0 207]
+			[wayr61 zCWaypoint 0 214]
 				wpName=string:HUNT_MOLERAT_BUTCHER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-2870.96216 -165.781342 -2324.51318
+				position=vec3:-2870.96216 -165.781326 -2324.51318
 				direction=vec3:-0.156434536 0 -0.987687886
 			[]
-			[wayl62 § 0 193]
+			[wayl62 § 0 200]
 			[]
-			[wayr62 § 0 186]
+			[wayr62 § 0 193]
 			[]
-			[wayl63 § 0 185]
+			[wayl63 § 0 192]
 			[]
-			[wayr63 zCWaypoint 0 208]
+			[wayr63 zCWaypoint 0 215]
 				wpName=string:DETOUR_SHIP_OBSERVE_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:2351.5769 47.8488388 -4168.13428
+				position=vec3:2351.5769 47.8488617 -4168.13428
 				direction=vec3:-0.642787337 0 -0.766044021
 			[]
-			[wayl64 § 0 208]
+			[wayl64 § 0 215]
 			[]
-			[wayr64 zCWaypoint 0 209]
+			[wayr64 zCWaypoint 0 216]
 				wpName=string:EKAHF
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:189.25769 116.356415 -5099.71826
+				position=vec3:189.25769 116.3564 -5099.71826
 				direction=vec3:0.642787397 0 -0.766044199
 			[]
-			[wayl65 § 0 183]
+			[wayl65 § 0 190]
 			[]
-			[wayr65 § 0 209]
+			[wayr65 § 0 216]
 			[]
-			[wayl66 zCWaypoint 0 210]
+			[wayl66 zCWaypoint 0 217]
 				wpName=string:CAMP_REACHED_BARON
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-397.867004 46.5212631 -5709.60742
+				position=vec3:-397.867004 46.5212708 -5709.60742
 				direction=vec3:0.642787397 0 -0.766044199
 			[]
-			[wayr66 § 0 209]
+			[wayr66 § 0 216]
 			[]
-			[wayl67 § 0 210]
+			[wayl67 § 0 217]
 			[]
-			[wayr67 zCWaypoint 0 211]
+			[wayr67 zCWaypoint 0 218]
 				wpName=string:CAMP_REACHED_HERO
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-483.926819 53.9057846 -5742.97852
 				direction=vec3:0.999999821 0 2.98023224e-008
 			[]
-			[wayl68 zCWaypoint 0 212]
+			[wayl68 zCWaypoint 0 219]
 				wpName=string:CAMP_REACHED_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-389.450195 44.0687828 -5793.47266
+				position=vec3:-389.450195 44.0687904 -5793.47266
 				direction=vec3:0 0 1
 			[]
-			[wayr68 § 0 211]
+			[wayr68 § 0 218]
 			[]
-			[wayl69 § 0 212]
+			[wayl69 § 0 219]
 			[]
-			[wayr69 § 0 210]
+			[wayr69 § 0 217]
 			[]
-			[wayl70 § 0 212]
+			[wayl70 § 0 219]
 			[]
-			[wayr70 zCWaypoint 0 213]
+			[wayr70 zCWaypoint 0 220]
 				wpName=string:HERMIT_BENCH
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-3090.55688 147.145081 -8940.35352
+				position=vec3:-3090.55688 -93.1839294 -8940.35352
 				direction=vec3:0 0 1
 			[]
-			[wayl71 § 0 212]
+			[wayl71 § 0 219]
 			[]
-			[wayr71 zCWaypoint 0 214]
+			[wayr71 zCWaypoint 0 221]
 				wpName=string:CAMP_HARPIE_01
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-257.41684 26.1784897 -6072.65723
+				position=vec3:-257.41684 26.1785011 -6072.65723
 				direction=vec3:0 0 1
 			[]
-			[wayl72 § 0 212]
+			[wayl72 § 0 219]
 			[]
-			[wayr72 zCWaypoint 0 215]
+			[wayr72 zCWaypoint 0 222]
 				wpName=string:CAMP_HARPIE_02
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-77.9113388 18.296093 -5624.354
 				direction=vec3:-0.642787337 0 -0.766044021
 			[]
-			[wayl73 § 0 215]
+			[wayl73 § 0 222]
 			[]
-			[wayr73 § 0 214]
+			[wayr73 § 0 221]
 			[]
-			[wayl74 § 0 210]
+			[wayl74 § 0 217]
 			[]
-			[wayr74 zCWaypoint 0 216]
+			[wayr74 zCWaypoint 0 223]
 				wpName=string:CAMP_HARPIE_03
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-484.861359 62.8149452 -5245.35498
+				position=vec3:-484.861359 62.8149376 -5245.35498
 				direction=vec3:0.224951014 0 -0.974369705
 			[]
-			[wayl75 § 0 209]
+			[wayl75 § 0 216]
 			[]
-			[wayr75 § 0 215]
+			[wayr75 § 0 222]
 			[]
-			[wayl76 § 0 204]
+			[wayl76 § 0 211]
 			[]
-			[wayr76 zCWaypoint 0 217]
+			[wayr76 zCWaypoint 0 224]
 				wpName=string:HUNT_MOLERAT_REACHABLE_001
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-2993.57153 -155.39502 -2339.43311
 				direction=vec3:0.297001928 0 -0.95487684
 			[]
-			[wayl77 § 0 217]
+			[wayl77 § 0 224]
 			[]
-			[wayr77 zCWaypoint 0 218]
+			[wayr77 zCWaypoint 0 225]
 				wpName=string:HUNT_MOLERAT_REACHABLE_002
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-3122.82666 -159.683273 -2278.02246
 				direction=vec3:0.567219675 0 -0.823566496
 			[]
-			[wayl78 § 0 218]
+			[wayl78 § 0 225]
 			[]
-			[wayr78 zCWaypoint 0 219]
+			[wayr78 zCWaypoint 0 226]
 				wpName=string:HUNT_MOLERAT_REACHABLE_003
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-3221.48535 -141.408081 -1670.26575
 				direction=vec3:-0.555698097 0 0.831384182
 			[]
-			[wayl79 § 0 219]
+			[wayl79 § 0 226]
 			[]
-			[wayr79 zCWaypoint 0 220]
+			[wayr79 zCWaypoint 0 227]
 				wpName=string:HUNT_MOLERAT_REACHABLE_004
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-3353.72876 -136.694168 -1108.53479
 				direction=vec3:-0.347253561 0 0.937771261
 			[]
-			[wayl80 § 0 220]
+			[wayl80 § 0 227]
 			[]
-			[wayr80 zCWaypoint 0 221]
+			[wayr80 zCWaypoint 0 228]
 				wpName=string:HUNT_MOLERAT_REACHABLE_005
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-3717.67139 -154.663879 -1053.79565
 				direction=vec3:-0.993607104 0 0.112893358
 			[]
-			[wayl81 § 0 221]
+			[wayl81 § 0 228]
 			[]
-			[wayr81 zCWaypoint 0 222]
+			[wayr81 zCWaypoint 0 229]
 				wpName=string:HUNT_MOLERAT_UNREACHABLE_002
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-3844.92261 -160.716827 -1022.22369
 				direction=vec3:0.995359421 0 -0.0962273851
 			[]
-			[wayl82 § 0 221]
+			[wayl82 § 0 228]
 			[]
-			[wayr82 zCWaypoint 0 223]
+			[wayr82 zCWaypoint 0 230]
 				wpName=string:HUNT_MOLERAT_UNREACHABLE_001
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:-3844.44678 -162.797562 -1135.99878
 				direction=vec3:0.926540911 0 0.376111269
 			[]
-			[wayl83 § 0 222]
+			[wayl83 § 0 229]
 			[]
-			[wayr83 § 0 223]
+			[wayr83 § 0 230]
 			[]
-			[wayl84 zCWaypoint 0 224]
+			[wayl84 zCWaypoint 0 231]
 				wpName=string:VAGRANT_02
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-2022.96558 75.0548553 -11823.7881
+				position=vec3:-2022.96558 -93.1837006 -11823.7881
 				direction=vec3:0.963133574 0 0.268925726
 			[]
-			[wayr84 zCWaypoint 0 225]
+			[wayr84 zCWaypoint 0 232]
 				wpName=string:VAGRANT_01
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-1908.81323 70.5948639 -11800.4639
+				position=vec3:-1908.81323 -93.1837006 -11800.4639
 				direction=vec3:-0.995336354 0 0.0961802751
 			[]
-			[wayl85 § 0 224]
+			[wayl85 § 0 231]
 			[]
-			[wayr85 zCWaypoint 0 226]
+			[wayr85 zCWaypoint 0 233]
 				wpName=string:PATH_001
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-2460.34033 109.124313 -9568.73926
+				position=vec3:-2460.34033 -93.1838837 -9568.73926
 				direction=vec3:-0.216089576 0 -0.976373613
 			[]
-			[wayl86 § 0 226]
+			[wayl86 § 0 233]
 			[]
-			[wayr86 § 0 213]
+			[wayr86 § 0 220]
 			[]
-			[wayl87 § 0 226]
+			[wayl87 § 0 233]
 			[]
-			[wayr87 § 0 214]
+			[wayr87 § 0 221]
 			[]
-			[wayl88 zCWaypoint 0 227]
+			[wayl88 zCWaypoint 0 234]
 				wpName=string:REEF_LEVEL1_RIGGER_FOLIANT
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:1697.87427 615.952087 -6221.51563
 				direction=vec3:-0.966079772 0 0.25807023
 			[]
-			[wayr88 § 0 180]
+			[wayr88 § 0 187]
 			[]
-			[wayl89 § 0 227]
+			[wayl89 § 0 234]
 			[]
-			[wayr89 § 0 181]
+			[wayr89 § 0 188]
 			[]
-			[wayl90 zCWaypoint 0 228]
+			[wayl90 zCWaypoint 0 235]
 				wpName=string:REEF_LEVEL2_HERO
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:5457.43213 2153.55322 -8989.03711
 				direction=vec3:-0.264814258 0 -0.964299381
 			[]
-			[wayr90 zCWaypoint 0 229]
+			[wayr90 zCWaypoint 0 236]
 				wpName=string:REEF_LEVEL2_BARON
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:5314.24219 2208.99854 -9147.8252
 				direction=vec3:0.995841026 0 0.0906997696
 			[]
-			[wayl91 § 0 228]
+			[wayl91 § 0 235]
 			[]
-			[wayr91 zCWaypoint 0 230]
+			[wayr91 zCWaypoint 0 237]
 				wpName=string:REEF_LEVEL2_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:5489.33105 2206.03809 -9139.34668
 				direction=vec3:-0.960875809 0 0.276913583
 			[]
-			[wayl92 § 0 229]
+			[wayl92 § 0 236]
 			[]
-			[wayr92 § 0 230]
+			[wayr92 § 0 237]
 			[]
-			[wayl93 § 0 229]
+			[wayl93 § 0 236]
 			[]
-			[wayr93 zCWaypoint 0 231]
+			[wayr93 zCWaypoint 0 238]
 				wpName=string:REEF_LEVEL2_001
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:4819.22656 2252.00073 -9587.62109
 				direction=vec3:-0.992955327 0 -0.118489139
 			[]
-			[wayl94 § 0 231]
+			[wayl94 § 0 238]
 			[]
-			[wayr94 § 0 165]
+			[wayr94 § 0 172]
 			[]
-			[wayl95 § 0 168]
+			[wayl95 § 0 175]
 			[]
-			[wayr95 § 0 159]
+			[wayr95 § 0 166]
 			[]
-			[wayl96 § 0 165]
+			[wayl96 § 0 172]
 			[]
-			[wayr96 § 0 176]
+			[wayr96 § 0 183]
 			[]
-			[wayl97 § 0 176]
+			[wayl97 § 0 183]
 			[]
-			[wayr97 zCWaypoint 0 232]
+			[wayr97 zCWaypoint 0 239]
 				wpName=string:SHIP_HARPIE_002
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3390.09424 2536.2749 -9708.25
 				direction=vec3:0.984338582 0 -0.176288322
 			[]
-			[wayl98 § 0 232]
+			[wayl98 § 0 239]
 			[]
-			[wayr98 § 0 172]
+			[wayr98 § 0 179]
 			[]
-			[wayl99 § 0 176]
+			[wayl99 § 0 183]
 			[]
-			[wayr99 § 0 179]
+			[wayr99 § 0 186]
 			[]
-			[wayl100 § 0 179]
+			[wayl100 § 0 186]
 			[]
-			[wayr100 § 0 232]
+			[wayr100 § 0 239]
 			[]
-			[wayl101 § 0 165]
+			[wayl101 § 0 172]
 			[]
-			[wayr101 § 0 232]
+			[wayr101 § 0 239]
 			[]
-			[wayl102 § 0 232]
+			[wayl102 § 0 239]
 			[]
-			[wayr102 § 0 178]
+			[wayr102 § 0 185]
 			[]
-			[wayl103 § 0 178]
+			[wayl103 § 0 185]
 			[]
-			[wayr103 § 0 172]
+			[wayr103 § 0 179]
 			[]
-			[wayl104 § 0 178]
+			[wayl104 § 0 185]
 			[]
-			[wayr104 § 0 179]
+			[wayr104 § 0 186]
 			[]
-			[wayl105 § 0 165]
+			[wayl105 § 0 172]
 			[]
-			[wayr105 § 0 172]
+			[wayr105 § 0 179]
 			[]
-			[wayl106 § 0 168]
+			[wayl106 § 0 175]
 			[]
-			[wayr106 § 0 172]
+			[wayr106 § 0 179]
 			[]
-			[wayl107 § 0 174]
+			[wayl107 § 0 181]
 			[]
-			[wayr107 § 0 173]
+			[wayr107 § 0 180]
 			[]
-			[wayl108 zCWaypoint 0 233]
+			[wayl108 zCWaypoint 0 240]
 				wpName=string:SHIP_GROTTO_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:3830.44751 469.53949 -12151.5615
+				position=vec3:3830.44751 469.539429 -12151.5615
 				direction=vec3:-0.925032437 0 -0.379888028
 			[]
-			[wayr108 zCWaypoint 0 234]
+			[wayr108 zCWaypoint 0 241]
 				wpName=string:SHIP_GROTTO_BARON
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3803.36572 470.055695 -12065.2451
 				direction=vec3:-0.815298796 0 -0.579033732
 			[]
-			[wayl109 § 0 233]
+			[wayl109 § 0 240]
 			[]
-			[wayr109 zCWaypoint 0 235]
+			[wayr109 zCWaypoint 0 242]
 				wpName=string:SHIP_GROTTO_HERO
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:3914.75928 469.613098 -12063.9326
 				direction=vec3:-0.925032437 0 -0.379888028
 			[]
-			[wayl110 § 0 234]
+			[wayl110 § 0 241]
 			[]
-			[wayr110 § 0 235]
+			[wayr110 § 0 242]
 			[]
-			[wayl111 § 0 160]
+			[wayl111 § 0 167]
 			[]
-			[wayr111 § 0 156]
+			[wayr111 § 0 163]
 			[]
 		[]
 	[]

@@ -1,9 +1,3 @@
-func void MIS_Final_EndGameCutscene()
-{
-    PlayVideo("Credits.bik");
-    //ExitGame();
-};
-
 func void MIS_Final_TransitionToOutro()
 {
 	Final_BaronKilledBeforeOutro = Npc_IsDead(Baron);
@@ -184,7 +178,7 @@ func int DIA_Baron_OutroChainLoweredIntro_Condition()
 
 func void DIA_Rigger_OutroChainLoweredRiggerAlive_Info()
 {
-    AI_TurnToNpc(Rigger, self);
+	AI_TurnToNpc(Rigger, self);
 	TRIA_Next(Rigger);
 	TRIA_Wait();
 	AI_LookAtNpc(self, Rigger);
@@ -551,6 +545,96 @@ func void DIA_Baron_OutroHeroDecisionObey_Info()
 	AI_StopProcessInfos(self);
 	AI_WaitTillEnd(hero, self);
 	AI_Function(hero, MIS_Final_EndGameCutscene);
+};
+
+// -----------------------------------------------------------------------------
+// Final cutscene
+// -----------------------------------------------------------------------------
+
+var int Final_CutsceneStarted;
+
+func void MIS_Final_ProcessCutsceneInfos()
+{
+	Wld_InsertNpc(Final_StorytellerProxy, "FINAL_OUTRO_01");
+	Wld_SendTrigger("CAM_FINAL_OUTRO");
+	Ai_ProcessInfos(hero);
+};
+
+func void MIS_Final_EndGameCutscene()
+{
+	DiaCAM_Disable();
+	Final_CutsceneStarted = true;
+	AI_Teleport(hero, "FINAL_OUTRO_01");
+	FF_ApplyOnceExtGT(MIS_Final_ProcessCutsceneInfos, 100, 1);
+    //PlayVideo("Credits.bik");
+    //ExitGame();
+};
+
+func void MIS_Final_FinishCutscene()
+{
+	AI_StopProcessInfos(hero);
+	Wld_SendUntrigger("CAM_FINAL_OUTRO");
+	DiaCAM_Enable();
+};
+
+instance Final_StorytellerProxy (Npc_Default)
+{	
+	name =							"Рассказчик";
+	npctype =						npctype_Main;
+	guild =							GIL_NONE;      
+	level =							1000;
+	voice =							7;
+	id =							107;
+	
+	Mdl_SetVisual		(self,"HUMANS.MDS");
+	Mdl_ApplyOverlayMds	(self,"Humans_Tired.mds");
+
+	Mdl_SetModelScale		(self, 0.01, 0.6, 0.01);
+	
+	self.aivar[AIV_IMPORTANT] = TRUE;
+	self.aivar[AIV_INVINCIBLE] = TRUE;
+	
+	fight_tactic	=	FAI_HUMAN_COWARD;                           
+	senses = SENSE_SEE|SENSE_HEAR|SENSE_SMELL;
+	daily_routine = Rtn_start_107;
+};
+
+func void Rtn_start_107 ()
+{
+	TA_Min	(self,23,00,06,00,ZS_DialogueProxy,"FINAL_OUTRO_01");
+	TA_Min	(self,23,00,06,00,ZS_DialogueProxy,"FINAL_OUTRO_01");
+};
+
+instance DIA_FinalCutscene (C_INFO)
+{
+    npc         = PC_Hero;
+    nr          = 1;
+    condition   = DIA_FinalCutscene_Condition;
+    information = DIA_FinalCutscene_Info;
+    permanent   = false;
+	important   = true;
+	description = "OUTRO";
+};
+
+func int DIA_FinalCutscene_Condition()
+{
+    return Final_CutsceneStarted;
+};
+
+func void DIA_FinalCutscene_Info()
+{
+	var C_NPC proxy; 	proxy = Hlp_GetNpc(Final_StorytellerProxy); 
+	AI_Output(proxy, hero, "DIA_BARON_CRIMINAL_08_15"); //Дайте мне все объяснить! Я не преступник!
+	AI_Output(hero, hero, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	AI_Output(proxy, hero, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
+	AI_Output(proxy, hero, "DIA_BARON_CRIMINAL_08_15"); //Дайте мне все объяснить! Я не преступник!
+	AI_Output(hero, hero, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	AI_Output(proxy, hero, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
+	AI_Output(proxy, hero, "DIA_BARON_CRIMINAL_08_15"); //Дайте мне все объяснить! Я не преступник!
+	AI_Output(hero, hero, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	AI_Output(proxy, hero, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
+	AI_WaitTillEnd(hero, proxy);
+	AI_Function(hero, MIS_Final_FinishCutscene);
 };
 
 // ------------------ Debug -------------------
