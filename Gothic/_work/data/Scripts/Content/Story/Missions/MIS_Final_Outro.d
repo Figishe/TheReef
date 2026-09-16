@@ -37,6 +37,21 @@ func void MIS_Final_InitOutro()
 	// every game load
     MIS_Final_PrintDebugStatus();
 	// TODO: Resume the outro cinematic or Baron fight after loading a save.
+
+	if !Final_BaronKilledBeforeOutro
+    {
+        FF_ApplyOnceExt(MIS_Final_MonitorBaronFight, 250, -1);
+    };
+};
+
+func void MIS_Final_OutroBaronAttacksHero()
+{
+	LogOnscreen("Outro: Baron attacks hero");
+	if Npc_GetAttitude(Baron, hero) == ATT_HOSTILE { return; };
+    hero.guild = GIL_ORG;
+	Npc_SetPermAttitude(Baron, ATT_HOSTILE);
+	Npc_SetTarget(Baron, hero);
+	AI_StartState(Baron, ZS_Attack, 0, "");
 };
 
 func void MIS_Final_StartupOutro()
@@ -63,6 +78,8 @@ func void MIS_Final_StartupOutro()
 		Wld_InsertNpc(NPC_Baron, "SHIP_GROTTO_BARON");
 		Baron = Hlp_GetNpc(NPC_Baron);
         Baron.flags = Baron.flags - (Baron.flags & NPC_FLAG_IMMORTAL);
+		Baron.npctype = NPCTYPE_AMBIENT;
+		Npc_SetPermAttitude(Baron, ATT_NEUTRAL);
 
 		if RiggerMoral_IsGreedy() || RiggerMoral_IsScared()
 		{
@@ -115,36 +132,40 @@ func int MIS_Final_OutroLoweredConclusionReady()
 		|| MIS_Final_OutroRiggerRelationshipGiven();
 };
 
-func void MIS_Final_OutroMonitorBaronDefeated()
+func void MIS_Final_RiggerAttacksBaron()
 {
-	if !Npc_IsDead(Baron) { return; };
-
-    LogOnscreen("Outro: Baron is dead");
-	FF_Remove(MIS_Final_OutroMonitorBaronDefeated);
-    AI_Wait(hero, 1);
-	AI_Output(hero, null, "DIA_HERO_OUTRO_BARON_DEFEATED_00_15"); //Вот и все.
-    AI_Wait(hero, 1);
-    AI_Function(hero, MIS_Final_StartCutscene);
-    
+	Rigger.guild = GIL_ORG;
+    Npc_PercDisable(Rigger, PERC_ASSESSPLAYER);
+    Npc_ClearAIQueue(Rigger);
+	Npc_SetTarget(Rigger, Baron);
+    AI_StartState(Rigger, ZS_Attack, 0, "");
 };
 
-func void MIS_Final_OutroBaronAttacksHero()
+func void MIS_Final_MonitorBaronFight()
 {
-    hero.guild = GIL_ORG;
-	Npc_SetPermAttitude(Baron, ATT_HOSTILE);
-	Npc_SetTarget(Baron, hero);
-	AI_StartState(Baron, ZS_Attack, 0, "");
-	FF_ApplyOnceExt(MIS_Final_OutroMonitorBaronDefeated, 250, -1);
+	if Npc_GetAttitude(Baron, hero) != ATT_HOSTILE { return; };
+
+	if Npc_IsDead(Baron) 
+	{ 
+		LogOnscreen("Outro: Baron is dead");
+		FF_Remove(MIS_Final_MonitorBaronFight);
+		AI_Wait(hero, 1);
+		AI_Output(hero, null, "DIA_HERO_OUTRO_BARON_DEFEATED_00_15"); //Вот и все.
+		AI_Wait(hero, 1);
+		AI_Function(hero, MIS_Final_StartCutscene);
+	} else { 
+		if !Npc_IsDead(Rigger) && Npc_GetAttitude(Baron, Rigger) != ATT_HOSTILE {
+			LogOnscreen("Outro: Rigger helps hero");
+			MIS_Final_RiggerAttacksBaron();
+		};
+	};
+    
 };
 
 func void MIS_Final_OutroStartBaronFightWithRigger()
 {
     LogOnscreen("Outro: fight 2 vs 1");
-    Rigger.guild = GIL_ORG;
-    Npc_PercDisable(Rigger, PERC_ASSESSPLAYER);
-    Npc_ClearAIQueue(Rigger);
-	Npc_SetTarget(Rigger, Baron);
-    AI_StartState(Rigger, ZS_Attack, 0, "");
+    MIS_Final_RiggerAttacksBaron();
     MIS_Final_OutroBaronAttacksHero();
 };
 
@@ -165,7 +186,7 @@ instance DIA_Baron_OutroChainLoweredIntro (C_INFO)
 	condition = DIA_Baron_OutroChainLoweredIntro_Condition;
 	information = DIA_Baron_OutroChainLoweredIntro_Info;
 	permanent = false;
-	important = true;
+	important = false; // temp for testing
 };
 
 func int DIA_Baron_OutroChainLoweredIntro_Condition()
@@ -619,7 +640,7 @@ func void DIA_FinalCutscene_Info()
 
 func void MIS_Debug_Clear_FinalOutro()
 {
-	FF_Remove(MIS_Final_OutroMonitorBaronDefeated);
+	FF_Remove(MIS_Final_MonitorBaronFight);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_OutroRiggerDeadFear, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_OutroRiggerDeadGreed, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_OutroRiggerDeadNoQuestions, false);
