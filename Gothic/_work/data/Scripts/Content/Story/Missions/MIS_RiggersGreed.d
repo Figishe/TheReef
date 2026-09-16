@@ -599,18 +599,19 @@ func void DIA_Rigger_AssassinationDecline()
     if RiggerMoral_IsScared()
     {
         AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_FEAR_00_15"); //Нет никакой ловушки. Есть корабль, до которого он бы без нас не добрался.
+		AI_Function_I(hero, RiggerMoral_AddFear, -15);
         AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_FEAR_01_15"); //Мы ему нужны.
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_FEAR_02_05"); //Да? А будем ли нужны после того, как доберемся до груза?
     }
     else
     {
         AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_GREED_00_15"); //Не думаю, что стоит идти в открытый конфликт ради наживы.
+		AI_Function_I(hero, RiggerMoral_AddGreed, -15);
         AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_GREED_01_15"); //Мне обещана свобода. Лично меня это устраивает.
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_GREED_02_05"); //Все эти обещания держатся на честном слове Барона.
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_GREED_03_05"); //Думаешь, он самый благородный человек в округе?
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_GREED_04_05"); //Мы можем рассчитывать только на то, что возьмем сами. Здесь и сейчас.
     };
-    AI_Function(self, RiggerMoral_CalmDominant);
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_THINK_00_05"); //Ты подумай. Только дай знать. Хочу понимать, что я могу рассчитывать на тебя.
     AI_StopProcessInfos(self);
 };
@@ -638,6 +639,7 @@ func int DIA_Rigger_AssassinationProposalFear_Condition()
 func void DIA_Rigger_AssassinationProposalFear_Info()
 {
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_FEAR_00_05"); //Послушай, я серьезно обеспокоен.
+	AI_Function_I(self, RiggerMoral_AddFear, 5);
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_FEAR_01_05"); //Чем больше думаю над всем этим - тем больше кажется, что Барон ведет нас в ловушку.
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_FEAR_02_05"); //Я бы не хотел доходить до крайностей. Но, видимо, либо мы его остановим, либо все погибнем.
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_ASK_00_05"); //Поэтому я спрошу прямо. В решающий момент ты поддержишь меня?
@@ -665,6 +667,7 @@ func void DIA_Rigger_AssassinationProposalGreed_Info()
 {
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_00_05"); //Послушай, я тут взвесил все "за" и "против".
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_01_05"); //Те гроши, что Барон мне обещал... Да что уж там!
+	AI_Function_I(self, RiggerMoral_AddGreed, 5);
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_02_05"); //То, что он обещал тебе свободу - это ничто по сравнению с настоящей ценой.
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_03_05"); //Я бы не хотел доходить до крайностей, но либо мы договоримся...
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_04_05"); //Либо придется взять свое силой.

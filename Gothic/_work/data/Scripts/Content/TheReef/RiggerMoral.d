@@ -2,7 +2,6 @@ var int RiggerMoral_GreedScore;
 var int RiggerMoral_FearScore;
 
 const int RIGGER_MORAL_MAX_SCORE = 100;
-const int RIGGER_MORAL_CALM_AMOUNT = 20;
 var int RiggerMoral_FinalConfrontation;
 
 const string RIGGER_MORAL_COMMAND_USAGE =
@@ -130,23 +129,6 @@ func string CC_RiggerMoral(var string param)
         "Rigger moral %: ",
         IntToString(RiggerMoral_GetPercent())
     );
-};
-
-func void RiggerMoral_CalmDominant()
-{
-    var int amount;
-    amount = RiggerMoral_GreedScore - RiggerMoral_FearScore;
-    if amount > 0
-    {
-        if amount > RIGGER_MORAL_CALM_AMOUNT { amount = RIGGER_MORAL_CALM_AMOUNT; };
-        RiggerMoral_AddGreed(-amount);
-    }
-    else if amount < 0
-    {
-        amount = -amount;
-        if amount > RIGGER_MORAL_CALM_AMOUNT { amount = RIGGER_MORAL_CALM_AMOUNT; };
-        RiggerMoral_AddFear(-amount);
-    };
 };
 
 func void RiggerMoral_FinalizeConfrontation()
