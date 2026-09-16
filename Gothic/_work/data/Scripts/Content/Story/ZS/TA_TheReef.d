@@ -13,6 +13,11 @@ func void TA_FollowBaron(var int start_h, var int start_m, var int stop_h, var i
     TA_Min(self, start_h,start_m, stop_h, stop_m, ZS_FollowBaron, waypoint);
 };
 
+func void TA_ReachPC(var int start_h, var int start_m, var int stop_h, var int stop_m, var string waypoint)
+{
+    TA_Min(self, start_h,start_m, stop_h, stop_m, ZS_ReachPC, waypoint);
+};
+
 func void TA_RiggerWaitBelow(var int start_h, var int start_m, var int stop_h, var int stop_m, var string waypoint)	
 {
     TA_Min(self, start_h,start_m, stop_h, stop_m, ZS_RiggerWaitBelow, waypoint);

@@ -87,8 +87,8 @@ func void Rtn_to_bridge_101 ()
 
 func void Rtn_wait_bridge_repair_101 ()
 {	
-	TA_Stand			(00,00,	23,00,"BRIDGE_WAIT_BARON");    
-	TA_Stand			(23,00,	24,00,"BRIDGE_WAIT_BARON");     
+	TA_ReachPC			(00,00,	23,00,"BRIDGE_WAIT_BARON");
+	TA_ReachPC			(23,00,	24,00,"BRIDGE_WAIT_BARON");
 };
 
 func void Rtn_planks_delivered_101 ()
@@ -184,8 +184,6 @@ func void Rtn_ship_grotto_101 ()
 
 func void Rtn_outro_101 ()
 {
-	TA_FollowPC			(00,00,	23,00,"SHIP_GROTTO_BARON");
-	TA_FollowPC			(23,00,	24,00,"SHIP_GROTTO_BARON");
+	TA_ReachPC			(00,00,	23,00,"SHIP_GROTTO_BARON");
+	TA_ReachPC			(23,00,	24,00,"SHIP_GROTTO_BARON");
 };
-
-
