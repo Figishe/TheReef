@@ -35,6 +35,10 @@ name = "PD_ITEM_MOBSI"
 type = "string"
 
 [[data]]
+name = "PERC_DIST_DIALOG"
+type = "int"
+
+[[data]]
 name = "PD_TA_FRAME"
 type = "int"
 
@@ -240,6 +244,10 @@ returns = "void"
 
 [[functions]]
 name = "ZS_Attack"
+returns = "void"
+
+[[functions]]
+name = "ZS_ReachPC"
 returns = "void"
 
 [[functions]]

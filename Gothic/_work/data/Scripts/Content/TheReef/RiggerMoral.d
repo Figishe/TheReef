@@ -2,7 +2,8 @@ var int RiggerMoral_GreedScore;
 var int RiggerMoral_FearScore;
 
 const int RIGGER_MORAL_MAX_SCORE = 100;
-const int RIGGER_MORAL_PERCENT_NEUTRAL = 20;
+const int RIGGER_MORAL_CALM_AMOUNT = 20;
+var int RiggerMoral_FinalConfrontation;
 
 const string RIGGER_MORAL_COMMAND_USAGE =
     "rigger moral <neg/pos value>";
@@ -15,14 +16,18 @@ func int RiggerMoral_GetPercent()
     diff = RiggerMoral_GreedScore - RiggerMoral_FearScore;
     percent = (diff * 100) / RIGGER_MORAL_MAX_SCORE;
 
-    if (percent < -100)
+    // Reserve the endpoints for the final confrontation.
+    var int limit; limit = 90;
+    if RiggerMoral_FinalConfrontation { limit = 100; };
+
+    if (percent < -limit)
     {
-        return -100;
+        return -limit;
     };
 
-    if (percent > 100)
+    if (percent > limit)
     {
-        return 100;
+        return limit;
     };
 
     return percent;
@@ -31,18 +36,17 @@ func int RiggerMoral_GetPercent()
 func int RiggerMoral_IsNeutral()
 {
     var int percent; percent = RiggerMoral_GetPercent();
-    // no time searching for int abs func
-    return (percent >= -RIGGER_MORAL_PERCENT_NEUTRAL && percent <= RIGGER_MORAL_PERCENT_NEUTRAL);
+    return (percent > -RIGGER_MORAL_PERCENT_THRESHOLD && percent < RIGGER_MORAL_PERCENT_THRESHOLD);
 };
 
 func int RiggerMoral_IsScared()
 {
-    return (RiggerMoral_GetPercent() < -RIGGER_MORAL_PERCENT_NEUTRAL);
+    return (RiggerMoral_GetPercent() <= -RIGGER_MORAL_PERCENT_THRESHOLD);
 };
 
 func int RiggerMoral_IsGreedy()
 {
-    return (RiggerMoral_GetPercent() > RIGGER_MORAL_PERCENT_NEUTRAL);
+    return (RiggerMoral_GetPercent() >= RIGGER_MORAL_PERCENT_THRESHOLD);
 };
 
 func void RiggerMoral_LogValues(var int percent)
@@ -126,4 +130,37 @@ func string CC_RiggerMoral(var string param)
         "Rigger moral %: ",
         IntToString(RiggerMoral_GetPercent())
     );
+};
+
+func void RiggerMoral_CalmDominant()
+{
+    var int amount;
+    amount = RiggerMoral_GreedScore - RiggerMoral_FearScore;
+    if amount > 0
+    {
+        if amount > RIGGER_MORAL_CALM_AMOUNT { amount = RIGGER_MORAL_CALM_AMOUNT; };
+        RiggerMoral_AddGreed(-amount);
+    }
+    else if amount < 0
+    {
+        amount = -amount;
+        if amount > RIGGER_MORAL_CALM_AMOUNT { amount = RIGGER_MORAL_CALM_AMOUNT; };
+        RiggerMoral_AddFear(-amount);
+    };
+};
+
+func void RiggerMoral_FinalizeConfrontation()
+{
+    if RiggerMoral_IsNeutral() { return; };
+    RiggerMoral_FinalConfrontation = true;
+    if RiggerMoral_IsGreedy()
+    {
+        RiggerMoral_GreedScore = RiggerMoral_FearScore + RIGGER_MORAL_MAX_SCORE;
+    }
+    else
+    {
+        RiggerMoral_FearScore = RiggerMoral_GreedScore + RIGGER_MORAL_MAX_SCORE;
+    };
+    RiggerMoral_LogValues(RiggerMoral_GetPercent());
+    DisplayRiggerMoral(RiggerMoral_GetPercent());
 };

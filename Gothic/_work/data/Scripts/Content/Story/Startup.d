@@ -84,6 +84,7 @@ func void STARTUP_REEFCOAST ()
 func void INIT_REEFCOAST ()	
 {
 	INIT_GLOBAL();
+    MIS_Final_InitBaronFight();
 	FF_ApplyExt(StoryDebug_ApplyConfiguredCheckpoint, 0, 1);
 };
 

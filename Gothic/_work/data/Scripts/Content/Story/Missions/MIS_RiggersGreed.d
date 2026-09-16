@@ -557,11 +557,160 @@ func void DIA_Baron_GreedRingReturn_Info()
 };
 
 
+// ------------------ Private conspiracy -------------------
+
+// Choice callback state: unlike standalone C_INFO, choices have no told flag.
+var int RiggerAssassinationPlayerAgreed;
+
+func int MIS_RiggersGreed_CanProposeAssassination()
+{
+    return (Kapitel >= 2)
+        && !Npc_IsDead(Baron)
+        && C_RiggerFarEnoughFromBaronForPrivate()
+        && (Npc_GetDistToNpc(self, hero) <= PERC_DIST_DIALOG)
+        && !Npc_KnowsInfo(hero, DIA_Rigger_AssassinationProposalFear)
+        && !Npc_KnowsInfo(hero, DIA_Rigger_AssassinationProposalGreed);
+};
+
+func void DIA_Rigger_AssassinationClearChoices()
+{
+    Info_ClearChoices(DIA_Rigger_AssassinationProposalFear);
+    Info_ClearChoices(DIA_Rigger_AssassinationProposalGreed);
+    Info_ClearChoices(DIA_Rigger_AssassinationThoughtAbout);
+};
+
+func void DIA_Rigger_AssassinationAgree()
+{
+    DIA_Rigger_AssassinationClearChoices();
+    RiggerAssassinationPlayerAgreed = true;
+    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_AGREE_00_15"); //Я поддержу тебя.
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_AGREE_01_05"); //Другого я и не ожидал.
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_AGREE_02_05"); //Давай так - нам нужен пароль. Фраза, после которой мы готовы схватить оружие.
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_AGREE_03_05"); //Предлагаю такую: "Чайки орут!"
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_AGREE_04_05"); //Он не поймет, а у нас будет преимущество.
+    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_AGREE_05_15"); //Чайки орут. Я запомню.
+    AI_StopProcessInfos(self);
+};
+
+func void DIA_Rigger_AssassinationDecline()
+{
+    DIA_Rigger_AssassinationClearChoices();
+    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_00_15"); //Ты перегибаешь палку.
+    if RiggerMoral_IsScared()
+    {
+        AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_FEAR_00_15"); //Нет никакой ловушки. Есть корабль, до которого он бы без нас не добрался.
+        AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_FEAR_01_15"); //Мы ему нужны.
+        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_FEAR_02_05"); //Да? А будем ли нужны после того, как доберемся до груза?
+    }
+    else
+    {
+        AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_GREED_00_15"); //Не думаю, что стоит идти в открытый конфликт ради наживы.
+        AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_GREED_01_15"); //Мне обещана свобода. Лично меня это устраивает.
+        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_GREED_02_05"); //Все эти обещания держатся на честном слове Барона.
+        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_GREED_03_05"); //Думаешь, он самый благородный человек в округе?
+        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_GREED_04_05"); //Мы можем рассчитывать только на то, что возьмем сами. Здесь и сейчас.
+    };
+    AI_Function(self, RiggerMoral_CalmDominant);
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_THINK_00_05"); //Ты подумай. Только дай знать. Хочу понимать, что я могу рассчитывать на тебя.
+    AI_StopProcessInfos(self);
+};
+
+func void DIA_Rigger_AssassinationBack()
+{
+    DIA_Rigger_AssassinationClearChoices();
+};
+
+instance DIA_Rigger_AssassinationProposalFear (C_INFO)
+{
+    npc = NPC_Rigger;
+    nr = 1;
+    condition = DIA_Rigger_AssassinationProposalFear_Condition;
+    information = DIA_Rigger_AssassinationProposalFear_Info;
+    permanent = false;
+    important = true;
+};
+
+func int DIA_Rigger_AssassinationProposalFear_Condition()
+{
+    return MIS_RiggersGreed_CanProposeAssassination() && RiggerMoral_IsScared();
+};
+
+func void DIA_Rigger_AssassinationProposalFear_Info()
+{
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_FEAR_00_05"); //Послушай, я серьезно обеспокоен.
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_FEAR_01_05"); //Чем больше думаю над всем этим - тем больше кажется, что Барон ведет нас в ловушку.
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_FEAR_02_05"); //Я бы не хотел доходить до крайностей. Но, видимо, либо мы его остановим, либо все погибнем.
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_ASK_00_05"); //Поэтому я спрошу прямо. В решающий момент ты поддержишь меня?
+    Info_ClearChoices(DIA_Rigger_AssassinationProposalFear);
+    Info_AddChoice(DIA_Rigger_AssassinationProposalFear, "Я поддержу тебя.", DIA_Rigger_AssassinationAgree);
+    Info_AddChoice(DIA_Rigger_AssassinationProposalFear, "Ты перегибаешь палку.", DIA_Rigger_AssassinationDecline);
+};
+
+instance DIA_Rigger_AssassinationProposalGreed (C_INFO)
+{
+    npc = NPC_Rigger;
+    nr = 1;
+    condition = DIA_Rigger_AssassinationProposalGreed_Condition;
+    information = DIA_Rigger_AssassinationProposalGreed_Info;
+    permanent = false;
+    important = true;
+};
+
+func int DIA_Rigger_AssassinationProposalGreed_Condition()
+{
+    return MIS_RiggersGreed_CanProposeAssassination() && RiggerMoral_IsGreedy();
+};
+
+func void DIA_Rigger_AssassinationProposalGreed_Info()
+{
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_00_05"); //Послушай, я тут взвесил все "за" и "против".
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_01_05"); //Те гроши, что Барон мне обещал... Да что уж там!
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_02_05"); //То, что он обещал тебе свободу - это ничто по сравнению с настоящей ценой.
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_03_05"); //Я бы не хотел доходить до крайностей, но либо мы договоримся...
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_04_05"); //Либо придется взять свое силой.
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_ASK_00_05"); //Поэтому я спрошу прямо. В решающий момент ты поддержишь меня?
+    Info_ClearChoices(DIA_Rigger_AssassinationProposalGreed);
+    Info_AddChoice(DIA_Rigger_AssassinationProposalGreed, "Я поддержу тебя.", DIA_Rigger_AssassinationAgree);
+    Info_AddChoice(DIA_Rigger_AssassinationProposalGreed, "Ты перегибаешь палку.", DIA_Rigger_AssassinationDecline);
+};
+
+instance DIA_Rigger_AssassinationThoughtAbout (C_INFO)
+{
+    npc = NPC_Rigger;
+    nr = 1;
+    condition = DIA_Rigger_AssassinationThoughtAbout_Condition;
+    information = DIA_Rigger_AssassinationThoughtAbout_Info;
+    permanent = true;
+    important = false;
+    description = "Я подумал над твоими словами...";
+};
+
+func int DIA_Rigger_AssassinationThoughtAbout_Condition()
+{
+    return !RiggerAssassinationPlayerAgreed
+        && !Npc_IsDead(Baron)
+        && C_RiggerFarEnoughFromBaronForPrivate()
+        && (Npc_KnowsInfo(hero, DIA_Rigger_AssassinationProposalFear)
+            || Npc_KnowsInfo(hero, DIA_Rigger_AssassinationProposalGreed));
+};
+
+func void DIA_Rigger_AssassinationThoughtAbout_Info()
+{
+    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_THOUGHT_ABOUT_00_15"); //Я подумал над твоими словами...
+    Info_ClearChoices(DIA_Rigger_AssassinationThoughtAbout);
+    Info_AddChoice(DIA_Rigger_AssassinationThoughtAbout, "Я поддержу тебя.", DIA_Rigger_AssassinationAgree);
+    Info_AddChoice(DIA_Rigger_AssassinationThoughtAbout, "(Назад)", DIA_Rigger_AssassinationBack);
+};
+
 // -------------------------------- Story debug hooks ----------------------------------
 
 
 func void MIS_Debug_Clear_RiggersGreed()
 {
+    RiggerAssassinationPlayerAgreed = false;
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_AssassinationProposalFear, false);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_AssassinationProposalGreed, false);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_AssassinationThoughtAbout, false);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_TripleSalary, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_HiringConcerns, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_RiggerPayment, FALSE);
@@ -579,3 +728,9 @@ func void MIS_Debug_Finish_RiggersGreed()
     RiggerFoolBaronPlayerAgreed = true;
 };
 
+func void MIS_Debug_RiggersGreed_HeroWillHelp()
+{
+	RiggerAssassinationPlayerAgreed = true;
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_AssassinationProposalFear, true);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_AssassinationProposalGreed, true);
+};

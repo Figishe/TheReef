@@ -132,6 +132,7 @@ func void StoryDebug_Goto_Final_Grotto(var int greedScore, var int fearScore)
 {
     StoryDebug_Goto_ShipDescent();
     MIS_Debug_Finish_Cargo();
+    MIS_Debug_RiggersGreed_HeroWillHelp();
     MIS_Debug_Enter_Final_Grotto(greedScore, fearScore);
 };
 
@@ -154,5 +155,6 @@ func void StoryDebug_Goto_Final_Winch()
 {
     StoryDebug_Goto_ShipDescent();
     MIS_Debug_Finish_Cargo();
+    MIS_Debug_RiggersGreed_HeroWillHelp();
     MIS_Debug_Enter_Final_Winch();
 };

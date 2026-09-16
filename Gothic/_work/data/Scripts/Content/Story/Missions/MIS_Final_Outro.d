@@ -1,6 +1,7 @@
 func void MIS_Final_TransitionToOutro()
 {
 	Final_BaronKilledBeforeOutro = Npc_IsDead(Baron);
+    Final_RiggerKilledBeforeOutro = !Hlp_IsValidNpc(Rigger) || Npc_IsDead(Rigger);
 	AI_Teleport(hero, "REEFOUTRO");
 };
 
@@ -34,24 +35,16 @@ func void MIS_Final_PrintDebugStatus()
 
 func void MIS_Final_InitOutro()
 {
-	// every game load
     MIS_Final_PrintDebugStatus();
-	// TODO: Resume the outro cinematic or Baron fight after loading a save.
-
-	if !Final_BaronKilledBeforeOutro
+    if Final_CutsceneStarted
+    {
+        FF_ApplyOnceExtGT(MIS_Final_StartCutsceneCamera, 100, 1);
+        return;
+    };
+    if !Final_BaronKilledBeforeOutro
     {
         FF_ApplyOnceExt(MIS_Final_MonitorBaronFight, 250, -1);
     };
-};
-
-func void MIS_Final_OutroBaronAttacksHero()
-{
-	LogOnscreen("Outro: Baron attacks hero");
-	if Npc_GetAttitude(Baron, hero) == ATT_HOSTILE { return; };
-    hero.guild = GIL_ORG;
-	Npc_SetPermAttitude(Baron, ATT_HOSTILE);
-	Npc_SetTarget(Baron, hero);
-	AI_StartState(Baron, ZS_Attack, 0, "");
 };
 
 func void MIS_Final_StartupOutro()
@@ -68,9 +61,11 @@ func void MIS_Final_StartupOutro()
 
 	if Final_BaronKilledBeforeOutro
 	{
-		Wld_InsertNpc(NPC_Rigger, "SHIP_GROTTO_RIGGER");
-		Rigger = Hlp_GetNpc(NPC_Rigger);
-		// TODO: Implement the Rigger-only outro for both egg decisions.
+        if !Final_RiggerKilledBeforeOutro
+        {
+            Wld_InsertNpc(NPC_Rigger, "SHIP_GROTTO_RIGGER");
+            Rigger = Hlp_GetNpc(NPC_Rigger);
+        };
 		// Baron is feeding fish now.
 	}
 	else
@@ -130,49 +125,6 @@ func int MIS_Final_OutroLoweredConclusionReady()
 	return Npc_KnowsInfo(hero, DIA_Baron_OutroChainLoweredIntro)
 		|| Npc_KnowsInfo(hero, DIA_Baron_OutroRiggerDeadNoQuestions)
 		|| MIS_Final_OutroRiggerRelationshipGiven();
-};
-
-func void MIS_Final_RiggerAttacksBaron()
-{
-	Rigger.guild = GIL_ORG;
-    Npc_PercDisable(Rigger, PERC_ASSESSPLAYER);
-    Npc_ClearAIQueue(Rigger);
-	Npc_SetTarget(Rigger, Baron);
-    AI_StartState(Rigger, ZS_Attack, 0, "");
-};
-
-func void MIS_Final_MonitorBaronFight()
-{
-	if Npc_GetAttitude(Baron, hero) != ATT_HOSTILE { return; };
-
-	if Npc_IsDead(Baron) 
-	{ 
-		LogOnscreen("Outro: Baron is dead");
-		FF_Remove(MIS_Final_MonitorBaronFight);
-		AI_Wait(hero, 1);
-		AI_Output(hero, null, "DIA_HERO_OUTRO_BARON_DEFEATED_00_15"); //Вот и все.
-		AI_Wait(hero, 1);
-		AI_Function(hero, MIS_Final_StartCutscene);
-	} else { 
-		if !Npc_IsDead(Rigger) && Npc_GetAttitude(Baron, Rigger) != ATT_HOSTILE {
-			LogOnscreen("Outro: Rigger helps hero");
-			MIS_Final_RiggerAttacksBaron();
-		};
-	};
-    
-};
-
-func void MIS_Final_OutroStartBaronFightWithRigger()
-{
-    LogOnscreen("Outro: fight 2 vs 1");
-    MIS_Final_RiggerAttacksBaron();
-    MIS_Final_OutroBaronAttacksHero();
-};
-
-func void MIS_Final_OutroStartBaronFightAlone()
-{
-    LogOnscreen("Outro: fight 1 vs 1");
-    MIS_Final_OutroBaronAttacksHero();
 };
 
 // -----------------------------------------------------------------------------
@@ -566,8 +518,6 @@ func void DIA_Baron_OutroHeroDecisionObey_Info()
 // Final cutscene
 // -----------------------------------------------------------------------------
 
-var int Final_CutsceneStarted;
-
 func void MIS_Final_StartCutsceneInfos()
 {
 	LogMessage("MIS_Final_StartCutsceneInfos");
@@ -585,6 +535,7 @@ func void MIS_Final_TeleportToCutscene()
 func void MIS_Final_StartCutsceneCamera()
 {
 	LogMessage("MIS_Final_StartCutsceneCamera");
+    DiaCAM_Disable();
 	Wld_SendTrigger("CAM_FINAL_OUTRO");
 	FF_ApplyOnceExtGT(MIS_Final_TeleportToCutscene, 100, 1);
 };
@@ -592,8 +543,16 @@ func void MIS_Final_StartCutsceneCamera()
 func void MIS_Final_StartCutscene()
 {
 	LogMessage("MIS_Final_StartCutscene");
+    if Final_CutsceneStarted { return; };
+    Final_CutsceneStarted = true;
+    MIS_Final_status = MIS_COMPLETED;
+    FF_Remove(MIS_Final_MonitorBaronFight);
+    if !LoadedToReefOutro
+    {
+        MIS_Final_TransitionToOutro();
+        return;
+    };
 	DiaCAM_Disable();
-	Final_CutsceneStarted = true;
 	FF_ApplyOnceExtGT(MIS_Final_StartCutsceneCamera, 100, 1);
 };
 
@@ -663,6 +622,13 @@ func void MIS_Debug_Clear_Final()
 	Final_GrottoTrialogueStarted = false;
 	Final_GrottoTrialogueFinished = false;
 	Final_BaronKilledBeforeOutro = false;
+    Final_RiggerKilledBeforeOutro = false;
+    Final_BaronFightResolved = false;
+    Final_CutsceneStarted = false;
+    Final_ShipChainWinch_Repaired = false;
+    RiggerMoral_FinalConfrontation = false;
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_AssassinationSayPassword, false);
+    MIS_Debug_SetKnowsInfo(DIA_Rigger_AssassinationBaronDead, false);
 	MIS_Debug_Clear_FinalOutro();
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_Egg, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionNature, false);
@@ -731,6 +697,7 @@ func void MIS_Debug_Enter_Final_Winch()
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionStormKnown, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionStormUnknown, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggLetsUseWinch, true);
+    MIS_Final_InitBaronFight();
 };
 
 func void MIS_Debug_Finish_Final()

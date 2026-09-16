@@ -194,6 +194,8 @@ STORY\Missions\MIS_WindCatcher.D
 STORY\Missions\MIS_Ascent.D
 STORY\Missions\MIS_Cargo.D
 STORY\Missions\MIS_Final.D
+STORY\Missions\MIS_Final_BaronFight.D
+STORY\Missions\MIS_Final_Descent.D
 STORY\Missions\MIS_Final_Outro.D
 STORY\Events\ShipChainWinch.d
 STORY\Missions\*.D

@@ -71,3 +71,6 @@ const int MUTTER_WINGS = 1;
 const int MUTTER_SHIPWRECK = 2;
 const int MUTTER_HERBS_STOLEN = 3;
 const int MUTTER_FOLIANT = 4;
+
+// Shared by moral classification, conspiracy and HUD markers.
+const int RIGGER_MORAL_PERCENT_THRESHOLD = 75;

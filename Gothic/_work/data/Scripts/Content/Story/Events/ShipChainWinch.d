@@ -22,6 +22,9 @@ func int CARGO_SHIP_WINCH_USE_CONDITION()
 		return false;
 	};
 
+    // The important victory dialogue owns the ending after the fight.
+    if Final_BaronFightResolved || Npc_IsDead(Baron) { return false; };
+
     if Final_EggDecision != EGG_STILL_HANGING
     {
         return false;
