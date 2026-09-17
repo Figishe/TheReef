@@ -30,6 +30,7 @@ PROTOTYPE_RE = re.compile(
     re.IGNORECASE,
 )
 FORCED_INSTANCES = ("HARPIE", "BLACKGOBBOMACE", "BLACKGOBBOWARRIOR")
+SPAWN_SOURCES = ("TheReef/Spawn.d",)
 BASE_SOURCES = (
     "_intern/Constants.d",
     "_intern/Classes.d",
@@ -165,6 +166,10 @@ def load_monster_definitions(
     root = Path(content_root).resolve(strict=True)
     startup = Path(startup_path).resolve(strict=True)
     spawn_counts = _startup_spawns(startup)
+    for relative in SPAWN_SOURCES:
+        spawn_source = root / relative
+        if spawn_source.exists():
+            spawn_counts.update(_startup_spawns(spawn_source))
     wanted = set(spawn_counts) | set(FORCED_INSTANCES)
     monster_sources, instance_source, local_sources = _selected_monster_sources(
         root, set(spawn_counts)

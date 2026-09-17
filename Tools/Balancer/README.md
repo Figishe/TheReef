@@ -18,7 +18,8 @@ NPCs, assigns them to the nearest configured story anchor, and builds:
 - a weapon-level DataFrame with live Daedalus damage and stat requirements,
   plus entry/exit requirement gaps against all three player profiles.
 - a monster durability report sourced from the `Mst_*` files used by
-  `Story/Startup.d`, plus Harpy and both Black Goblin variants;
+  `Story/Startup.d` and `TheReef/Spawn.d`, plus Harpy and both Black Goblin
+  variants;
 - configurable normal/critical hits-to-kill presets and the best damage power
   currently reachable by each progression profile at every stage exit.
 - a player-survival table that combines cumulative permanent protection with
@@ -96,11 +97,11 @@ The derived stage status is `available_on_entry`, `unlocked_during_stage`, or
 
 ## Monsters and damage power
 
-The monster report scans `Wld_InsertNpc(...)` calls in `Story/Startup.d`,
-selects the `AI/Monster/MST_*.d` files that declare those instances, and
-materializes their final `C_NPC` values through DaedalusMock. `Harpie`,
-`BlackGobboMace`, and `BlackGobboWarrior` are included even when only a
-mission-specific derivative or no copy is inserted at startup.
+The monster report scans `Wld_InsertNpc(...)` calls in `Story/Startup.d` and
+`TheReef/Spawn.d`, selects the `AI/Monster/MST_*.d` files that declare those
+instances, and materializes their final `C_NPC` values through DaedalusMock.
+`Harpie`, `BlackGobboMace`, and `BlackGobboWarrior` are included even when only
+a mission-specific derivative or no copy is inserted at startup.
 
 Combat presets live in `config/reefcoast.toml`. Their power follows the Gothic
 1 model used by this project:
