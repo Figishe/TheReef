@@ -1368,6 +1368,20 @@ func void MIS_Debug_Clear_Rivals()
 	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsDefeatedCrossbow, false);
 };
 
+func void MIS_Debug_Enter_RivalsNegotiation()
+{
+	MIS_Debug_Clear_Rivals();
+
+	RivalsLegend = RIVALS_LEGEND_TRUTH;
+	RivalsMovedToSpy = true;
+	MIS_Rivals_Status = MIS_ACTIVE;
+	MIS_Debug_SetKnowsInfo(DIA_VagrantLeader_RivalsFirstMeet, true);
+
+	MIS_Rivals_StartMonitor();
+	MIS_Rivals_PrepareNegotiation();
+	AI_Teleport(hero, "CAMP_REACHED_BARON");
+};
+
 func void MIS_Debug_Finish_Rivals()
 {
 	FF_Remove(MIS_Rivals_Monitor);

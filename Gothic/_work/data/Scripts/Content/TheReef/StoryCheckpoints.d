@@ -109,6 +109,19 @@ func void StoryDebug_Goto_Ascent2()
     MIS_Debug_Enter_Ascent2();
 };
 
+func void StoryDebug_Goto_RivalsNegotiateCrossbow()
+{
+    StoryDebug_Goto_Ascent2();
+    MIS_Debug_Finish_Crossbow();
+    MIS_Debug_Enter_RivalsNegotiation();
+};
+
+func void StoryDebug_Goto_RivalsNegotiateMelee()
+{
+    StoryDebug_Goto_Ascent2();
+    MIS_Debug_Enter_RivalsNegotiation();
+};
+
 func void StoryDebug_Goto_ShipDoor()
 {
     StoryDebug_FinishChapter(2);
