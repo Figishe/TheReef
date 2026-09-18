@@ -76,6 +76,22 @@ def _message_detail(label: str, value: str) -> str:
     return f"{label}:\n" + "\n".join(f"  {line}" for line in lines)
 
 
+def _script_location_detail(
+    occurrences: list[_ScriptOutput],
+    repository_root: Path | None,
+) -> str | None:
+    if not occurrences:
+        return None
+    occurrence = occurrences[0]
+    script_path = Path(occurrence.source_path)
+    if repository_root is not None:
+        try:
+            script_path = script_path.resolve().relative_to(repository_root)
+        except ValueError:
+            pass
+    return f"Script: {script_path.as_posix()}:{occurrence.source_line}"
+
+
 def _script_paths(script_roots: Iterable[str | Path]) -> list[Path]:
     paths: set[Path] = set()
     for root_value in script_roots:
@@ -197,7 +213,13 @@ def _has_approval(value: Any) -> bool:
     return bool(str(value).strip())
 
 
-def audit_wavs(df: pd.DataFrame, speech_dir: str | Path) -> tuple[Finding, ...]:
+def audit_wavs(
+    df: pd.DataFrame,
+    speech_dir: str | Path,
+    *,
+    script_roots: Iterable[str | Path] = (),
+    repository_root: str | Path | None = None,
+) -> tuple[Finding, ...]:
     _validate_frame(df)
     speech_path = Path(speech_dir)
     if not speech_path.is_dir():
@@ -221,6 +243,8 @@ def audit_wavs(df: pd.DataFrame, speech_dir: str | Path) -> tuple[Finding, ...]:
     wavs: dict[str, Path] = {}
     for path in wav_paths:
         wavs.setdefault(path.stem.casefold(), path)
+    script_outputs = _index_script_outputs(script_roots)
+    root_path = Path(repository_root).resolve() if repository_root is not None else None
     expected_names = {str(vo_name).casefold() for vo_name in df["vo_name"]}
     findings: list[Finding] = []
     for row in df.to_dict("records"):
@@ -237,21 +261,37 @@ def audit_wavs(df: pd.DataFrame, speech_dir: str | Path) -> tuple[Finding, ...]:
                 )
             )
         elif not approved and not present:
+            message = "Unapproved dialogue has no WAV file."
+            script_detail = _script_location_detail(
+                script_outputs.get(vo_name.casefold(), []), root_path
+            )
+            if script_detail:
+                message += f"\n{script_detail}"
             findings.append(
                 _finding_for_row(
                     row,
                     Severity.WARNING,
                     "MISSING_UNAPPROVED_WAV",
-                    "Unapproved dialogue has no WAV file.",
+                    message,
                 )
             )
         elif not approved:
+            wav_path = wavs[vo_name.casefold()].absolute()
+            message = (
+                "Unapproved dialogue already has a WAV file."
+                f"\nWAV: {Path(wav_path).as_uri()}"
+            )
+            script_detail = _script_location_detail(
+                script_outputs.get(vo_name.casefold(), []), root_path
+            )
+            if script_detail:
+                message += f"\n{script_detail}"
             findings.append(
                 _finding_for_row(
                     row,
                     Severity.INFO,
                     "UNAPPROVED_WAV_PRESENT",
-                    "Unapproved dialogue already has a WAV file.",
+                    message,
                 )
             )
 

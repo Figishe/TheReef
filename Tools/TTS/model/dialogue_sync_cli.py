@@ -185,7 +185,14 @@ def main(
         findings.extend(changes.findings)
 
     findings.extend(audit_scripts(current.df, [scripts_root]))
-    findings.extend(audit_wavs(current.df, speech_dir))
+    findings.extend(
+        audit_wavs(
+            current.df,
+            speech_dir,
+            script_roots=[scripts_root],
+            repository_root=root,
+        )
+    )
 
     if args.command == "fix":
         _print_fix_plan(changes)
