@@ -530,7 +530,7 @@ func void DIA_Baron_CampReached_AfterUncomfortableQuestion()
 	{
 		AI_TurnToNpc(self, other);
 		AI_TurnToNpc(other, self);
-		AI_Output(self, other, "DIA_BARON_CAMP_REACHED_ENOUGH_QUESTIONS_00_10"); //Довольно. Я не нанимал вас чесать языками. Канат - к скале. Боцман - за травами.
+		AI_Output(self, other, "DIA_BARON_CAMP_REACHED_ENOUGH_QUESTIONS_00_10"); //Довольно. Я не нанимал вас чесать языками. Канат - к скале. Боцман - поищи мне трав от головы.
 		DIA_Baron_CampReached_Finish();
 		return;
 	};
