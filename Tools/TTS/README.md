@@ -54,13 +54,32 @@ Audit options:
 - `--base <ref>` compares against another commit, branch, or tag instead of
   `HEAD`; use the pre-edit ref when `HEAD` already contains the dialogue change;
 - `--scripts-root <path>` scans another `.d` file or directory recursively;
-- `--speech-dir <path>` scans another speech directory recursively.
+- `--speech-dir <path>` scans another speech directory recursively;
+- `--output <path>` also saves the filtered findings to a file;
+- `--output-format text|csv` selects a human-readable text report (the default)
+  or a CSV table;
+- `--error-type <code>` shows only findings with that code, case-insensitively;
+  repeat the option to include several codes (for example,
+  `--error-type MISSING_APPROVED_WAV --error-type UNEXPECTED_WAV`).
+
+When `--error-type` is used, `SUMMARY` and the exit code describe only the
+selected findings. The report is still printed to the console when `--output`
+is used. CSV output has one finding per row, uses UTF-8 with BOM for convenient
+opening in spreadsheet applications, and contains the columns `severity`,
+`code`, `source_path`, `source_line`, `vo_name`, `old_vo_name`, `new_vo_name`,
+and `message`. Existing output files are replaced.
 
 Relative override paths are resolved from the repository root. For a linked
 Gothic installation, for example:
 
 ```powershell
 Tools\TTS\.venv\Scripts\python.exe Tools\TTS\dialogue_sync.py audit --base HEAD^ --speech-dir "C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\data\SOUND\SPEECH_THEREEF"
+```
+
+To save only selected problem types as CSV:
+
+```powershell
+Tools\TTS\.venv\Scripts\python.exe Tools\TTS\dialogue_sync.py audit --speech-dir "C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\data\SOUND\SPEECH_THEREEF" --error-type MISSING_APPROVED_WAV --output audit.csv --output-format csv
 ```
 
 `fix` runs the same audit and prints the safe repair plan without modifying

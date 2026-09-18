@@ -1,8 +1,11 @@
 import argparse
 from collections.abc import Sequence
+import csv
+from io import StringIO
 from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
+from typing import TextIO
 from uuid import uuid4
 
 from model.dialogue_audit import audit_scripts, audit_wavs
@@ -16,6 +19,32 @@ SEVERITY_RANK = {
     Severity.WARNING: 1,
     Severity.INFO: 2,
 }
+FINDING_CODES = (
+    "AMBIGUOUS_DIALOGUE_CHANGE",
+    "BASELINE_UNAVAILABLE",
+    "MISSING_APPROVED_WAV",
+    "MISSING_SCRIPT_OUTPUT",
+    "MISSING_UNAPPROVED_WAV",
+    "SCRIPT_SPEAKER_MISMATCH",
+    "SCRIPT_TEXT_MISMATCH",
+    "SPEECH_DIRECTORY_MISSING",
+    "STALE_VO_APPROVAL",
+    "UNAPPROVED_WAV_PRESENT",
+    "UNEXPECTED_SCRIPT_OUTPUT",
+    "UNEXPECTED_WAV",
+    "UNSAFE_FIX",
+    "WAV_RENAME_AVAILABLE",
+)
+CSV_FIELDS = (
+    "severity",
+    "code",
+    "source_path",
+    "source_line",
+    "vo_name",
+    "old_vo_name",
+    "new_vo_name",
+    "message",
+)
 
 
 def _git(vault_root: Path, *args: str) -> subprocess.CompletedProcess[bytes]:
@@ -112,26 +141,57 @@ def _display_path(source_path: str, repository_root: Path) -> str:
 def _print_finding(
     finding: Finding,
     repository_root: Path,
+    stream: TextIO,
 ) -> None:
     location = ""
     if finding.source_path:
         location = f" {_display_path(finding.source_path, repository_root)}"
         if finding.source_line is not None:
             location += f":{finding.source_line}"
-    print(f"{finding.severity.value.upper()} {finding.code}{location}")
+    print(f"{finding.severity.value.upper()} {finding.code}{location}", file=stream)
     if finding.vo_name:
-        print(f"  OU: {finding.vo_name}")
+        print(f"  OU: {finding.vo_name}", file=stream)
     message_lines = finding.message.splitlines() or [""]
     for line in message_lines:
-        print(f"  {line}")
-    print()
+        print(f"  {line}", file=stream)
+    print(file=stream)
 
 
-def _print_fix_plan(changes: DialogueChanges) -> None:
+def _print_fix_plan(changes: DialogueChanges, stream: TextIO) -> None:
     for stale in changes.stale_approvals:
-        print(f"CLEAR_VO {stale.source_path}:{stale.source_line} [{stale.vo_name}]")
+        print(
+            f"CLEAR_VO {stale.source_path}:{stale.source_line} [{stale.vo_name}]",
+            file=stream,
+        )
     for rename in changes.renames:
-        print(f"RENAME_WAV {rename.old_vo_name} -> {rename.new_vo_name}")
+        print(f"RENAME_WAV {rename.old_vo_name} -> {rename.new_vo_name}", file=stream)
+
+
+def _write_csv(
+    output_path: Path,
+    findings: Sequence[Finding],
+    repository_root: Path,
+) -> None:
+    with output_path.open("w", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=CSV_FIELDS)
+        writer.writeheader()
+        for finding in findings:
+            writer.writerow(
+                {
+                    "severity": finding.severity.value,
+                    "code": finding.code,
+                    "source_path": (
+                        _display_path(finding.source_path, repository_root)
+                        if finding.source_path
+                        else ""
+                    ),
+                    "source_line": finding.source_line if finding.source_line is not None else "",
+                    "vo_name": finding.vo_name or "",
+                    "old_vo_name": finding.old_vo_name or "",
+                    "new_vo_name": finding.new_vo_name or "",
+                    "message": finding.message,
+                }
+            )
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -142,6 +202,25 @@ def _parser() -> argparse.ArgumentParser:
         command.add_argument("--base", default="HEAD")
         command.add_argument("--speech-dir", type=Path)
         command.add_argument("--scripts-root", type=Path)
+        command.add_argument(
+            "--output",
+            type=Path,
+            help="also write the filtered findings to a file",
+        )
+        command.add_argument(
+            "--output-format",
+            choices=("text", "csv"),
+            default="text",
+            help="output file format (default: text)",
+        )
+        command.add_argument(
+            "--error-type",
+            action="append",
+            type=str.upper,
+            choices=FINDING_CODES,
+            metavar="CODE",
+            help="show only this finding code; repeat to select multiple codes",
+        )
         if name == "fix":
             command.add_argument("--apply", action="store_true")
     return parser
@@ -152,7 +231,10 @@ def main(
     *,
     repository_root: str | Path | None = None,
 ) -> int:
-    args = _parser().parse_args(argv)
+    parser = _parser()
+    args = parser.parse_args(argv)
+    if args.output_format != "text" and args.output is None:
+        parser.error("--output-format requires --output")
     root = Path(repository_root).resolve() if repository_root else _repository_root()
     vault = root / "Obsidian"
     dialogue_root = vault / "Story" / "Dialogues"
@@ -166,6 +248,7 @@ def main(
         args.scripts_root,
         Path("Gothic/_work/data/Scripts/Content/Story"),
     )
+    output_path = _resolve_path(root, args.output, Path()) if args.output else None
 
     current = _current_model(root)
     findings: list[Finding] = []
@@ -194,8 +277,9 @@ def main(
         )
     )
 
+    report = StringIO()
     if args.command == "fix":
-        _print_fix_plan(changes)
+        _print_fix_plan(changes, report)
         if args.apply:
             try:
                 clear_stale_approvals(dialogue_root, changes.stale_approvals)
@@ -205,22 +289,37 @@ def main(
             else:
                 print(
                     f"APPLIED clear_vo={len(changes.stale_approvals)} "
-                    f"rename_wav={len(changes.renames)}"
+                    f"rename_wav={len(changes.renames)}",
+                    file=report,
                 )
         else:
-            print("DRY_RUN use --apply to modify Markdown and WAV files")
+            print("DRY_RUN use --apply to modify Markdown and WAV files", file=report)
 
     ordered = sorted(findings, key=_finding_key)
-    for finding in ordered:
-        _print_finding(finding, root)
+    selected_types = {value.upper() for value in args.error_type or ()}
+    displayed = [
+        finding
+        for finding in ordered
+        if not selected_types or finding.code.upper() in selected_types
+    ]
+    for finding in displayed:
+        _print_finding(finding, root, report)
 
     counts = {severity: 0 for severity in Severity}
-    for finding in ordered:
+    for finding in displayed:
         counts[finding.severity] += 1
     print(
         f"SUMMARY errors={counts[Severity.ERROR]} "
-        f"warnings={counts[Severity.WARNING]} infos={counts[Severity.INFO]}"
+        f"warnings={counts[Severity.WARNING]} infos={counts[Severity.INFO]}",
+        file=report,
     )
+    report_text = report.getvalue()
+    print(report_text, end="")
+    if output_path is not None:
+        if args.output_format == "csv":
+            _write_csv(output_path, displayed, root)
+        else:
+            output_path.write_text(report_text, encoding="utf-8")
     return 1 if counts[Severity.ERROR] else 0
 
 
