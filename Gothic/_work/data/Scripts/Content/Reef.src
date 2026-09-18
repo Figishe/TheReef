@@ -179,6 +179,7 @@ AI\ORC\TESTORCSLAVE.D
 
 STORY\WorldTime.D
 STORY\NPC\*.D
+THEREEF\RiggerSelectiveDamage.D
 
 STORY\Dialogues\*.D
 STORY\Missions\MIS_Intro.D

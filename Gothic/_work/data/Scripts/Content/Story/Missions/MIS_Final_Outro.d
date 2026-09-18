@@ -617,6 +617,7 @@ func void MIS_Debug_Clear_FinalOutro()
 
 func void MIS_Debug_Clear_Final()
 {
+	RiggerSelectiveDamage_Deactivate();
 	MIS_Final_status = MIS_INACTIVE;
 	Final_EggDecision = EGG_STILL_HANGING;
 	Final_GrottoTrialogueStarted = false;

@@ -9,7 +9,7 @@ func void MIS_Final_OutroBaronAttacksHero()
 
 func void MIS_Final_RiggerAttacksBaron()
 {
-    // TODO: Baron kills Rigger in open fight; prevent hero-inflicted death.
+    RiggerSelectiveDamage_Activate();
     Rigger.guild = GIL_ORG;
     Npc_PercDisable(Rigger, PERC_ASSESSPLAYER);
     Npc_ClearAIQueue(Rigger);
@@ -29,6 +29,7 @@ func void MIS_Final_MonitorBaronFight()
         FF_Remove(MIS_Final_MonitorBaronFight);
         if Hlp_IsValidNpc(Rigger) && !Npc_IsDead(Rigger)
         {
+            RiggerSelectiveDamage_Deactivate();
             // Resume normal perceptions; the important victory info owns the ending.
             Npc_ClearAIQueue(Rigger);
             Npc_SetPermAttitude(Rigger, ATT_FRIENDLY);

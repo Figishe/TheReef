@@ -135,6 +135,7 @@ const int oCAIArrowBase__ReportCollisionToAI_hitWld  =  0;                      
 const int oCAIArrowBase__ReportCollisionToAI_collVob =  0;                                 // Does not exist in Gothic 1
 const int oCAIArrowBase__ReportCollisionToAI_collWld =  0;                                 // Does not exist in Gothic 1
 const int oCNpc__ChangeAttribute_apply               =  6871018; //0x68D7EA // Hook len 7
+const int oCNpc__OnDamage_Hit                        =  7541776; //0x731410 // Hook len 7
 const int oCNpc__OnDamage_Hit_criticalHit            =  7546035; //0x7324B3 // Hook len 5
 const int oCNpc__OnDamage_Anim_stumbleAniName        =  7620508; //0x74479C // Hook len 5
 const int oCNpc__OnDamage_Anim_gotHitAniName         =  7620670; //0x74483E // Hook len 5
@@ -161,6 +162,7 @@ const int zCVob_trafoObjToWorld_offset               = 60;  //0x003C
 const int oCNpc_hitChance_offset                     = 0;                                  // Does not exist in Gothic 1
 
 const int oSDamageDescriptor_origin_offset           = 8;   //0x0008
+const int oSDamageDescriptor_npcAttacker_offset      = 8;   //0x0008
 const int oSDamageDescriptor_resultFlags_offset      = 136; //0x0088
 
 const int oCItem_effect_offset                       = 0;                                  // Does not exist in Gothic 1
