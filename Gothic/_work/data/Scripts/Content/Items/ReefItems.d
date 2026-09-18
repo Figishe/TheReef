@@ -347,7 +347,7 @@ instance ItRw_Crossbow_Baron(C_Item)
 
 	value 				=	2500;
 
-	damageTotal			= 	100;
+	damageTotal			= 	55;
 	damagetype			=	DAM_POINT;
 	munition			=	ItAmBolt;
 	cond_atr[2]   		= 	ATR_DEXTERITY;
