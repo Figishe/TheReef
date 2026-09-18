@@ -1021,8 +1021,6 @@ func void MIS_Rivals_PrepareNegotiation()
 	};
 
 	MIS_Rivals_SetTemporaryNeutral();
-	Npc_ClearAIQueue(VagrantLeader);
-	Npc_ClearAIQueue(VagrantArcher);
 
 	if RivalsConflict && MIS_Rivals_BaronInitialReportTold() && MIS_Rivals_BaronHasCrossbow()
 	{
@@ -1036,8 +1034,8 @@ func void MIS_Rivals_PrepareNegotiation()
 
 	Npc_ExchangeRoutine(VagrantLeader, "rivals_camp");
 	Npc_ExchangeRoutine(VagrantArcher, "rivals_camp");
-	AI_Teleport(VagrantLeader, "CAMP_HARPIE_01");
-	AI_Teleport(VagrantArcher, "CAMP_HARPIE_03");
+	AI_Teleport(VagrantLeader, "CAMP_VAGRANT_01");
+	AI_Teleport(VagrantArcher, "CAMP_VAGRANT_02");
 	RivalsNegotiationPrepared = true;
 };
 
