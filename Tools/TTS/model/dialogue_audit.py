@@ -1,6 +1,6 @@
 import re
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -125,6 +125,33 @@ def _index_script_outputs(script_roots: Iterable[str | Path]) -> dict[str, list[
             )
             outputs[output.vo_name.casefold()].append(output)
     return outputs
+
+
+def add_script_location_details(
+    findings: Iterable[Finding],
+    script_roots: Iterable[str | Path],
+    repository_root: str | Path,
+) -> tuple[Finding, ...]:
+    indexed = _index_script_outputs(script_roots)
+    root = Path(repository_root).resolve()
+    enriched: list[Finding] = []
+    for finding in findings:
+        source_path = Path(finding.source_path) if finding.source_path else None
+        if (
+            "\nScript: " in finding.message
+            or (source_path is not None and source_path.suffix.casefold() == ".d")
+        ):
+            enriched.append(finding)
+            continue
+
+        vo_name = finding.vo_name or finding.new_vo_name or finding.old_vo_name
+        occurrences = indexed.get(vo_name.casefold(), []) if vo_name else []
+        script_detail = _script_location_detail(occurrences, root)
+        if script_detail is None:
+            enriched.append(finding)
+            continue
+        enriched.append(replace(finding, message=f"{finding.message}\n{script_detail}"))
+    return tuple(enriched)
 
 
 def audit_scripts(df: pd.DataFrame, script_roots: Iterable[str | Path]) -> tuple[Finding, ...]:
