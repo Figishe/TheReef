@@ -2,7 +2,7 @@ INSTANCE NPC_VagrantLeader(NPC_DEFAULT)
 {
 	//-------- primary data --------
 	name			= NPC_Vagrant_NAME;
-	Npctype			= NPCTYPE_ROGUE;
+	Npctype			= NPCTYPE_AMBIENT;
 	guild			= GIL_ORG;
 	level			= 12;
 	voice			= 7;

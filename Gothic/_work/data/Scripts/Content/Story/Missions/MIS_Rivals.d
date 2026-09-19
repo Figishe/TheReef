@@ -86,7 +86,10 @@ func void MIS_Rivals_SetPermanentHostile()
 func void MIS_Rivals_SetTemporaryNeutral()
 {
 
+	Npc_SetTrueGuild(VagrantLeader, GIL_NONE);
 	VagrantLeader.guild = GIL_NONE;
+
+	Npc_SetTrueGuild(VagrantArcher, GIL_NONE);
 	VagrantArcher.guild = GIL_NONE;
 
 	if !Npc_IsDead(VagrantLeader)
@@ -105,7 +108,9 @@ func void MIS_Rivals_Retire(var C_NPC slf)
 	Npc_ExchangeRoutine(slf, "rivals_retired");
 	Npc_ClearAIQueue(slf);
 	slf.level = 0; // to be scared of hero (see C_AmIWeaker check)
-	AI_StartState	(slf,	ZS_Flee,	0,	"");
+	
+	Npc_SetTrueGuild(slf, GIL_ORG);
+	slf.guild = GIL_ORG;
 };
 
 func void MIS_Rivals_ResolveEarlyDefeat()
