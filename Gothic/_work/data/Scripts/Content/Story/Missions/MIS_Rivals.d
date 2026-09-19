@@ -1297,23 +1297,23 @@ func void DIA_Baron_RivalsNegotiate_Info()
 	TRIA_Start();
 
 	if RivalsConflict
-	{	
-		AI_LookAtNpc(self, hero);
-		AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_00_10"); //Они говорят, ты напал на них. Это правда?
-		TRIA_Next(VagrantArcher);
-		AI_TurnToNpc(self, hero);
-		AI_PointAtNpc(self, hero);
-		AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_01_12"); //Да, это был он!
-        AI_StopPointAt(self);
-		TRIA_Next(VagrantLeader);
-		AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_02_07"); //Пришел к нам в лагерь и набросился на нас.
-		MIS_Rivals_TRIA_NextBaron();
-		TRIA_Barrier();
+{
+	AI_LookAtNpc(self, hero);
+	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_00_10"); //Они говорят, ты напал на них. Это правда?
+	TRIA_Next(VagrantArcher);
+	AI_TurnToNpc(self, hero);
+	AI_PointAtNpc(self, hero);
+	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_01_12"); //Да, это был он!
+	AI_StopPointAt(self);
+	TRIA_Next(VagrantLeader);
+	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_02_07"); //Пришел к нам в лагерь и набросился на нас.
+	MIS_Rivals_TRIA_NextBaron();
+	TRIA_Barrier();
 
-		Info_ClearChoices(DIA_Baron_RivalsNegotiate);
-		Info_AddChoice(DIA_Baron_RivalsNegotiate, "Это правда. И раз они сами явились - могу повторить.", DIA_Baron_RivalsNegotiateHeroGuiltyAgree);
-		Info_AddChoice(DIA_Baron_RivalsNegotiate, "Скоро ты будешь просить о пощаде.", DIA_Baron_RivalsNegotiateHeroGuiltyRage);
-		Info_AddChoice(DIA_Baron_RivalsNegotiate, "Зачем бы я мог лезть в неравный бой? Все было иначе.", DIA_Baron_RivalsNegotiateHeroGuiltyDisagree);
+	Info_ClearChoices(DIA_Baron_RivalsNegotiate);
+	Info_AddChoice(DIA_Baron_RivalsNegotiate, "Это правда. И раз они сами явились - могу повторить.", DIA_Baron_RivalsNegotiateHeroGuiltyAgree);
+	Info_AddChoice(DIA_Baron_RivalsNegotiate, "Скоро ты будешь просить о пощаде.", DIA_Baron_RivalsNegotiateHeroGuiltyRage);
+	Info_AddChoice(DIA_Baron_RivalsNegotiate, "Зачем бы я мог лезть в неравный бой? Все было иначе.", DIA_Baron_RivalsNegotiateHeroGuiltyDisagree);
 	}
 	else
 	{
@@ -1442,6 +1442,18 @@ func void MIS_Debug_Enter_RivalsNegotiation()
 	MIS_Rivals_StartMonitor();
 	MIS_Rivals_PrepareNegotiation();
 	AI_Teleport(hero, "CAMP_REACHED_BARON");
+};
+
+func void MIS_Debug_Enter_RivalsNegotiation_Conflict()
+{
+	MIS_Debug_Enter_RivalsNegotiation();
+	RivalsConflict = true;
+};
+
+func void MIS_Debug_Enter_RivalsNegotiation_Peaceful()
+{
+	MIS_Debug_Enter_RivalsNegotiation();
+	RivalsConflict = false;
 };
 
 func void MIS_Debug_Finish_Rivals()

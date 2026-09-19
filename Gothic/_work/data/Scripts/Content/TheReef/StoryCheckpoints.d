@@ -113,13 +113,13 @@ func void StoryDebug_Goto_RivalsNegotiateCrossbow()
 {
     StoryDebug_Goto_Ascent2();
     MIS_Debug_Finish_Crossbow();
-    MIS_Debug_Enter_RivalsNegotiation();
+    MIS_Debug_Enter_RivalsNegotiation_Conflict();
 };
 
 func void StoryDebug_Goto_RivalsNegotiateMelee()
 {
     StoryDebug_Goto_Ascent2();
-    MIS_Debug_Enter_RivalsNegotiation();
+    MIS_Debug_Enter_RivalsNegotiation_Conflict();
 };
 
 func void StoryDebug_Goto_ShipDoor()
