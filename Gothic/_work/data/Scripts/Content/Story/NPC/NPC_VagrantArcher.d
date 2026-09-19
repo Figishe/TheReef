@@ -64,6 +64,6 @@ func void Rtn_rivals_camp_106()
 
 func void Rtn_rivals_retired_106()
 {
-	TA_Stand(00,00, 23,00, "VAGRANT_02");
-	TA_Stand(23,00, 24,00, "VAGRANT_02");
+	TA_RunAway(00,00, 23,00, "VAGRANT_02");
+	TA_RunAway(23,00, 24,00, "VAGRANT_02");
 };

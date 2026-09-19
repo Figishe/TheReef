@@ -73,24 +73,16 @@ func int MIS_Rivals_BothDead()
 
 func void MIS_Rivals_SetPermanentHostile()
 {
-
 	RivalsConflict = true;
-
-	VagrantLeader.guild = GIL_ORG;
-	VagrantArcher.guild = GIL_ORG;
-
 	Npc_SetPermAttitude(VagrantLeader, ATT_HOSTILE);
 	Npc_SetPermAttitude(VagrantArcher, ATT_HOSTILE);
+	Wld_SetGuildAttitude(GIL_ORG, ATT_HOSTILE, GIL_EBR);
 };
 
 func void MIS_Rivals_SetTemporaryNeutral()
 {
-
-	Npc_SetTrueGuild(VagrantLeader, GIL_NONE);
-	VagrantLeader.guild = GIL_NONE;
-
-	Npc_SetTrueGuild(VagrantArcher, GIL_NONE);
-	VagrantArcher.guild = GIL_NONE;
+	Wld_SetGuildAttitude(GIL_EBR, ATT_NEUTRAL, GIL_ORG);
+	Wld_SetGuildAttitude(GIL_ORG, ATT_NEUTRAL, GIL_EBR);
 
 	if !Npc_IsDead(VagrantLeader)
 	{
@@ -103,14 +95,19 @@ func void MIS_Rivals_SetTemporaryNeutral()
 	};
 };
 
+func void MIS_Rivals_CancelTemporaryNeutral()
+{
+	Wld_SetGuildAttitude(GIL_EBR, ATT_HOSTILE, GIL_ORG);
+	Wld_SetGuildAttitude(GIL_ORG, ATT_HOSTILE, GIL_EBR);
+};
+
 func void MIS_Rivals_Retire(var C_NPC slf)
 {
+	B_DropWeapon(self);
 	Npc_ExchangeRoutine(slf, "rivals_retired");
 	Npc_ClearAIQueue(slf);
+	AI_ContinueRoutine(slf);
 	slf.level = 0; // to be scared of hero (see C_AmIWeaker check)
-	
-	Npc_SetTrueGuild(slf, GIL_ORG);
-	slf.guild = GIL_ORG;
 };
 
 func void MIS_Rivals_ResolveEarlyDefeat()
@@ -1098,10 +1095,37 @@ func void MIS_Rivals_FinishRetreat()
 	RivalsNegotiationPrepared = false;
 	MIS_Rivals_Retire(VagrantLeader);
 	MIS_Rivals_Retire(VagrantArcher);
+	AI_ReadyRangedWeapon(Baron);
 	AI_Output(Baron, null, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_05_10"); //Еще раз здесь появитесь - и вы покойники!
 	AI_Wait(Baron, 5);
 	AI_Output(Baron, null, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_06_10"); //Пусть только посмеют...
 	AI_RemoveWeapon(Baron);
+	AI_Function(Baron, MIS_Rivals_CancelTemporaryNeutral);
+};
+
+var int RivalsRetreatDialogueEnded;
+
+func void MIS_Rivals_WaitForRetreatDialogueEnd()
+{
+	if (!InfoManager_HasFinished())
+	|| TRIA_Running
+	|| Npc_IsInState(Baron, ZS_Talk)
+	|| hero.aivar[AIV_INVINCIBLE]
+	|| hero.aivar[AIV_IMPORTANT]
+	{
+		RivalsRetreatDialogueEnded = false;
+		return;
+	};
+
+	if !RivalsRetreatDialogueEnded
+	{
+		RivalsRetreatDialogueEnded = true;
+		return;
+	};
+
+	RivalsRetreatDialogueEnded = false;
+	FF_Remove(MIS_Rivals_WaitForRetreatDialogueEnd);
+	MIS_Rivals_FinishRetreat();
 };
 
 func void DIA_Baron_RivalsNegotiateCrossbow()
@@ -1117,12 +1141,11 @@ func void DIA_Baron_RivalsNegotiateCrossbow()
 	AI_Output(VagrantLeader, self, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_01_07"); //Спокойно, спокойно...
 	AI_WaitTillEnd(self, VagrantLeader);
 	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_04_10"); //Я долго ждать не буду. Проваливайте!
-	AI_WaitTillEnd(hero, self);
-	TRIA_Wait();
 	TRIA_Finish();
-	AI_StopProcessInfos(Baron);
+	AI_StopProcessInfos(self);
 
-	AI_Function(Baron, MIS_Rivals_FinishRetreat);
+	RivalsRetreatDialogueEnded = false;
+	FF_ApplyOnce(MIS_Rivals_WaitForRetreatDialogueEnd);
 };
 
 func void DIA_Baron_RivalsNegotiateMelee()
@@ -1367,6 +1390,8 @@ func void DIA_Baron_RivalsDefeatedCrossbow_Info()
 func void MIS_Debug_Clear_Rivals()
 {
 	FF_Remove(MIS_Rivals_Monitor);
+	FF_Remove(MIS_Rivals_WaitForRetreatDialogueEnd);
+	RivalsRetreatDialogueEnded = false;
 
 	RivalsLegend = RIVALS_LEGEND_NONE;
 	RivalsConflict = false;
@@ -1375,8 +1400,6 @@ func void MIS_Debug_Clear_Rivals()
 	RivalsNegotiationPrepared = false;
 	RivalsResult = RIVALS_RESULT_NONE;
 	MIS_Rivals_Status = MIS_INACTIVE;
-	VagrantLeader.guild = GIL_ORG;
-	VagrantArcher.guild = GIL_ORG;
 
 	RivalsBaronEarlyDefeatCommentDone = false;
 	RivalsBaronSpyCommentDone = false;
@@ -1424,8 +1447,6 @@ func void MIS_Debug_Finish_Rivals()
 	RivalsNegotiationPrepared = true;
 	RivalsResult = RIVALS_RESULT_CAMP_DEFEAT;
 	MIS_Rivals_Status = MIS_COMPLETED;
-	VagrantLeader.guild = GIL_ORG;
-	VagrantArcher.guild = GIL_ORG;
 
 	RivalsBaronEarlyDefeatCommentDone = false;
 	RivalsBaronSpyCommentDone = true;
