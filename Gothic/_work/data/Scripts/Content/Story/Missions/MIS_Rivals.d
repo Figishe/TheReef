@@ -1154,15 +1154,17 @@ func void DIA_Baron_RivalsNegotiateHeroGuiltyPayment()
 
 func void DIA_Baron_RivalsNegotiateLootShare()
 {
-
-	TRIA_Next(Baron);
-	AI_TurnToNpc(self, VagrantLeader);
-	AI_TurnToNpc(VagrantLeader, self);
-	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_00_10"); //Так и что вы хотите?
+	TRIA_Next(VagrantArcher);
+	TRIA_Wait();
+	AI_TurnToNpc(self, VagrantArcher); // tria swap magic (turn to Baron)
 	TRIA_Next(VagrantArcher);
 	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_01_12"); //Мы просто шли проверять свои ловушки.
 	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_02_12"); //А у вас тут прямо восхождение на этот корабль.
+	TRIA_Next(Baron);
+	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_00_10"); //Так и что вы хотите?
 	TRIA_Next(VagrantLeader);
+	TRIA_Wait();
+	AI_TurnToNpc(self, VagrantLeader); // tria swap magic (turn to Baron)
 	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_03_07"); //Мы пришли договориться. Тут все-таки наши угодья.
 	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_04_07"); //Вы на корабль-то заберетесь. Но ведь все равно не сможете утащить все ценное сами.
 	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_05_07"); //Отдайте нам скромную долю, и мы пойдем своей дорогой.
@@ -1230,9 +1232,6 @@ func void DIA_Baron_RivalsNegotiate_Info()
 	};
 	
 
-
-	AI_TurnToNpc(VagrantLeader, Baron);
-	AI_TurnToNpc(VagrantArcher, Baron);
 	TRIA_Invite(VagrantLeader);
 	TRIA_Invite(VagrantArcher);
 	TRIA_Start();
