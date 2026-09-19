@@ -139,6 +139,12 @@ func void Rtn_headache_camp_101 ()
 	TA_SitAround			(23,00,	24,00,"CAMP_REACHED_BARON");
 };
 
+func void Rtn_camp_observe_101 ()
+{
+	TA_Stand			(00,00,	23,00,"CAMP_REACHED_BARON");
+	TA_Stand			(23,00,	24,00,"CAMP_REACHED_BARON");
+};
+
 func void Rtn_reef_level2_101 ()
 {
 	TA_Stand			(00,00,	23,00,"REEF_LEVEL2_BARON");

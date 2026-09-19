@@ -60,6 +60,7 @@ func void DIA_Baron_ReceiveHeadacheHerbs()
 	AI_StandUp(self);
 	AI_UseItem(self, ItFo_Plants_Herb_03);
 	Mdl_ApplyOverlayMds(self, "Humans_Militia.mds");
+	Npc_ExchangeRoutine(Baron, "camp_observe");
 	MIS_Headache_status = MIS_COMPLETED;
 };
 

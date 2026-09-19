@@ -718,7 +718,7 @@ func void MIS_Debug_Enter_Foliant()
 	MIS_Ascent_status = MIS_ACTIVE;
 	MIS_Ascent_Level = 1;
 	MIS_Debug_PrepareActors();
-	Npc_ExchangeRoutine(Baron, "headache_camp");
+	Npc_ExchangeRoutine(Baron, "camp_observe");
 	Npc_ExchangeRoutine(Rigger, "reef_level1_show_foliant");
 	SetWorldTimeFrozen(17, 30);
 	AI_Teleport(hero, "REEF_LEVEL1_RIGGER_FOLIANT");
@@ -762,7 +762,7 @@ func void MIS_Debug_Enter_Ascent2()
 	MIS_Debug_PrepareActors();
 	PrepareDetourCamp();
 	Mdl_ApplyOverlayMds(Baron, "Humans_Militia.mds");
-	Npc_ExchangeRoutine(Baron, "headache_camp");
+	Npc_ExchangeRoutine(Baron, "camp_observe");
 	Npc_ExchangeRoutine(Rigger, "reef_level1");
 	SetWorldTimeFrozen(17, 30);
 	AI_Teleport(hero, "CAMP_REACHED_BARON");

@@ -359,7 +359,7 @@ func void MIS_Debug_Enter_Crossbow()
 	MIS_Debug_Apply_CrossbowStolen();
 	MIS_Debug_SetKnowsInfo(DIA_Baron_CrossbowStolen, false);
 	MIS_Debug_PrepareActors();
-	Npc_ExchangeRoutine(Baron, "headache_camp");
+	Npc_ExchangeRoutine(Baron, "camp_observe");
 	Npc_ExchangeRoutine(Rigger, "camp_harpie_attack");
 	SetWorldTimeFrozen(17, 30);
 	AI_Teleport(hero, "CAMP_REACHED_BARON");
