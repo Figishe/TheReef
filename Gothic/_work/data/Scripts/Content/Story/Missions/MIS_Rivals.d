@@ -1069,7 +1069,9 @@ func void MIS_Rivals_FinishRetreat()
 	RivalsNegotiationPrepared = false;
 	MIS_Rivals_Retire(VagrantLeader);
 	MIS_Rivals_Retire(VagrantArcher);
-	AI_Output(Baron, hero, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_06_10"); //Пусть только посмеют...
+	AI_Output(Baron, null, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_05_10"); //Еще раз здесь появитесь - и вы покойники!
+	AI_Wait(Baron, 5);
+	AI_Output(Baron, null, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_06_10"); //Пусть только посмеют...
 	AI_RemoveWeapon(Baron);
 };
 
@@ -1081,8 +1083,8 @@ func void DIA_Baron_RivalsNegotiateCrossbow()
 	AI_TurnToNpc(self, VagrantLeader);
 	AI_TurnToNpc(VagrantLeader, self);
 	AI_TurnToNpc(VagrantArcher, self);
-	AI_EquipBestRangedWeapon(self);
-	AI_DrawWeapon(self);
+	AI_Function(self, DiaCAM_Update);
+	AI_ReadyRangedWeapon(self);
 	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_00_10"); //Может, болт в горле научит тебя хорошим манерам?
 	TRIA_Next(VagrantLeader);
 	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_01_07"); //Спокойно, спокойно...
@@ -1092,11 +1094,12 @@ func void DIA_Baron_RivalsNegotiateCrossbow()
 	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_03_07"); //Понял я, понял, не целься в меня из этой штуки.
 	TRIA_Next(Baron);
 	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_04_10"); //Я долго ждать не буду. Проваливайте!
-	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_05_10"); //Еще раз здесь появитесь - и вы покойники!
-
+	AI_WaitTillEnd(hero, self);
+	TRIA_Wait();
 	TRIA_Finish();
 	AI_StopProcessInfos(Baron);
-	AI_Function(hero, MIS_Rivals_FinishRetreat);
+
+	AI_Function(Baron, MIS_Rivals_FinishRetreat);
 };
 
 func void DIA_Baron_RivalsNegotiateMelee()
@@ -1125,6 +1128,7 @@ func void DIA_Baron_RivalsNegotiateBaronNo()
 	TRIA_Next(VagrantLeader);
 	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_BARON_NO_01_07"); //Я что, неясно выразился?
 	TRIA_Next(Baron);
+	AI_Function(self, DiaCAM_Update);
 	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_BARON_NO_02_10"); //Ты хоть понимаешь, с кем говоришь, щенок?
 	TRIA_Next(VagrantArcher);
 	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_BARON_NO_03_12"); //Спокойно, мы не хотим крови!
@@ -1231,14 +1235,15 @@ func void DIA_Baron_RivalsNegotiate_Info()
 		MIS_Rivals_Status = MIS_ACTIVE;
 	};
 	
+	AI_EquipBestMeleeWeapon(Baron);
+	AI_EquipBestRangedWeapon(Baron);
 
 	TRIA_Invite(VagrantLeader);
 	TRIA_Invite(VagrantArcher);
 	TRIA_Start();
 
 	if RivalsConflict
-	{
-		TRIA_Next(Baron);
+	{	
 		AI_LookAtNpc(self, hero);
 		AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_00_10"); //Они говорят, ты напал на них. Это правда?
 		TRIA_Next(VagrantArcher);
