@@ -1160,11 +1160,11 @@ func void DIA_Baron_RivalsNegotiateMelee()
 	MIS_Rivals_TRIA_NextBaron();
 	AI_TurnToNpc(self, VagrantLeader);
 	AI_TurnToNpc(VagrantLeader, self);
-	AI_DrawWeapon(self);
-	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_MELEE_00_10"); //Я долго ждать не буду. Проваливайте!
 	TRIA_Next(VagrantLeader);
 	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_MELEE_01_07"); //Мы не хотим крови. Но твоя важная рожа просто нарывается!
-
+	MIS_Rivals_TRIA_NextBaron();
+	AI_DrawWeapon(self);
+	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_MELEE_00_10"); //Я долго ждать не буду. Проваливайте!
 	TRIA_Finish();
 	AI_StopProcessInfos(self);
 	AI_Function(hero, MIS_Rivals_StartCampFight);
