@@ -35,7 +35,7 @@ INSTANCE NPC_Guard(NPC_DEFAULT)
 	Npc_SetTalentSkill (self, NPC_TALENT_1H,1);			
 	
 	//-------- inventory --------
-	EquipItem     (self, Streitschlichter);
+	EquipItem     (self, ItMwRf_1H_Sword_01);
 	CreateInvItem (self, ItFoSoup);
 	CreateInvItem (self, ItKeGuard);
 	

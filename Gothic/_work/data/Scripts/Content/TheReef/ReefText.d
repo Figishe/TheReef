@@ -37,6 +37,7 @@ const string ItFoShadowbeastMeatRoasted_DESC = "Жареное мясо благородного зверя"
 
 const string ItPl_HeadacheHerb_NAME = "Целебные травы";
 
+const string ItMwRf_1H_Sword_Baron_NAME = "Меч Барона";
 const string ItRw_Crossbow_Baron_NAME = "Aрбалет Барона";
 
 const string ItWrMagicFoliant_NAME = "Магический фолиант";

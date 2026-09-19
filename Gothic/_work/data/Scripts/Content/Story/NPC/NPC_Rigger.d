@@ -11,7 +11,7 @@ INSTANCE NPC_Rigger(NPC_DEFAULT)
 
 	//--------- abilities --------
 	attribute[ATR_STRENGTH] 	=	20;
-	attribute[ATR_DEXTERITY] 	=	35;
+	attribute[ATR_DEXTERITY] 	=	40;
 	attribute[ATR_MANA_MAX] 	=	50;
 	attribute[ATR_MANA] 		=	50;
 	attribute[ATR_HITPOINTS_MAX]=	220;

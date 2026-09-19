@@ -5,6 +5,33 @@
 ** their mechanical values can be balanced independently from vanilla scripts.
 ********************************************************************************/
 
+INSTANCE ItMwRf_1H_Sword_Baron (C_Item)
+{
+	name 				=	ItMwRf_1H_Sword_Baron_NAME;
+
+	mainflag 			=	ITEM_KAT_NF;
+	flags 				=	ITEM_SWD;
+	material 			=	MAT_METAL;
+
+	value 				=	400;
+
+	damageTotal			= 	60;
+	damagetype 			= 	DAM_EDGE;
+	range    			=  	100;
+
+	cond_atr[2]   		= 	ATR_STRENGTH;
+	cond_value[2]  		= 	20;
+
+
+	visual 				=	"ItMw_1H_Sword_05.3DS";
+
+	description			= name;
+	TEXT[2]				= NAME_Damage;					COUNT[2]	= damageTotal;
+	TEXT[3] 			= NAME_Str_needed;				COUNT[3]	= cond_value[2];
+	TEXT[4] 			= NAME_OneHanded;
+	TEXT[5]				= NAME_Value;					COUNT[5]	= value;
+};
+
 INSTANCE ItMwRf_1H_Sword_Short_01 (C_Item)
 {
 	name				= ItMwRf_1H_Sword_Short_01_NAME;

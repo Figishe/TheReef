@@ -39,9 +39,8 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	
 	//-------- inventory --------
 	CreateInvItems(self,	ItAmBolt,	3000);
-	EquipItem     (self, Streitschlichter);
+	EquipItem     (self, ItMwRf_1H_Sword_Baron);
 	EquipItem     (self, ItRw_Crossbow_Baron);
-	CreateInvItem (self, ItFoSoup);
 	
 	//-------- ai --------
 	if LoadedToReefOutro {

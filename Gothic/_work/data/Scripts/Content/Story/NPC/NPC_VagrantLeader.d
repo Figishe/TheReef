@@ -10,7 +10,7 @@ INSTANCE NPC_VagrantLeader(NPC_DEFAULT)
 
 	//-------- abilities --------
 	attribute[ATR_STRENGTH]		= 30;
-	attribute[ATR_DEXTERITY]	= 30;
+	attribute[ATR_DEXTERITY]	= 50;
 	attribute[ATR_MANA_MAX]		= 0;
 	attribute[ATR_MANA]			= 0;
 	attribute[ATR_HITPOINTS_MAX] = 184;
@@ -31,6 +31,8 @@ INSTANCE NPC_VagrantLeader(NPC_DEFAULT)
 	fight_tactic = FAI_HUMAN_STRONG;
 
 	Npc_SetTalentSkill(self, NPC_TALENT_2H, 1);
+	Npc_SetTalentSkill (self, NPC_TALENT_1H,1);
+	Npc_SetTalentSkill	(self, NPC_TALENT_CROSSBOW,2);	
 
 	EquipItem(self, ItMwRf_2H_Axe_Old_01);
 };
