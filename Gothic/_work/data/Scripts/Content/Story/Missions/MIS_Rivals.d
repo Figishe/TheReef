@@ -1354,6 +1354,7 @@ func int DIA_Baron_RivalsDefeatedAfterCamp_Condition()
 
 func void DIA_Baron_RivalsDefeatedEnding()
 {
+	// TODO: what if initial report was never told to Baron?
 	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_ENDING_00_10"); //ƒа, они точно тут не охотились. ќчевидно, пришли за грузом с корабл€.
 	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_ENDING_01_10"); //я надеюсь, что теперь уж никто не пойдет по нашим следам.
 	MIS_Rivals_Status = MIS_COMPLETED;
