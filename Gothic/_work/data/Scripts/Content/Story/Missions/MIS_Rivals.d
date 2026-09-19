@@ -1441,30 +1441,36 @@ func void MIS_Debug_Clear_Rivals()
 	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsDefeatedCrossbow, false);
 };
 
-func void MIS_Debug_Enter_RivalsNegotiation()
+func void MIS_Debug_Enter_RivalsNegotiation_Conflict()
 {
 	MIS_Debug_Clear_Rivals();
 
-	RivalsLegend = RIVALS_LEGEND_TRUTH;
+	RivalsLegend = RIVALS_LEGEND_NONE;
+	RivalsConflict = true;
 	RivalsMovedToSpy = true;
 	MIS_Rivals_Status = MIS_ACTIVE;
-	MIS_Debug_SetKnowsInfo(DIA_VagrantLeader_RivalsFirstMeet, true);
+	MIS_Debug_SetKnowsInfo(DIA_VagrantLeader_RivalsFirstMeet, false);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsInitialAggressive, true);
 
 	MIS_Rivals_StartMonitor();
 	MIS_Rivals_PrepareNegotiation();
 	AI_Teleport(hero, "CAMP_REACHED_BARON");
 };
 
-func void MIS_Debug_Enter_RivalsNegotiation_Conflict()
-{
-	MIS_Debug_Enter_RivalsNegotiation();
-	RivalsConflict = true;
-};
-
 func void MIS_Debug_Enter_RivalsNegotiation_Peaceful()
 {
-	MIS_Debug_Enter_RivalsNegotiation();
+	MIS_Debug_Clear_Rivals();
+
+	RivalsLegend = RIVALS_LEGEND_TRUTH;
 	RivalsConflict = false;
+	RivalsMovedToSpy = true;
+	MIS_Rivals_Status = MIS_ACTIVE;
+	MIS_Debug_SetKnowsInfo(DIA_VagrantLeader_RivalsFirstMeet, true);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsInitialPeaceful, true);
+
+	MIS_Rivals_StartMonitor();
+	MIS_Rivals_PrepareNegotiation();
+	AI_Teleport(hero, "CAMP_REACHED_BARON");
 };
 
 func void MIS_Debug_Finish_Rivals()
