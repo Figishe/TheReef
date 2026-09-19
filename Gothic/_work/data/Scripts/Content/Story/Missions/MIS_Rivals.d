@@ -958,6 +958,7 @@ func int DIA_VagrantLeader_RivalsSpySecondMeet_Condition()
 	return RivalsMovedToSpy
 		&& Npc_KnowsInfo(hero, DIA_VagrantLeader_RivalsFirstMeet)
 		&& !RivalsConflict
+		&& !RivalsNegotiationPrepared
 		&& (RivalsResult == RIVALS_RESULT_NONE);
 };
 
@@ -981,8 +982,8 @@ instance DIA_VagrantArcher_RivalsSpyWatchAscent (C_INFO)
 func int DIA_VagrantArcher_RivalsSpyWatchAscent_Condition()
 {
 	return RivalsMovedToSpy
-		&& MIS_Rivals_SpyMet()
 		&& !RivalsConflict
+		&& Npc_GetDistToWP(self, "VAGRANT_SPY_02") < Dist_WaypointMid
 		&& (RivalsResult == RIVALS_RESULT_NONE);
 };
 
