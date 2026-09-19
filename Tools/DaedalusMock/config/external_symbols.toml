@@ -171,14 +171,6 @@ name = "ORG_ARMOR_L"
 type = "C_ITEM"
 
 [[data]]
-name = "ItMwRf_1H_Sword_01"
-type = "C_ITEM"
-
-[[data]]
-name = "ItMwRf_1H_Sword_Baron"
-type = "C_ITEM"
-
-[[data]]
 name = "VLK_ARMOR_L"
 type = "C_ITEM"
 
@@ -668,6 +660,10 @@ returns = "void"
 
 [[functions]]
 name = "TRIA_Start"
+returns = "void"
+
+[[functions]]
+name = "DiaCAM_Update"
 returns = "void"
 
 [[functions]]
