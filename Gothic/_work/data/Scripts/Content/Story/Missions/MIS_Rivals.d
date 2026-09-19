@@ -1097,7 +1097,11 @@ func void MIS_Rivals_FinishRetreat()
 	RivalsNegotiationPrepared = false;
 	MIS_Rivals_Retire(VagrantLeader);
 	MIS_Rivals_Retire(VagrantArcher);
+	Npc_ClearAIQueue(Baron);
+	if !Npc_HasReadiedRangedWeapon(Baron) {
 	AI_ReadyRangedWeapon(Baron);
+	};
+	
 	AI_Output(Baron, null, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_05_10"); //Еще раз здесь появитесь - и вы покойники!
 	AI_Wait(Baron, 5);
 	AI_Output(Baron, null, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_06_10"); //Пусть только посмеют...
