@@ -1061,6 +1061,35 @@ func int DIA_Baron_RivalsNegotiate_Condition()
 		&& MIS_Rivals_BothAlive();
 };
 
+func void MIS_Rivals_RepairBaronRanged()
+{
+	if !Npc_HasItems(self, ItRw_Crossbow_Baron)
+	|| Npc_HasEquippedRangedWeapon(self)
+	|| Npc_HasReadiedRangedWeapon(self)
+	{
+		return;
+	};
+
+	if !Npc_GetInvItem(self, ItRw_Crossbow_Baron)
+	{
+		return;
+	};
+
+	item.flags = item.flags & ~ITEM_ACTIVE_LEGO;
+	CALL_PtrParam(MEM_InstToPtr(item));
+	CALL__thiscall(MEM_InstToPtr(self), oCNpc__EquipWeapon);
+
+	MEM_Info(ConcatStrings("[RIVALS] Baron ranged repair equipped=", IntToString(Npc_GetRangedWeapon(self))));
+};
+
+func void MIS_Rivals_TRIA_NextBaron()
+{
+	TRIA_Next(Baron);
+	TRIA_Wait();
+	AI_Function(self, MIS_Rivals_RepairBaronRanged);
+	TRIA_Wait();
+};
+
 func void MIS_Rivals_FinishRetreat()
 {
 
@@ -1077,9 +1106,7 @@ func void MIS_Rivals_FinishRetreat()
 
 func void DIA_Baron_RivalsNegotiateCrossbow()
 {
-
-	TRIA_Next(Baron);
-	TRIA_Wait();
+	MIS_Rivals_TRIA_NextBaron();
 	AI_TurnToNpc(self, VagrantLeader);
 	AI_TurnToNpc(VagrantLeader, self);
 	AI_TurnToNpc(VagrantArcher, self);
@@ -1105,7 +1132,7 @@ func void DIA_Baron_RivalsNegotiateCrossbow()
 func void DIA_Baron_RivalsNegotiateMelee()
 {
 
-	TRIA_Next(Baron);
+	MIS_Rivals_TRIA_NextBaron();
 	AI_TurnToNpc(self, VagrantLeader);
 	AI_TurnToNpc(VagrantLeader, self);
 	AI_DrawWeapon(self);
@@ -1121,13 +1148,13 @@ func void DIA_Baron_RivalsNegotiateMelee()
 func void DIA_Baron_RivalsNegotiateBaronNo()
 {
 
-	TRIA_Next(Baron);
+	MIS_Rivals_TRIA_NextBaron();
 	AI_TurnToNpc(self, VagrantLeader);
 	AI_TurnToNpc(VagrantLeader, self);
 	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_BARON_NO_00_10"); //Ни о каких долях речи быть не может.
 	TRIA_Next(VagrantLeader);
 	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_BARON_NO_01_07"); //Я что, неясно выразился?
-	TRIA_Next(Baron);
+	MIS_Rivals_TRIA_NextBaron();
 	AI_Function(self, DiaCAM_Update);
 	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_BARON_NO_02_10"); //Ты хоть понимаешь, с кем говоришь, щенок?
 	TRIA_Next(VagrantArcher);
@@ -1146,7 +1173,7 @@ func void DIA_Baron_RivalsNegotiateBaronNo()
 func void DIA_Baron_RivalsNegotiateHeroGuiltyPayment()
 {
 
-	TRIA_Next(Baron);
+	MIS_Rivals_TRIA_NextBaron();
 	AI_TurnToNpc(self, VagrantLeader);
 	AI_TurnToNpc(VagrantLeader, self);
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_PAYMENT_00_10"); //Так и что вам нужно?
@@ -1164,7 +1191,7 @@ func void DIA_Baron_RivalsNegotiateLootShare()
 	TRIA_Next(VagrantArcher);
 	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_01_12"); //Мы просто шли проверять свои ловушки.
 	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_02_12"); //А у вас тут прямо восхождение на этот корабль.
-	TRIA_Next(Baron);
+	MIS_Rivals_TRIA_NextBaron();
 	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_00_10"); //Так и что вы хотите?
 	TRIA_Next(VagrantLeader);
 	TRIA_Wait();
@@ -1185,7 +1212,7 @@ func void DIA_Baron_RivalsNegotiateHeroGuiltyAgree()
 	AI_TurnToNpc(self, hero);
 	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_AGREE_00_15"); //Это правда. И раз они сами явились - могу повторить.
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_AGREE_01_07"); //Повторить? А что же ты в первый раз сбежал?
-	TRIA_Next(Baron);
+	MIS_Rivals_TRIA_NextBaron();
 	AI_TurnToNpc(self, hero);
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_AGREE_02_10"); //Твое умение найти лишних неприятностей меня поражает.
 	DIA_Baron_RivalsNegotiateHeroGuiltyPayment();
@@ -1200,7 +1227,7 @@ func void DIA_Baron_RivalsNegotiateHeroGuiltyDisagree()
 	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_DISAGREE_01_15"); //Это они напали на меня. Решили, что я один и свидетелей не будет.
 	TRIA_Next(VagrantLeader);
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_DISAGREE_02_07"); //Брехня!
-	TRIA_Next(Baron);
+	MIS_Rivals_TRIA_NextBaron();
 	DIA_Baron_RivalsNegotiateHeroGuiltyPayment();
 };
 
@@ -1253,7 +1280,7 @@ func void DIA_Baron_RivalsNegotiate_Info()
         AI_StopPointAt(self);
 		TRIA_Next(VagrantLeader);
 		AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_02_07"); //Пришел к нам в лагерь и набросился на нас.
-		TRIA_Next(Baron);
+		MIS_Rivals_TRIA_NextBaron();
 		TRIA_Barrier();
 
 		Info_ClearChoices(DIA_Baron_RivalsNegotiate);
