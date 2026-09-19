@@ -1099,7 +1099,7 @@ func void MIS_Rivals_FinishRetreat()
 	MIS_Rivals_Retire(VagrantArcher);
 	Npc_ClearAIQueue(Baron);
 	if !Npc_HasReadiedRangedWeapon(Baron) {
-	AI_ReadyRangedWeapon(Baron);
+		AI_ReadyRangedWeapon(Baron);
 	};
 	
 	AI_Output(Baron, null, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_05_10"); //Еще раз здесь появитесь - и вы покойники!
@@ -1213,10 +1213,12 @@ func void DIA_Baron_RivalsNegotiateLootShare()
 	TRIA_Next(VagrantArcher);
 	TRIA_Wait();
 	AI_TurnToNpc(self, VagrantArcher); // tria swap magic (turn to Baron)
-	TRIA_Next(VagrantArcher);
+	AI_TurnToNpc(VagrantArcher, self); // tria swap magic (Baron turns to VagrantArcher)
 	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_01_12"); //Мы просто шли проверять свои ловушки.
 	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_02_12"); //А у вас тут прямо восхождение на этот корабль.
 	MIS_Rivals_TRIA_NextBaron();
+	AI_TurnToNpc(self, VagrantLeader);
+	AI_TurnToNpc(VagrantLeader, self);
 	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_00_10"); //Так и что вы хотите?
 	TRIA_Next(VagrantLeader);
 	TRIA_Wait();
