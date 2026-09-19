@@ -186,7 +186,7 @@ func void MIS_Rivals_StartInitialFight()
 	AI_StartState(VagrantArcher, ZS_Attack, 0, "");
 };
 
-func void MIS_Rivals_StartCampFight()
+func void MIS_Rivals_BaronStartsCampFight()
 {
 
 	MIS_Rivals_SetPermanentHostile();
@@ -201,6 +201,20 @@ func void MIS_Rivals_StartCampFight()
 	AI_StartState(Baron, ZS_Attack, 0, "");
 };
 
+func void MIS_Rivals_HeroStartsCampFight()
+{
+
+	MIS_Rivals_SetPermanentHostile();
+	RivalsNegotiationPrepared = false;
+
+	Npc_SetTarget(VagrantLeader, hero);
+	Npc_SetTarget(VagrantArcher, hero);
+	Npc_SetTarget(Baron, VagrantArcher);
+
+	AI_StartState(VagrantLeader, ZS_Attack, 0, "");
+	AI_StartState(VagrantArcher, ZS_Attack, 0, "");
+	AI_StartState(Baron, ZS_Attack, 0, "");
+};
 
 // -----------------------------------------------------------------------------
 // First meeting on the cape
@@ -1167,7 +1181,7 @@ func void DIA_Baron_RivalsNegotiateMelee()
 	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_MELEE_00_10"); //Я долго ждать не буду. Проваливайте!
 	TRIA_Finish();
 	AI_StopProcessInfos(self);
-	AI_Function(hero, MIS_Rivals_StartCampFight);
+	AI_Function(hero, MIS_Rivals_BaronStartsCampFight);
 };
 
 func void DIA_Baron_RivalsNegotiateBaronNo()
@@ -1231,33 +1245,6 @@ func void DIA_Baron_RivalsNegotiateLootShare()
 	DIA_Baron_RivalsNegotiateBaronNo();
 };
 
-func void DIA_Baron_RivalsNegotiateHeroGuiltyAgree()
-{
-
-	Info_ClearChoices(DIA_Baron_RivalsNegotiate);
-	AI_TurnToNpc(hero, self);
-	AI_TurnToNpc(self, hero);
-	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_AGREE_00_15"); //Это правда. И раз они сами явились - могу повторить.
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_AGREE_01_07"); //Повторить? А что же ты в первый раз сбежал?
-	MIS_Rivals_TRIA_NextBaron();
-	AI_TurnToNpc(self, hero);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_AGREE_02_10"); //Твое умение найти лишних неприятностей меня поражает.
-	DIA_Baron_RivalsNegotiateHeroGuiltyPayment();
-};
-
-func void DIA_Baron_RivalsNegotiateHeroGuiltyDisagree()
-{
-	Info_ClearChoices(DIA_Baron_RivalsNegotiate);
-	AI_TurnToNpc(hero, self);
-	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_DISAGREE_00_15"); //Зачем бы я мог лезть в неравный бой? Все было иначе.
-	AI_TurnToNpc(hero, Baron);
-	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_DISAGREE_01_15"); //Это они напали на меня. Решили, что я один и свидетелей не будет.
-	TRIA_Next(VagrantLeader);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_DISAGREE_02_07"); //Брехня!
-	MIS_Rivals_TRIA_NextBaron();
-	DIA_Baron_RivalsNegotiateHeroGuiltyPayment();
-};
-
 func void DIA_Baron_RivalsNegotiateHeroGuiltyRage()
 {
 	Info_ClearChoices(DIA_Baron_RivalsNegotiate);
@@ -1273,12 +1260,54 @@ func void DIA_Baron_RivalsNegotiateHeroGuiltyRage()
 	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_RAGE_00_15"); //Скоро ты будешь просить о пощаде.
 	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_RAGE_01_15"); //Посмотрим, чего ты стоишь в честном бою, трус.
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_RAGE_02_07"); //Наглая тварь! Что ты о себе возомнил?
-	TRIA_Next(VagrantArcher);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_RAGE_03_12"); //Это ты зря.
 
 	TRIA_Finish();
 	AI_StopProcessInfos(self);
-	AI_Function(hero, MIS_Rivals_StartCampFight);
+	AI_Function(hero, MIS_Rivals_HeroStartsCampFight);
+};
+
+func void DIA_Baron_RivalsNegotiateHeroGuiltyAgree()
+{
+
+	Info_ClearChoices(DIA_Baron_RivalsNegotiate);
+	AI_TurnToNpc(hero, self);
+	AI_TurnToNpc(self, hero);
+	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_AGREE_00_15"); //Это правда. И раз они сами явились - могу повторить.
+	TRIA_Next(VagrantLeader);
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_AGREE_01_07"); //Повторить? А что же ты в первый раз сбежал?
+	MIS_Rivals_TRIA_NextBaron();
+	AI_TurnToNpc(self, hero);
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_AGREE_02_10"); //Твое умение найти лишних неприятностей меня поражает.
+	DIA_Baron_RivalsNegotiateHeroGuiltyRage();
+};
+
+func void DIA_Baron_RivalsNegotiateHeroGuiltyDisagree()
+{
+	Info_ClearChoices(DIA_Baron_RivalsNegotiate);
+	AI_TurnToNpc(hero, self);
+	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_DISAGREE_00_15"); //Зачем бы я мог лезть в неравный бой? Все было иначе.
+	AI_TurnToNpc(hero, Baron);
+	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_DISAGREE_01_15"); //Это они напали на меня. Решили, что я один и свидетелей не будет.
+	TRIA_Next(VagrantLeader);
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_DISAGREE_02_07"); //Брехня!
+	DIA_Baron_RivalsNegotiateHeroGuiltyPayment();
+};
+
+func void DIA_Baron_RivalsNegotiateHeroGuilty()
+{
+	AI_LookAtNpc(self, hero);
+	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_00_10"); //Они говорят, ты напал на них. Это правда?
+	TRIA_Next(VagrantArcher);
+	AI_TurnToNpc(self, hero);
+	AI_PointAtNpc(self, hero);
+	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_01_12"); //Да, это был он!
+	AI_StopPointAt(self);
+	TRIA_Next(VagrantLeader);
+	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_02_07"); //Пришел к нам в лагерь и набросился на нас.
+
+	Info_ClearChoices(DIA_Baron_RivalsNegotiate);
+	Info_AddChoice(DIA_Baron_RivalsNegotiate, "Это правда. И раз они сами явились - могу повторить.", DIA_Baron_RivalsNegotiateHeroGuiltyAgree);
+	Info_AddChoice(DIA_Baron_RivalsNegotiate, "Зачем бы я мог лезть в неравный бой? Все было иначе.", DIA_Baron_RivalsNegotiateHeroGuiltyDisagree);
 };
 
 func void DIA_Baron_RivalsNegotiate_Info()
@@ -1296,27 +1325,9 @@ func void DIA_Baron_RivalsNegotiate_Info()
 	TRIA_Invite(VagrantArcher);
 	TRIA_Start();
 
-	if RivalsConflict
-{
-	AI_LookAtNpc(self, hero);
-	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_00_10"); //Они говорят, ты напал на них. Это правда?
-	TRIA_Next(VagrantArcher);
-	AI_TurnToNpc(self, hero);
-	AI_PointAtNpc(self, hero);
-	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_01_12"); //Да, это был он!
-	AI_StopPointAt(self);
-	TRIA_Next(VagrantLeader);
-	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_02_07"); //Пришел к нам в лагерь и набросился на нас.
-	MIS_Rivals_TRIA_NextBaron();
-	TRIA_Barrier();
-
-	Info_ClearChoices(DIA_Baron_RivalsNegotiate);
-	Info_AddChoice(DIA_Baron_RivalsNegotiate, "Это правда. И раз они сами явились - могу повторить.", DIA_Baron_RivalsNegotiateHeroGuiltyAgree);
-	Info_AddChoice(DIA_Baron_RivalsNegotiate, "Скоро ты будешь просить о пощаде.", DIA_Baron_RivalsNegotiateHeroGuiltyRage);
-	Info_AddChoice(DIA_Baron_RivalsNegotiate, "Зачем бы я мог лезть в неравный бой? Все было иначе.", DIA_Baron_RivalsNegotiateHeroGuiltyDisagree);
-	}
-	else
-	{
+	if RivalsConflict {	
+		DIA_Baron_RivalsNegotiateHeroGuilty();
+	} else {
 		DIA_Baron_RivalsNegotiateLootShare();
 	};
 };
