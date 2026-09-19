@@ -515,7 +515,7 @@ func void DIA_Baron_CampReached_Finish()
 	Info_ClearChoices(DIA_Baron_CampReached);
 	AI_TurnToNpc(self, other);
 	AI_TurnToNpc(other, self);
-	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_ENDING_00_10"); //И оставьте меня в покое. Черт, моя голова...
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_ENDING_00_10"); //И оставьте меня в покое. Черт, как же трещит голова...
 
 	FinishDetour();
 	TRIA_Finish();
