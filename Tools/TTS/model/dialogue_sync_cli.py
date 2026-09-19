@@ -8,7 +8,12 @@ import subprocess
 from typing import TextIO
 from uuid import uuid4
 
-from model.dialogue_audit import add_script_location_details, audit_scripts, audit_wavs
+from model.dialogue_audit import (
+    add_script_location_details,
+    add_wav_location_details,
+    audit_scripts,
+    audit_wavs,
+)
 from model.dialogue_fix import UnsafeFixError, apply_wav_renames, clear_stale_approvals
 from model.dialogue_model import DialogueModel
 from model.dialogue_sync import DialogueChanges, Finding, Severity, compare_dialogues
@@ -296,6 +301,7 @@ def main(
             print("DRY_RUN use --apply to modify Markdown and WAV files", file=report)
 
     findings = list(add_script_location_details(findings, [scripts_root], root))
+    findings = list(add_wav_location_details(findings, speech_dir))
     ordered = sorted(findings, key=_finding_key)
     selected_types = {value.upper() for value in args.error_type or ()}
     displayed = [

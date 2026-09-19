@@ -154,6 +154,49 @@ def add_script_location_details(
     return tuple(enriched)
 
 
+def add_wav_location_details(
+    findings: Iterable[Finding],
+    speech_dir: str | Path,
+) -> tuple[Finding, ...]:
+    speech_path = Path(speech_dir)
+    wavs: dict[str, Path] = {}
+    if speech_path.is_dir():
+        wav_paths = sorted(
+            (
+                path
+                for path in speech_path.rglob("*")
+                if path.is_file() and path.suffix.casefold() == ".wav"
+            ),
+            key=lambda path: (path.name.casefold(), path.name),
+        )
+        for path in wav_paths:
+            wavs.setdefault(path.stem.casefold(), path)
+
+    enriched: list[Finding] = []
+    for finding in findings:
+        source_path = Path(finding.source_path) if finding.source_path else None
+        if (
+            "\nWAV: " in finding.message
+            or (source_path is not None and source_path.suffix.casefold() == ".wav")
+        ):
+            enriched.append(finding)
+            continue
+
+        wav_path = None
+        candidates = (finding.vo_name, finding.new_vo_name, finding.old_vo_name)
+        for vo_name in candidates:
+            if vo_name and vo_name.casefold() in wavs:
+                wav_path = wavs[vo_name.casefold()]
+                break
+        if wav_path is None:
+            enriched.append(finding)
+            continue
+
+        wav_detail = f"WAV: {wav_path.absolute().as_uri()}"
+        enriched.append(replace(finding, message=f"{finding.message}\n{wav_detail}"))
+    return tuple(enriched)
+
+
 def audit_scripts(df: pd.DataFrame, script_roots: Iterable[str | Path]) -> tuple[Finding, ...]:
     _validate_frame(df)
     indexed = _index_script_outputs(script_roots)
