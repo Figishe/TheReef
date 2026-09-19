@@ -1055,7 +1055,9 @@ instance DIA_Baron_RivalsNegotiate (C_INFO)
 func int DIA_Baron_RivalsNegotiate_Condition()
 {
 	return RivalsNegotiationPrepared
-		&& MIS_Rivals_BothAlive();
+		&& MIS_Rivals_BothAlive()
+		&& Npc_GetDistToNpc(VagrantLeader, Baron) <= PERC_DIST_DIALOG
+		&& Npc_GetDistToNpc(VagrantArcher, Baron) <= PERC_DIST_DIALOG;
 };
 
 func void MIS_Rivals_RepairBaronRanged()
