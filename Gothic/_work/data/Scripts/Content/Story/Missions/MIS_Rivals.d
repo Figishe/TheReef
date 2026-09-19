@@ -1113,13 +1113,9 @@ func void DIA_Baron_RivalsNegotiateCrossbow()
 	AI_Function(self, DiaCAM_Update);
 	AI_ReadyRangedWeapon(self);
 	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_00_10"); //Может, болт в горле научит тебя хорошим манерам?
-	TRIA_Next(VagrantLeader);
-	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_01_07"); //Спокойно, спокойно...
-	TRIA_Next(VagrantArcher);
-	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_02_12"); //Давайте просто разойдемся с миром.
-	TRIA_Next(VagrantLeader);
-	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_03_07"); //Понял я, понял, не целься в меня из этой штуки.
-	TRIA_Next(Baron);
+	AI_WaitTillEnd(VagrantLeader, self);
+	AI_Output(VagrantLeader, self, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_01_07"); //Спокойно, спокойно...
+	AI_WaitTillEnd(self, VagrantLeader);
 	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_04_10"); //Я долго ждать не буду. Проваливайте!
 	AI_WaitTillEnd(hero, self);
 	TRIA_Wait();
