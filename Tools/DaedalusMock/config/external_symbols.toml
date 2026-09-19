@@ -171,7 +171,11 @@ name = "ORG_ARMOR_L"
 type = "C_ITEM"
 
 [[data]]
-name = "Streitschlichter"
+name = "ItMwRf_1H_Sword_01"
+type = "C_ITEM"
+
+[[data]]
+name = "ItMwRf_1H_Sword_Baron"
 type = "C_ITEM"
 
 [[data]]
