@@ -801,7 +801,6 @@ func void DIA_Rigger_CargoStatus_Info()
 	} else if Npc_KnowsInfo(hero, DIA_Baron_ShipHarpiesDefeated) {
 		AI_Output(self, other, "DIA_RIGGER_SHIP_STATUS_R_01_05"); //Жив остался. Уже неплохо. Лезем дальше.
 	} else {
-		AI_RiggerMoral_AddFear(self, 5);
 		AI_Output(self, other, "DIA_RIGGER_SHIP_STATUS_R_00_05"); //Не хочется мне лезть к гарпиям. Но придется.
 	};
 
