@@ -87,6 +87,10 @@ name = "LeGo_ConsoleCommands"
 type = "int"
 
 [[data]]
+name = "ITEM_ACTIVE_LEGO"
+type = "int"
+
+[[data]]
 name = "EAX"
 type = "int"
 
@@ -108,6 +112,14 @@ type = "int"
 
 [[data]]
 name = "ESI"
+type = "int"
+
+[[data]]
+name = "oCNpc__EquipWeapon"
+type = "int"
+
+[[data]]
+name = "TRIA_Running"
 type = "int"
 
 [[data]]
