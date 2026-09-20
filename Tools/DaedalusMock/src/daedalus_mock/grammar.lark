@@ -102,7 +102,7 @@ RETURN.2: /(?i:return)/
 TRUE.2: /(?i:true)/
 FALSE.2: /(?i:false)/
 NULL.2: /(?i:null)/
-UNARY_OP.3: "_^" | "!" | "-" | "+"
+UNARY_OP.3: "_^" | "~" | "!" | "-" | "+"
 FLOAT: /(?:\d+\.\d*|\d*\.\d+)/
 INT: /0[xX][0-9a-fA-F]+|\d+/
 STRING: /(?s:"(?:\\.|[^"\\])*")/
