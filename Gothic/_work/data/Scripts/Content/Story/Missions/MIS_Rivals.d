@@ -10,10 +10,11 @@ const int RIVALS_LEGEND_SURVIVORS = 4;
 const int RIVALS_LEGEND_ALONE = 5;
 
 const int RIVALS_RESULT_NONE = 0;
-const int RIVALS_RESULT_EARLY_DEFEAT = 1;
+const int RIVALS_RESULT_EARLY_DEFEAT_BY_PC = 1;
 const int RIVALS_RESULT_CAMP_DEFEAT = 2;
 const int RIVALS_RESULT_RETREATED = 3;
 const int RIVALS_RESULT_SHOT_BY_BARON = 4;
+const int RIVALS_RESULT_EARLY_DEFEAT_BY_BARON = 5;
 
 var int RivalsLegend;
 var int RivalsConflict;
@@ -112,10 +113,17 @@ func void MIS_Rivals_Retire(var C_NPC slf)
 
 func void MIS_Rivals_ResolveEarlyDefeat()
 {
-	LogOnscreen("Rivals: early defeat");
-
 	MIS_Rivals_SetPermanentHostile();
-	RivalsResult = RIVALS_RESULT_EARLY_DEFEAT;
+	if RivalsBaronKilledVagrant
+	{
+		LogOnscreen("Rivals: early defeat by Baron");
+		RivalsResult = RIVALS_RESULT_EARLY_DEFEAT_BY_BARON;
+	}
+	else
+	{
+		LogOnscreen("Rivals: early defeat by PC");
+		RivalsResult = RIVALS_RESULT_EARLY_DEFEAT_BY_PC;
+	};
 
 	if !Npc_IsDead(VagrantLeader)
 	{
@@ -523,7 +531,7 @@ func void DIA_Baron_RivalsComments_AddChoices()
 
 
 	if !RivalsBaronEarlyDefeatCommentDone
-	&& (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT)
+	&& (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT_BY_PC)
 	{
 		Info_AddChoice(DIA_Baron_RivalsComments, "Они нас не побеспокоят.", DIA_Baron_RivalsNotifyAggressiveDefeated);
 	};
@@ -594,7 +602,7 @@ func void DIA_Baron_RivalsNotifyAggressive()
 	};
 	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_02_15"); //В общем, я с ними не поладил. Завязалась драка.
 	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_03_10"); //Кто бы мог подумать? Мародеры уже здесь.
-	if (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT)
+	if (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT_BY_PC)
 	{
 		DIA_Baron_RivalsNotifyAggressiveDefeated();
 	}
@@ -676,7 +684,7 @@ func void DIA_Rigger_RivalsCommentMore_AddChoices()
 
 
 	if !RivalsRiggerEarlyDefeatCommentDone
-	&& (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT)
+	&& (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT_BY_PC)
 	{
 		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Они больше нас не потревожат.", DIA_Rigger_RivalsNotifyAggressiveDefeated);
 	};
@@ -762,7 +770,7 @@ func void DIA_Rigger_RivalsNotifyAggressive()
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_03_05"); //Ясно! Тоже пришли за добычей с корабля.
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_04_05"); //И что? Ты сбежал?
 
-	if (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT)
+	if (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT_BY_PC)
 	{
 		AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_05_15"); //Почему сбежал? Не сбежал.
 		AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_00_15"); //Они больше нас не потревожат.
@@ -960,7 +968,6 @@ func void DIA_VagrantLeader_RivalsSpyFirstMeetBraveFight()
 {
 	Info_ClearChoices(DIA_VagrantLeader_RivalsSpyFirstMeet);
 	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_BRAVE_FIGHT_00_15"); //Попробуй, если смелый.
-	AI_EquipBestMeleeWeapon(hero);
 	AI_DrawWeapon(hero);
 	AI_StopProcessInfos(self);
 	AI_Function(hero, MIS_Rivals_StartInitialFight);
@@ -1359,22 +1366,23 @@ func void DIA_Baron_RivalsNegotiate_Info()
 // Quest endings
 // -----------------------------------------------------------------------------
 
-instance DIA_Baron_RivalsDefeatedAfterCamp (C_INFO)
+instance DIA_Baron_RivalsDefeatedEnding (C_INFO)
 {
 	npc = NPC_Baron;
 	nr = 0;
-	condition = DIA_Baron_RivalsDefeatedAfterCamp_Condition;
-	information = DIA_Baron_RivalsDefeatedAfterCamp_Info;
+	condition = DIA_Baron_RivalsDefeatedEnding_Condition;
+	information = DIA_Baron_RivalsDefeatedEnding_Info;
 	permanent = false;
 	important = true;
 };
 
-func int DIA_Baron_RivalsDefeatedAfterCamp_Condition()
+func int DIA_Baron_RivalsDefeatedEnding_Condition()
 {
-	return (RivalsResult == RIVALS_RESULT_CAMP_DEFEAT);
+	return (RivalsResult == RIVALS_RESULT_CAMP_DEFEAT)
+		|| (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT_BY_BARON);
 };
 
-func void DIA_Baron_RivalsDefeatedEnding()
+func void DIA_Baron_RivalsDefeatedEnding_Conclusion()
 {
 	// TODO: what if initial report was never told to Baron?
 	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_ENDING_00_10"); //Да, они точно тут не охотились. Очевидно, пришли за грузом с корабля.
@@ -1382,9 +1390,9 @@ func void DIA_Baron_RivalsDefeatedEnding()
 	MIS_Rivals_Status = MIS_COMPLETED;
 };
 
-func void DIA_Baron_RivalsDefeatedAfterCamp_Info()
+func void DIA_Baron_RivalsDefeatedEnding_Info()
 {
-	if RivalsHeroStartedCampFight
+	if RivalsHeroStartedCampFight || (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT_BY_BARON)
 	{
 		AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_HERO_RAGE_00_10"); //На этот раз повезло! Но какого черта ты их спровоцировал?
 		AI_Output(hero, self, "DIA_BARON_RIVALS_DEFEATED_HERO_RAGE_01_15"); //Если драки не избежать, то...
@@ -1396,7 +1404,7 @@ func void DIA_Baron_RivalsDefeatedAfterCamp_Info()
 		AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_BARON_RAGE_01_10"); //Отдать им долю? Их доля - висеть на петле. Жаль, что я этого не увижу.
 	};
 
-	DIA_Baron_RivalsDefeatedEnding();
+	DIA_Baron_RivalsDefeatedEnding_Conclusion();
 };
 
 instance DIA_Baron_RivalsDefeatedCrossbow (C_INFO)
@@ -1421,7 +1429,7 @@ func void DIA_Baron_RivalsDefeatedCrossbow_Info()
 	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_CROSSBOW_01_10"); //Как бы не так!
 	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_CROSSBOW_02_10"); //Пришлось выпустить пару болтов.
 	AI_Output(hero, self, "DIA_BARON_RIVALS_DEFEATED_CROSSBOW_03_15"); //Жуть какая.
-	DIA_Baron_RivalsDefeatedEnding();
+	DIA_Baron_RivalsDefeatedEnding_Conclusion();
 };
 
 
@@ -1444,6 +1452,7 @@ func void MIS_Debug_Clear_Rivals()
 	MIS_Rivals_Status = MIS_INACTIVE;
 
 	RivalsBaronEarlyDefeatCommentDone = false;
+	RivalsBaronKilledVagrant = false;
 	RivalsBaronSpyCommentDone = false;
 	RivalsRiggerEarlyDefeatCommentDone = false;
 	RivalsRiggerLegendCommentDone = false;
@@ -1460,7 +1469,7 @@ func void MIS_Debug_Clear_Rivals()
 	MIS_Debug_SetKnowsInfo(DIA_VagrantLeader_RivalsSpySecondMeet, false);
 	MIS_Debug_SetKnowsInfo(DIA_VagrantArcher_RivalsSpyWatchAscent, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsNegotiate, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsDefeatedAfterCamp, false);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsDefeatedEnding, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsDefeatedCrossbow, false);
 };
 
@@ -1525,6 +1534,6 @@ func void MIS_Debug_Finish_Rivals()
 	MIS_Debug_SetKnowsInfo(DIA_VagrantLeader_RivalsSpySecondMeet, true);
 	MIS_Debug_SetKnowsInfo(DIA_VagrantArcher_RivalsSpyWatchAscent, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsNegotiate, true);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsDefeatedAfterCamp, true);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsDefeatedEnding, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_RivalsDefeatedCrossbow, false);
 };
