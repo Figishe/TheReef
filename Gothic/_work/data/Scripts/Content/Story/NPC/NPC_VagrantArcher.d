@@ -2,7 +2,7 @@ INSTANCE NPC_VagrantArcher(NPC_DEFAULT)
 {
 	//-------- primary data --------
 	name			= NPC_Vagrant_NAME;
-	Npctype			= NPCTYPE_AMBIENT;
+	Npctype			= NPCTYPE_ROGUE;
 	guild			= GIL_ORG;
 	level			= 12;
 	voice			= 12;
