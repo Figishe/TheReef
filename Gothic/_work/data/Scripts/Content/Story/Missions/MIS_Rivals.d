@@ -78,6 +78,7 @@ func void MIS_Rivals_SetPermanentHostile()
 	Npc_SetPermAttitude(VagrantLeader, ATT_HOSTILE);
 	Npc_SetPermAttitude(VagrantArcher, ATT_HOSTILE);
 	Wld_SetGuildAttitude(GIL_ORG, ATT_HOSTILE, GIL_EBR);
+	Wld_SetGuildAttitude(GIL_EBR, ATT_HOSTILE, GIL_ORG);
 };
 
 func void MIS_Rivals_SetTemporaryNeutral()
@@ -145,22 +146,19 @@ func void MIS_Rivals_Monitor()
 		return;
 	};
 
-	if !RivalsConflict
-	{
-		// conflict started by a generic reason (not by dialogue, mb by hero itself)
-		if Npc_IsDead(VagrantLeader)
+	// conflict started by a generic reason (not by dialogue, mb by hero itself)
+	if Npc_IsDead(VagrantLeader)
 		|| Npc_IsDead(VagrantArcher)
 		|| (Npc_GetTempAttitude(VagrantLeader, hero) == ATT_HOSTILE)
 		|| (Npc_GetTempAttitude(VagrantArcher, hero) == ATT_HOSTILE)
+	{
+		LogOnscreen("Rivals: now hostile!");
+		if MIS_Rivals_Status != MIS_ACTIVE
 		{
-			LogOnscreen("Rivals: now hostile!");
-			if MIS_Rivals_Status != MIS_ACTIVE
-			{
-				// TODO: custom diary entry - hero attacked with no dialogue
-				MIS_Rivals_Status = MIS_ACTIVE;
-			};
-			MIS_Rivals_SetPermanentHostile();
+			// TODO: custom diary entry - hero attacked with no dialogue
+			MIS_Rivals_Status = MIS_ACTIVE;
 		};
+		MIS_Rivals_SetPermanentHostile();
 	};
 
 	if (RivalsResult == RIVALS_RESULT_NONE)
