@@ -216,6 +216,28 @@ func void MIS_Rivals_HeroStartsCampFight()
 	AI_StartState(Baron, ZS_Attack, 0, "");
 };
 
+
+instance DIA_VagrantLeader_EXIT (C_INFO)
+{
+	npc			= NPC_VagrantLeader;
+	nr			= 999;
+	condition	= DIA_EXIT_DefaultCondition;
+	information	= DIA_EXIT_DefaultInfo;
+	permanent	= true;
+	description = DIALOG_ENDE;
+};                     
+
+instance DIA_VagrantArcher_EXIT (C_INFO)
+{
+	npc			= NPC_VagrantArcher;
+	nr			= 999;
+	condition	= DIA_EXIT_DefaultCondition;
+	information	= DIA_EXIT_DefaultInfo;
+	permanent	= true;
+	description = DIALOG_ENDE;
+};    
+
+
 // -----------------------------------------------------------------------------
 // First meeting on the cape
 // -----------------------------------------------------------------------------
