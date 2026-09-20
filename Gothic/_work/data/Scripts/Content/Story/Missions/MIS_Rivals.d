@@ -926,7 +926,7 @@ func void DIA_VagrantLeader_RivalsSpyFirstMeet_Info()
 	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_01_15"); //Я бы спросил то же самое.
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_02_07"); //Мы тут охотимся.
 	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_03_15"); //Так далеко?
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_04_07"); //Места тут хорошие, зверья много. Трофеи хорошо брать.
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_04_07"); //Место тут хорошее, зверья много. Трофеи хорошо брать.
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_05_07"); //А ты, видно, из мародеров. На корабль лезете?
 
 	Info_ClearChoices(DIA_VagrantLeader_RivalsSpyFirstMeet);
