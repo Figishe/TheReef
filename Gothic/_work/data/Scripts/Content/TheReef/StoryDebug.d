@@ -47,7 +47,9 @@ func void StoryDebug_PrepareHeroForChapter(var int chapter)
         StoryDebug_EnsureHasItem(hero, RF_ARMOR_BARN);
         StoryDebug_EnsureHasItem(hero, RF_ARMOR_GROTTO);
         StoryDebug_EnsureHasItem(hero, ITMWRF_1H_MACE_01);
+        StoryDebug_EnsureHasItem(hero, ITMWRF_1H_MACE_02);
         StoryDebug_EnsureHasItem(hero, ITMWRF_2H_STAFF_03);
+        StoryDebug_EnsureHasItem(hero, ItMwRf_2H_Sword_Old_01);
         StoryDebug_EnsureHasItem(hero, ITRWRF_BOW_SMALL_05);
         StoryDebug_EnsureHasItems(hero, ItAmArrow, 20);
         StoryDebug_EnsureHasItems(hero, ItFo_Plants_mushroom_02, 5);
