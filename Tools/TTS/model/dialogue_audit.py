@@ -15,6 +15,11 @@ OUTPUT_RE = re.compile(
     r'"(?P<vo_name>DIA_[^"]+)"\s*\)\s*;\s*//(?P<comment>[^\r\n]*)',
     re.IGNORECASE | re.MULTILINE,
 )
+SVM_OUTPUT_RE = re.compile(
+    r'^[ \t]*[A-Za-z_]\w*\s*=\s*"(?P<vo_name>DIA_[^"]+)"\s*;\s*'
+    r'//(?P<comment>[^\r\n]*)',
+    re.IGNORECASE | re.MULTILINE,
+)
 BLOCK_COMMENT_RE = re.compile(r"/\*.*?\*/", re.DOTALL)
 REQUIRED_COLUMNS = (
     "vo_name",
@@ -124,6 +129,16 @@ def _index_script_outputs(script_roots: Iterable[str | Path]) -> dict[str, list[
                 source_line=text.count("\n", 0, match.start()) + 1,
             )
             outputs[output.vo_name.casefold()].append(output)
+        if path.name.casefold() == "svm.d":
+            for match in SVM_OUTPUT_RE.finditer(code):
+                output = _ScriptOutput(
+                    speaker="hero",
+                    vo_name=match.group("vo_name"),
+                    comment=match.group("comment").strip(),
+                    source_path=str(path),
+                    source_line=text.count("\n", 0, match.start()) + 1,
+                )
+                outputs[output.vo_name.casefold()].append(output)
     return outputs
 
 
