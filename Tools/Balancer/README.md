@@ -71,7 +71,8 @@ Tools\Balancer\.venv\Scripts\python.exe Tools/Balancer/balance.py all --markdown
 Markdown вместо вывода таблиц в консоль. Для режима `all` все таблицы попадают
 в один файл. Родительская директория создаётся автоматически. У координат и
 дистанций в Markdown отбрасывается дробная часть для читаемости; CSV сохраняет
-полную точность.
+полную точность. В секции `Placed weapons` Markdown-строки сгруппированы в
+отдельные таблицы по `weapon_type`.
 
 Configured stages are linear by-design progression gates. Sectors assigned to
 the same stage are equivalent: their display order does not imply that one was

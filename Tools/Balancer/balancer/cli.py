@@ -350,6 +350,18 @@ def _item_markdown_body(items: pd.DataFrame) -> str:
     return "\n\n".join(sections)
 
 
+def _weapon_markdown_body(weapons: pd.DataFrame) -> str:
+    compact = _weapon_console_frame(weapons)
+    if compact.empty:
+        return "_No placed weapons._"
+
+    sections: list[str] = []
+    for weapon_type, matching in compact.groupby("weapon_type", sort=False):
+        table = _markdown_table(matching.drop(columns="weapon_type"))
+        sections.append(f"### {weapon_type}\n\n{table}")
+    return "\n\n".join(sections)
+
+
 def _markdown_report(
     report: str,
     items: pd.DataFrame,
@@ -370,8 +382,7 @@ def _markdown_report(
         body = "_No progression sectors._" if compact.empty else _markdown_table(compact)
         sections.append(f"## Cumulative progression\n\n{body}")
     if report in ("weapons", "all"):
-        compact = _weapon_console_frame(weapons)
-        body = "_No placed weapons._" if compact.empty else _markdown_table(compact)
+        body = _weapon_markdown_body(weapons)
         sections.append(f"## Placed weapons\n\n{body}")
     if report in ("monsters", "all"):
         compact = _monster_console_frame(monsters)
