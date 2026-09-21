@@ -355,9 +355,8 @@ func void DIA_VagrantLeader_RivalsAttackHeroInCamp()
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_ATTACK_HERO_IN_CAMP_01_07"); //Ну что?
 	TRIA_Next(VagrantArcher);
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_ATTACK_HERO_IN_CAMP_02_12"); //Пора кончать с этим.
-
-	TRIA_Next(VagrantLeader);
 	TRIA_Finish();
+	AI_StopProcessInfos(self);
 	AI_Function(hero, MIS_Rivals_StartInitialFight);
 };
 
