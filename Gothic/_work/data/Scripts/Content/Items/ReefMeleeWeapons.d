@@ -209,12 +209,12 @@ INSTANCE ItMwRf_1H_Sword_Long_02 (C_Item)
 	material			= MAT_METAL;
 
 	value				= 720;
-	damageTotal			= 42;
+	damageTotal			= 37;
 	damagetype			= DAM_EDGE;
 	range				= 120;
 
 	cond_atr[2]			= ATR_STRENGTH;
-	cond_value[2]			= 22;
+	cond_value[2]		= 28;
 	visual				= "ItMw_1H_Sword_Long_02.3DS";
 
 	description			= name;
@@ -233,7 +233,7 @@ INSTANCE ItMwRf_2H_Sword_Old_01 (C_Item)
 	material			= MAT_METAL;
 
 	value				= 1480;
-	damageTotal			= 50;
+	damageTotal			= 45;
 	damagetype			= DAM_EDGE;
 	range				= 150;
 
@@ -329,12 +329,12 @@ INSTANCE ItMwRf_2H_Axe_Old_01 (C_Item)
 	material			= MAT_WOOD;
 
 	value				= 1800;
-	damageTotal			= 49;
+	damageTotal			= 55;
 	damagetype			= DAM_EDGE;
 	range				= 150;
 
 	cond_atr[2]			= ATR_STRENGTH;
-	cond_value[2]			= 25;
+	cond_value[2]			= 32;
 	visual				= "ItMw_2H_Axe_Old_01.3DS";
 
 	description			= name;
