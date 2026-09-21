@@ -232,7 +232,7 @@ def audit_scripts(df: pd.DataFrame, script_roots: Iterable[str | Path]) -> tuple
                     "Script comment does not match the dialogue.\n"
                     + _message_detail("expected", expected_comment)
                     + "\n"
-                    + _message_detail("actual", actual_comment)
+                    + _message_detail("actual  ", actual_comment)
                     + f"\ndialogue source: {dialogue_location}",
                     source_path=occurrence.source_path,
                     source_line=occurrence.source_line,
