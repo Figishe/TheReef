@@ -439,6 +439,10 @@ stage = "headache"
 anchors = [
     "ROAD_CH2_END_008",
     "ROAD_CH2_END_011",
+    "ROAD_CH2_END_023",
+    "ROAD_CH2_END_028",
+    "ROAD_CH2_END_023",
+    "CH2_END_SLOPE_001",
 ]
 
 

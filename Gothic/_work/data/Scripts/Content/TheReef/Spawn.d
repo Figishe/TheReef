@@ -418,7 +418,29 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(Waran, "ROAD_TO_HERMIT_MEADOW_016");
 	Wld_InsertNpc(Waran, "ROAD_TO_HERMIT_MEADOW_016");
 	Wld_InsertNpc(Waran, "ROAD_TO_HERMIT_MEADOW_016");
-	
+
+	//  ---------------------- ROAD END ----------------------
+
+	Wld_InsertNpc(Wolf, "ROAD_CH2_END_062");
+	Wld_InsertNpc(Wolf, "ROAD_CH2_END_061");
+	Wld_InsertNpc(Wolf, "ROAD_CH2_END_061");
+	Wld_InsertNpc(Wolf, "ROAD_CH2_END_017");
+
+	Wld_InsertNpc(Firewaran, "ROAD_CH2_END_031");
+	Wld_InsertNpc(Firewaran, "ROAD_CH2_END_032");
+
+	Wld_InsertNpc(Wolf, "ROAD_CH2_END_042");
+	Wld_InsertNpc(Wolf, "ROAD_CH2_END_042");
+	Wld_InsertNpc(Waran, "ROAD_CH2_END_039");
+	Wld_InsertNpc(Waran, "ROAD_CH2_END_039");
+	Wld_InsertNpc(Waran, "ROAD_CH2_END_043");
+
+	Wld_InsertNpc(Scavenger, "ROAD_CH2_END_046");
+	Wld_InsertNpc(Scavenger, "ROAD_CH2_END_046");
+	Wld_InsertNpc(Scavenger, "ROAD_CH2_END_046");
+
+	Wld_InsertNpc(Meatbug, "ROAD_CH2_END_058");
+	Wld_InsertNpc(Meatbug, "ROAD_CH2_END_058");
 
 };
 
