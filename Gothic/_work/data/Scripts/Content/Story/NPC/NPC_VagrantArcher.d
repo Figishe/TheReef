@@ -64,7 +64,6 @@ func void Rtn_rivals_camp_106()
 
 func void Rtn_rivals_retired_106()
 {
-	// TODO: correct runaway WP out of map
-	TA_RunAway(00,00, 23,00, "VAGRANT_02");
-	TA_RunAway(23,00, 24,00, "VAGRANT_02");
+	TA_RunAway(00,00, 23,00, "VAGRANT_RETIRED");
+	TA_RunAway(23,00, 24,00, "VAGRANT_RETIRED");
 };
