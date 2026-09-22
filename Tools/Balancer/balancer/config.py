@@ -160,6 +160,7 @@ def load_config(path: str | Path) -> BalanceConfig:
                 instance=instance,
                 source=Path(str(entry["source"])),
                 waypoint=_upper(entry["waypoint"]),
+                stage=str(entry.get("stage", "")),
             )
         )
     if not items:

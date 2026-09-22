@@ -320,11 +320,11 @@ class BalancerTests(unittest.TestCase):
         power = build_player_power_frame(progression, weapons)
         median = power[
             (power["profile"] == "median")
-            & (power["damage_type"] == "edge")
+            & (power["damage_type"] == "melee")
         ].iloc[0]
         explorer = power[
             (power["profile"] == "explorer")
-            & (power["damage_type"] == "edge")
+            & (power["damage_type"] == "melee")
         ].iloc[0]
         self.assertEqual(
             (

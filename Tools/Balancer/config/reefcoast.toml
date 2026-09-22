@@ -15,11 +15,13 @@ ranged_critical_chance = 0.0
 instance = "NPC_VagrantLeader"
 source = "Story/NPC/NPC_VagrantLeader.d"
 waypoint = "VAGRANT_01"
+stage = "foliant"
 
 [[lootable_npcs]]
 instance = "NPC_VagrantArcher"
 source = "Story/NPC/NPC_VagrantArcher.d"
 waypoint = "VAGRANT_02"
+stage = "foliant"
 
 # Representative builds for monster hits-to-kill. Critical power doubles only
 # weapon damage; strength is added once. Ranged presets ignore strength.

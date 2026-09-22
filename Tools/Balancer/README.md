@@ -9,7 +9,9 @@ breakpoints are recorded in
 
 The tool reads direct `oCItem` VOBs and items listed in `oCMobContainer.contains`,
 plus direct `EquipItem(self, ...)` weapons from explicitly configured lootable
-NPCs, assigns them to the nearest configured story anchor, and builds:
+NPCs, assigns them to the nearest configured story anchor (with an optional
+story-stage override for enemies whose loot is not realistically obtainable on
+first contact), and builds:
 
 - an item-level pandas DataFrame with coordinates, boosts, nearest world
   waypoint, nearest anchor, sector, and chapter;
@@ -122,8 +124,8 @@ that includes the character's critical chance.
 
 The `power` report takes the stage-exit STR/DEX of each
 `rusher`/`median`/`explorer` profile and selects the strongest already placed
-weapon whose requirement that profile satisfies. It reports edge, blunt, and
-point power separately. Its primary value is mathematical expected power at
+weapon whose requirement that profile satisfies. It reports the best melee
+(edge or blunt) and point power separately. Its primary value is mathematical expected power at
 the configured critical chance:
 
 ```text

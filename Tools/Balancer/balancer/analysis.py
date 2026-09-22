@@ -259,6 +259,19 @@ def _location_fields(
     nearest_anchor, anchor_distance = _nearest(obj.position, list(index.anchors))
     sector = index.anchor_sector[nearest_anchor.name]
     stage = index.sector_stage[sector.name]
+    if obj.stage_override:
+        matching_stages = [
+            candidate
+            for candidate in index.sector_stage.values()
+            if candidate.chapter == stage.chapter
+            and candidate.name == obj.stage_override
+        ]
+        if not matching_stages:
+            raise ValueError(
+                f"Object {obj.object_id} references unknown stage "
+                f"{obj.stage_override} in chapter {stage.chapter}"
+            )
+        stage = matching_stages[0]
     return (
         {
             "object_id": obj.object_id,
@@ -608,18 +621,21 @@ def build_player_power_frame(
     for stage in progression.itertuples(index=False):
         available = weapons[weapons["stage_order"] <= stage.stage_order]
         for profile in ("rusher", "median", "explorer"):
-            for damage_type in ("edge", "blunt", "point"):
-                stat_name = "dexterity" if damage_type == "point" else "strength"
+            for damage_type in ("melee", "point"):
+                ranged = damage_type == "point"
+                stat_name = "dexterity" if ranged else "strength"
                 player_stat = int(
                     getattr(stage, f"{profile}_{stat_name}_exit")
                 )
+                matching_damage_types = (
+                    ("point",) if ranged else ("edge", "blunt")
+                )
                 candidates = available[
-                    (available["damage_type"] == damage_type)
+                    available["damage_type"].isin(matching_damage_types)
                     & (available["required_value"] <= player_stat)
                 ].drop_duplicates("instance")
                 if candidates.empty:
                     continue
-                ranged = damage_type == "point"
                 candidates = candidates.copy()
                 candidates["_normal_power"] = candidates["damage"] + (
                     0 if ranged else player_stat

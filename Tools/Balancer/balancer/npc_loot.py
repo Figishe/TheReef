@@ -45,6 +45,7 @@ def add_lootable_npc_weapons(
                     instance=instance.upper(),
                     position=waypoint.position,
                     source=f"npc:{npc.instance}",
+                    stage_override=npc.stage,
                 )
             )
 

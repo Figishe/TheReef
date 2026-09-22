@@ -13,6 +13,7 @@ class WorldObject:
     instance: str
     position: tuple[float, float, float]
     source: str
+    stage_override: str = ""
 
 
 @dataclass(frozen=True)
@@ -105,3 +106,4 @@ class LootableNpcDefinition:
     instance: str
     source: Path
     waypoint: str
+    stage: str = ""

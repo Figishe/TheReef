@@ -257,7 +257,7 @@ def _player_power_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
         ["chapter", "stage", "chapter_end", "profile"]
     ].drop_duplicates()
     compact = base.set_index(["chapter", "stage", "chapter_end", "profile"])
-    for damage_type in ("edge", "blunt", "point"):
+    for damage_type in ("melee", "point"):
         rows = frame[frame["damage_type"] == damage_type].set_index(
             ["chapter", "stage", "chapter_end", "profile"]
         )
