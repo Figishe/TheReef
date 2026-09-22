@@ -435,7 +435,7 @@ anchors = [
 name = "road_end_ch2"
 chapter = 2
 order = 80
-stage = "headache"
+stage = "foliant"
 anchors = [
     "ROAD_CH2_END_008",
     "ROAD_CH2_END_011",
@@ -449,7 +449,7 @@ anchors = [
 name = "hermit_wasteland"
 chapter = 2
 order = 85
-stage = "headache"
+stage = "foliant"
 anchors = [
     "HERMIT_WASTELAND_001",
     "HERMIT_WASTELAND_004",
