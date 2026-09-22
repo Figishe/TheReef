@@ -18,7 +18,7 @@ PROTOTYPE Mst_Default_Harpie(C_Npc)
 	attribute	[ATR_MANA_MAX] 		=	0;
 	attribute	[ATR_MANA] 			=	0;
 //---------------------------------------------------------------	
-	protection	[PROT_BLUNT]		=	50;
+	protection	[PROT_BLUNT]		=	30;
 	protection	[PROT_EDGE]			=	30;
 	protection	[PROT_POINT]		=	10;
 	protection	[PROT_FIRE]			=	0;
