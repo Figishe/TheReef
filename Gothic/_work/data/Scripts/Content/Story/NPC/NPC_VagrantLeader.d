@@ -9,7 +9,7 @@ INSTANCE NPC_VagrantLeader(NPC_DEFAULT)
 	id				= 105;
 
 	//-------- abilities --------
-	attribute[ATR_STRENGTH]		= 30;
+	attribute[ATR_STRENGTH]		= 32;
 	attribute[ATR_DEXTERITY]	= 50;
 	attribute[ATR_MANA_MAX]		= 0;
 	attribute[ATR_MANA]			= 0;
@@ -63,6 +63,7 @@ func void Rtn_rivals_camp_105()
 
 func void Rtn_rivals_retired_105()
 {
+	// TODO: correct runaway WP out of map
 	TA_RunAway(00,00, 23,00, "VAGRANT_01");
 	TA_RunAway(23,00, 24,00, "VAGRANT_01");
 };

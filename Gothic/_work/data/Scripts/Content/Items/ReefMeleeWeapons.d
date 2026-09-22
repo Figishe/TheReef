@@ -334,7 +334,7 @@ INSTANCE ItMwRf_2H_Axe_Old_01 (C_Item)
 	range				= 150;
 
 	cond_atr[2]			= ATR_STRENGTH;
-	cond_value[2]			= 32;
+	cond_value[2]		= 32;
 	visual				= "ItMw_2H_Axe_Old_01.3DS";
 
 	description			= name;

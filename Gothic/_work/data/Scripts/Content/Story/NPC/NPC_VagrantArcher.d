@@ -9,7 +9,7 @@ INSTANCE NPC_VagrantArcher(NPC_DEFAULT)
 	id				= 106;
 
 	//-------- abilities --------
-	attribute[ATR_STRENGTH]		= 28;
+	attribute[ATR_STRENGTH]		= 32;
 	attribute[ATR_DEXTERITY]	= 40;
 	attribute[ATR_MANA_MAX]		= 0;
 	attribute[ATR_MANA]			= 0;
@@ -64,6 +64,7 @@ func void Rtn_rivals_camp_106()
 
 func void Rtn_rivals_retired_106()
 {
+	// TODO: correct runaway WP out of map
 	TA_RunAway(00,00, 23,00, "VAGRANT_02");
 	TA_RunAway(23,00, 24,00, "VAGRANT_02");
 };
