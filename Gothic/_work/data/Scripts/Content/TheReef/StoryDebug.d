@@ -34,6 +34,11 @@ func void StoryDebug_PrepareHeroForChapter(var int chapter)
     }
     else if (chapter == 2)
     {
+        // Neutral profile at the chapter 2 entry after the wreck reveal.
+        RiggerMoral_GreedScore = 70;
+        RiggerMoral_FearScore = 75;
+        RiggerMoral_FinalConfrontation = false;
+
         // Median at the chapter 2 detour entry in the Balancer progression report.
         hero.attribute[ATR_STRENGTH] = 23;
         hero.attribute[ATR_DEXTERITY] = 20;
