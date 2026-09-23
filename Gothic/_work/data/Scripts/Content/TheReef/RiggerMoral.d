@@ -2,8 +2,8 @@ var int RiggerMoral_GreedScore;
 var int RiggerMoral_FearScore;
 
 // Raw fear/greed difference represented by a completely filled HUD half.
-// Story state thresholds remain percentage-based: 75% means a +/-150 score.
-const int RIGGER_MORAL_MAX_SCORE = 200;
+// Story state thresholds remain percentage-based
+const int RIGGER_MORAL_MAX_SCORE = 150;
 var int RiggerMoral_FinalConfrontation;
 
 const string RIGGER_MORAL_COMMAND_USAGE =

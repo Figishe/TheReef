@@ -106,17 +106,17 @@ func int StoryDebug_ApplyCheckpoint(var string checkpoint)
     }
     else if (Hlp_StrCmp(checkpoint, "DETOUR"))
     {
-        StoryDebug_PrepareHeroForChapter(2);
+        StoryDebug_PrepareHeroForChapter(1);
         StoryDebug_Goto_Detour();
     }
     else if (Hlp_StrCmp(checkpoint, "SLOPE"))
     {
-        StoryDebug_PrepareHeroForChapter(2);
+        StoryDebug_PrepareHeroForChapter(1);
         StoryDebug_Goto_Slope();
     }
     else if (Hlp_StrCmp(checkpoint, "WRECK"))
     {
-        StoryDebug_PrepareHeroForChapter(2);
+        StoryDebug_PrepareHeroForChapter(1);
         StoryDebug_Goto_Wreck();
     }
     else if (Hlp_StrCmp(checkpoint, "CAMP"))
