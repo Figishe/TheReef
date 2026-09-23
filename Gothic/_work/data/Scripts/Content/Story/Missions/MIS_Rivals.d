@@ -183,13 +183,25 @@ func void MIS_Rivals_StartMonitor()
 
 func void MIS_Rivals_StartInitialFight()
 {
-
 	MIS_Rivals_SetPermanentHostile();
-
 	Npc_SetTarget(VagrantLeader, hero);
 	Npc_SetTarget(VagrantArcher, hero);
+	AI_Wait(VagrantLeader, 1.0);
+	AI_Wait(VagrantArcher, 1.0);
 	AI_StartState(VagrantLeader, ZS_Attack, 0, "");
 	AI_StartState(VagrantArcher, ZS_Attack, 0, "");
+};
+
+func void MIS_Rivals_StartInitialFightDelayed()
+{
+	FF_ApplyOnce(MIS_Rivals_WaitForAggroDialogueEnd);
+};
+
+func void MIS_Rivals_WaitForAggroDialogueEnd()
+{
+	if !InfoManager_HasFinished() { return; };	
+	FF_Remove(MIS_Rivals_WaitForAggroDialogueEnd);
+	MIS_Rivals_StartInitialFight();
 };
 
 func void MIS_Rivals_BaronStartsCampFight()
@@ -357,7 +369,7 @@ func void DIA_VagrantLeader_RivalsAttackHeroInCamp()
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_ATTACK_HERO_IN_CAMP_02_12"); //Пора кончать с этим.
 	TRIA_Finish();
 	AI_StopProcessInfos(self);
-	AI_Function(hero, MIS_Rivals_StartInitialFight);
+	AI_Function(hero, MIS_Rivals_StartInitialFightDelayed);
 };
 
 func void DIA_VagrantLeader_RivalsHeroLegendNaive()
@@ -967,7 +979,7 @@ func void DIA_VagrantLeader_RivalsSpyFirstMeetBraveFight()
 	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_BRAVE_FIGHT_00_15"); //Попробуй, если смелый.
 	AI_DrawWeapon(hero);
 	AI_StopProcessInfos(self);
-	AI_Function(hero, MIS_Rivals_StartInitialFight);
+	AI_Function(hero, MIS_Rivals_StartInitialFightDelayed);
 };
 
 func void DIA_VagrantLeader_RivalsSpyFirstMeetBraveIgnore()

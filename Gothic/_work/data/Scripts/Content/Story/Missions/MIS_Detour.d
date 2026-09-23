@@ -313,7 +313,6 @@ func void FinishDetour()
 	MIS_Detour_status = MIS_COMPLETED;
 	MIS_Headache_status = MIS_ACTIVE;
 	MIS_Ascent_status = MIS_ACTIVE;
-	MIS_Rivals_StartMonitor();
 
 	Npc_ExchangeRoutine(Baron, "headache_camp");
 	Npc_ExchangeRoutine(Rigger, "reef_level0");
@@ -333,6 +332,8 @@ func void TRIGGER_CAMP_FOUND()
 
 	LogOnscreen("TRIGGER_CAMP_FOUND");
 	DetourCampFound = TRUE;
+	
+	MIS_Rivals_StartMonitor();
 
 	AI_Output(hero, NULL, "DIA_HERO_CAMP_OBSERVE_00_15"); //Можно остановиться под тем навесом.
 };
@@ -763,6 +764,7 @@ func void MIS_Debug_Finish_Detour()
 
 func void MIS_Debug_Enter_CampReached()
 {
+	MIS_Rivals_StartMonitor();
     MIS_Debug_PrepareActors();
     MIS_Debug_Apply_WreckReached();
     MIS_Debug_SetKnowsInfo(DIA_Rigger_WreckFirstImpression, TRUE);
