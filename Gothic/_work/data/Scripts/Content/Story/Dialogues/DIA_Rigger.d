@@ -112,7 +112,7 @@ func void DIA_Rigger_CommentWeatherReport_Info()
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_01_05"); // огда вода отступает от берега - жди большую волну.
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_02_05"); //я видал такие волны под дес€ть метров.
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_03_05"); //ѕод дес€ть. ќни огромные!
-	AI_RiggerMoral_AddFear(self, 5);
+	AI_RiggerMoral_AddFear(self, 5); // MIS_Ascent loot (written notes)
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_04_05"); //Ќо этот корабль закинуло сильно выше. —трашно подумать, что за волна така€.
 	AI_Output(hero, self, "DIA_RIGGER_COMMENT_WEATHER_REPORT_05_15"); //“акие волны чем ближе к берегу - тем выше. ≈сли бы они отошли от берега - у них был бы шанс.
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_06_05"); //Ќо капитан решил, что приказ важнее жизней команды. “ак всегда и бывает.

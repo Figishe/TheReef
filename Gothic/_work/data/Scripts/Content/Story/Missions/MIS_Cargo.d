@@ -194,7 +194,7 @@ func void DIA_Rigger_AscentLevel2HarpiesReport_Info()
 	TRIA_Wait();
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_HARPIES_REPORT_00_05"); //Дальше я вперед вас не полезу. Там гарпии.
 	AI_LookAtNpc(self, other);
-	AI_RiggerMoral_AddFear(self, 5);
+	AI_RiggerMoral_AddFear(self, 5); // Chapter 3: harpie fear
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_HARPIES_REPORT_01_05"); //Они меня одного раздерут.
 	AI_LookAtNpc(self, Baron);
 

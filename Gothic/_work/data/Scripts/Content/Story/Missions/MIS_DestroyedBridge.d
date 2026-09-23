@@ -323,7 +323,7 @@ func void DIA_Rigger_GoSeekPlanksInCapeGrotto_Info()
 	AI_GotoNpc(self, other);
 	AI_Output(self, hero, "DIA_RIGGER_CAPE_GROTTO_ENTER_00_05"); //Береги голову! А то, знаешь, камень сверху отвалится и убьет.
 	AI_Output(self, hero, "DIA_RIGGER_CAPE_GROTTO_ENTER_01_05"); //Не люблю я эти пещеры. Не дышится мне в них. То ли дело в шторм, да на мачте привязанным!
-	AI_RiggerMoral_AddFear(self, 5);
+	AI_RiggerMoral_AddFear(self, 5); // Chapter 1, Planks - cape path, fear of caves
 	AI_Output(self, hero, "DIA_RIGGER_CAPE_GROTTO_ENTER_02_05"); //Я тут, пожалуй, подожду. Ты глянь, есть там чего или нет.
 	AI_Output(hero, self, "DIA_RIGGER_CAPE_GROTTO_ENTER_03_15"); //Ладно, я зайду. А ты - берегись летучих мышей!
     AI_StopProcessInfos(self);

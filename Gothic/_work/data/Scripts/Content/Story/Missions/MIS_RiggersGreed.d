@@ -268,7 +268,7 @@ func void DIA_Rigger_GreedRingCorpse_Info()
 	AI_Output(hero, self, "DIA_RIGGER_GREED_RING_CORPSE_00_15"); //Снял с мертвеца.
 	AI_Output(self, other, "DIA_RIGGER_GREED_RING_CORPSE_01_05"); //Фу.
 	AI_Output(hero, self, "DIA_RIGGER_GREED_RING_CORPSE_02_15"); //А что, ему-то больше не носить.
-	AI_RiggerMoral_AddFear(self, 10);
+	AI_RiggerMoral_AddFear(self, 10); // chapter 2: loot - fear bite
 	AI_Output(self, other, "DIA_RIGGER_GREED_RING_CORPSE_03_05"); //Не хочу думать, что мы тут пир на костях устраиваем.
 	DIA_Rigger_GreedRingAnswer_Finish();
 };

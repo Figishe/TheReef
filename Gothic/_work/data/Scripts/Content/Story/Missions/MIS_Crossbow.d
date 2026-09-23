@@ -327,7 +327,7 @@ func void DIA_Rigger_BaronUnarmedDangerous_Info()
 	Info_ClearChoices(DIA_Rigger_BaronUnarmedFact);
 	AI_Output(hero, self, "DIA_RIGGER_BARON_UNARMED_DANGEROUS_00_15"); //Теперь, если гарпии нападут снова - нам всем придется тяжело.
 	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_DANGEROUS_01_05"); //Верно. Черт его знает, что там на корабле.
-	AI_RiggerMoral_AddFear(self, 5);
+	AI_RiggerMoral_AddFear(self, 5); // Chapter 2, Crossbow: optional fear bite
 	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_DANGEROUS_02_05"); //Я уверен, что гарпии уже облюбовали его. И разорвут любого, кто приблизится.
 	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_DANGEROUS_03_05"); //В ближний бой ох как не хочется лезть!
 	DIA_Rigger_BaronUnarmedSearchCrossbow_Info();
