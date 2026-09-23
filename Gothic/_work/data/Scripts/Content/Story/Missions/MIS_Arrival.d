@@ -23,7 +23,7 @@ func void DIA_Baron_ArrivalBoat_Info()
 		AI_TurnToNpc(Baron, Rigger);
 		AI_Output(Baron, hero, "DIA_BARON_ARRIVAL_GOAL_02_10"); //Я ищу корабль, который потерпел крушение. На нем перевозили ценный груз. Мне нужно вернуть его.
 		AI_WaitTillEnd(Rigger, Baron);
-		AI_RiggerMoral_AddGreed(Rigger, 15);
+		AI_RiggerMoral_AddGreed(Rigger, 15); // Chapter 1 entry
 		AI_TurnToNpc(Baron, hero);
 		AI_Output(hero, Baron, "DIA_BARON_ARRIVAL_GOAL_03_15"); //Корабль? А откуда ты знаешь, что он разбился здесь?
 		AI_Output(Baron, hero, "DIA_BARON_ARRIVAL_GOAL_04_10"); //У меня есть свои источники. А вам эти детали ни к чему. Ваша задача - помочь мне добраться до корабля раньше, чем до него доберутся мародеры.

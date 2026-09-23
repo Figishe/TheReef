@@ -266,6 +266,7 @@ instance DIA_Rigger_BaronUnarmedFact (C_INFO)
 
 func int DIA_Rigger_BaronUnarmedFact_Condition()
 {
+	if Kapitel < 2 { return false; };
 	if (MIS_Crossbow_status != MIS_ACTIVE) { return false; };
 	if !Npc_KnowsInfo(other, DIA_Baron_CrossbowStolen) { return false; };
 	if !Npc_KnowsInfo(other, DIA_Rigger_AscentFoliantFound) { return false; };
@@ -299,7 +300,7 @@ func void DIA_Rigger_BaronUnarmedSearchCrossbow_Info()
 	else if (RiggerMoral_IsGreedy() && RiggerFoolBaronPlayerAgreed)
 	{
 		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_GREED_00_05"); //Барон с арбалетом за спиной мне не нравится. Барон без арбалета - не нравится чуть меньше.
-		AI_RiggerMoral_AddGreed(self, 5);
+		AI_RiggerMoral_AddGreed(self, 5); // chapter 2: increase greed on fool baron line
 		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_GREED_01_05"); //С гарпиями как-нибудь справимся. А дальше - сам подумай - слабость Барона только нам на пользу!
 	}
 	else

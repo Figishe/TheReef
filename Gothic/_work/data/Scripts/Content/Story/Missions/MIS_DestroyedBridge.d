@@ -271,7 +271,7 @@ func void DIA_Rigger_GoSeekPlanksObserveBarn_Info()
 {
 	AI_GotoNpc(self, other);
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_OBSERVE_BARN_00_05"); //Там какая-то хижина, левее от дороги! Давай осмотрим ее.
-	AI_RiggerMoral_AddGreed(self, 5);
+	AI_RiggerMoral_AddGreed(self, 5); // chapter 1: barn branch
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_OBSERVE_BARN_01_05"); //Никто уже не обидится, если мы украдем там доску-другую.
 	Npc_ExchangeRoutine(self, "follow_seek_planks_SEEK_PLANKS_OBSERVE_BARN");
     AI_StopProcessInfos(self);
@@ -297,7 +297,7 @@ func void DIA_Rigger_GoSeekPlanksOnCape_Info()
 	AI_GotoNpc(self, other);
     AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_00_05"); //Идем на мыс? Хорошая идея.
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_01_05"); //Там есть сквозной грот. Я слышал байки о том, как там укрывался один пират.
-	AI_RiggerMoral_AddGreed(self, 5);
+	AI_RiggerMoral_AddGreed(self, 5); // chapter 1: cape branch
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_02_05"); //Может, он оставил и нам подарок?
 	Npc_ExchangeRoutine(self, "follow_seek_planks_SEEK_PLANKS_CAPE");
     AI_StopProcessInfos(self);

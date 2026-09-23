@@ -53,6 +53,7 @@ instance DIA_Rigger_AscentBaseCargo (C_INFO)
 
 func int DIA_Rigger_AscentBaseCargo_Condition()
 {
+	if Kapitel < 2 { return false; };
     if (MIS_Ascent_status != MIS_ACTIVE) { return FALSE; };
     if (MIS_Ascent_Level > 0) { return FALSE; };
 	return Npc_GetDistToWP(Rigger, "REEF_LEVEL0_RIGGER") <= Dist_WaypointMid;
@@ -63,7 +64,7 @@ func void DIA_Rigger_AscentBaseCargo_Info()
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_BASE_CARGO_00_05"); //Смотри, как грузы раскидало.
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_BASE_CARGO_01_05"); //Видишь, сколько ящиков? Может, все ценное в них, и далеко лезть не придется?
 	AI_Output(hero, self, "DIA_RIGGER_ASCENT_BASE_CARGO_02_15"); //Думаешь, все золото тебе под ноги насыпало?
-	AI_RiggerMoral_AddGreed(self, 10);
+	AI_RiggerMoral_AddGreed(self, 10); // chapter 2: ascent start
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_BASE_CARGO_03_05"); //Думаю, надо осмотреть то, до чего можем дотянуться сразу.
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_BASE_CARGO_04_05"); //Ладно, все равно лезть придется. А тут так, может, пару монет прикарманим.
     AI_StopProcessInfos(self);
@@ -505,7 +506,8 @@ instance DIA_Rigger_FoliantQuoteHermit (C_INFO)
 
 func int DIA_Rigger_FoliantQuoteHermit_Condition()
 {
-	return Npc_KnowsInfo(other, DIA_Hermit_FoliantHermitComment)
+	return Kapitel >= 2
+		&& Npc_KnowsInfo(other, DIA_Hermit_FoliantHermitComment)
 		&& Npc_KnowsInfo(other, DIA_Rigger_MetHermit)
 		&& C_RiggerFarEnoughFromBaronForPrivate();
 };
@@ -515,7 +517,7 @@ func void DIA_Rigger_FoliantInterpretTreasureChest_Info()
 	RiggerFoliantTheory = RIGGER_FOLIANT_THEORY_TREASURE;
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_00_05"); //Тут ведь в этих водах много лет назад затонул торговый корабль.
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_01_05"); //Тогда все говорили, что он был гружен сокровищами.
-	AI_RiggerMoral_AddGreed(self, 30);
+	AI_RiggerMoral_AddGreed(self, 30); // chapter 2 end: conclusion
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_02_05"); //Помнишь, все еще облизывались в кабаке? Думали, вот бы занырнуть к нему да вытащить все это золото.
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_03_05"); //Ну да, только никто на такую глубину не занырнет!
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_04_05"); //Может, они смогли достать эти сокровища с помощью магии?

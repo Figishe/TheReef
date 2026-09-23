@@ -74,7 +74,7 @@ instance DIA_Rigger_CommentSecrecyOrder (C_INFO)
 
 func int DIA_Rigger_CommentSecrecyOrder_Condition()
 {
-	return Npc_HasItems(other, ItWrReefSecrecyOrder) && Read_SecrecyOrder;
+	return Kapitel >= 2 && Npc_HasItems(other, ItWrReefSecrecyOrder) && Read_SecrecyOrder;
 };
 
 func void DIA_Rigger_CommentSecrecyOrder_Info()
@@ -84,7 +84,7 @@ func void DIA_Rigger_CommentSecrecyOrder_Info()
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_SECRECY_ORDER_01_05"); //Значит, перевозка была секретной.
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_SECRECY_ORDER_02_05"); //Приятно узнать, что это было тайной для всех. А не только для нас двоих.
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_SECRECY_ORDER_03_05"); //Значит, Барон не просто так держит нас за дураков. У него есть "основания".
-	AI_RiggerMoral_AddGreed(self, 20);
+	AI_RiggerMoral_AddGreed(self, 20); // MIS_Ascent loot (written notes)
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_SECRECY_ORDER_04_05"); //Там что-то крайне секретное и крайне ценное, зуб даю!
 };
 

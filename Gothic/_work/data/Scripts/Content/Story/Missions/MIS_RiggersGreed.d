@@ -50,7 +50,7 @@ func void DIA_Rigger_TripleSalary_Info()
 	AI_Output(self, hero, "DIA_RIGGER_TRIPLE_SALARY_02_05"); //Матросы, которых на него взяли, как-то неохотно рассказывали о рейсе. Да что уж там! Как будто им языки повырывали всем.
 	AI_Output(self, hero, "DIA_RIGGER_TRIPLE_SALARY_03_05"); //А одного в кабаке напоили - так он сказал, что им за трехдневный рейс заплатили как за две недели!
 	AI_Output(hero, self, "DIA_RIGGER_TRIPLE_SALARY_04_15"); //Интересно. Что же они такое перевозили?
-	AI_RiggerMoral_AddGreed(self, 20);
+	AI_RiggerMoral_AddGreed(self, 20); // additional talks in chapter 1
 	AI_Output(self, hero, "DIA_RIGGER_TRIPLE_SALARY_05_05"); //А знаешь, что еще интересно? Три дня с отплытия уже прошло. Корабль не вернулся. И я вот думаю - а не тот ли мы корабль ищем?
 };
 
@@ -85,7 +85,7 @@ func void DIA_Rigger_HiringConcerns_Info()
 {
 	AI_Output(hero, self, "DIA_RIGGER_RIGGER_NO_CONCERNS_00_15"); //Тебя не смущает, что Барон взял именно нас?
 	AI_Output(self, hero, "DIA_RIGGER_RIGGER_NO_CONCERNS_01_05"); //Ты о том, готов ли я был пойти на дело, несмотря на то, что он неохотно раскрывает детали?
-	AI_RiggerMoral_AddGreed(self, 10);
+	AI_RiggerMoral_AddGreed(self, 10); // additional talks in chapter 1
 	AI_Output(self, hero, "DIA_RIGGER_RIGGER_NO_CONCERNS_02_05"); //Знаешь, я тебе так скажу. За деньги - да.
 };
 
@@ -119,7 +119,7 @@ func int DIA_Rigger_RiggerPayment_Condition()
 func void DIA_Rigger_RiggerPayment_Info()
 {
 	AI_Output(hero, self, "DIA_RIGGER_RIGGER_PAYMENT_00_15"); //Как ты ввязался в эту авантюру?
-	AI_RiggerMoral_AddGreed(self, 10);
+	AI_RiggerMoral_AddGreed(self, 10); // additional talks in chapter 1
 	AI_Output(self, hero, "DIA_RIGGER_RIGGER_PAYMENT_01_05"); //Все просто. Барон обещал мне кучу золота.
 	AI_Output(self, hero, "DIA_RIGGER_RIGGER_PAYMENT_02_05"); //А всего-то надо веревки прокинуть да путь проложить.
 };
@@ -153,7 +153,7 @@ func void DIA_Rigger_FoolBaron_Info()
 {
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_00_05"); //Слушай, приятель, мне все меньше нравится, как Барон ведет это дело.
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_01_05"); //Он знает больше, чем говорит. А мы лезем первыми, пока он там сзади со своим арбалетом наготове.
-	AI_RiggerMoral_AddGreed(Rigger, 10);
+	AI_RiggerMoral_AddGreed(Rigger, 10); // chapter 1 end - fool proposal
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_02_05"); //Мы и вдвоем доберемся до корабля и заберем все! Зачем он нам?
 	AI_Output(hero, Rigger, "DIA_RIGGER_FOOL_BARON_03_15"); //Если ты не понял, он обещал мне свободу. Я не хотел бы остаток жизни провести в шахте, если план сорвется.
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_04_05"); //Свободу? Так ты уже не под стражей! Бери свою долю да и все!
@@ -169,7 +169,7 @@ func void DIA_Rigger_FoolBaronAgree()
 	Info_ClearChoices(DIA_Rigger_FoolBaron);
 	RiggerFoolBaronPlayerAgreed = TRUE;
 	AI_Output(hero, Rigger, "DIA_RIGGER_FOOL_BARON_AGREE_00_15"); //Пожалуй, ты прав.
-	AI_RiggerMoral_AddGreed(Rigger, 25);
+	AI_RiggerMoral_AddGreed(Rigger, 25); // chapter 1 end - fool agreement with hero
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_AGREE_01_05"); //Я рад, что мы понимаем друг друга.
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_AGREE_02_05"); //Не будем делать резких движений. Кто знает? Может, никакого корабля и вовсе нет?
 	AI_StopProcessInfos(Rigger);
@@ -220,6 +220,7 @@ instance DIA_Rigger_GreedRingEquipped (C_INFO)
 
 func int DIA_Rigger_GreedRingEquipped_Condition()
 {
+	if Kapitel < 2 { return false; };
 	if !Npc_HasItems(other, Signet_Ring) { return false; };
 	if Npc_KnowsInfo(self, DIA_Rigger_GreedRingFound) { return false; };
 	if Npc_GetDistToNpc(self, other) > 300 { return false; };
@@ -254,7 +255,7 @@ func void DIA_Rigger_GreedRingDebris_Info()
 	Info_ClearChoices(DIA_Rigger_GreedRingFound);
 	Info_ClearChoices(DIA_Rigger_GreedRingEquipped);
 	AI_Output(hero, self, "DIA_RIGGER_GREED_RING_FOUND_02_15"); //Тут, недалеко, среди обломков.
-	AI_RiggerMoral_AddGreed(self, 10);
+	AI_RiggerMoral_AddGreed(self, 10); // MIS_Ascent loot
 	AI_Output(self, other, "DIA_RIGGER_GREED_RING_FOUND_03_05"); //Повезло. А я тут с веревками вожусь.
 	DIA_Rigger_GreedRingAnswer_Finish();
 };
@@ -275,7 +276,7 @@ func void DIA_Rigger_GreedRingCorpse_Info()
 func void DIA_Rigger_GreedRingFound_Info()
 {
 	AI_Output(hero, self, "DIA_RIGGER_GREED_RING_FOUND_00_15"); //Смотри, какой перстень нашел!
-	AI_RiggerMoral_AddGreed(self, 10);
+	AI_RiggerMoral_AddGreed(self, 10); // MIS_Ascent loot
 	AI_Output(self, other, "DIA_RIGGER_GREED_RING_FOUND_01_05"); //Дорогая штуковина. Это где?
 	DIA_Rigger_GreedRingAnswer_Info();
 };
@@ -283,7 +284,7 @@ func void DIA_Rigger_GreedRingFound_Info()
 func void DIA_Rigger_GreedRingEquipped_Info()
 {
 	AI_Output(self, other, "DIA_RIGGER_GREED_RING_EQUIPPED_00_05"); //Постой-ка! Где это ты такой перстень нашел?
-	AI_RiggerMoral_AddGreed(self, 10);
+	AI_RiggerMoral_AddGreed(self, 10); // MIS_Ascent loot
 	DIA_Rigger_GreedRingAnswer_Info();
 };
 
@@ -328,7 +329,7 @@ func int DIA_Rigger_GreedNecklaceEquipped_Condition()
 
 func void DIA_Rigger_GreedNecklace_Ending_Info()
 {
-	AI_RiggerMoral_AddGreed(self, 10);
+	AI_RiggerMoral_AddGreed(self, 10); // MIS_Ascent loot
 	AI_Output(self, other, "DIA_RIGGER_GREED_NECKLACE_FOUND_01_05"); //Настоящий жемчуг. Такое дорого стоит.
 	RiggerGreedLootFoundByHero += 1;
 	AI_StopProcessInfos(self);
@@ -368,7 +369,7 @@ func void DIA_Rigger_GreedAskToShare_Info()
 	AI_Output(self, other, "DIA_RIGGER_GREED_ASK_TO_SHARE_00_05"); //Слушай, ты уже прибрал к карману одну вещичку.
 	AI_Output(self, other, "DIA_RIGGER_GREED_ASK_TO_SHARE_01_05"); //А у меня вот нет времени тоже поискать что-то ценное вокруг. Я занят подъемом.
 	AI_Output(self, other, "DIA_RIGGER_GREED_ASK_TO_SHARE_02_05"); //Может, поделим пополам?
-	AI_RiggerMoral_AddGreed(self, 5);
+	AI_RiggerMoral_AddGreed(self, 5); // MIS_Ascent loot
 
 	Info_ClearChoices   (DIA_Rigger_GreedAskToShare);
 	if Npc_HasItems(other, Signet_Ring) {
@@ -384,7 +385,7 @@ func void DIA_Rigger_GreedAskToShare_Info()
 func void DIA_Rigger_GreedShareLoot()
 {
 	AI_Output(other, self, "DIA_RIGGER_GREED_SHARE_LOOT_00_15"); //Почему бы и нет? Держи.
-	AI_RiggerMoral_AddGreed(self, 20);
+	AI_RiggerMoral_AddGreed(self, 20); // MIS_Ascent loot: share
 	AI_Output(self, other, "DIA_RIGGER_GREED_SHARE_LOOT_01_05"); //Спасибо, дружище!
 	AI_Output(self, other, "DIA_RIGGER_GREED_SHARE_LOOT_02_05"); //Знаешь, если бы не Барон за спиной - мы бы и не такого урвали!
 	AI_Output(self, other, "DIA_RIGGER_GREED_SHARE_LOOT_03_05"); //Но ничего, и его бдительность не вечна.
@@ -396,7 +397,7 @@ func void DIA_Rigger_GreedKeepLoot()
 	AI_Output(other, self, "DIA_RIGGER_GREED_KEEP_LOOT_00_15"); //Кто нашел - того и добыча.
 	AI_Output(self, other, "DIA_RIGGER_GREED_KEEP_LOOT_01_05"); //Да если бы на меня не смотрел Барон - я бы и не такого урвал!
 	AI_Output(self, other, "DIA_RIGGER_GREED_KEEP_LOOT_02_05"); //Но пока что обстоятельства не в мою пользу.
-	AI_RiggerMoral_AddGreed(self, 10);
+	AI_RiggerMoral_AddGreed(self, 10); // MIS_Ascent loot: do not share
 	AI_Output(self, other, "DIA_RIGGER_GREED_KEEP_LOOT_03_05"); //Но ничего, я еще получу свою долю!
 	AI_StopProcessInfos(self);
 };
@@ -599,14 +600,14 @@ func void DIA_Rigger_AssassinationDecline()
     if RiggerMoral_IsScared()
     {
         AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_FEAR_00_15"); //Нет никакой ловушки. Есть корабль, до которого он бы без нас не добрался.
-		AI_Function_I(hero, RiggerMoral_AddFear, -15);
+		AI_Function_I(hero, RiggerMoral_AddFear, -15); // calm down before chapter 3
         AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_FEAR_01_15"); //Мы ему нужны.
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_FEAR_02_05"); //Да? А будем ли нужны после того, как доберемся до груза?
     }
     else
     {
         AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_GREED_00_15"); //Не думаю, что стоит идти в открытый конфликт ради наживы.
-		AI_Function_I(hero, RiggerMoral_AddGreed, -15);
+		AI_Function_I(hero, RiggerMoral_AddGreed, -15); // calm down before chapter 3
         AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_GREED_01_15"); //Мне обещана свобода. Лично меня это устраивает.
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_GREED_02_05"); //Все эти обещания держатся на честном слове Барона.
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_GREED_03_05"); //Думаешь, он самый благородный человек в округе?
@@ -639,7 +640,7 @@ func int DIA_Rigger_AssassinationProposalFear_Condition()
 func void DIA_Rigger_AssassinationProposalFear_Info()
 {
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_FEAR_00_05"); //Послушай, я серьезно обеспокоен.
-	AI_Function_I(self, RiggerMoral_AddFear, 5);
+	AI_Function_I(self, RiggerMoral_AddFear, 5); // mark moral close to chapter 3
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_FEAR_01_05"); //Чем больше думаю над всем этим - тем больше кажется, что Барон ведет нас в ловушку.
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_FEAR_02_05"); //Я бы не хотел доходить до крайностей. Но, видимо, либо мы его остановим, либо все погибнем.
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_ASK_00_05"); //Поэтому я спрошу прямо. В решающий момент ты поддержишь меня?
@@ -667,7 +668,7 @@ func void DIA_Rigger_AssassinationProposalGreed_Info()
 {
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_00_05"); //Послушай, я тут взвесил все "за" и "против".
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_01_05"); //Те гроши, что Барон мне обещал... Да что уж там!
-	AI_Function_I(self, RiggerMoral_AddGreed, 5);
+	AI_Function_I(self, RiggerMoral_AddGreed, 5); // mark moral close to chapter 3
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_02_05"); //То, что он обещал тебе свободу - это ничто по сравнению с настоящей ценой.
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_03_05"); //Я бы не хотел доходить до крайностей, но либо мы договоримся...
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_04_05"); //Либо придется взять свое силой.
