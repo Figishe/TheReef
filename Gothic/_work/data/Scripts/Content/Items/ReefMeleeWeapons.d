@@ -281,12 +281,12 @@ INSTANCE ItMwRf_1H_Axe_03 (C_Item)
 	material			= MAT_WOOD;
 
 	value				= 1160;
-	damageTotal			= 50;
+	damageTotal			= 55;
 	damagetype			= DAM_EDGE;
-	range				= 100;
+	range				= 120;
 
 	cond_atr[2]			= ATR_STRENGTH;
-	cond_value[2]			= 27;
+	cond_value[2]		= 34;
 	visual				= "ItMw_1H_Axe_03.3DS";
 
 	description			= name;
