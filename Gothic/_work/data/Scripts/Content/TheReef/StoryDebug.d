@@ -61,19 +61,18 @@ func void StoryDebug_PrepareHeroForChapter(var int chapter)
         hero.flags = hero.flags | NPC_FLAG_IMMORTAL;
 
         // Median at the chapter 3 entry (foliant stage exit) in the Balancer progression report.
-        hero.attribute[ATR_STRENGTH] = 32;
-        hero.attribute[ATR_DEXTERITY] = 27;
+        hero.attribute[ATR_STRENGTH] = 33;
+        hero.attribute[ATR_DEXTERITY] = 28;
         hero.attribute[ATR_MANA_MAX] = 20;
         hero.attribute[ATR_MANA] = 20;
         hero.attribute[ATR_HITPOINTS_MAX] = 65;
         hero.attribute[ATR_HITPOINTS] = 65;
-        hero.protection[PROT_EDGE] = 27;
-        hero.protection[PROT_BLUNT] = 27;
+        hero.protection[PROT_EDGE] = 31;
+        hero.protection[PROT_BLUNT] = 31;
 
         StoryDebug_EnsureHasItem(hero, RF_ARMOR_BARN);
         StoryDebug_EnsureHasItem(hero, RF_ARMOR_GROTTO);
-        StoryDebug_EnsureHasItem(hero, ITMWRF_1H_MACE_01);
-        StoryDebug_EnsureHasItem(hero, ITMWRF_2H_STAFF_03);
+        StoryDebug_EnsureHasItem(hero, ITMWRF_1H_SWORD_LONG_01);
         StoryDebug_EnsureHasItem(hero, ITMWRF_2H_SWORD_LIGHT_02);
         StoryDebug_EnsureHasItem(hero, ITRWRF_BOW_SMALL_05);
         StoryDebug_EnsureHasItem(hero, ITRWRF_BOW_LONG_03);
