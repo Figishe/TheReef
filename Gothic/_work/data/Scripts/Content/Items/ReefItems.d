@@ -700,6 +700,7 @@ instance ItFoDexS(C_Item)
 
 func void UseDexS()
 {
+	Snd_Play("GOB_AMBIENT");
 	B_RaiseAttribute(ATR_DEXTERITY, Dexterity_UP_S);
 };
 
@@ -752,7 +753,7 @@ instance ItFoStrS(C_Item)
 
 func void UseStrS()
 {
-
+	Snd_Play("GOL_STEPBOOM");
 	B_RaiseAttribute(ATR_STRENGTH, Strength_UP_S);
 };
 
@@ -804,6 +805,7 @@ func void UseProtS()
 {
 	var string msg; msg = ConcatStrings(ConcatStrings(NAME_Prot_Edge, " +"), IntToString(Protection_UP_S));
 	
+	Snd_Play("FORGE_ANVIL");
 	PrintScreen	(msg, -1,-1,"FONT_OLD_20_WHITE.TGA",_TIME_MESSAGE_RAISEATTRIBUTE);
 
 	self.protection	[PROT_EDGE]	+= Protection_UP_S;
