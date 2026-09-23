@@ -211,6 +211,7 @@ func void DIA_Rigger_AscentWhyFoliantScary_Info()
 
 func void DIA_Rigger_AscentDontWorry_Info()
 {
+	AscentDontWorryAsked = true;
 	AI_Output(hero, self, "DIA_RIGGER_ASCENT_FOLIANT_DONT_WORRY_00_15"); //Канат, это всего лишь какая-то ученая книга.
 	AI_WaitTillEnd(self, hero);
 	AI_Output(hero, self, "DIA_RIGGER_ASCENT_FOLIANT_DONT_WORRY_01_15"); //Мало ли что там в ящиках еще возили. Корабль же не из-за книги разбился.
