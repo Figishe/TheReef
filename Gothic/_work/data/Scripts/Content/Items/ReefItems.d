@@ -324,7 +324,7 @@ instance ItPl_HeadacheHerb(C_Item)
 {
 	name 				= 	ItPl_HeadacheHerb_NAME;
 
-	mainflag 			= 	ITEM_KAT_FOOD;
+	mainflag 			= 	ITEM_KAT_NONE;
 	flags 				= 	ITEM_MULTI|ITEM_MISSION;
 
 	value 				= 	Value_Heilkrauter3;
