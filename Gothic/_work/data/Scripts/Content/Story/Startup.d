@@ -15,6 +15,7 @@ func void INIT_GLOBAL()
 		LeGo_ConsoleCommands
     );
 
+    InitProjectileTriggerCollisionFix();
     InitUndying();
     InitDialogueSubtitles();
     InitInstantDeath();
