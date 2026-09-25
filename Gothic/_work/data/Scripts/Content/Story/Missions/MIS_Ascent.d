@@ -120,7 +120,7 @@ func void DIA_Baron_AscentStatusMiddleBaron_Info()
         DIA_Baron_CrossbowStatus_Info();
     };
 
-	if (Npc_KnowsInfo(self, DIA_Baron_HerbsDelivered))
+	if (MIS_Headache_status == MIS_COMPLETED) 
 	{
 		AI_Output(self, other, "DIA_BARON_ASCENT_STATUS_MIDDLE_BARON_01_10"); //И спасибо, что принес травы.
 	};

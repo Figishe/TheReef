@@ -31,9 +31,19 @@ instance Harpie_Camp_2 (Mst_Default_Harpie)
 	Npc_SetToFistMode(self);
 };
 
+func void MIS_Crossbow_StartHarpieAttackMonitor()
+{
+    FF_ApplyOnceExt(TRIGGER_HARPIE_ATTACK, 5000, -1);
+};
+
+func void MIS_Crossbow_StopHarpieAttackMonitor()
+{
+    FF_RemoveAll(TRIGGER_HARPIE_ATTACK);
+};
+
 func void TRIGGER_HARPIE_ATTACK()
 {
-    if (HarpiesAttackedCamp) { return; };
+    if (MIS_Headache_status != MIS_ACTIVE || HarpiesAttackedCamp) { return; };
     if (Npc_HasItems(hero, ItPl_HeadacheHerb) <= 0) { return; };
 
     var C_NPC fortHarpie1; fortHarpie1 = Hlp_GetNpc(Harpie_Fort_1);
@@ -41,6 +51,7 @@ func void TRIGGER_HARPIE_ATTACK()
 
     LogOnscreen("TRIGGER_HARPIE_ATTACK");
     HarpiesAttackedCamp = true;
+    MIS_Crossbow_StopHarpieAttackMonitor();
     HeroDefeatedHarpiesInFortEarlier = Npc_IsDead(fortHarpie1) || Npc_IsDead(fortHarpie2);
 
     Wld_InsertNpc(Harpie_Camp_1, "CAMP_HARPIE_01");
@@ -67,6 +78,23 @@ func void TRIGGER_HARPIE_ATTACK()
     Npc_ExchangeRoutine(Rigger, "camp_harpie_attack");
 
     RunWorldTimeUntilFrozen(17, 30);
+};
+
+instance DIA_Baron_PrepareHarpieAttackHook (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 100;
+	condition	= DIA_Baron_PrepareHarpieAttackHook_Condition;
+	permanent	= false;
+	important	= true;
+};
+
+func int DIA_Baron_PrepareHarpieAttackHook_Condition()
+{
+    if (MIS_Headache_status != MIS_ACTIVE || HarpiesAttackedCamp) { return false; };
+	LogOnscreen("StartHarpieAttackMonitor");
+	MIS_Crossbow_StartHarpieAttackMonitor(); // HOOK: side effect!
+	return false;
 };
 
 // part of Ascent mission, placed here for linking fix
@@ -337,6 +365,7 @@ func void DIA_Rigger_BaronUnarmedDangerous_Info()
 
 func void MIS_Debug_Apply_CrossbowStolen()
 {
+	MIS_Crossbow_StopHarpieAttackMonitor();
 	HarpiesAttackedCamp = TRUE;
 	HeroDefeatedHarpiesInFortEarlier = FALSE;
 	MIS_Crossbow_status = MIS_ACTIVE;
@@ -370,6 +399,7 @@ func void MIS_Debug_Enter_Crossbow()
 
 func void MIS_Debug_Finish_Crossbow()
 {
+	MIS_Crossbow_StopHarpieAttackMonitor();
 	HarpiesAttackedCamp = TRUE;
 	HeroDefeatedHarpiesInFortEarlier = FALSE;
 	MIS_Debug_SetKnowsInfo(DIA_Baron_CrossbowStolen, TRUE);

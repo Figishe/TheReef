@@ -104,50 +104,19 @@ func void DIA_Baron_HeadacheStatus_Info()
 };
 
 
-instance DIA_Baron_HerbsDelivered (C_INFO)
-{
-	npc			= NPC_Baron;
-	nr			= 1;
-	condition	= DIA_Baron_HerbsDelivered_Condition;
-	information	= DIA_Baron_HerbsDelivered_Info;
-	permanent	= false;
-	important	= false;
-	description = "я принес тебе целебных трав.";
-};
-
-func int DIA_Baron_HerbsDelivered_Condition()
-{
-	if (MIS_Headache_status != MIS_ACTIVE)
-	{
-		return FALSE;
-	};
-
-	return (Npc_HasItems(hero, ItPl_HeadacheHerb) > 0);
-};
-
-func void DIA_Baron_HerbsDelivered_Info()
-{
-	AI_Output(hero, self, "DIA_BARON_HERBS_DELIVERED_00_15"); //я принес тебе целебных трав.
-	AI_Output(self, other, "DIA_BARON_HERBS_DELIVERED_01_10"); //Ќу наконец! ƒавай сюда.
-	DIA_Baron_ReceiveHeadacheHerbs();
-	AI_StopProcessInfos(self);
-};
-
 
 // ------------------ Debug -------------------
 
 func void MIS_Debug_Clear_Headache()
 {
-	MIS_Headache_status = MIS_INACTIVE;
+		MIS_Headache_status = MIS_INACTIVE;
 	MIS_Debug_SetKnowsInfo(DIA_Hermit_HerbsAsk, FALSE);
 	MIS_Debug_SetKnowsInfo(DIA_Hermit_HerbsStolen, FALSE);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_HerbsDelivered, FALSE);
 };
 
 func void MIS_Debug_Finish_Headache()
 {
 	MIS_Debug_SetKnowsInfo(DIA_Hermit_HerbsAsk, TRUE);
 	MIS_Debug_SetKnowsInfo(DIA_Hermit_HerbsStolen, FALSE);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_HerbsDelivered, TRUE);
 	MIS_Headache_status = MIS_COMPLETED;
 };
