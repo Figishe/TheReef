@@ -671,7 +671,8 @@ func void DIA_Baron_CampReached_Cargo()
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_CARGO_02_05"); //Черт, а мне кажется что это ох как важно!
 
 	TRIA_Next(Baron);
-	AI_TurnToNpc(Baron, Rigger);
+	TRIA_Wait();
+	AI_TurnToNpc(self, Rigger);
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_CARGO_03_10"); //Я тебе уже все объяснил по пути сюда. И повторяться я не намерен.
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_CARGO_04_10"); //Хочешь больше золота? Ты его получишь, не сомневайся. Но не надо нервировать меня своими комментариями!
 	AI_WaitTillEnd(Rigger, self);
