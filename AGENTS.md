@@ -22,6 +22,7 @@ This file is a working guide for AI/code agents in this repository.
 - `Gothic/_work/data/Scripts/Content/Story/ZS/` - AI states and routines.
 - `Gothic/_work/data/Scripts/Content/TheReef/` - mod-specific helpers/constants.
 - `Tools/` - local helper scripts and notebooks.
+- `./../OpenGothic/` - OpenGothic sources for engine behavior reference. It is a separate reimplementation; verify ZenGin-specific conclusions against Gothic runtime logs or disassembly.
 
 ## Setup And Build Notes
 
