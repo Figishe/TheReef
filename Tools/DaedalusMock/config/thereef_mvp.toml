@@ -36,6 +36,8 @@ entries = [
     "Story/NPC/PC_Hero.d",
     "Story/NPC/PC_Rockefeller.d",
 
+    "Story/B/B_CheckDeadMissionNPCs.d",
+
     "Story/Dialogues/DIA_Default.d",
     "Story/Dialogues/DIA_Baron.d",
     "Story/Dialogues/DIA_FoundArmor.d",
