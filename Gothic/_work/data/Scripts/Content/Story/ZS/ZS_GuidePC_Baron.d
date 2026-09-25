@@ -145,16 +145,23 @@ func void ZS_GuidePC_Baron ()
 };
 
 func int ZS_GuidePC_Baron_Loop ()
-{	
+{
+	PrintDebugNpc		(PD_TA_LOOP,	"ZS_GuidePC_Baron_Loop");
+	PrintGlobals		(PD_TA_CHECK);
+
 	var int distToWpSelf;
 	var int distToWpHero;
 	var int heroAdvancedFurther;
+
+	if B_CheckForImportantInfoNear(self, hero)
+	{
+		return LOOP_CONTINUE;
+	};
+
 	distToWpSelf = Npc_GetDistToWP(self,self.wp);
 	distToWpHero = Npc_GetDistToWP(hero,self.wp);
 	heroAdvancedFurther = (distToWpSelf - distToWpHero > PERC_DIST_DIALOG);
 
-	PrintDebugNpc		(PD_TA_LOOP,	"ZS_GuidePC_Baron_Loop");
-	PrintGlobals		(PD_TA_CHECK);
 
 	var int distStayAtFinalPoint; distStayAtFinalPoint = PERC_DIST_DIALOG;
 	if Hlp_StrCmp(self.wp, "SHIP_BLOCKED_DOOR_INSIDE_BARON")

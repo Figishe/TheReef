@@ -29,6 +29,11 @@ func void ZS_Smalltalk ()
 func void ZS_Smalltalk_Loop()
 {
     PrintDebugNpc			(PD_TA_LOOP,	"ZS_Smalltalk_Loop");
+
+	if B_CheckForImportantInfoNear(self, hero)
+	{
+		return;
+	};
 	
 	Npc_PerceiveAll			(self);
 	Wld_DetectNpc(self,	-1, ZS_Smalltalk, -1);

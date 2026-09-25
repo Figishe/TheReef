@@ -68,9 +68,14 @@ func void ZS_RiggerInspectRock()
 
 func int ZS_RiggerInspectRock_Loop()
 {
+	PrintDebugNpc(PD_TA_LOOP, "ZS_RiggerInspectRock_Loop");
+
 	var string nextFP;
 
-	PrintDebugNpc(PD_TA_LOOP, "ZS_RiggerInspectRock_Loop");
+	if B_CheckForImportantInfoNear(self, hero)
+	{
+		return LOOP_CONTINUE;
+	};
 
 	if (!RiggerInspectRockReachedWP)
 	{

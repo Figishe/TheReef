@@ -22,7 +22,14 @@ func void ZS_Stand()
 
 func void ZS_Stand_loop()
 {
+
 	var int zufall;
+
+	if B_CheckForImportantInfoNear(self, hero)
+	{
+		return;
+	};
+	
 	zufall = Hlp_Random(100);
 	
 	if (zufall >= 95)

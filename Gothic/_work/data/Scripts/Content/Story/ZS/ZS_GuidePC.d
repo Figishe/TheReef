@@ -72,9 +72,14 @@ func void ZS_GuidePC ()
 };
 
 func int ZS_GuidePC_Loop ()
-{	
+{
 	PrintDebugNpc		(PD_TA_LOOP,	"ZS_GuidePC_Loop");
 	PrintGlobals		(PD_TA_CHECK);
+
+	if B_CheckForImportantInfoNear(self, hero)
+	{
+		return LOOP_CONTINUE;
+	};
 
 	//-------- Spieler zu weit entfernt ! --------
 	if (Npc_GetDistToNpc(self, hero) > PERC_DIST_DIALOG)

@@ -26,6 +26,12 @@ func void ZS_WashSelf ()
 func void ZS_WashSelf_Loop ()
 {
     PrintDebugNpc(PD_TA_LOOP,"ZS_WashSelf_Loop");   
+
+    if B_CheckForImportantInfoNear(self, hero)
+    {
+        return;
+    };
+	
     AI_Wait(self,1);
     //AI_AlignToFP(self);
 };	

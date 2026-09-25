@@ -30,6 +30,11 @@ func int ZS_FollowPC_Loop()
 	PrintDebugNpc		(PD_TA_LOOP,	"ZS_FollowPC_Loop");
 	PrintGlobals		(PD_MST_DETAIL);
 
+	if B_CheckForImportantInfoNear(self, hero)
+	{
+		return LOOP_CONTINUE;
+	};
+
 	//-------- SC-Meister folgen ! --------
 	if (Npc_GetDistToNpc(self,hero) > HAI_DIST_FOLLOWPC)
 	{

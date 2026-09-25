@@ -28,6 +28,11 @@ func int ZS_FollowBaron_Loop()
 	PrintDebugNpc		(PD_TA_LOOP,	"ZS_FollowBaron_Loop");
 	PrintGlobals		(PD_MST_DETAIL);
 
+	if B_CheckForImportantInfoNear(self, hero)
+	{
+		return LOOP_CONTINUE;
+	};
+	
 	//-------- SC-Meister folgen ! --------
 	if (Npc_GetDistToNpc(self,Baron) > 300)
 	{

@@ -25,6 +25,11 @@ func int ZS_FollowPC_SearchPlanks_Loop()
 	PrintDebugNpc		(PD_TA_LOOP,	"ZS_FollowPC_SearchPlanks_Loop");
 	PrintGlobals		(PD_MST_DETAIL);
 
+	if B_CheckForImportantInfoNear(self, hero)
+	{
+		return LOOP_CONTINUE;
+	};
+
 	// Snap to WPs while following to simplify NPC search when unloaded
 	var int wpSnapDist; wpSnapDist = 2000;
 	if Npc_GetDistToWP(self, "SEEK_PLANKS_CAPE") < wpSnapDist

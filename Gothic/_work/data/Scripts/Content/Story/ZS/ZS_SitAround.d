@@ -31,6 +31,11 @@ func void ZS_SitAround ()
 func int ZS_SitAround_Loop ()
 {
 	PrintDebugNpc			(PD_TA_LOOP,"ZS_SitAround_Loop");
+
+	if B_CheckForImportantInfoNear(self, hero)
+	{
+		return LOOP_CONTINUE;
+	};
 	
 	//-------- Sitzgelegenheit suchen ! --------
 	if (!C_BodyStateContains(self, BS_SIT))

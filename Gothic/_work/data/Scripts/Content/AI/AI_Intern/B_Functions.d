@@ -672,6 +672,17 @@ func int B_CheckForImportantInfo (var C_NPC slf, var C_NPC oth)
     return FALSE;
 };
 
+func int B_CheckForImportantInfoNear(var C_NPC slf, var C_NPC oth)
+{
+	if (Npc_GetDistToNpc(slf, oth) >= PERC_DIST_DIALOG)
+	|| !Npc_CanSeeNpcFreeLOS(slf, oth)
+	{
+		return FALSE;
+	};
+
+	return B_CheckForImportantInfo(slf, oth);
+};
+
 //////////////////////////////////////////////////////////////////////////
 //	B_InitGuildAttitudes
 //	====================
