@@ -16,7 +16,7 @@ from .analysis import (
     build_weapon_frame,
 )
 from .config import load_config
-from .npc_loot import add_lootable_npc_weapons
+from .npc_loot import add_lootable_npc_weapons, add_meatbug_loot
 from .zen import parse_zen
 
 
@@ -432,6 +432,7 @@ def main(argv: list[str] | None = None) -> int:
     config = load_config(args.config)
     world = parse_zen(args.world)
     world = add_lootable_npc_weapons(world, args.content_root, config.lootable_npcs)
+    world = add_meatbug_loot(world, args.content_root)
     items = build_item_frame(world, config)
     progression = build_progression_frame(items, config)
     weapons = pd.DataFrame()

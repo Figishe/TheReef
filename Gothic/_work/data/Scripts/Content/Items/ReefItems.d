@@ -732,6 +732,32 @@ func void UseDexM()
 
 
 /******************************************************************************************/
+const int Meatbug_HP_UP = 1;
+
+instance ItFoMeatbugHealthySnack(C_Item)
+{
+    name = "Мясо жука";
+    mainflag = ITEM_KAT_FOOD;
+    flags = ITEM_MULTI;
+    value = Value_Bugmeat;
+    visual = "ItAt_Meatbug_01.3DS";
+    material = MAT_LEATHER;
+    scemeName = "FOOD";
+    on_state[0] = UseReefMeatbugMeat;
+
+    description = name;
+    TEXT[1] = NAME_Bonus_HpMax; COUNT[1] = Meatbug_HP_UP;
+	TEXT[2]	= NAME_Bonus_HP;	COUNT[2] = HP_Bugmeat;
+    TEXT[5] = NAME_Value; 		COUNT[5] = Value_Bugmeat;
+};
+
+func void UseReefMeatbugMeat()
+{
+    Snd_Play("MEA_Ambient");
+    B_RaiseAttribute(ATR_HITPOINTS_MAX, Meatbug_HP_UP);
+	Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_Bugmeat);
+};
+
 instance ItFoStrS(C_Item)
 {	
 	name 				=	"Горный мох";

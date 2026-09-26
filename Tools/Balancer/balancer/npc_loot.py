@@ -11,6 +11,39 @@ _EQUIP_ITEM = re.compile(
     re.IGNORECASE,
 )
 
+_MEATBUG_SPAWN = re.compile(
+    r'\bWld_InsertNpc\s*\(\s*Meatbug\s*,\s*"([^"]+)"\s*\)\s*;',
+    re.IGNORECASE,
+)
+_MEATBUG_DROP = re.compile(
+    r'\bCreateInvItems\s*\(\s*self\s*,\s*(\w+)\s*,\s*(\d+)\s*\)\s*;',
+    re.IGNORECASE,
+)
+
+
+def add_meatbug_loot(world: ZenWorld, content_root: str | Path) -> ZenWorld:
+    root = Path(content_root)
+    monster_text = (root / "AI/Monster/MST_Meatbug.d").read_text(encoding="cp1251")
+    drops = _MEATBUG_DROP.findall(monster_text)
+    if len(drops) != 1:
+        raise ValueError("Expected one Meatbug CreateInvItems drop")
+    item, quantity = drops[0]
+    spawn_text = (root / "TheReef/Spawn.d").read_text(encoding="cp1251")
+    waypoints = {waypoint.name.upper(): waypoint for waypoint in world.waypoints}
+    objects = list(world.objects)
+    for index, name in enumerate(_MEATBUG_SPAWN.findall(spawn_text), start=1):
+        waypoint = waypoints.get(name.upper())
+        if waypoint is None:
+            raise ValueError(f"Meatbug spawn references missing waypoint: {name}")
+        for copy in range(int(quantity)):
+            objects.append(WorldObject(
+                object_id=f"meatbug:{index}:{copy + 1}",
+                instance=item.upper(),
+                position=waypoint.position,
+                source="monster:Meatbug",
+            ))
+    return ZenWorld(world.path, tuple(objects), world.waypoints)
+
 
 def add_lootable_npc_weapons(
     world: ZenWorld,

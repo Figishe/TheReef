@@ -21,7 +21,7 @@ name = "ItFoMuttonRaw"
 type = "C_ITEM"
 
 [[data]]
-name = "ItAt_Meatbug_01"
+name = "ItFoMeatbugHealthySnack"
 type = "C_ITEM"
 
 [[functions]]

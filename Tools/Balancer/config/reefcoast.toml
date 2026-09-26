@@ -66,6 +66,14 @@ ranged = true
 # one physical copy. Quantiles are calculated exactly from these probabilities.
 
 [[items]]
+instance = "ItFoMeatbugHealthySnack"
+category = "monster_loot"
+discovery_probability = 0.70
+
+[items.boosts]
+max_hp = 1
+
+[[items]]
 instance = "ItFoStrS"
 category = "herb_s"
 discovery_probability = 0.70

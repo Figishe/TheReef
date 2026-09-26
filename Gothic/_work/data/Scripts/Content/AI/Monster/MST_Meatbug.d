@@ -4,7 +4,7 @@
 
 PROTOTYPE Mst_Default_Meatbug(C_Npc)			
 {
-	name							=	"Ìÿñíîé æóê";
+	name							=	"ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½";
 	guild							=	GIL_MEATBUG;
 	aivar[AIV_MM_REAL_ID]			= 	ID_MEATBUG;
 	level							=	1;
@@ -27,7 +27,7 @@ PROTOTYPE Mst_Default_Meatbug(C_Npc)
 //-------------------------------------------------------
 	damagetype 						= 	DAM_EDGE;
 //-------------------------------------------------------
-//	fight_tactic					= ;		// kämpfen nicht!
+//	fight_tactic					= ;		// kï¿½mpfen nicht!
 //-------------------------------------------------------
 	senses							= SENSE_SMELL;
 	senses_range					= 500;		// 5m
@@ -55,7 +55,7 @@ func void Set_Meatbug_Visuals()
 INSTANCE Meatbug	(Mst_Default_Meatbug)
 {
 	Set_Meatbug_Visuals();
-	//Npc_SetToFistMode(self);  //SN: damit der Kleine keine unnötigen PERC_ASSESSFIGHTER auslöst!
+	//Npc_SetToFistMode(self);  //SN: damit der Kleine keine unnï¿½tigen PERC_ASSESSFIGHTER auslï¿½st!
 	
-	CreateInvItems (self, ItAt_Meatbug_01, 1);
+	CreateInvItems (self, ItFoMeatbugHealthySnack, 1);
 };
