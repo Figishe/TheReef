@@ -152,7 +152,10 @@ func void MIS_Rivals_Monitor()
 		|| (Npc_GetTempAttitude(VagrantLeader, hero) == ATT_HOSTILE)
 		|| (Npc_GetTempAttitude(VagrantArcher, hero) == ATT_HOSTILE)
 	{
-		LogOnscreen("Rivals: now hostile!");
+		if !RivalsConflict
+		{
+			LogOnscreen("Rivals: now hostile!");
+		};
 		if MIS_Rivals_Status != MIS_ACTIVE
 		{
 			// TODO: custom diary entry - hero attacked with no dialogue
