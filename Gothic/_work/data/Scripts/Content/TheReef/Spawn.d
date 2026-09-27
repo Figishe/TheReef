@@ -23,6 +23,10 @@ func void SPAWN_CHAPTER1()
 	Wld_InsertNpc(Waran, "ARRIVAL_PATH_17");
 	Wld_InsertNpc(Waran, "ARRIVAL_PATH_17");
 
+	Wld_InsertNpc(Meatbug, "BRIDGE_01");
+	Wld_InsertNpc(Meatbug, "ARRIVAL_PATH_23");
+	Wld_InsertNpc(Meatbug, "PATH_FOREST_01");
+
 	Wld_InsertNpc(GreenGobboClub, "BARN_01");
 	Wld_InsertNpc(GreenGobboClub, "BARN_02");
 	Wld_InsertNpc(GreenGobboClub, "BARN_03");
@@ -174,6 +178,10 @@ func void SPAWN_CHAPTER_1_5()
 	Wld_InsertNpc(Wolf, "ROAD_PATH_OBA_13");
 	Wld_InsertNpc(Wolf, "ROAD_PATH_OBA_12");
 
+	Wld_InsertNpc(Meatbug, "ROAD_PATH_OBA_24");
+	Wld_InsertNpc(Meatbug, "ROAD_PATH_OBA_25");
+	Wld_InsertNpc(Meatbug, "ROAD_PATH_OBA_25");
+	
 	Wld_InsertNpc(Scavenger, "DETOUR_PATH_OBA_11");
 	Wld_InsertNpc(Scavenger, "DETOUR_PATH_OBA_11");
 	Wld_InsertNpc(Scavenger, "DETOUR_PATH_OBA_11");
@@ -321,6 +329,12 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(Waran, "CAMP_CLIFF_034");
 	Wld_InsertNpc(Waran, "CAMP_CLIFF_034");
 
+	Wld_InsertNpc(Meatbug, "CAMP_HORSE_001");
+	Wld_InsertNpc(Meatbug, "CAMP_HORSE_002");
+	Wld_InsertNpc(Meatbug, "CAMP_HORSE_003");
+
+	
+
 	//  ---------------------- LAKE ----------------------
 
 	Wld_InsertNpc(Lurker, "LAKE_HERMIT_007");
@@ -382,6 +396,11 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(Waran, "FERN_ROCK_001");
 	
 	//  ---------------------- HERMIT ----------------------
+
+	Wld_InsertNpc(Meatbug, "HERMIT_BARN_001");
+	Wld_InsertNpc(Meatbug, "HERMIT_BARN_001");
+	Wld_InsertNpc(Meatbug, "HERMIT_BARN_002");
+	Wld_InsertNpc(Meatbug, "HERMIT_BARN_002");
 
 	Wld_InsertNpc(Scavenger, "FOREST_ABOVE_HERMIT_019");
 	Wld_InsertNpc(Scavenger, "FOREST_ABOVE_HERMIT_019");
