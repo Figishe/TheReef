@@ -4,6 +4,7 @@ var int WorldTime_CommandMinute;
 var int WorldTime_AutoFreezeHour;
 var int WorldTime_AutoFreezeMinute;
 var int WorldTime_AutoFreezeActive;
+var int WorldTime_LogFreezeFramePending;
 
 func int WorldTime_IsValidClock(var int hour, var int minute) {
     if ((hour < 0) || (hour > 23))
@@ -63,6 +64,21 @@ func string WorldTime_FormatClock(var int hour, var int minute) {
     return ConcatStrings(ConcatStrings(hourText, ":"), minuteText);
 };
 
+func void WorldTime_LogState(var string action) {
+    var string message; message = ConcatStrings("WorldTime ", action);
+    message = ConcatStrings(message, " day=");
+    message = ConcatStrings(message, IntToString(MEM_WorldTimer.day));
+    message = ConcatStrings(message, " worldTimeBits=");
+    message = ConcatStrings(message, IntToString(MEM_WorldTimer.worldTime));
+    message = ConcatStrings(message, " frozenTimeBits=");
+    message = ConcatStrings(message, IntToString(frozenTime));
+    message = ConcatStrings(message, " autoFreezeActive=");
+    message = ConcatStrings(message, IntToString(WorldTime_AutoFreezeActive));
+    message = ConcatStrings(message, " target=");
+    message = ConcatStrings(message, WorldTime_FormatClock(WorldTime_AutoFreezeHour, WorldTime_AutoFreezeMinute));
+    LogMessage(message);
+};
+
 func int WorldTime_ParseConsoleArgs(var string param) {
     var int splitCount; splitCount = STR_SplitCount(param, " ");
 
@@ -96,43 +112,61 @@ func int WorldTime_ParseConsoleArgs(var string param) {
 };
 
 func void FreezeWorldTime() {
+    WorldTime_LogState("FreezeWorldTime enter");
     frozenTime = MEM_WorldTimer.worldTime;
+    WorldTime_LogFreezeFramePending = TRUE;
     if (!FF_Active(KeepWorldTimeFrozen)) 
     {
         FF_Apply(KeepWorldTimeFrozen);
     };
+    WorldTime_LogState("FreezeWorldTime exit");
 };
 
 func void UnfreezeWorldTime() {
+    WorldTime_LogState("UnfreezeWorldTime enter");
     if (FF_Active(KeepWorldTimeFrozen)) 
     {
         FF_Remove(KeepWorldTimeFrozen);
     };
+    WorldTime_LogFreezeFramePending = FALSE;
+    WorldTime_LogState("UnfreezeWorldTime exit");
 };
 
 func void KeepWorldTimeFrozen() {
+    if (WorldTime_LogFreezeFramePending)
+    {
+        WorldTime_LogState("KeepWorldTimeFrozen first frame before write");
+        WorldTime_LogFreezeFramePending = FALSE;
+    };
     MEM_WorldTimer.worldTime = frozenTime;
 };
 
 func void CancelWorldTimeAutoFreeze() {
+    WorldTime_LogState("CancelWorldTimeAutoFreeze enter");
     WorldTime_AutoFreezeActive = FALSE;
 
     if (FF_Active(WorldTime_UpdateAutoFreeze))
     {
         FF_Remove(WorldTime_UpdateAutoFreeze);
     };
+    WorldTime_LogState("CancelWorldTimeAutoFreeze exit");
 };
 
 func void SetWorldTimeFrozen(var int hour, var int minute) {
+    WorldTime_LogState(ConcatStrings("SetWorldTimeFrozen enter requested=", WorldTime_FormatClock(hour, minute)));
     CancelWorldTimeAutoFreeze();
     UnfreezeWorldTime();
     Wld_SetTime(hour, minute);
+    WorldTime_LogState("SetWorldTimeFrozen after Wld_SetTime");
     FreezeWorldTime();
+    WorldTime_LogState("SetWorldTimeFrozen exit");
 };
 
 func void RunWorldTime() {
+    WorldTime_LogState("RunWorldTime enter");
     CancelWorldTimeAutoFreeze();
     UnfreezeWorldTime();
+    WorldTime_LogState("RunWorldTime exit");
 };
 
 func int WorldTime_IsAutoFreezePending() {
@@ -151,20 +185,24 @@ func int WorldTime_IsAtAutoFreezeTarget() {
 func void WorldTime_UpdateAutoFreeze() {
     if (!WorldTime_AutoFreezeActive)
     {
+        WorldTime_LogState("WorldTime_UpdateAutoFreeze inactive; removing callback");
         FF_Remove(WorldTime_UpdateAutoFreeze);
         return;
     };
 
     if (WorldTime_IsAtAutoFreezeTarget())
     {
+        WorldTime_LogState("WorldTime_UpdateAutoFreeze target reached");
         WorldTime_AutoFreezeActive = FALSE;
         SetWorldTimeFrozen(WorldTime_AutoFreezeHour, WorldTime_AutoFreezeMinute);
     };
 };
 
 func void RunWorldTimeUntilFrozen(var int hour, var int minute) {
+    WorldTime_LogState(ConcatStrings("RunWorldTimeUntilFrozen enter requested=", WorldTime_FormatClock(hour, minute)));
     if (!WorldTime_IsValidClock(hour, minute))
     {
+        WorldTime_LogState("RunWorldTimeUntilFrozen invalid clock");
         return;
     };
 
@@ -176,35 +214,44 @@ func void RunWorldTimeUntilFrozen(var int hour, var int minute) {
 
     UnfreezeWorldTime();
     FF_ApplyOnce(WorldTime_UpdateAutoFreeze);
+    WorldTime_LogState("RunWorldTimeUntilFrozen exit");
 };
 
 func void RestoreWorldTimeControl() {
+    WorldTime_LogState("RestoreWorldTimeControl enter");
     if (WorldTime_IsAutoFreezePending())
     {
         UnfreezeWorldTime();
         FF_ApplyOnce(WorldTime_UpdateAutoFreeze);
+        WorldTime_LogState("RestoreWorldTimeControl resumed auto-freeze");
         return;
     };
 
     FreezeWorldTime();
+    WorldTime_LogState("RestoreWorldTimeControl restored freeze");
 };
 
 func void StartWorldTimeTransition(var int startHour, var int startMinute, var int stopHour, var int stopMinute) {
+    WorldTime_LogState(ConcatStrings(ConcatStrings("StartWorldTimeTransition enter ", WorldTime_FormatClock(startHour, startMinute)), ConcatStrings(" -> ", WorldTime_FormatClock(stopHour, stopMinute))));
     if (!WorldTime_IsValidClock(startHour, startMinute))
     {
+        WorldTime_LogState("StartWorldTimeTransition invalid start");
         return;
     };
 
     if (!WorldTime_IsValidClock(stopHour, stopMinute))
     {
+        WorldTime_LogState("StartWorldTimeTransition invalid stop");
         return;
     };
 
     SetWorldTimeFrozen(startHour, startMinute);
     RunWorldTimeUntilFrozen(stopHour, stopMinute);
+    WorldTime_LogState("StartWorldTimeTransition exit");
 };
 
 func string CC_GotoTime(var string param) {
+    LogMessage(ConcatStrings("WorldTime CC_GotoTime param=", param));
     var string firstArg; firstArg = "";
 
     if (STR_SplitCount(param, " ") > 1)
