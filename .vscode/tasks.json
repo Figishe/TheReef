@@ -17,6 +17,10 @@
     {
     "label": "Link Gothic Data (PS)",
     "type": "process",
+    "dependsOn": [
+            "copy-ini",
+            "copy-ico",
+        ],
     "command": "powershell.exe",
     "args": [
         "-NoProfile",
@@ -32,6 +36,15 @@
       "command": "copy",
       "args": [
         "${workspaceFolder}/Gothic/system/TheReef.ini",
+        "C:/Program Files (x86)/Steam/steamapps/common/Gothic/system/"
+      ]
+    },
+    {
+      "label": "copy-ico",
+      "type": "shell",
+      "command": "copy",
+      "args": [
+        "${workspaceFolder}/Gothic/system/TheReef.ico",
         "C:/Program Files (x86)/Steam/steamapps/common/Gothic/system/"
       ]
     },
@@ -132,6 +145,7 @@
         "type": "process",
         "dependsOn": [
             "copy-ini",
+            "copy-ico",
             "build-OU"
         ],
         "command": "C:/Program Files (x86)/Steam/steamapps/common/Gothic/System/GothicStarter_mod.exe",
