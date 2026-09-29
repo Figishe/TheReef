@@ -5,6 +5,7 @@ var int WorldTime_AutoFreezeHour;
 var int WorldTime_AutoFreezeMinute;
 var int WorldTime_AutoFreezeActive;
 var int WorldTime_LogFreezeFramePending;
+var int WorldTime_HasFrozenTime;
 
 func int WorldTime_IsValidClock(var int hour, var int minute) {
     if ((hour < 0) || (hour > 23))
@@ -72,6 +73,8 @@ func void WorldTime_LogState(var string action) {
     message = ConcatStrings(message, IntToString(MEM_WorldTimer.worldTime));
     message = ConcatStrings(message, " frozenTimeBits=");
     message = ConcatStrings(message, IntToString(frozenTime));
+    message = ConcatStrings(message, " hasFrozenTime=");
+    message = ConcatStrings(message, IntToString(WorldTime_HasFrozenTime));
     message = ConcatStrings(message, " autoFreezeActive=");
     message = ConcatStrings(message, IntToString(WorldTime_AutoFreezeActive));
     message = ConcatStrings(message, " target=");
@@ -114,6 +117,7 @@ func int WorldTime_ParseConsoleArgs(var string param) {
 func void FreezeWorldTime() {
     WorldTime_LogState("FreezeWorldTime enter");
     frozenTime = MEM_WorldTimer.worldTime;
+    WorldTime_HasFrozenTime = TRUE;
     WorldTime_LogFreezeFramePending = TRUE;
     if (!FF_Active(KeepWorldTimeFrozen)) 
     {
@@ -128,6 +132,7 @@ func void UnfreezeWorldTime() {
     {
         FF_Remove(KeepWorldTimeFrozen);
     };
+    WorldTime_HasFrozenTime = FALSE;
     WorldTime_LogFreezeFramePending = FALSE;
     WorldTime_LogState("UnfreezeWorldTime exit");
 };
@@ -194,7 +199,23 @@ func void WorldTime_UpdateAutoFreeze() {
     {
         WorldTime_LogState("WorldTime_UpdateAutoFreeze target reached");
         WorldTime_AutoFreezeActive = FALSE;
-        SetWorldTimeFrozen(WorldTime_AutoFreezeHour, WorldTime_AutoFreezeMinute);
+
+        // Savegame time loses the boundary minute. Freeze one minute past the target.
+        var int frozenHour; frozenHour = WorldTime_AutoFreezeHour;
+        var int frozenMinute; frozenMinute = WorldTime_AutoFreezeMinute + 1;
+        if (frozenMinute >= 60)
+        {
+            if (frozenHour < 23)
+            {
+                frozenMinute = 0;
+                frozenHour += 1;
+            }
+            else
+            {
+                frozenMinute = 59;
+            };
+        };
+        SetWorldTimeFrozen(frozenHour, frozenMinute);
     };
 };
 
@@ -227,6 +248,12 @@ func void RestoreWorldTimeControl() {
         return;
     };
 
+    if (WorldTime_HasFrozenTime)
+    {
+        // The saved engine clock is one minute behind; keep the script's exact frozen time.
+        MEM_WorldTimer.worldTime = frozenTime;
+        WorldTime_LogState("RestoreWorldTimeControl reapplied saved frozenTime");
+    };
     FreezeWorldTime();
     WorldTime_LogState("RestoreWorldTimeControl restored freeze");
 };
