@@ -4,7 +4,7 @@
 
 PROTOTYPE Mst_Default_Meatbug(C_Npc)			
 {
-	name							=	"пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ";
+	name							=	"Мясной жук";
 	guild							=	GIL_MEATBUG;
 	aivar[AIV_MM_REAL_ID]			= 	ID_MEATBUG;
 	level							=	1;
