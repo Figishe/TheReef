@@ -333,6 +333,14 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(Meatbug, "CAMP_HORSE_002");
 	Wld_InsertNpc(Meatbug, "CAMP_HORSE_003");
 
+	//  ---------------------- BALCONY ----------------------
+
+	Wld_InsertNpc(Scavenger, "BALCONY_ABOVE_ROAD_011");
+	Wld_InsertNpc(Scavenger, "BALCONY_ABOVE_ROAD_012");
+	Wld_InsertNpc(Scavenger, "BALCONY_ABOVE_ROAD_013");
+	Wld_InsertNpc(Scavenger, "BALCONY_ABOVE_ROAD_014");
+	Wld_InsertNpc(Scavenger, "BALCONY_ABOVE_ROAD_015");
+	
 	
 
 	//  ---------------------- LAKE ----------------------
@@ -439,6 +447,17 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(Waran, "ROAD_TO_HERMIT_MEADOW_016");
 
 	//  ---------------------- ROAD END ----------------------
+
+	Wld_InsertNpc(YoungTroll, "CH2_END_KOPCHIK_014");
+	Wld_InsertNpc(BlackGobboMace, "CH2_END_KOPCHIK_008");
+	Wld_InsertNpc(BlackGobboMace, "CH2_END_KOPCHIK_007");
+	Wld_InsertNpc(BlackGobboMace, "CH2_END_KOPCHIK_007");
+	Wld_InsertNpc(GreenGobboSword, "CH2_END_KOPCHIK_006");
+	Wld_InsertNpc(GreenGobboSword, "CH2_END_KOPCHIK_006");
+	Wld_InsertNpc(GreenGobboSword, "CH2_END_KOPCHIK_004");
+	Wld_InsertNpc(GreenGobboSword, "CH2_END_KOPCHIK_004");
+	Wld_InsertNpc(GreenGobboSword, "CH2_END_KOPCHIK_004");
+	Wld_InsertNpc(GreenGobboSword, "CH2_END_KOPCHIK_004");
 
 	Wld_InsertNpc(Wolf, "ROAD_CH2_END_062");
 	Wld_InsertNpc(Wolf, "ROAD_CH2_END_061");
