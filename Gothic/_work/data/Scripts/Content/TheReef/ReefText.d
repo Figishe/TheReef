@@ -16,6 +16,10 @@ const string WINCH_REPAIRED_TEXT = "Лебедка починена";
 
 const string RF_ARMOR_GROTTO_NAME = "Доспех из грота";
 const string RF_ARMOR_GROTTO_DESC = "Этот доспех я нашел в тайнике сквозного грота";
+
+const string RF_ARMOR_CAMP_NAME = "Доспех из аванпоста";
+const string RF_ARMOR_CAMP_DESC = "Этот доспех я нашел в здании старого аванпоста";
+
 const string REEF_ARMOR_BARON_NAME = "Тяжелые доспехи Барона";
 
 const string RF_ARMOR_BARN_NAME = "Рабочие штаны";

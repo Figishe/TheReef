@@ -52,6 +52,36 @@ func void DIA_Baron_GrottoArmorStatus_Info()
 	AI_StopProcessInfos(self);
 };
 
+instance DIA_Baron_CampArmorStatus (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 1;
+	condition	= DIA_Baron_CampArmorStatus_Condition;
+	information	= DIA_Baron_CampArmorStatus_Info;
+	permanent	= 0;
+	important	= 1;
+};
+
+func int DIA_Baron_CampArmorStatus_Condition()
+{
+	if Npc_KnowsInfo(hero, DIA_Baron_GrottoArmorStatus) { return false; };
+	var C_ITEM armor;
+	armor = Npc_GetEquippedArmor(hero);
+	return Hlp_IsItem(armor, RF_ARMOR_CAMP);
+};
+
+func void DIA_Baron_CampArmorStatus_Info()
+{
+	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_00_10"); //Этот доспех. Где ты нашел его?
+	AI_Output(hero, self, "DIA_BARON_CAMP_ARMOR_STATUS_00_15"); //Он лежал в этой хижине.
+	AI_Output(self, other, "DIA_BARON_CAMP_ARMOR_STATUS_01_10"); //Тут был старый аванпост. Поразительно, что его не разграбили.
+	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_03_10"); //Неплохая находка, хотя тебе и не по статусу носить их.
+	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_04_10"); //Впрочем, мы не в городе. Отложим формальности, сейчас важно другое.
+	AI_StopProcessInfos(self);
+};
+
+
+
 instance DIA_Rigger_BarnArmorStatus (C_INFO)
 {
 	npc			= NPC_Rigger;
@@ -93,6 +123,36 @@ func void DIA_Rigger_BarnArmorStatusBraggart()
 	AI_Output(hero, self, "DIA_RIGGER_BARN_ARMOR_STATUS_BRAGGART_00_15"); //Это лучшие штаны. Получше твоих!
 	AI_Output(self, other, "DIA_RIGGER_BARN_ARMOR_STATUS_BRAGGART_01_05"); //Ага, давай, не зазнавайся!
 	Info_ClearChoices	(DIA_Rigger_BarnArmorStatus);
+	AI_StopProcessInfos(self);
+};
+
+instance DIA_Rigger_CampArmorFound (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 5;
+	condition	= DIA_Rigger_CampArmorFound_Condition;
+	information	= DIA_Rigger_CampArmorFound_Info;
+	permanent	= false;
+	important	= true;
+};
+
+func int DIA_Rigger_CampArmorFound_Condition()
+{
+	if Npc_KnowsInfo(hero, DIA_Rigger_GrottoArmorFoundAlone) 
+	|| Npc_KnowsInfo(hero, DIA_Baron_GrottoArmorStatus) 
+	{ 
+		return false; 
+	};
+	var C_ITEM armor;
+	armor = Npc_GetEquippedArmor(hero);
+	return Hlp_IsItem(armor, RF_ARMOR_CAMP);
+};
+
+func void DIA_Rigger_CampArmorFound_Info()
+{
+	AI_Output(self, other, "DIA_RIGGER_CAMP_ARMOR_FOUND_00_05"); //Где ты успел найти доспех?
+	AI_Output(hero, self, "DIA_RIGGER_CAMP_ARMOR_FOUND_01_15"); //Он лежал в хижине, где мы встали лагерем.
+	AI_Output(self, other, "DIA_RIGGER_CAMP_ARMOR_FOUND_02_05"); //Неплохо ты обжился!
 	AI_StopProcessInfos(self);
 };
 
