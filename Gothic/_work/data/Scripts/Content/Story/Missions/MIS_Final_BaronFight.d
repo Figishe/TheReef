@@ -25,6 +25,11 @@ func void MIS_Final_MonitorBaronFight()
     // Check death before attitude: even a lethal first hit must finish the branch.
     if Npc_IsDead(Baron)
     {
+        if Npc_IsDead(Rigger) && Final_RiggerDestiny == RIGGER_DESTINY_SURVIVED // survived till now
+        {
+            Final_RiggerDestiny = RIGGER_DESTINY_KILLED_IN_FIGHT;
+        };
+        
         Final_BaronFightResolved = true;
         FF_Remove(MIS_Final_MonitorBaronFight);
         if Hlp_IsValidNpc(Rigger) && !Npc_IsDead(Rigger)

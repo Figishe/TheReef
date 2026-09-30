@@ -11,4 +11,8 @@ const int EGG_DROPPED 		= 2;
 
 var int Final_CutsceneStarted;
 var int Final_BaronFightResolved;
-var int Final_RiggerKilledBeforeOutro;
+
+var int Final_RiggerDestiny;
+const int RIGGER_DESTINY_SURVIVED = 0;
+const int RIGGER_DESTINY_KILLED_IN_FIGHT = 1;
+const int RIGGER_DESTINY_FEEDING_FISH = 2;
