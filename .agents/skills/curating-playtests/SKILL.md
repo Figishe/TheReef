@@ -43,7 +43,7 @@ Apply these rules:
 - Group bugs by practical categories such as `Квесты и диалоги`, `Интерактивные объекты`, `Боевая система и существа`, `Визуал и мир`, and `Предметы`. Include only categories that have entries.
 - Put balance, encounter composition, placement, pacing, level design, content requests, and research questions under `Фидбэк`; group these when it helps scanning.
 - Put elapsed-time checkpoints, route coverage, and broad run-level observations under `Общие комментарии`.
-- Prefix every new bullet under `Очевидные баги` with the Obsidian type tag `#🪲`.
+- Prefix every new bullet under `Очевидные баги` with the Obsidian type tag `#🐞` (red ladybug).
 - Prefix every new actionable task under `Фидбэк` with the Obsidian type tag `#☑️`. Keep `#☑️` exclusively for task-type entries; do not use it for bugs.
 - Do not add either type tag to timing or run-level bullets in `Общие комментарии`. Preserve an existing type or status marker when updating an older report instead of resetting it.
 - Keep the user's suspected cause or possible fix on the same bullet as its symptom.
@@ -68,7 +68,7 @@ Prefix only high-priority findings:
 - `⚠️crit` — a major quest/dialogue flow is broken, an essential actor or enemy is unusable, or the issue severely damages the playtest while a workaround may exist.
 - No prefix — ordinary bugs and feedback.
 
-Place the type tag after an explicit priority marker, for example `- ⚠️crit #🪲 ...`; otherwise use `- #🪲 ...` for a bug or `- #☑️ ...` for a task.
+Place the type tag after an explicit priority marker, for example `- ⚠️crit #🐞 ...`; otherwise use `- #🐞 ...` for a bug or `- #☑️ ...` for a task.
 
 Preserve any priority stated explicitly by the user. When the evidence does not establish blocker versus critical, prefer `⚠️crit` or leave the item unmarked rather than exaggerating severity.
 
@@ -79,8 +79,8 @@ Verify that:
 - every recorded observation appears once or is intentionally merged into a clarified entry;
 - bugs, feedback, and run-level comments are separated;
 - timings retain their associated progress milestones;
-- every new bug has exactly one `#🪲` tag and no `#☑️` tag;
-- every new actionable feedback task has exactly one `#☑️` tag and no `#🪲` tag;
+- every new bug has exactly one `#🐞` tag and no `#☑️` tag;
+- every new actionable feedback task has exactly one `#☑️` tag and no `#🐞` tag;
 - each captured source message retains a receipt timestamp, and any requested OBS timecode lies inside the selected recording;
 - uncertainty remains visible;
 - no diagnosis was invented;
