@@ -192,3 +192,9 @@ func void Rtn_outro_101 ()
 	TA_ReachPC			(00,00,	23,00,"SHIP_GROTTO_BARON");
 	TA_ReachPC			(23,00,	24,00,"SHIP_GROTTO_BARON");
 };
+
+func void Rtn_outro_rage_101 ()
+{
+	TA_FollowPC			(00,00,	23,00,"BARON_FINAL_RAGE");
+	TA_FollowPC			(23,00,	24,00,"BARON_FINAL_RAGE");
+};

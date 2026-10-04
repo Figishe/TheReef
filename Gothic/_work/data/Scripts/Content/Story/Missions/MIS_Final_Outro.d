@@ -72,6 +72,11 @@ func void MIS_Final_StartupOutro()
 		Baron.npctype = NPCTYPE_AMBIENT;
 		Npc_SetPermAttitude(Baron, ATT_NEUTRAL);
 
+		if Final_EggDecision == EGG_DROPPED
+		{
+			Npc_ExchangeRoutine(Baron, "outro_rage");
+		};
+
 		if RiggerMoral_IsGreedy() || RiggerMoral_IsScared()
 		{
 			Wld_InsertNpc(NPC_Rigger, "SHIP_GROTTO_RIGGER_DEAD");
@@ -91,6 +96,11 @@ func void MIS_Final_StartupOutro()
 		{
 			Wld_InsertNpc(NPC_Rigger, "SHIP_GROTTO_RIGGER");
 			Rigger = Hlp_GetNpc(NPC_Rigger);
+
+			if Final_EggDecision == EGG_DROPPED
+			{
+				Npc_ExchangeRoutine(Rigger, "outro_climb_up");
+			};
 		};
 	};
 };

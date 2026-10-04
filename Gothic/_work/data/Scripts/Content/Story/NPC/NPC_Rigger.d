@@ -247,3 +247,9 @@ func void Rtn_outro_102 ()
 	TA_FollowPC			(00,00,	23,00,"SHIP_GROTTO_RIGGER");    
 	TA_FollowPC			(23,00,	24,00,"SHIP_GROTTO_RIGGER");     
 };
+
+func void Rtn_outro_climb_up_102 ()
+{	
+	TA_FollowPC			(00,00,	23,00,"RIGGER_REACH_SHIP_FIGHT");    
+	TA_FollowPC			(23,00,	24,00,"RIGGER_REACH_SHIP_FIGHT");     
+};
