@@ -51,10 +51,6 @@ name = "MAX_SPELL"
 type = "int"
 
 [[data]]
-name = "shadowbeastKilledNearBaron"
-type = "int"
-
-[[data]]
 name = "LogOnscreenEnabled"
 type = "int"
 
