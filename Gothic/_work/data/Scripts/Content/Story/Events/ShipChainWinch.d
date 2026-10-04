@@ -95,9 +95,10 @@ func void DIA_CHAIN_Lower_Info()
     LogOnscreen("Decision: EGG_LOWERED");
     Final_EggDecision = EGG_LOWERED;
     AI_StopProcessInfos(self);
-    Wld_SendTrigger ("CAM_CHAIN");
+    Wld_SendTrigger ("CAM_CHAIN_LOWER");
     Wld_SendTrigger ("CHAIN_LOWER");
-    AI_Wait(hero, 3);
+    Snd_Play("GATE_START");
+    AI_Wait(hero, 8);
 
     MIS_Final_TransitionToOutro();
 };
@@ -108,9 +109,12 @@ func void DIA_CHAIN_Drop_Info()
     LogOnscreen("Decision: EGG_DROPPED");
     Final_EggDecision = EGG_DROPPED;
     AI_StopProcessInfos(self);
-    Wld_SendTrigger ("CAM_CHAIN");
+    Wld_SendTrigger ("CAM_CHAIN_DROP");
     Wld_SendTrigger ("CHAIN_DROP");
-    AI_Wait(hero, 3);
+    Snd_Play("GATE_START");
+    AI_Wait(hero, 1.65);
+    AI_Function_S(hero, Snd_Play, "FALLINTOWATER");
+    AI_Wait(hero, 2);
     MIS_Final_TransitionToOutro();
 };
 
