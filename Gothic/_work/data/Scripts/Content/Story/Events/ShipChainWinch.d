@@ -39,7 +39,7 @@ func int CARGO_SHIP_WINCH_USE_CONDITION()
             AI_Output(hero, null, "DIA_HERO_WINCH_NEEDS_REPAIR_00_15"); //Заклинило. Понадобится смазка.
             
             if Npc_HasItems(hero, ItMi_Alchemy_Moleratlubric_01) {
-                AI_Function_I(other, CARGO_SHIP_WINCH_USE_REPAIR_SOUND_DELAYED, 950);
+                AI_Function_I(hero, CARGO_SHIP_WINCH_USE_REPAIR_SOUND_DELAYED, 950);
                 AI_PlayAni	( self, "T_BORINGKICK");
                 AI_Wait(hero, 0.5);
                 AI_Function(hero, MIS_Final_SetChainWinchRepaired);
