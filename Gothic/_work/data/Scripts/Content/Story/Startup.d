@@ -48,7 +48,7 @@ func void INIT_REEFINTRO ()
 {
 	PrintDebug("INIT_REEFINTRO");
 	INIT_GLOBAL();
-	SetWorldTimeFrozen(5,00);
+	SetWorldTimeFrozen(TIME_PREDAWN_H, TIME_PREDAWN_M);
 };
 
 func void STARTUP_REEFCOAST ()	
@@ -69,7 +69,7 @@ func void STARTUP_REEFCOAST ()
 
 	HermitMutterTheme = MUTTER_SHIPWRECK;
 
-	Wld_SetTime(5,10);
+	Wld_SetTime(TIME_DAWN_H, TIME_DAWN_M);
 	
 	Wld_InsertNpc(NPC_Baron,"ARRIVAL_BARON");
 	Wld_InsertNpc(NPC_Rigger,"ARRIVAL_RIGGER");
@@ -111,14 +111,14 @@ func void INIT_TESTREEFCOAST ()
 func void STARTUP_REEFOUTRO ()	
 {
 	LoadedToReefOutro = true;
-	Wld_SetTime(19,00);
+	Wld_SetTime(TIME_CH2_END_H, TIME_CH2_END_M);
 	MIS_Final_StartupOutro();
 };
 
 func void INIT_REEFOUTRO ()	
 {
     INIT_GLOBAL();
-	SetWorldTimeFrozen(19,00);
+	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);
 	MIS_Final_InitOutro();
 };
 

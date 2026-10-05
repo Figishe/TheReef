@@ -654,7 +654,7 @@ func void Ascent2Pre()
 	Npc_ExchangeRoutine(Rigger, "reef_level2");
 	Npc_ExchangeRoutine(Baron, "reef_level2");
 
-	SetWorldTimeFrozen(19, 00);
+	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);
 
 	Rigger.aivar[AIV_INVINCIBLE] = false;
 	Baron.aivar[AIV_INVINCIBLE] = false;
@@ -723,7 +723,7 @@ func void MIS_Debug_Enter_Foliant()
 	MIS_Debug_PrepareActors();
 	Npc_ExchangeRoutine(Baron, "camp_observe");
 	Npc_ExchangeRoutine(Rigger, "reef_level1_show_foliant");
-	SetWorldTimeFrozen(17, 30);
+	SetWorldTimeFrozen(TIME_RAIN_END_H, TIME_RAIN_END_M);
 	AI_Teleport(hero, "REEF_LEVEL1_RIGGER_FOLIANT");
 	AI_Teleport(Rigger, "REEF_LEVEL1_RIGGER_FOLIANT");
 	AI_Teleport(Baron, "CAMP_REACHED_BARON");
@@ -767,7 +767,7 @@ func void MIS_Debug_Enter_Ascent2()
 	Mdl_ApplyOverlayMds(Baron, "Humans_Militia.mds");
 	Npc_ExchangeRoutine(Baron, "camp_observe");
 	Npc_ExchangeRoutine(Rigger, "reef_level1");
-	SetWorldTimeFrozen(17, 30);
+	SetWorldTimeFrozen(TIME_RAIN_END_H, TIME_RAIN_END_M);
 	AI_Teleport(hero, "CAMP_REACHED_BARON");
 	AI_Teleport(Baron, "CAMP_REACHED_BARON");
 	AI_Teleport(Rigger, "REEF_LEVEL1_RIGGER");

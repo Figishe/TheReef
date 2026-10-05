@@ -77,7 +77,7 @@ func void TRIGGER_HARPIE_ATTACK()
 
     Npc_ExchangeRoutine(Rigger, "camp_harpie_attack");
 
-    RunWorldTimeUntilFrozen(17, 30);
+    RunWorldTimeUntilFrozen(TIME_RAIN_END_H, TIME_RAIN_END_M);
 };
 
 instance DIA_Baron_PrepareHarpieAttackHook (C_INFO)
@@ -391,7 +391,7 @@ func void MIS_Debug_Enter_Crossbow()
 	MIS_Debug_PrepareActors();
 	Npc_ExchangeRoutine(Baron, "camp_observe");
 	Npc_ExchangeRoutine(Rigger, "camp_harpie_attack");
-	SetWorldTimeFrozen(17, 30);
+	SetWorldTimeFrozen(TIME_RAIN_END_H, TIME_RAIN_END_M);
 	AI_Teleport(hero, "CAMP_REACHED_BARON");
 	AI_Teleport(Baron, "CAMP_REACHED_BARON");
 	AI_Teleport(Rigger, "CAMP_REACHED_RIGGER");

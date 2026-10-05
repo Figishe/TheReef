@@ -717,7 +717,7 @@ func void MIS_Debug_Enter_Final_Grotto(var int greedScore, var int fearScore)
 	DisplayRiggerMoral(RiggerMoral_GetPercent());
 	Npc_ExchangeRoutine(Baron, "ship_grotto");
 	Npc_ExchangeRoutine(Rigger, "ship_grotto");
-	SetWorldTimeFrozen(19, 00);
+	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);
 	CreateInvItems(hero, ItMi_Alchemy_Moleratlubric_01, 1);
 	AI_Teleport(hero, "SHIP_GROTTO_HERO");
 	AI_Teleport(Baron, "SHIP_GROTTO_BARON");
@@ -742,7 +742,7 @@ func void MIS_Debug_Enter_Final_Winch()
 	Npc_ExchangeRoutine(Rigger, "ship_grotto");
 	Final_GrottoTrialogueStarted = true;
 	Final_GrottoTrialogueFinished = true;
-	SetWorldTimeFrozen(19, 00);
+	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);
 	CreateInvItems(hero, ItMi_Alchemy_Moleratlubric_01, 1);
 	AI_Teleport(hero, "SHIP_WINCH_HERO");
 	AI_Teleport(Baron, "SHIP_GROTTO_BARON");

@@ -1,3 +1,24 @@
+// Story clock points from Obsidian/Tech/Time.md.
+const int TIME_PREDAWN_H = 5;          // 05:00 - predawn.
+const int TIME_PREDAWN_M = 0;
+const int TIME_DAWN_H = 5;             // 05:10 - sunrise.
+const int TIME_DAWN_M = 10;
+const int TIME_HUNT_END_H = 16;           // 06:00 - planks delivered in chapter 1.
+const int TIME_HUNT_END_M = 00;
+const int TIME_PLANKS_H = 6;           // 06:00 - planks delivered in chapter 1.
+const int TIME_PLANKS_M = 0;
+const int TIME_LIGHT_RAIN_H = 16;     // 16:30 - mushroom rain, chapter 2 begins.
+const int TIME_LIGHT_RAIN_M = 30;
+const int TIME_OVERCAST_H = 16;        // 16:40 - light fog and dark sky.
+const int TIME_OVERCAST_M = 40;
+const int TIME_STORM_START_H = 16;     // 16:42 - maximum fog.
+const int TIME_STORM_START_M = 42;
+const int TIME_STORM_PEAK_END_H = 17;  // 17:18 - last minute of maximum fog.
+const int TIME_STORM_PEAK_END_M = 18;
+const int TIME_RAIN_END_H = 17;        // 17:30 - rain ends.
+const int TIME_RAIN_END_M = 30;
+const int TIME_CH2_END_H = 19; // 19:00 - chapter 2 ends.
+const int TIME_CH2_END_M = 0;
 
 var int ArrivedToReefCoast;
 var int LoadedToReefOutro;

@@ -845,7 +845,7 @@ func void MIS_Debug_Enter_CargoShipDoor()
 	MIS_Debug_Cargo_ClearHarpies();
 	Npc_ExchangeRoutine(Baron, "cargo_blocked_door_follow_hero");
 	Npc_ExchangeRoutine(Rigger, "cargo_blocked_door_follow_hero");
-	SetWorldTimeFrozen(19, 00);
+	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);
 	AI_Teleport(hero, "SHIP_BLOCKED_DOOR_INSIDE_BARON");
 	AI_Teleport(Baron, "SHIP_BLOCKED_DOOR_INSIDE_BARON");
 	AI_Teleport(Rigger, "SHIP_BLOCKED_DOOR_INSIDE_RIGGER");
@@ -865,7 +865,7 @@ func void MIS_Debug_Enter_CargoChain()
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipDoorBlocked, TRUE);
 	Npc_ExchangeRoutine(Baron, "reach_ship_winch");
 	Npc_ExchangeRoutine(Rigger, "reach_ship_winch");
-	SetWorldTimeFrozen(19, 00);
+	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);
 	AI_Teleport(hero, "SHIP_WINCH_HERO");
 	AI_Teleport(Baron, "SHIP_WINCH_BARON");
 	AI_Teleport(Rigger, "SHIP_WINCH_RIGGER");
@@ -890,7 +890,7 @@ func void MIS_Debug_Enter_CargoShipDescent()
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainStuckReport, true);
 	Npc_ExchangeRoutine(Baron, "ship_descent_cliff");
 	Npc_ExchangeRoutine(Rigger, "ship_descent_cliff");
-	SetWorldTimeFrozen(19, 00);
+	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);
 	AI_Teleport(hero, "SHIP_DESCENT_CLIFF_HERO");
 	AI_Teleport(Baron, "SHIP_DESCENT_CLIFF_BARON");
 	AI_Teleport(Rigger, "SHIP_DESCENT_CLIFF_RIGGER");

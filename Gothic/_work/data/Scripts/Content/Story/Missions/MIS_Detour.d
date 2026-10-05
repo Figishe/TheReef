@@ -370,7 +370,7 @@ func void TRIGGER_DETOUR_RAIN()
 
 	LogOnscreen("TRIGGER_DETOUR_RAIN");
 	PrepareDetourCamp();
-	StartWorldTimeTransition(16, 30, 17, 18);
+	StartWorldTimeTransition(TIME_LIGHT_RAIN_H, TIME_LIGHT_RAIN_M, TIME_STORM_PEAK_END_H, TIME_STORM_PEAK_END_M);
 	FF_ApplyOnceExtGT(TRIGGER_DETOUR_RAIN_HERO_COMMENT, 12000, 1);
 };
 
@@ -417,7 +417,7 @@ func void DIA_Detour_WaitForOthers_Info()
 {
 	DetourCampBenchChoiceActive = FALSE;
 	AI_StopProcessInfos(self);
-	SetWorldTimeFrozen(17, 18);
+	SetWorldTimeFrozen(TIME_STORM_PEAK_END_H, TIME_STORM_PEAK_END_M);
 	PrepareDetourCamp();
 };
 
@@ -771,7 +771,7 @@ func void MIS_Debug_Enter_CampReached()
     MIS_Debug_SetKnowsInfo(DIA_Rigger_WreckFirstImpression, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_CampReached, FALSE);
     DetourCampFound = TRUE;
-	SetWorldTimeFrozen(17, 18);
+	SetWorldTimeFrozen(TIME_STORM_PEAK_END_H, TIME_STORM_PEAK_END_M);
 	PrepareDetourCamp();
 	AI_Teleport(hero, "CAMP_REACHED_BARON");
 	AI_Teleport(Baron, "CAMP_REACHED_BARON");
@@ -785,7 +785,7 @@ func void MIS_Debug_Enter_Detour()
     MIS_Detour_status = MIS_ACTIVE;
     Npc_ExchangeRoutine(Baron, "road_rockslide");
     Npc_ExchangeRoutine(Rigger, "road_rockslide");
-    SetWorldTimeFrozen(16, 30);
+    SetWorldTimeFrozen(TIME_LIGHT_RAIN_H, TIME_LIGHT_RAIN_M);
     AI_Teleport(hero, "ROAD_ROCKSLIDE_BARON");
     AI_Teleport(Baron, "ROAD_ROCKSLIDE_BARON");
     AI_Teleport(Rigger, "ROAD_ROCKSLIDE_RIGGER");
@@ -797,7 +797,7 @@ func void MIS_Debug_Enter_Slope()
     MIS_Debug_Apply_RoadRockslide();
     Npc_ExchangeRoutine(Baron, "road_rockslide_headache");
     Npc_ExchangeRoutine(Rigger, "slope_approach");
-	SetWorldTimeFrozen(16, 30);
+	SetWorldTimeFrozen(TIME_LIGHT_RAIN_H, TIME_LIGHT_RAIN_M);
     AI_Teleport(hero, "SLOPE_APPROACH_RIGGER");
     AI_Teleport(Baron, "ROAD_ROCKSLIDE_BARON");
     AI_Teleport(Rigger, "SLOPE_APPROACH_RIGGER");
@@ -813,7 +813,7 @@ func void MIS_Debug_Enter_Wreck()
     DetourHeroDown = TRUE;
     Npc_ExchangeRoutine(Baron, "road_rockslide_headache");
     Npc_ExchangeRoutine(Rigger, "detour_ship_observe");
-	SetWorldTimeFrozen(16, 30);
+	SetWorldTimeFrozen(TIME_LIGHT_RAIN_H, TIME_LIGHT_RAIN_M);
     AI_Teleport(hero, "DETOUR_SHIP_OBSERVE_RIGGER");
     AI_Teleport(Baron, "ROAD_ROCKSLIDE_BARON");
     AI_Teleport(Rigger, "DETOUR_SHIP_OBSERVE_RIGGER");

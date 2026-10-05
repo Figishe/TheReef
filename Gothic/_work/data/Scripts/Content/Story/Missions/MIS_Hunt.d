@@ -259,7 +259,7 @@ func void MIS_Hunt_TakeRemainingMeat(var C_NPC beast, var int meatInstance)
 
 func void ZS_ButcherDone()
 {
-	SetWorldTimeFrozen(6,30);
+	StartWorldTimeTransition(TIME_HUNT_END_H, TIME_HUNT_END_M, TIME_LIGHT_RAIN_H, TIME_LIGHT_RAIN_M);
     Hunt_Butcher_Done   = TRUE;
     Hunt_Butcher_Active = FALSE;
 	C_ZSInit();

@@ -624,7 +624,7 @@ func void DIA_Rigger_PlanksDeliveryReminder_Info()
 
 func void SetPlanksDelivered()
 {
-	SetWorldTimeFrozen(6,00);
+	StartWorldTimeTransition(TIME_PLANKS_H, TIME_PLANKS_M, TIME_HUNT_END_H, TIME_HUNT_END_M);
 
 	PlanksDeliveryReminderAt = 0;
 
