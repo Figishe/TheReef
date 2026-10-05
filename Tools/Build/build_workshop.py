@@ -236,6 +236,8 @@ def render_vm(
         r"_work\Data\Meshes\_compiled\RF_*.MSH",
         r"_work\Data\Textures\_compiled\RF*-C.TEX",
         r"_work\Data\Textures\_compiled\ITRF*-C.TEX",
+        r"_work\Data\Textures\_compiled\*SHIP*-C.TEX",
+        r"_work\Data\Textures\_compiled\NW_*-C.TEX",
         r"_work\Data\Textures\_compiled\LOADING-C.TEX",
         r"_work\Data\Textures\_compiled\STARTSCREEN-C.TEX",
         r"_work\Data\Anims\_compiled\COAST_WAVE*.*",
