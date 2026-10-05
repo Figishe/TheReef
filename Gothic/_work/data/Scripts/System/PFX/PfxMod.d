@@ -25,8 +25,8 @@ instance WAVE_FOAM_IMPACT_S (C_PARTICLEFX)
      visorientation_s = "NONE";
      vistexcolorstart_s = "255 255 255";
      vistexcolorend_s = "100 100 100";
-     vissizestart_s = "140 140";
-     vissizeendscale = 0.5;
+     vissizestart_s = "70 70";
+     vissizeendscale = 2;
      visalphafunc_s = "BLEND";
      visalphastart = 255.;
      visAlphaEnd = 180.;
@@ -59,8 +59,8 @@ instance WAVE_FOAM_IMPACT_M (C_PARTICLEFX)
      visorientation_s = "NONE";
      vistexcolorstart_s = "255 255 255";
      vistexcolorend_s = "100 100 100";
-     vissizestart_s = "220 220";
-     vissizeendscale = 0.5;
+     vissizestart_s = "80 80";
+     vissizeendscale = 3.2;
      visalphafunc_s = "BLEND";
      visalphastart = 255.;
      visAlphaEnd = 255.;
@@ -68,7 +68,7 @@ instance WAVE_FOAM_IMPACT_M (C_PARTICLEFX)
 
 instance WAVE_FOAM_IMPACT_L (C_PARTICLEFX)
 {
-     ppsvalue = 4.;
+     ppsvalue = 6.;
      ppsscalekeys_s = "0 0 0 0 0.05 0.95 0.2 0 0 0 0 0 0 0 0 0 0 0 0.37 0.03";
      ppsfps = 3.5;
      ppsislooping = 1;
@@ -93,8 +93,8 @@ instance WAVE_FOAM_IMPACT_L (C_PARTICLEFX)
      visorientation_s = "NONE";
      vistexcolorstart_s = "255 255 255";
      vistexcolorend_s = "100 100 100";
-     vissizestart_s = "450 450";
-     vissizeendscale = 0.5;
+     vissizestart_s = "200 200";
+     vissizeendscale = 2.2;
      visalphafunc_s = "BLEND";
      visalphastart = 255.;
      visAlphaEnd = 200.;
