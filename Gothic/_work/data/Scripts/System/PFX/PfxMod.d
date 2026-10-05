@@ -1,14 +1,14 @@
-INSTANCE WAVE_FOAM_IMPACT (C_PARTICLEFX)
+instance WAVE_FOAM_IMPACT_S (C_PARTICLEFX)
 {
-     ppsvalue = 40.;
-     ppsscalekeys_s = "1 0.2 0 0 0 0 0 0 0 0 0 0 0 0 0.4 0 0 0 0 0";
-     ppsfps = 1.5;
+     ppsvalue = 15.;
+     ppsscalekeys_s = "0 0 0 0 0.05 0.95 0.2 0 0 0 0 0 0 0 0 0 0 0 0.37 0.03";
+     ppsfps = 3.5;
      ppsislooping = 1;
      shptype_s = "SPHERE";
      shpfor_s = "OBJECT";
      shpoffsetvec_s = "0 0 10";
      shpisvolume = 1;
-     shpdim_s = "10";
+     shpdim_s = "5";
      shpscalefps = 10.;
      dirmode_s = "RAND";
      dirfor_s = "object";
@@ -16,20 +16,23 @@ INSTANCE WAVE_FOAM_IMPACT (C_PARTICLEFX)
      dirangleheadvar = 10.;
      dirangleelev = 150.;
      dirangleelevvar = 10.;
-     velavg = 1.5;
-     lsppartavg = 8000.;
-     flygravity_s = "0 -0.001 0";
+     velavg = 0.21;
+     lsppartavg = 1500.;
+     lspPartVar = 300.;
+     flygravity_s = "0 -0.0003 0";
      visname_s = "WAVE_FOAM_IMPACT.TGA";
+     visTexIsQuadPoly = 1;
      visorientation_s = "NONE";
      vistexcolorstart_s = "255 255 255";
      vistexcolorend_s = "100 100 100";
-     vissizestart_s = "200 200";
+     vissizestart_s = "140 140";
      vissizeendscale = 0.5;
      visalphafunc_s = "BLEND";
      visalphastart = 255.;
+     visAlphaEnd = 180.;
 };
 
-INSTANCE WAVE_FOAM_IMPACT_2 (C_PARTICLEFX)
+instance WAVE_FOAM_IMPACT_M (C_PARTICLEFX)
 {
      ppsvalue = 8.;
      ppsscalekeys_s = "0 0 0 0 0.05 0.95 0.2 0 0 0 0 0 0 0 0 0 0 0 0.37 0.03";
@@ -61,4 +64,38 @@ INSTANCE WAVE_FOAM_IMPACT_2 (C_PARTICLEFX)
      visalphafunc_s = "BLEND";
      visalphastart = 255.;
      visAlphaEnd = 255.;
+};
+
+instance WAVE_FOAM_IMPACT_L (C_PARTICLEFX)
+{
+     ppsvalue = 4.;
+     ppsscalekeys_s = "0 0 0 0 0.05 0.95 0.2 0 0 0 0 0 0 0 0 0 0 0 0.37 0.03";
+     ppsfps = 3.5;
+     ppsislooping = 1;
+     shptype_s = "SPHERE";
+     shpfor_s = "OBJECT";
+     shpoffsetvec_s = "0 0 20";
+     shpisvolume = 1;
+     shpdim_s = "50";
+     shpscalefps = 10.;
+     dirmode_s = "RAND";
+     dirfor_s = "object";
+     diranglehead = 20.;
+     dirangleheadvar = 10.;
+     dirangleelev = 150.;
+     dirangleelevvar = 10.;
+     velavg = 0.21;
+     lsppartavg = 1500.;
+     lspPartVar = 300.;
+     flygravity_s = "0 -0.0003 0";
+     visname_s = "WAVE_FOAM_IMPACT.TGA";
+     visTexIsQuadPoly = 1;
+     visorientation_s = "NONE";
+     vistexcolorstart_s = "255 255 255";
+     vistexcolorend_s = "100 100 100";
+     vissizestart_s = "450 450";
+     vissizeendscale = 0.5;
+     visalphafunc_s = "BLEND";
+     visalphastart = 255.;
+     visAlphaEnd = 200.;
 };
