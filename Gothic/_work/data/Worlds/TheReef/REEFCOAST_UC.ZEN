@@ -32456,7 +32456,7 @@ END
 			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
 			trafoOSToWSPos=vec3:7829.61523 -2374.36841 29637.2852
 			vobName=string:
-			visual=string:WAVE_FOAM_IMPACT.pfx
+			visual=string:WAVE_FOAM_IMPACT_M.pfx
 			showVisual=bool:1
 			visualCamAlign=enum:0
 			cdStatic=bool:0
@@ -32476,7 +32476,7 @@ END
 			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
 			trafoOSToWSPos=vec3:8062.08936 -2325.62817 28254.5586
 			vobName=string:
-			visual=string:WAVE_FOAM_IMPACT.pfx
+			visual=string:WAVE_FOAM_IMPACT_M.pfx
 			showVisual=bool:1
 			visualCamAlign=enum:0
 			cdStatic=bool:0
@@ -32496,7 +32496,7 @@ END
 			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
 			trafoOSToWSPos=vec3:6434.104 -2373.81055 27348.2461
 			vobName=string:
-			visual=string:WAVE_FOAM_IMPACT.pfx
+			visual=string:WAVE_FOAM_IMPACT_M.pfx
 			showVisual=bool:1
 			visualCamAlign=enum:0
 			cdStatic=bool:0
@@ -32516,7 +32516,7 @@ END
 			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
 			trafoOSToWSPos=vec3:8242.14551 -2318.07104 28336.1133
 			vobName=string:
-			visual=string:WAVE_FOAM_IMPACT.pfx
+			visual=string:WAVE_FOAM_IMPACT_M.pfx
 			showVisual=bool:1
 			visualCamAlign=enum:0
 			cdStatic=bool:0
@@ -32536,7 +32536,7 @@ END
 			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
 			trafoOSToWSPos=vec3:8124.34521 -2369.93799 29390.8203
 			vobName=string:
-			visual=string:WAVE_FOAM_IMPACT.pfx
+			visual=string:WAVE_FOAM_IMPACT_M.pfx
 			showVisual=bool:1
 			visualCamAlign=enum:0
 			cdStatic=bool:0
