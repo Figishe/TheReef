@@ -89,6 +89,21 @@ func int DIA_CHAIN_Choice_Condition()
     };
 };
 
+func void StartCutsceneVoiceovers()
+{
+    AI_Wait(hero, 3);
+    AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_03_10"); //Спускай!
+    AI_Wait(hero, 1);
+	AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_01_10"); //Еще!
+    AI_Wait(hero, 1);
+	AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_02_10"); //Давай еще ниже!
+    AI_Wait(hero, 3);
+    AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_04_10"); //Стоп!
+    AI_Wait(hero, 1);
+    AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_00_10"); //Отлично! Спускайся!
+    MIS_Final_TransitionToOutro();
+};
+
 func void DIA_CHAIN_Lower_Info()
 {
     ShipChainWinch_ChoiceActive = false;
@@ -98,9 +113,10 @@ func void DIA_CHAIN_Lower_Info()
     Wld_SendTrigger ("CAM_CHAIN_LOWER");
     Wld_SendTrigger ("CHAIN_LOWER");
     Snd_Play("GATE_START");
-    AI_Wait(hero, 8);
 
-    MIS_Final_TransitionToOutro();
+    hero.name = "Барон"; // dirty hack for subtitles
+    AI_Teleport(hero, "CHAIN_CAM_VOICE_POS");
+    FF_ApplyOnceExtGT(StartCutsceneVoiceovers, 100, 1);    
 };
 
 func void DIA_CHAIN_Drop_Info()
