@@ -89,8 +89,17 @@ func int DIA_CHAIN_Choice_Condition()
     };
 };
 
-func void StartCutsceneVoiceovers()
+func void MIS_Final_PrepareSpeakerForWinchScene()
 {
+    hero.name = "Барон"; // dirty hack for subtitles
+    AI_StopProcessInfos(hero);
+    AI_Teleport(hero, "CHAIN_CAM_VOICE_POS");
+};
+
+func void MIS_Final_StartChainLoweredTimeline()
+{
+    Wld_SendTrigger ("CHAIN_LOWER");
+    Snd_Play("GATE_START");
     AI_Wait(hero, 3);
     AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_03_10"); //Спускай!
     AI_Wait(hero, 1);
@@ -104,34 +113,36 @@ func void StartCutsceneVoiceovers()
     MIS_Final_TransitionToOutro();
 };
 
+func void MIS_Final_StartChainDroppedTimeline()
+{
+    Wld_SendTrigger ("CHAIN_DROP");
+    Snd_Play("GATE_START");
+    AI_Wait(hero, 1.65);
+    AI_Function_S(hero, Snd_Play, "FALLINTOWATER");
+    AI_Wait(hero, 0.5);
+    AI_Output(hero, null, "DIA_BARON_WINCH_DROPPED_REACTION_00_10"); //Ты что наделал? Идиот!
+    AI_Wait(hero, 2);
+    MIS_Final_TransitionToOutro();
+};
+
 func void DIA_CHAIN_Lower_Info()
 {
     ShipChainWinch_ChoiceActive = false;
-    LogOnscreen("Decision: EGG_LOWERED");
     Final_EggDecision = EGG_LOWERED;
-    AI_StopProcessInfos(self);
-    Wld_SendTrigger ("CAM_CHAIN_LOWER");
-    Wld_SendTrigger ("CHAIN_LOWER");
-    Snd_Play("GATE_START");
 
-    hero.name = "Барон"; // dirty hack for subtitles
-    AI_Teleport(hero, "CHAIN_CAM_VOICE_POS");
-    FF_ApplyOnceExtGT(StartCutsceneVoiceovers, 100, 1);    
+    Wld_SendTrigger ("CAM_CHAIN_LOWER");
+    MIS_Final_PrepareSpeakerForWinchScene();
+    FF_ApplyOnceExtGT(MIS_Final_StartChainLoweredTimeline, 100, 1);    
 };
 
 func void DIA_CHAIN_Drop_Info()
 {
     ShipChainWinch_ChoiceActive = false;
-    LogOnscreen("Decision: EGG_DROPPED");
     Final_EggDecision = EGG_DROPPED;
-    AI_StopProcessInfos(self);
+
     Wld_SendTrigger ("CAM_CHAIN_DROP");
-    Wld_SendTrigger ("CHAIN_DROP");
-    Snd_Play("GATE_START");
-    AI_Wait(hero, 1.65);
-    AI_Function_S(hero, Snd_Play, "FALLINTOWATER");
-    AI_Wait(hero, 2);
-    MIS_Final_TransitionToOutro();
+    MIS_Final_PrepareSpeakerForWinchScene();
+    FF_ApplyOnceExtGT(MIS_Final_StartChainDroppedTimeline, 100, 1);   
 };
 
 INSTANCE DIA_CHAIN_Lower (C_INFO)
