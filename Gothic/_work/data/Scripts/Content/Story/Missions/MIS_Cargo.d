@@ -317,6 +317,7 @@ func void ZS_Cargo_RiggerClimbOutAfterTeleport()
 	AI_UseMob(Rigger, "DOOR", -1);
 	AI_Wait(Rigger, 1);
 	AI_WaitTillEnd(Baron, Rigger);
+	AI_TurnToNpc(Baron, Rigger);
 	AI_Wait(Baron, 2);
 	AI_Output(Baron, null, "DIA_RIGGER_SHIP_DOOR_UNBLOCKED_01_10"); //Вперед, на корму.
 	AI_Function(Baron, Cargo_RiggerClimbOutDone);
