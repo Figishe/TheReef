@@ -307,31 +307,44 @@ func void Cargo_RiggerClimbOutDone()
 	Cargo_ShipDoorUnblocked = true;
 };
 
+func void ZS_Cargo_RiggerClimbOutAfterTeleport()
+{
+	AI_Output(Rigger, null, "DIA_RIGGER_SHIP_DOOR_UNBLOCKED_00_05"); //Балкой привалило.
+	AI_Function_NS(Rigger, Snd_Play3D, Rigger, "PILLAR_CRASH");
+	AI_Wait(Rigger, 1);
+	AI_AlignToWP(Rigger);
+	AI_UseMob(Rigger, "DOOR", 1);
+	AI_UseMob(Rigger, "DOOR", -1);
+	AI_Wait(Rigger, 1);
+	AI_WaitTillEnd(Baron, Rigger);
+	AI_Wait(Baron, 2);
+	AI_Output(Baron, null, "DIA_RIGGER_SHIP_DOOR_UNBLOCKED_01_10"); //Вперед, на корму.
+	AI_Function(Baron, Cargo_RiggerClimbOutDone);
+};
+
+func void ZS_Cargo_RiggerClimbOutAfterTeleportDelayed()
+{
+	FF_ApplyOnceExtGT(ZS_Cargo_RiggerClimbOutAfterTeleport, 3000, 1);
+};
+
 func void ZS_Cargo_RiggerClimbOut()
 {
+	Npc_ExchangeRoutine(self, "cargo_blocked_door_unblock");
 	C_ZSInit();
 	Npc_PercDisable(self, PERC_ASSESSTALK);
 	AI_SetWalkmode(self, NPC_RUN);
 	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_CLIMB");
 	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_CLIMB_002");
-	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_CLIMB_003");
-	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_CLIMB_004");
-	AI_GotoWP(self, "SHIP_BLOCKED_DOOR_OUTSIDE_RIGGER");
-	AI_Output(self, null, "DIA_RIGGER_SHIP_DOOR_UNBLOCKED_00_05"); //Балкой привалило.
-	AI_Function_NS(self, Snd_Play3D, self, "PILLAR_CRASH");
-	AI_Wait(self, 1);
-	AI_AlignToWP(self);
-	AI_UseMob(self, "DOOR", 1);
-	AI_UseMob(self, "DOOR", -1);
-	AI_WaitTillEnd(Baron, self);
-	AI_Output(Baron, null, "DIA_RIGGER_SHIP_DOOR_UNBLOCKED_01_10"); //Вперед, на корму.
-	AI_WaitTillEnd(self, Baron);
-	AI_Function(self, Cargo_RiggerClimbOutDone);
+
+	// next AI_Teleport command will clear AI queue so delayed add pending commands after that
+	AI_Function(self, ZS_Cargo_RiggerClimbOutAfterTeleportDelayed);
+	AI_Teleport(self, "SHIP_BLOCKED_DOOR_OUTSIDE_RIGGER");
 };
 
 func void Cargo_StartRiggerClimbOut()
 {
-	Cargo_EnableShipClimbPath();
+	// commented due to simplier implementation via Rigger teleport
+	//Cargo_EnableShipClimbPath(); 
 	Npc_ClearAIQueue(Rigger);
 	AI_StartState(Rigger, ZS_Cargo_RiggerClimbOut, 1, "");
 };
