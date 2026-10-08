@@ -163,10 +163,10 @@ func void Rtn_cargo_blocked_door_lead_101 ()
 	TA_GuidePC_Baron	(23,00,	24,00,"SHIP_BLOCKED_DOOR_INSIDE_BARON");
 };
 
-func void Rtn_cargo_chain_follow_hero_101 ()
+func void Rtn_cargo_blocked_door_wait_101 ()
 {
-	TA_FollowPC			(00,00,	23,00,"SHIP_WINCH_BARON");
-	TA_FollowPC			(23,00,	24,00,"SHIP_WINCH_BARON");
+	TA_Stand	(00,00,	23,00,"SHIP_BLOCKED_DOOR_INSIDE_BARON");
+	TA_Stand	(23,00,	24,00,"SHIP_BLOCKED_DOOR_INSIDE_BARON");
 };
 
 func void Rtn_reach_ship_winch_101 ()

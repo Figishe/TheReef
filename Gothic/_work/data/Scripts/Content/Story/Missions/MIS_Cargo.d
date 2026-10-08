@@ -322,6 +322,13 @@ func void ZS_Cargo_RiggerClimbOutAfterTeleport()
 	AI_Function(Baron, Cargo_RiggerClimbOutDone);
 };
 
+func void TRIGGER_SHIP_DOOR_PASSED_BY_PC()
+{
+	if Cargo_ShipDoorUnblocked { return; };
+	LogOnscreen("TRIGGER_SHIP_DOOR_PASSED_BY_PC: Door is unblocked");
+	Cargo_RiggerClimbOutDone();
+};
+
 func void ZS_Cargo_RiggerClimbOutAfterTeleportDelayed()
 {
 	FF_ApplyOnceExtGT(ZS_Cargo_RiggerClimbOutAfterTeleport, 3000, 1);
@@ -406,12 +413,13 @@ func int DIA_Baron_ShipDoorWait_Condition()
 
 func void DIA_Baron_ShipDoorWait_Info()
 {
-	Npc_ExchangeRoutine(Baron, "cargo_blocked_door_lead");
+	Npc_ExchangeRoutine(Baron, "cargo_blocked_door_wait");
 	AI_Output(self, other, "DIA_BARON_SHIP_DOOR_WAIT_00_10"); //Если не выйдет у него - будем выбивать дверь.
 	AI_Output(self, other, "DIA_BARON_SHIP_DOOR_WAIT_01_10"); //Досюда добрались - дело за малым.
 	AI_Output(self, other, "DIA_BARON_SHIP_DOOR_WAIT_02_10"); //А там и твои навыки могут пригодиться. С лебедкой совладаешь?
 	AI_Output(hero, self, "DIA_BARON_SHIP_DOOR_WAIT_03_15"); //Совладаю.
 	AI_StopProcessInfos(self);
+	AI_ContinueRoutine(self);
 };
 
 // ------------------ Ship chain -------------------
@@ -556,7 +564,7 @@ func void DIA_Baron_ChainStuckReport_Info()
 
 	TRIA_Next(Rigger);
 	TRIA_Wait();
-	AI_LookAtNpc(self, Rigger);
+	AI_TurnToNpc(self, hero);
 	AI_Output(self, other, "DIA_RIGGER_CHAIN_STUCK_REPORT_01_05"); //Давай крутанем сильнее! Может, цепь проскочит.
 
 	TRIA_Next(Baron);
