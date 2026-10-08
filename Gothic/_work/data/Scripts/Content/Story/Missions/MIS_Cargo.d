@@ -345,7 +345,6 @@ func void Cargo_StartRiggerClimbOut()
 {
 	// commented due to simplier implementation via Rigger teleport
 	//Cargo_EnableShipClimbPath(); 
-	Npc_ExchangeRoutine(Baron, "cargo_blocked_door_lead");
 	Npc_ClearAIQueue(Rigger);
 	AI_StartState(Rigger, ZS_Cargo_RiggerClimbOut, 1, "");
 };
@@ -388,6 +387,31 @@ func void DIA_Baron_ShipDoorBlocked_Info()
 	AI_StopProcessInfos(self);
 
 	AI_Function(hero, Cargo_StartRiggerClimbOut);
+};
+
+instance DIA_Baron_ShipDoorWait (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 1;
+	condition	= DIA_Baron_ShipDoorWait_Condition;
+	information	= DIA_Baron_ShipDoorWait_Info;
+	permanent	= false;
+	important	= true;
+};
+
+func int DIA_Baron_ShipDoorWait_Condition()
+{
+	return Npc_KnowsInfo(hero, DIA_Baron_ShipDoorBlocked);
+};
+
+func void DIA_Baron_ShipDoorWait_Info()
+{
+	Npc_ExchangeRoutine(Baron, "cargo_blocked_door_lead");
+	AI_Output(self, other, "DIA_BARON_SHIP_DOOR_WAIT_00_10"); //Если не выйдет у него - будем выбивать дверь.
+	AI_Output(self, other, "DIA_BARON_SHIP_DOOR_WAIT_01_10"); //Досюда добрались - дело за малым.
+	AI_Output(self, other, "DIA_BARON_SHIP_DOOR_WAIT_02_10"); //А там и твои навыки могут пригодиться. С лебедкой совладаешь?
+	AI_Output(hero, self, "DIA_BARON_SHIP_DOOR_WAIT_03_15"); //Совладаю.
+	AI_StopProcessInfos(self);
 };
 
 // ------------------ Ship chain -------------------
