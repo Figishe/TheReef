@@ -232,7 +232,6 @@ func int DIA_Baron_ShipHarpiesDefeated_Condition()
 
 func void DIA_Baron_ShipHarpiesDefeated_Info()
 {
-	Npc_ExchangeRoutine(Baron, "cargo_blocked_door_lead");
 	Npc_ExchangeRoutine(Rigger, "cargo_blocked_door_stay");
 	AI_TurnToNpc(Rigger, Baron);
 	TRIA_Invite(Rigger);
@@ -242,11 +241,11 @@ func void DIA_Baron_ShipHarpiesDefeated_Info()
 	TRIA_Next(Rigger);
 	AI_Output(self, other, "DIA_BARON_SHIP_HARPIES_DEFEATED_02_05"); //На корму? А груз не в трюме?
 	TRIA_Next(Baron);
+	TRIA_Wait();
 	AI_LookAtNpc(self, Rigger);
 	AI_Output(self, other, "DIA_BARON_SHIP_HARPIES_DEFEATED_03_10"); //Вы все увидите.
 	TRIA_Finish();
 	AI_StopProcessInfos(self);
-	AI_ContinueRoutine(self);
 };
 
 
@@ -346,6 +345,7 @@ func void Cargo_StartRiggerClimbOut()
 {
 	// commented due to simplier implementation via Rigger teleport
 	//Cargo_EnableShipClimbPath(); 
+	Npc_ExchangeRoutine(Baron, "cargo_blocked_door_lead");
 	Npc_ClearAIQueue(Rigger);
 	AI_StartState(Rigger, ZS_Cargo_RiggerClimbOut, 1, "");
 };
