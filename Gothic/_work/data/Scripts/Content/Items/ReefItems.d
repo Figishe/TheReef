@@ -28,7 +28,6 @@ instance ItKeGuard(C_Item)
 	material 			=	MAT_METAL;
 
 	description			= name;
-	TEXT[4]				= NAME_Value;					COUNT[4]	= 0;
 };
 
 instance RF_ARMOR_BARN(C_Item)
@@ -312,7 +311,7 @@ func void UsePirateDiary()
 				Doc_SetPage 	( nDocID,  0, "Book_Brown_L.tga" ,	0 		); 
 				Doc_SetPage 	( nDocID,  1, "Book_Brown_R.tga" ,	0		);
 				
-				// --- 1.Seite (Левая страница) ---
+				// --- 1.Seite (пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ) ---
 				Doc_SetFont 		( nDocID, -1, "font_15_book.tga"); 	// -1 -> all pages 
 				Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1);  //  0 -> margins are in pixels
 				Doc_PrintLine		( nDocID,  0,ItWrPirateDiary_HEADER1);
@@ -328,7 +327,7 @@ func void UsePirateDiary()
 				Doc_PrintLines	( nDocID,  0,ItWrPirateDiary_BODY2_1);
 				Doc_PrintLines	( nDocID,  0,ItWrPirateDiary_BODY2_2);
 
-				// --- 2.Seite (Правая страница) ---
+				// --- 2.Seite (пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ) ---
 				Doc_SetFont 		( nDocID, -1, "font_15_book.tga"); 	
 				Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1); 
 				Doc_PrintLine		( nDocID,  1,ItWrPirateDiary_HEADER3);
@@ -382,8 +381,6 @@ instance ItWrMagicFoliant(C_Item)
 	scemeName			= "MAP";
 	description			= ItWrMagicFoliant_NAME;
 
-	TEXT[5]				= NAME_Value;
-	COUNT[5]			= value;
 	on_state[0]			= UseMagicFoliant;
 };
 
@@ -459,8 +456,6 @@ instance Signet_Ring(C_Item)
 	TEXT[3]			= NAME_Bonus_Str;
 	COUNT[3]		= 3;
 
-	TEXT[5]			= NAME_Value;
-	COUNT[5]		= value;
 };
 
 func void Equip_Signet_Ring()
@@ -498,8 +493,6 @@ instance Necklace(C_ITEM)
 	TEXT[3]			= NAME_Prot_Magic;
 	COUNT[3]		= 8;
 
-	TEXT[5]			= NAME_Value;
-	COUNT[5]		= value;
 };
 
 func void Equip_Necklace()
@@ -711,7 +704,7 @@ func void UseReefCaptainChainLog()
 /******************************************************************************************/
 instance ItFoDexS(C_Item)
 {	
-	name 				=	"Огневая колючка";
+	name 				=	"пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -725,7 +718,6 @@ instance ItFoDexS(C_Item)
 
 	description			= name;
 	TEXT[1]				= NAME_Bonus_Dex;				COUNT[1]	= Dexterity_UP_S;
-	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Flammendorn;
 };
 
 func void UseDexS()
@@ -738,7 +730,7 @@ func void UseDexS()
 
 instance ItFoDexM(C_Item)
 {	
-	name 				=	"Гоблинские ягоды";
+	name 				=	"пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -752,7 +744,6 @@ instance ItFoDexM(C_Item)
 
 	description			= name;
 	TEXT[1]				= NAME_Bonus_Dex;				COUNT[1]	= Dexterity_UP_M;
-	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Velayis;
 };
 
 func void UseDexM()
@@ -766,7 +757,7 @@ const int Meatbug_HP_UP = 1;
 
 instance ItFoMeatbugHealthySnack(C_Item)
 {
-    name = "Мясо жука";
+    name = "пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ";
     mainflag = ITEM_KAT_FOOD;
     flags = ITEM_MULTI;
     value = Value_Bugmeat;
@@ -778,7 +769,6 @@ instance ItFoMeatbugHealthySnack(C_Item)
     description = name;
     TEXT[1] = NAME_Bonus_HpMax; COUNT[1] = Meatbug_HP_UP;
 	TEXT[2]	= NAME_Bonus_HP;	COUNT[2] = HP_Bugmeat;
-    TEXT[5] = NAME_Value; 		COUNT[5] = Value_Bugmeat;
 };
 
 func void UseReefMeatbugMeat()
@@ -790,7 +780,7 @@ func void UseReefMeatbugMeat()
 
 instance ItFoStrS(C_Item)
 {	
-	name 				=	"Горный мох";
+	name 				=	"пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -804,7 +794,6 @@ instance ItFoStrS(C_Item)
 
 	description			= name;
 	TEXT[1]				= NAME_Bonus_Str;				COUNT[1]	= Strength_UP_S;
-	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Bergmoos;
 };
 
 func void UseStrS()
@@ -815,7 +804,7 @@ func void UseStrS()
 
 instance ItFoStrM(C_Item)
 {	
-	name 				=	"Могильных мох";
+	name 				=	"пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -829,7 +818,6 @@ instance ItFoStrM(C_Item)
 
 	description			= name;
 	TEXT[1]				= NAME_Bonus_Str;				COUNT[1]	= Strength_UP_M;
-	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Grabmoos;
 };
 
 func void UseStrM()
@@ -840,7 +828,7 @@ func void UseStrM()
 
 instance ItFoProtS(C_Item)
 {	
-	name 				=	"Каменный корень";
+	name 				=	"пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -854,7 +842,6 @@ instance ItFoProtS(C_Item)
 
 	description			= name;
 	TEXT[1]				= NAME_Prot_Edge;			    COUNT[1]	= Protection_UP_S;
-	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Steimwurzel;
 };
 
 func void UseProtS()
@@ -907,7 +894,7 @@ instance FakeMap(C_Item)
 
 instance RiggerToken(C_Item)
 {	
-	name 					=	"Счастливая монета Каната";
+	name 					=	"пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	ITEM_MISSION;	

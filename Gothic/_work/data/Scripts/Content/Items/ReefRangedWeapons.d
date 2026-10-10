@@ -25,7 +25,6 @@ instance ItRw_Crossbow_Baron(C_Item)
 	description			= name;
 	TEXT[2]				= NAME_Damage;					COUNT[2]	= damageTotal;
 	TEXT[3] 			= NAME_Dex_needed;				COUNT[3]	= cond_value[2];
-	TEXT[5]				= NAME_Value;					COUNT[5]	= value;
 };
 
 INSTANCE ItRwRf_Bow_Small_02 (C_Item)
@@ -47,7 +46,6 @@ INSTANCE ItRwRf_Bow_Small_02 (C_Item)
 	description			= name;
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
 	TEXT[3]				= NAME_Dex_needed;	COUNT[3] = cond_value[2];
-	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
 
 INSTANCE ItRwRf_Bow_Small_05 (C_Item)
@@ -69,7 +67,6 @@ INSTANCE ItRwRf_Bow_Small_05 (C_Item)
 	description			= name;
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
 	TEXT[3]				= NAME_Dex_needed;	COUNT[3] = cond_value[2];
-	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
 
 INSTANCE ItRwRf_Bow_Long_02 (C_Item)
@@ -91,7 +88,6 @@ INSTANCE ItRwRf_Bow_Long_02 (C_Item)
 	description			= name;
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
 	TEXT[3]				= NAME_Dex_needed;	COUNT[3] = cond_value[2];
-	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
 
 INSTANCE ItRwRf_Bow_Long_04 (C_Item)
@@ -113,7 +109,6 @@ INSTANCE ItRwRf_Bow_Long_04 (C_Item)
 	description			= name;
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
 	TEXT[3]				= NAME_Dex_needed;	COUNT[3] = cond_value[2];
-	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
 
 INSTANCE ItRwRf_Bow_Long_03 (C_Item)
@@ -135,5 +130,4 @@ INSTANCE ItRwRf_Bow_Long_03 (C_Item)
 	description			= name;
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
 	TEXT[3]				= NAME_Dex_needed;	COUNT[3] = cond_value[2];
-	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };

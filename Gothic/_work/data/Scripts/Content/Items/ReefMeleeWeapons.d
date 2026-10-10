@@ -29,7 +29,6 @@ INSTANCE ItMwRf_1H_Sword_Baron (C_Item)
 	TEXT[2]				= NAME_Damage;					COUNT[2]	= damageTotal;
 	TEXT[3] 			= NAME_Str_needed;				COUNT[3]	= cond_value[2];
 	TEXT[4] 			= NAME_OneHanded;
-	TEXT[5]				= NAME_Value;					COUNT[5]	= value;
 };
 
 INSTANCE ItMwRf_1H_Sword_Short_01 (C_Item)
@@ -53,7 +52,6 @@ INSTANCE ItMwRf_1H_Sword_Short_01 (C_Item)
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
 	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
 	TEXT[4]				= NAME_OneHanded;
-	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
 
 INSTANCE ItMwRf_1H_Sword_Short_04 (C_Item)
@@ -77,7 +75,6 @@ INSTANCE ItMwRf_1H_Sword_Short_04 (C_Item)
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
 	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
 	TEXT[4]				= NAME_OneHanded;
-	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
 
 INSTANCE ItMwRf_2H_Staff_03 (C_Item)
@@ -101,7 +98,6 @@ INSTANCE ItMwRf_2H_Staff_03 (C_Item)
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
 	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
 	TEXT[4]				= NAME_TwoHanded;
-	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
 
 INSTANCE ItMwRf_1H_Mace_01 (C_Item)
@@ -125,7 +121,6 @@ INSTANCE ItMwRf_1H_Mace_01 (C_Item)
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
 	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
 	TEXT[4]				= NAME_OneHanded;
-	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
 
 INSTANCE ItMwRf_1H_Mace_02 (C_Item)
@@ -149,7 +144,6 @@ INSTANCE ItMwRf_1H_Mace_02 (C_Item)
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
 	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
 	TEXT[4]				= NAME_OneHanded;
-	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
 
 INSTANCE ItMwRf_1H_Sword_01 (C_Item)
@@ -173,7 +167,6 @@ INSTANCE ItMwRf_1H_Sword_01 (C_Item)
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
 	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
 	TEXT[4]				= NAME_OneHanded;
-	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
 
 INSTANCE ItMwRf_1H_Sword_Long_01 (C_Item)
@@ -197,7 +190,6 @@ INSTANCE ItMwRf_1H_Sword_Long_01 (C_Item)
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
 	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
 	TEXT[4]				= NAME_OneHanded;
-	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
 
 INSTANCE ItMwRf_1H_Sword_Long_02 (C_Item)
@@ -221,7 +213,6 @@ INSTANCE ItMwRf_1H_Sword_Long_02 (C_Item)
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
 	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
 	TEXT[4]				= NAME_OneHanded;
-	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
 
 INSTANCE ItMwRf_2H_Sword_Old_01 (C_Item)
@@ -245,7 +236,6 @@ INSTANCE ItMwRf_2H_Sword_Old_01 (C_Item)
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
 	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
 	TEXT[4]				= NAME_TwoHanded;
-	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
 
 INSTANCE ItMwRf_1H_Warhammer_03 (C_Item)
@@ -269,7 +259,6 @@ INSTANCE ItMwRf_1H_Warhammer_03 (C_Item)
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
 	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
 	TEXT[4]				= NAME_OneHanded;
-	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
 
 INSTANCE ItMwRf_1H_Axe_03 (C_Item)
@@ -293,7 +282,6 @@ INSTANCE ItMwRf_1H_Axe_03 (C_Item)
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
 	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
 	TEXT[4]				= NAME_OneHanded;
-	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
 
 INSTANCE ItMwRf_1H_Sword_Bastard_02 (C_Item)
@@ -317,7 +305,6 @@ INSTANCE ItMwRf_1H_Sword_Bastard_02 (C_Item)
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
 	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
 	TEXT[4]				= NAME_OneHanded;
-	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
 
 INSTANCE ItMwRf_2H_Axe_Old_01 (C_Item)
@@ -341,7 +328,6 @@ INSTANCE ItMwRf_2H_Axe_Old_01 (C_Item)
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
 	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
 	TEXT[4]				= NAME_TwoHanded;
-	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
 
 INSTANCE ItMwRf_2H_Sword_Light_02 (C_Item)
@@ -365,7 +351,6 @@ INSTANCE ItMwRf_2H_Sword_Light_02 (C_Item)
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
 	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
 	TEXT[4]				= NAME_TwoHanded;
-	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
 
 INSTANCE ItMwRf_2H_Axe_Light_01 (C_Item)
@@ -389,5 +374,4 @@ INSTANCE ItMwRf_2H_Axe_Light_01 (C_Item)
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
 	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
 	TEXT[4]				= NAME_TwoHanded;
-	TEXT[5]				= NAME_Value;		COUNT[5] = value;
 };
