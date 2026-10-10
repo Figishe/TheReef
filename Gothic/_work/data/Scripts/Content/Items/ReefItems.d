@@ -28,7 +28,6 @@ instance ItKeGuard(C_Item)
 	material 			=	MAT_METAL;
 
 	description			= name;
-	TEXT[4]				= NAME_Value;					COUNT[4]	= 0;
 };
 
 instance RF_ARMOR_BARN(C_Item)
@@ -382,8 +381,6 @@ instance ItWrMagicFoliant(C_Item)
 	scemeName			= "MAP";
 	description			= ItWrMagicFoliant_NAME;
 
-	TEXT[5]				= NAME_Value;
-	COUNT[5]			= value;
 	on_state[0]			= UseMagicFoliant;
 };
 
@@ -459,8 +456,6 @@ instance Signet_Ring(C_Item)
 	TEXT[3]			= NAME_Bonus_Str;
 	COUNT[3]		= 3;
 
-	TEXT[5]			= NAME_Value;
-	COUNT[5]		= value;
 };
 
 func void Equip_Signet_Ring()
@@ -498,8 +493,6 @@ instance Necklace(C_ITEM)
 	TEXT[3]			= NAME_Prot_Magic;
 	COUNT[3]		= 8;
 
-	TEXT[5]			= NAME_Value;
-	COUNT[5]		= value;
 };
 
 func void Equip_Necklace()
@@ -725,7 +718,6 @@ instance ItFoDexS(C_Item)
 
 	description			= name;
 	TEXT[1]				= NAME_Bonus_Dex;				COUNT[1]	= Dexterity_UP_S;
-	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Flammendorn;
 };
 
 func void UseDexS()
@@ -752,7 +744,6 @@ instance ItFoDexM(C_Item)
 
 	description			= name;
 	TEXT[1]				= NAME_Bonus_Dex;				COUNT[1]	= Dexterity_UP_M;
-	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Velayis;
 };
 
 func void UseDexM()
@@ -778,7 +769,6 @@ instance ItFoMeatbugHealthySnack(C_Item)
     description = name;
     TEXT[1] = NAME_Bonus_HpMax; COUNT[1] = Meatbug_HP_UP;
 	TEXT[2]	= NAME_Bonus_HP;	COUNT[2] = HP_Bugmeat;
-    TEXT[5] = NAME_Value; 		COUNT[5] = Value_Bugmeat;
 };
 
 func void UseReefMeatbugMeat()
@@ -804,7 +794,6 @@ instance ItFoStrS(C_Item)
 
 	description			= name;
 	TEXT[1]				= NAME_Bonus_Str;				COUNT[1]	= Strength_UP_S;
-	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Bergmoos;
 };
 
 func void UseStrS()
@@ -829,7 +818,6 @@ instance ItFoStrM(C_Item)
 
 	description			= name;
 	TEXT[1]				= NAME_Bonus_Str;				COUNT[1]	= Strength_UP_M;
-	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Grabmoos;
 };
 
 func void UseStrM()
@@ -854,7 +842,6 @@ instance ItFoProtS(C_Item)
 
 	description			= name;
 	TEXT[1]				= NAME_Prot_Edge;			    COUNT[1]	= Protection_UP_S;
-	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Steimwurzel;
 };
 
 func void UseProtS()
