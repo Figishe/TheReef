@@ -855,6 +855,20 @@ func void UseProtS()
 	self.protection	[PROT_BLUNT] += Protection_UP_S;
 }; 
 
+instance ItFoAlchemySeed (C_ITEM)
+{	
+	name 					=	"Семя бука";
+
+	mainflag 				=	ITEM_KAT_NONE;
+	flags 					=	ITEM_MULTI;	
+
+	visual 					=	"ItFo_Plants_Bloodwood_01.3ds";
+	material 				=	MAT_WOOD;
+	scemeName				=	"FOOD";
+
+	description			= name;
+	TEXT[1]				= "Алхимический катализатор";                  	
+}; 
 
 instance FakeBook(C_Item)
 {	
