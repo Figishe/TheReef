@@ -702,7 +702,7 @@ func void UseReefCaptainChainLog()
 
 
 /******************************************************************************************/
-instance ItFoDexS(C_Item)
+instance ItFoDexBoost(C_Item)
 {	
 	name 				=	"Огневая колючка";
 
@@ -713,42 +713,17 @@ instance ItFoDexS(C_Item)
 
 	visual 				=	"ItFo_Plants_Flameberry_01.3ds";
 	material 			=	MAT_WOOD;
-	on_state [0]		=   UseDexS;
+	on_state [0]		=   UseDexBoost;
 	scemeName			=	"FOOD";
 
 	description			= name;
 	TEXT[1]				= NAME_Bonus_Dex;				COUNT[1]	= Dexterity_UP_S;
 };
 
-func void UseDexS()
+func void UseDexBoost()
 {
 	Snd_Play("GOB_AMBIENT");
 	B_RaiseAttribute(ATR_DEXTERITY, Dexterity_UP_S);
-};
-
-/******************************************************************************************/
-
-instance ItFoDexM(C_Item)
-{	
-	name 				=	"Гоблинские ягоды";
-
-	mainflag 			=	ITEM_KAT_FOOD;
-	flags 				=	ITEM_MULTI;	
-
-	value 				=	Value_Velayis;
-
-	visual 				=	"ItFo_Plants_Flameberry_01.3ds";
-	material 			=	MAT_WOOD;
-	on_state[0]			=   UseDexM;	
-	scemeName			=	"FOOD";
-
-	description			= name;
-	TEXT[1]				= NAME_Bonus_Dex;				COUNT[1]	= Dexterity_UP_M;
-};
-
-func void UseDexM()
-{			
-	B_RaiseAttribute(ATR_DEXTERITY, Dexterity_UP_M);
 };
 
 
@@ -778,7 +753,7 @@ func void UseReefMeatbugMeat()
 	Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_Bugmeat);
 };
 
-instance ItFoStrS(C_Item)
+instance ItFoStrBoost(C_Item)
 {	
 	name 				=	"Горный мох";
 
@@ -789,44 +764,21 @@ instance ItFoStrS(C_Item)
 
 	visual 				=	"ItFo_Plants_mountainmoos_01.3ds";
 	material 			=	MAT_WOOD;
-	on_state [0]		=   UseStrS;
+	on_state [0]		=   UseStrBoost;
 	scemeName			=	"FOOD";
 
 	description			= name;
 	TEXT[1]				= NAME_Bonus_Str;				COUNT[1]	= Strength_UP_S;
 };
 
-func void UseStrS()
+func void UseStrBoost()
 {
 	Snd_Play("GOL_STEPBOOM");
 	B_RaiseAttribute(ATR_STRENGTH, Strength_UP_S);
 };
 
-instance ItFoStrM(C_Item)
-{	
-	name 				=	"Могильных мох";
 
-	mainflag 			=	ITEM_KAT_FOOD;
-	flags 				=	ITEM_MULTI;	
-
-	value 				=	Value_Grabmoos;
-
-	visual 				=	"ItFo_Plants_mountainmoos_01.3ds";
-	material 			=	MAT_WOOD;
-	on_state [0]		=   UseStrM;
-	scemeName			=	"FOOD";
-
-	description			= name;
-	TEXT[1]				= NAME_Bonus_Str;				COUNT[1]	= Strength_UP_M;
-};
-
-func void UseStrM()
-{
-	B_RaiseAttribute(ATR_STRENGTH, Strength_UP_M);
-};
-
-
-instance ItFoProtS(C_Item)
+instance ItFoProtBoost(C_Item)
 {	
 	name 				=	"Каменный корень";
 
@@ -837,14 +789,14 @@ instance ItFoProtS(C_Item)
 
 	visual 				=	"ItFo_Plants_Stoneroot_01.3ds";
 	material 			=	MAT_WOOD;
-	on_state[0]			=   UseProtS;
+	on_state[0]			=   UseProtBoost;
 	scemeName			=	"FOOD";
 
 	description			= name;
 	TEXT[1]				= NAME_Prot_Edge;			    COUNT[1]	= Protection_UP_S;
 };
 
-func void UseProtS()
+func void UseProtBoost()
 {
 	var string msg; msg = ConcatStrings(ConcatStrings(NAME_Prot_Edge, " +"), IntToString(Protection_UP_S));
 	
