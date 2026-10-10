@@ -143,6 +143,10 @@ func void DIA_Hermit_AsceticStory_Info()
 };
 
 // Alchemy: each recipe consumes one batch and produces one extract.
+const string ALCHEMY_STR_RECIPE = "Зелье силы +5 (3x Горный мох, 3x Семя бука)";
+const string ALCHEMY_DEX_RECIPE = "Зелье ловкости +5 (3x Огневая колючка, 3x Семя бука)";
+const string ALCHEMY_UNAVAILABLE = "(X) ";
+
 instance DIA_Hermit_Alchemy (C_INFO)
 {
     npc = NPC_Hermit;
@@ -177,20 +181,20 @@ func void DIA_Hermit_Alchemy_AddOptions()
 
 	if (DIA_Hermit_Alchemy_CanCookDex())
     {
-        Info_AddChoice(DIA_Hermit_Alchemy, "Зелье ловкости +5 (3x Огневая колючка, 3x Семя бука)", DIA_Hermit_Alchemy_CookDex);
+        Info_AddChoice(DIA_Hermit_Alchemy, ALCHEMY_DEX_RECIPE, DIA_Hermit_Alchemy_CookDex);
     }
     else
     {
-        Info_AddChoice(DIA_Hermit_Alchemy, "(X) Зелье ловкости +5 (3x Огневая колючка, 3x Семя бука)", DIA_Hermit_Alchemy_CookDex);
+        Info_AddChoice(DIA_Hermit_Alchemy, ConcatStrings(ALCHEMY_UNAVAILABLE, ALCHEMY_DEX_RECIPE), DIA_Hermit_Alchemy_CookDex);
     };
 
     if (DIA_Hermit_Alchemy_CanCookStr())
     {
-        Info_AddChoice(DIA_Hermit_Alchemy, "Зелье силы +5 (3x Горный мох, 3x Семя бука)", DIA_Hermit_Alchemy_CookStr);
+        Info_AddChoice(DIA_Hermit_Alchemy, ALCHEMY_STR_RECIPE, DIA_Hermit_Alchemy_CookStr);
     }
     else
     {
-        Info_AddChoice(DIA_Hermit_Alchemy, "(X) Зелье силы +5 (3x Горный мох, 3x Семя бука)", DIA_Hermit_Alchemy_CookStr);
+        Info_AddChoice(DIA_Hermit_Alchemy, ConcatStrings(ALCHEMY_UNAVAILABLE, ALCHEMY_STR_RECIPE), DIA_Hermit_Alchemy_CookStr);
     };
 };
 
@@ -214,6 +218,7 @@ func void DIA_Hermit_Alchemy_CookStr()
         Npc_RemoveInvItems(other, ItFoStrBoost, 3);
         Npc_RemoveInvItems(other, ItFoAlchemySeed, 3);
         CreateInvItems(other, ItFo_Potion_Strength_02, 1);
+		Snd_Play("PIPE_BUBBLES");
     }
     else
     {
@@ -232,6 +237,7 @@ func void DIA_Hermit_Alchemy_CookDex()
         Npc_RemoveInvItems(other, ItFoDexBoost, 3);
         Npc_RemoveInvItems(other, ItFoAlchemySeed, 3);
         CreateInvItems(other, ItFo_Potion_Dex_02, 1);
+		Snd_Play("PIPE_BUBBLES");
     }
     else
     {
