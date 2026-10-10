@@ -135,6 +135,14 @@ name = "ItFo_Potion_Health_01"
 type = "C_ITEM"
 
 [[data]]
+name = "ItFo_Potion_Strength_02"
+type = "C_ITEM"
+
+[[data]]
+name = "ItFo_Potion_Dex_02"
+type = "C_ITEM"
+
+[[data]]
 name = "ItMw_1H_Nailmace_01"
 type = "C_ITEM"
 

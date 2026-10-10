@@ -141,3 +141,102 @@ func void DIA_Hermit_AsceticStory_Info()
 	AI_Output(hero, self, "DIA_HERMIT_ASCETIC_STORY_15_15"); //И ты тут живешь совсем один?
 	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_16_04"); //А мне и так хорошо.
 };
+
+// Alchemy: each recipe consumes one batch and produces one extract.
+instance DIA_Hermit_Alchemy (C_INFO)
+{
+    npc = NPC_Hermit;
+    nr = 3;
+    condition = DIA_Hermit_Alchemy_Condition;
+    information = DIA_Hermit_Alchemy_Info;
+    permanent = true;
+    description = "Свари мне...";
+};
+
+func int DIA_Hermit_Alchemy_Condition()
+{
+    return true;
+};
+
+func int DIA_Hermit_Alchemy_CanCookStr()
+{
+    return (Npc_HasItems(other, ItFoStrBoost) >= 3)
+        && (Npc_HasItems(other, ItFoAlchemySeed) >= 3);
+};
+
+func int DIA_Hermit_Alchemy_CanCookDex()
+{
+    return (Npc_HasItems(other, ItFoDexBoost) >= 3)
+        && (Npc_HasItems(other, ItFoAlchemySeed) >= 3);
+};
+
+func void DIA_Hermit_Alchemy_AddOptions()
+{
+	Info_ClearChoices(DIA_Hermit_Alchemy);
+	Info_AddChoice(DIA_Hermit_Alchemy, STR_INFO_TRADE_EXIT, DIA_Hermit_Alchemy_Back);
+
+	if (DIA_Hermit_Alchemy_CanCookDex())
+    {
+        Info_AddChoice(DIA_Hermit_Alchemy, "Зелье ловкости +5 (3x Огневая колючка, 3x Семя бука)", DIA_Hermit_Alchemy_CookDex);
+    }
+    else
+    {
+        Info_AddChoice(DIA_Hermit_Alchemy, "(X) Зелье ловкости +5 (3x Огневая колючка, 3x Семя бука)", DIA_Hermit_Alchemy_CookDex);
+    };
+
+    if (DIA_Hermit_Alchemy_CanCookStr())
+    {
+        Info_AddChoice(DIA_Hermit_Alchemy, "Зелье силы +5 (3x Горный мох, 3x Семя бука)", DIA_Hermit_Alchemy_CookStr);
+    }
+    else
+    {
+        Info_AddChoice(DIA_Hermit_Alchemy, "(X) Зелье силы +5 (3x Горный мох, 3x Семя бука)", DIA_Hermit_Alchemy_CookStr);
+    };
+};
+
+func void DIA_Hermit_Alchemy_Info()
+{
+    AI_Output(hero, self, "DIA_HERMIT_ALCHEMY_COOK_ME_00_15"); //Свари мне...
+	DIA_Hermit_Alchemy_AddOptions();
+};
+
+func void DIA_Hermit_Alchemy_Back()
+{
+	Info_ClearChoices(DIA_Hermit_Alchemy);
+};
+
+func void DIA_Hermit_Alchemy_CookStr()
+{
+    AI_Output(hero, self, "DIA_HERMIT_ALCHEMY_COOK_STR_00_15"); //Зелье силы
+
+    if (DIA_Hermit_Alchemy_CanCookStr())
+    {
+        Npc_RemoveInvItems(other, ItFoStrBoost, 3);
+        Npc_RemoveInvItems(other, ItFoAlchemySeed, 3);
+        CreateInvItems(other, ItFo_Potion_Strength_02, 1);
+    }
+    else
+    {
+        AI_Output(self, other, "DIA_HERMIT_ALCHEMY_NOT_ENOUGH_INGREDIENTS_00_04"); //Тут не хватает ингредиентов!
+    };
+
+	DIA_Hermit_Alchemy_AddOptions();
+};
+
+func void DIA_Hermit_Alchemy_CookDex()
+{
+    AI_Output(hero, self, "DIA_HERMIT_ALCHEMY_COOK_DEX_00_15"); //Зелье ловкости
+
+    if (DIA_Hermit_Alchemy_CanCookDex())
+    {
+        Npc_RemoveInvItems(other, ItFoDexBoost, 3);
+        Npc_RemoveInvItems(other, ItFoAlchemySeed, 3);
+        CreateInvItems(other, ItFo_Potion_Dex_02, 1);
+    }
+    else
+    {
+        AI_Output(self, other, "DIA_HERMIT_ALCHEMY_NOT_ENOUGH_INGREDIENTS_00_04"); //Тут не хватает ингредиентов!
+    };
+
+	DIA_Hermit_Alchemy_AddOptions();
+};
