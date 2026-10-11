@@ -303,9 +303,6 @@ func void Cargo_RiggerClimbOutDone()
 	Npc_ExchangeRoutine(Baron, "reach_ship_winch");
 	AI_ContinueRoutine(Baron);
 
-	// @HACK: prev dia is not correctly finished due to Baron routine change inside info block
-	hero.aivar[AIV_INVINCIBLE] = false;
-
 	Cargo_ShipDoorUnblocked = true;
 };
 
@@ -416,12 +413,12 @@ func int DIA_Baron_ShipDoorWait_Condition()
 
 func void DIA_Baron_ShipDoorWait_Info()
 {
-	Npc_ExchangeRoutine(Baron, "cargo_blocked_door_wait");
 	AI_Output(self, other, "DIA_BARON_SHIP_DOOR_WAIT_00_10"); //Если не выйдет у него - будем выбивать дверь.
 	AI_Output(self, other, "DIA_BARON_SHIP_DOOR_WAIT_01_10"); //Досюда добрались - дело за малым.
 	AI_Output(self, other, "DIA_BARON_SHIP_DOOR_WAIT_02_10"); //А там и твои навыки могут пригодиться. С лебедкой совладаешь?
 	AI_Output(hero, self, "DIA_BARON_SHIP_DOOR_WAIT_03_15"); //Совладаю.
 	AI_StopProcessInfos(self);
+	Npc_ExchangeRoutine(Baron, "cargo_blocked_door_wait");
 };
 
 // ------------------ Ship chain -------------------
