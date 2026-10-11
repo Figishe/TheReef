@@ -147,12 +147,6 @@ const string ALCHEMY_STR_RECIPE = "Зелье силы +5 (3x Горный мох, 3x Семя бука)";
 const string ALCHEMY_DEX_RECIPE = "Зелье ловкости +5 (3x Огневая колючка, 3x Семя бука)";
 const string ALCHEMY_UNAVAILABLE = "(X) ";
 
-func int DIA_Hermit_Alchemy_IsAvailable()
-{
-    return !Npc_KnowsInfo(other, DIA_Hermit_HerbsStolen)
-        || Npc_KnowsInfo(other, DIA_Hermit_WindcatcherDeliverWings);
-};
-
 instance DIA_Hermit_AlchemyAsk (C_INFO)
 {
 	npc = NPC_Hermit;
@@ -166,7 +160,7 @@ instance DIA_Hermit_AlchemyAsk (C_INFO)
 
 func int DIA_Hermit_AlchemyAsk_Condition()
 {
-	return DIA_Hermit_Alchemy_IsAvailable();
+	return Npc_KnowsInfo(other, DIA_Hermit_WindcatcherFirewaranDead);
 };
 
 func void DIA_Hermit_AlchemyAsk_Info()
@@ -190,8 +184,7 @@ instance DIA_Hermit_Alchemy (C_INFO)
 
 func int DIA_Hermit_Alchemy_Condition()
 {
-    return DIA_Hermit_Alchemy_IsAvailable()
-        && Npc_KnowsInfo(other, DIA_Hermit_AlchemyAsk);
+    return Npc_KnowsInfo(other, DIA_Hermit_AlchemyAsk);
 };
 
 const int ALCHEMY_MISSING_NONE = 0;
