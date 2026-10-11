@@ -744,7 +744,7 @@ func void MIS_Debug_Enter_Final_Winch()
 	Final_GrottoTrialogueFinished = true;
 	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);
 	CreateInvItems(hero, ItMi_Alchemy_Moleratlubric_01, 1);
-	AI_Teleport(hero, "SHIP_WINCH_HERO");
+	AI_Teleport(hero, "SHIP_WINCH_HERO_CLOSE");
 	AI_Teleport(Baron, "SHIP_GROTTO_BARON");
 	AI_Teleport(Rigger, "SHIP_GROTTO_RIGGER");
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_Egg, true);
