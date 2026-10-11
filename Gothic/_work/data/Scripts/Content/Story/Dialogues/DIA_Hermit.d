@@ -147,10 +147,35 @@ const string ALCHEMY_STR_RECIPE = "Зелье силы +5 (3x Горный мох, 3x Семя бука)";
 const string ALCHEMY_DEX_RECIPE = "Зелье ловкости +5 (3x Огневая колючка, 3x Семя бука)";
 const string ALCHEMY_UNAVAILABLE = "(X) ";
 
+instance DIA_Hermit_AlchemyAsk (C_INFO)
+{
+	npc = NPC_Hermit;
+	nr = 3;
+	condition = DIA_Hermit_AlchemyAsk_Condition;
+	information = DIA_Hermit_AlchemyAsk_Info;
+	permanent = false;
+	important = false;
+	description = "Ты разбираешься в алхимии?";
+};
+
+func int DIA_Hermit_AlchemyAsk_Condition()
+{
+	return Npc_KnowsInfo(other, DIA_Hermit_WindcatcherFirewaranDead);
+};
+
+func void DIA_Hermit_AlchemyAsk_Info()
+{
+	AI_Output(hero, self, "DIA_HERMIT_ALCHEMY_ASK_00_15"); //Ты разбираешься в алхимии?
+	AI_Output(self, other, "DIA_HERMIT_ALCHEMY_ASK_01_04"); //Ну а как иначе?
+	AI_Output(self, other, "DIA_HERMIT_ALCHEMY_ASK_02_04"); //Земля меня кормит и лечит, и сил дает. И тебе могу настойку сварить.
+	AI_Output(self, other, "DIA_HERMIT_ALCHEMY_ASK_03_04"); //Ты семена бука пройдись, поищи. Они любой экстракт усилят!
+	AI_Output(self, other, "DIA_HERMIT_ALCHEMY_ASK_04_04"); //Можно, конечно, и сырой мох жевать - если нравится.
+};
+
 instance DIA_Hermit_Alchemy (C_INFO)
 {
     npc = NPC_Hermit;
-    nr = 3;
+    nr = 4;
     condition = DIA_Hermit_Alchemy_Condition;
     information = DIA_Hermit_Alchemy_Info;
     permanent = true;
@@ -159,19 +184,41 @@ instance DIA_Hermit_Alchemy (C_INFO)
 
 func int DIA_Hermit_Alchemy_Condition()
 {
-    return true;
+    return Npc_KnowsInfo(other, DIA_Hermit_AlchemyAsk);
 };
 
-func int DIA_Hermit_Alchemy_CanCookStr()
+const int ALCHEMY_MISSING_NONE = 0;
+const int ALCHEMY_MISSING_BASE = 1;
+const int ALCHEMY_MISSING_SEEDS = 2;
+
+func int DIA_Hermit_Alchemy_GetMissingStr()
 {
-    return (Npc_HasItems(other, ItFoStrBoost) >= 3)
-        && (Npc_HasItems(other, ItFoAlchemySeed) >= 3);
+    if (Npc_HasItems(other, ItFoStrBoost) < 3)
+    {
+        return ALCHEMY_MISSING_BASE;
+    };
+
+    if (Npc_HasItems(other, ItFoAlchemySeed) < 3)
+    {
+        return ALCHEMY_MISSING_SEEDS;
+    };
+
+    return ALCHEMY_MISSING_NONE;
 };
 
-func int DIA_Hermit_Alchemy_CanCookDex()
+func int DIA_Hermit_Alchemy_GetMissingDex()
 {
-    return (Npc_HasItems(other, ItFoDexBoost) >= 3)
-        && (Npc_HasItems(other, ItFoAlchemySeed) >= 3);
+    if (Npc_HasItems(other, ItFoDexBoost) < 3)
+    {
+        return ALCHEMY_MISSING_BASE;
+    };
+
+    if (Npc_HasItems(other, ItFoAlchemySeed) < 3)
+    {
+        return ALCHEMY_MISSING_SEEDS;
+    };
+
+    return ALCHEMY_MISSING_NONE;
 };
 
 func void DIA_Hermit_Alchemy_AddOptions()
@@ -179,7 +226,7 @@ func void DIA_Hermit_Alchemy_AddOptions()
 	Info_ClearChoices(DIA_Hermit_Alchemy);
 	Info_AddChoice(DIA_Hermit_Alchemy, STR_INFO_TRADE_EXIT, DIA_Hermit_Alchemy_Back);
 
-	if (DIA_Hermit_Alchemy_CanCookDex())
+	if (DIA_Hermit_Alchemy_GetMissingDex() == ALCHEMY_MISSING_NONE)
     {
         Info_AddChoice(DIA_Hermit_Alchemy, ALCHEMY_DEX_RECIPE, DIA_Hermit_Alchemy_CookDex);
     }
@@ -188,7 +235,7 @@ func void DIA_Hermit_Alchemy_AddOptions()
         Info_AddChoice(DIA_Hermit_Alchemy, ConcatStrings(ALCHEMY_UNAVAILABLE, ALCHEMY_DEX_RECIPE), DIA_Hermit_Alchemy_CookDex);
     };
 
-    if (DIA_Hermit_Alchemy_CanCookStr())
+    if (DIA_Hermit_Alchemy_GetMissingStr() == ALCHEMY_MISSING_NONE)
     {
         Info_AddChoice(DIA_Hermit_Alchemy, ALCHEMY_STR_RECIPE, DIA_Hermit_Alchemy_CookStr);
     }
@@ -211,9 +258,11 @@ func void DIA_Hermit_Alchemy_Back()
 
 func void DIA_Hermit_Alchemy_CookStr()
 {
+    var int missingIngredient;
     AI_Output(hero, self, "DIA_HERMIT_ALCHEMY_COOK_STR_00_15"); //Зелье силы
 
-    if (DIA_Hermit_Alchemy_CanCookStr())
+    missingIngredient = DIA_Hermit_Alchemy_GetMissingStr();
+    if (missingIngredient == ALCHEMY_MISSING_NONE)
     {
         Npc_RemoveInvItems(other, ItFoStrBoost, 3);
         Npc_RemoveInvItems(other, ItFoAlchemySeed, 3);
@@ -223,6 +272,15 @@ func void DIA_Hermit_Alchemy_CookStr()
     else
     {
         AI_Output(self, other, "DIA_HERMIT_ALCHEMY_NOT_ENOUGH_INGREDIENTS_00_04"); //Тут не хватает ингредиентов!
+
+        if (missingIngredient == ALCHEMY_MISSING_BASE)
+        {
+            AI_Output(self, other, "DIA_HERMIT_ALCHEMY_SEEK_MOSS_00_04"); //Мха еще набери!
+        }
+        else
+        {
+            AI_Output(self, other, "DIA_HERMIT_ALCHEMY_SEEK_SEEDS_00_04"); //Семена бука нужны.
+        };
     };
 
 	DIA_Hermit_Alchemy_AddOptions();
@@ -230,9 +288,11 @@ func void DIA_Hermit_Alchemy_CookStr()
 
 func void DIA_Hermit_Alchemy_CookDex()
 {
+    var int missingIngredient;
     AI_Output(hero, self, "DIA_HERMIT_ALCHEMY_COOK_DEX_00_15"); //Зелье ловкости
 
-    if (DIA_Hermit_Alchemy_CanCookDex())
+    missingIngredient = DIA_Hermit_Alchemy_GetMissingDex();
+    if (missingIngredient == ALCHEMY_MISSING_NONE)
     {
         Npc_RemoveInvItems(other, ItFoDexBoost, 3);
         Npc_RemoveInvItems(other, ItFoAlchemySeed, 3);
@@ -242,6 +302,15 @@ func void DIA_Hermit_Alchemy_CookDex()
     else
     {
         AI_Output(self, other, "DIA_HERMIT_ALCHEMY_NOT_ENOUGH_INGREDIENTS_00_04"); //Тут не хватает ингредиентов!
+
+        if (missingIngredient == ALCHEMY_MISSING_BASE)
+        {
+            AI_Output(self, other, "DIA_HERMIT_ALCHEMY_SEEK_BERRY_00_04"); //Ягод надо больше набрать!
+        }
+        else
+        {
+            AI_Output(self, other, "DIA_HERMIT_ALCHEMY_SEEK_SEEDS_00_04"); //Семена бука нужны.
+        };
     };
 
 	DIA_Hermit_Alchemy_AddOptions();
