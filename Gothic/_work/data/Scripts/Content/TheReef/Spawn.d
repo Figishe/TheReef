@@ -491,4 +491,11 @@ func void SPAWN_CHAPTER3()
 	Wld_InsertNpc(Harpie_Ship_5, "SHIP_HARPIE_005");
 	Wld_InsertNpc(Harpie_Ship_6, "SHIP_HARPIE_006");
 	Wld_InsertNpc(Harpie_Ship_7, "SHIP_HARPIE_007");
+
+	Wld_InsertNpc(Firewaran, "FP_ROAM_SHIP_DESCENT_005");
+
+	Wld_InsertNpc(Minecrawler, "FP_ROAM_FINAL_GROTTO_CAVE_005");
+	Wld_InsertNpc(Minecrawler, "FP_ROAM_FINAL_GROTTO_CAVE_003");
+	Wld_InsertNpc(Minecrawler, "FP_ROAM_FINAL_GROTTO_CAVE_001");
+	Wld_InsertNpc(Minecrawler, "FP_ROAM_FINAL_GROTTO_CAVE_006");
 };
