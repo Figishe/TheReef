@@ -84,46 +84,25 @@ discovery_probability = 0.70
 max_hp = 1
 
 [[items]]
-instance = "ItFoStrS"
+instance = "ItFoStrBoost"
 category = "herb_s"
 discovery_probability = 0.70
 [items.boosts]
 strength = 1
 
 [[items]]
-instance = "ItFoStrM"
-category = "herb_m"
-discovery_probability = 0.40
-[items.boosts]
-strength = 2
-
-[[items]]
-instance = "ItFoDexS"
+instance = "ItFoDexBoost"
 category = "herb_s"
 discovery_probability = 0.70
 [items.boosts]
 dexterity = 1
 
 [[items]]
-instance = "ItFoDexM"
-category = "herb_m"
-discovery_probability = 0.40
-[items.boosts]
-dexterity = 2
-
-[[items]]
-instance = "ItFoProtS"
+instance = "ItFoProtBoost"
 category = "herb_s"
 discovery_probability = 0.70
 [items.boosts]
 protection = 1
-
-[[items]]
-instance = "ItFoManaM"
-category = "herb_m"
-discovery_probability = 0.40
-[items.boosts]
-max_mana = 3
 
 [[items]]
 instance = "Signet_Ring"
