@@ -686,7 +686,6 @@ func void TRIGGER_SHIP_DESCENT_CAVE_CLIFF()
 	AI_Teleport(Baron, "SHIP_GROTTO_BARON");
 	AI_Teleport(Rigger, "SHIP_GROTTO_RIGGER");
 
-	AI_Wait(hero, 2);
 	AI_Output(hero, null, "DIA_RIGGER_SHIP_DESCENT_CAVE_SLOPE_00_15"); //Подняться тут назад будет непросто.
 };
 
