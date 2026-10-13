@@ -37,3 +37,8 @@ func void TA_RunAway(var int start_h, var int start_m, var int stop_h, var int s
 {
     TA_Min(self, start_h,start_m, stop_h, stop_m, ZS_RunAway, waypoint);
 };
+
+func void TA_StandSilent(var int start_h, var int start_m, var int stop_h, var int stop_m, var string waypoint)
+{
+    TA_Min(self, start_h,start_m, stop_h, stop_m, ZS_StandSilent, waypoint);
+};

@@ -72,6 +72,7 @@ func void DIA_Hermit_WindcatcherFirewaranDead_Info()
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_04_04"); //Выручил меня. К озеру ведь подход нужен. Благодарен я тебе.
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_05_04"); //Вот, держи, поправь здоровье.
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_06_04"); //Пей, пей, я плохого не предлагаю!
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_07_04"); //Из местных трав отвар.
 	B_GiveInvItems(self, other, ItFo_Potion_Health_Perma_03, 1);
 };
 

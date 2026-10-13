@@ -147,7 +147,7 @@ func int StoryDebug_ApplyCheckpoint(var string checkpoint)
     else if (Hlp_StrCmp(checkpoint, "ASCENT2"))
     {
         MIS_Debug_Fail_Crossbow();
-        StoryDebug_PrepareHeroForChapter(2);
+        StoryDebug_PrepareHeroForChapter(3);
         StoryDebug_Goto_Ascent2();
     }
     else if (Hlp_StrCmp(checkpoint, "SHIP_DOOR"))

@@ -30,8 +30,7 @@ func int DIA_Hermit_HerbsAsk_Condition()
 func void DIA_Hermit_HerbsAsk_Info()
 {
 	AI_Output(hero, self, "DIA_HERMIT_HERBS_ASK_00_15"); //Есть у тебя трава, чтобы успокоить головную боль?
-	AI_Output(self, other, "DIA_HERMIT_HERBS_ASK_01_04"); //Есть, есть травушки. На грядке погляди!
-	AI_Output(self, other, "DIA_HERMIT_HERBS_ASK_02_04"); //Бери, бери, чего ждешь?
+	AI_Output(self, other, "DIA_HERMIT_HERBS_ASK_01_04"); //Есть, есть травушки. На грядке погляди! Мне пары листьев не жалко.
 	AI_StopProcessInfos(self);
 
 	if (MIS_WindCatcher_status == MIS_INACTIVE)

@@ -413,16 +413,42 @@ func int DIA_Baron_ShipDoorWait_Condition()
 
 func void DIA_Baron_ShipDoorWait_Info()
 {
-	Npc_ExchangeRoutine(Baron, "cargo_blocked_door_wait");
 	AI_Output(self, other, "DIA_BARON_SHIP_DOOR_WAIT_00_10"); //Если не выйдет у него - будем выбивать дверь.
 	AI_Output(self, other, "DIA_BARON_SHIP_DOOR_WAIT_01_10"); //Досюда добрались - дело за малым.
 	AI_Output(self, other, "DIA_BARON_SHIP_DOOR_WAIT_02_10"); //А там и твои навыки могут пригодиться. С лебедкой совладаешь?
 	AI_Output(hero, self, "DIA_BARON_SHIP_DOOR_WAIT_03_15"); //Совладаю.
 	AI_StopProcessInfos(self);
-	AI_ContinueRoutine(self);
+	Npc_ExchangeRoutine(Baron, "cargo_blocked_door_wait");
 };
 
 // ------------------ Ship chain -------------------
+
+var int Cargo_WinchDeckReached;
+var int Cargo_WinchFirstlookCameraDone;
+
+func void MIS_Cargo_WinchFirstlookCameraDone()
+{
+	Cargo_WinchFirstlookCameraDone = true;
+};
+
+func void TRIGGER_WINCH_DECK()
+{
+	if Cargo_WinchDeckReached
+	{
+		return;
+	};
+
+	Cargo_WinchDeckReached = true;
+
+	Wld_SendTrigger("CAM_WINCH_FIRSTLOOK");
+	FF_ApplyOnceExtGT(MIS_Cargo_WinchFirstlookCameraDone, 3000, 1);
+
+	Npc_ClearAIQueue(Baron);
+	Npc_ClearAIQueue(Rigger);
+	AI_Teleport(Baron, "SHIP_WINCH_BARON");
+	AI_Teleport(Rigger, "SHIP_WINCH_RIGGER");
+	AI_Teleport(hero, "SHIP_WINCH_HERO_REACH");
+};
 
 instance DIA_Baron_ChainFirstLook (C_INFO)
 {
@@ -438,8 +464,9 @@ func int DIA_Baron_ChainFirstLook_Condition()
 {
 	if (MIS_Cargo_status != MIS_ACTIVE) { return false; };
 	if !Npc_KnowsInfo(hero, DIA_Baron_ShipDoorBlocked) { return false; };
+	if !Cargo_WinchFirstlookCameraDone { return false; };
 
-	return  (Npc_GetDistToWP(hero, "SHIP_WINCH_HERO") <= Dist_WaypointFar)
+	return  (Npc_GetDistToWP(hero, "SHIP_WINCH_HERO_REACH") <= Dist_WaypointFar)
 		&& (Npc_GetDistToWP(Baron, "SHIP_WINCH_BARON") <= Dist_WaypointMid)
 		&& (Npc_GetDistToWP(Rigger, "SHIP_WINCH_RIGGER") <= Dist_WaypointFar);
 };
@@ -857,6 +884,8 @@ func void DIA_Rigger_CargoStatus_Info()
 func void MIS_Debug_Clear_Cargo()
 {
 	MIS_Cargo_status = MIS_INACTIVE;
+	Cargo_WinchDeckReached = false;
+	Cargo_WinchFirstlookCameraDone = false;
 	Cargo_ShipDoorTried = false;
 	Cargo_ShipDoorUnblocked = false;
 	Cargo_ChainWinchTried = false;
@@ -905,14 +934,16 @@ func void MIS_Debug_Enter_CargoChain()
 	MIS_Cargo_status = MIS_ACTIVE;
 	Cargo_ShipDoorTried = true;
 	Cargo_ShipDoorUnblocked = true;
-	Cargo_ShipDoorTried = TRUE;
+	Cargo_ShipDoorTried = true;
+	Cargo_WinchDeckReached = false;
+	Cargo_WinchFirstlookCameraDone = false;
 	MIS_Debug_Cargo_ClearHarpies();
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipHarpiesDefeated, TRUE);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipDoorBlocked, TRUE);
 	Npc_ExchangeRoutine(Baron, "reach_ship_winch");
 	Npc_ExchangeRoutine(Rigger, "reach_ship_winch");
 	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);
-	AI_Teleport(hero, "SHIP_WINCH_HERO");
+	AI_Teleport(hero, "SHIP_WINCH_HERO_REACH");
 	AI_Teleport(Baron, "SHIP_WINCH_BARON");
 	AI_Teleport(Rigger, "SHIP_WINCH_RIGGER");
 };
@@ -926,6 +957,8 @@ func void MIS_Debug_Enter_CargoShipDescent()
 	MIS_Cargo_status = MIS_ACTIVE;
 	Cargo_ShipDoorTried = true;
 	Cargo_ShipDoorUnblocked = true;
+	Cargo_WinchDeckReached = true;
+	Cargo_WinchFirstlookCameraDone = true;
 	Cargo_ChainWinchTried = true;
 	Cargo_CaveDescentPassed = false;
 	MIS_Debug_Cargo_ClearHarpies();
