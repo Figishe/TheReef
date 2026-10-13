@@ -329,6 +329,10 @@ name = "MEM_InstToPtr"
 returns = "int"
 
 [[functions]]
+name = "MEM_PtrToInst"
+returns = "C_NPC"
+
+[[functions]]
 name = "MEM_ReadByte"
 returns = "int"
 
@@ -368,6 +372,18 @@ returns = "void"
 
 [[functions]]
 name = "AI_Function"
+returns = "void"
+
+[[functions]]
+name = "AI_Function_I"
+returns = "void"
+
+[[functions]]
+name = "AI_Function_S"
+returns = "void"
+
+[[functions]]
+name = "AI_LookAt"
 returns = "void"
 
 [[functions]]
