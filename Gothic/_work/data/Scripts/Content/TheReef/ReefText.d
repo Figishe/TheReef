@@ -11,6 +11,8 @@ const string NPC_Rigger_NAME    = "Канат";
 const string NPC_Hermit_NAME    = "Отшельник";
 const string NPC_Vagrant_NAME   = "Бродяга";
 
+const string NAME_OneHandedLight		= "Легкое одноручное оружие";
+
 const string MOBNAME_CORPSE_SAILOR	= "Тело матроса";
 const string WINCH_REPAIRED_TEXT = "Лебедка починена";
 
@@ -92,6 +94,8 @@ const string Necklace_TEXT1 = "из настоящего жемчуга.";
 // TheReef weapons
 const string ItMwRf_1H_Sword_Short_01_NAME = "Короткий меч";
 const string ItMwRf_1H_Sword_Short_04_NAME = "Ранящий шип";
+const string ItMwRf_1H_Sword_Short_03_NAME = "Укус шныги";
+const string ItMwRf_1H_Sword_Short_05_NAME = "Наказанье рудокопа";
 const string ItMwRf_2H_Staff_03_NAME = "Посох священника";
 const string ItMwRf_1H_Mace_01_NAME = "Булава";
 const string ItMwRf_1H_Mace_02_NAME = "Жалящая булава";

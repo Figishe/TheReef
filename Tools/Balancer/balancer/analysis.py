@@ -65,21 +65,28 @@ WEAPON_COLUMNS = [
     "damage_type",
     "required_stat",
     "required_value",
+    "required_dexterity",
     "rusher_entry_stat",
     "rusher_entry_gap",
     "rusher_exit_stat",
     "rusher_exit_gap",
     "rusher_stage_status",
+    "rusher_dex_entry_gap",
+    "rusher_dex_exit_gap",
     "median_entry_stat",
     "median_entry_gap",
     "median_exit_stat",
     "median_exit_gap",
     "median_stage_status",
+    "median_dex_entry_gap",
+    "median_dex_exit_gap",
     "explorer_entry_stat",
     "explorer_entry_gap",
     "explorer_exit_stat",
     "explorer_exit_gap",
     "explorer_stage_status",
+    "explorer_dex_entry_gap",
+    "explorer_dex_exit_gap",
 ]
 
 ARMOR_COLUMNS = [
@@ -150,6 +157,7 @@ PLAYER_POWER_COLUMNS = [
     "weapon_name",
     "weapon_damage",
     "weapon_requirement",
+    "weapon_dexterity_requirement",
     "attacks_per_minute",
     "critical_chance",
     "expected_power",
@@ -411,6 +419,7 @@ def build_weapon_frame(
                 "damage_type": definition.damage_type,
                 "required_stat": definition.required_stat,
                 "required_value": definition.required_value,
+                "required_dexterity": definition.required_dexterity,
             }
         )
         for profile in ("rusher", "median", "explorer"):
@@ -424,13 +433,21 @@ def build_weapon_frame(
             exit_stat = int(progression_by_stage.at[stage_key, exit_column])
             entry_gap = definition.required_value - entry_stat
             exit_gap = definition.required_value - exit_stat
+            dex_entry_gap = definition.required_dexterity - int(
+                progression_by_stage.at[stage_key, f"{profile}_dexterity_entry"]
+            )
+            dex_exit_gap = definition.required_dexterity - int(
+                progression_by_stage.at[stage_key, f"{profile}_dexterity_exit"]
+            )
             row[f"{profile}_entry_stat"] = entry_stat
             row[f"{profile}_entry_gap"] = entry_gap
             row[f"{profile}_exit_stat"] = exit_stat
             row[f"{profile}_exit_gap"] = exit_gap
-            if entry_gap <= 0:
+            row[f"{profile}_dex_entry_gap"] = dex_entry_gap
+            row[f"{profile}_dex_exit_gap"] = dex_exit_gap
+            if entry_gap <= 0 and dex_entry_gap <= 0:
                 stage_status = "available_on_entry"
-            elif exit_gap <= 0:
+            elif exit_gap <= 0 and dex_exit_gap <= 0:
                 stage_status = "unlocked_during_stage"
             else:
                 stage_status = "ahead_after_stage"
@@ -646,16 +663,23 @@ def build_player_power_frame(
                 player_stat = int(
                     getattr(stage, f"{profile}_{stat_name}_exit")
                 )
+                player_dexterity = int(getattr(stage, f"{profile}_dexterity_exit"))
                 matching_damage_types = (
                     ("point",) if ranged else ("edge", "blunt")
                 )
                 candidates = available[
                     available["damage_type"].isin(matching_damage_types)
                     & (available["required_value"] <= player_stat)
+                    & (
+                        (available["required_dexterity"] <= player_dexterity)
+                        if "required_dexterity" in available else True
+                    )
                 ].drop_duplicates("instance")
                 if candidates.empty:
                     continue
                 candidates = candidates.copy()
+                if "required_dexterity" not in candidates:
+                    candidates["required_dexterity"] = 0
                 if "attacks_per_minute" not in candidates:
                     candidates["attacks_per_minute"] = 52 if ranged else 88
                 candidates["_normal_power"] = candidates["damage"] + (
@@ -699,6 +723,7 @@ def build_player_power_frame(
                         "weapon_name": best["display_name"],
                         "weapon_damage": int(best["damage"]),
                         "weapon_requirement": int(best["required_value"]),
+                        "weapon_dexterity_requirement": int(best["required_dexterity"]),
                         "attacks_per_minute": int(best["attacks_per_minute"]),
                         "critical_chance": critical_chance,
                         "expected_power": float(best["_expected_power"]),

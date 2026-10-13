@@ -5,6 +5,18 @@
 ** their mechanical values can be balanced independently from vanilla scripts.
 ********************************************************************************/
 
+func void Equip_LightOneHanded()
+{
+    Npc_SetTalentSkill(self, NPC_TALENT_1H, 1);
+    Mdl_ApplyOverlayMds(self, "HUMANS_1HST1.MDS");
+};
+
+func void UnEquip_LightOneHanded()
+{
+    Npc_SetTalentSkill(self, NPC_TALENT_1H, 0);
+    Mdl_RemoveOverlayMDS(self, "HUMANS_1HST1.MDS");
+};
+
 INSTANCE ItMwRf_1H_Sword_Baron (C_Item)
 {
 	name 				=	ItMwRf_1H_Sword_Baron_NAME;
@@ -40,18 +52,24 @@ INSTANCE ItMwRf_1H_Sword_Short_01 (C_Item)
 	material			= MAT_METAL;
 
 	value				= 44;
-	damageTotal			= 15;
+	damageTotal			= 14;
 	damagetype			= DAM_EDGE;
 	range				= 100;
 
+	cond_atr[1]			= ATR_DEXTERITY;
+	cond_value[1]		= 12;
 	cond_atr[2]			= ATR_STRENGTH;
-	cond_value[2]			= 10;
+	cond_value[2]		= 10;
 	visual				= "ItMw_1H_Sword_Short_01.3DS";
 
 	description			= name;
+	TEXT[1]				= NAME_OneHandedLight;
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
-	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
-	TEXT[4]				= NAME_OneHanded;
+	TEXT[3]				= NAME_Dex_needed;	COUNT[3] = cond_value[1];
+	TEXT[4]				= NAME_Str_needed;	COUNT[4] = cond_value[2];
+
+	on_equip			= Equip_LightOneHanded;
+	on_unequip			= UnEquip_LightOneHanded;
 };
 
 INSTANCE ItMwRf_1H_Sword_Short_04 (C_Item)
@@ -63,18 +81,82 @@ INSTANCE ItMwRf_1H_Sword_Short_04 (C_Item)
 	material			= MAT_METAL;
 
 	value				= 120;
-	damageTotal			= 18;
+	damageTotal			= 15;
 	damagetype			= DAM_EDGE;
 	range				= 100;
 
+	cond_atr[1]			= ATR_DEXTERITY;
+	cond_value[1]		= 12;
 	cond_atr[2]			= ATR_STRENGTH;
 	cond_value[2]			= 12;
 	visual				= "ItMw_1H_Sword_Short_04.3DS";
 
 	description			= name;
+	TEXT[1]				= NAME_OneHandedLight;
 	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
-	TEXT[3]				= NAME_Str_needed;	COUNT[3] = cond_value[2];
-	TEXT[4]				= NAME_OneHanded;
+	TEXT[3]				= NAME_Dex_needed;	COUNT[3] = cond_value[1];
+	TEXT[4]				= NAME_Str_needed;	COUNT[4] = cond_value[2];
+
+	on_equip			= Equip_LightOneHanded;
+	on_unequip			= UnEquip_LightOneHanded;
+};
+
+instance ItMwRf_1H_Sword_Short_03 (C_Item)
+{
+	name				= ItMwRf_1H_Sword_Short_03_NAME;
+
+	mainflag			= ITEM_KAT_NF;
+	flags				= ITEM_SWD;
+	material			= MAT_METAL;
+
+	value				= 88;
+	damageTotal			= 18;
+	damagetype			= DAM_EDGE;
+	range				= 100;
+
+	cond_atr[1]			= ATR_DEXTERITY;
+	cond_value[1]		= 16;
+	cond_atr[2]			= ATR_STRENGTH;
+	cond_value[2]		= 18;
+	visual				= "ItMw_1H_Sword_Short_03.3DS";
+
+	description			= name;
+	TEXT[1]				= NAME_OneHandedLight;
+	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
+	TEXT[3]				= NAME_Dex_needed;	COUNT[3] = cond_value[1];
+	TEXT[4]				= NAME_Str_needed;	COUNT[4] = cond_value[2];
+
+	on_equip			= Equip_LightOneHanded;
+	on_unequip			= UnEquip_LightOneHanded;
+};
+
+instance ItMwRf_1H_Sword_Short_05 (C_Item)
+{
+	name				= ItMwRf_1H_Sword_Short_05_NAME;
+
+	mainflag			= ITEM_KAT_NF;
+	flags				= ITEM_SWD;
+	material			= MAT_METAL;
+
+	value				= 160;
+	damageTotal			= 22;
+	damagetype			= DAM_EDGE;
+	range				= 100;
+
+	cond_atr[1]			= ATR_DEXTERITY;
+	cond_value[1]		= 20;
+	cond_atr[2]			= ATR_STRENGTH;
+	cond_value[2]		= 23;
+	visual				= "ItMw_1H_Sword_Short_05.3DS";
+
+	description			= name;
+	TEXT[1]				= NAME_OneHandedLight;
+	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
+	TEXT[3]				= NAME_Dex_needed;	COUNT[3] = cond_value[1];
+	TEXT[4]				= NAME_Str_needed;	COUNT[4] = cond_value[2];
+
+	on_equip			= Equip_LightOneHanded;
+	on_unequip			= UnEquip_LightOneHanded;
 };
 
 INSTANCE ItMwRf_2H_Staff_03 (C_Item)

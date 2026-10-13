@@ -47,6 +47,7 @@ class WeaponDefinition:
     required_value: int
     damage_type: str = "edge"
     light_one_handed: bool = False
+    required_dexterity: int = 0
 
 
 @dataclass(frozen=True)

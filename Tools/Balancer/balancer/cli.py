@@ -169,6 +169,26 @@ def _requirement_profile(
     return f"{entry} ({entry_label}) → {exit_value} ({exit_label}); {status}"
 
 
+def _dual_requirement_profile(row: pd.Series, profile: str) -> str:
+    primary_entry = int(row[f"{profile}_entry_stat"])
+    primary_exit = int(row[f"{profile}_exit_stat"])
+    dex_entry_gap = int(row[f"{profile}_dex_entry_gap"])
+    dex_exit_gap = int(row[f"{profile}_dex_exit_gap"])
+    required_dexterity = int(row["required_dexterity"])
+    status = {
+        "available_on_entry": "entry",
+        "unlocked_during_stage": "unlocks",
+        "ahead_after_stage": "still ahead",
+    }[row[f"{profile}_stage_status"]]
+    return (
+        f"STR {primary_entry} ({_gap_label(int(row[f'{profile}_entry_gap']))}), "
+        f"DEX {required_dexterity - dex_entry_gap} ({_gap_label(dex_entry_gap)}) → "
+        f"STR {primary_exit} ({_gap_label(int(row[f'{profile}_exit_gap']))}), "
+        f"DEX {required_dexterity - dex_exit_gap} ({_gap_label(dex_exit_gap)}); "
+        f"{status}"
+    )
+
+
 def _weapon_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
     columns = [
         "chapter",
@@ -188,12 +208,17 @@ def _weapon_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
         lambda row: (
             f"{row['required_value']} "
             f"{'STR' if row['required_stat'] == 'strength' else 'DEX'}"
+            + (
+                f" + {int(row['required_dexterity'])} DEX"
+                if int(row.get('required_dexterity', 0)) > 0 else ""
+            )
         ),
         axis=1,
     )
     for profile in ("rusher", "median", "explorer"):
         compact[profile] = frame.apply(
-            lambda row: _requirement_profile(
+            lambda row: _dual_requirement_profile(row, profile)
+            if int(row.get("required_dexterity", 0)) > 0 else _requirement_profile(
                 row[f"{profile}_entry_stat"],
                 row[f"{profile}_entry_gap"],
                 row[f"{profile}_exit_stat"],

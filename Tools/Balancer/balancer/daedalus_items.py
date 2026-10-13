@@ -124,6 +124,12 @@ def load_item_definitions(
                 f"{item.name} has unexpected cond_atr[2]={requirement_attribute}; "
                 f"expected {expected_attribute} for {required_stat}"
             )
+        dex_attribute = _array_int_field(item, "cond_atr", 1)
+        dex_requirement = _array_int_field(item, "cond_value", 1)
+        if (dex_attribute, dex_requirement) != (0, 0) and (
+            ranged or dex_attribute != constants["ATR_DEXTERITY"] or dex_requirement <= 0
+        ):
+            raise ValueError(f"{item.name} has unsupported cond_atr[1] requirement")
 
         instance = item.name.upper()
         definitions[instance] = WeaponDefinition(
@@ -135,6 +141,7 @@ def load_item_definitions(
             damage=_int_field(item, "damageTotal"),
             required_stat=required_stat,
             required_value=required_value,
+            required_dexterity=dex_requirement,
             damage_type=(
                 "blunt"
                 if _int_field(item, "damagetype") & constants["DAM_BLUNT"]

@@ -35,7 +35,9 @@ through `Tools/DaedalusMock`. There is no generated item-stat registry to
 refresh after weapon balancing changes. The focused source list lives in
 `config/item_sources.toml` and includes the standard melee, ranged, and named
 weapon files plus `ReefItems.d`, `ReefMeleeWeapons.d`, and
-`ReefRangedWeapons.d`.
+`ReefRangedWeapons.d`. A secondary `cond_atr[1] = ATR_DEXTERITY` requirement
+is shown alongside the main requirement and must also be met before `power`
+considers a weapon usable.
 
 The quantiles use an exact discrete distribution. There is no random sampling,
 so the same world and config always produce the same report.
