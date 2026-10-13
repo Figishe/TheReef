@@ -46,6 +46,7 @@ class WeaponDefinition:
     required_stat: str
     required_value: int
     damage_type: str = "edge"
+    light_one_handed: bool = False
 
 
 @dataclass(frozen=True)
@@ -83,6 +84,7 @@ class CombatPreset:
     strength: int
     weapon_damage: int
     ranged: bool = False
+    attacks_per_minute: int = 88
 
 
 @dataclass(frozen=True)

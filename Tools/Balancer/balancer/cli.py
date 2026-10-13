@@ -181,6 +181,7 @@ def _weapon_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
         "weapon_type",
         "damage_type",
         "damage",
+        "attacks_per_minute",
     ]
     compact = frame[columns].copy()
     compact["requirement"] = frame.apply(
@@ -243,7 +244,8 @@ def _combat_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
         compact[str(preset)] = rows.apply(
             lambda row: (
                 f"{_hit_label(row['normal_hits'])}/"
-                f"{_hit_label(row['critical_hits'])}"
+                f"{_hit_label(row['critical_hits'])}; "
+                f"{row['expected_dps']:.1f} DPS"
             ),
             axis=1,
         )
@@ -263,6 +265,7 @@ def _player_power_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
         )
         compact[damage_type] = rows.apply(
             lambda row: (
+                f"{row['expected_dps']:.1f} DPS @ {row['attacks_per_minute']}/min; "
                 f"{row['expected_power']:.1f} expected "
                 f"[{row['normal_power']}/{row['critical_power']}] "
                 f"{row['weapon_name']} ({row['weapon_damage']})"
@@ -393,7 +396,8 @@ def _markdown_report(
         body = "_No combat presets._" if compact.empty else _markdown_table(compact)
         sections.append(
             "## Hits to kill\n\n"
-            "_Cells are normal/critical hits; blocked means zero effective damage._\n\n"
+            "_Cells are normal/critical hits and expected DPS after protection; "
+            "blocked means zero effective damage._\n\n"
             f"{body}"
         )
     if report in ("power", "all"):
@@ -401,8 +405,9 @@ def _markdown_report(
         body = "_No player power rows._" if compact.empty else _markdown_table(compact)
         sections.append(
             "## Player damage power\n\n"
-            "_Cells lead with expected power at the configured critical chance; "
-            "normal/critical extremes are shown in brackets._\n\n"
+            "_Cells lead with expected raw DPS at the configured critical chance; "
+            "normal/critical power extremes are shown in brackets. "
+            "DPS uses uninterrupted observed attacks per minute and ignores target protection._\n\n"
             f"{body}"
         )
     if report in ("survival", "all"):
@@ -460,7 +465,10 @@ def main(argv: list[str] | None = None) -> int:
             )
         )
     if args.report in ("combat", "all"):
-        combat = build_combat_frame(monsters, config.combat_presets)
+        combat = build_combat_frame(
+            monsters, config.combat_presets,
+            config.melee_critical_chance, config.ranged_critical_chance,
+        )
     power = pd.DataFrame()
     if args.report in ("power", "all"):
         power = build_player_power_frame(

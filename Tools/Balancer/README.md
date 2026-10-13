@@ -24,6 +24,8 @@ first contact), and builds:
   variants;
 - configurable normal/critical hits-to-kill presets and the best damage power
   currently reachable by each progression profile at every stage exit.
+- observed attack cadence and expected DPS: combat presets show DPS after the
+  target's matching protection; player power shows raw DPS before protection.
 - a player-survival table that combines cumulative permanent protection with
   each armor found in the ZEN and reports Wolf, Black Goblin, Snapper, and
   Harpy hits to kill the player.
@@ -136,6 +138,17 @@ expected power = normal power * (1 - critical chance)
 The current hero baseline is 10% for melee and 0% for ranged. Normal and
 all-critical power remain in the report as diagnostic extremes. This is an
 optimistic arsenal ceiling: weapon discovery probability is not yet modelled.
+
+Observed uninterrupted attacks per minute are configured under `attack_rates`
+in `config/reefcoast.toml` (bow 52, two-handed 73, standard one-handed 88,
+light one-handed 123). A one-handed item is classified as light when its live
+Daedalus `TEXT[1]` equals `NAME_OneHandedLight`. Its equip callback must also
+grant the intended talent; the marker alone only classifies it for this report.
+The `power` report now selects the highest raw expected DPS among usable weapons.
+For an enemy, expected DPS is
+`(normal effective damage * (1 - critical chance) + critical effective damage * critical chance) * attacks per minute / 60`.
+Cadence assumes continuous successful attacks; animations, misses, spacing,
+stagger, and ammunition pressure still require playtesting.
 
 ## Interpretation boundaries
 

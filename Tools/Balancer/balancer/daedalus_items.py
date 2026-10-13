@@ -77,6 +77,7 @@ def load_item_definitions(
     constants = {
         name: int(interpreter.get_global(name)) for name in constant_names
     }
+    light_marker = str(interpreter.get_global("NAME_OneHandedLight"))
 
     definitions: dict[str, WeaponDefinition] = {}
     armors: dict[str, ArmorDefinition] = {}
@@ -140,6 +141,11 @@ def load_item_definitions(
                 else "point"
                 if _int_field(item, "damagetype") & constants["DAM_POINT"]
                 else "edge"
+            ),
+            light_one_handed=(
+                not ranged
+                and _weapon_type(_int_field(item, "flags"), constants, ranged=False) == "melee_1h"
+                and item["text"][1] == light_marker
             ),
         )
 

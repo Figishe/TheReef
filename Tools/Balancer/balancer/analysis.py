@@ -47,6 +47,7 @@ WEAPON_COLUMNS = [
     "instance",
     "display_name",
     "weapon_type",
+    "attacks_per_minute",
     "source",
     "x",
     "y",
@@ -122,6 +123,7 @@ COMBAT_COLUMNS = [
     "strength",
     "weapon_damage",
     "ranged",
+    "attacks_per_minute",
     "normal_power",
     "critical_power",
     "monster",
@@ -132,6 +134,8 @@ COMBAT_COLUMNS = [
     "normal_hits",
     "critical_damage",
     "critical_hits",
+    "expected_damage",
+    "expected_dps",
 ]
 
 PLAYER_POWER_COLUMNS = [
@@ -146,8 +150,10 @@ PLAYER_POWER_COLUMNS = [
     "weapon_name",
     "weapon_damage",
     "weapon_requirement",
+    "attacks_per_minute",
     "critical_chance",
     "expected_power",
+    "expected_dps",
     "normal_power",
     "critical_power",
 ]
@@ -395,6 +401,12 @@ def build_weapon_frame(
             {
                 "display_name": definition.display_name,
                 "weapon_type": definition.weapon_type,
+                "attacks_per_minute": config.attack_rates[
+                    "light_1h" if definition.light_one_handed
+                    else "bow" if definition.weapon_type == "bow"
+                    else "melee_2h" if definition.weapon_type == "melee_2h"
+                    else "melee_1h"
+                ],
                 "damage": definition.damage,
                 "damage_type": definition.damage_type,
                 "required_stat": definition.required_stat,
@@ -567,6 +579,8 @@ def build_player_survival_frame(
 def build_combat_frame(
     monsters: pd.DataFrame,
     presets: tuple[CombatPreset, ...],
+    melee_critical_chance: float = 0.10,
+    ranged_critical_chance: float = 0.0,
 ) -> pd.DataFrame:
     rows: list[dict[str, object]] = []
     for preset in presets:
@@ -582,6 +596,8 @@ def build_combat_frame(
             protection = int(getattr(monster, protection_column))
             normal_damage = max(normal_power - protection, 0)
             critical_damage = max(critical_power - protection, 0)
+            critical_chance = ranged_critical_chance if preset.ranged else melee_critical_chance
+            expected_damage = normal_damage + critical_chance * (critical_damage - normal_damage)
             rows.append(
                 {
                     "preset": preset.name,
@@ -589,6 +605,7 @@ def build_combat_frame(
                     "strength": preset.strength,
                     "weapon_damage": preset.weapon_damage,
                     "ranged": preset.ranged,
+                    "attacks_per_minute": preset.attacks_per_minute,
                     "normal_power": normal_power,
                     "critical_power": critical_power,
                     "monster": monster.instance,
@@ -603,6 +620,8 @@ def build_combat_frame(
                     "critical_hits": _hits_to_kill(
                         int(monster.hitpoints), critical_damage
                     ),
+                    "expected_damage": expected_damage,
+                    "expected_dps": expected_damage * preset.attacks_per_minute / 60,
                 }
             )
     return pd.DataFrame(rows, columns=COMBAT_COLUMNS)
@@ -637,6 +656,8 @@ def build_player_power_frame(
                 if candidates.empty:
                     continue
                 candidates = candidates.copy()
+                if "attacks_per_minute" not in candidates:
+                    candidates["attacks_per_minute"] = 52 if ranged else 88
                 candidates["_normal_power"] = candidates["damage"] + (
                     0 if ranged else player_stat
                 )
@@ -654,9 +675,12 @@ def build_player_power_frame(
                         - candidates["_normal_power"]
                     )
                 )
+                candidates["_expected_dps"] = (
+                    candidates["_expected_power"] * candidates["attacks_per_minute"] / 60
+                )
                 best = candidates.sort_values(
-                    ["_expected_power", "damage", "required_value", "instance"],
-                    ascending=[False, False, True, True],
+                    ["_expected_dps", "_expected_power", "damage", "required_value", "instance"],
+                    ascending=[False, False, False, True, True],
                     kind="stable",
                 ).iloc[0]
                 rows.append(
@@ -675,8 +699,10 @@ def build_player_power_frame(
                         "weapon_name": best["display_name"],
                         "weapon_damage": int(best["damage"]),
                         "weapon_requirement": int(best["required_value"]),
+                        "attacks_per_minute": int(best["attacks_per_minute"]),
                         "critical_chance": critical_chance,
                         "expected_power": float(best["_expected_power"]),
+                        "expected_dps": float(best["_expected_dps"]),
                         "normal_power": int(best["_normal_power"]),
                         "critical_power": int(best["_critical_power"]),
                     }

@@ -7,6 +7,14 @@ protection = 0
 melee_critical_chance = 0.10
 ranged_critical_chance = 0.0
 
+# Observed uninterrupted attacks per minute in the current build.
+[attack_rates]
+bow = 52
+melee_2h = 73
+melee_1h = 88
+light_1h = 123
+
+
 # Explicitly lootable NPCs whose equipped weapons become available at their
 # world waypoint. This intentionally models only direct EquipItem(self, ...)
 # calls, not general NPC inventories or killability conditions.
@@ -28,6 +36,7 @@ stage = "foliant"
 
 [[combat_presets]]
 name = "start_short_sword"
+attacks_per_minute = 123
 damage_type = "edge"
 strength = 10
 weapon_damage = 15

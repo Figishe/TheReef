@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 import tomllib
 
@@ -24,6 +24,9 @@ class BalanceConfig:
     melee_critical_chance: float = 0.10
     ranged_critical_chance: float = 0.0
     lootable_npcs: tuple[LootableNpcDefinition, ...] = ()
+    attack_rates: dict[str, int] = field(default_factory=lambda: {
+        "bow": 52, "melee_2h": 73, "melee_1h": 88, "light_1h": 123,
+    })
 
 
 def _upper(value: str) -> str:
@@ -49,6 +52,12 @@ def load_config(path: str | Path) -> BalanceConfig:
     ):
         if not 0.0 <= chance <= 1.0:
             raise ValueError(f"{name} must be between 0 and 1")
+    rates = {key: int(value) for key, value in raw.get("attack_rates", {
+        "bow": 52, "melee_2h": 73, "melee_1h": 88, "light_1h": 123,
+    }).items()}
+    required_rates = {"bow", "melee_2h", "melee_1h", "light_1h"}
+    if set(rates) != required_rates or any(rate <= 0 for rate in rates.values()):
+        raise ValueError("attack_rates must define positive bow, melee_2h, melee_1h, light_1h rates")
 
     items: dict[str, ItemDefinition] = {}
     for entry in raw.get("items", []):
@@ -145,8 +154,11 @@ def load_config(path: str | Path) -> BalanceConfig:
                 strength=strength,
                 weapon_damage=weapon_damage,
                 ranged=ranged,
+                attacks_per_minute=int(entry.get("attacks_per_minute", rates["bow" if ranged else "melee_1h"])),
             )
         )
+        if combat_presets[-1].attacks_per_minute <= 0:
+            raise ValueError(f"Combat preset attack rate must be positive: {name}")
 
     lootable_npcs: list[LootableNpcDefinition] = []
     seen_lootable_npcs: set[str] = set()
@@ -201,4 +213,5 @@ def load_config(path: str | Path) -> BalanceConfig:
         melee_critical_chance=melee_critical_chance,
         ranged_critical_chance=ranged_critical_chance,
         lootable_npcs=tuple(lootable_npcs),
+        attack_rates=rates,
     )
