@@ -23,7 +23,7 @@ INSTANCE NPC_Hermit(NPC_DEFAULT)
 	// 						animations
 	Mdl_SetVisual		(self,"HUMANS.MDS");
 	//							Body-Mesh			Body-Tex	Skin-Color	Head-MMS				Head-Tex	Teeth-Tex
-	Mdl_SetVisualBody (self,	"hum_body_Naked0", 1,	0,			"Hum_Head_Bald", 	17, 		2,	NOV_ARMOR_M);
+	Mdl_SetVisualBody (self,	"hum_body_Naked0", 0,	1,			"Hum_Head_Bald", 	80, 		2,	RF_ARMOR_HERMIT);
 
 	MDL_APPLYOVERLAYMDS (self, "Humans_Mage.mds");
 

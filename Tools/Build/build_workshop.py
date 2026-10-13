@@ -240,6 +240,7 @@ def render_vm(
         r"_work\Data\Textures\_compiled\NW_*-C.TEX",
         r"_work\Data\Textures\_compiled\LOADING-C.TEX",
         r"_work\Data\Textures\_compiled\STARTSCREEN-C.TEX",
+        r"_work\Data\Textures\_compiled\Hum_NovS_Armor_V1-C.TEX",
         r"_work\Data\Anims\_compiled\COAST_WAVE*.*",
         r"_work\DATA\Scripts\Content\Cutscene\OU.BIN",
         r"_work\DATA\Scripts\Content\Cutscene\OU.CSL",

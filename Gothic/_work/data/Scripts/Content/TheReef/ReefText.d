@@ -27,6 +27,7 @@ const string REEF_ARMOR_BARON_NAME = "Тяжелые доспехи Барона";
 const string RF_ARMOR_BARN_NAME = "Рабочие штаны";
 const string RF_ARMOR_BARN_DESC = "Прочные штаны хотя бы защитят от укуса";
 const string RF_ARMOR_RIGGER_NAME = "Одежда Каната";
+const string RF_ARMOR_HERMIT_NAME = "Накидка отшельника";
 
 
 const string ItFoMoleratMeatRaw_NAME = "Сырое мясо кротокрыса";

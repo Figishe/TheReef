@@ -180,6 +180,37 @@ instance RF_ARMOR_RIGGER(C_Item)
 };
 
 
+instance RF_ARMOR_HERMIT(C_Item)
+{
+	name					= RF_ARMOR_HERMIT_NAME;
+
+	mainflag 				=	ITEM_KAT_ARMOR;
+	flags 					=	0;
+
+	protection [PROT_EDGE]	=	30;
+	protection [PROT_BLUNT] = 	30;
+	protection [PROT_POINT] = 	0;
+	protection [PROT_FIRE] 	= 	15;
+	protection [PROT_MAGIC] = 	0;
+	wear 					=	WEAR_TORSO;
+
+	value 					=	750;
+
+
+	visual 					=	"novm.3ds";
+	visual_change 			=	"Hum_NOVM_ARMOR.asc";
+	visual_skin				= 	1;
+	material 				=	MAT_LEATHER;
+
+	description				=	name;
+	//TEXT[0]				=	"";
+	TEXT[1]					=	NAME_Prot_Edge;			COUNT[1]	= protection	[PROT_EDGE];
+	TEXT[2]					=	NAME_Prot_Point;		COUNT[2]	= protection	[PROT_POINT];
+	TEXT[3] 				=	NAME_Prot_Fire;			COUNT[3]	= protection	[PROT_FIRE];
+	TEXT[4]					=	NAME_Prot_Magic;		COUNT[4]	= protection	[PROT_MAGIC];
+	TEXT[5]					=	NAME_Value;				COUNT[5]	= value;
+};
+
 instance ItFoMoleratMeatRaw (C_Item)
 {	
 	name 				=	ItFoMoleratMeatRaw_NAME; 
