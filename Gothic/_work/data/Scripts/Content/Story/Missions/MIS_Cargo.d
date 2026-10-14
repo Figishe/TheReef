@@ -380,7 +380,6 @@ func void DIA_Baron_ShipDoorBlocked_Info()
 	TRIA_Invite(Rigger);
 	TRIA_Start();
 
-	AI_QueuedLookAtNpc(self, other);
 	AI_Output(self, other, "DIA_RIGGER_SHIP_DOOR_BLOCKED_00_10"); //Нам нужно выбраться на палубу!
 	AI_Output(other, self, "DIA_RIGGER_SHIP_DOOR_BLOCKED_01_15"); //Дверь заклинило.
 
@@ -522,12 +521,11 @@ func void MIS_Cargo_PlayChainNeedDescent(var int winchTried)
 
 	TRIA_Next(Rigger);
 	TRIA_Wait();
-	AI_QueuedLookAtNpc(self, other);
+	AI_TurnToNpc(self, other);
 	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_04_05"); //Тебе виднее, конечно.
 
 	TRIA_Next(Baron);
 	TRIA_Wait();
-	AI_QueuedLookAtNpc(self, other);
 	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_05_10"); //Нужно спускаться под корабль и смотреть на состояние цепи.
 
 	TRIA_Next(Rigger);
@@ -542,17 +540,14 @@ func void MIS_Cargo_PlayChainNeedDescent(var int winchTried)
 
 	TRIA_Next(Rigger);
 	TRIA_Wait();
-	AI_QueuedLookAtNpc(self, Rigger);
 	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_02_05"); //Груз на цепи? Что это за груз такой? Золотой якорь?
 
 	TRIA_Next(Baron);
 	TRIA_Wait();
-	AI_QueuedLookAtNpc(self, Rigger);
 	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_03_10"); //Даже не знаю, что на это отвечать.
 
 	TRIA_Next(Rigger);
 	TRIA_Wait();
-	AI_QueuedLookAtNpc(self, Rigger);
 	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_04_05"); //Если на цепи что-то и было, то это что-то теперь болтается под кораблем.
 	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_05_05"); //Если вообще не сорвалось в море.
 	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_06_05"); //Похоже, это единственный вариант узнать, что же там такое.
