@@ -31,8 +31,17 @@ if ($stages.Count -eq 0) {
     throw "No story checkpoints found in StoryDebug_ApplyCheckpoint"
 }
 
+$worldPattern = '(?mi)^(world[ \t]*=[ \t]*TheReef\\)REEFINTRO\.zen([ \t]*\r?$)'
+if ([regex]::Matches($ini, $worldPattern).Count -ne 1) {
+    throw "Expected exactly one world=TheReef\REEFINTRO.zen entry in $sourceIni"
+}
+$debugIni = [regex]::Replace($ini, $worldPattern, '${1}REEFCOAST.ZEN${2}')
+
+$forceParamsPattern = 'force_parameters='
+$debugIni = [regex]::Replace($debugIni, $forceParamsPattern, 'force_parameters=-DEVMODE')
+
 $sections = [regex]::Matches(
-    $ini,
+    $debugIni,
     '(?mi)^\[THEREEF_DEBUG\][ \t]*\r?\n.*?(?=^\[|\z)',
     [System.Text.RegularExpressions.RegexOptions]::Singleline
 )
@@ -41,8 +50,8 @@ if ($sections.Count -ne 1) {
 }
 $section = $sections[0]
 $newline = if ($ini.Contains("`r`n")) { "`r`n" } else { "`n" }
-$prefix = $ini.Substring(0, $section.Index)
-$suffix = $ini.Substring($section.Index + $section.Length)
+$prefix = $debugIni.Substring(0, $section.Index)
+$suffix = $debugIni.Substring($section.Index + $section.Length)
 
 New-Item -ItemType Directory -Path $Destination -Force | Out-Null
 Copy-Item -LiteralPath $sourceIni -Destination (Join-Path $Destination "TheReef.ini") -Force
