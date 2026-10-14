@@ -110,12 +110,12 @@ instance ItMwRf_1H_Sword_Short_03 (C_Item)
 	material			= MAT_METAL;
 
 	value				= 88;
-	damageTotal			= 18;
+	damageTotal			= 20;
 	damagetype			= DAM_EDGE;
 	range				= 100;
 
 	cond_atr[1]			= ATR_DEXTERITY;
-	cond_value[1]		= 16;
+	cond_value[1]		= 21;
 	cond_atr[2]			= ATR_STRENGTH;
 	cond_value[2]		= 18;
 	visual				= "ItMw_1H_Sword_Short_03.3DS";
@@ -139,12 +139,12 @@ instance ItMwRf_1H_Sword_Short_05 (C_Item)
 	material			= MAT_METAL;
 
 	value				= 160;
-	damageTotal			= 22;
+	damageTotal			= 25;
 	damagetype			= DAM_EDGE;
 	range				= 100;
 
 	cond_atr[1]			= ATR_DEXTERITY;
-	cond_value[1]		= 20;
+	cond_value[1]		= 26;
 	cond_atr[2]			= ATR_STRENGTH;
 	cond_value[2]		= 23;
 	visual				= "ItMw_1H_Sword_Short_05.3DS";
