@@ -121,7 +121,7 @@ func int ZS_RiggerInspectRock_Loop()
 
 	if (Hlp_Random(2) == 0)
 	{
-		AI_QueuedLookAt(self, "REEF_LEVEL1_RIGGER");
+		AI_LookAt(self, "REEF_LEVEL1_RIGGER");
 		B_Say(self, NULL, ZS_RiggerInspectRock_SelectPhrase());
 		AI_Wait(self, 3);
 		AI_StopLookAt(self);
