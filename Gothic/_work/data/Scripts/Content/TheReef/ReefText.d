@@ -42,6 +42,14 @@ const string ItFoMoleratMeatRoasted_DESC = "Жирное жареное мясо с корочкой";
 const string ItFoShadowbeastMeatRoasted_NAME = "Жареное мясо мракориса";
 const string ItFoShadowbeastMeatRoasted_DESC = "Жареное мясо благородного зверя";
 
+const string ItFoBoostIngredient_DESC = "Ингредиент для зелий";
+const string ItFoDexBoost_NAME = "Огневая колючка";
+const string ItFoStrBoost_NAME = "Горный мох";
+const string ItFoProtBoost_NAME = "Каменный корень";
+const string ItFoAlchemySeed_NAME = "Семя бука";
+const string ItFoAlchemySeed_DESC = "Алхимический катализатор";
+const string ItFoMeatbugHealthySnack_NAME = "Мясо жука";
+
 const string ItPl_HeadacheHerb_NAME = "Целебные травы";
 
 const string ItMwRf_1H_Sword_Baron_NAME = "Меч Барона";

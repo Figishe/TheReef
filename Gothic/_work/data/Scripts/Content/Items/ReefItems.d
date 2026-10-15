@@ -735,7 +735,7 @@ func void UseReefCaptainChainLog()
 /******************************************************************************************/
 instance ItFoDexBoost(C_Item)
 {	
-	name 				=	"Огневая колючка";
+	name 				=	ItFoDexBoost_NAME;
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -749,6 +749,7 @@ instance ItFoDexBoost(C_Item)
 
 	description			= name;
 	TEXT[1]				= NAME_Bonus_Dex;				COUNT[1]	= Dexterity_UP_S;
+	TEXT[2]				= ItFoBoostIngredient_DESC;
 };
 
 func void UseDexBoost()
@@ -763,7 +764,7 @@ const int Meatbug_HP_UP = 1;
 
 instance ItFoMeatbugHealthySnack(C_Item)
 {
-    name = "Мясо жука";
+    name = ItFoMeatbugHealthySnack_NAME;
     mainflag = ITEM_KAT_FOOD;
     flags = ITEM_MULTI;
     value = Value_Bugmeat;
@@ -786,7 +787,7 @@ func void UseReefMeatbugMeat()
 
 instance ItFoStrBoost(C_Item)
 {	
-	name 				=	"Горный мох";
+	name 				=	ItFoStrBoost_NAME;
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -800,6 +801,7 @@ instance ItFoStrBoost(C_Item)
 
 	description			= name;
 	TEXT[1]				= NAME_Bonus_Str;				COUNT[1]	= Strength_UP_S;
+	TEXT[2]				= ItFoBoostIngredient_DESC;
 };
 
 func void UseStrBoost()
@@ -811,7 +813,7 @@ func void UseStrBoost()
 
 instance ItFoProtBoost(C_Item)
 {	
-	name 				=	"Каменный корень";
+	name 				=	ItFoProtBoost_NAME;
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -840,7 +842,7 @@ func void UseProtBoost()
 
 instance ItFoAlchemySeed (C_ITEM)
 {	
-	name 					=	"Семя бука";
+	name 					=	ItFoAlchemySeed_NAME;
 
 	mainflag 				=	ITEM_KAT_NONE;
 	flags 					=	ITEM_MULTI;	
@@ -850,7 +852,8 @@ instance ItFoAlchemySeed (C_ITEM)
 	scemeName				=	"FOOD";
 
 	description			= name;
-	TEXT[1]				= "Алхимический катализатор";                  	
+	TEXT[1]				= ItFoAlchemySeed_DESC;                  	
+	TEXT[2]				= ItFoBoostIngredient_DESC;
 }; 
 
 instance FakeBook(C_Item)
