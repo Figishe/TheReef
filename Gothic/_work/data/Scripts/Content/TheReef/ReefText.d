@@ -14,6 +14,7 @@ const string NPC_Vagrant_NAME   = "Бродяга";
 const string NAME_OneHandedLight		= "Легкое одноручное оружие";
 
 const string MOBNAME_CORPSE_SAILOR	= "Тело матроса";
+const string MOBNAME_CORPSE_RICH	= "Тело";
 const string WINCH_REPAIRED_TEXT = "Лебедка починена";
 
 const string RF_ARMOR_GROTTO_NAME = "Доспех из грота";
