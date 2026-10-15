@@ -234,9 +234,9 @@ func void DIA_Rigger_CommentCaptainLogGreedTheory_Info()
 
 func void DIA_Rigger_CommentCaptainLogFearTheory_Info()
 {
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_FEAR_THEORY_00_05"); //Бестию морскую цепью тащили?
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_FEAR_THEORY_00_05"); //Неужели тварь морскую цепью тащили?
 	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_FEAR_THEORY_01_05"); //Хотя это еще как посмотреть, кто бы кого потащил!
-	AI_Output(hero, self, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_FEAR_THEORY_02_15"); //А что тут смотреть - итоги мы видим.
+	AI_Output(hero, self, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_FEAR_THEORY_02_15"); //А что тут смотреть? Итоги мы видим.
 };
 
 func void DIA_Rigger_CommentCaptainLog_Info()
