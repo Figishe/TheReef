@@ -17,13 +17,32 @@ func int DIA_Rigger_Egg_Condition()
 		&& (Npc_GetDistToNpc(Rigger, Baron) <= Dist_WaypointFar);
 };
 
+func void DIA_Rigger_Egg_Info_UnlockCam()
+{
+	DiaCAM_Enable();
+	Wld_SendUntrigger("CAM_DIA_EGG_PANO");
+};
+
 func void DIA_Rigger_Egg_Info()
 {
 	Final_GrottoTrialogueStarted = true;
     MIS_Final_InitBaronFight();
 
+	AI_AlignToWP(self);
+	AI_LookAt(self, "EGG");
+	AI_GotoWP(hero, "SHIP_GROTTO_HERO_TRIA");
+	AI_AlignToWP(hero);
+	AI_LookAt(hero, "EGG");
+
 	TRIA_Invite(Baron);
 	TRIA_Start();
+	DiaCAM_Disable();
+	Wld_SendTrigger("CAM_DIA_EGG_PANO");
+	TRIA_Next(Baron);
+	TRIA_Wait();
+	AI_StandUpQuick(self);
+	AI_AlignToWP(self);
+	AI_LookAt(self, "EGG");
 	TRIA_Next(Rigger);
 	TRIA_Wait();
 	AI_Output(self, other, "DIA_RIGGER_EGG_00_05"); //Вот и конец цепи.
@@ -37,6 +56,9 @@ func void DIA_Rigger_Egg_Info()
 	TRIA_Next(Baron);
 	TRIA_Wait();
 	AI_Output(self, other, "DIA_RIGGER_EGG_04_10"); //А чего ты ожидал?
+
+	AI_WaitTillEnd(hero, self);
+	AI_Function(hero, DIA_Rigger_Egg_Info_UnlockCam);
 
 	if RiggerMoral_IsGreedy()
 	{
@@ -691,6 +713,7 @@ func void DIA_Baron_EggFinishGreedHeroSupport_Info()
 	TRIA_Next(Baron);
 	TRIA_Wait();
 	AI_Output(other, self, "DIA_BARON_EGG_FINISH_GREED_HERO_SUPPORT_00_15"); //Работа и правда непростая. Мы не на такое соглашались.
+	AI_TurnToNpc(self, other);
 	AI_Output(self, other, "DIA_BARON_EGG_FINISH_GREED_HERO_SUPPORT_01_10"); //Я не буду повторять еще раз! Мы обсудим награду позже.
 	Info_AddChoice(DIA_Baron_EggLetsUseWinch, "(промолчать)", DIA_Baron_EggFinishGreedSilence_Info);
 	if MIS_Final_CanSayAssassinationPassword()
@@ -719,9 +742,12 @@ func void DIA_Baron_EggLetsUseWinch_Info()
 {
 	TRIA_Invite(Rigger);
 	TRIA_Start();
-
+	TRIA_Next(Rigger);
+	TRIA_Wait();
+	AI_TurnToNpc(self, Rigger); // TRIA swap magic - turn to Baron
 	TRIA_Next(Baron);
 	TRIA_Wait();
+	AI_TurnToNpc(other, self);
 	AI_Output(other, self, "DIA_BARON_EGG_LETS_USE_WINCH_00_15"); //Хорошо. Что нужно сделать?
 	AI_Output(self, other, "DIA_BARON_EGG_LETS_USE_WINCH_01_10"); //Яйцо нужно медленно опустить в воду с помощью корабельной лебедки.
 	AI_Output(self, other, "DIA_BARON_EGG_LETS_USE_WINCH_02_10"); //Без рывков, осторожно. Оно должно целиком уйти под воду.
@@ -740,6 +766,7 @@ func void DIA_Baron_EggLetsUseWinch_Info()
 
 	TRIA_Next(Rigger);
 	TRIA_Wait();
+	AI_TurnToNpc(self, hero);
 	AI_Output(self, other, "DIA_RIGGER_EGG_LADDER_HINT_00_05"); //Если не хочешь лезть назад через пещеру - поднимайся по вантам.
 	AI_Output(self, other, "DIA_RIGGER_EGG_LADDER_HINT_01_05"); //Мы спустились по скале и весьма удобно. Выйдешь из грота - увидишь сеть.
 
@@ -750,19 +777,23 @@ func void DIA_Baron_EggLetsUseWinch_Info()
 	AI_Output(self, other, "DIA_BARON_EGG_YOU_TWO_02_10"); //Если она застрянет, остановим тебя криком.
 	TRIA_Next(Rigger);
 	TRIA_Wait();
+	AI_TurnToNpc(self, Rigger); // TRIA swap magic: turn to Baron
 	AI_Output(self, other, "DIA_BARON_EGG_YOU_TWO_03_05"); //А если цепь начнет рваться?
 	AI_Output(other, self, "DIA_BARON_EGG_YOU_TWO_04_15"); //Тогда кричите громче.
 	TRIA_Next(Baron);
 	TRIA_Wait();
+	AI_TurnToNpc(self, hero);
 	AI_Output(self, other, "DIA_BARON_EGG_YOU_TWO_05_10"); //Боцман, лезь к лебедке! Время идет.
 
 	if RiggerMoral_IsGreedy()
 	{
 		TRIA_Next(Rigger);
 		TRIA_Wait();
+		AI_TurnToNpc(self, Rigger); // TRIA swap magic: turn to Baron
 		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_GREED_00_05"); //Постойте. Мы так и не решили, сколько теперь стоит наша работа.
 		TRIA_Next(Baron);
 		TRIA_Wait();
+		AI_TurnToNpc(self, Rigger);
 		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_GREED_01_10"); //Решим после того, как вернемся с целым грузом.
 		TRIA_Next(Rigger);
 		TRIA_Wait();
