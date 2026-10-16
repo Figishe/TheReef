@@ -986,6 +986,7 @@ func void MIS_Debug_Finish_Cargo()
 	MIS_Debug_Cargo_ClearHarpies();
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_AscentLevel2HarpiesReport, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipDoorBlocked, true);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipDoorWait, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainFirstLook, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainStuckReport, true);
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_ShipDescent, true);
