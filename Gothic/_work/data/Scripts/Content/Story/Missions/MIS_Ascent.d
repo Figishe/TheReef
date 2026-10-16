@@ -750,6 +750,7 @@ func void MIS_Debug_Enter_Ascent2()
 		Npc_RemoveInvItems(Rigger, ItWrMagicFoliant, Npc_HasItems(Rigger, ItWrMagicFoliant));
 	};
 	CreateInvItems(Baron, ItWrMagicFoliant, 1);
+	RiggerFoliantTheory = RIGGER_FOLIANT_THEORY_BEAST;
 
 	MIS_Ascent_status = MIS_ACTIVE;
 	MIS_Ascent_Level = 1;
