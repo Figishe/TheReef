@@ -265,6 +265,18 @@ CLASS C_SVM
 
 	var string Kurwa;					
 
+	var string FinalSmalltalkFear01;
+	var string FinalSmalltalkFear02;
+	var string FinalSmalltalkFear03;
+	var string FinalSmalltalkFear04;
+	var string FinalSmalltalkFear05;
+	var string FinalSmalltalkFear06;
+	var string FinalSmalltalkGreed01;
+	var string FinalSmalltalkGreed02;
+	var string FinalSmalltalkGreed03;
+	var string FinalSmalltalkGreed04;
+	var string FinalSmalltalkGreed05;
+	var string FinalSmalltalkGreed06;
 };
 
 
@@ -567,6 +579,18 @@ instance SVM_5 (C_SVM)				//Lebenskьnstler, offen, Frцhlich. humorvoller Verarsc
 	RiggerCombatLowHp04			=	"SVM_5_RiggerCombatLowHp04";//Паскуда!
 	RiggerCombatLowHp05			=	"SVM_5_RiggerCombatLowHp05";//Твою мать!
 	Om							= 	"SVM_5_Om"							;//Оммм...
+	FinalSmalltalkFear01 = "DIA_RIGGER_FINAL_SMALLTALK_FEAR_00_05"; //Я не уверен...
+	FinalSmalltalkFear02 = "DIA_RIGGER_FINAL_SMALLTALK_FEAR_02_05"; //Может, не стоит?
+	FinalSmalltalkFear03 = "DIA_RIGGER_FINAL_SMALLTALK_FEAR_04_05"; //А если не выйдет?
+	FinalSmalltalkFear04 = "DIA_RIGGER_FINAL_SMALLTALK_FEAR_06_05"; //Я бы не стал...
+	FinalSmalltalkFear05 = "DIA_RIGGER_FINAL_SMALLTALK_FEAR_08_05"; //Мурашки от этой штуки.
+	FinalSmalltalkFear06 = "DIA_RIGGER_FINAL_SMALLTALK_FEAR_10_05"; //Чертова магия.
+	FinalSmalltalkGreed01 = "DIA_RIGGER_FINAL_SMALLTALK_GREED_00_05"; //Мы не так договаривались!
+	FinalSmalltalkGreed02 = "DIA_RIGGER_FINAL_SMALLTALK_GREED_02_05"; //Ты обещал награду.
+	FinalSmalltalkGreed03 = "DIA_RIGGER_FINAL_SMALLTALK_GREED_04_05"; //Это совсем другое!
+	FinalSmalltalkGreed04 = "DIA_RIGGER_FINAL_SMALLTALK_GREED_06_05"; //И что тогда?
+	FinalSmalltalkGreed05 = "DIA_RIGGER_FINAL_SMALLTALK_GREED_08_05"; //Я не согласен.
+	FinalSmalltalkGreed06 = "DIA_RIGGER_FINAL_SMALLTALK_GREED_10_05"; //Мы еще посмотрим.
 };
 
 //////////////////////////////////////////
@@ -701,6 +725,18 @@ instance SVM_10	(C_SVM)				// Schlau, verschlagen,	heimlich, Zwielichtig, zynisc
 	Smalltalk22					=	"SVM_10_Smalltalk22"					;// ...держись. Лучше ни на что не натыкаться...
 	Smalltalk23					=	"SVM_10_Smalltalk23"					;// ...я думал, это выяснили еще очень давно...
 	Smalltalk24					=	"SVM_10_Smalltalk24"					;// ...давай поговорим о чем-нибудь еще...
+	FinalSmalltalkFear01 = "DIA_RIGGER_FINAL_SMALLTALK_FEAR_01_10"; //Спокойно.
+	FinalSmalltalkFear02 = "DIA_RIGGER_FINAL_SMALLTALK_FEAR_03_10"; //Нам нужно опустить его.
+	FinalSmalltalkFear03 = "DIA_RIGGER_FINAL_SMALLTALK_FEAR_05_10"; //Все идет по плану.
+	FinalSmalltalkFear04 = "DIA_RIGGER_FINAL_SMALLTALK_FEAR_07_10"; //Так нужно.
+	FinalSmalltalkFear05 = "DIA_RIGGER_FINAL_SMALLTALK_FEAR_09_10"; //Не преувеличивай.
+	FinalSmalltalkFear06 = "DIA_RIGGER_FINAL_SMALLTALK_FEAR_11_10"; //Просто послушай меня.
+	FinalSmalltalkGreed01 = "DIA_RIGGER_FINAL_SMALLTALK_GREED_01_10"; //Успокойся!
+	FinalSmalltalkGreed02 = "DIA_RIGGER_FINAL_SMALLTALK_GREED_03_10"; //Ты свое получишь.
+	FinalSmalltalkGreed03 = "DIA_RIGGER_FINAL_SMALLTALK_GREED_05_10"; //Не перегибай палку.
+	FinalSmalltalkGreed04 = "DIA_RIGGER_FINAL_SMALLTALK_GREED_07_10"; //Сначала дело.
+	FinalSmalltalkGreed05 = "DIA_RIGGER_FINAL_SMALLTALK_GREED_09_10"; //Ты не в себе!
+	FinalSmalltalkGreed06 = "DIA_RIGGER_FINAL_SMALLTALK_GREED_11_10"; //Помолчи.
 };
 
 

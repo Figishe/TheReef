@@ -245,8 +245,8 @@ func void Rtn_ship_fetch_ropes_102 ()
 
 func void Rtn_ship_grotto_102 ()
 {
-	TA_Smalltalk			(00,00,	23,00,"SHIP_GROTTO_RIGGER");
-	TA_Smalltalk			(23,00,	24,00,"SHIP_GROTTO_RIGGER");
+	TA_FinalSmalltalk			(00,00,	23,00,"SHIP_GROTTO_RIGGER");
+	TA_FinalSmalltalk			(23,00,	24,00,"SHIP_GROTTO_RIGGER");
 };
 
 func void Rtn_ship_grotto_dead_102 ()

@@ -183,8 +183,8 @@ func void Rtn_ship_descent_cliff_101 ()
 
 func void Rtn_ship_grotto_101 ()
 {
-	TA_Smalltalk			(00,00,	23,00,"SHIP_GROTTO_BARON");
-	TA_Smalltalk			(23,00,	24,00,"SHIP_GROTTO_BARON");
+	TA_FinalSmalltalk			(00,00,	23,00,"SHIP_GROTTO_BARON");
+	TA_FinalSmalltalk			(23,00,	24,00,"SHIP_GROTTO_BARON");
 };
 
 func void Rtn_outro_101 ()
