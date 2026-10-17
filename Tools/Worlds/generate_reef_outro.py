@@ -15,6 +15,7 @@ import tempfile
 
 
 WORLD_DIR = Path(__file__).resolve().parents[2] / "Gothic/_work/data/Worlds/TheReef"
+OUTRO_CAMERA_RADIUS_M = 30.0
 OPEN = re.compile(rb"^([ \t]*)\[([^ \t]+) ([^ \t]+) (\d+) (\d+)\][ \t]*(\r?\n)?$")
 CLOSE = re.compile(rb"^[ \t]*\[\][ \t]*(?:\r?\n)?$")
 FIELD = re.compile(rb"^([ \t]*)([^=\s]+)=([^:]+):(.*?)(\r?\n)?$")
@@ -303,6 +304,7 @@ def generate(data: bytes, radius_m: float, min_size_m: float, mesh: bytes) -> tu
         raise ValueError("expected one level mesh VOB")
     level = levels[0]
     center = numbers(winch, b"trafoOSToWSPos", 3)
+    camera_center = numbers(named(vobs, b"vobName", b"CAM_FINAL_OUTRO"), b"trafoOSToWSPos", 3)
     a = numbers(named(waypoints, b"wpName", b"DETOUR_CLIFF_11"), b"position", 3)
     b = numbers(named(waypoints, b"wpName", b"ROAD_PATH_OBA_24"), b"position", 3)
     dx, dz = b[0] - a[0], b[2] - a[2]
@@ -321,7 +323,9 @@ def generate(data: bytes, radius_m: float, min_size_m: float, mesh: bytes) -> tu
         return side(position) * (1 if ship_side > 0 else -1) < -1e-6
 
     def distant(position: tuple[float, ...]) -> bool:
-        return math.hypot(position[0] - center[0], position[2] - center[2]) > radius_m * 100
+        return (math.hypot(position[0] - center[0], position[2] - center[2]) > radius_m * 100
+                and math.hypot(position[0] - camera_center[0], position[2] - camera_center[2])
+                > OUTRO_CAMERA_RADIUS_M * 100)
 
     removed: dict[int, str] = {}
     for block in vobs:

@@ -6,7 +6,7 @@ saveGame 0
 date 17.10.2026 22:30:29
 user efimplotnikov
 END
-objects 1232
+objects 1237
 END
 
 [% oCWorld:zCWorld 64513 0]
@@ -31,7 +31,7 @@ END
 			[ai % 0 0]
 			[]
 		[]
-		childs1=int:932
+		childs1=int:933
 		[% zCVob 12289 3]
 			pack=int:0
 			presetName=string:
@@ -20756,1097 +20756,1230 @@ END
 			startVobName=string:SHIP_WINCH_HERO_CLOSE
 		[]
 		childs988=int:0
+		[% zCCSCamera:zCVob 30720 1075]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:31811.5781 -2035.44666 -19294.5293 31811.5781 -2035.44666 -19294.5293 
+			trafoOSToWSRot=raw:ec2b56bf00000000443c0cbf000000000000803f00000000443c0c3f00000000ec2b56bf
+			trafoOSToWSPos=vec3:31811.5781 -2035.44666 -19294.5293
+			vobName=string:CAM_FINAL_OUTRO
+			visual=string:
+			showVisual=bool:0
+			visualCamAlign=enum:0
+			cdStatic=bool:0
+			cdDyn=bool:0
+			staticVob=bool:0
+			dynShadow=enum:0
+			[visual % 0 0]
+			[]
+			[ai % 0 0]
+			[]
+			camTrjFOR=enum:0
+			targetTrjFOR=enum:0
+			loopMode=enum:0
+			splLerpMode=enum:1
+			ignoreFORVobRotCam=bool:0
+			ignoreFORVobRotTarget=bool:0
+			adaptToSurroundings=bool:0
+			easeToFirstKey=bool:0
+			easeFromLastKey=bool:0
+			totalTime=float:5
+			autoCamFocusVobName=string:
+			autoCamPlayerMovable=bool:1
+			autoCamUntriggerOnLastKey=bool:1
+			autoCamUntriggerOnLastKeyDelay=float:0
+			numPos=int:1
+			numTargets=int:1
+			[% zCCamTrj_KeyFrame:zCVob 34560 1076]
+				pack=int:0
+				presetName=string:
+				bbox3DWS=rawFloat:31610.3789 -2131.1311 -19196.3379 31610.3789 -2131.1311 -19196.3379 
+				trafoOSToWSRot=raw:d29279bf00000000dffa63be000000000000803f00000000dffa633e00000000d29279bf
+				trafoOSToWSPos=vec3:31610.3789 -2131.1311 -19196.3379
+				vobName=string:KEY_POS_1
+				visual=string:
+				showVisual=bool:0
+				visualCamAlign=enum:0
+				cdStatic=bool:0
+				cdDyn=bool:0
+				staticVob=bool:0
+				dynShadow=enum:0
+				[visual % 0 0]
+				[]
+				[ai % 0 0]
+				[]
+				time=float:0
+				angleRollDeg=float:0
+				camFOVScale=float:1
+				motionType=enum:1
+				motionTypeFOV=enum:1
+				motionTypeRoll=enum:1
+				motionTypeTimeScale=enum:1
+				tension=float:0
+				bias=float:0
+				continuity=float:0
+				timeScale=float:1
+				timeIsFixed=bool:0
+				originalPose=raw:d29279bf00000000dffa63bec2f4f646000000000000803f00000000193205c5dffa633e00000000d29279bfadf895c60000000000000000000000000000803f
+			[]
+			[% zCCamTrj_KeyFrame:zCVob 34560 1077]
+				pack=int:0
+				presetName=string:
+				bbox3DWS=rawFloat:31414.2168 -1744.56787 -20014.0898 31414.2168 -1744.56787 -20014.0898 
+				trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
+				trafoOSToWSPos=vec3:31414.2168 -1744.56787 -20014.0898
+				vobName=string:KEY_TARGET_1
+				visual=string:
+				showVisual=bool:0
+				visualCamAlign=enum:0
+				cdStatic=bool:0
+				cdDyn=bool:0
+				staticVob=bool:0
+				dynShadow=enum:0
+				[visual % 0 0]
+				[]
+				[ai % 0 0]
+				[]
+				time=float:0
+				angleRollDeg=float:0
+				camFOVScale=float:1
+				motionType=enum:1
+				motionTypeFOV=enum:1
+				motionTypeRoll=enum:1
+				motionTypeTimeScale=enum:1
+				tension=float:0
+				bias=float:0
+				continuity=float:0
+				timeScale=float:1
+				timeIsFixed=bool:0
+				originalPose=raw:0000803f00000000000000006f6cf546000000000000803f000000002c12dac400000000000000000000803f2e5c9cc60000000000000000000000000000803f
+			[]
+		[]
+		childs989=int:3
+		[% § 0 1076]
+		[]
+		childs990=int:0
+		[% § 0 1077]
+		[]
+		childs991=int:0
+		[% zCVob 12289 1078]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:31562.1758 -2549.20605 -19397.1875 31703.5313 -2494.78687 -19185.5449 
+			trafoOSToWSRot=raw:e2fd7f3fe5aa083cc0b2c738d3e3c3381747b9bc94ef7f3f3dab083c69ed7fbf5f45b9bc
+			trafoOSToWSPos=vec3:31632.0078 -2519.64453 -19186.6875
+			vobName=string:OUTRO_HERO_FLOOR
+			visual=string:DOOR_WOODEN_STATIC.3DS
+			showVisual=bool:0
+			visualCamAlign=enum:0
+			cdStatic=bool:0
+			cdDyn=bool:1
+			staticVob=bool:0
+			dynShadow=enum:0
+			[visual § 0 120]
+			[]
+			[ai % 0 0]
+			[]
+		[]
+		childs992=int:0
 	[]
 	[WayNet % 0 0]
-		[% zCWayNet 0 1075]
+		[% zCWayNet 0 1079]
 			waynetVersion=int:1
-			numWaypoints=int:156
-			[waypoint0 zCWaypoint 0 1076]
+			numWaypoints=int:157
+			[waypoint0 zCWaypoint 0 1080]
 				wpName=string:CHAIN_CAM_VOICE_POS
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:27506.4629 -2597.42676 -31169.873
 				direction=vec3:-0.972937286 0 0.231068999
 			[]
-			[waypoint1 zCWaypoint 0 1077]
+			[waypoint1 zCWaypoint 0 1081]
+				wpName=string:FINAL_OUTRO_01
+				waterDepth=int:0
+				underWater=bool:0
+				position=vec3:31631.0957 -2597.42676 -19296.5332
+				direction=vec3:0.100264311 -0.0100534875 -0.994925141
+			[]
+			[waypoint2 zCWaypoint 0 1082]
 				wpName=string:REEFOUTRO
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24904.0469 -957.702454 -33442.5625
 				direction=vec3:-0.283590287 0 0.958945632
 			[]
-			[waypoint2 zCWaypoint 0 1078]
+			[waypoint3 zCWaypoint 0 1083]
 				wpName=string:SHIP
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23843.3457 4488.86475 -28519.6816
 				direction=vec3:0 0 1
 			[]
-			[waypoint3 zCWaypoint 0 1079]
+			[waypoint4 zCWaypoint 0 1084]
 				wpName=string:SHIP_GROTTO_RIGGER_DEAD
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25505.1992 -2124.04224 -29720.5547
 				direction=vec3:0.998276889 0 0.0588096119
 			[]
-			[waypoint4 zCWaypoint 0 1080]
+			[waypoint5 zCWaypoint 0 1085]
 				wpName=string:SHIP_DESCENT_CAVE_021
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:22969.1836 557.331909 -32897.6172
 				direction=vec3:-0.454665691 0 -0.890662193
 			[]
-			[waypoint5 zCWaypoint 0 1081]
+			[waypoint6 zCWaypoint 0 1086]
 				wpName=string:SHIP_DESCENT_CAVE_005
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23383.2773 637.458618 -32614.3574
 				direction=vec3:-0.997846782 0 -0.0655873343
 			[]
-			[waypoint6 zCWaypoint 0 1082]
+			[waypoint7 zCWaypoint 0 1087]
 				wpName=string:SHIP_DESCENT_CAVE_022
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:22606.3008 576.391296 -33282.0977
 				direction=vec3:-0.592339098 0 -0.805688739
 			[]
-			[waypoint7 zCWaypoint 0 1083]
+			[waypoint8 zCWaypoint 0 1088]
 				wpName=string:SHIP_DESCENT_CAVE_006
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23002.3301 520.294067 -32515.6465
 				direction=vec3:-0.925081432 0 0.379768878
 			[]
-			[waypoint8 zCWaypoint 0 1084]
+			[waypoint9 zCWaypoint 0 1089]
 				wpName=string:SHIP_DESCENT_CAVE_020
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23429.5547 -7.53330994 -30413.5938
 				direction=vec3:0.929270267 0 0.36940062
 			[]
-			[waypoint9 zCWaypoint 0 1085]
+			[waypoint10 zCWaypoint 0 1090]
 				wpName=string:SHIP_GROTTO_HERO
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23813.2363 -107.774399 -30253.5273
 				direction=vec3:0.983325839 0 0.18187882
 			[]
-			[waypoint10 zCWaypoint 0 1086]
+			[waypoint11 zCWaypoint 0 1091]
 				wpName=string:SHIP_DESCENT_CAVE_019
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23011.8008 56.9329643 -30583.9336
 				direction=vec3:0.647066474 0 0.762433529
 			[]
-			[waypoint11 zCWaypoint 0 1087]
+			[waypoint12 zCWaypoint 0 1092]
 				wpName=string:SHIP_DESCENT_CAVE_018
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23105.4512 82.3049316 -30822.2383
 				direction=vec3:-0.924010456 0 0.382367015
 			[]
-			[waypoint12 zCWaypoint 0 1088]
+			[waypoint13 zCWaypoint 0 1093]
 				wpName=string:SHIP_DESCENT_CAVE_017
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23415.2793 111.091019 -30944.9043
 				direction=vec3:-0.793137908 0 0.609042048
 			[]
-			[waypoint13 zCWaypoint 0 1089]
+			[waypoint14 zCWaypoint 0 1094]
 				wpName=string:SHIP_DESCENT_CAVE_016
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23614.4707 171.463058 -31071.6621
 				direction=vec3:-0.851725936 0 0.523987591
 			[]
-			[waypoint14 zCWaypoint 0 1090]
+			[waypoint15 zCWaypoint 0 1095]
 				wpName=string:SHIP_DESCENT_CAVE_012
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23828.6074 257.362305 -31432.7793
 				direction=vec3:0.906010509 0 0.423255235
 			[]
-			[waypoint15 zCWaypoint 0 1091]
+			[waypoint16 zCWaypoint 0 1096]
 				wpName=string:SHIP_DESCENT_CAVE_014
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24521.4492 340.696411 -32038.9609
 				direction=vec3:0.888777733 0 -0.458338439
 			[]
-			[waypoint16 zCWaypoint 0 1092]
+			[waypoint17 zCWaypoint 0 1097]
 				wpName=string:SHIP_DESCENT_CAVE_015
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24649.4355 415.303284 -32413.3223
 				direction=vec3:0.411820322 0 -0.911265075
 			[]
-			[waypoint17 zCWaypoint 0 1093]
+			[waypoint18 zCWaypoint 0 1098]
 				wpName=string:SHIP_DESCENT_CAVE_013
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24000.9883 327.428162 -31741.0059
 				direction=vec3:0.880973399 0 -0.473165929
 			[]
-			[waypoint18 zCWaypoint 0 1094]
+			[waypoint19 zCWaypoint 0 1099]
 				wpName=string:SHIP_DESCENT_CAVE_010
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23296.8066 240.435379 -31532.4707
 				direction=vec3:0.985287786 0 -0.170903549
 			[]
-			[waypoint19 zCWaypoint 0 1095]
+			[waypoint20 zCWaypoint 0 1100]
 				wpName=string:SHIP_DESCENT_CAVE_011
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23196.8047 361.037933 -31885.957
 				direction=vec3:-0.122571453 0 -0.992459714
 			[]
-			[waypoint20 zCWaypoint 0 1096]
+			[waypoint21 zCWaypoint 0 1101]
 				wpName=string:SHIP_DESCENT_CAVE_009
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:22645.7637 75.6526794 -31486.6348
 				direction=vec3:-0.318305612 0 0.947988212
 			[]
-			[waypoint21 zCWaypoint 0 1097]
+			[waypoint22 zCWaypoint 0 1102]
 				wpName=string:SHIP_DESCENT_CAVE_008
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:22740.2051 47.3231316 -31766.459
 				direction=vec3:-0.386231631 0 0.922401786
 			[]
-			[waypoint22 zCWaypoint 0 1098]
+			[waypoint23 zCWaypoint 0 1103]
 				wpName=string:SHIP_DESCENT_CAVE_007
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:22894.418 57.4540215 -32303.2285
 				direction=vec3:-0.676362872 0 0.736568689
 			[]
-			[waypoint23 zCWaypoint 0 1099]
+			[waypoint24 zCWaypoint 0 1104]
 				wpName=string:SHIP_DESCENT_CAVE_004
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23704.0781 866.250061 -32589.291
 				direction=vec3:-0.997848034 0 0.0655685812
 			[]
-			[waypoint24 zCWaypoint 0 1100]
+			[waypoint25 zCWaypoint 0 1105]
 				wpName=string:SHIP_DESCENT_CAVE_003
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24111.7676 981.616089 -32748.0762
 				direction=vec3:-0.548740804 0 0.835992575
 			[]
-			[waypoint25 zCWaypoint 0 1101]
+			[waypoint26 zCWaypoint 0 1106]
 				wpName=string:SHIP_DESCENT_CAVE_002
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24360.4258 1010.42596 -33191.8047
 				direction=vec3:-0.432091236 0 0.901829958
 			[]
-			[waypoint26 zCWaypoint 0 1102]
+			[waypoint27 zCWaypoint 0 1107]
 				wpName=string:SHIP_DESCENT_CAVE_001
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24425.4375 1201.53613 -33800.2383
 				direction=vec3:0.370715231 0 0.928746521
 			[]
-			[waypoint27 zCWaypoint 0 1103]
+			[waypoint28 zCWaypoint 0 1108]
 				wpName=string:BARON_FINAL_RAGE
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24210.9434 1318.15479 -34350.2656
 				direction=vec3:-0.428003609 0 -0.903777421
 			[]
-			[waypoint28 zCWaypoint 0 1104]
+			[waypoint29 zCWaypoint 0 1109]
 				wpName=string:SHIP_GROTTO_HERO_TRIA
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25614.125 -552.954834 -29950.5332
 				direction=vec3:0.945387959 0 0.325963497
 			[]
-			[waypoint29 zCWaypoint 0 1105]
+			[waypoint30 zCWaypoint 0 1110]
 				wpName=string:FINAL_GROTTO_011
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24554.5215 -606.673584 -30687.8379
 				direction=vec3:-0.537022591 0 0.843567908
 			[]
-			[waypoint30 zCWaypoint 0 1106]
+			[waypoint31 zCWaypoint 0 1111]
 				wpName=string:FINAL_GROTTO_013
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24738.5039 -422.471191 -30133.6621
 				direction=vec3:0.569552839 0 0.821954668
 			[]
-			[waypoint31 zCWaypoint 0 1107]
+			[waypoint32 zCWaypoint 0 1112]
 				wpName=string:FINAL_GROTTO_001
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25030.4609 -527.731506 -30507.0879
 				direction=vec3:0.0195500832 0 -0.999808848
 			[]
-			[waypoint32 zCWaypoint 0 1108]
+			[waypoint33 zCWaypoint 0 1113]
 				wpName=string:SHIP_GROTTO_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25474.4063 -505.40802 -30133.8066
 				direction=vec3:0.959140718 0 0.282880932
 			[]
-			[waypoint33 zCWaypoint 0 1109]
+			[waypoint34 zCWaypoint 0 1114]
 				wpName=string:SHIP_GROTTO_BARON
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25364.3887 -459.242157 -29942.2422
 				direction=vec3:0.970564842 0 0.240843847
 			[]
-			[waypoint34 zCWaypoint 0 1110]
+			[waypoint35 zCWaypoint 0 1115]
 				wpName=string:SHIP_WINCH_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25614.7617 4779.31641 -29487.2988
 				direction=vec3:0.748459041 0 -0.663178146
 			[]
-			[waypoint35 zCWaypoint 0 1111]
+			[waypoint36 zCWaypoint 0 1116]
 				wpName=string:SHIP_WINCH_HERO_007
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25389.3594 4803.67334 -29392.2695
 				direction=vec3:0.758409858 0 -0.651777923
 			[]
-			[waypoint36 zCWaypoint 0 1112]
+			[waypoint37 zCWaypoint 0 1117]
 				wpName=string:SHIP_L4_002
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25299.959 4827.9668 -29146.666
 				direction=vec3:0.469466954 0 -0.882950008
 			[]
-			[waypoint37 zCWaypoint 0 1113]
+			[waypoint38 zCWaypoint 0 1118]
 				wpName=string:SHIP_WINCH_BARON_APPROACH
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25090.2012 4853.5625 -28992.0273
 				direction=vec3:0.578407586 0 -0.815746427
 			[]
-			[waypoint38 zCWaypoint 0 1114]
+			[waypoint39 zCWaypoint 0 1119]
 				wpName=string:SHIP_WINCH_EXIT
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24858.1406 4858.71191 -29144.5508
 				direction=vec3:-0.413694113 0 -0.910415947
 			[]
-			[waypoint39 zCWaypoint 0 1115]
+			[waypoint40 zCWaypoint 0 1120]
 				wpName=string:SHIP_L4_001
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24909.9492 4864.18359 -29018.0156
 				direction=vec3:0.918585062 0 -0.395223528
 			[]
-			[waypoint40 zCWaypoint 0 1116]
+			[waypoint41 zCWaypoint 0 1121]
 				wpName=string:SHIP_WINCH_BARON
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25215.8105 4823.87158 -29285.2461
 				direction=vec3:0.979254603 0 -0.202558383
 			[]
-			[waypoint41 zCWaypoint 0 1117]
+			[waypoint42 zCWaypoint 0 1122]
 				wpName=string:SHIP_WINCH_RIGGER_APPROACH
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24610.5391 4703.76172 -28799.8457
 				direction=vec3:0.847994864 0 -0.529999256
 			[]
-			[waypoint42 zCWaypoint 0 1118]
+			[waypoint43 zCWaypoint 0 1123]
 				wpName=string:SHIP_L3L4_004
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24746.498 4863.19629 -28965.1914
 				direction=vec3:0.783141136 0 -0.621844053
 			[]
-			[waypoint43 zCWaypoint 0 1119]
+			[waypoint44 zCWaypoint 0 1124]
 				wpName=string:SHIP_WINCH_HERO_003
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:26018.0586 4769.34473 -29224.0664
 				direction=vec3:0.678967416 0 -0.734168351
 			[]
-			[waypoint44 zCWaypoint 0 1120]
+			[waypoint45 zCWaypoint 0 1125]
 				wpName=string:FINAL_GROTTO_015
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25512.6367 -490.479614 -29876.7715
 				direction=vec3:0.589119613 0 0.808045924
 			[]
-			[waypoint45 zCWaypoint 0 1121]
+			[waypoint46 zCWaypoint 0 1126]
 				wpName=string:FINAL_GROTTO_014
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25669.6738 -564.298828 -30190.9199
 				direction=vec3:0.999898314 0 -0.0142299384
 			[]
-			[waypoint46 zCWaypoint 0 1122]
+			[waypoint47 zCWaypoint 0 1127]
 				wpName=string:FINAL_GROTTO_012
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24224.1914 -346.683655 -30276.1367
 				direction=vec3:0.992289543 0 0.123965278
 			[]
-			[waypoint47 zCWaypoint 0 1123]
+			[waypoint48 zCWaypoint 0 1128]
 				wpName=string:FINAL_GROTTO_002
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25100.9375 -707.479431 -30984.7461
 				direction=vec3:0.313010931 0 -0.949749529
 			[]
-			[waypoint48 zCWaypoint 0 1124]
+			[waypoint49 zCWaypoint 0 1129]
 				wpName=string:FINAL_GROTTO_010
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24821.668 -730.108887 -31051.4492
 				direction=vec3:-0.520425022 0 0.853907406
 			[]
-			[waypoint49 zCWaypoint 0 1125]
+			[waypoint50 zCWaypoint 0 1130]
 				wpName=string:FINAL_GROTTO_003
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25311.6602 -944.010559 -31557.375
 				direction=vec3:0.373321742 0 -0.92770189
 			[]
-			[waypoint50 zCWaypoint 0 1126]
+			[waypoint51 zCWaypoint 0 1131]
 				wpName=string:FINAL_GROTTO_009
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25793.6758 -1129.47302 -31876.8828
 				direction=vec3:0.651292562 0 0.758826673
 			[]
-			[waypoint51 zCWaypoint 0 1127]
+			[waypoint52 zCWaypoint 0 1132]
 				wpName=string:FINAL_GROTTO_004
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25538.1738 -1103.89612 -32015.3652
 				direction=vec3:0.474406362 0 -0.880306005
 			[]
-			[waypoint52 zCWaypoint 0 1128]
+			[waypoint53 zCWaypoint 0 1133]
 				wpName=string:FINAL_GROTTO_007
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:26137.5 -978.831177 -33395.2188
 				direction=vec3:0.396516293 0 -0.918027639
 			[]
-			[waypoint53 zCWaypoint 0 1129]
+			[waypoint54 zCWaypoint 0 1134]
 				wpName=string:FINAL_GROTTO_008
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:26293.2598 -825.475708 -34032.668
 				direction=vec3:0.299712092 0 -0.954029799
 			[]
-			[waypoint54 zCWaypoint 0 1130]
+			[waypoint55 zCWaypoint 0 1135]
 				wpName=string:FINAL_GROTTO_006
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25947.7227 -1044.45264 -33043.7383
 				direction=vec3:0.396513343 0 -0.918028891
 			[]
-			[waypoint55 zCWaypoint 0 1131]
+			[waypoint56 zCWaypoint 0 1136]
 				wpName=string:FINAL_GROTTO_005
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25760.1074 -1126.2207 -32523.7676
 				direction=vec3:0.41945824 0 -0.907774568
 			[]
-			[waypoint56 zCWaypoint 0 1132]
+			[waypoint57 zCWaypoint 0 1137]
 				wpName=string:SHIP_DESCENT_CAVE_ENTRANCE
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24092.75 1386.71021 -34582.168
 				direction=vec3:0.345044404 0 0.938586414
 			[]
-			[waypoint57 zCWaypoint 0 1133]
+			[waypoint58 zCWaypoint 0 1138]
 				wpName=string:SHIP_DESCENT_CLIFF_HERO
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23859.0781 1389.70813 -34870.1523
 				direction=vec3:0.835107625 0 -0.550079942
 			[]
-			[waypoint58 zCWaypoint 0 1134]
+			[waypoint59 zCWaypoint 0 1139]
 				wpName=string:SHIP_DESCENT_CLIFF_BARON
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24099.3105 1347.06982 -34956.7383
 				direction=vec3:-0.860132515 0 -0.510050714
 			[]
-			[waypoint59 zCWaypoint 0 1135]
+			[waypoint60 zCWaypoint 0 1140]
 				wpName=string:SHIP_DESCENT_015
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23558.3984 1402.98608 -35065.3711
 				direction=vec3:0.960850179 0 0.277068585
 			[]
-			[waypoint60 zCWaypoint 0 1136]
+			[waypoint61 zCWaypoint 0 1141]
 				wpName=string:SHIP_DESCENT_016
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23720.0215 1318.03394 -35194.7109
 				direction=vec3:0.733786166 0 -0.679380417
 			[]
-			[waypoint61 zCWaypoint 0 1137]
+			[waypoint62 zCWaypoint 0 1142]
 				wpName=string:SHIP_DESCENT_CLIFF_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23937.2383 1341.02563 -35055.4688
 				direction=vec3:0.453897506 0 0.89104867
 			[]
-			[waypoint62 zCWaypoint 0 1138]
+			[waypoint63 zCWaypoint 0 1143]
 				wpName=string:SHIP_DESCENT_014
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23392.9043 1479.72131 -35030.1055
 				direction=vec3:0.0421353914 0 -0.999111891
 			[]
-			[waypoint63 zCWaypoint 0 1139]
+			[waypoint64 zCWaypoint 0 1144]
 				wpName=string:SHIP_DESCENT_013
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23424.8926 1662.43884 -34681.1914
 				direction=vec3:-0.36783421 0 -0.929891407
 			[]
-			[waypoint64 zCWaypoint 0 1140]
+			[waypoint65 zCWaypoint 0 1145]
 				wpName=string:SHIP_DESCENT_012
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23633.3672 1883.70508 -34264.1602
 				direction=vec3:-0.111202076 0 -0.993797779
 			[]
-			[waypoint65 zCWaypoint 0 1141]
+			[waypoint66 zCWaypoint 0 1146]
 				wpName=string:SHIP_DESCENT_011
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23708.4961 2164.00146 -33678.6172
 				direction=vec3:-0.111200437 0 -0.993798018
 			[]
-			[waypoint66 zCWaypoint 0 1142]
+			[waypoint67 zCWaypoint 0 1147]
 				wpName=string:SHIP_DESCENT_010
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23716.582 2469.91699 -33071.8047
 				direction=vec3:0.061653316 0 -0.998097599
 			[]
-			[waypoint67 zCWaypoint 0 1143]
+			[waypoint68 zCWaypoint 0 1148]
 				wpName=string:SHIP_DESCENT_009
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23669.6934 2770.92993 -32388.9512
 				direction=vec3:0.089484632 0 -0.99598825
 			[]
-			[waypoint68 zCWaypoint 0 1144]
+			[waypoint69 zCWaypoint 0 1149]
 				wpName=string:SHIP_DESCENT_008
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23601.8789 3102.68018 -31624.0254
 				direction=vec3:0.0783521086 0 -0.996925712
 			[]
-			[waypoint69 zCWaypoint 0 1145]
+			[waypoint70 zCWaypoint 0 1150]
 				wpName=string:SHIP_DESCENT_007
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23618.9512 3367.42651 -31118.1348
 				direction=vec3:-0.138897195 0 -0.990306854
 			[]
-			[waypoint70 zCWaypoint 0 1146]
+			[waypoint71 zCWaypoint 0 1151]
 				wpName=string:SHIP_DESCENT_006
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23784.2656 3624.62549 -30717.2598
 				direction=vec3:-0.763127387 0 -0.646248043
 			[]
-			[waypoint71 zCWaypoint 0 1147]
+			[waypoint72 zCWaypoint 0 1152]
 				wpName=string:SHIP_DESCENT_005
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24118.5898 3915.46582 -30440.7012
 				direction=vec3:-0.708368003 0 -0.705843389
 			[]
-			[waypoint72 zCWaypoint 0 1148]
+			[waypoint73 zCWaypoint 0 1153]
 				wpName=string:SHIP_DESCENT_004
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24306.5352 4070.74805 -30322.4629
 				direction=vec3:-0.41664952 0 -0.909067273
 			[]
-			[waypoint73 zCWaypoint 0 1149]
+			[waypoint74 zCWaypoint 0 1154]
 				wpName=string:SHIP_DESCENT_003
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24412.3535 4324.18262 -29973.1563
 				direction=vec3:-0.398778975 0 -0.917047024
 			[]
-			[waypoint74 zCWaypoint 0 1150]
+			[waypoint75 zCWaypoint 0 1155]
 				wpName=string:SHIP_DESCENT_002
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24526.5781 4567.38428 -29675.7578
 				direction=vec3:-0.594268084 0 -0.804267108
 			[]
-			[waypoint75 zCWaypoint 0 1151]
+			[waypoint76 zCWaypoint 0 1156]
 				wpName=string:SHIP_DESCENT_001
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24695.4863 4837.77637 -29393.166
 				direction=vec3:-0.515260577 0 -0.857033491
 			[]
-			[waypoint76 zCWaypoint 0 1152]
+			[waypoint77 zCWaypoint 0 1157]
 				wpName=string:SHIP_L1_003
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25466.2852 3746.09644 -28556.7051
 				direction=vec3:0.722711563 0 -0.691149712
 			[]
-			[waypoint77 zCWaypoint 0 1153]
+			[waypoint78 zCWaypoint 0 1158]
 				wpName=string:SHIP_L1L2_001
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25161.9844 3759.81421 -28739.8594
 				direction=vec3:-0.73943156 0 0.673231781
 			[]
-			[waypoint78 zCWaypoint 0 1154]
+			[waypoint79 zCWaypoint 0 1159]
 				wpName=string:SHIP_L1_008
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24792.373 3791.70654 -28828.418
 				direction=vec3:0.0717766732 0 0.997420728
 			[]
-			[waypoint79 zCWaypoint 0 1155]
+			[waypoint80 zCWaypoint 0 1160]
 				wpName=string:SHIP_L1_006
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24867.9707 3750.58911 -29109.8691
 				direction=vec3:-0.932595253 0 0.360924095
 			[]
-			[waypoint80 zCWaypoint 0 1156]
+			[waypoint81 zCWaypoint 0 1161]
 				wpName=string:SHIP_L1_010
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24380.1914 3886.26123 -28415.7871
 				direction=vec3:-0.565598428 0 0.824680746
 			[]
-			[waypoint81 zCWaypoint 0 1157]
+			[waypoint82 zCWaypoint 0 1162]
 				wpName=string:SHIP_BLOCKED_DOOR_CLIMB_002
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23637.3848 4091.61377 -27368.0762
 				direction=vec3:-0.889246523 0 -0.457431257
 			[]
-			[waypoint82 zCWaypoint 0 1158]
+			[waypoint83 zCWaypoint 0 1163]
 				wpName=string:SHIP_L1_002
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25064.2441 3829.56836 -28228.5684
 				direction=vec3:-0.264111221 0 -0.964493454
 			[]
-			[waypoint83 zCWaypoint 0 1159]
+			[waypoint84 zCWaypoint 0 1164]
 				wpName=string:SHIP_BLOCKED_DOOR_CLIMB_001
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24176.9063 4030.15332 -27373.9883
 				direction=vec3:-0.757995427 0.0016600386 0.65225774
 			[]
-			[waypoint84 zCWaypoint 0 1160]
+			[waypoint85 zCWaypoint 0 1165]
 				wpName=string:SHIP_L1_009
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24643.4805 3817.48657 -28750.0801
 				direction=vec3:-0.711093843 0 0.703097165
 			[]
-			[waypoint85 zCWaypoint 0 1161]
+			[waypoint86 zCWaypoint 0 1166]
 				wpName=string:SHIP_L1_007
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24634.3027 3797.50269 -28935.8047
 				direction=vec3:-0.0988879502 0 0.995099664
 			[]
-			[waypoint86 zCWaypoint 0 1162]
+			[waypoint87 zCWaypoint 0 1167]
 				wpName=string:SHIP_L1_004
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25674.8848 3690.65649 -28828.6387
 				direction=vec3:0.873354018 -0.174201578 -0.454861462
 			[]
-			[waypoint87 zCWaypoint 0 1163]
+			[waypoint88 zCWaypoint 0 1168]
 				wpName=string:SHIP_BLOCKED_DOOR_CLIMB
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25106.4316 3804.89282 -28401.5254
 				direction=vec3:-0.9127841 0 0.408442736
 			[]
-			[waypoint88 zCWaypoint 0 1164]
+			[waypoint89 zCWaypoint 0 1169]
 				wpName=string:SHIP_L1_001
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25059.541 3860.70898 -27964.5137
 				direction=vec3:-0.206034243 0 -0.978545189
 			[]
-			[waypoint89 zCWaypoint 0 1165]
+			[waypoint90 zCWaypoint 0 1170]
 				wpName=string:REEF_LEVEL2_PATH_004
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25209.0566 3864.51563 -27708.7129
 				direction=vec3:-0.642353475 0 -0.766407788
 			[]
-			[waypoint90 zCWaypoint 0 1166]
+			[waypoint91 zCWaypoint 0 1171]
 				wpName=string:SHIP_WINCH_HERO_008
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25673.0859 4758.82275 -29694.8242
 				direction=vec3:0.800369561 0 -0.599506974
 			[]
-			[waypoint91 zCWaypoint 0 1167]
+			[waypoint92 zCWaypoint 0 1172]
 				wpName=string:SHIP_WINCH_HERO_004
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:26350.7695 4720.94873 -29555.9609
 				direction=vec3:0.643358409 0 -0.765565157
 			[]
-			[waypoint92 zCWaypoint 0 1168]
+			[waypoint93 zCWaypoint 0 1173]
 				wpName=string:SHIP_L3L4_002
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25399.8633 4874.6123 -28398.5195
 				direction=vec3:0.765471518 0 -0.64346987
 			[]
-			[waypoint93 zCWaypoint 0 1169]
+			[waypoint94 zCWaypoint 0 1174]
 				wpName=string:SHIP_L4_003
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25498.5371 4856.55566 -28555.2949
 				direction=vec3:0.658200383 0 -0.752842903
 			[]
-			[waypoint94 zCWaypoint 0 1170]
+			[waypoint95 zCWaypoint 0 1175]
 				wpName=string:SHIP_L3L4_003
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24398.666 4508.54688 -28616.8164
 				direction=vec3:0.791738093 0 -0.610860705
 			[]
-			[waypoint95 zCWaypoint 0 1171]
+			[waypoint96 zCWaypoint 0 1176]
 				wpName=string:SHIP_L3L4_001
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25043.9141 4543.71582 -28051.6953
 				direction=vec3:0.726426125 0 -0.687244415
 			[]
-			[waypoint96 zCWaypoint 0 1172]
+			[waypoint97 zCWaypoint 0 1177]
 				wpName=string:SHIP_L2L3_001
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24636.7461 4618.14551 -27446.8066
 				direction=vec3:0.71869123 0 -0.695329368
 			[]
-			[waypoint97 zCWaypoint 0 1173]
+			[waypoint98 zCWaypoint 0 1178]
 				wpName=string:SHIP_L2L3_002
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24707.3496 4565.40283 -27817.0801
 				direction=vec3:0.487545729 0 -0.873096824
 			[]
-			[waypoint98 zCWaypoint 0 1174]
+			[waypoint99 zCWaypoint 0 1179]
 				wpName=string:SHIP_L2_007
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24107.7988 4409.28906 -26925.7461
 				direction=vec3:0.776425421 0 -0.630206764
 			[]
-			[waypoint99 zCWaypoint 0 1175]
+			[waypoint100 zCWaypoint 0 1180]
 				wpName=string:SHIP_L2_001
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24006.8887 4405.28906 -27059.9277
 				direction=vec3:-0.262451023 0 0.964945316
 			[]
-			[waypoint100 zCWaypoint 0 1176]
+			[waypoint101 zCWaypoint 0 1181]
 				wpName=string:SHIP_L2_005
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23945.666 4420.75684 -26987.2051
 				direction=vec3:0.687640905 0 -0.726052225
 			[]
-			[waypoint101 zCWaypoint 0 1177]
+			[waypoint102 zCWaypoint 0 1182]
 				wpName=string:SHIP_L2_002
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23743.7383 4432.01416 -27089.8047
 				direction=vec3:-0.93835175 0 0.345681995
 			[]
-			[waypoint102 zCWaypoint 0 1178]
+			[waypoint103 zCWaypoint 0 1183]
 				wpName=string:SHIP_L2_004
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23409.1348 4504.90186 -26792.6875
 				direction=vec3:-0.826079428 0 0.563553631
 			[]
-			[waypoint103 zCWaypoint 0 1179]
+			[waypoint104 zCWaypoint 0 1184]
 				wpName=string:SHIP_BLOCKED_DOOR_OUTSIDE_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24125.6523 4367.87012 -27264.8457
 				direction=vec3:0.740697145 -0.0709819496 -0.668077409
 			[]
-			[waypoint104 zCWaypoint 0 1180]
+			[waypoint105 zCWaypoint 0 1185]
 				wpName=string:SHIP_BLOCKED_DOOR_INSIDE_HERO
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24413.7617 4300.86523 -27557.2266
 				direction=vec3:-0.783572793 0 0.621299386
 			[]
-			[waypoint105 zCWaypoint 0 1181]
+			[waypoint106 zCWaypoint 0 1186]
 				wpName=string:SHIP_L1L2_002
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24508.7441 4226.9668 -28099.8555
 				direction=vec3:-0.625549495 0 0.780184507
 			[]
-			[waypoint106 zCWaypoint 0 1182]
+			[waypoint107 zCWaypoint 0 1187]
 				wpName=string:SHIP_BLOCKED_DOOR_INSIDE_BARON
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24382.5352 4283.18311 -27740.3809
 				direction=vec3:-0.124854736 0 0.992175937
 			[]
-			[waypoint107 zCWaypoint 0 1183]
+			[waypoint108 zCWaypoint 0 1188]
 				wpName=string:SHIP_BLOCKED_DOOR_INSIDE_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24199.6563 4275.81738 -27984.5586
 				direction=vec3:0.129694045 0 0.991553426
 			[]
-			[waypoint108 zCWaypoint 0 1184]
+			[waypoint109 zCWaypoint 0 1189]
 				wpName=string:REEF_LEVEL2_PATH_005
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24943.5527 3839.36133 -27355.2246
 				direction=vec3:-0.590032279 0 -0.807379603
 			[]
-			[waypoint109 zCWaypoint 0 1185]
+			[waypoint110 zCWaypoint 0 1190]
 				wpName=string:REEF_LEVEL2_PATH_006
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25405.6934 3815.04004 -27466.5039
 				direction=vec3:0.952770531 0 -0.303691208
 			[]
-			[waypoint110 zCWaypoint 0 1186]
+			[waypoint111 zCWaypoint 0 1191]
 				wpName=string:REEF_LEVEL2_PATH_003
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25214.1738 3815.41455 -27289.3828
 				direction=vec3:0.089261882 0 -0.996008217
 			[]
-			[waypoint111 zCWaypoint 0 1187]
+			[waypoint112 zCWaypoint 0 1192]
 				wpName=string:REEF_LEVEL2_PATH_007
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25370.6621 3840.4187 -27620.6816
 				direction=vec3:-0.907196462 0 0.420709252
 			[]
-			[waypoint112 zCWaypoint 0 1188]
+			[waypoint113 zCWaypoint 0 1193]
 				wpName=string:REEF_LEVEL2_PATH_002
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25190.5176 3741.55225 -27060.5508
 				direction=vec3:0.612365961 0 -0.790574312
 			[]
-			[waypoint113 zCWaypoint 0 1189]
+			[waypoint114 zCWaypoint 0 1194]
 				wpName=string:REEF_LEVEL2_PATH_001
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24883.9375 3511.65747 -26716.248
 				direction=vec3:0.676374972 0 -0.736557484
 			[]
-			[waypoint114 zCWaypoint 0 1190]
+			[waypoint115 zCWaypoint 0 1195]
 				wpName=string:REEF_LEVEL2_BARON
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24580.377 3408.66699 -26663.6172
 				direction=vec3:-0.433616757 0 0.901106954
 			[]
-			[waypoint115 zCWaypoint 0 1191]
+			[waypoint116 zCWaypoint 0 1196]
 				wpName=string:REEF_LEVEL2_HERO
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24465.4219 3325.18262 -26606.6152
 				direction=vec3:0.972152174 0 -0.234314203
 			[]
-			[waypoint116 zCWaypoint 0 1192]
+			[waypoint117 zCWaypoint 0 1197]
 				wpName=string:REEF_LEVEL2_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24617.1875 3393.16406 -26557.5215
 				direction=vec3:-0.373303354 0 -0.927720308
 			[]
-			[waypoint117 zCWaypoint 0 1193]
+			[waypoint118 zCWaypoint 0 1198]
 				wpName=string:ASCENT0_PATH_27
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:18603.5762 -315.679504 -26149.0117
 				direction=vec3:0 0 1
 			[]
-			[waypoint118 zCWaypoint 0 1194]
+			[waypoint119 zCWaypoint 0 1199]
 				wpName=string:ASCENT0_PATH_28
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:18880.7969 -425.291748 -26480.7402
 				direction=vec3:0.766044319 0 0.642787576
 			[]
-			[waypoint119 zCWaypoint 0 1195]
+			[waypoint120 zCWaypoint 0 1200]
 				wpName=string:ASCENT0_PATH_19
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:18435.4121 -451.291321 -25808.3457
 				direction=vec3:0.484809577 0 -0.874619663
 			[]
-			[waypoint120 zCWaypoint 0 1196]
+			[waypoint121 zCWaypoint 0 1201]
 				wpName=string:ASCENT0_PATH_26
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:18732.8594 -269.270691 -25786.5
 				direction=vec3:0.848047853 0 -0.529919207
 			[]
-			[waypoint121 zCWaypoint 0 1197]
+			[waypoint122 zCWaypoint 0 1202]
 				wpName=string:ASCENT0_PATH_20
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:18653.3164 -281.971191 -25490.5332
 				direction=vec3:0 0 1
 			[]
-			[waypoint122 zCWaypoint 0 1198]
+			[waypoint123 zCWaypoint 0 1203]
 				wpName=string:REEF_LEVEL0_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:18938.8535 -211.883698 -25039.7695
 				direction=vec3:-0.92718482 0 -0.374606967
 			[]
-			[waypoint123 zCWaypoint 0 1199]
+			[waypoint124 zCWaypoint 0 1204]
 				wpName=string:ASCENT0_PATH_21
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:18749.9844 -218.178528 -25322.4648
 				direction=vec3:0.927183807 0 0.37460658
 			[]
-			[waypoint124 zCWaypoint 0 1200]
+			[waypoint125 zCWaypoint 0 1205]
 				wpName=string:ASCENT0_PATH_23
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:18877.584 -248.279236 -24668.4316
 				direction=vec3:-0.642787099 0 0.766043961
 			[]
-			[waypoint125 zCWaypoint 0 1201]
+			[waypoint126 zCWaypoint 0 1206]
 				wpName=string:ASCENT0_PATH_15
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:17981.2227 -765.642578 -24235.373
 				direction=vec3:0.37460646 0 -0.927183807
 			[]
-			[waypoint126 zCWaypoint 0 1202]
+			[waypoint127 zCWaypoint 0 1207]
 				wpName=string:ASCENT0_PATH_14
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:17786.498 -818.526733 -24151.457
 				direction=vec3:0.743144572 0 -0.669130504
 			[]
-			[waypoint127 zCWaypoint 0 1203]
+			[waypoint128 zCWaypoint 0 1208]
 				wpName=string:ASCENT0_PATH_16
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:18158.5449 -712.718323 -24467.6309
 				direction=vec3:0.471319526 0 -0.881960034
 			[]
-			[waypoint128 zCWaypoint 0 1204]
+			[waypoint129 zCWaypoint 0 1209]
 				wpName=string:ASCENT0_PATH_17
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:18156.2461 -641.511963 -24662.873
 				direction=vec3:0.390731007 0 -0.920504749
 			[]
-			[waypoint129 zCWaypoint 0 1205]
+			[waypoint130 zCWaypoint 0 1210]
 				wpName=string:ASCENT0_PATH_24
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:18618.002 -256.946503 -24348.0566
 				direction=vec3:-0.956304371 0 0.292371809
 			[]
-			[waypoint130 zCWaypoint 0 1206]
+			[waypoint131 zCWaypoint 0 1211]
 				wpName=string:ASCENT0_PATH_25
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:18378.1465 -255.678528 -24161.5957
 				direction=vec3:-0.933579683 0 0.358367801
 			[]
-			[waypoint131 zCWaypoint 0 1207]
+			[waypoint132 zCWaypoint 0 1212]
 				wpName=string:ASCENT0_PATH_22
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:18681.3496 -234.815765 -25014.4805
 				direction=vec3:-0.642787099 0 0.766043961
 			[]
-			[waypoint132 zCWaypoint 0 1208]
+			[waypoint133 zCWaypoint 0 1213]
 				wpName=string:ASCENT0_PATH_18
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:18163.3613 -530.465454 -25306.5566
 				direction=vec3:0.927183628 0 -0.37460658
 			[]
-			[waypoint133 zCWaypoint 0 1209]
+			[waypoint134 zCWaypoint 0 1214]
 				wpName=string:ASCENT1_PATH_01
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:19159.168 291.881226 -24993.2422
 				direction=vec3:0.997564077 0 -0.0697564855
 			[]
-			[waypoint134 zCWaypoint 0 1210]
+			[waypoint135 zCWaypoint 0 1215]
 				wpName=string:ASCENT1_PATH_02
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:19575.1484 509.036957 -24993.6758
 				direction=vec3:0.992546141 0 0.121869251
 			[]
-			[waypoint135 zCWaypoint 0 1211]
+			[waypoint136 zCWaypoint 0 1216]
 				wpName=string:ASCENT1_PATH_03
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:20576.3633 787.059692 -24911.5762
 				direction=vec3:0.939692378 0 -0.342020035
 			[]
-			[waypoint136 zCWaypoint 0 1212]
+			[waypoint137 zCWaypoint 0 1217]
 				wpName=string:ASCENT1_PATH_04
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:21598.0547 1003.0257 -25587.1914
 				direction=vec3:0.838670433 0 -0.544639111
 			[]
-			[waypoint137 zCWaypoint 0 1213]
+			[waypoint138 zCWaypoint 0 1218]
 				wpName=string:REEF_LEVEL1_RIGGER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:22586.1973 1547.93872 -27338.1387
 				direction=vec3:0.139172971 0 -0.990267754
 			[]
-			[waypoint138 zCWaypoint 0 1214]
+			[waypoint139 zCWaypoint 0 1219]
 				wpName=string:REEF_LEVEL1_RIGGER_FOLIANT
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:20246.498 754.875732 -25229.5508
 				direction=vec3:-0.431641757 0 0.902035594
 			[]
-			[waypoint139 zCWaypoint 0 1215]
+			[waypoint140 zCWaypoint 0 1220]
 				wpName=string:SHIP_L1L2_003
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25027.8789 3787.30933 -28633.1973
 				direction=vec3:-0.72419107 0 0.689599335
 			[]
-			[waypoint140 zCWaypoint 0 1216]
+			[waypoint141 zCWaypoint 0 1221]
 				wpName=string:SHIP_L1_011
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23718.0508 4109.93359 -27135.5156
 				direction=vec3:-0.92401886 0 0.382346749
 			[]
-			[waypoint141 zCWaypoint 0 1217]
+			[waypoint142 zCWaypoint 0 1222]
 				wpName=string:SHIP_L1_012
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23368.5703 4201.80615 -26691.0488
 				direction=vec3:-0.81473285 0 0.579836428
 			[]
-			[waypoint142 zCWaypoint 0 1218]
+			[waypoint143 zCWaypoint 0 1223]
 				wpName=string:SHIP_L1_013
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:22762.8027 4298.28906 -26457.8789
 				direction=vec3:-0.765136957 0 -0.643867552
 			[]
-			[waypoint143 zCWaypoint 0 1219]
+			[waypoint144 zCWaypoint 0 1224]
 				wpName=string:SHIP_L1_014
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23874.332 4075.0332 -27282.9082
 				direction=vec3:0.694679856 0 -0.719319105
 			[]
-			[waypoint144 zCWaypoint 0 1220]
+			[waypoint145 zCWaypoint 0 1225]
 				wpName=string:SHIP_L1_015
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23209.2207 4255.79102 -26389.2109
 				direction=vec3:0.659759104 0 -0.751477122
 			[]
-			[waypoint145 zCWaypoint 0 1221]
+			[waypoint146 zCWaypoint 0 1226]
 				wpName=string:SHIP_L1_016
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25463.4766 3699.43677 -28963.582
 				direction=vec3:0.634142578 0 0.773216128
 			[]
-			[waypoint146 zCWaypoint 0 1222]
+			[waypoint147 zCWaypoint 0 1227]
 				wpName=string:SHIP_DESCENT_LADDER
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24204.1191 1010.82941 -35232.3867
 				direction=vec3:0.981657922 0 -0.190612912
 			[]
-			[waypoint147 zCWaypoint 0 1223]
+			[waypoint148 zCWaypoint 0 1228]
 				wpName=string:RIGGER_REACH_SHIP_FIGHT
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24683.4414 118.140411 -35035.0117
 				direction=vec3:-0.974828422 0 -0.222965047
 			[]
-			[waypoint148 zCWaypoint 0 1224]
+			[waypoint149 zCWaypoint 0 1229]
 				wpName=string:SHIP_DESCENT_LADDER_001
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24058.2578 2051.58496 -34034.4375
 				direction=vec3:0.636288762 0 0.771450996
 			[]
-			[waypoint149 zCWaypoint 0 1225]
+			[waypoint150 zCWaypoint 0 1230]
 				wpName=string:SHIP_DESCENT_LADDER_003
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24009.4727 2467.09937 -33223.168
 				direction=vec3:-0.0642690286 0 0.997932673
 			[]
-			[waypoint150 zCWaypoint 0 1226]
+			[waypoint151 zCWaypoint 0 1231]
 				wpName=string:SHIP_DESCENT_LADDER_002
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24236.3672 2241.04321 -33636.1094
 				direction=vec3:0.240482211 0 0.970653594
 			[]
-			[waypoint151 zCWaypoint 0 1227]
+			[waypoint152 zCWaypoint 0 1232]
 				wpName=string:SHIP_DESCENT_LADDER_004
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24403.873 1446.05383 -34683.8828
 				direction=vec3:0.555642486 0 0.831421316
 			[]
-			[waypoint152 zCWaypoint 0 1228]
+			[waypoint153 zCWaypoint 0 1233]
 				wpName=string:SHIP_DESCENT_LADDER_005
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:24714.0215 1629.47473 -34384.1445
 				direction=vec3:0.670106828 0 0.742264628
 			[]
-			[waypoint153 zCWaypoint 0 1229]
+			[waypoint154 zCWaypoint 0 1234]
 				wpName=string:SHIP_DESCENT_017
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:23440.6523 3631.4231 -30379.834
 				direction=vec3:0 0 1
 			[]
-			[waypoint154 zCWaypoint 0 1230]
+			[waypoint155 zCWaypoint 0 1235]
 				wpName=string:SHIP_WINCH_HERO_CLOSE
 				waterDepth=int:0
 				underWater=bool:0
 				position=vec3:25899.5352 4736.94043 -29760.4336
 				direction=vec3:0.915170491 0 0.403050631
 			[]
-			[waypoint155 zCWaypoint 0 1231]
+			[waypoint156 zCWaypoint 0 1236]
 				wpName=string:SHIP_WINCH_HERO_REACH
 				waterDepth=int:0
 				underWater=bool:0
@@ -21854,853 +21987,853 @@ END
 				direction=vec3:0.285689056 0 -0.958322287
 			[]
 			numWays=int:212
-			[wayl0 § 0 1080]
+			[wayl0 § 0 1085]
 			[]
-			[wayr0 § 0 1081]
+			[wayr0 § 0 1086]
 			[]
-			[wayl1 § 0 1080]
+			[wayl1 § 0 1085]
 			[]
-			[wayr1 § 0 1082]
+			[wayr1 § 0 1087]
 			[]
-			[wayl2 § 0 1083]
+			[wayl2 § 0 1088]
 			[]
-			[wayr2 § 0 1080]
+			[wayr2 § 0 1085]
 			[]
-			[wayl3 § 0 1084]
+			[wayl3 § 0 1089]
 			[]
-			[wayr3 § 0 1085]
+			[wayr3 § 0 1090]
 			[]
-			[wayl4 § 0 1086]
+			[wayl4 § 0 1091]
 			[]
-			[wayr4 § 0 1084]
+			[wayr4 § 0 1089]
 			[]
-			[wayl5 § 0 1087]
+			[wayl5 § 0 1092]
 			[]
-			[wayr5 § 0 1086]
+			[wayr5 § 0 1091]
 			[]
-			[wayl6 § 0 1088]
+			[wayl6 § 0 1093]
 			[]
-			[wayr6 § 0 1087]
+			[wayr6 § 0 1092]
 			[]
-			[wayl7 § 0 1089]
+			[wayl7 § 0 1094]
 			[]
-			[wayr7 § 0 1088]
+			[wayr7 § 0 1093]
 			[]
-			[wayl8 § 0 1090]
+			[wayl8 § 0 1095]
 			[]
-			[wayr8 § 0 1089]
+			[wayr8 § 0 1094]
 			[]
-			[wayl9 § 0 1091]
+			[wayl9 § 0 1096]
 			[]
-			[wayr9 § 0 1092]
+			[wayr9 § 0 1097]
 			[]
-			[wayl10 § 0 1093]
+			[wayl10 § 0 1098]
 			[]
-			[wayr10 § 0 1091]
+			[wayr10 § 0 1096]
 			[]
-			[wayl11 § 0 1090]
+			[wayl11 § 0 1095]
 			[]
-			[wayr11 § 0 1093]
+			[wayr11 § 0 1098]
 			[]
-			[wayl12 § 0 1094]
+			[wayl12 § 0 1099]
 			[]
-			[wayr12 § 0 1090]
+			[wayr12 § 0 1095]
 			[]
-			[wayl13 § 0 1094]
+			[wayl13 § 0 1099]
 			[]
-			[wayr13 § 0 1095]
+			[wayr13 § 0 1100]
 			[]
-			[wayl14 § 0 1096]
+			[wayl14 § 0 1101]
 			[]
-			[wayr14 § 0 1094]
+			[wayr14 § 0 1099]
 			[]
-			[wayl15 § 0 1097]
+			[wayl15 § 0 1102]
 			[]
-			[wayr15 § 0 1096]
+			[wayr15 § 0 1101]
 			[]
-			[wayl16 § 0 1098]
+			[wayl16 § 0 1103]
 			[]
-			[wayr16 § 0 1097]
+			[wayr16 § 0 1102]
 			[]
-			[wayl17 § 0 1083]
+			[wayl17 § 0 1088]
 			[]
-			[wayr17 § 0 1098]
+			[wayr17 § 0 1103]
 			[]
-			[wayl18 § 0 1081]
+			[wayl18 § 0 1086]
 			[]
-			[wayr18 § 0 1083]
+			[wayr18 § 0 1088]
 			[]
-			[wayl19 § 0 1099]
+			[wayl19 § 0 1104]
 			[]
-			[wayr19 § 0 1081]
+			[wayr19 § 0 1086]
 			[]
-			[wayl20 § 0 1100]
+			[wayl20 § 0 1105]
 			[]
-			[wayr20 § 0 1099]
+			[wayr20 § 0 1104]
 			[]
-			[wayl21 § 0 1101]
+			[wayl21 § 0 1106]
 			[]
-			[wayr21 § 0 1100]
+			[wayr21 § 0 1105]
 			[]
-			[wayl22 § 0 1102]
+			[wayl22 § 0 1107]
 			[]
-			[wayr22 § 0 1101]
+			[wayr22 § 0 1106]
 			[]
-			[wayl23 § 0 1103]
+			[wayl23 § 0 1108]
 			[]
-			[wayr23 § 0 1102]
+			[wayr23 § 0 1107]
 			[]
-			[wayl24 § 0 1104]
+			[wayl24 § 0 1109]
 			[]
-			[wayr24 § 0 1105]
+			[wayr24 § 0 1110]
 			[]
-			[wayl25 § 0 1104]
+			[wayl25 § 0 1109]
 			[]
-			[wayr25 § 0 1106]
+			[wayr25 § 0 1111]
 			[]
-			[wayl26 § 0 1107]
+			[wayl26 § 0 1112]
 			[]
-			[wayr26 § 0 1104]
+			[wayr26 § 0 1109]
 			[]
-			[wayl27 § 0 1104]
+			[wayl27 § 0 1109]
 			[]
-			[wayr27 § 0 1108]
+			[wayr27 § 0 1113]
 			[]
-			[wayl28 § 0 1104]
+			[wayl28 § 0 1109]
 			[]
-			[wayr28 § 0 1109]
+			[wayr28 § 0 1114]
 			[]
-			[wayl29 § 0 1110]
+			[wayl29 § 0 1115]
 			[]
-			[wayr29 § 0 1111]
+			[wayr29 § 0 1116]
 			[]
-			[wayl30 § 0 1110]
+			[wayl30 § 0 1115]
 			[]
-			[wayr30 § 0 1112]
+			[wayr30 § 0 1117]
 			[]
-			[wayl31 § 0 1113]
+			[wayl31 § 0 1118]
 			[]
-			[wayr31 § 0 1114]
+			[wayr31 § 0 1119]
 			[]
-			[wayl32 § 0 1115]
+			[wayl32 § 0 1120]
 			[]
-			[wayr32 § 0 1113]
+			[wayr32 § 0 1118]
 			[]
-			[wayl33 § 0 1115]
+			[wayl33 § 0 1120]
 			[]
-			[wayr33 § 0 1112]
+			[wayr33 § 0 1117]
 			[]
-			[wayl34 § 0 1115]
+			[wayl34 § 0 1120]
 			[]
-			[wayr34 § 0 1116]
+			[wayr34 § 0 1121]
 			[]
-			[wayl35 § 0 1115]
+			[wayl35 § 0 1120]
 			[]
-			[wayr35 § 0 1117]
+			[wayr35 § 0 1122]
 			[]
-			[wayl36 § 0 1118]
+			[wayl36 § 0 1123]
 			[]
-			[wayr36 § 0 1115]
+			[wayr36 § 0 1120]
 			[]
-			[wayl37 § 0 1110]
+			[wayl37 § 0 1115]
 			[]
-			[wayr37 § 0 1119]
+			[wayr37 § 0 1124]
 			[]
-			[wayl38 § 0 1120]
+			[wayl38 § 0 1125]
 			[]
-			[wayr38 § 0 1109]
+			[wayr38 § 0 1114]
 			[]
-			[wayl39 § 0 1120]
+			[wayl39 § 0 1125]
 			[]
-			[wayr39 § 0 1121]
+			[wayr39 § 0 1126]
 			[]
-			[wayl40 § 0 1108]
+			[wayl40 § 0 1113]
 			[]
-			[wayr40 § 0 1120]
+			[wayr40 § 0 1125]
 			[]
-			[wayl41 § 0 1108]
+			[wayl41 § 0 1113]
 			[]
-			[wayr41 § 0 1121]
+			[wayr41 § 0 1126]
 			[]
-			[wayl42 § 0 1107]
+			[wayl42 § 0 1112]
 			[]
-			[wayr42 § 0 1122]
+			[wayr42 § 0 1127]
 			[]
-			[wayl43 § 0 1106]
+			[wayl43 § 0 1111]
 			[]
-			[wayr43 § 0 1105]
+			[wayr43 § 0 1110]
 			[]
-			[wayl44 § 0 1106]
+			[wayl44 § 0 1111]
 			[]
-			[wayr44 § 0 1109]
+			[wayr44 § 0 1114]
 			[]
-			[wayl45 § 0 1106]
+			[wayl45 § 0 1111]
 			[]
-			[wayr45 § 0 1122]
+			[wayr45 § 0 1127]
 			[]
-			[wayl46 § 0 1107]
+			[wayl46 § 0 1112]
 			[]
-			[wayr46 § 0 1106]
+			[wayr46 § 0 1111]
 			[]
-			[wayl47 § 0 1123]
+			[wayl47 § 0 1128]
 			[]
-			[wayr47 § 0 1124]
+			[wayr47 § 0 1129]
 			[]
-			[wayl48 § 0 1107]
+			[wayl48 § 0 1112]
 			[]
-			[wayr48 § 0 1124]
+			[wayr48 § 0 1129]
 			[]
-			[wayl49 § 0 1107]
+			[wayl49 § 0 1112]
 			[]
-			[wayr49 § 0 1105]
+			[wayr49 § 0 1110]
 			[]
-			[wayl50 § 0 1105]
+			[wayl50 § 0 1110]
 			[]
-			[wayr50 § 0 1122]
+			[wayr50 § 0 1127]
 			[]
-			[wayl51 § 0 1124]
+			[wayl51 § 0 1129]
 			[]
-			[wayr51 § 0 1105]
+			[wayr51 § 0 1110]
 			[]
-			[wayl52 § 0 1125]
+			[wayl52 § 0 1130]
 			[]
-			[wayr52 § 0 1124]
+			[wayr52 § 0 1129]
 			[]
-			[wayl53 § 0 1126]
+			[wayl53 § 0 1131]
 			[]
-			[wayr53 § 0 1125]
+			[wayr53 § 0 1130]
 			[]
-			[wayl54 § 0 1127]
+			[wayl54 § 0 1132]
 			[]
-			[wayr54 § 0 1126]
+			[wayr54 § 0 1131]
 			[]
-			[wayl55 § 0 1128]
+			[wayl55 § 0 1133]
 			[]
-			[wayr55 § 0 1129]
+			[wayr55 § 0 1134]
 			[]
-			[wayl56 § 0 1130]
+			[wayl56 § 0 1135]
 			[]
-			[wayr56 § 0 1128]
+			[wayr56 § 0 1133]
 			[]
-			[wayl57 § 0 1131]
+			[wayl57 § 0 1136]
 			[]
-			[wayr57 § 0 1130]
+			[wayr57 § 0 1135]
 			[]
-			[wayl58 § 0 1127]
+			[wayl58 § 0 1132]
 			[]
-			[wayr58 § 0 1131]
+			[wayr58 § 0 1136]
 			[]
-			[wayl59 § 0 1125]
+			[wayl59 § 0 1130]
 			[]
-			[wayr59 § 0 1127]
+			[wayr59 § 0 1132]
 			[]
-			[wayl60 § 0 1123]
+			[wayl60 § 0 1128]
 			[]
-			[wayr60 § 0 1125]
+			[wayr60 § 0 1130]
 			[]
-			[wayl61 § 0 1107]
+			[wayl61 § 0 1112]
 			[]
-			[wayr61 § 0 1123]
+			[wayr61 § 0 1128]
 			[]
-			[wayl62 § 0 1108]
+			[wayl62 § 0 1113]
 			[]
-			[wayr62 § 0 1107]
+			[wayr62 § 0 1112]
 			[]
-			[wayl63 § 0 1108]
+			[wayl63 § 0 1113]
 			[]
-			[wayr63 § 0 1109]
+			[wayr63 § 0 1114]
 			[]
-			[wayl64 § 0 1132]
+			[wayl64 § 0 1137]
 			[]
-			[wayr64 § 0 1133]
+			[wayr64 § 0 1138]
 			[]
-			[wayl65 § 0 1132]
+			[wayl65 § 0 1137]
 			[]
-			[wayr65 § 0 1134]
+			[wayr65 § 0 1139]
 			[]
-			[wayl66 § 0 1135]
+			[wayl66 § 0 1140]
 			[]
-			[wayr66 § 0 1134]
+			[wayr66 § 0 1139]
 			[]
-			[wayl67 § 0 1135]
+			[wayl67 § 0 1140]
 			[]
-			[wayr67 § 0 1133]
+			[wayr67 § 0 1138]
 			[]
-			[wayl68 § 0 1136]
+			[wayl68 § 0 1141]
 			[]
-			[wayr68 § 0 1133]
+			[wayr68 § 0 1138]
 			[]
-			[wayl69 § 0 1136]
+			[wayl69 § 0 1141]
 			[]
-			[wayr69 § 0 1137]
+			[wayr69 § 0 1142]
 			[]
-			[wayl70 § 0 1137]
+			[wayl70 § 0 1142]
 			[]
-			[wayr70 § 0 1134]
+			[wayr70 § 0 1139]
 			[]
-			[wayl71 § 0 1133]
+			[wayl71 § 0 1138]
 			[]
-			[wayr71 § 0 1137]
+			[wayr71 § 0 1142]
 			[]
-			[wayl72 § 0 1133]
+			[wayl72 § 0 1138]
 			[]
-			[wayr72 § 0 1134]
+			[wayr72 § 0 1139]
 			[]
-			[wayl73 § 0 1135]
+			[wayl73 § 0 1140]
 			[]
-			[wayr73 § 0 1136]
+			[wayr73 § 0 1141]
 			[]
-			[wayl74 § 0 1138]
+			[wayl74 § 0 1143]
 			[]
-			[wayr74 § 0 1135]
+			[wayr74 § 0 1140]
 			[]
-			[wayl75 § 0 1139]
+			[wayl75 § 0 1144]
 			[]
-			[wayr75 § 0 1138]
+			[wayr75 § 0 1143]
 			[]
-			[wayl76 § 0 1140]
+			[wayl76 § 0 1145]
 			[]
-			[wayr76 § 0 1139]
+			[wayr76 § 0 1144]
 			[]
-			[wayl77 § 0 1141]
+			[wayl77 § 0 1146]
 			[]
-			[wayr77 § 0 1140]
+			[wayr77 § 0 1145]
 			[]
-			[wayl78 § 0 1142]
+			[wayl78 § 0 1147]
 			[]
-			[wayr78 § 0 1141]
+			[wayr78 § 0 1146]
 			[]
-			[wayl79 § 0 1143]
+			[wayl79 § 0 1148]
 			[]
-			[wayr79 § 0 1142]
+			[wayr79 § 0 1147]
 			[]
-			[wayl80 § 0 1144]
+			[wayl80 § 0 1149]
 			[]
-			[wayr80 § 0 1143]
+			[wayr80 § 0 1148]
 			[]
-			[wayl81 § 0 1145]
+			[wayl81 § 0 1150]
 			[]
-			[wayr81 § 0 1144]
+			[wayr81 § 0 1149]
 			[]
-			[wayl82 § 0 1146]
+			[wayl82 § 0 1151]
 			[]
-			[wayr82 § 0 1145]
+			[wayr82 § 0 1150]
 			[]
-			[wayl83 § 0 1147]
+			[wayl83 § 0 1152]
 			[]
-			[wayr83 § 0 1146]
+			[wayr83 § 0 1151]
 			[]
-			[wayl84 § 0 1148]
+			[wayl84 § 0 1153]
 			[]
-			[wayr84 § 0 1147]
+			[wayr84 § 0 1152]
 			[]
-			[wayl85 § 0 1149]
+			[wayl85 § 0 1154]
 			[]
-			[wayr85 § 0 1148]
+			[wayr85 § 0 1153]
 			[]
-			[wayl86 § 0 1150]
+			[wayl86 § 0 1155]
 			[]
-			[wayr86 § 0 1149]
+			[wayr86 § 0 1154]
 			[]
-			[wayl87 § 0 1151]
+			[wayl87 § 0 1156]
 			[]
-			[wayr87 § 0 1150]
+			[wayr87 § 0 1155]
 			[]
-			[wayl88 § 0 1151]
+			[wayl88 § 0 1156]
 			[]
-			[wayr88 § 0 1114]
+			[wayr88 § 0 1119]
 			[]
-			[wayl89 § 0 1152]
+			[wayl89 § 0 1157]
 			[]
-			[wayr89 § 0 1153]
+			[wayr89 § 0 1158]
 			[]
-			[wayl90 § 0 1154]
+			[wayl90 § 0 1159]
 			[]
-			[wayr90 § 0 1155]
+			[wayr90 § 0 1160]
 			[]
-			[wayl91 § 0 1154]
+			[wayl91 § 0 1159]
 			[]
-			[wayr91 § 0 1153]
+			[wayr91 § 0 1158]
 			[]
-			[wayl92 § 0 1153]
+			[wayl92 § 0 1158]
 			[]
-			[wayr92 § 0 1155]
+			[wayr92 § 0 1160]
 			[]
-			[wayl93 § 0 1156]
+			[wayl93 § 0 1161]
 			[]
-			[wayr93 § 0 1157]
+			[wayr93 § 0 1162]
 			[]
-			[wayl94 § 0 1158]
+			[wayl94 § 0 1163]
 			[]
-			[wayr94 § 0 1159]
+			[wayr94 § 0 1164]
 			[]
-			[wayl95 § 0 1160]
+			[wayl95 § 0 1165]
 			[]
-			[wayr95 § 0 1156]
+			[wayr95 § 0 1161]
 			[]
-			[wayl96 § 0 1154]
+			[wayl96 § 0 1159]
 			[]
-			[wayr96 § 0 1160]
+			[wayr96 § 0 1165]
 			[]
-			[wayl97 § 0 1161]
+			[wayl97 § 0 1166]
 			[]
-			[wayr97 § 0 1154]
+			[wayr97 § 0 1159]
 			[]
-			[wayl98 § 0 1155]
+			[wayl98 § 0 1160]
 			[]
-			[wayr98 § 0 1161]
+			[wayr98 § 0 1166]
 			[]
-			[wayl99 § 0 1152]
+			[wayl99 § 0 1157]
 			[]
-			[wayr99 § 0 1162]
+			[wayr99 § 0 1167]
 			[]
-			[wayl100 § 0 1158]
+			[wayl100 § 0 1163]
 			[]
-			[wayr100 § 0 1152]
+			[wayr100 § 0 1157]
 			[]
-			[wayl101 § 0 1163]
+			[wayl101 § 0 1168]
 			[]
-			[wayr101 § 0 1158]
+			[wayr101 § 0 1163]
 			[]
-			[wayl102 § 0 1158]
+			[wayl102 § 0 1163]
 			[]
-			[wayr102 § 0 1164]
+			[wayr102 § 0 1169]
 			[]
-			[wayl103 § 0 1164]
+			[wayl103 § 0 1169]
 			[]
-			[wayr103 § 0 1165]
+			[wayr103 § 0 1170]
 			[]
-			[wayl104 § 0 1166]
+			[wayl104 § 0 1171]
 			[]
-			[wayr104 § 0 1110]
+			[wayr104 § 0 1115]
 			[]
-			[wayl105 § 0 1111]
+			[wayl105 § 0 1116]
 			[]
-			[wayr105 § 0 1166]
+			[wayr105 § 0 1171]
 			[]
-			[wayl106 § 0 1167]
+			[wayl106 § 0 1172]
 			[]
-			[wayr106 § 0 1119]
+			[wayr106 § 0 1124]
 			[]
-			[wayl107 § 0 1168]
+			[wayl107 § 0 1173]
 			[]
-			[wayr107 § 0 1169]
+			[wayr107 § 0 1174]
 			[]
-			[wayl108 § 0 1118]
+			[wayl108 § 0 1123]
 			[]
-			[wayr108 § 0 1170]
+			[wayr108 § 0 1175]
 			[]
-			[wayl109 § 0 1171]
+			[wayl109 § 0 1176]
 			[]
-			[wayr109 § 0 1168]
+			[wayr109 § 0 1173]
 			[]
-			[wayl110 § 0 1172]
+			[wayl110 § 0 1177]
 			[]
-			[wayr110 § 0 1173]
+			[wayr110 § 0 1178]
 			[]
-			[wayl111 § 0 1172]
+			[wayl111 § 0 1177]
 			[]
-			[wayr111 § 0 1174]
+			[wayr111 § 0 1179]
 			[]
-			[wayl112 § 0 1174]
+			[wayl112 § 0 1179]
 			[]
-			[wayr112 § 0 1175]
+			[wayr112 § 0 1180]
 			[]
-			[wayl113 § 0 1174]
+			[wayl113 § 0 1179]
 			[]
-			[wayr113 § 0 1176]
+			[wayr113 § 0 1181]
 			[]
-			[wayl114 § 0 1176]
+			[wayl114 § 0 1181]
 			[]
-			[wayr114 § 0 1175]
+			[wayr114 § 0 1180]
 			[]
-			[wayl115 § 0 1177]
+			[wayl115 § 0 1182]
 			[]
-			[wayr115 § 0 1176]
+			[wayr115 § 0 1181]
 			[]
-			[wayl116 § 0 1177]
+			[wayl116 § 0 1182]
 			[]
-			[wayr116 § 0 1178]
+			[wayr116 § 0 1183]
 			[]
-			[wayl117 § 0 1175]
+			[wayl117 § 0 1180]
 			[]
-			[wayr117 § 0 1177]
+			[wayr117 § 0 1182]
 			[]
-			[wayl118 § 0 1175]
+			[wayl118 § 0 1180]
 			[]
-			[wayr118 § 0 1179]
+			[wayr118 § 0 1184]
 			[]
-			[wayl119 § 0 1179]
+			[wayl119 § 0 1184]
 			[]
-			[wayr119 § 0 1180]
+			[wayr119 § 0 1185]
 			[]
-			[wayl120 § 0 1163]
+			[wayl120 § 0 1168]
 			[]
-			[wayr120 § 0 1153]
+			[wayr120 § 0 1158]
 			[]
-			[wayl121 § 0 1181]
+			[wayl121 § 0 1186]
 			[]
-			[wayr121 § 0 1182]
+			[wayr121 § 0 1187]
 			[]
-			[wayl122 § 0 1181]
+			[wayl122 § 0 1186]
 			[]
-			[wayr122 § 0 1183]
+			[wayr122 § 0 1188]
 			[]
-			[wayl123 § 0 1182]
+			[wayl123 § 0 1187]
 			[]
-			[wayr123 § 0 1183]
+			[wayr123 § 0 1188]
 			[]
-			[wayl124 § 0 1182]
+			[wayl124 § 0 1187]
 			[]
-			[wayr124 § 0 1180]
+			[wayr124 § 0 1185]
 			[]
-			[wayl125 § 0 1184]
+			[wayl125 § 0 1189]
 			[]
-			[wayr125 § 0 1185]
+			[wayr125 § 0 1190]
 			[]
-			[wayl126 § 0 1184]
+			[wayl126 § 0 1189]
 			[]
-			[wayr126 § 0 1186]
+			[wayr126 § 0 1191]
 			[]
-			[wayl127 § 0 1185]
+			[wayl127 § 0 1190]
 			[]
-			[wayr127 § 0 1186]
+			[wayr127 § 0 1191]
 			[]
-			[wayl128 § 0 1187]
+			[wayl128 § 0 1192]
 			[]
-			[wayr128 § 0 1165]
+			[wayr128 § 0 1170]
 			[]
-			[wayl129 § 0 1185]
+			[wayl129 § 0 1190]
 			[]
-			[wayr129 § 0 1187]
+			[wayr129 § 0 1192]
 			[]
-			[wayl130 § 0 1165]
+			[wayl130 § 0 1170]
 			[]
-			[wayr130 § 0 1185]
+			[wayr130 § 0 1190]
 			[]
-			[wayl131 § 0 1188]
+			[wayl131 § 0 1193]
 			[]
-			[wayr131 § 0 1184]
+			[wayr131 § 0 1189]
 			[]
-			[wayl132 § 0 1186]
+			[wayl132 § 0 1191]
 			[]
-			[wayr132 § 0 1165]
+			[wayr132 § 0 1170]
 			[]
-			[wayl133 § 0 1188]
+			[wayl133 § 0 1193]
 			[]
-			[wayr133 § 0 1186]
+			[wayr133 § 0 1191]
 			[]
-			[wayl134 § 0 1189]
+			[wayl134 § 0 1194]
 			[]
-			[wayr134 § 0 1188]
+			[wayr134 § 0 1193]
 			[]
-			[wayl135 § 0 1190]
+			[wayl135 § 0 1195]
 			[]
-			[wayr135 § 0 1189]
+			[wayr135 § 0 1194]
 			[]
-			[wayl136 § 0 1190]
+			[wayl136 § 0 1195]
 			[]
-			[wayr136 § 0 1191]
+			[wayr136 § 0 1196]
 			[]
-			[wayl137 § 0 1190]
+			[wayl137 § 0 1195]
 			[]
-			[wayr137 § 0 1192]
+			[wayr137 § 0 1197]
 			[]
-			[wayl138 § 0 1191]
+			[wayl138 § 0 1196]
 			[]
-			[wayr138 § 0 1192]
+			[wayr138 § 0 1197]
 			[]
-			[wayl139 § 0 1193]
+			[wayl139 § 0 1198]
 			[]
-			[wayr139 § 0 1194]
+			[wayr139 § 0 1199]
 			[]
-			[wayl140 § 0 1195]
+			[wayl140 § 0 1200]
 			[]
-			[wayr140 § 0 1193]
+			[wayr140 § 0 1198]
 			[]
-			[wayl141 § 0 1196]
+			[wayl141 § 0 1201]
 			[]
-			[wayr141 § 0 1193]
+			[wayr141 § 0 1198]
 			[]
-			[wayl142 § 0 1197]
+			[wayl142 § 0 1202]
 			[]
-			[wayr142 § 0 1196]
+			[wayr142 § 0 1201]
 			[]
-			[wayl143 § 0 1198]
+			[wayl143 § 0 1203]
 			[]
-			[wayr143 § 0 1199]
+			[wayr143 § 0 1204]
 			[]
-			[wayl144 § 0 1200]
+			[wayl144 § 0 1205]
 			[]
-			[wayr144 § 0 1198]
+			[wayr144 § 0 1203]
 			[]
-			[wayl145 § 0 1201]
+			[wayl145 § 0 1206]
 			[]
-			[wayr145 § 0 1202]
+			[wayr145 § 0 1207]
 			[]
-			[wayl146 § 0 1201]
+			[wayl146 § 0 1206]
 			[]
-			[wayr146 § 0 1203]
+			[wayr146 § 0 1208]
 			[]
-			[wayl147 § 0 1203]
+			[wayl147 § 0 1208]
 			[]
-			[wayr147 § 0 1204]
+			[wayr147 § 0 1209]
 			[]
-			[wayl148 § 0 1205]
+			[wayl148 § 0 1210]
 			[]
-			[wayr148 § 0 1206]
+			[wayr148 § 0 1211]
 			[]
-			[wayl149 § 0 1205]
+			[wayl149 § 0 1210]
 			[]
-			[wayr149 § 0 1200]
+			[wayr149 § 0 1205]
 			[]
-			[wayl150 § 0 1207]
+			[wayl150 § 0 1212]
 			[]
-			[wayr150 § 0 1200]
+			[wayr150 § 0 1205]
 			[]
-			[wayl151 § 0 1207]
+			[wayl151 § 0 1212]
 			[]
-			[wayr151 § 0 1199]
+			[wayr151 § 0 1204]
 			[]
-			[wayl152 § 0 1197]
+			[wayl152 § 0 1202]
 			[]
-			[wayr152 § 0 1199]
+			[wayr152 § 0 1204]
 			[]
-			[wayl153 § 0 1197]
+			[wayl153 § 0 1202]
 			[]
-			[wayr153 § 0 1195]
+			[wayr153 § 0 1200]
 			[]
-			[wayl154 § 0 1208]
+			[wayl154 § 0 1213]
 			[]
-			[wayr154 § 0 1195]
+			[wayr154 § 0 1200]
 			[]
-			[wayl155 § 0 1208]
+			[wayl155 § 0 1213]
 			[]
-			[wayr155 § 0 1204]
+			[wayr155 § 0 1209]
 			[]
-			[wayl156 § 0 1207]
+			[wayl156 § 0 1212]
 			[]
-			[wayr156 § 0 1198]
+			[wayr156 § 0 1203]
 			[]
-			[wayl157 § 0 1198]
+			[wayl157 § 0 1203]
 			[]
-			[wayr157 § 0 1209]
+			[wayr157 § 0 1214]
 			[]
-			[wayl158 § 0 1210]
+			[wayl158 § 0 1215]
 			[]
-			[wayr158 § 0 1211]
+			[wayr158 § 0 1216]
 			[]
-			[wayl159 § 0 1210]
+			[wayl159 § 0 1215]
 			[]
-			[wayr159 § 0 1209]
+			[wayr159 § 0 1214]
 			[]
-			[wayl160 § 0 1211]
+			[wayl160 § 0 1216]
 			[]
-			[wayr160 § 0 1212]
+			[wayr160 § 0 1217]
 			[]
-			[wayl161 § 0 1213]
+			[wayl161 § 0 1218]
 			[]
-			[wayr161 § 0 1212]
+			[wayr161 § 0 1217]
 			[]
-			[wayl162 § 0 1210]
+			[wayl162 § 0 1215]
 			[]
-			[wayr162 § 0 1214]
+			[wayr162 § 0 1219]
 			[]
-			[wayl163 § 0 1214]
+			[wayl163 § 0 1219]
 			[]
-			[wayr163 § 0 1211]
+			[wayr163 § 0 1216]
 			[]
-			[wayl164 § 0 1181]
+			[wayl164 § 0 1186]
 			[]
-			[wayr164 § 0 1215]
+			[wayr164 § 0 1220]
 			[]
-			[wayl165 § 0 1153]
+			[wayl165 § 0 1158]
 			[]
-			[wayr165 § 0 1215]
+			[wayr165 § 0 1220]
 			[]
-			[wayl166 § 0 1216]
+			[wayl166 § 0 1221]
 			[]
-			[wayr166 § 0 1217]
+			[wayr166 § 0 1222]
 			[]
-			[wayl167 § 0 1217]
+			[wayl167 § 0 1222]
 			[]
-			[wayr167 § 0 1218]
+			[wayr167 § 0 1223]
 			[]
-			[wayl168 § 0 1216]
+			[wayl168 § 0 1221]
 			[]
-			[wayr168 § 0 1157]
+			[wayr168 § 0 1162]
 			[]
-			[wayl169 § 0 1216]
+			[wayl169 § 0 1221]
 			[]
-			[wayr169 § 0 1219]
+			[wayr169 § 0 1224]
 			[]
-			[wayl170 § 0 1219]
+			[wayl170 § 0 1224]
 			[]
-			[wayr170 § 0 1159]
+			[wayr170 § 0 1164]
 			[]
-			[wayl171 § 0 1218]
+			[wayl171 § 0 1223]
 			[]
-			[wayr171 § 0 1220]
+			[wayr171 § 0 1225]
 			[]
-			[wayl172 § 0 1220]
+			[wayl172 § 0 1225]
 			[]
-			[wayr172 § 0 1217]
+			[wayr172 § 0 1222]
 			[]
-			[wayl173 § 0 1162]
+			[wayl173 § 0 1167]
 			[]
-			[wayr173 § 0 1221]
+			[wayr173 § 0 1226]
 			[]
-			[wayl174 § 0 1221]
+			[wayl174 § 0 1226]
 			[]
-			[wayr174 § 0 1152]
+			[wayr174 § 0 1157]
 			[]
-			[wayl175 § 0 1221]
+			[wayl175 § 0 1226]
 			[]
-			[wayr175 § 0 1155]
+			[wayr175 § 0 1160]
 			[]
-			[wayl176 § 0 1219]
+			[wayl176 § 0 1224]
 			[]
-			[wayr176 § 0 1157]
+			[wayr176 § 0 1162]
 			[]
-			[wayl177 § 0 1132]
+			[wayl177 § 0 1137]
 			[]
-			[wayr177 § 0 1103]
+			[wayr177 § 0 1108]
 			[]
-			[wayl178 § 0 1222]
+			[wayl178 § 0 1227]
 			[]
-			[wayr178 § 0 1137]
+			[wayr178 § 0 1142]
 			[]
-			[wayl179 § 0 1222]
+			[wayl179 § 0 1227]
 			[]
-			[wayr179 § 0 1223]
+			[wayr179 § 0 1228]
 			[]
-			[wayl180 § 0 1224]
+			[wayl180 § 0 1229]
 			[]
-			[wayr180 § 0 1140]
+			[wayr180 § 0 1145]
 			[]
-			[wayl181 § 0 1225]
+			[wayl181 § 0 1230]
 			[]
-			[wayr181 § 0 1226]
+			[wayr181 § 0 1231]
 			[]
-			[wayl182 § 0 1142]
+			[wayl182 § 0 1147]
 			[]
-			[wayr182 § 0 1225]
+			[wayr182 § 0 1230]
 			[]
-			[wayl183 § 0 1141]
+			[wayl183 § 0 1146]
 			[]
-			[wayr183 § 0 1225]
+			[wayr183 § 0 1230]
 			[]
-			[wayl184 § 0 1141]
+			[wayl184 § 0 1146]
 			[]
-			[wayr184 § 0 1226]
+			[wayr184 § 0 1231]
 			[]
-			[wayl185 § 0 1224]
+			[wayl185 § 0 1229]
 			[]
-			[wayr185 § 0 1226]
+			[wayr185 § 0 1231]
 			[]
-			[wayl186 § 0 1224]
+			[wayl186 § 0 1229]
 			[]
-			[wayr186 § 0 1141]
+			[wayr186 § 0 1146]
 			[]
-			[wayl187 § 0 1227]
+			[wayl187 § 0 1232]
 			[]
-			[wayr187 § 0 1134]
+			[wayr187 § 0 1139]
 			[]
-			[wayl188 § 0 1228]
+			[wayl188 § 0 1233]
 			[]
-			[wayr188 § 0 1227]
+			[wayr188 § 0 1232]
 			[]
-			[wayl189 § 0 1170]
+			[wayl189 § 0 1175]
 			[]
-			[wayr189 § 0 1173]
+			[wayr189 § 0 1178]
 			[]
-			[wayl190 § 0 1215]
+			[wayl190 § 0 1220]
 			[]
-			[wayr190 § 0 1163]
+			[wayr190 § 0 1168]
 			[]
-			[wayl191 § 0 1215]
+			[wayl191 § 0 1220]
 			[]
-			[wayr191 § 0 1154]
+			[wayr191 § 0 1159]
 			[]
-			[wayl192 § 0 1145]
+			[wayl192 § 0 1150]
 			[]
-			[wayr192 § 0 1229]
+			[wayr192 § 0 1234]
 			[]
-			[wayl193 § 0 1229]
+			[wayl193 § 0 1234]
 			[]
-			[wayr193 § 0 1146]
+			[wayr193 § 0 1151]
 			[]
-			[wayl194 § 0 1230]
+			[wayl194 § 0 1235]
 			[]
-			[wayr194 § 0 1166]
+			[wayr194 § 0 1171]
 			[]
-			[wayl195 § 0 1231]
+			[wayl195 § 0 1236]
 			[]
-			[wayr195 § 0 1110]
+			[wayr195 § 0 1115]
 			[]
-			[wayl196 § 0 1112]
+			[wayl196 § 0 1117]
 			[]
-			[wayr196 § 0 1111]
+			[wayr196 § 0 1116]
 			[]
-			[wayl197 § 0 1231]
+			[wayl197 § 0 1236]
 			[]
-			[wayr197 § 0 1112]
+			[wayr197 § 0 1117]
 			[]
-			[wayl198 § 0 1119]
+			[wayl198 § 0 1124]
 			[]
-			[wayr198 § 0 1231]
+			[wayr198 § 0 1236]
 			[]
-			[wayl199 § 0 1119]
+			[wayl199 § 0 1124]
 			[]
-			[wayr199 § 0 1169]
+			[wayr199 § 0 1174]
 			[]
-			[wayl200 § 0 1113]
+			[wayl200 § 0 1118]
 			[]
-			[wayr200 § 0 1112]
+			[wayr200 § 0 1117]
 			[]
-			[wayl201 § 0 1116]
+			[wayl201 § 0 1121]
 			[]
-			[wayr201 § 0 1113]
+			[wayr201 § 0 1118]
 			[]
-			[wayl202 § 0 1116]
+			[wayl202 § 0 1121]
 			[]
-			[wayr202 § 0 1114]
+			[wayr202 § 0 1119]
 			[]
-			[wayl203 § 0 1116]
+			[wayl203 § 0 1121]
 			[]
-			[wayr203 § 0 1112]
+			[wayr203 § 0 1117]
 			[]
-			[wayl204 § 0 1116]
+			[wayl204 § 0 1121]
 			[]
-			[wayr204 § 0 1111]
+			[wayr204 § 0 1116]
 			[]
-			[wayl205 § 0 1111]
+			[wayl205 § 0 1116]
 			[]
-			[wayr205 § 0 1231]
+			[wayr205 § 0 1236]
 			[]
-			[wayl206 § 0 1231]
+			[wayl206 § 0 1236]
 			[]
-			[wayr206 § 0 1230]
+			[wayr206 § 0 1235]
 			[]
-			[wayl207 § 0 1231]
+			[wayl207 § 0 1236]
 			[]
-			[wayr207 § 0 1169]
+			[wayr207 § 0 1174]
 			[]
-			[wayl208 § 0 1113]
+			[wayl208 § 0 1118]
 			[]
-			[wayr208 § 0 1169]
+			[wayr208 § 0 1174]
 			[]
-			[wayl209 § 0 1117]
+			[wayl209 § 0 1122]
 			[]
-			[wayr209 § 0 1118]
+			[wayr209 § 0 1123]
 			[]
-			[wayl210 § 0 1117]
+			[wayl210 § 0 1122]
 			[]
-			[wayr210 § 0 1170]
+			[wayr210 § 0 1175]
 			[]
-			[wayl211 § 0 1085]
+			[wayl211 § 0 1090]
 			[]
-			[wayr211 § 0 1122]
+			[wayr211 § 0 1127]
 			[]
 		[]
 	[]
