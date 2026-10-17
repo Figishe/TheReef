@@ -18,12 +18,6 @@ func void ZS_FinalSmalltalk_Loop()
         return;
     };
 
-    if RiggerMoral_IsNeutral()
-    {
-        AI_StartState(self, ZS_Smalltalk, 1, "");
-        return;
-    };
-
     Npc_PerceiveAll(self);
     var int partner;
     if (Hlp_GetInstanceID(self) == Hlp_GetInstanceID(Rigger))
@@ -96,6 +90,33 @@ func void ZS_FinalSmalltalk_Loop()
             else if (talktime < 120)
             {
                 B_Say(self, NULL, "$FinalSmalltalkGreed06");
+            };
+        }
+        else
+        {
+            if (talktime < 20)
+            {
+                B_Say(self, NULL, "$SMALLTALK01");
+            }
+            else if (talktime < 40)
+            {
+                B_Say(self, NULL, "$SMALLTALK02");
+            }
+            else if (talktime < 60)
+            {
+                B_Say(self, NULL, "$SMALLTALK03");
+            }
+            else if (talktime < 80)
+            {
+                B_Say(self, NULL, "$SMALLTALK04");
+            }
+            else if (talktime < 100)
+            {
+                B_Say(self, NULL, "$SMALLTALK05");
+            }
+            else if (talktime < 120)
+            {
+                B_Say(self, NULL, "$SMALLTALK06");
             };
         };
 
