@@ -197,12 +197,6 @@ func int MIS_Final_CanDiscussEgg()
 	return (Npc_GetDistToNpc(Rigger, Baron) <= Dist_WaypointFar);
 };
 
-func int MIS_Final_WeatherWasDiscussed()
-{
-	return Npc_KnowsInfo(hero, DIA_Rigger_CommentWeatherReport)
-		|| Npc_KnowsInfo(hero, DIA_Baron_CommentWeatherReport);
-};
-
 // ------------------ Optional grotto questions -------------------
 
 instance DIA_Baron_FinalTrialogeStart (C_INFO)
@@ -222,78 +216,35 @@ func int DIA_Baron_FinalTrialogeStart_Condition()
 
 func void DIA_Baron_FinalTrialogeStart_Info() {};
 
-instance DIA_Baron_EggQuestionNature (C_INFO)
+instance DIA_Baron_EggQuestionTransport (C_INFO)
 {
 	npc			= NPC_Baron;
-	nr			= 8;
-	condition	= DIA_Baron_EggQuestionNature_Condition;
-	information	= DIA_Baron_EggQuestionNature_Info;
+	nr			= 3;
+	condition	= DIA_Baron_EggQuestionTransport_Condition;
+	information	= DIA_Baron_EggQuestionTransport_Info;
 	permanent	= false;
 	important	= false;
-	description = "Так оно живое или неживое?";
+	description = "Почему его перевозили под водой?";
 };
 
-func int DIA_Baron_EggQuestionNature_Condition()
+func int DIA_Baron_EggQuestionTransport_Condition()
 {
 	return MIS_Final_CanDiscussEgg();
 };
 
-func void DIA_Baron_EggQuestionNature_Info()
+func void DIA_Baron_EggQuestionTransport_Info()
 {
 	TRIA_Invite(Rigger);
 	TRIA_Start();
 
-	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_NATURE_00_15"); //Так оно живое или неживое?
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_NATURE_01_10"); //Маг не обнаружил привычных признаков жизни.
-	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_NATURE_02_15"); //Это довольно уклончивый ответ.
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_NATURE_03_10"); //Другого у меня нет.
-
-	if RiggerMoral_IsGreedy()
-	{
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_NATURE_GREED_00_05"); //Значит, его можно расколоть и посмотреть, что внутри.
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_NATURE_GREED_01_10"); //Никто ничего раскалывать не будет.
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_NATURE_GREED_02_05"); //А если оболочка - только футляр? Вдруг сам артефакт гораздо меньше?
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_NATURE_GREED_03_10"); //Твои догадки не дают тебе права портить королевскую собственность.
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_NATURE_GREED_04_05"); //Да я просто спросил! Вы ведь, выходит, сами не знаете, что охраняете.
-	}
-	else if RiggerMoral_IsScared()
-	{
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_NATURE_FEAR_00_05"); //Привычных признаков? Значит, даже маг не был уверен!
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_NATURE_FEAR_01_05"); //Может, оно спит. Или ему просто нужна вода, чтобы ожить.
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_NATURE_FEAR_02_10"); //Это не живое существо.
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_NATURE_FEAR_03_05"); //Это мы уже слышали! Хоть трижды повторяй - неубедительно.
-	}
-	else
-	{
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_NATURE_NEUTRAL_00_05"); //Может, это вообще не само яйцо, а оболочка.
-		AI_Output(other, self, "DIA_RIGGER_EGG_QUESTION_NATURE_NEUTRAL_01_15"); //Или сосуд.
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_NATURE_NEUTRAL_02_10"); //Возможно. В столице это должны были выяснить маги.
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_NATURE_NEUTRAL_03_05"); //Значит, вскрывать его - не лучшая идея.
-		AI_Output(other, self, "DIA_RIGGER_EGG_QUESTION_NATURE_NEUTRAL_04_15"); //Удивительно, как оно не разбилось при крушении.
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_NATURE_NEUTRAL_05_05"); //Должно быть, оно прочнее, чем кажется.
-	};
+	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_TRANSPORT_00_15"); //Почему его перевозили под водой?
+	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_TRANSPORT_01_10"); //Только под водой артефакт остается стабильным.
+	TRIA_Next(Rigger);
+	TRIA_Wait();
+	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_TRANSPORT_02_05"); //Отлично, а мы стоим и болтаем у нестабильного!
+	TRIA_Next(Baron);
+	TRIA_Wait();
+	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_TRANSPORT_03_10"); //Поэтому и надо действовать быстро.
 
 	TRIA_Finish();
 };
@@ -320,213 +271,23 @@ func void DIA_Baron_EggQuestionBreak_Info()
 	TRIA_Start();
 
 	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_BREAK_00_15"); //Что случится, если оболочка треснет?
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_BREAK_01_10"); //Никто этого не проверял и не будет проверять.
-	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_BREAK_02_15"); //Обнадеживает.
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_BREAK_03_10"); //Поэтому груз нельзя бить о камни или резко дергать цепь.
+	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_BREAK_01_10"); //Не знаю. Проверять не будем.
+	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_BREAK_02_10"); //Цепь надо опускать очень аккуратно.
 
-	if RiggerMoral_IsGreedy()
+	if RiggerMoral_IsScared()
 	{
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_BREAK_GREED_00_05"); //А если самое ценное как раз внутри?
+		AI_Output(self, other, "DIA_BARON_EGG_QUESTION_BREAK_03_05"); //Может, вообще его не трогать тогда?
 		TRIA_Next(Baron);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_BREAK_GREED_01_10"); //Ты оглох? Я сказал: оболочку не трогать.
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_BREAK_GREED_02_05"); //Если бы маги знали, что там, то не пришлось бы так нервничать из-за простого вопроса.
-	}
-	else if RiggerMoral_IsScared()
-	{
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_BREAK_FEAR_00_05"); //Оно висело под кораблем во время крушения. Откуда мы знаем, что трещин уже нет?
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_BREAK_FEAR_01_10"); //Не знаем.
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_BREAK_FEAR_02_05"); //Тогда почему мы вообще стоим рядом с ним?
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_BREAK_FEAR_03_10"); //Потому что оставлять его здесь еще опаснее.
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_BREAK_FEAR_04_05"); //Это все не к добру. Ох, не к добру...
+		AI_Output(self, other, "DIA_BARON_EGG_QUESTION_BREAK_04_10"); //Поздно отказываться от задания.
 	}
 	else
 	{
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_BREAK_NEUTRAL_00_05"); //Цепь терлась о риф. Надо хотя бы осмотреть оболочку перед спуском.
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_BREAK_NEUTRAL_01_10"); //Осмотрим снаружи. Прикасаться к ней без необходимости не будем.
-		AI_Output(other, self, "DIA_RIGGER_EGG_QUESTION_BREAK_NEUTRAL_02_15"); //Разумная предосторожность.
-	};
-
-	TRIA_Finish();
-};
-
-instance DIA_Baron_EggQuestionPower (C_INFO)
-{
-	npc			= NPC_Baron;
-	nr			= 5;
-	condition	= DIA_Baron_EggQuestionPower_Condition;
-	information	= DIA_Baron_EggQuestionPower_Info;
-	permanent	= false;
-	important	= false;
-	description = "Что вообще делает это Яйцо?";
-};
-
-func int DIA_Baron_EggQuestionPower_Condition()
-{
-	return MIS_Final_CanDiscussEgg();
-};
-
-func void DIA_Baron_EggQuestionPower_Info()
-{
-	TRIA_Invite(Rigger);
-	TRIA_Start();
-
-	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_POWER_00_15"); //Что вообще делает это Яйцо?
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_POWER_01_10"); //Маги связывали его силу с морем и подземными толчками.
-	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_POWER_02_15"); //Связывали?
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_POWER_03_10"); //Рядом с ним менялись течения, уровень воды и погода.
-	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_POWER_04_15"); //А управлять этим они научились?
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_POWER_05_10"); //Я бы не стал раскрывать такие детали каждому встречному.
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_POWER_06_10"); //Для вас же будет спокойнее, если вы не будете этого знать.
-
-	if RiggerMoral_IsGreedy()
-	{
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_POWER_GREED_00_05"); //Значит, это оружие.
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_POWER_GREED_01_10"); //Я этого не говорил.
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_POWER_GREED_02_05"); //Штука, которая может поднять море и расколоть землю? Конечно. Просто дорогая игрушка для ученых.
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_POWER_GREED_03_05"); //Если маги умеют ей управлять, за такое стоило бы потребовать не мешок золота, а целый удел.
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_POWER_GREED_04_10"); //Груз принадлежит королю, а не тебе. Твой "удел" - это награда за его возвращение в порт.
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_POWER_GREED_05_05"); //Что-то только не видно здесь короля.
-	}
-	else if RiggerMoral_IsScared()
-	{
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_POWER_FEAR_00_05"); //Подземные толчки?
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_POWER_FEAR_01_05"); //Риф поднялся из моря и пробил корабль, а вы все еще говорите так, будто это совпадение!
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_POWER_FEAR_02_10"); //Маг не указал на то, что крушение вызвало это Яйцо.
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_POWER_FEAR_03_05"); //Потому что сбежал раньше, чем корабль развалился?
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_POWER_FEAR_04_10"); //Потому что не успел закончить исследования.
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_POWER_FEAR_05_05"); //А мы, значит, должны закончить их на себе.
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_POWER_FEAR_06_10"); //То, что груз магический, еще не означает, что в море не бывает штормов по иным причинам.
-	}
-	else
-	{
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_POWER_NEUTRAL_00_05"); //Оно может поднять шторм. А успокоить море может?
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_POWER_NEUTRAL_01_10"); //Ни шторм, ни штиль оно само по себе не вызывало. Я же сказал - маги лишь связывали артефакт с этими событиями.
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_POWER_NEUTRAL_02_05"); //Тогда это какая-то пустышка. Просто источник неприятностей.
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_POWER_NEUTRAL_03_10"); //Поэтому им должны заниматься те, кто изучает магию.
-	};
-
-	TRIA_Finish();
-};
-
-instance DIA_Baron_EggQuestionTransport (C_INFO)
-{
-	npc			= NPC_Baron;
-	nr			= 3;
-	condition	= DIA_Baron_EggQuestionTransport_Condition;
-	information	= DIA_Baron_EggQuestionTransport_Info;
-	permanent	= false;
-	important	= false;
-	description = "Почему его нельзя было положить в трюм?";
-};
-
-func int DIA_Baron_EggQuestionTransport_Condition()
-{
-	return MIS_Final_CanDiscussEgg();
-};
-
-func void DIA_Baron_EggQuestionTransport_Info()
-{
-	TRIA_Invite(Rigger);
-	TRIA_Start();
-
-	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_TRANSPORT_00_15"); //Почему его нельзя было положить в трюм?
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_TRANSPORT_01_10"); //Только под водой артефакт остается стабильным.
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_TRANSPORT_02_10"); //Его закрепили на цепи и должны были держать за бортом весь путь.
-	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_TRANSPORT_03_15"); //А в порту?
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_TRANSPORT_04_10"); //Перегрузили бы, не вынимая из воды. Маг подготовил для этого отдельную оснастку.
-
-	if RiggerMoral_IsGreedy()
-	{
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_TRANSPORT_GREED_00_05"); //Или маг просто не хотел, чтобы команда рассмотрела груз как следует.
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_TRANSPORT_GREED_01_10"); //Команда знала, что он находится за бортом.
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_TRANSPORT_GREED_02_05"); //Но не знала, что это и сколько стоит.
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_TRANSPORT_GREED_03_05"); //Очень удобно держать сокровище там, куда никто не полезет без приказа.
-	}
-	else if RiggerMoral_IsScared()
-	{
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_TRANSPORT_FEAR_00_05"); //Значит, над водой с ним что-то происходит.
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_TRANSPORT_FEAR_01_10"); //Его сила становится нестабильной.
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_TRANSPORT_FEAR_02_05"); //А сейчас оно висит над водой неизвестно сколько времени.
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_TRANSPORT_FEAR_03_05"); //Может, оно уже проснулось. Или копит силу.
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_TRANSPORT_FEAR_04_10"); //Поэтому мы и должны скорее опустить его обратно.
-	}
-	else
-	{
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_TRANSPORT_NEUTRAL_00_05"); //Цепь тянула корму и била по корпусу. Капитану это явно не нравилось.
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_TRANSPORT_NEUTRAL_01_10"); //Маг настаивал, что поднимать груз опасно.
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_TRANSPORT_NEUTRAL_02_05"); //Выходит, безопасного способа перевозки у них и не было. Был только менее опасный.
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_TRANSPORT_NEUTRAL_03_10"); //Возможно.
+		AI_Output(self, other, "DIA_BARON_EGG_QUESTION_BREAK_05_05"); //Боцман, на тебя вся надежда!
 	};
 
 	TRIA_Finish();
@@ -540,127 +301,31 @@ instance DIA_Baron_EggQuestionStormCause (C_INFO)
 	information	= DIA_Baron_EggQuestionStormCause_Info;
 	permanent	= false;
 	important	= false;
-	description = "Штурман заметил, как вода отступила от берега еще до крушения.";
+	description = "Шторм вызван артефактом?";
 };
 
 func int DIA_Baron_EggQuestionStormCause_Condition()
 {
-	return MIS_Final_CanDiscussEgg()
-		&& MIS_Final_WeatherWasDiscussed();
+	return MIS_Final_CanDiscussEgg();
 };
 
 func void DIA_Baron_EggQuestionStormCause_Info()
 {
 	TRIA_Invite(Rigger);
 	TRIA_Start();
-	TRIA_Next(Baron);
-	TRIA_Wait();
-	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_STORM_CAUSE_00_15"); //Это артефакт вызвал шторм?
-	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_STORM_CAUSE_01_15"); //Штурман заметил, как вода отступила от берега еще до крушения.
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_STORM_CAUSE_02_10"); //Мы уже никогда не узнаем. Может быть. А может и совпадение.
 
-	if RiggerMoral_IsGreedy()
+	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_STORM_CAUSE_00_15"); //Шторм вызван артефактом?
+	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_STORM_CAUSE_01_10"); //Маг говорил, что артефакт способен на такое. Но лично я не знаю наверняка.
+	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_STORM_CAUSE_02_10"); //Да и он сам, честно говоря, метался между разными теориями.
+
+	if RiggerMoral_IsScared()
 	{
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_STORM_CAUSE_GREED_00_05"); //А может, магу был нужен этот шторм.
+		AI_Output(self, other, "DIA_BARON_EGG_QUESTION_STORM_CAUSE_03_05"); //И теперь мы должны узнать вместо него?
 		TRIA_Next(Baron);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_STORM_CAUSE_GREED_01_10"); //Что?
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_STORM_CAUSE_GREED_02_05"); //Поднял бурю, ушел телепортом, а теперь отправил вас забрать свою вещь.
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_STORM_CAUSE_GREED_03_10"); //Ты совсем спятил.
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_STORM_CAUSE_GREED_04_05"); //Он единственный выжил и единственный рассказал вам, как все было.
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_STORM_CAUSE_GREED_05_05"); //Удобнее свидетеля не придумать.
-	}
-	else if RiggerMoral_IsScared()
-	{
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_STORM_CAUSE_FEAR_00_05"); //Вода отступила. Потом пришла волна, которая подняла корабль выше мачт.
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_STORM_CAUSE_FEAR_01_05"); //Какое еще доказательство вам нужно?
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_STORM_CAUSE_FEAR_02_10"); //Такое, которое отличает магию от обычного шторма.
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_STORM_CAUSE_FEAR_03_05"); //Обычного? Я видал шторма. Обычно корабли на скалы так не забрасывает!
-	}
-	else
-	{
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_STORM_CAUSE_NEUTRAL_00_05"); //Штурман описал признаки большой волны. Такое бывает и без магии.
-	};
-
-	TRIA_Finish();
-};
-
-instance DIA_Baron_EggQuestionStormUnknown (C_INFO)
-{
-	npc			= NPC_Baron;
-	nr			= 2;
-	condition	= DIA_Baron_EggQuestionStormUnknown_Condition;
-	information	= DIA_Baron_EggQuestionStormUnknown_Info;
-	permanent	= false;
-	important	= false;
-	description = "Это Яйцо вызвало шторм?";
-};
-
-func int DIA_Baron_EggQuestionStormUnknown_Condition()
-{
-	return MIS_Final_CanDiscussEgg()
-		&& !MIS_Final_WeatherWasDiscussed();
-};
-
-func void DIA_Baron_EggQuestionStormUnknown_Info()
-{
-	TRIA_Invite(Rigger);
-	TRIA_Start();
-
-	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_STORM_UNKNOWN_00_15"); //Это Яйцо вызвало шторм?
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_STORM_UNKNOWN_01_10"); //Маг считает, что могло вызвать.
-	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_STORM_UNKNOWN_02_15"); //А сам он уверен?
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_STORM_UNKNOWN_03_10"); //Нет. Крушение не оставило ему времени проверить теорию.
-
-	if RiggerMoral_IsGreedy()
-	{
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_STORM_UNKNOWN_GREED_00_05"); //Значит, вся история держится на словах единственного выжившего.
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_STORM_UNKNOWN_GREED_01_05"); //Может, Яйцо вообще ни при чем, а маг просто прикрывает собственную ошибку.
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_STORM_UNKNOWN_GREED_02_10"); //И ради этого он едва не погиб?
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_STORM_UNKNOWN_GREED_03_05"); //Ради репутации люди и не на такое идут.
-	}
-	else if RiggerMoral_IsScared()
-	{
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_STORM_UNKNOWN_FEAR_00_05"); //Не успел проверить?
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_STORM_UNKNOWN_FEAR_01_05"); //И теперь мы должны проверить вместо него?
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_QUESTION_STORM_UNKNOWN_FEAR_02_10"); //Мы должны вернуть его в воду.
-	}
-	else
-	{
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_BARON_EGG_QUESTION_STORM_UNKNOWN_NEUTRAL_00_05"); //Если опустим цепь и море успокоится, это будет доказательством?
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_BARON_EGG_QUESTION_STORM_UNKNOWN_NEUTRAL_01_10"); //Это будет доводом.
-		AI_Output(other, self, "DIA_BARON_EGG_QUESTION_STORM_UNKNOWN_NEUTRAL_02_15"); //А если не успокоится?
-		AI_Output(self, other, "DIA_BARON_EGG_QUESTION_STORM_UNKNOWN_NEUTRAL_03_10"); //К чему эти вопросы? Действовать надо - а там посмотрим.
+		AI_Output(self, other, "DIA_BARON_EGG_QUESTION_STORM_CAUSE_04_10"); //Мы должны вернуть его в воду. Это единственное правильное решение.
 	};
 
 	TRIA_Finish();

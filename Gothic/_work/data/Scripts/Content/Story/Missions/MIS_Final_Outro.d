@@ -692,12 +692,9 @@ func void MIS_Debug_Clear_Final()
     MIS_Debug_SetKnowsInfo(DIA_Rigger_AssassinationBaronDead, false);
 	MIS_Debug_Clear_FinalOutro();
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_Egg, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionNature, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionBreak, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionPower, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionTransport, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionStormCause, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionStormUnknown, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggLetsUseWinch, false);
 };
 
@@ -743,12 +740,9 @@ func void MIS_Debug_Enter_Final_Winch()
 	AI_Teleport(Baron, "SHIP_GROTTO_BARON");
 	AI_Teleport(Rigger, "SHIP_GROTTO_RIGGER");
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_Egg, true);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionNature, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionBreak, true);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionPower, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionTransport, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionStormCause, true);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionStormUnknown, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggLetsUseWinch, true);
     MIS_Final_InitBaronFight();
 };
