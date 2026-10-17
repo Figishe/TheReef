@@ -45,17 +45,46 @@ func void DIA_Rigger_Egg_Info()
 	AI_LookAt(self, "EGG");
 	TRIA_Next(Rigger);
 	TRIA_Wait();
-	AI_Output(self, other, "DIA_RIGGER_EGG_00_05"); //Вот и конец цепи.
-	AI_Output(other, self, "DIA_RIGGER_EGG_01_15"); //На яйцо похоже.
+	if (RiggerMoral_IsGreedy()
+		&& Npc_KnowsInfo(hero, DIA_Rigger_FoliantQuoteHermit)
+		&& (RiggerFoliantTheory == RIGGER_FOLIANT_THEORY_TREASURE))
+	{
+		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_GREED_00_05"); //Помнишь, я говорил про затонувший купеческий корабль?
+		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_GREED_01_05"); //Выходит, маги достали со дна не сундуки, а вот это.
+		AI_Output(other, self, "DIA_RIGGER_EGG_INTRO_FOLIANT_GREED_02_15"); //Огромное каменное яйцо?
+		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_GREED_03_05"); //А кто сказал, что оно каменное? Может, внутри жемчужина с человеческую голову.
+		TRIA_Next(Baron);
+		TRIA_Wait();
+		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_GREED_04_10"); //Внутри нет никаких сокровищ.
+	}
+	else if (RiggerMoral_IsScared()
+		&& Npc_KnowsInfo(hero, DIA_Rigger_FoliantQuoteHermit)
+		&& (RiggerFoliantTheory == RIGGER_FOLIANT_THEORY_BEAST))
+	{
+		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_FEAR_00_05"); //Я же говорил! Маги вытащили из моря детёныша какой-то твари.
+		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_FEAR_01_05"); //В книге было про море и цепи. И что мы видим? Яйцо!
+		TRIA_Next(Baron);
+		TRIA_Wait();
+		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_FEAR_02_10"); //В книге были наблюдения мага, а не сказки о чудовищах.
+		TRIA_Next(Rigger);
+		TRIA_Wait();
+		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_FEAR_03_05"); //И маг единственный пережил крушение. Как знал, от чего надо бежать!
+	}
+	else
+	{
+		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_NO_THEORY_00_05"); //Вот же хрень.
+		AI_Output(other, self, "DIA_RIGGER_EGG_INTRO_NO_THEORY_01_15"); //На яйцо похоже.
+	};
+
 	TRIA_Next(Baron);
 	TRIA_Wait();
-	AI_Output(self, other, "DIA_RIGGER_EGG_02_10"); //Это Яйцо морей. Артефакт, который мы должны вернуть.
+	AI_Output(self, other, "DIA_BARON_EGG_INTRO_BARON_ANSWER_00_10"); //Это артефакт, который мы должны вернуть.
 	TRIA_Next(Rigger);
 	TRIA_Wait();
-	AI_Output(self, other, "DIA_RIGGER_EGG_03_05"); //Вот так просто? «Артефакт»?
+	AI_Output(self, other, "DIA_BARON_EGG_INTRO_BARON_ANSWER_01_05"); //Вот так просто? «Артефакт»?
 	TRIA_Next(Baron);
 	TRIA_Wait();
-	AI_Output(self, other, "DIA_RIGGER_EGG_04_10"); //А чего ты ожидал?
+	AI_Output(self, other, "DIA_BARON_EGG_INTRO_BARON_ANSWER_02_10"); //А чего ты ожидал?
 
 	AI_WaitTillEnd(hero, self);
 	AI_Function(hero, DIA_Rigger_Egg_Info_UnlockCam);
@@ -132,35 +161,6 @@ func void DIA_Rigger_Egg_Info()
 		TRIA_Next(Baron);
 		TRIA_Wait();
 		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_07_10"); //Известно достаточно для его транспортировки.
-	};
-
-	if (Npc_KnowsInfo(hero, DIA_Rigger_FoliantQuoteHermit) && RiggerMoral_IsGreedy())
-	{
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_CALLBACK_FOLIANT_GREED_00_05"); //Помнишь, я говорил про затонувший купеческий корабль?
-		AI_Output(self, other, "DIA_RIGGER_EGG_CALLBACK_FOLIANT_GREED_01_05"); //Может, маги достали со дна не сундуки, а вот это.
-		AI_Output(other, self, "DIA_RIGGER_EGG_CALLBACK_FOLIANT_GREED_02_15"); //Огромное каменное яйцо?
-		AI_Output(self, other, "DIA_RIGGER_EGG_CALLBACK_FOLIANT_GREED_03_05"); //А кто сказал, что оно каменное? Может, внутри жемчужина размером с человеческую голову.
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_CALLBACK_FOLIANT_GREED_04_10"); //Внутри нет никаких сокровищ.
-	}
-	else if (Npc_KnowsInfo(hero, DIA_Rigger_FoliantQuoteHermit) && RiggerMoral_IsScared())
-	{
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_CALLBACK_FOLIANT_FEAR_00_05"); //Я же говорил: маги могли вытащить из моря детеныша какой-то твари.
-		AI_Output(self, other, "DIA_RIGGER_EGG_CALLBACK_FOLIANT_FEAR_01_05"); //В книге было про море и цепи. А теперь перед нами настоящее яйцо.
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_CALLBACK_FOLIANT_FEAR_02_10"); //В книге были наблюдения мага, а не сказки о чудовищах.
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_CALLBACK_FOLIANT_FEAR_03_05"); //И маг единственный пережил крушение. Как знал, от чего надо бежать!
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_CALLBACK_FOLIANT_FEAR_04_10"); //Он спасся телепортацией, когда корабль уже был обречен.
 	};
 
 	if (RiggerMoral_IsGreedy()
