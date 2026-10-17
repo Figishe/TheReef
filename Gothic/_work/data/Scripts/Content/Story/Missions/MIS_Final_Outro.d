@@ -553,11 +553,6 @@ func void MIS_Final_StartCutscene()
     Final_CutsceneStarted = true;
     MIS_Final_status = MIS_COMPLETED;
     FF_Remove(MIS_Final_MonitorBaronFight);
-    if !LoadedToReefOutro
-    {
-        MIS_Final_TransitionToOutro();
-        return;
-    };
 	DiaCAM_Disable();
 	FF_ApplyOnceExtGT(MIS_Final_StartCutsceneCamera, 100, 1);
 };
