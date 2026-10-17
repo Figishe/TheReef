@@ -469,6 +469,7 @@
 				INSTANCE OW_RiverBridge					(C_SFX_DEF) {file= "river_underbridge.wav";			vol = 50;        	};
 				INSTANCE OW_CoastLight					(C_SFX_DEF) {file= "coast_light.wav";				vol = 110;			};
 				INSTANCE OW_CoastHeavy					(C_SFX_DEF) {file= "coast_heavy.wav";				vol = 60;        	};
+				INSTANCE RF_CoastHeavy					(C_SFX_DEF) {file= "RF_COASTHEAVY.wav";				vol = 60;        	};
 				INSTANCE OW_WFallCave					(C_SFX_DEF) {file= "waterfall_cave.wav";			vol = 50;        	};
 				INSTANCE UnderwaterAmbience   	 		(C_SFX_DEF) {file= "underwater_02.wav";				vol = 60;        	};
 /* Wood: */	

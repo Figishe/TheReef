@@ -318,7 +318,7 @@ END
 			bbox3DWS=rawFloat:-10868.6631 -9172.26758 -5253.48242 4131.33691 5827.73242 9746.51758 
 			trafoOSToWSRot=raw:0000803f0000008000000000000000000000803f0000000000000080000000800000803f
 			trafoOSToWSPos=vec3:-3368.66333 -1672.26733 2246.51782
-			vobName=string:OW_COASTHEAVY
+			vobName=string:RF_COASTHEAVY
 			visual=string:
 			showVisual=bool:1
 			visualCamAlign=enum:0
@@ -340,7 +340,7 @@ END
 			sndConeAngle=float:0
 			sndVolType=enum:0
 			sndRadius=float:7500
-			sndName=string:OW_COASTHEAVY
+			sndName=string:RF_COASTHEAVY
 		[]
 		childs16=int:0
 		[% zCVobSound:zCVob 12289 32]
@@ -349,7 +349,7 @@ END
 			bbox3DWS=rawFloat:-12038.541 -9150.56641 -7807.20508 2961.4585 5849.43359 7192.79492 
 			trafoOSToWSRot=raw:0000803f0000008000000000000000000000803f0000000000000080000000800000803f
 			trafoOSToWSPos=vec3:-4538.5415 -1650.56616 -307.204834
-			vobName=string:OW_COASTHEAVY
+			vobName=string:RF_COASTHEAVY
 			visual=string:
 			showVisual=bool:1
 			visualCamAlign=enum:0
@@ -371,7 +371,7 @@ END
 			sndConeAngle=float:0
 			sndVolType=enum:0
 			sndRadius=float:7500
-			sndName=string:OW_COASTHEAVY
+			sndName=string:RF_COASTHEAVY
 		[]
 		childs17=int:0
 		[% zCVobSound:zCVob 12289 33]
@@ -380,7 +380,7 @@ END
 			bbox3DWS=rawFloat:12.3964844 -5510.07666 -5072.4668 7012.39648 1489.92322 1927.5332 
 			trafoOSToWSRot=raw:0000803f0000008000000000000000000000803f0000000000000080000000800000803f
 			trafoOSToWSPos=vec3:3512.39648 -2010.07678 -1572.4668
-			vobName=string:OW_COASTHEAVY
+			vobName=string:RF_COASTHEAVY
 			visual=string:
 			showVisual=bool:1
 			visualCamAlign=enum:0
@@ -402,7 +402,7 @@ END
 			sndConeAngle=float:0
 			sndVolType=enum:0
 			sndRadius=float:3500
-			sndName=string:OW_COASTHEAVY
+			sndName=string:RF_COASTHEAVY
 		[]
 		childs18=int:0
 		[% zCVobSound:zCVob 12289 34]
@@ -411,7 +411,7 @@ END
 			bbox3DWS=rawFloat:-1088.50024 -5593.18066 -2995.62012 5911.5 1406.81934 4004.37988 
 			trafoOSToWSRot=raw:0000803f0000008000000000000000000000803f0000000000000080000000800000803f
 			trafoOSToWSPos=vec3:2411.49976 -2093.18066 504.380005
-			vobName=string:OW_COASTHEAVY
+			vobName=string:RF_COASTHEAVY
 			visual=string:
 			showVisual=bool:1
 			visualCamAlign=enum:0
@@ -433,7 +433,7 @@ END
 			sndConeAngle=float:0
 			sndVolType=enum:0
 			sndRadius=float:3500
-			sndName=string:OW_COASTHEAVY
+			sndName=string:RF_COASTHEAVY
 		[]
 		childs19=int:0
 		[% zCVob 12289 35]
@@ -690,7 +690,7 @@ END
 			bbox3DWS=rawFloat:-3880.61865 -5505.48193 -3563.26733 3119.38135 1494.51807 3436.73267 
 			trafoOSToWSRot=raw:0000803f0000008000000000000000000000803f0000000000000080000000800000803f
 			trafoOSToWSPos=vec3:-380.618744 -2005.48193 -63.2674294
-			vobName=string:OW_COASTHEAVY
+			vobName=string:RF_COASTHEAVY
 			visual=string:
 			showVisual=bool:1
 			visualCamAlign=enum:0
@@ -712,7 +712,7 @@ END
 			sndConeAngle=float:0
 			sndVolType=enum:0
 			sndRadius=float:3500
-			sndName=string:OW_COASTHEAVY
+			sndName=string:RF_COASTHEAVY
 		[]
 		childs32=int:0
 		[% zCVobAnimate:zCVob 12289 57]
