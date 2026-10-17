@@ -668,6 +668,7 @@ func void DIA_Baron_EggQuestionStormUnknown_Info()
 
 func void MIS_Final_SayAssassinationPassword()
 {
+	AI_TurnToNpc(other, self);
 	AI_Output(other, self, "DIA_RIGGER_ASSASSINATION_SAY_PASSWORD_00_15"); //Чайки орут.
 	AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SAY_PASSWORD_01_05"); //Орут, да.
 };
@@ -715,6 +716,7 @@ func void DIA_Baron_EggFinishGreedHeroSupport_Info()
 	Info_ClearChoices(DIA_Baron_EggLetsUseWinch);
 	TRIA_Next(Baron);
 	TRIA_Wait();
+	AI_TurnToNpc(hero, self);
 	AI_Output(other, self, "DIA_BARON_EGG_FINISH_GREED_HERO_SUPPORT_00_15"); //Работа и правда непростая. Мы не на такое соглашались.
 	AI_TurnToNpc(self, other);
 	AI_Output(self, other, "DIA_BARON_EGG_FINISH_GREED_HERO_SUPPORT_01_10"); //Я не буду повторять еще раз! Мы обсудим награду позже.
@@ -783,15 +785,14 @@ func void DIA_Baron_EggLetsUseWinch_Info()
 		TRIA_Wait();
 		AI_TurnToNpc(self, Rigger); // TRIA swap magic: turn to Baron
 		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_GREED_00_05"); //Постойте. Мы так и не решили, сколько теперь стоит наша работа.
+		AI_TurnToNpc(hero, self);
 		TRIA_Next(Baron);
 		TRIA_Wait();
 		AI_TurnToNpc(self, Rigger);
 		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_GREED_01_10"); //Решим после того, как вернемся с целым грузом.
 		TRIA_Next(Rigger);
-		TRIA_Wait();
 		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_GREED_02_05"); //Сначала договоримся о долях. Потом Боцман полезет к лебедке.
 		TRIA_Next(Baron);
-		TRIA_Wait();
 		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_GREED_03_10"); //Никаких долей не будет.
 		Info_ClearChoices(DIA_Baron_EggLetsUseWinch);
 		Info_AddChoice(DIA_Baron_EggLetsUseWinch, "(промолчать)", DIA_Baron_EggFinishGreedSilence_Info);
@@ -801,28 +802,31 @@ func void DIA_Baron_EggLetsUseWinch_Info()
 	else if RiggerMoral_IsScared()
 	{
 		TRIA_Next(Rigger);
-		TRIA_Wait();
 		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_FEAR_00_05"); //Постойте! Может, отступим, пока не поздно?
+		AI_TurnToNpc(hero, self);
+		TRIA_Next(Baron);
+		TRIA_Wait();
+		AI_TurnToNpc(self, Rigger);
+		TRIA_Next(Rigger);
 		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_FEAR_01_05"); //Если оно успокаивается под водой, надо сбросить цепь на дно и забыть это все как страшный сон.
 		TRIA_Next(Baron);
-		TRIA_Wait();
 		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_FEAR_02_10"); //Мы не уничтожим королевский артефакт из-за твоих страхов.
 		TRIA_Next(Rigger);
-		TRIA_Wait();
 		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_FEAR_03_05"); //А что, если море успокоится только тогда, когда мы уйдем и перестанем его трогать?
 		TRIA_Next(Baron);
-		TRIA_Wait();
 		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_FEAR_04_10"); //Успокойся. Сейчас мы разберемся с лебедкой и дело останется за малым.
 	}
 	else
 	{
-		TRIA_Next(Rigger);
+		TRIA_Next(Baron);
 		TRIA_Wait();
+		AI_TurnToNpc(self, Rigger);
+		TRIA_Next(Rigger);
 		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_NEUTRAL_00_05"); //Ладно. Я прослежу, чтобы цепь не застряла.
+		AI_TurnToNpc(hero, self);
 		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_NEUTRAL_01_05"); //Только опускай медленно.
 		AI_Output(other, self, "DIA_RIGGER_EGG_FINISH_NEUTRAL_02_15"); //Постараюсь вас не раздавить.
 		TRIA_Next(Baron);
-		TRIA_Wait();
 		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_NEUTRAL_03_10"); //Закончили. За дело.
 	};
 
