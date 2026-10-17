@@ -729,6 +729,27 @@ func void MIS_Debug_Enter_Foliant()
 	AI_Teleport(Baron, "CAMP_REACHED_BARON");
 };
 
+func void MIS_Debug_Ascent_ApplyFoliantTheory()
+{
+	MIS_Debug_SetKnowsInfo(DIA_Rigger_FoliantQuoteHermit, TRUE);
+
+	if Npc_KnowsInfo(hero, DIA_Rigger_FoliantQuoteHermit)
+	{
+		if (!RiggerMoral_IsScared())
+		{
+			RiggerFoliantTheory = RIGGER_FOLIANT_THEORY_TREASURE;
+		}
+		else
+		{
+			RiggerFoliantTheory = RIGGER_FOLIANT_THEORY_BEAST;
+		};
+	}
+	else
+	{
+		RiggerFoliantTheory = RIGGER_FOLIANT_THEORY_NONE;
+	};
+};
+
 func void MIS_Debug_Enter_Ascent2()
 {
 	MIS_Debug_Clear_Ascent();
@@ -750,7 +771,7 @@ func void MIS_Debug_Enter_Ascent2()
 		Npc_RemoveInvItems(Rigger, ItWrMagicFoliant, Npc_HasItems(Rigger, ItWrMagicFoliant));
 	};
 	CreateInvItems(Baron, ItWrMagicFoliant, 1);
-	RiggerFoliantTheory = RIGGER_FOLIANT_THEORY_BEAST;
+	MIS_Debug_Ascent_ApplyFoliantTheory();
 
 	MIS_Ascent_status = MIS_ACTIVE;
 	MIS_Ascent_Level = 1;
@@ -778,6 +799,9 @@ func void MIS_Debug_Finish_Ascent()
 {
 	MIS_Ascent_status = MIS_COMPLETED;
 	MIS_Ascent_Level = 2;
+
+	MIS_Debug_Ascent_ApplyFoliantTheory();
+
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_AscentFoliantFound, TRUE);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_FoliantBaronComment, TRUE);
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_FoliantQuoteBaron, TRUE);

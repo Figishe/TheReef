@@ -143,10 +143,12 @@ func void StoryDebug_Goto_ShipDescent()
 
 func void StoryDebug_Goto_Final_Grotto(var int greedScore, var int fearScore)
 {
+    RiggerMoral_GreedScore = greedScore;
+	RiggerMoral_FearScore = fearScore;
     StoryDebug_Goto_ShipDescent();
     MIS_Debug_Finish_Cargo();
     MIS_Debug_RiggersGreed_HeroWillHelp();
-    MIS_Debug_Enter_Final_Grotto(greedScore, fearScore);
+    MIS_Debug_Enter_Final_Grotto();
 };
 
 func void StoryDebug_Goto_Final_GrottoGreed()

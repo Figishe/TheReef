@@ -701,7 +701,7 @@ func void MIS_Debug_Clear_Final()
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggLetsUseWinch, false);
 };
 
-func void MIS_Debug_Enter_Final_Grotto(var int greedScore, var int fearScore)
+func void MIS_Debug_Enter_Final_Grotto()
 {
 	MIS_Debug_PrepareActors();
 	MIS_Debug_Clear_Final();
@@ -709,8 +709,6 @@ func void MIS_Debug_Enter_Final_Grotto(var int greedScore, var int fearScore)
 	MIS_Cargo_status = MIS_COMPLETED;
 	MIS_Final_status = MIS_ACTIVE;
 	Final_EggDecision = EGG_STILL_HANGING;
-	RiggerMoral_GreedScore = greedScore;
-	RiggerMoral_FearScore = fearScore;
 	DisplayRiggerMoral(RiggerMoral_GetPercent());
 	Npc_ExchangeRoutine(Baron, "ship_grotto");
 	Npc_ExchangeRoutine(Rigger, "ship_grotto");
