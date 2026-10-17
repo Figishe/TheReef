@@ -30,9 +30,6 @@ func void DIA_Rigger_Egg_Info()
 
 	AI_AlignToWP(self);
 	AI_LookAt(self, "EGG");
-	AI_GotoWP(hero, "SHIP_GROTTO_HERO_TRIA");
-	AI_AlignToWP(hero);
-	AI_LookAt(hero, "EGG");
 
 	TRIA_Invite(Baron);
 	TRIA_Start();
@@ -45,6 +42,11 @@ func void DIA_Rigger_Egg_Info()
 	AI_LookAt(self, "EGG");
 	TRIA_Next(Rigger);
 	TRIA_Wait();
+	
+	AI_GotoWP(hero, "SHIP_GROTTO_HERO_TRIA");
+	AI_LookAt(hero, "EGG");
+	AI_WaitTillEnd(self, hero);
+
 	if (RiggerMoral_IsGreedy()
 		&& Npc_KnowsInfo(hero, DIA_Rigger_FoliantQuoteHermit)
 		&& (RiggerFoliantTheory == RIGGER_FOLIANT_THEORY_TREASURE))
@@ -55,6 +57,7 @@ func void DIA_Rigger_Egg_Info()
 		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_GREED_03_05"); //А кто сказал, что оно каменное? Может, внутри жемчужина с человеческую голову.
 		TRIA_Next(Baron);
 		TRIA_Wait();
+		AI_AlignToWP(self);
 		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_GREED_04_10"); //Внутри нет никаких сокровищ.
 	}
 	else if (RiggerMoral_IsScared()
@@ -742,9 +745,6 @@ func void DIA_Baron_EggLetsUseWinch_Info()
 {
 	TRIA_Invite(Rigger);
 	TRIA_Start();
-	TRIA_Next(Rigger);
-	TRIA_Wait();
-	AI_TurnToNpc(self, Rigger); // TRIA swap magic - turn to Baron
 	TRIA_Next(Baron);
 	TRIA_Wait();
 	AI_TurnToNpc(other, self);
@@ -755,6 +755,7 @@ func void DIA_Baron_EggLetsUseWinch_Info()
 	AI_Output(self, other, "DIA_BARON_EGG_LETS_USE_WINCH_04_10"); //Должно.
 	TRIA_Next(Rigger);
 	TRIA_Wait();
+	AI_TurnToNpc(self, Rigger); // TRIA swap magic - turn to Baron
 	AI_Output(self, other, "DIA_BARON_EGG_LETS_USE_WINCH_05_05"); //А если не успокоится?
 	TRIA_Next(Baron);
 	TRIA_Wait();
@@ -775,15 +776,6 @@ func void DIA_Baron_EggLetsUseWinch_Info()
 	AI_Output(other, self, "DIA_BARON_EGG_YOU_TWO_00_15"); //А вы двое?
 	AI_Output(self, other, "DIA_BARON_EGG_YOU_TWO_01_10"); //Мы останемся здесь и проследим за цепью.
 	AI_Output(self, other, "DIA_BARON_EGG_YOU_TWO_02_10"); //Если она застрянет, остановим тебя криком.
-	TRIA_Next(Rigger);
-	TRIA_Wait();
-	AI_TurnToNpc(self, Rigger); // TRIA swap magic: turn to Baron
-	AI_Output(self, other, "DIA_BARON_EGG_YOU_TWO_03_05"); //А если цепь начнет рваться?
-	AI_Output(other, self, "DIA_BARON_EGG_YOU_TWO_04_15"); //Тогда кричите громче.
-	TRIA_Next(Baron);
-	TRIA_Wait();
-	AI_TurnToNpc(self, hero);
-	AI_Output(self, other, "DIA_BARON_EGG_YOU_TWO_05_10"); //Боцман, лезь к лебедке! Время идет.
 
 	if RiggerMoral_IsGreedy()
 	{
@@ -838,6 +830,29 @@ func void DIA_Baron_EggLetsUseWinch_Info()
 	MIS_Final_EndGrottoDialogue();
 };
 
+instance DIA_Baron_EggStatus (C_INFO)
+{
+	npc			= NPC_Baron;
+	nr			= 1;
+	condition	= DIA_Baron_EggStatus_Condition;
+	information	= DIA_Baron_EggStatus_Info;
+	permanent	= true;
+	important	= false;
+	description = "Каков план?";
+};
+
+func int DIA_Baron_EggStatus_Condition()
+{
+	if MIS_Final_status != MIS_ACTIVE { return false; };
+	return Npc_KnowsInfo(hero, DIA_Baron_EggLetsUseWinch);
+};
+
+func void DIA_Baron_EggStatus_Info()
+{
+	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	AI_Output(self, other, "DIA_BARON_EGG_STATUS_00_10"); //Боцман, лезь к лебедке! Время идет.
+	AI_StopProcessInfos(self);
+};
 
 func void MIS_Final_SetChainWinchRepaired()
 {
