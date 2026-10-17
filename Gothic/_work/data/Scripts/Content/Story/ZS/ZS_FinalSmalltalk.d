@@ -1,3 +1,24 @@
+// Shared line pair and speaker; advance only after speech and its pause finish.
+var int ZS_FinalSmalltalk_Line;
+var int ZS_FinalSmalltalk_BaronTurn;
+
+func void ZS_FinalSmalltalk_Advance()
+{
+    if ZS_FinalSmalltalk_BaronTurn
+    {
+        ZS_FinalSmalltalk_BaronTurn = false;
+        ZS_FinalSmalltalk_Line += 1;
+        if (ZS_FinalSmalltalk_Line >= 6)
+        {
+            ZS_FinalSmalltalk_Line = 0;
+        };
+    }
+    else
+    {
+        ZS_FinalSmalltalk_BaronTurn = true;
+    };
+};
+
 // Final grotto variant of ZS_Smalltalk; moral state selects the line pool.
 func void ZS_FinalSmalltalk()
 {
@@ -20,7 +41,9 @@ func void ZS_FinalSmalltalk_Loop()
 
     Npc_PerceiveAll(self);
     var int partner;
-    if (Hlp_GetInstanceID(self) == Hlp_GetInstanceID(Rigger))
+    var int isRigger;
+    isRigger = (Hlp_GetInstanceID(self) == Hlp_GetInstanceID(Rigger));
+    if isRigger
     {
         partner = Hlp_GetInstanceID(Baron);
     }
@@ -35,93 +58,101 @@ func void ZS_FinalSmalltalk_Loop()
     if (partnerFound
         && (Npc_GetDistToNpc(self, other) < HAI_DIST_SMALLTALK))
     {
+        Npc_SetStateTime(self, 0);
         AI_TurnToNpc(self, other);
-        var int talktime;
-        talktime = Hlp_Random(200);
+        if ((ZS_FinalSmalltalk_BaronTurn && isRigger)
+            || (!ZS_FinalSmalltalk_BaronTurn && !isRigger))
+        {
+            AI_Wait(self, 1);
+            return;
+        };
+
+        var int lineIndex;
+        lineIndex = ZS_FinalSmalltalk_Line;
         if RiggerMoral_IsScared()
         {
-            if (talktime < 20)
+            if (lineIndex == 0)
             {
-                B_Say(self, NULL, "$FinalSmalltalkFear01");
+                B_Say(self, other, "$FinalSmalltalkFear01");
             }
-            else if (talktime < 40)
+            else if (lineIndex == 1)
             {
-                B_Say(self, NULL, "$FinalSmalltalkFear02");
+                B_Say(self, other, "$FinalSmalltalkFear02");
             }
-            else if (talktime < 60)
+            else if (lineIndex == 2)
             {
-                B_Say(self, NULL, "$FinalSmalltalkFear03");
+                B_Say(self, other, "$FinalSmalltalkFear03");
             }
-            else if (talktime < 80)
+            else if (lineIndex == 3)
             {
-                B_Say(self, NULL, "$FinalSmalltalkFear04");
+                B_Say(self, other, "$FinalSmalltalkFear04");
             }
-            else if (talktime < 100)
+            else if (lineIndex == 4)
             {
-                B_Say(self, NULL, "$FinalSmalltalkFear05");
+                B_Say(self, other, "$FinalSmalltalkFear05");
             }
-            else if (talktime < 120)
+            else if (lineIndex == 5)
             {
-                B_Say(self, NULL, "$FinalSmalltalkFear06");
+                B_Say(self, other, "$FinalSmalltalkFear06");
             };
         }
         else if RiggerMoral_IsGreedy()
         {
-            if (talktime < 20)
+            if (lineIndex == 0)
             {
-                B_Say(self, NULL, "$FinalSmalltalkGreed01");
+                B_Say(self, other, "$FinalSmalltalkGreed01");
             }
-            else if (talktime < 40)
+            else if (lineIndex == 1)
             {
-                B_Say(self, NULL, "$FinalSmalltalkGreed02");
+                B_Say(self, other, "$FinalSmalltalkGreed02");
             }
-            else if (talktime < 60)
+            else if (lineIndex == 2)
             {
-                B_Say(self, NULL, "$FinalSmalltalkGreed03");
+                B_Say(self, other, "$FinalSmalltalkGreed03");
             }
-            else if (talktime < 80)
+            else if (lineIndex == 3)
             {
-                B_Say(self, NULL, "$FinalSmalltalkGreed04");
+                B_Say(self, other, "$FinalSmalltalkGreed04");
             }
-            else if (talktime < 100)
+            else if (lineIndex == 4)
             {
-                B_Say(self, NULL, "$FinalSmalltalkGreed05");
+                B_Say(self, other, "$FinalSmalltalkGreed05");
             }
-            else if (talktime < 120)
+            else if (lineIndex == 5)
             {
-                B_Say(self, NULL, "$FinalSmalltalkGreed06");
+                B_Say(self, other, "$FinalSmalltalkGreed06");
             };
         }
         else
         {
-            if (talktime < 20)
+            if (lineIndex == 0)
             {
-                B_Say(self, NULL, "$SMALLTALK01");
+                B_Say(self, other, "$SMALLTALK01");
             }
-            else if (talktime < 40)
+            else if (lineIndex == 1)
             {
-                B_Say(self, NULL, "$SMALLTALK02");
+                B_Say(self, other, "$SMALLTALK02");
             }
-            else if (talktime < 60)
+            else if (lineIndex == 2)
             {
-                B_Say(self, NULL, "$SMALLTALK03");
+                B_Say(self, other, "$SMALLTALK03");
             }
-            else if (talktime < 80)
+            else if (lineIndex == 3)
             {
-                B_Say(self, NULL, "$SMALLTALK04");
+                B_Say(self, other, "$SMALLTALK04");
             }
-            else if (talktime < 100)
+            else if (lineIndex == 4)
             {
-                B_Say(self, NULL, "$SMALLTALK05");
+                B_Say(self, other, "$SMALLTALK05");
             }
-            else if (talktime < 120)
+            else if (lineIndex == 5)
             {
-                B_Say(self, NULL, "$SMALLTALK06");
+                B_Say(self, other, "$SMALLTALK06");
             };
         };
 
-        AI_Wait(self, 3);
-        Npc_SetStateTime(self, 0);
+        AI_Wait(self, 1);
+        AI_Function(self, ZS_FinalSmalltalk_Advance);
     }
     else if (Npc_GetStateTime(self) >= 5)
     {
