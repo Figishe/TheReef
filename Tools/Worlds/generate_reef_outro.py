@@ -183,6 +183,17 @@ def named(blocks: list[Block], field_name: bytes, name: bytes) -> Block:
     return matches[0]
 
 
+def storm_removal_reason(block: Block) -> str | None:
+    if b"zCVobSound" in block.header[1].split(b":") and block.value(b"sndName").upper() == b"RF_COASTHEAVY":
+        return "RF_COASTHEAVY"
+    visual = block.value(b"visual").upper()
+    if visual.startswith(b"COAST_WAVE_"):
+        return "COAST_WAVE_*"
+    if visual.startswith(b"WAVE_FOAM_IMPACT_") and visual.endswith(b".PFX"):
+        return "WAVE_FOAM_IMPACT_*.pfx"
+    return None
+
+
 def is_service(block: Block) -> bool:
     classes = block.header[1].split(b":")
     # Item instances supply their visuals at runtime; serialized visual/showVisual
@@ -320,6 +331,8 @@ def generate(data: bytes, radius_m: float, min_size_m: float, mesh: bytes) -> tu
         position = numbers(block, b"trafoOSToWSPos", 3)
         if block is fog:
             removed[object_id] = "FOG_SHIP"
+        elif (reason := storm_removal_reason(block)) is not None:
+            removed[object_id] = reason
         elif beyond_plane(position):
             removed[object_id] = "plane"
         elif distant(position):
@@ -383,7 +396,7 @@ def generate(data: bytes, radius_m: float, min_size_m: float, mesh: bytes) -> tu
     for block in checked_definitions.values():
         if b"zCVob" in block.header[1].split(b":") and block.header[1].split(b":")[0] != b"zCVobLevelCompo":
             position = numbers(block, b"trafoOSToWSPos", 3)
-            if beyond_plane(position) or (is_service(block) and distant(position)):
+            if storm_removal_reason(block) or beyond_plane(position) or (is_service(block) and distant(position)):
                 raise ValueError(f"excluded VOB survived generation: {block.header[3]}")
     if any(block.value(b"vobName").upper() == b"FOG_SHIP" for block in checked_definitions.values()
            if b"zCVob" in block.header[1].split(b":")):

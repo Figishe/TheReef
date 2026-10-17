@@ -15,6 +15,9 @@ python Tools/Worlds/generate_reef_outro.py
 
 - Подложка `zCVobLevelCompo` меняется на `ReefOutro.3ds`; сам level VOB сохраняется.
 - Fog zone `FOG_SHIP` удаляется.
+- Звуковые VOB с `sndName=RF_COASTHEAVY` и все VOB с visual `COAST_WAVE_*`
+  или `WAVE_FOAM_IMPACT_*.pfx`
+  удаляются независимо от расстояния и размера bbox (без учёта регистра).
 - Расстояние считается от origin `SHIP_WINCH` в XZ, в метрах
   (100 единиц координат ZEN = 1 м). Граница радиуса включена в сохраняемую область.
 - За пределами радиуса удаляются физические VOB, у которых самая длинная
