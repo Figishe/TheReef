@@ -929,10 +929,11 @@ func void UseReefCoastMap()
 
 	nDocID = 	Doc_CreateMap	();
 				Doc_SetLevel	( nDocID,	"THEREEF\REEFCOAST.ZEN" ); 
-				Doc_MapCoordinates(
-					"THEREEF\REEFCOAST.ZEN",
-					-54026.0, -35071.0, 966, 151,        // upper left
-					45973.0,  64928.0, 1541, 721         // lower right
+				Rf_MapSetCoordinates(
+					nDocID,
+					-54026, 35071, 538, 84,        // upper left
+					45973, -64928, 858, 401,        // lower right
+					1024, 762                      // source TGA size
 				);
 				Doc_SetPages	( nDocID, 1 );                         
 				Doc_SetPage 	( nDocID, 0, "RfCoastMap.tga", 	1	);  //  1 -> DO NOT SCALE 
