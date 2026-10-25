@@ -902,3 +902,39 @@ instance RiggerToken(C_Item)
 	visual 					=	"ItMi_Stuff_OldCoin_01.3DS";
 	material 				=	MAT_METAL;
 };
+
+instance ItWrReefCoastMap(C_Item)
+{	
+	name 					=	"Карта";
+	
+	mainflag 				=	ITEM_KAT_DOCS;
+	flags 					=	ITEM_MISSION;
+
+	value 					=	40;
+
+	visual 					=	"ItWr_Map_01.3DS";
+	material 				=	MAT_LEATHER;
+
+	scemeName				=	"MAP";	
+	on_state[0]				=	UseReefCoastMap;
+
+	description				= "Карта скалистого побережья";
+	TEXT[5]					= NAME_Value;
+	COUNT[5]				= value;
+};
+
+func void UseReefCoastMap()
+{
+	var int nDocID;
+
+	nDocID = 	Doc_CreateMap	();
+				Doc_SetLevel	( nDocID,	"THEREEF\REEFCOAST.ZEN" ); 
+				Doc_MapCoordinates(
+					"THEREEF\REEFCOAST.ZEN",
+					-54026.0, -35071.0, 966, 151,        // upper left
+					45973.0,  64928.0, 1541, 721         // lower right
+				);
+				Doc_SetPages	( nDocID, 1 );                         
+				Doc_SetPage 	( nDocID, 0, "RfCoastMap.tga", 	1	);  //  1 -> DO NOT SCALE 
+				Doc_Show		( nDocID 	);
+};

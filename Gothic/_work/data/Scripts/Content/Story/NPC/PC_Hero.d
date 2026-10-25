@@ -34,6 +34,7 @@ INSTANCE PC_Hero(NPC_DEFAULT)
 	Npc_SetTalentValue(self, NPC_TALENT_1H, 10);
 	Npc_SetTalentValue(self, NPC_TALENT_2H, 10);
 	CreateInvItem (self, ItKeLockpick);
+	CreateInvItem (self, ItWrReefCoastMap);
 };
 
 
