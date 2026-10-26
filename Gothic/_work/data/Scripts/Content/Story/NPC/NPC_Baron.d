@@ -189,8 +189,8 @@ func void Rtn_ship_grotto_101 ()
 
 func void Rtn_outro_101 ()
 {
-	TA_ReachPC			(00,00,	23,00,"SHIP_GROTTO_BARON");
-	TA_ReachPC			(23,00,	24,00,"SHIP_GROTTO_BARON");
+	TA_Stand			(00,00,	23,00,"SHIP_GROTTO_BARON");
+	TA_Stand			(23,00,	24,00,"SHIP_GROTTO_BARON");
 };
 
 func void Rtn_outro_rage_101 ()

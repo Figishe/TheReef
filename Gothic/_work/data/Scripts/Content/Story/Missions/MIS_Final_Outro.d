@@ -62,6 +62,7 @@ func void MIS_Final_StartupOutro()
 	{
         Wld_InsertNpc(NPC_Rigger, "SHIP_GROTTO_RIGGER");
 		Rigger = Hlp_GetNpc(NPC_Rigger);
+		Npc_ExchangeRoutine(Rigger, "outro_baron_dead");
 		// Baron is feeding fish now.
 	}
 	else
@@ -100,6 +101,10 @@ func void MIS_Final_StartupOutro()
 			if Final_EggDecision == EGG_DROPPED
 			{
 				Npc_ExchangeRoutine(Rigger, "outro_climb_up");
+			}
+			else 
+			{
+				Npc_ExchangeRoutine(Rigger, "outro_baron_alive");
 			};
 		};
 	};

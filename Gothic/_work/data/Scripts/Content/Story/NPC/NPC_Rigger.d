@@ -39,7 +39,7 @@ INSTANCE NPC_Rigger(NPC_DEFAULT)
 	
 	//-------- ai --------
 	if LoadedToReefOutro {
-		daily_routine = Rtn_outro_102;
+		daily_routine = Rtn_outro_default_102;
 	} else if ArrivedToReefCoast {
         daily_routine = Rtn_arrival_102;	
 	} else {
@@ -255,10 +255,22 @@ func void Rtn_ship_grotto_dead_102 ()
 	TA_Stand			(23,00,	24,00,"SHIP_GROTTO_RIGGER_DEAD");
 };
 
-func void Rtn_outro_102 ()
+func void Rtn_outro_default_102 ()
 {	
 	TA_FollowPC			(00,00,	23,00,"SHIP_GROTTO_RIGGER");    
 	TA_FollowPC			(23,00,	24,00,"SHIP_GROTTO_RIGGER");     
+};
+
+func void Rtn_outro_baron_dead_102 ()
+{	
+	TA_FollowPC			(00,00,	23,00,"SHIP_GROTTO_RIGGER");    
+	TA_FollowPC			(23,00,	24,00,"SHIP_GROTTO_RIGGER");     
+};
+
+func void Rtn_outro_baron_alive_102 ()
+{	
+	TA_Stand			(00,00,	23,00,"SHIP_GROTTO_RIGGER");    
+	TA_Stand			(23,00,	24,00,"SHIP_GROTTO_RIGGER");     
 };
 
 func void Rtn_outro_climb_up_102 ()
