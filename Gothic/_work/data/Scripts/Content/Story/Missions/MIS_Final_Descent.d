@@ -513,6 +513,7 @@ instance DIA_Baron_EggStatus (C_INFO)
 func int DIA_Baron_EggStatus_Condition()
 {
 	if MIS_Final_status != MIS_ACTIVE { return false; };
+	if Final_EggDecision != EGG_STILL_HANGING { return false; };
 	return Npc_KnowsInfo(hero, DIA_Baron_EggLetsUseWinch);
 };
 
