@@ -20,6 +20,7 @@
     "dependsOn": [
             "copy-ini",
             "copy-ico",
+            "copy-tools-data",
         ],
     "command": "powershell.exe",
     "args": [
@@ -40,6 +41,19 @@
         "Bypass",
         "-File",
         "${workspaceFolder}/Tools/Setup/copy_ini.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "copy-tools-data",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/Tools/Setup/copy_tools_data.ps1"
       ],
       "problemMatcher": []
     },
