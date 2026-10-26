@@ -144,7 +144,7 @@ instance DIA_Baron_OutroChainLoweredIntro (C_INFO)
 	condition = DIA_Baron_OutroChainLoweredIntro_Condition;
 	information = DIA_Baron_OutroChainLoweredIntro_Info;
 	permanent = false;
-	important = false; // temp for testing
+	important = true;
 };
 
 func int DIA_Baron_OutroChainLoweredIntro_Condition()
