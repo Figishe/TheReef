@@ -431,15 +431,7 @@ func void DIA_Baron_EggLetsUseWinch_Info()
 	AI_Output(self, other, "DIA_BARON_EGG_LETS_USE_WINCH_08_10"); //Подведем сюда лодку. Обвяжем его веревками и снимем с цепи.
 	AI_Output(self, other, "DIA_BARON_EGG_LETS_USE_WINCH_09_10"); //Закрепим веревки по обоим бортам. Артефакт пойдет за лодкой, оставаясь в воде.
 	AI_Output(other, self, "DIA_BARON_EGG_LETS_USE_WINCH_10_15"); //Значит, мне обратно наверх.
-
-	TRIA_Next(Rigger);
-	TRIA_Wait();
-	AI_TurnToNpc(self, hero);
-	AI_Output(self, other, "DIA_RIGGER_EGG_LADDER_HINT_00_05"); //Если не хочешь лезть назад через пещеру - поднимайся по вантам.
-	AI_Output(self, other, "DIA_RIGGER_EGG_LADDER_HINT_01_05"); //Мы спустились по скале и весьма удобно. Выйдешь из грота - увидишь сеть.
-
-	TRIA_Next(Baron);
-	TRIA_Wait();
+	
 	AI_Output(other, self, "DIA_BARON_EGG_YOU_TWO_00_15"); //А вы двое?
 	AI_Output(self, other, "DIA_BARON_EGG_YOU_TWO_01_10"); //Мы останемся здесь и проследим за цепью.
 	AI_Output(self, other, "DIA_BARON_EGG_YOU_TWO_02_10"); //Если она застрянет, остановим тебя криком.
@@ -522,6 +514,31 @@ func void DIA_Baron_EggStatus_Info()
 	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
 	AI_Output(self, other, "DIA_BARON_EGG_STATUS_00_10"); //Боцман, лезь к лебедке! Время идет.
 	AI_StopProcessInfos(self);
+};
+
+instance DIA_Rigger_EggLadderHint (C_INFO)
+{
+	npc			= NPC_Rigger;
+	nr			= 2;
+	condition	= DIA_Rigger_EggLadderHint_Condition;
+	information	= DIA_Rigger_EggLadderHint_Info;
+	permanent	= true;
+	important	= false;
+	description = "Как мне подняться к кораблю?"; 
+};
+
+func int DIA_Rigger_EggLadderHint_Condition()
+{
+	if MIS_Final_status != MIS_ACTIVE { return false; };
+	if Final_EggDecision != EGG_STILL_HANGING { return false; };
+	return Npc_KnowsInfo(hero, DIA_Baron_EggLetsUseWinch);
+};
+
+func void DIA_Rigger_EggLadderHint_Info()
+{
+	AI_Output(hero, self, "DIA_RIGGER_EGG_LADDER_HINT_00_15"); //Как мне подняться к кораблю?
+	AI_Output(self, other, "DIA_RIGGER_EGG_LADDER_HINT_01_05"); //Если не хочешь лезть назад через пещеру - поднимайся по вантам.
+	AI_Output(self, other, "DIA_RIGGER_EGG_LADDER_HINT_02_05"); //Ты увидишь лестницу, когда выйдешь из грота. Держится крепко - не сомневайся!
 };
 
 func void MIS_Final_SetChainWinchRepaired()
