@@ -142,8 +142,8 @@ func void Rtn_slope_below_102 ()
 
 func void Rtn_detour_ship_observe_102 ()
 {
-	TA_GuidePC			(00,00,	23,00,"DETOUR_SHIP_OBSERVE_RIGGER");
-	TA_GuidePC			(23,00,	24,00,"DETOUR_SHIP_OBSERVE_RIGGER");
+	TA_GuidePC			(00,00,	23,00,"DETOUR_SHIP_OBSERVE_APPROACH");
+	TA_GuidePC			(23,00,	24,00,"DETOUR_SHIP_OBSERVE_APPROACH");
 };
 
 func void Rtn_detour_return_for_baron_102 ()

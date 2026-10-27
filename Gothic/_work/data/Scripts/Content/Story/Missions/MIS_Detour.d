@@ -264,8 +264,8 @@ instance DIA_Rigger_WreckFirstImpression (C_INFO)
 	nr			= 3;
 	condition	= DIA_Rigger_WreckFirstImpression_Condition;
 	information	= DIA_Rigger_WreckFirstImpression_Info;
-	permanent	= FALSE;
-	important	= TRUE;
+	permanent	= false;
+	important	= true;
 };
 
 func int DIA_Rigger_WreckFirstImpression_Condition()
@@ -275,15 +275,26 @@ func int DIA_Rigger_WreckFirstImpression_Condition()
 		return FALSE;
 	};
 
-	return ((Npc_GetDistToWP(hero, "DETOUR_SHIP_OBSERVE_RIGGER") < Dist_WaypointMid)
-		&& (Npc_GetDistToWP(Rigger, "DETOUR_SHIP_OBSERVE_RIGGER") < Dist_WaypointMid));
+	return ((Npc_GetDistToWP(hero, "DETOUR_SHIP_OBSERVE_APPROACH") < Dist_WaypointFar)
+		&& (Npc_GetDistToWP(Rigger, "DETOUR_SHIP_OBSERVE_APPROACH") < Dist_WaypointMid));
+};
+
+func void DIA_Rigger_WreckFirstImpression_StopCinematicCam()
+{
+	Wld_SendUntrigger("CAM_DETOUR_SHIP_OBSERVE");
+	DiaCAM_Enable();
 };
 
 func void DIA_Rigger_WreckFirstImpression_Info()
 {
 	Wld_SendTrigger("CAM_DETOUR_SHIP_OBSERVE");
+	DiaCAM_Disable();
+	AI_GotoWP(Rigger, "DETOUR_SHIP_OBSERVE_RIGGER");
+	AI_PointAt(Rigger, "SHIP_WINCH");
+	AI_GotoWP(hero, "DETOUR_SHIP_OBSERVE_HERO");
+	AI_WaitTillEnd(Rigger, hero);
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_00_05"); //Черт! Это он? 
-	AI_Wait(Rigger, 4);
+	AI_StopPointAt(Rigger);
 	AI_Output(hero, Rigger, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_01_15"); //Такое ни с чем не спутаешь.
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_02_05"); //Да тут пол сотни метров! Это невозможно!
 	AI_RiggerMoral_AddFear(Rigger, 50); // Chapter 1 to 2 transition: Wreck first view
@@ -292,6 +303,7 @@ func void DIA_Rigger_WreckFirstImpression_Info()
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_05_05"); //Я вернусь назад за бароном. У меня появились к нему некоторые вопросы.
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_06_05"); //Ты пока пройди вперед, ладно? Погода портится. Нам точно понадобится место для лагеря с крышей над головой.
 	AI_Output(hero, Rigger, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_07_15"); //Хорошо, я поищу, где разбить лагерь.
+	AI_Function(Rigger, DIA_Rigger_WreckFirstImpression_StopCinematicCam);
 	AI_StopProcessInfos(self);
 	AI_Function(self, StartChapterTwo);
 };
@@ -814,9 +826,9 @@ func void MIS_Debug_Enter_Wreck()
     Npc_ExchangeRoutine(Baron, "road_rockslide_headache");
     Npc_ExchangeRoutine(Rigger, "detour_ship_observe");
 	SetWorldTimeFrozen(TIME_LIGHT_RAIN_H, TIME_LIGHT_RAIN_M);
-    AI_Teleport(hero, "DETOUR_SHIP_OBSERVE_RIGGER");
+    AI_Teleport(hero, "DETOUR_SHIP_OBSERVE_APPROACH");
     AI_Teleport(Baron, "ROAD_ROCKSLIDE_BARON");
-    AI_Teleport(Rigger, "DETOUR_SHIP_OBSERVE_RIGGER");
+    AI_Teleport(Rigger, "DETOUR_SHIP_OBSERVE_APPROACH");
 };
 
 // ---- 
