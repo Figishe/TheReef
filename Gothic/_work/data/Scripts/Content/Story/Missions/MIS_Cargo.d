@@ -665,6 +665,25 @@ func void DIA_Baron_ChainOrderIgnored_Info()
 	AI_Function(hero, MIS_Cargo_StartChainDescent);
 };
 
+func void MIS_Cargo_HeroesAdvancedToTheGrotto()
+{
+	Cargo_CaveDescentPassed = true;
+	MIS_Cargo_status = MIS_COMPLETED;
+	MIS_Final_status = MIS_ACTIVE;
+
+	Wld_SendTrigger("MOVER_RATLINES");
+
+	Wld_InsertNpc(Harpie, "SHIP_L4_002");
+	Wld_InsertNpc(Harpie, "SHIP_WINCH_HERO_CLOSE");
+	Wld_InsertNpc(Harpie, "SHIP_L2_005");
+
+	Npc_ExchangeRoutine(Baron, "ship_grotto");
+	Npc_ExchangeRoutine(Rigger, "ship_grotto");
+	Npc_ClearAIQueue(Baron);
+	Npc_ClearAIQueue(Rigger);
+	AI_Teleport(Baron, "SHIP_GROTTO_BARON");
+	AI_Teleport(Rigger, "SHIP_GROTTO_RIGGER");
+};
 
 func void TRIGGER_SHIP_DESCENT_CAVE_CLIFF()
 {
@@ -675,18 +694,7 @@ func void TRIGGER_SHIP_DESCENT_CAVE_CLIFF()
 	};
 
 	LogOnscreen("TRIGGER_SHIP_DESCENT_CAVE_CLIFF: Passed!");
-	Cargo_CaveDescentPassed = true;
-	MIS_Cargo_status = MIS_COMPLETED;
-	MIS_Final_status = MIS_ACTIVE;
-
-	Wld_SendTrigger("MOVER_RATLINES");
-	
-	Npc_ExchangeRoutine(Baron, "ship_grotto");
-	Npc_ExchangeRoutine(Rigger, "ship_grotto");
-	Npc_ClearAIQueue(Baron);
-	Npc_ClearAIQueue(Rigger);
-	AI_Teleport(Baron, "SHIP_GROTTO_BARON");
-	AI_Teleport(Rigger, "SHIP_GROTTO_RIGGER");
+	MIS_Cargo_HeroesAdvancedToTheGrotto();
 
 	AI_Output(hero, null, "DIA_RIGGER_SHIP_DESCENT_CAVE_SLOPE_00_15"); //Подняться тут назад будет непросто.
 };
@@ -990,6 +998,5 @@ func void MIS_Debug_Finish_Cargo()
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainFirstLook, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ChainStuckReport, true);
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_ShipDescent, true);
-	Npc_ExchangeRoutine(Rigger, "ship_fetch_ropes");
-	Wld_SendTrigger("MOVER_RATLINES");
+	MIS_Cargo_HeroesAdvancedToTheGrotto();
 };
