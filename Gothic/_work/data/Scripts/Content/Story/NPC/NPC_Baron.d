@@ -29,6 +29,8 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	self.aivar[AIV_IMPORTANT] = true;
 	self.aivar[AIV_INSTANT_DEATH] = true;
 
+	fight_tactic = FAI_HUMAN_RANGED;
+
 	//-------- talente --------
 		
 	Npc_SetTalentSkill (self, NPC_TALENT_1H,1);
@@ -36,7 +38,6 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	Npc_SetTalentValue (self, NPC_TALENT_CROSSBOW, 100);	
 	
 	//-------- inventory --------
-	EquipItem     (self, ItMwRf_1H_Sword_Baron);
 
 	if MIS_Crossbow_status != MIS_FAILED
 	{
@@ -49,13 +50,14 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 		};
 		CreateInvItems(self, ItAmBolt, 3000);
 		EquipItem(self, ItRw_Crossbow_Baron);
-		fight_tactic = FAI_HUMAN_RANGED;
 	} 
 	else 
 	{
 		LogMessage("MIS_Crossbow failed, skip equipping Baron's crossbow");
 		fight_tactic = FAI_HUMAN_STRONG;
 	};
+
+	EquipItem     (self, ItMwRf_1H_Sword_Baron);
 	
 	//-------- ai --------
 	if LoadedToReefOutro {
