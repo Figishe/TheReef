@@ -721,29 +721,47 @@ func void MIS_Debug_Enter_Final_Grotto()
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_GreedRingFound, true);
 };
 
+func void MIS_Debug_Final_Winch_ClearHarpies()
+{
+	B_KillNpc(Harpie_Ship_10);
+	B_KillNpc(Harpie_Ship_9);
+	B_KillNpc(Harpie_Ship_8);
+};
+
 func void MIS_Debug_Enter_Final_Winch()
 {
 	MIS_Debug_PrepareActors();
 	MIS_Debug_Clear_Final();
+
 	Kapitel = 3;
 	MIS_Cargo_status = MIS_COMPLETED;
 	MIS_Final_status = MIS_ACTIVE;
 	Final_EggDecision = EGG_STILL_HANGING;
+
 	DisplayRiggerMoral(RiggerMoral_GetPercent());
+
 	Npc_ExchangeRoutine(Baron, "ship_grotto");
 	Npc_ExchangeRoutine(Rigger, "ship_grotto");
+
 	Final_GrottoTrialogueStarted = true;
 	Final_GrottoTrialogueFinished = true;
+
 	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);
+	
 	CreateInvItems(hero, ItMi_Alchemy_Moleratlubric_01, 1);
+
 	AI_Teleport(hero, "SHIP_WINCH_HERO_CLOSE");
 	AI_Teleport(Baron, "SHIP_GROTTO_BARON");
 	AI_Teleport(Rigger, "SHIP_GROTTO_RIGGER");
+
+	MIS_Debug_Final_Winch_ClearHarpies();
+
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_Egg, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionBreak, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionTransport, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionStormCause, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggLetsUseWinch, true);
+
     MIS_Final_InitBaronFight();
 };
 

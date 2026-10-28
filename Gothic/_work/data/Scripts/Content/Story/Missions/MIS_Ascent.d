@@ -40,6 +40,24 @@ instance Harpie_Ship_7 (Mst_Default_Harpie)
 	Npc_SetToFistMode(self);
 };
 
+instance Harpie_Ship_8 (Mst_Default_Harpie)
+{
+	Set_Harpie_Visuals();
+	Npc_SetToFistMode(self);
+};
+
+instance Harpie_Ship_9 (Mst_Default_Harpie)
+{
+	Set_Harpie_Visuals();
+	Npc_SetToFistMode(self);
+};
+
+instance Harpie_Ship_10 (Mst_Default_Harpie)
+{
+	Set_Harpie_Visuals();
+	Npc_SetToFistMode(self);
+};
+
 
 instance DIA_Rigger_AscentBaseCargo (C_INFO)
 {

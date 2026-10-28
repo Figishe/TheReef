@@ -673,9 +673,9 @@ func void MIS_Cargo_HeroesAdvancedToTheGrotto()
 
 	Wld_SendTrigger("MOVER_RATLINES");
 
-	Wld_InsertNpc(Harpie, "SHIP_L4_002");
-	Wld_InsertNpc(Harpie, "SHIP_WINCH_HERO_CLOSE");
-	Wld_InsertNpc(Harpie, "SHIP_L2_005");
+	Wld_InsertNpc(Harpie_Ship_8, "SHIP_L4_002");
+	Wld_InsertNpc(Harpie_Ship_9, "SHIP_WINCH_HERO_CLOSE");
+	Wld_InsertNpc(Harpie_Ship_10, "SHIP_L2_005");
 
 	Npc_ExchangeRoutine(Baron, "ship_grotto");
 	Npc_ExchangeRoutine(Rigger, "ship_grotto");
