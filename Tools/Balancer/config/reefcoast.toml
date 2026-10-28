@@ -78,12 +78,12 @@ ranged = true
 [[items]]
 instance = "RF_ARMOR_BARN"
 category = "armor"
-discovery_probability = 0.35
+discovery_probability = 0.9
 
 [[items]]
 instance = "RF_ARMOR_GROTTO"
 category = "armor"
-discovery_probability = 0.35
+discovery_probability = 0.3
 
 [[items]]
 instance = "RF_ARMOR_CAMP"
