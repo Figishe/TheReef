@@ -392,6 +392,13 @@ Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\DaedalusMock\tests\i
 Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\DaedalusMock\tests -q
 ```
 
+Parsed script ASTs are cached in `src/daedalus_mock/__pycache__/daedalus_ast`.
+The cache is refreshed when script content, parser, grammar, AST definitions,
+or Python version changes. The first run rebuilds missing entries; subsequent
+runs reuse them. Deleting this directory is safe. Linked symbols and game state
+are rebuilt for each load. Parsed ZEN data is reused only within a process,
+by file content, with a separate Waynet object for every game.
+
 In VS Code, `Ctrl+Shift+B` runs the TheReef integration tests and then builds
 Output Units. If an integration test fails, the Output Units task is not
 started. Use `Tasks: Run Test Task` to run the complete `test-daedalus-mock`

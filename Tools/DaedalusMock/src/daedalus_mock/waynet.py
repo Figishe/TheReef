@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, fields, is_dataclass
+from functools import lru_cache
 import json
 from math import dist
 from pathlib import Path
@@ -146,6 +147,14 @@ class Waynet:
                 f"cannot load waynet {source}: {error}"
             ) from error
 
+        waypoints, edges, triggers = cls._parse_zen(source, text)
+        return cls(waypoints, edges, triggers)
+
+    @staticmethod
+    @lru_cache(maxsize=8)
+    def _parse_zen(
+        source: Path, text: str,
+    ) -> tuple[tuple[Waypoint, ...], tuple[tuple[str, str], ...], tuple[ScriptTrigger, ...]]:
         lines = text.splitlines()
         header = "\n".join(lines[:12]).casefold()
         if (
@@ -228,7 +237,7 @@ class Waynet:
                 continue
             values = _zen_object_fields(lines, index)
             triggers.append(_zen_script_trigger(source, values))
-        return cls((*objects.values(), *freepoints), edges, triggers)
+        return tuple((*objects.values(), *freepoints)), tuple(edges), tuple(triggers)
 
     def __getitem__(self, name: str) -> Waypoint:
         try:
@@ -418,10 +427,20 @@ def _waypoint_argument_index(
 
 
 def _walk(value: object) -> Iterator[object]:
-    yield value
-    if isinstance(value, tuple):
-        for item in value:
-            yield from _walk(item)
-    elif is_dataclass(value):
-        for field in fields(value):
-            yield from _walk(getattr(value, field.name))
+    # Only syntax nodes can contain calls/assignments. Do not traverse source
+    # positions, paths, names and scalar metadata, or recurse through generators.
+    pending = [value]
+    while pending:
+        node = pending.pop()
+        if isinstance(node, tuple):
+            pending.extend(reversed(node))
+        elif is_dataclass(node) and not isinstance(node, ast.SourceSpan):
+            yield node
+            pending.extend(
+                getattr(node, name) for name in reversed(_child_fields(type(node)))
+            )
+
+
+@lru_cache(maxsize=None)
+def _child_fields(node_type: type) -> tuple[str, ...]:
+    return tuple(field.name for field in fields(node_type) if field.name != "span")

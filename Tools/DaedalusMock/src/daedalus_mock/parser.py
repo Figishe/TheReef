@@ -1,7 +1,13 @@
 from __future__ import annotations
 
 import ast as python_ast
+from functools import lru_cache
+from hashlib import sha256
+import os
 from pathlib import Path
+import pickle
+import sys
+import tempfile
 from typing import Any
 
 from lark import Lark, Token, Transformer, UnexpectedInput, v_args
@@ -290,7 +296,12 @@ _PARSER = Lark.open(
 
 
 def parse_source(text: str, path: Path | str = Path("<memory>")) -> ast.Module:
-    source_path = Path(path)
+    return _parse_source(text, Path(path))
+
+
+@lru_cache(maxsize=256)
+def _parse_source(text: str, source_path: Path) -> ast.Module:
+    # AST nodes are frozen; cache by content so edited documents cannot go stale.
     try:
         tree = _PARSER.parse(text)
     except UnexpectedInput as error:
@@ -303,5 +314,50 @@ def parse_source(text: str, path: Path | str = Path("<memory>")) -> ast.Module:
     return ast.Module(source_path, declarations)
 
 
+_CACHE_DIR = Path(__file__).with_name("__pycache__") / "daedalus_ast"
+_CACHE_VERSION = sha256(
+    Path(__file__).read_bytes()
+    + Path(ast.__file__).read_bytes()
+    + Path(__file__).with_name("grammar.lark").read_bytes()
+    + sys.version.encode()
+).digest()
+
+
+@lru_cache(maxsize=256)
 def parse_document(document: SourceDocument) -> ast.Module:
-    return parse_source(document.text, document.relative_path)
+    # Keep only immutable syntax on disk. Linking and runtime state stay fresh.
+    key = sha256(str(document.path).encode()).hexdigest()
+    digest = sha256(
+        _CACHE_VERSION
+        + str(document.relative_path).encode()
+        + document.text.encode("utf-8")
+    ).digest()
+    cache_path = _CACHE_DIR / f"{key}.pickle"
+    try:
+        with cache_path.open("rb") as stream:
+            if stream.read(len(digest)) == digest:
+                module = pickle.load(stream)
+                if isinstance(module, ast.Module):
+                    return module
+    except (OSError, EOFError, pickle.UnpicklingError, AttributeError, ValueError, TypeError):
+        pass
+
+    module = parse_source(document.text, document.relative_path)
+    temporary = None
+    try:
+        _CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=_CACHE_DIR, delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(digest)
+            pickle.dump(module, stream, protocol=pickle.HIGHEST_PROTOCOL)
+        os.replace(temporary, cache_path)
+    except OSError:
+        # Read-only installations must still be able to parse scripts.
+        pass
+    finally:
+        if temporary is not None:
+            try:
+                temporary.unlink(missing_ok=True)
+            except OSError:
+                pass
+    return module
