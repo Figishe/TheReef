@@ -9,6 +9,9 @@ func void MIS_Final_OutroBaronAttacksHero()
 
 func void MIS_Final_RiggerAttacksBaron()
 {
+    if !Hlp_IsValidNpc(Rigger) || !Hlp_IsValidNpc(Baron) { return; };
+    if Npc_IsDead(Rigger) || Npc_IsDead(Baron) { return; };
+
     RiggerSelectiveDamage_Activate();
     Rigger.guild = GIL_ORG;
     Npc_PercDisable(Rigger, PERC_ASSESSPLAYER);
