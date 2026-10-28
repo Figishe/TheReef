@@ -66,6 +66,7 @@ def _parser() -> argparse.ArgumentParser:
             "combat",
             "power",
             "survival",
+            "final-battle",
             "all",
         ),
         default="all",
@@ -306,7 +307,7 @@ def _armor_console_frame(frame: pd.DataFrame) -> pd.DataFrame:
     return frame[
         [
             "chapter", "stage", "sector", "nearest_wp", "source",
-            "instance", "display_name", "protection_blunt",
+            "instance", "display_name", "discovery_probability", "protection_blunt",
             "protection_edge", "protection_point", "protection_fire",
             "protection_magic",
         ]
@@ -390,6 +391,29 @@ def _weapon_markdown_body(weapons: pd.DataFrame) -> str:
     return "\n\n".join(sections)
 
 
+def _final_battle_markdown_body(frame: pd.DataFrame) -> str:
+    outgoing = frame[[
+        "profile", "strength", "dexterity", "baron_hp", "attack_kind",
+        "player_weapon", "player_normal_damage", "player_critical_damage",
+        "hits_to_kill_baron_normal", "hits_to_kill_baron_critical",
+        "expected_hits_to_kill_baron",
+    ]].drop_duplicates()
+    incoming = frame[[
+        "scenario", "profile", "player_hp", "player_armor", "player_defense",
+        "baron_critical_chance", "baron_normal_damage", "baron_critical_damage",
+        "hits_to_kill_player_normal", "hits_to_kill_player_critical",
+        "expected_hits_to_kill_player",
+    ]].drop_duplicates()
+    return (
+        "### Player hits to kill Baron\n\n"
+        "_Baron's protection is the same in both equipment scenarios._\n\n"
+        + _markdown_table(outgoing.round(2))
+        + "\n\n### Baron hits to kill player\n\n"
+        "_Counts include the lethal hit._\n\n"
+        + _markdown_table(incoming.round(2))
+    )
+
+
 def _markdown_report(
     report: str,
     items: pd.DataFrame,
@@ -400,6 +424,7 @@ def _markdown_report(
     power: pd.DataFrame,
     armors: pd.DataFrame,
     survival: pd.DataFrame,
+    final_battle: pd.DataFrame | None = None,
 ) -> str:
     sections: list[str] = ["# TheReef balance report"]
     if report in ("items", "all"):
@@ -454,6 +479,15 @@ def _markdown_report(
             "damage per hit. Permanent PROT is added to the equipped armor._\n\n"
             f"{survival_body}"
         )
+    if report in ("final-battle", "all") and final_battle is not None:
+        sections.append(
+            "## Final Baron duel\n\n"
+            "_Solo duel, full player HP; Baron at full / 75% HP (greedy Rigger branch). "
+            "Weapons maximize expected DPS after protection; armor follows configured discovery probabilities. "
+            "Expected hits include critical chance; blank counts mean blocked. "
+            "The outro respawns Baron with a crossbow regardless of the earlier quest choice._\n\n"
+            + _final_battle_markdown_body(final_battle)
+        )
     return "\n\n".join(sections) + "\n"
 
 
@@ -467,15 +501,15 @@ def main(argv: list[str] | None = None) -> int:
     progression = build_progression_frame(items, config)
     weapons = pd.DataFrame()
     armors = pd.DataFrame()
-    if args.report in ("weapons", "power", "survival", "all"):
+    if args.report in ("weapons", "power", "survival", "final-battle", "all"):
         from .daedalus_items import load_item_definitions
 
         definitions, armor_definitions = load_item_definitions(
             args.item_manifest, args.item_externals
         )
-        if args.report in ("weapons", "power", "all"):
+        if args.report in ("weapons", "power", "final-battle", "all"):
             weapons = build_weapon_frame(world, config, definitions, progression)
-        if args.report in ("survival", "all"):
+        if args.report in ("survival", "final-battle", "all"):
             armors = build_armor_frame(world, config, armor_definitions)
     monsters = pd.DataFrame()
     combat = pd.DataFrame()
@@ -506,6 +540,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.report in ("survival", "all"):
         survival = build_player_survival_frame(progression, armors, monsters)
 
+    final_battle = pd.DataFrame()
+    if args.report in ("final-battle", "all"):
+        from .final_battle import load_baron, build_final_battle_frame
+
+        baron = load_baron(args.content_root, args.item_manifest, args.item_externals)
+        final_battle = build_final_battle_frame(
+            progression, weapons, definitions, armor_definitions, armors, config, baron,
+        )
+
     if args.markdown:
         args.markdown.parent.mkdir(parents=True, exist_ok=True)
         args.markdown.write_text(
@@ -519,6 +562,7 @@ def main(argv: list[str] | None = None) -> int:
                 power,
                 armors,
                 survival,
+                final_battle,
             ),
             encoding="utf-8",
         )
@@ -560,6 +604,8 @@ def main(argv: list[str] | None = None) -> int:
                 "Enemy hits to kill player",
                 _survival_console_frame(survival),
             )
+        if args.report in ("final-battle", "all"):
+            _print_frame("Final Baron duel", final_battle)
     if args.csv:
         if args.report == "all":
             raise SystemExit(
@@ -573,6 +619,7 @@ def main(argv: list[str] | None = None) -> int:
             "combat": combat,
             "power": power,
             "survival": survival,
+            "final-battle": final_battle,
         }[args.report]
         args.csv.parent.mkdir(parents=True, exist_ok=True)
         selected.to_csv(args.csv, index=False)
