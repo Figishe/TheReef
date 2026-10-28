@@ -4,7 +4,7 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	name			= NPC_Baron_NAME;
 	Npctype			= NPCTYPE_FRIEND;
 	guild			= GIL_EBR;
-	level			= 999;
+	level			= 100;
 	voice			= 10;
 	id			    = 101;
 	flags			= NPC_FLAG_IMMORTAL;

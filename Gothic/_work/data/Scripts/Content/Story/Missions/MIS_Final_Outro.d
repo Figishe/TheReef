@@ -32,6 +32,20 @@ func void MIS_Final_PrintDebugStatus()
     LogOnscreen(message);
 };
 
+func void MIS_Final_StartWeatherCalmDownCutsceneCamera()
+{
+	Wld_SendTrigger("CAM_WEATHER_CALM_DOWN");
+};
+
+func void MIS_Final_StartWeatherCalmDownCutscene()
+{
+	FF_ApplyOnceExtGT(MIS_Final_StartWeatherCalmDownCutsceneCamera, 100, 1);
+	AI_Wait(hero, 1);
+	AI_PlayAni(hero, "R_SCRATCHLSHOULDER");
+	AI_Wait(hero, 1);
+	AI_PlayAni(hero, "R_SCRATCHHEAD");
+};
+
 func void MIS_Final_InitOutro()
 {
     MIS_Final_PrintDebugStatus();
@@ -40,15 +54,19 @@ func void MIS_Final_InitOutro()
         FF_ApplyOnceExtGT(MIS_Final_StartCutsceneCamera, 100, 1);
         return;
     };
+
     if !Final_BaronKilledBeforeOutro
     {
         FF_ApplyOnceExt(MIS_Final_MonitorBaronFight, 250, -1);
-    };
+    };	
+
+	MIS_Final_StartWeatherCalmDownCutscene();
 };
 
 func void MIS_Final_StartupOutro()
 {
 	// one time per story
+	
 	if Final_EggDecision == EGG_LOWERED
 	{
 		Wld_SendTrigger("CHAIN_LOWER");
@@ -57,6 +75,9 @@ func void MIS_Final_StartupOutro()
 	{
 		Wld_SendTrigger("CHAIN_DROP");
 	};
+	
+	// crash!
+	// MIS_Final_StartWeatherCalmDownCutscene();
 
 	if Final_BaronKilledBeforeOutro
 	{
@@ -97,6 +118,7 @@ func void MIS_Final_StartupOutro()
 		{
 			Wld_InsertNpc(NPC_Rigger, "SHIP_GROTTO_RIGGER");
 			Rigger = Hlp_GetNpc(NPC_Rigger);
+			AI_Wait(Rigger, 3);
 
 			if Final_EggDecision == EGG_DROPPED
 			{
