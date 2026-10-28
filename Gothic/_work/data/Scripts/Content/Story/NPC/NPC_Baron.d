@@ -26,9 +26,7 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	//			body mesh     ,bdytex,skin,head mesh     ,headtex,teethtex,ruestung	
 	Mdl_SetVisualBody (self,"hum_body_Naked0", 0, 1,"Hum_Head_FatBald", 79,  1, REEF_ARMOR_BARON);
 
-    fight_tactic	=	FAI_HUMAN_RANGED;
-	
-	self.aivar[AIV_IMPORTANT] = TRUE;
+	self.aivar[AIV_IMPORTANT] = true;
 	self.aivar[AIV_INSTANT_DEATH] = true;
 
 	//-------- talente --------
@@ -38,9 +36,26 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	Npc_SetTalentValue (self, NPC_TALENT_CROSSBOW, 100);	
 	
 	//-------- inventory --------
-	CreateInvItems(self,	ItAmBolt,	3000);
 	EquipItem     (self, ItMwRf_1H_Sword_Baron);
-	EquipItem     (self, ItRw_Crossbow_Baron);
+
+	if MIS_Crossbow_status != MIS_FAILED
+	{
+		if MIS_Crossbow_status == MIS_COMPLETED
+		{
+			LogMessage("MIS_Crossbow completed, skip equipping Baron's crossbow");
+		} else
+		{
+			LogMessage("Equip Baron's crossbow by default");
+		};
+		CreateInvItems(self, ItAmBolt, 3000);
+		EquipItem(self, ItRw_Crossbow_Baron);
+		fight_tactic = FAI_HUMAN_RANGED;
+	} 
+	else 
+	{
+		LogMessage("MIS_Crossbow failed, skip equipping Baron's crossbow");
+		fight_tactic = FAI_HUMAN_STRONG;
+	};
 	
 	//-------- ai --------
 	if LoadedToReefOutro {

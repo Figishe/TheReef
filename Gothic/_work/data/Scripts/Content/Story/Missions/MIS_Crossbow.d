@@ -366,6 +366,7 @@ func void DIA_Rigger_BaronUnarmedDangerous_Info()
 
 func void MIS_Debug_Apply_CrossbowStolen()
 {
+	LogMessage("MIS_Debug_Apply_CrossbowStolen");
 	MIS_Crossbow_StopHarpieAttackMonitor();
 	HarpiesAttackedCamp = TRUE;
 	HeroDefeatedHarpiesInFortEarlier = FALSE;
@@ -374,13 +375,13 @@ func void MIS_Debug_Apply_CrossbowStolen()
 	MIS_Debug_SetKnowsInfo(DIA_Baron_CrossbowStolen, TRUE);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_CrossbowLucky, FALSE);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_CrossbowReturn, FALSE);
-	if (Npc_HasItems(hero, ItRw_Crossbow_Baron) > 0)
+	if Npc_HasItems(hero, ItRw_Crossbow_Baron)
 	{
-		Npc_RemoveInvItems(hero, ItRw_Crossbow_Baron, Npc_HasItems(hero, ItRw_Crossbow_Baron));
+		Npc_RemoveInvItem(hero, ItRw_Crossbow_Baron);
 	};
-	if (Npc_HasItems(Baron, ItRw_Crossbow_Baron) > 0)
+	if Npc_HasItems(Baron, ItRw_Crossbow_Baron)
 	{
-		Npc_RemoveInvItems(Baron, ItRw_Crossbow_Baron, Npc_HasItems(Baron, ItRw_Crossbow_Baron));
+		Npc_RemoveInvItem(Baron, ItRw_Crossbow_Baron);
 	};
 	Wld_InsertItem(ItRw_Crossbow_Baron, "NEST_CROSSBOW");
 };
@@ -400,21 +401,21 @@ func void MIS_Debug_Enter_Crossbow()
 
 func void MIS_Debug_Finish_Crossbow()
 {
+	LogMessage("MIS_Debug_Finish_Crossbow");
 	MIS_Crossbow_StopHarpieAttackMonitor();
 	HarpiesAttackedCamp = TRUE;
 	HeroDefeatedHarpiesInFortEarlier = FALSE;
 	MIS_Debug_SetKnowsInfo(DIA_Baron_CrossbowStolen, TRUE);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_CrossbowLucky, FALSE);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_CrossbowReturn, TRUE);
-	if (Npc_HasItems(hero, ItRw_Crossbow_Baron) > 0)
+	if Npc_HasItems(hero, ItRw_Crossbow_Baron)
 	{
-		Npc_RemoveInvItems(hero, ItRw_Crossbow_Baron, Npc_HasItems(hero, ItRw_Crossbow_Baron));
+		Npc_RemoveInvItem(hero, ItRw_Crossbow_Baron);
 	};
-	if (Npc_HasItems(Baron, ItRw_Crossbow_Baron) > 0)
+	if !Npc_HasItems(Baron, ItRw_Crossbow_Baron)
 	{
-		Npc_RemoveInvItems(Baron, ItRw_Crossbow_Baron, Npc_HasItems(Baron, ItRw_Crossbow_Baron));
+		CreateInvItems(Baron, ItRw_Crossbow_Baron, 1);
 	};
-	CreateInvItems(Baron, ItRw_Crossbow_Baron, 1);
 	EquipItem(Baron, ItRw_Crossbow_Baron);
 	Baron.fight_tactic	=	FAI_HUMAN_RANGED;
 	MIS_Crossbow_status = MIS_COMPLETED;
@@ -422,6 +423,7 @@ func void MIS_Debug_Finish_Crossbow()
 
 func void MIS_Debug_Fail_Crossbow()
 {
+	LogMessage("MIS_Debug_Fail_Crossbow");
 	MIS_Debug_Apply_CrossbowStolen();
 	MIS_Crossbow_status = MIS_FAILED;
 };

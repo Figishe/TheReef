@@ -1,3 +1,16 @@
+// Apply this outcome only where the checkpoint has already resolved the quest.
+func void StoryDebug_FinishCrossbow()
+{
+    if (DbgCrossbowReturned)
+    {
+        MIS_Debug_Finish_Crossbow();
+    }
+    else
+    {
+        MIS_Debug_Fail_Crossbow();
+    };
+};
+
 func void StoryDebug_FinishChapter(var int chapter)
 {
     if chapter >= 1
@@ -14,7 +27,7 @@ func void StoryDebug_FinishChapter(var int chapter)
         MIS_Debug_Finish_Headache();
         MIS_Debug_Finish_WindCatcher();
         MIS_Debug_Finish_Rivals();
-        MIS_Debug_Fail_Crossbow();
+        StoryDebug_FinishCrossbow();
         MIS_Debug_Finish_Ascent();
     };
 };
@@ -105,18 +118,11 @@ func void StoryDebug_Goto_Ascent2()
     MIS_Debug_Finish_Detour();
     MIS_Debug_Finish_Headache();
     MIS_Debug_Finish_WindCatcher();
-    MIS_Debug_Fail_Crossbow();
+    StoryDebug_FinishCrossbow();
     MIS_Debug_Enter_Ascent2();
 };
 
-func void StoryDebug_Goto_RivalsNegotiateCrossbow()
-{
-    StoryDebug_Goto_Ascent2();
-    MIS_Debug_Finish_Crossbow();
-    MIS_Debug_Enter_RivalsNegotiation_Conflict();
-};
-
-func void StoryDebug_Goto_RivalsNegotiateMelee()
+func void StoryDebug_Goto_RivalsNegotiate()
 {
     StoryDebug_Goto_Ascent2();
     MIS_Debug_Enter_RivalsNegotiation_Conflict();
@@ -141,29 +147,12 @@ func void StoryDebug_Goto_ShipDescent()
     MIS_Debug_Enter_CargoShipDescent();
 };
 
-func void StoryDebug_Goto_Final_Grotto(var int greedScore, var int fearScore)
+func void StoryDebug_Goto_Final_Grotto()
 {
-    RiggerMoral_GreedScore = greedScore;
-	RiggerMoral_FearScore = fearScore;
     StoryDebug_Goto_ShipDescent();
     MIS_Debug_Finish_Cargo();
     MIS_Debug_RiggersGreed_HeroWillHelp();
     MIS_Debug_Enter_Final_Grotto();
-};
-
-func void StoryDebug_Goto_Final_GrottoGreed()
-{
-    StoryDebug_Goto_Final_Grotto(100, 0);
-};
-
-func void StoryDebug_Goto_Final_GrottoNeutral()
-{
-    StoryDebug_Goto_Final_Grotto(0, 0);
-};
-
-func void StoryDebug_Goto_Final_GrottoFear()
-{
-    StoryDebug_Goto_Final_Grotto(0, 100);
 };
 
 func void StoryDebug_Goto_Final_Winch()
