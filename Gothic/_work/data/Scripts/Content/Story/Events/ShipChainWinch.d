@@ -110,7 +110,7 @@ func void MIS_Final_StartChainLoweredTimeline()
     AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_04_10"); //Стоп!
     AI_Wait(hero, 1);
     AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_00_10"); //Отлично! Спускайся!
-    MIS_Final_TransitionToOutro();
+    AI_Function(hero, MIS_Final_TransitionToOutro);
 };
 
 func void MIS_Final_StartChainDroppedTimeline()
@@ -122,7 +122,7 @@ func void MIS_Final_StartChainDroppedTimeline()
     AI_Wait(hero, 0.5);
     AI_Output(hero, null, "DIA_BARON_WINCH_DROPPED_REACTION_00_10"); //Ты что наделал? Идиот!
     AI_Wait(hero, 2);
-    MIS_Final_TransitionToOutro();
+    AI_Function(hero, MIS_Final_TransitionToOutro);
 };
 
 func void DIA_CHAIN_Lower_Info()
