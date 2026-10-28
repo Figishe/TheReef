@@ -32,6 +32,33 @@ func void MIS_Final_PrintDebugStatus()
     LogOnscreen(message);
 };
 
+func void DIA_Hero_ObserveWeatherBaronPlan_Info()
+{
+	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_BARON_PLAN_00_15"); //Ладно, внизу обсудим с остальными. А тут дело сделано.
+};
+
+func void DIA_Hero_ObserveWeatherBaronRage_Info()
+{
+	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_BARON_RAGE_00_15"); //Барону, кажется, не понравилось, что цепь улетела на дно вместе с яйцом.
+	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_BARON_RAGE_01_15"); //Тут уже словами не поможешь. Придется драться.
+};
+
+func void DIA_Hero_ObserveWeather_Info()
+{
+	AI_PlayAni(hero, "R_SCRATCHLSHOULDER");
+	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_00_15"); //Море успокоилось. Сложно поверить, что это сработало.
+	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_01_15"); //Совпадение?
+	AI_PlayAni(hero, "R_SCRATCHHEAD");
+
+	if Final_EggDecision == EGG_LOWERED
+	{
+		DIA_Hero_ObserveWeatherBaronPlan_Info();
+	}
+	else if Final_EggDecision == EGG_DROPPED{
+		DIA_Hero_ObserveWeatherBaronRage_Info();
+	};
+};
+
 func void MIS_Final_StartWeatherCalmDownCutsceneCamera()
 {
 	Wld_SendTrigger("CAM_WEATHER_CALM_DOWN");
@@ -40,10 +67,7 @@ func void MIS_Final_StartWeatherCalmDownCutsceneCamera()
 func void MIS_Final_StartWeatherCalmDownCutscene()
 {
 	FF_ApplyOnceExtGT(MIS_Final_StartWeatherCalmDownCutsceneCamera, 100, 1);
-	AI_Wait(hero, 1);
-	AI_PlayAni(hero, "R_SCRATCHLSHOULDER");
-	AI_Wait(hero, 1);
-	AI_PlayAni(hero, "R_SCRATCHHEAD");
+	DIA_Hero_ObserveWeather_Info();
 };
 
 func void MIS_Final_InitOutro()
