@@ -70,7 +70,7 @@ func void MIS_Final_StartupOutro()
 		Wld_InsertNpc(NPC_Baron, "SHIP_GROTTO_BARON");
 		Baron = Hlp_GetNpc(NPC_Baron);
         Baron.flags = Baron.flags - (Baron.flags & NPC_FLAG_IMMORTAL);
-		Baron.npctype = NPCTYPE_AMBIENT;
+		Baron.npctype = NPCTYPE_MAIN;
 		Npc_SetPermAttitude(Baron, ATT_NEUTRAL);
 
 		if Final_EggDecision == EGG_DROPPED
@@ -747,7 +747,7 @@ func void MIS_Debug_Enter_Final_Winch()
 	Final_GrottoTrialogueFinished = true;
 
 	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);
-	
+
 	CreateInvItems(hero, ItMi_Alchemy_Moleratlubric_01, 1);
 
 	AI_Teleport(hero, "SHIP_WINCH_HERO_CLOSE");
