@@ -46,8 +46,8 @@ func void DIA_Hero_ObserveWeatherBaronRage_Info()
 func void DIA_Hero_ObserveWeather_Info()
 {
 	AI_PlayAni(hero, "R_SCRATCHLSHOULDER");
-	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_00_15"); //Море успокоилось. Сложно поверить, что это сработало.
-	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_01_15"); //Совпадение?
+	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_COMMENT_00_15"); //Море успокоилось. Сложно поверить, что это сработало.
+	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_COMMENT_01_15"); //Совпадение?
 	AI_PlayAni(hero, "R_SCRATCHHEAD");
 
 	if Final_EggDecision == EGG_LOWERED
