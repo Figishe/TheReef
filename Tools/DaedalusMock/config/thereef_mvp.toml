@@ -23,6 +23,7 @@ entries = [
     "Items/ReefRangedWeapons.d",
 
     "AI/Monster/MST_FireWaran.d",
+    "AI/Monster/MST_Harpie.d",
 
     "Story/ZS/ZS_RiggerInspectRock.d",
 
