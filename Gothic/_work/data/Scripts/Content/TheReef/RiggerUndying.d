@@ -136,9 +136,24 @@ func void RiggerUndying_UpdateLowHpShout()
 
 func void RiggerUndying_Update()
 {
+    if (!MEM_InstToPtr(Rigger))
+    {
+        return;
+    };
+
+    // ZenGin evaluates every operand of ||, in reverse source order here.
+    // Keep validity, flags and attribute access in separate statements.
     if (!Hlp_IsValidNpc(Rigger))
-    || (!C_NpcIsUndying(Rigger))
-    || (Rigger.attribute[ATR_HITPOINTS_MAX] < 1)
+    {
+        return;
+    };
+
+    if (!C_NpcIsUndying(Rigger))
+    {
+        return;
+    };
+
+    if (Rigger.attribute[ATR_HITPOINTS_MAX] < 1)
     {
         return;
     };
