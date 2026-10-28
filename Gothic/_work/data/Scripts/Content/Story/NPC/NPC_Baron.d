@@ -59,7 +59,7 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	
 	//-------- ai --------
 	if LoadedToReefOutro {
-		daily_routine = Rtn_outro_101;
+		daily_routine = Rtn_outro_calm_101;
 	} else if ArrivedToReefCoast {
         daily_routine = Rtn_arrival_101;
 	} else {
@@ -202,7 +202,7 @@ func void Rtn_ship_grotto_101 ()
 	TA_FinalSmalltalk			(23,00,	24,00,"SHIP_GROTTO_BARON");
 };
 
-func void Rtn_outro_101 ()
+func void Rtn_outro_calm_101 ()
 {
 	TA_Stand			(00,00,	23,00,"SHIP_GROTTO_BARON");
 	TA_Stand			(23,00,	24,00,"SHIP_GROTTO_BARON");

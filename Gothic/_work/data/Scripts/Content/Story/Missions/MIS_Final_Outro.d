@@ -125,6 +125,10 @@ func void MIS_Final_StartupOutro()
 		if Final_EggDecision == EGG_DROPPED
 		{
 			Npc_ExchangeRoutine(Baron, "outro_rage");
+		}
+		else
+		{
+			Npc_ExchangeRoutine(Baron, "outro_calm");
 		};
 
 		if RiggerMoral_IsGreedy() || RiggerMoral_IsScared()
