@@ -265,6 +265,7 @@ instance DIA_Baron_DutyProposal (C_INFO)
 
 func int DIA_Baron_DutyProposal_Condition()
 {
+	if (MIS_Ascent_status != MIS_ACTIVE) { return false; };
 	return Npc_KnowsInfo(other, DIA_Baron_CrossbowReturn);
 };
 
