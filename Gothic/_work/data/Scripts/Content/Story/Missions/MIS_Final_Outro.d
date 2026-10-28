@@ -32,6 +32,44 @@ func void MIS_Final_PrintDebugStatus()
     LogOnscreen(message);
 };
 
+func void DIA_Hero_ObserveWeatherBaronPlan_Info()
+{
+	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_BARON_PLAN_00_15"); //Ладно, внизу обсудим с остальными. А тут дело сделано.
+};
+
+func void DIA_Hero_ObserveWeatherBaronRage_Info()
+{
+	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_BARON_RAGE_00_15"); //Барону, кажется, не понравилось, что цепь улетела на дно вместе с яйцом.
+	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_BARON_RAGE_01_15"); //Тут уже словами не поможешь. Придется драться.
+};
+
+func void DIA_Hero_ObserveWeather_Info()
+{
+	AI_PlayAni(hero, "R_SCRATCHLSHOULDER");
+	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_00_15"); //Море успокоилось. Сложно поверить, что это сработало.
+	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_01_15"); //Совпадение?
+	AI_PlayAni(hero, "R_SCRATCHHEAD");
+
+	if Final_EggDecision == EGG_LOWERED
+	{
+		DIA_Hero_ObserveWeatherBaronPlan_Info();
+	}
+	else if Final_EggDecision == EGG_DROPPED{
+		DIA_Hero_ObserveWeatherBaronRage_Info();
+	};
+};
+
+func void MIS_Final_StartWeatherCalmDownCutsceneCamera()
+{
+	Wld_SendTrigger("CAM_WEATHER_CALM_DOWN");
+};
+
+func void MIS_Final_StartWeatherCalmDownCutscene()
+{
+	FF_ApplyOnceExtGT(MIS_Final_StartWeatherCalmDownCutsceneCamera, 100, 1);
+	DIA_Hero_ObserveWeather_Info();
+};
+
 func void MIS_Final_InitOutro()
 {
     MIS_Final_PrintDebugStatus();
@@ -40,15 +78,19 @@ func void MIS_Final_InitOutro()
         FF_ApplyOnceExtGT(MIS_Final_StartCutsceneCamera, 100, 1);
         return;
     };
+
     if !Final_BaronKilledBeforeOutro
     {
         FF_ApplyOnceExt(MIS_Final_MonitorBaronFight, 250, -1);
-    };
+    };	
+
+	MIS_Final_StartWeatherCalmDownCutscene();
 };
 
 func void MIS_Final_StartupOutro()
 {
 	// one time per story
+	
 	if Final_EggDecision == EGG_LOWERED
 	{
 		Wld_SendTrigger("CHAIN_LOWER");
@@ -57,11 +99,15 @@ func void MIS_Final_StartupOutro()
 	{
 		Wld_SendTrigger("CHAIN_DROP");
 	};
+	
+	// crash!
+	// MIS_Final_StartWeatherCalmDownCutscene();
 
 	if Final_BaronKilledBeforeOutro
 	{
         Wld_InsertNpc(NPC_Rigger, "SHIP_GROTTO_RIGGER");
 		Rigger = Hlp_GetNpc(NPC_Rigger);
+		Npc_ExchangeRoutine(Rigger, "outro_baron_dead");
 		// Baron is feeding fish now.
 	}
 	else
@@ -69,7 +115,7 @@ func void MIS_Final_StartupOutro()
 		Wld_InsertNpc(NPC_Baron, "SHIP_GROTTO_BARON");
 		Baron = Hlp_GetNpc(NPC_Baron);
         Baron.flags = Baron.flags - (Baron.flags & NPC_FLAG_IMMORTAL);
-		Baron.npctype = NPCTYPE_AMBIENT;
+		Baron.npctype = NPCTYPE_MAIN;
 		Npc_SetPermAttitude(Baron, ATT_NEUTRAL);
 
 		if Final_EggDecision == EGG_DROPPED
@@ -96,10 +142,15 @@ func void MIS_Final_StartupOutro()
 		{
 			Wld_InsertNpc(NPC_Rigger, "SHIP_GROTTO_RIGGER");
 			Rigger = Hlp_GetNpc(NPC_Rigger);
+			AI_Wait(Rigger, 3);
 
 			if Final_EggDecision == EGG_DROPPED
 			{
 				Npc_ExchangeRoutine(Rigger, "outro_climb_up");
+			}
+			else 
+			{
+				Npc_ExchangeRoutine(Rigger, "outro_baron_alive");
 			};
 		};
 	};
@@ -144,7 +195,7 @@ instance DIA_Baron_OutroChainLoweredIntro (C_INFO)
 	condition = DIA_Baron_OutroChainLoweredIntro_Condition;
 	information = DIA_Baron_OutroChainLoweredIntro_Info;
 	permanent = false;
-	important = false; // temp for testing
+	important = true;
 };
 
 func int DIA_Baron_OutroChainLoweredIntro_Condition()
@@ -716,29 +767,47 @@ func void MIS_Debug_Enter_Final_Grotto()
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_GreedRingFound, true);
 };
 
+func void MIS_Debug_Final_Winch_ClearHarpies()
+{
+	B_KillNpc(Harpie_Ship_10);
+	B_KillNpc(Harpie_Ship_9);
+	B_KillNpc(Harpie_Ship_8);
+};
+
 func void MIS_Debug_Enter_Final_Winch()
 {
 	MIS_Debug_PrepareActors();
 	MIS_Debug_Clear_Final();
+
 	Kapitel = 3;
 	MIS_Cargo_status = MIS_COMPLETED;
 	MIS_Final_status = MIS_ACTIVE;
 	Final_EggDecision = EGG_STILL_HANGING;
+
 	DisplayRiggerMoral(RiggerMoral_GetPercent());
+
 	Npc_ExchangeRoutine(Baron, "ship_grotto");
 	Npc_ExchangeRoutine(Rigger, "ship_grotto");
+
 	Final_GrottoTrialogueStarted = true;
 	Final_GrottoTrialogueFinished = true;
+
 	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);
+
 	CreateInvItems(hero, ItMi_Alchemy_Moleratlubric_01, 1);
+
 	AI_Teleport(hero, "SHIP_WINCH_HERO_CLOSE");
 	AI_Teleport(Baron, "SHIP_GROTTO_BARON");
 	AI_Teleport(Rigger, "SHIP_GROTTO_RIGGER");
+
+	MIS_Debug_Final_Winch_ClearHarpies();
+
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_Egg, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionBreak, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionTransport, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionStormCause, true);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggLetsUseWinch, true);
+
     MIS_Final_InitBaronFight();
 };
 

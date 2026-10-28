@@ -1,4 +1,4 @@
-const string STORY_DEBUG_HELP = "goto story bridge|barn|hunt|detour|slope|wreck|camp|crossbow|foliant|rivals_negotiate_crossbow|rivals_negotiate_melee|ascent2|ship_door|chain|ship_descent|final_greed|final_neutral|final_fear|final_winch";
+const string STORY_DEBUG_HELP = "goto story bridge|barn|hunt|detour|slope|wreck|camp|crossbow|foliant|rivals_negotiate|ascent2|ship_door|chain|ship_descent|final|final_winch";
 
 func void StoryDebug_EnsureHasItem(var C_NPC npc, var int itemInstance)
 {
@@ -17,8 +17,24 @@ func void StoryDebug_EnsureHasItems(var C_NPC npc, var int itemInstance, var int
     };
 };
 
+func void StoryDebug_ApplyConfiguredMoral()
+{
+    RiggerMoral_FinalConfrontation = false;
+    RiggerMoral_GreedScore = 0;
+    RiggerMoral_FearScore = 0;
+    if (DbgRiggerMoral > 0)
+    {
+        RiggerMoral_GreedScore = DbgRiggerMoral;
+    }
+    else
+    {
+        RiggerMoral_FearScore = -DbgRiggerMoral;
+    };
+};
+
 func void StoryDebug_PrepareHeroForChapter(var int chapter)
 {
+    StoryDebug_ApplyConfiguredMoral();
     if (chapter == 1)
     {
         hero.attribute[ATR_STRENGTH] = 13;
@@ -34,11 +50,6 @@ func void StoryDebug_PrepareHeroForChapter(var int chapter)
     }
     else if (chapter == 2)
     {
-        // Neutral profile at the chapter 2 entry after the wreck reveal.
-        RiggerMoral_GreedScore = 70;
-        RiggerMoral_FearScore = 75;
-        RiggerMoral_FinalConfrontation = false;
-
         // Median at the chapter 2 detour entry in the Balancer progression report.
         hero.attribute[ATR_STRENGTH] = 23;
         hero.attribute[ATR_DEXTERITY] = 20;
@@ -92,6 +103,7 @@ func int StoryDebug_ApplyCheckpoint(var string checkpoint)
 
     if (Hlp_StrCmp(checkpoint, "BRIDGE"))
     {
+        StoryDebug_ApplyConfiguredMoral();
         StoryDebug_Goto_Bridge();
     }
     else if (Hlp_StrCmp(checkpoint, "BARN"))
@@ -134,19 +146,13 @@ func int StoryDebug_ApplyCheckpoint(var string checkpoint)
         StoryDebug_PrepareHeroForChapter(2);
         StoryDebug_Goto_Foliant();
     }
-    else if (Hlp_StrCmp(checkpoint, "RIVALS_NEGOTIATE_CROSSBOW"))
+    else if (Hlp_StrCmp(checkpoint, "RIVALS_NEGOTIATE"))
     {
         StoryDebug_PrepareHeroForChapter(2);
-        StoryDebug_Goto_RivalsNegotiateCrossbow();
-    }
-    else if (Hlp_StrCmp(checkpoint, "RIVALS_NEGOTIATE_MELEE"))
-    {
-        StoryDebug_PrepareHeroForChapter(2);
-        StoryDebug_Goto_RivalsNegotiateMelee();
+        StoryDebug_Goto_RivalsNegotiate();
     }
     else if (Hlp_StrCmp(checkpoint, "ASCENT2"))
     {
-        MIS_Debug_Fail_Crossbow();
         StoryDebug_PrepareHeroForChapter(3);
         StoryDebug_Goto_Ascent2();
     }
@@ -165,20 +171,10 @@ func int StoryDebug_ApplyCheckpoint(var string checkpoint)
         StoryDebug_PrepareHeroForChapter(3);
         StoryDebug_Goto_ShipDescent();
     }
-    else if (Hlp_StrCmp(checkpoint, "FINAL_GREED"))
+    else if (Hlp_StrCmp(checkpoint, "FINAL"))
     {
         StoryDebug_PrepareHeroForChapter(3);
-        StoryDebug_Goto_Final_GrottoGreed();
-    }
-    else if (Hlp_StrCmp(checkpoint, "FINAL_NEUTRAL"))
-    {
-        StoryDebug_PrepareHeroForChapter(3);
-        StoryDebug_Goto_Final_GrottoNeutral();
-    }
-    else if (Hlp_StrCmp(checkpoint, "FINAL_FEAR"))
-    {
-        StoryDebug_PrepareHeroForChapter(3);
-        StoryDebug_Goto_Final_GrottoFear();
+        StoryDebug_Goto_Final_Grotto();
     }
     else if (Hlp_StrCmp(checkpoint, "FINAL_WINCH"))
     {

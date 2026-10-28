@@ -13,10 +13,6 @@ type = "C_NPC"
 name = "Mst_Default_Shadowbeast"
 type = "C_NPC"
 
-[[prototypes]]
-name = "Mst_Default_Harpie"
-type = "C_NPC"
-
 [[types]]
 name = "zCVob"
 fields = [

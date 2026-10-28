@@ -21,6 +21,9 @@ from .models import (
 )
 
 
+PROFILES = (("rusher", 0.10), ("median", 0.50), ("explorer", 0.95))
+
+
 ITEM_COLUMNS = [
     "object_id",
     "instance",
@@ -93,6 +96,7 @@ ARMOR_COLUMNS = [
     "object_id",
     "instance",
     "display_name",
+    "discovery_probability",
     "source",
     "nearest_wp",
     "anchor_wp",
@@ -313,7 +317,7 @@ def build_item_frame(world: ZenWorld, config: BalanceConfig) -> pd.DataFrame:
     rows: list[dict[str, object]] = []
     for obj in world.objects:
         definition = config.items.get(obj.instance)
-        if definition is None:
+        if definition is None or definition.category == "armor":
             continue
         row, _ = _location_fields(obj, location_index)
         row.update(
@@ -352,10 +356,12 @@ def build_armor_frame(
         definition = definitions.get(obj.instance)
         if definition is None:
             continue
+        item = config.items.get(obj.instance)
         row, _ = _location_fields(obj, location_index)
         row.update(
             {
                 "display_name": definition.display_name,
+                "discovery_probability": item.discovery_probability if item is not None else 0.0,
                 "protection_blunt": definition.protection_blunt,
                 "protection_edge": definition.protection_edge,
                 "protection_point": definition.protection_point,
@@ -505,6 +511,24 @@ def _hits_to_kill(hitpoints: int, damage: int) -> object:
     return math.ceil(hitpoints / damage)
 
 
+def select_armor(armors, stage_order, profile, damage_type):
+    """Quantile of the best discovered armor's matching protection."""
+    if armors.empty:
+        return None
+    available = armors[armors.stage_order <= stage_order]
+    column = f"protection_{damage_type}"
+    quantile = dict(PROFILES)[profile]
+    for protection in sorted({0, *available[column]}):
+        better = available[available[column] > protection]
+        if float((1 - better.discovery_probability).prod()) + 1e-12 >= quantile:
+            if protection == 0:
+                return None
+            return available[
+                (available[column] == protection) & (available.discovery_probability > 0)
+            ].sort_values(["discovery_probability", "instance"], ascending=[False, True]).iloc[0]
+    raise ValueError("Armor distribution has no quantile")
+
+
 def build_player_survival_frame(
     progression: pd.DataFrame,
     armors: pd.DataFrame,
@@ -556,14 +580,16 @@ def build_player_survival_frame(
             for profile in ("rusher", "median", "explorer"):
                 hitpoints = int(getattr(stage, f"{profile}_max_hp_exit"))
                 permanent = int(getattr(stage, f"{profile}_protection_exit"))
+                selected = select_armor(armors, stage.stage_order, profile, damage_type)
                 for armor in armor_options:
                     if int(armor["stage_order"]) > int(stage.stage_order):
                         continue
-                    armor_row = (
-                        None
-                        if armor["instance"] == "NONE"
-                        else armors[armors["instance"] == armor["instance"]].iloc[0]
-                    )
+                    if armor["instance"] == "NONE":
+                        armor_row = selected
+                    else:
+                        if selected is not None and armor["instance"] == selected["instance"]:
+                            continue
+                        armor_row = armors[armors["instance"] == armor["instance"]].iloc[0]
                     armor_protection = (
                         0
                         if armor_row is None
@@ -578,9 +604,9 @@ def build_player_survival_frame(
                         "profile": profile,
                         "hitpoints": hitpoints,
                         "permanent_protection": permanent,
-                        "armor_instance": armor["instance"],
-                        "armor_name": armor["display_name"],
-                        "armor_stage": armor["stage"],
+                        "armor_instance": armor_row["instance"] if armor_row is not None else "NONE",
+                        "armor_name": armor_row["display_name"] if armor_row is not None else "No armor",
+                        "armor_stage": armor_row["stage"] if armor_row is not None else "start",
                         "armor_protection": armor_protection,
                         "total_protection": total_protection,
                         "enemy": enemy["instance"],
@@ -759,7 +785,6 @@ def _quantile_of_weighted_bernoulli(
 def build_progression_frame(
     items: pd.DataFrame, config: BalanceConfig
 ) -> pd.DataFrame:
-    profiles = (("rusher", 0.10), ("median", 0.50), ("explorer", 0.95))
     rows: list[dict[str, object]] = []
     for stage in _effective_stages(config):
         entry_items = items[items["stage_order"] < stage.order]
@@ -778,7 +803,7 @@ def build_progression_frame(
             "available_items_entry": len(entry_items),
             "available_items_exit": len(exit_items),
         }
-        for profile_name, quantile in profiles:
+        for profile_name, quantile in PROFILES:
             for stat in STAT_NAMES:
                 for boundary, available in (
                     ("entry", entry_items),

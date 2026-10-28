@@ -76,6 +76,21 @@ ranged = true
 # one physical copy. Quantiles are calculated exactly from these probabilities.
 
 [[items]]
+instance = "RF_ARMOR_BARN"
+category = "armor"
+discovery_probability = 0.9
+
+[[items]]
+instance = "RF_ARMOR_GROTTO"
+category = "armor"
+discovery_probability = 0.3
+
+[[items]]
+instance = "RF_ARMOR_CAMP"
+category = "armor"
+discovery_probability = 1.0
+
+[[items]]
 instance = "ItFoMeatbugHealthySnack"
 category = "monster_loot"
 discovery_probability = 0.70

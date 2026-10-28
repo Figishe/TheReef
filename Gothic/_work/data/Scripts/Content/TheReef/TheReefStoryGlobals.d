@@ -25,10 +25,14 @@ var int LoadedToReefOutro;
 
 var string DbgStorySkipStage;
 var int DbgStoryCheckpointApplied;
+var int DbgRiggerMoral;
+var int DbgCrossbowReturned;
 
 func void InitTheReefDebugConfig()
 {
 	DbgStorySkipStage = MEM_GetModOpt("THEREEF_DEBUG", "DbgStorySkipStage");
+	DbgRiggerMoral = STR_ToInt(MEM_GetModOpt("THEREEF_DEBUG", "DbgRiggerMoral"));
+	DbgCrossbowReturned = STR_ToInt(MEM_GetModOpt("THEREEF_DEBUG", "DbgCrossbowReturned")) != 0;
 	LogOnscreenEnabled = STR_ToInt( MEM_GetModOpt("THEREEF_DEBUG", "LogOnscreenEnabled") );
 };
 
