@@ -1,6 +1,7 @@
 func void MIS_Final_TransitionToOutro()
 {
 	Final_BaronKilledBeforeOutro = Npc_IsDead(Baron);
+	hero.name = "Я"; // restore original name same as in PC_Hero; was modified by MIS_Final_PrepareSpeakerForWinchScene 
 	AI_Teleport(hero, "REEFOUTRO");
 };
 
@@ -45,10 +46,10 @@ func void DIA_Hero_ObserveWeatherBaronRage_Info()
 
 func void DIA_Hero_ObserveWeather_Info()
 {
-	AI_PlayAni(hero, "R_SCRATCHLSHOULDER");
+	AI_PlayAni(hero, "R_SCRATCHHEAD");
 	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_COMMENT_00_15"); //Море успокоилось. Сложно поверить, что это сработало.
 	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_COMMENT_01_15"); //Совпадение?
-	AI_PlayAni(hero, "R_SCRATCHHEAD");
+	AI_PlayAni(hero, "R_SCRATCHLSHOULDER");
 
 	if Final_EggDecision == EGG_LOWERED
 	{
@@ -62,18 +63,21 @@ func void DIA_Hero_ObserveWeather_Info()
 func void MIS_Final_StartWeatherCalmDownCutsceneCamera()
 {
 	Wld_SendTrigger("CAM_WEATHER_CALM_DOWN");
+	DIA_Hero_ObserveWeather_Info();
 };
 
 func void MIS_Final_StartWeatherCalmDownCutscene()
 {
+	LogMessage("MIS_Final_StartWeatherCalmDownCutscene");
+	Final_WeatherCalmDownCutsceneStarted = true;
 	FF_ApplyOnceExtGT(MIS_Final_StartWeatherCalmDownCutsceneCamera, 100, 1);
-	DIA_Hero_ObserveWeather_Info();
+	
 };
 
 func void MIS_Final_InitOutro()
 {
     MIS_Final_PrintDebugStatus();
-    if Final_CutsceneStarted
+    if Final_LastCutsceneStarted
     {
         FF_ApplyOnceExtGT(MIS_Final_StartCutsceneCamera, 100, 1);
         return;
@@ -84,7 +88,10 @@ func void MIS_Final_InitOutro()
         FF_ApplyOnceExt(MIS_Final_MonitorBaronFight, 250, -1);
     };	
 
-	MIS_Final_StartWeatherCalmDownCutscene();
+	if !Final_WeatherCalmDownCutsceneStarted
+	{
+		MIS_Final_StartWeatherCalmDownCutscene();
+	};
 };
 
 func void MIS_Final_StartupOutro()
@@ -99,9 +106,6 @@ func void MIS_Final_StartupOutro()
 	{
 		Wld_SendTrigger("CHAIN_DROP");
 	};
-	
-	// crash!
-	// MIS_Final_StartWeatherCalmDownCutscene();
 
 	if Final_BaronKilledBeforeOutro
 	{
@@ -600,8 +604,8 @@ func void MIS_Final_StartCutsceneCamera()
 func void MIS_Final_StartCutscene()
 {
 	LogMessage("MIS_Final_StartCutscene");
-    if Final_CutsceneStarted { return; };
-    Final_CutsceneStarted = true;
+    if Final_LastCutsceneStarted { return; };
+    Final_LastCutsceneStarted = true;
     MIS_Final_status = MIS_COMPLETED;
     FF_Remove(MIS_Final_MonitorBaronFight);
 	DiaCAM_Disable();
@@ -629,7 +633,7 @@ instance DIA_FinalCutscene (C_INFO)
 
 func int DIA_FinalCutscene_Condition()
 {
-    return Final_CutsceneStarted;
+    return Final_LastCutsceneStarted;
 };
 
 func void DIA_FinalCutscene_Info()
@@ -731,7 +735,8 @@ func void MIS_Debug_Clear_Final()
 	Final_GrottoTrialogueFinished = false;
 	Final_BaronKilledBeforeOutro = false;
     Final_BaronFightResolved = false;
-    Final_CutsceneStarted = false;
+    Final_LastCutsceneStarted = false;
+	Final_WeatherCalmDownCutsceneStarted = false;
     Final_ShipChainWinch_Repaired = false;
     RiggerMoral_FinalConfrontation = false;
     MIS_Debug_SetKnowsInfo(DIA_Rigger_AssassinationSayPassword, false);

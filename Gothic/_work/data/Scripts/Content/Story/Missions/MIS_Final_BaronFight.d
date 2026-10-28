@@ -19,7 +19,7 @@ func void MIS_Final_RiggerAttacksBaron()
 
 func void MIS_Final_MonitorBaronFight()
 {
-    if Final_CutsceneStarted || Final_BaronFightResolved { return; };
+    if Final_LastCutsceneStarted || Final_BaronFightResolved { return; };
     if !Hlp_IsValidNpc(Baron) || Npc_IsDead(hero) { return; };
 
     // Check death before attitude: even a lethal first hit must finish the branch.
@@ -65,7 +65,7 @@ func void MIS_Final_InitBaronFight()
     if !Npc_KnowsInfo(hero, DIA_Rigger_Egg) && !Final_GrottoTrialogueStarted { return; };
     Baron.flags = Baron.flags - (Baron.flags & NPC_FLAG_IMMORTAL);
     Baron.npctype = NPCTYPE_ROGUE;
-    if Final_CutsceneStarted || Final_BaronFightResolved { return; };
+    if Final_LastCutsceneStarted || Final_BaronFightResolved { return; };
     FF_ApplyOnceExt(MIS_Final_MonitorBaronFight, 250, -1);
 };
 

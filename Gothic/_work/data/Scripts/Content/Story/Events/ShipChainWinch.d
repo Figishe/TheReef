@@ -91,7 +91,7 @@ func int DIA_CHAIN_Choice_Condition()
 
 func void MIS_Final_PrepareSpeakerForWinchScene()
 {
-    hero.name = "Барон"; // dirty hack for subtitles
+    hero.name = NPC_Baron_NAME; // dirty hack for subtitles
     AI_StopProcessInfos(hero);
     AI_Teleport(hero, "CHAIN_CAM_VOICE_POS");
 };

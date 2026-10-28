@@ -354,7 +354,7 @@ func int MIS_Final_CanSayAssassinationPassword()
 		&& !Npc_IsDead(Rigger)
 		&& !Npc_IsDead(Baron)
 		&& !Final_BaronFightResolved
-		&& !Final_CutsceneStarted;
+		&& !Final_LastCutsceneStarted;
 };
 
 func void DIA_Baron_EggFinishGreedSilence_Info()
@@ -588,7 +588,7 @@ func int DIA_Rigger_AssassinationBaronDead_Condition()
     return Final_BaronFightResolved
         && Npc_IsDead(Baron)
         && !Npc_IsDead(self)
-        && !Final_CutsceneStarted;
+        && !Final_LastCutsceneStarted;
 };
 
 func void DIA_Rigger_AssassinationBaronDead_Info()
