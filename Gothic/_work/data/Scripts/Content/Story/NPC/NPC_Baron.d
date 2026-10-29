@@ -39,21 +39,12 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 
 	if MIS_Crossbow_status != MIS_FAILED
 	{
-		if MIS_Crossbow_status == MIS_COMPLETED
-		{
-			LogMessage("MIS_Crossbow completed, equip Baron's crossbow and set FAI_HUMAN_RANGED");
-		} else
-		{
-			LogMessage("Equip Baron's crossbow by default and set FAI_HUMAN_RANGED");
-		};
-
 		fight_tactic = FAI_HUMAN_RANGED;
 		CreateInvItems(self, ItAmBolt, 3000);
 		EquipItem(self, ItRw_Crossbow_Baron);
 	} 
 	else 
 	{
-		LogMessage("MIS_Crossbow failed, skip equipping Baron's crossbow and switch to FAI_HUMAN_STRONG");
 		fight_tactic = FAI_HUMAN_STRONG;
 	};
 
