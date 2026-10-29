@@ -16,6 +16,7 @@ import tempfile
 
 WORLD_DIR = Path(__file__).resolve().parents[2] / "Gothic/_work/data/Worlds/TheReef"
 OUTRO_CAMERA_RADIUS_M = 30.0
+PRESERVED_VOB_NAMES = {b"FOG_DEFAULT", b"FARPLANE_DEFAULT"}
 OPEN = re.compile(rb"^([ \t]*)\[([^ \t]+) ([^ \t]+) (\d+) (\d+)\][ \t]*(\r?\n)?$")
 CLOSE = re.compile(rb"^[ \t]*\[\][ \t]*(?:\r?\n)?$")
 FIELD = re.compile(rb"^([ \t]*)([^=\s]+)=([^:]+):(.*?)(\r?\n)?$")
@@ -330,7 +331,7 @@ def generate(data: bytes, radius_m: float, min_size_m: float, mesh: bytes) -> tu
     removed: dict[int, str] = {}
     for block in vobs:
         object_id = block.header[3]
-        if block is level:
+        if block is level or block.value(b"vobName").upper() in PRESERVED_VOB_NAMES:
             continue
         position = numbers(block, b"trafoOSToWSPos", 3)
         if block is fog:
@@ -398,7 +399,9 @@ def generate(data: bytes, radius_m: float, min_size_m: float, mesh: bytes) -> tu
     checked_wp = {block.header[3] for block in checked_definitions.values() if block.header[1] == b"zCWaypoint"}
     rewrite_waynet(checked_waynet, checked_definitions, checked_wp, newline)
     for block in checked_definitions.values():
-        if b"zCVob" in block.header[1].split(b":") and block.header[1].split(b":")[0] != b"zCVobLevelCompo":
+        if (b"zCVob" in block.header[1].split(b":")
+                and block.header[1].split(b":")[0] != b"zCVobLevelCompo"
+                and block.value(b"vobName").upper() not in PRESERVED_VOB_NAMES):
             position = numbers(block, b"trafoOSToWSPos", 3)
             if storm_removal_reason(block) or beyond_plane(position) or (is_service(block) and distant(position)):
                 raise ValueError(f"excluded VOB survived generation: {block.header[3]}")
