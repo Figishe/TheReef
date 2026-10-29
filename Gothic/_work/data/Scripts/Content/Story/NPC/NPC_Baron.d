@@ -29,8 +29,6 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	self.aivar[AIV_IMPORTANT] = true;
 	self.aivar[AIV_INSTANT_DEATH] = true;
 
-	fight_tactic = FAI_HUMAN_RANGED;
-
 	//-------- talente --------
 		
 	Npc_SetTalentSkill (self, NPC_TALENT_1H,1);
@@ -43,17 +41,19 @@ INSTANCE NPC_Baron(NPC_DEFAULT)
 	{
 		if MIS_Crossbow_status == MIS_COMPLETED
 		{
-			LogMessage("MIS_Crossbow completed, skip equipping Baron's crossbow");
+			LogMessage("MIS_Crossbow completed, equip Baron's crossbow and set FAI_HUMAN_RANGED");
 		} else
 		{
-			LogMessage("Equip Baron's crossbow by default");
+			LogMessage("Equip Baron's crossbow by default and set FAI_HUMAN_RANGED");
 		};
+
+		fight_tactic = FAI_HUMAN_RANGED;
 		CreateInvItems(self, ItAmBolt, 3000);
 		EquipItem(self, ItRw_Crossbow_Baron);
 	} 
 	else 
 	{
-		LogMessage("MIS_Crossbow failed, skip equipping Baron's crossbow");
+		LogMessage("MIS_Crossbow failed, skip equipping Baron's crossbow and switch to FAI_HUMAN_STRONG");
 		fight_tactic = FAI_HUMAN_STRONG;
 	};
 
