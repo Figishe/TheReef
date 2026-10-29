@@ -83,10 +83,9 @@ func void MIS_Final_InitOutro()
         return;
     };
 
-    if !Final_BaronKilledBeforeOutro
-    {
-        FF_ApplyOnceExt(MIS_Final_MonitorBaronFight, 250, -1);
-    };	
+	if MIS_Final_IsBaronFightAllowed() {
+        MIS_Final_InitBaronFight();
+    };
 
 	if !Final_WeatherCalmDownCutsceneStarted
 	{
@@ -125,9 +124,6 @@ func void MIS_Final_Outro_SpawnAliveBaron()
 	Wld_InsertNpc(NPC_Baron, "SHIP_GROTTO_BARON");
 
 	Baron = Hlp_GetNpc(NPC_Baron);
-	Baron.flags = Baron.flags - (Baron.flags & NPC_FLAG_IMMORTAL);
-	Baron.npctype = NPCTYPE_MAIN;
-	Npc_SetPermAttitude(Baron, ATT_NEUTRAL);
 
 	if Final_EggDecision == EGG_DROPPED { Npc_ExchangeRoutine(Baron, "outro_rage"); }
 	else { Npc_ExchangeRoutine(Baron, "outro_calm"); };

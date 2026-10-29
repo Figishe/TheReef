@@ -62,14 +62,59 @@ func void MIS_Final_MonitorBaronFight()
     };
 };
 
+func int MIS_Final_IsBaronFightAllowed()
+{
+    LogMessage("MIS_Final_IsBaronFightAllowed ...");
+
+    if !Hlp_IsValidNpc(Baron) { 
+        LogMessage("FALSE, invalid NPC Baron");
+        return false; 
+    };
+
+    if !Final_GrottoTrialogueStarted 
+    { 
+        LogMessage("FALSE, grotto tria was not yet started");
+        return false; 
+    };
+
+    if Final_LastCutsceneStarted 
+    { 
+        LogMessage("FALSE, last cutscene is already started");
+        return false; 
+    };
+
+    if Final_BaronFightResolved 
+    { 
+        LogMessage("FALSE, fight is already resolved");
+        return false; 
+    };
+
+    LogMessage("TRUE, Baron fight allowed");
+    return true;
+};
+
 func void MIS_Final_InitBaronFight()
 {
-    if !Hlp_IsValidNpc(Baron) { return; };
-    if !Npc_KnowsInfo(hero, DIA_Rigger_Egg) && !Final_GrottoTrialogueStarted { return; };
+    LogMessage("MIS_Final_InitBaronFight");
     Baron.flags = Baron.flags - (Baron.flags & NPC_FLAG_IMMORTAL);
-    Baron.npctype = NPCTYPE_ROGUE;
-    if Final_LastCutsceneStarted || Final_BaronFightResolved { return; };
-    FF_ApplyOnceExt(MIS_Final_MonitorBaronFight, 250, -1);
+    
+    if Baron.npctype == NPCTYPE_FRIEND
+    {
+        LogMessage("Change Baron's npctype from NPCTYPE_FRIEND to NPCTYPE_MAIN (stop ignoring player damage)");
+        Baron.npctype = NPCTYPE_MAIN;
+    };
+    
+    if Npc_GetPermAttitude(Baron, hero) == ATT_FRIENDLY {
+        LogMessage("Change Baron's ATT_FRIENDLY to ATT_NEUTRAL (stop ignoring player damage)");
+        Npc_SetPermAttitude(Baron, ATT_NEUTRAL);
+    };
+    
+    if !FF_Active(MIS_Final_MonitorBaronFight)
+    {
+        LogOnscreen("Monitor Baron fight...");
+        FF_ApplyExt(MIS_Final_MonitorBaronFight, 500, -1);
+    };
+    
 };
 
 func void MIS_Final_OutroStartBaronFightWithRigger()
