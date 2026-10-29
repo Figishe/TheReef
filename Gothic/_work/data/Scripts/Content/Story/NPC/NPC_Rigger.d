@@ -275,6 +275,6 @@ func void Rtn_outro_baron_alive_102 ()
 
 func void Rtn_outro_climb_up_102 ()
 {	
-	TA_FollowPC			(00,00,	23,00,"RIGGER_REACH_SHIP_FIGHT");    
-	TA_FollowPC			(23,00,	24,00,"RIGGER_REACH_SHIP_FIGHT");     
+	TA_FollowPC_HelpDefeatBaron			(00,00,	23,00,"RIGGER_REACH_SHIP_FIGHT");
+	TA_FollowPC_HelpDefeatBaron			(23,00,	24,00,"RIGGER_REACH_SHIP_FIGHT");
 };

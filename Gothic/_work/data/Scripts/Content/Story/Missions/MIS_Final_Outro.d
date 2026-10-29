@@ -114,7 +114,6 @@ func void MIS_Final_Outro_SpawnAliveRigger()
 		Npc_ExchangeRoutine(Rigger, "outro_baron_dead");
 	} else if Final_EggDecision == EGG_DROPPED {
 		Npc_ExchangeRoutine(Rigger, "outro_climb_up");
-		AI_Wait(Rigger, 7);
 	} else {
 		Npc_ExchangeRoutine(Rigger, "outro_baron_alive");
 	};
@@ -484,7 +483,7 @@ instance DIA_Baron_OutroChainDroppedRiggerAlive (C_INFO)
 
 func int DIA_Baron_OutroChainDroppedRiggerAlive_Condition()
 {
-	if Npc_GetDistToNpc(self, hero) > PERC_DIST_DIALOG { return false; };
+	if Npc_GetDistToNpc(self, hero) > BARON_RAGE_DIALOG_DIST { return false; };
 
 	return (Final_EggDecision == EGG_DROPPED)
 		&& !Npc_IsDead(Rigger);
@@ -513,7 +512,7 @@ instance DIA_Baron_OutroChainDroppedRiggerDead (C_INFO)
 
 func int DIA_Baron_OutroChainDroppedRiggerDead_Condition()
 {
-	if Npc_GetDistToNpc(self, hero) > PERC_DIST_DIALOG { return false; };
+	if Npc_GetDistToNpc(self, hero) > BARON_RAGE_DIALOG_DIST { return false; };
 
 	return (Final_EggDecision == EGG_DROPPED)
 		&& Npc_IsDead(Rigger);

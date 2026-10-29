@@ -26,6 +26,8 @@ entries = [
     "AI/Monster/MST_Harpie.d",
 
     "Story/ZS/ZS_RiggerInspectRock.d",
+    "Story/ZS/ZS_FollowPC_BaronRage.d",
+    "Story/ZS/ZS_FollowPC_HelpDefeatBaron.d",
 
     "Story/NPC/NPC_Baron.d",
     "Story/NPC/NPC_ButcherProxy.d",

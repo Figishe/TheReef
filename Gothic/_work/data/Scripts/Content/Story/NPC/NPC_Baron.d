@@ -212,6 +212,6 @@ func void Rtn_outro_calm_101 ()
 
 func void Rtn_outro_rage_101 ()
 {
-	TA_FollowPC			(00,00,	23,00,"BARON_FINAL_RAGE");
-	TA_FollowPC			(23,00,	24,00,"BARON_FINAL_RAGE");
+	TA_FollowPC_BaronRage			(00,00,	23,00,"BARON_FINAL_RAGE");
+	TA_FollowPC_BaronRage			(23,00,	24,00,"BARON_FINAL_RAGE");
 };
