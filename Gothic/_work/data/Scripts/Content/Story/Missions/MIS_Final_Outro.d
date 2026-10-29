@@ -40,7 +40,7 @@ func void DIA_Hero_ObserveWeatherBaronPlan_Info()
 
 func void DIA_Hero_ObserveWeatherBaronRage_Info()
 {
-	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_BARON_RAGE_00_15"); //Барону, кажется, не понравилось, что цепь улетела на дно вместе с яйцом.
+	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_BARON_RAGE_00_15"); //А он явно разозлился!
 	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_BARON_RAGE_01_15"); //Тут уже словами не поможешь. Придется драться.
 };
 
