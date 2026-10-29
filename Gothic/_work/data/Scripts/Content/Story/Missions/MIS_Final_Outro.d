@@ -94,10 +94,70 @@ func void MIS_Final_InitOutro()
 	};
 };
 
-func void MIS_Final_StartupOutro()
+func void MIS_Final_Outro_SpawnDeadRigger()
 {
-	// one time per story
-	
+	LogMessage("MIS_Final_Outro_SpawnDeadRigger");
+	Wld_InsertNpc(NPC_Rigger, "SHIP_GROTTO_RIGGER_DEAD");
+	Rigger = Hlp_GetNpc(NPC_Rigger);
+	Npc_ExchangeRoutine(Rigger, "ship_grotto_dead");
+	AI_Teleport(Rigger, "SHIP_GROTTO_RIGGER_DEAD");
+	B_KillNpc(Rigger);
+};
+
+func void MIS_Final_Outro_SpawnAliveRigger()
+{
+	LogMessage("MIS_Final_Outro_SpawnAliveRigger");
+	Wld_InsertNpc(NPC_Rigger, "SHIP_GROTTO_RIGGER");
+	Rigger = Hlp_GetNpc(NPC_Rigger);
+
+	if Final_BaronKilledBeforeOutro {
+		Npc_ExchangeRoutine(Rigger, "outro_baron_dead");
+	} else if Final_EggDecision == EGG_DROPPED {
+		Npc_ExchangeRoutine(Rigger, "outro_climb_up");
+		AI_Wait(Rigger, 7);
+	} else {
+		Npc_ExchangeRoutine(Rigger, "outro_baron_alive");
+	};
+};
+
+func void MIS_Final_Outro_SpawnAliveBaron()
+{
+	LogMessage("MIS_Final_Outro_SpawnAliveBaron");
+	Wld_InsertNpc(NPC_Baron, "SHIP_GROTTO_BARON");
+
+	Baron = Hlp_GetNpc(NPC_Baron);
+	Baron.flags = Baron.flags - (Baron.flags & NPC_FLAG_IMMORTAL);
+	Baron.npctype = NPCTYPE_MAIN;
+	Npc_SetPermAttitude(Baron, ATT_NEUTRAL);
+
+	if Final_EggDecision == EGG_DROPPED { Npc_ExchangeRoutine(Baron, "outro_rage"); }
+	else { Npc_ExchangeRoutine(Baron, "outro_calm"); };
+};
+
+func void MIS_Final_SpawnOutroCharacters()
+{
+	if Final_BaronKilledBeforeOutro {
+		LogMessage("Baron was killed before outro: he is feeding fish now");
+        MIS_Final_Outro_SpawnAliveRigger();
+	} else {
+		MIS_Final_Outro_SpawnAliveBaron();
+		if RiggerMoral_IsGreedy() || RiggerMoral_IsScared() {
+			LogMessage("Rigger moral was unstable: he is dead now");
+			MIS_Final_Outro_SpawnDeadRigger();
+			if RiggerMoral_IsGreedy() {
+                // reflects Baron's version that Rigger hit him
+				Baron.attribute[ATR_HITPOINTS] =
+					(Baron.attribute[ATR_HITPOINTS_MAX] * 75) / 100;
+			};
+		} else { // Rigger is neutral
+			LogMessage("Rigger moral was stable: he survived");
+			MIS_Final_Outro_SpawnAliveRigger();
+		};
+	};
+};
+
+func void MIS_Final_SetupChainPosition()
+{
 	if Final_EggDecision == EGG_LOWERED
 	{
 		Wld_SendTrigger("CHAIN_LOWER");
@@ -106,62 +166,13 @@ func void MIS_Final_StartupOutro()
 	{
 		Wld_SendTrigger("CHAIN_DROP");
 	};
+};
 
-	if Final_BaronKilledBeforeOutro
-	{
-        Wld_InsertNpc(NPC_Rigger, "SHIP_GROTTO_RIGGER");
-		Rigger = Hlp_GetNpc(NPC_Rigger);
-		Npc_ExchangeRoutine(Rigger, "outro_baron_dead");
-		// Baron is feeding fish now.
-	}
-	else
-	{
-		Wld_InsertNpc(NPC_Baron, "SHIP_GROTTO_BARON");
-		Baron = Hlp_GetNpc(NPC_Baron);
-        Baron.flags = Baron.flags - (Baron.flags & NPC_FLAG_IMMORTAL);
-		Baron.npctype = NPCTYPE_MAIN;
-		Npc_SetPermAttitude(Baron, ATT_NEUTRAL);
-
-		if Final_EggDecision == EGG_DROPPED
-		{
-			Npc_ExchangeRoutine(Baron, "outro_rage");
-		}
-		else
-		{
-			Npc_ExchangeRoutine(Baron, "outro_calm");
-		};
-
-		if RiggerMoral_IsGreedy() || RiggerMoral_IsScared()
-		{
-			Wld_InsertNpc(NPC_Rigger, "SHIP_GROTTO_RIGGER_DEAD");
-			Rigger = Hlp_GetNpc(NPC_Rigger);
-			Npc_ExchangeRoutine(Rigger, "ship_grotto_dead");
-			AI_Teleport(Rigger, "SHIP_GROTTO_RIGGER_DEAD");
-			B_KillNpc(Rigger);
-
-			if RiggerMoral_IsGreedy()
-			{
-                // reflects Baron's version that Rigger hit him
-				Baron.attribute[ATR_HITPOINTS] =
-					(Baron.attribute[ATR_HITPOINTS_MAX] * 75) / 100;
-			};
-		}
-		else
-		{
-			Wld_InsertNpc(NPC_Rigger, "SHIP_GROTTO_RIGGER");
-			Rigger = Hlp_GetNpc(NPC_Rigger);
-			AI_Wait(Rigger, 3);
-
-			if Final_EggDecision == EGG_DROPPED
-			{
-				Npc_ExchangeRoutine(Rigger, "outro_climb_up");
-			}
-			else 
-			{
-				Npc_ExchangeRoutine(Rigger, "outro_baron_alive");
-			};
-		};
-	};
+func void MIS_Final_StartupOutro()
+{
+	// one time per story
+	MIS_Final_SpawnOutroCharacters();
+	MIS_Final_SetupChainPosition();
 };
 
 func int MIS_Final_OutroRiggerDeathExplained()
@@ -804,6 +815,7 @@ func void MIS_Debug_Enter_Final_Winch()
 	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);
 
 	CreateInvItems(hero, ItMi_Alchemy_Moleratlubric_01, 1);
+	MIS_Final_SetChainWinchRepaired();
 
 	AI_Teleport(hero, "SHIP_WINCH_HERO_CLOSE");
 	AI_Teleport(Baron, "SHIP_GROTTO_BARON");
