@@ -17,6 +17,8 @@ import tempfile
 WORLD_DIR = Path(__file__).resolve().parents[2] / "Gothic/_work/data/Worlds/TheReef"
 OUTRO_CAMERA_RADIUS_M = 30.0
 PRESERVED_VOB_NAMES = {b"FOG_DEFAULT", b"FARPLANE_DEFAULT"}
+STORM_SOUND_NAMES = {b"OW_WINDMEDIUM", b"OW_WINDHEAVY", b"RF_COASTHEAVY"}
+OUTRO_FLAG_VISIBILITY = {b"KARAKA_FLAGS_WIND": b"0", b"KARAKA_FLAGS_STILL": b"1"}
 OPEN = re.compile(rb"^([ \t]*)\[([^ \t]+) ([^ \t]+) (\d+) (\d+)\][ \t]*(\r?\n)?$")
 CLOSE = re.compile(rb"^[ \t]*\[\][ \t]*(?:\r?\n)?$")
 FIELD = re.compile(rb"^([ \t]*)([^=\s]+)=([^:]+):(.*?)(\r?\n)?$")
@@ -186,8 +188,10 @@ def named(blocks: list[Block], field_name: bytes, name: bytes) -> Block:
 
 
 def storm_removal_reason(block: Block) -> str | None:
-    if b"zCVobSound" in block.header[1].split(b":") and block.value(b"sndName").upper() == b"RF_COASTHEAVY":
-        return "RF_COASTHEAVY"
+    if b"zCVobSound" in block.header[1].split(b":"):
+        name = block.value(b"sndName").upper()
+        if name in STORM_SOUND_NAMES:
+            return name.decode("ascii")
     visual = block.value(b"visual").upper()
     if visual.startswith(b"COAST_WAVE_"):
         return "COAST_WAVE_*"
@@ -295,6 +299,9 @@ def generate(data: bytes, radius_m: float, min_size_m: float, mesh: bytes) -> tu
     tree = sections[b"VobTree"]
     roots = read_tree(tree, definitions)
     vobs = [block for block in definitions.values() if b"zCVob" in block.header[1].split(b":")]
+    for block in vobs:
+        if (visibility := OUTRO_FLAG_VISIBILITY.get(block.value(b"vobName").upper())) is not None:
+            block.set_value(b"showVisual", visibility)
     waypoints = [block for block in definitions.values() if block.header[1] == b"zCWaypoint"]
     winch = named(vobs, b"vobName", b"SHIP_WINCH")
     fog = named(vobs, b"vobName", b"FOG_SHIP")
