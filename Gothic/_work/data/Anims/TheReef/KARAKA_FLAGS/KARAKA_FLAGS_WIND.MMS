@@ -1,0 +1,5 @@
+morphMesh ("KARAKA_FLAGS_WIND")
+{
+	morphRef ("KARAKA_FLAGS_WIND.ASC")
+	morphAni ("S_NORMAL" 1 0.1 -1 0.1 L "KARAKA_FLAGS_WIND_ANIM.ASC" 0 50 SPD:24)
+}
