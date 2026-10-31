@@ -64,7 +64,7 @@ func void DIA_Rigger_Egg_Info()
 		&& Npc_KnowsInfo(hero, DIA_Rigger_FoliantQuoteHermit)
 		&& (RiggerFoliantTheory == RIGGER_FOLIANT_THEORY_BEAST))
 	{
-		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_FEAR_00_05"); //Я же говорил! Маги вытащили из моря детёныша какой-то твари.
+		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_FEAR_00_05"); //Я же говорил! Маги вытащили из моря детеныша какой-то твари.
 		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_FEAR_01_05"); //В книге было про море и цепи. И что мы видим? Яйцо!
 		TRIA_Next(Baron);
 		TRIA_Wait();

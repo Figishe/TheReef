@@ -508,11 +508,58 @@ func void MIS_Cargo_StartChainDescent()
 
 func void MIS_Cargo_PlayChainNeedDescent(var int winchTried)
 {
+	TRIA_Next(Baron);
 	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_00_10"); //На удачу тут полагаться не стоит.
+
+	TRIA_Next(Rigger);
+	TRIA_Wait();
+	AI_LookAtNpc(self, Rigger);
+	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_00_05"); //Так а что там на цепи?
+
+	TRIA_Next(Baron);
+	TRIA_Wait();
+	AI_LookAtNpc(self, Rigger);
+	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_01_10"); //Там — тот груз, ради которого мы здесь.
+
+	if (RiggerFoliantTheory == RIGGER_FOLIANT_THEORY_BEAST)
+	{
+		TRIA_Next(Rigger);
+		TRIA_Wait();
+		AI_LookAtNpc(self, Rigger);
+		AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_FEAR_00_05"); //Груз на цепи? Что это за груз такой? Бестия морская?
+
+		TRIA_Next(Baron);
+		TRIA_Wait();
+		AI_LookAtNpc(self, Rigger);
+		AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_FEAR_01_10"); //Даже не знаю, как тебе такое в голову пришло.
+
+		TRIA_Next(Rigger);
+		TRIA_Wait();
+		AI_LookAtNpc(self, Rigger);
+		AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_FEAR_02_05"); //Когда видишь корабль, нанизанный на скалу - и не такое подумаешь.
+	}
+	else
+	{
+		TRIA_Next(Rigger);
+		TRIA_Wait();
+		AI_LookAtNpc(self, Rigger);
+		AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_GREED_00_05"); //Груз на цепи? Что это за груз такой? Золотой якорь?
+
+		TRIA_Next(Baron);
+		TRIA_Wait();
+		AI_LookAtNpc(self, Rigger);
+		AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_GREED_01_10"); //Даже не знаю, что на это отвечать.
+	};
+
+	TRIA_Next(Rigger);
+	TRIA_Wait();
+	AI_LookAtNpc(self, Rigger);
+	AI_Output(self, other, "DIA_RIGGER_CHAIN_CARGO_NOW_BELOW_00_05"); //Если на цепи что-то и было, то это что-то теперь болтается под кораблем.
+	AI_Output(self, other, "DIA_RIGGER_CHAIN_CARGO_NOW_BELOW_01_05"); //Если вообще не сорвалось в море.
 
 	if winchTried
 	{
-		AI_Output(other, self, "DIA_BARON_CHAIN_NEED_DESCENT_01_15"); //Если ее заклинило, а мы надавим - цепь может оборваться.
+		AI_Output(other, self, "DIA_BARON_CHAIN_NEED_DESCENT_01_15"); //Если ее заклинило, а мы надавим — цепь может оборваться.
 	}
 	else
 	{
@@ -523,40 +570,22 @@ func void MIS_Cargo_PlayChainNeedDescent(var int winchTried)
 
 	TRIA_Next(Rigger);
 	TRIA_Wait();
-	AI_TurnToNpc(self, other);
+	AI_LookAtNpc(self, other);
 	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_04_05"); //Тебе виднее, конечно.
 
 	TRIA_Next(Baron);
 	TRIA_Wait();
+	AI_LookAtNpc(self, other);
 	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_05_10"); //Нужно спускаться под корабль и смотреть на состояние цепи.
 
 	TRIA_Next(Rigger);
 	TRIA_Wait();
-	AI_TurnToNpc(self, Rigger);
-	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_00_05"); //Так а что там на цепи?
-
-	TRIA_Next(Baron);
-	TRIA_Wait();
-	AI_TurnToNpc(self, Rigger);
-	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_01_10"); //Там - тот груз, ради которого мы здесь.
-
-	TRIA_Next(Rigger);
-	TRIA_Wait();
-	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_02_05"); //Груз на цепи? Что это за груз такой? Золотой якорь?
-
-	TRIA_Next(Baron);
-	TRIA_Wait();
-	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_03_10"); //Даже не знаю, что на это отвечать.
-
-	TRIA_Next(Rigger);
-	TRIA_Wait();
-	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_04_05"); //Если на цепи что-то и было, то это что-то теперь болтается под кораблем.
-	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_05_05"); //Если вообще не сорвалось в море.
+	AI_LookAtNpc(self, Rigger);
 	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_06_05"); //Похоже, это единственный вариант узнать, что же там такое.
 
 	TRIA_Next(Baron);
 	TRIA_Wait();
-	AI_TurnToNpc(self, Rigger);
+	AI_LookAtNpc(self, Rigger);
 	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_07_10"); //Без болтовни! Время идет. За дело.
 	AI_StopLookAt(self);
 };
@@ -949,6 +978,7 @@ func void MIS_Debug_Enter_CargoChain()
 	MIS_Debug_Cargo_ClearHarpies();
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipHarpiesDefeated, TRUE);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipDoorBlocked, TRUE);
+	MIS_Debug_SetKnowsInfo(DIA_Baron_ShipDoorWait, TRUE);
 	Npc_ExchangeRoutine(Baron, "reach_ship_winch");
 	Npc_ExchangeRoutine(Rigger, "reach_ship_winch");
 	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);
