@@ -49,6 +49,12 @@ Errors make the command exit with code 1; warnings and informational findings
 do not. If the Git baseline cannot be read, that comparison is skipped with a
 warning while the script and WAV audits still run.
 
+Sections marked with the underscore-delimited `video` token (for example,
+`level2_ascent_ropes_video`) are excluded from all audit and automatic-fix
+comparisons: their voice is baked into a cinematic. The check is case-insensitive.
+Script outputs and WAV names containing `_VIDEO_` are also ignored. Generation
+still includes these sections when explicitly selected.
+
 Audit options:
 
 - `--base <ref>` compares against another commit, branch, or tag instead of

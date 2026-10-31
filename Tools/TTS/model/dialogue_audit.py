@@ -7,7 +7,7 @@ from typing import Any, Iterable
 import pandas as pd
 
 from model.daedalus_generator import normalize_output_comment
-from model.dialogue_sync import Finding, Severity
+from model.dialogue_sync import Finding, Severity, exclude_video_sections, is_video_section
 
 
 OUTPUT_RE = re.compile(
@@ -214,6 +214,7 @@ def add_wav_location_details(
 
 def audit_scripts(df: pd.DataFrame, script_roots: Iterable[str | Path]) -> tuple[Finding, ...]:
     _validate_frame(df)
+    df = exclude_video_sections(df)
     indexed = _index_script_outputs(script_roots)
     expected_names = {str(vo_name).casefold() for vo_name in df["vo_name"]}
     findings: list[Finding] = []
@@ -275,7 +276,7 @@ def audit_scripts(df: pd.DataFrame, script_roots: Iterable[str | Path]) -> tuple
             )
 
     for key in sorted(indexed):
-        if key in expected_names:
+        if key in expected_names or is_video_section(key):
             continue
         occurrence = indexed[key][0]
         findings.append(
@@ -310,6 +311,7 @@ def audit_wavs(
     repository_root: str | Path | None = None,
 ) -> tuple[Finding, ...]:
     _validate_frame(df)
+    df = exclude_video_sections(df)
     speech_path = Path(speech_dir)
     if not speech_path.is_dir():
         return (
@@ -385,7 +387,7 @@ def audit_wavs(
             )
 
     for key in sorted(wavs):
-        if key in expected_names:
+        if key in expected_names or is_video_section(key):
             continue
         path = wavs[key]
         findings.append(

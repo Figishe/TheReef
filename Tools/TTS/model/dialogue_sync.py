@@ -62,6 +62,15 @@ REQUIRED_COLUMNS = (
 )
 
 
+def is_video_section(name: str) -> bool:
+    return "_VIDEO_" in f"_{name.upper()}_"
+
+
+def exclude_video_sections(df: pd.DataFrame) -> pd.DataFrame:
+    names = df["section"] if "section" in df.columns else df["vo_name"]
+    return df.loc[~names.astype(str).map(is_video_section)]
+
+
 def _voice_key(row: dict[str, Any]) -> VoiceKey:
     return row["speaker"], row["mood"], row["line"], row["line_tts"]
 
@@ -117,6 +126,8 @@ def _unique_pairs(
 def compare_dialogues(baseline_df: pd.DataFrame, current_df: pd.DataFrame) -> DialogueChanges:
     _validate_frame(baseline_df, "baseline_df")
     _validate_frame(current_df, "current_df")
+    baseline_df = exclude_video_sections(baseline_df)
+    current_df = exclude_video_sections(current_df)
     renames: list[Rename] = []
     stale_approvals: list[StaleApproval] = []
     findings: list[Finding] = []
