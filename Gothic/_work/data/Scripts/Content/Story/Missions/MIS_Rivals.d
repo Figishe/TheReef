@@ -1157,9 +1157,9 @@ func void MIS_Rivals_FinishRetreat()
 		AI_ReadyRangedWeapon(Baron);
 	};
 	
-	AI_Output(Baron, null, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_05_10"); //Еще раз здесь появитесь - и вы покойники!
+	AI_Output(Baron, null, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_02_10"); //Еще раз здесь появитесь - и вы покойники!
 	AI_Wait(Baron, 5);
-	AI_Output(Baron, null, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_06_10"); //Пусть только посмеют...
+	AI_Output(Baron, null, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_03_10"); //Пусть только посмеют...
 	AI_RemoveWeapon(Baron);
 	AI_Function(Baron, MIS_Rivals_CancelTemporaryNeutral);
 };
@@ -1201,7 +1201,7 @@ func void DIA_Baron_RivalsNegotiateCrossbow()
 	AI_WaitTillEnd(VagrantLeader, self);
 	AI_Output(VagrantLeader, self, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_01_07"); //Спокойно, спокойно...
 	AI_WaitTillEnd(self, VagrantLeader);
-	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_04_10"); //Я долго ждать не буду. Проваливайте!
+	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_01_10"); //Я долго ждать не буду. Проваливайте!
 	TRIA_Finish();
 	AI_StopProcessInfos(self);
 
