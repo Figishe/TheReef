@@ -585,7 +585,8 @@ func void DIA_Rigger_PlanksDeliveryReady()
 	AI_Output(hero, self, "DIA_HERO_PLANKS_DELIVER_READY_00_15"); //Готов, потащили.
 	AI_WaitTillEnd(self, hero);
 	AI_Wait(self, 0.3);
-	AI_StartState(self, ZS_DeliverPlanks, 1, "");
+	AI_StopProcessInfos(self);
+	AI_Function(self, DeliverPlanksPre);
 };
 
 func void DIA_Rigger_PlanksDeliveryPause()
@@ -636,25 +637,29 @@ func void SetPlanksDelivered()
 	PlanksDelivered = TRUE;
 };
 
-func void ZS_DeliverPlanks()
+func void DeliverPlanksPre()
 {
-	PlayVideo("deliver_planks.bik");
+	Npc_ClearAIQueue(Rigger);
+	Npc_ClearAIQueue(Baron);
+	AI_Teleport(Rigger, "BRIDGE_REPAIR_RIGGER");
+	AI_Teleport(Baron, "BRIDGE_BARON_PLANKS_DELIVERED");
+
 	Npc_ExchangeRoutine(Rigger, "repair_bridge");
 	Npc_ExchangeRoutine(Baron, "planks_delivered");
 
 	SetPlanksDelivered();
-	
+
 	Rigger.aivar[AIV_INVINCIBLE] = false;
 	Baron.aivar[AIV_INVINCIBLE] = false;
 	hero.aivar[AIV_INVINCIBLE] = false;
-	Npc_ClearAIQueue(Rigger);
-	Npc_ClearAIQueue(Baron);
-	AI_StopProcessInfos(self);
-	
-	AI_Teleport(Rigger, "BRIDGE_REPAIR_RIGGER");
-	AI_Teleport(Baron, "BRIDGE_BARON_PLANKS_DELIVERED");
+	hero.aivar[AIV_IMPORTANT] = false;
 
-	AI_WaitTillEnd(hero, Baron);
+	AI_Function(hero, DeliverPlanksPost);
+};
+
+func void DeliverPlanksPost()
+{
+	PlayVideo("deliver_planks.bik");
 	AI_Teleport(hero, "BRIDGE_REPAIR_HERO");
 };
 
@@ -688,7 +693,8 @@ func void DIA_Baron_PlanksFoundButNotDelivered_GoDeliver()
 	AI_Output(hero, self, "DIA_BARON_PLANKS_FOUND_BUT_NOT_DELIVERED_03_15"); //Спокойно, все схвачено. Сейчас принесем.
 	AI_WaitTillEnd(self, hero);
 	AI_Wait(self, 0.3);
-	AI_StartState(self, ZS_DeliverPlanks, 1, "");
+	AI_StopProcessInfos(self);
+	AI_Function(self, DeliverPlanksPre);
 };
 
 instance DIA_Rigger_PlanksDelivered(C_INFO)
