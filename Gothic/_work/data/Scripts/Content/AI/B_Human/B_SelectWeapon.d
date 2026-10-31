@@ -101,6 +101,7 @@ func int B_EquipAndDrawBestRangedWeapon(var C_NPC slf)
 		}
 		else
 		{
+            RefreshRangedFightAnimations(slf);
 			if (slf.fight_tactic == FAI_HUMAN_RANGED)
 			{
 				B_FillQuiver(slf);
