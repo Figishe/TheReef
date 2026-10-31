@@ -1,4 +1,4 @@
-const string STORY_DEBUG_HELP = "goto story bridge|barn|hunt|detour|slope|wreck|camp|crossbow|foliant|rivals_negotiate|ascent2|ship_door|chain|ship_descent|final|final_winch";
+const string STORY_DEBUG_HELP = "goto story intro_departure|bridge|barn|hunt|detour|slope|wreck|camp|crossbow|foliant|rivals_negotiate|ascent2|ship_door|chain|ship_descent|final|final_winch";
 
 func void StoryDebug_EnsureHasItem(var C_NPC npc, var int itemInstance)
 {
@@ -101,7 +101,12 @@ func int StoryDebug_ApplyCheckpoint(var string checkpoint)
 {
     checkpoint = STR_Upper(checkpoint);
 
-    if (Hlp_StrCmp(checkpoint, "BRIDGE"))
+    if (Hlp_StrCmp(checkpoint, "INTRO_DEPARTURE"))
+    {
+        StoryDebug_ApplyConfiguredMoral();
+        StoryDebug_Goto_IntroDeparture();
+    }
+    else if (Hlp_StrCmp(checkpoint, "BRIDGE"))
     {
         StoryDebug_ApplyConfiguredMoral();
         StoryDebug_Goto_Bridge();

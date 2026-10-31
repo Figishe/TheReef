@@ -50,6 +50,7 @@ func void INIT_REEFINTRO ()
 	PrintDebug("INIT_REEFINTRO");
 	INIT_GLOBAL();
 	SetWorldTimeFrozen(TIME_PREDAWN_H, TIME_PREDAWN_M);
+	FF_ApplyExt(StoryDebug_ApplyConfiguredCheckpoint, 0, 1);
 };
 
 func void STARTUP_REEFCOAST ()	

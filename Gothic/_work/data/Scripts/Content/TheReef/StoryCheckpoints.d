@@ -32,6 +32,20 @@ func void StoryDebug_FinishChapter(var int chapter)
     };
 };
 
+func void StoryDebug_Goto_IntroDeparture()
+{
+    MIS_Debug_Clear_Intro();
+    MIS_Debug_SetKnowsInfo(DIA_Baron_Criminal, true);
+    MIS_Debug_PrepareActors();
+
+    Npc_ExchangeRoutine(Baron, "departure_stay");
+    Npc_ExchangeRoutine(Rigger, "start");
+    AI_Teleport(Baron, "BAY_03");
+    AI_Teleport(Rigger, "BAY_RIGGER");
+    AI_Teleport(hero, "BAY_02");
+    AI_TurnToNpc(hero, Rigger);
+};
+
 func void StoryDebug_Goto_Bridge()
 {
     MIS_Debug_Finish_Intro();

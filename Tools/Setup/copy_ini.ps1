@@ -39,6 +39,15 @@ New-Item -ItemType Directory -Path $Destination -Force | Out-Null
 Copy-Item -LiteralPath $sourceIni -Destination (Join-Path $Destination "TheReef.ini") -Force
 foreach ($stage in $stages) {
     $output = Join-Path $Destination ("TheReef_{0}.ini" -f $stage.ToLowerInvariant())
-    [System.IO.File]::WriteAllBytes($output, $encoding.GetBytes($template.Replace('{CHECKPOINT}', $stage)))
+    $checkpointIni = $template.Replace('{CHECKPOINT}', $stage)
+    if ($stage.StartsWith('INTRO_') -or $stage.StartsWith('OUTRO_')) {
+        $world = if ($stage.StartsWith('INTRO_')) { 'REEFINTRO.ZEN' } else { 'REEFOUTRO.ZEN' }
+        $checkpointIni = [regex]::Replace(
+            $checkpointIni,
+            '(?im)^(world=TheReef\\)[^\r\n]+',
+            ('${1}' + $world)
+        )
+    }
+    [System.IO.File]::WriteAllBytes($output, $encoding.GetBytes($checkpointIni))
 }
 Write-Host "Copied TheReef.ini and generated $($stages.Count) checkpoint INIs in $Destination"
