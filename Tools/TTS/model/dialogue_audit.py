@@ -33,7 +33,7 @@ REQUIRED_COLUMNS = (
 
 @dataclass(frozen=True)
 class _ScriptOutput:
-    speaker: str
+    speaker: str | None
     vo_name: str
     comment: str
     source_path: str
@@ -132,7 +132,7 @@ def _index_script_outputs(script_roots: Iterable[str | Path]) -> dict[str, list[
         if path.name.casefold() == "svm.d":
             for match in SVM_OUTPUT_RE.finditer(code):
                 output = _ScriptOutput(
-                    speaker="hero",
+                    speaker=None,
                     vo_name=match.group("vo_name"),
                     comment=match.group("comment").strip(),
                     source_path=str(path),
@@ -255,8 +255,12 @@ def audit_scripts(df: pd.DataFrame, script_roots: Iterable[str | Path]) -> tuple
                 )
             )
         expects_hero = str(row["speaker"]).casefold() == "hero"
-        script_uses_hero = occurrence.speaker.casefold() in {"hero", "other"}
-        if expects_hero != script_uses_hero:
+        # SVM assignments have no speaker argument; the owning NPC selects them.
+        script_uses_hero = (
+            occurrence.speaker.casefold() in {"hero", "other"}
+            if occurrence.speaker is not None else None
+        )
+        if script_uses_hero is not None and expects_hero != script_uses_hero:
             expected_speaker = "hero" if expects_hero else f"non-hero ({row['speaker']})"
             findings.append(
                 Finding(
