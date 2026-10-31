@@ -552,7 +552,7 @@ func void DIA_Baron_OutroHeroDecisionRevenge_Info()
     AI_DrawWeapon(hero);
 	AI_Output(hero, self, "DIA_BARON_OUTRO_HERO_DECISION_REVENGE_00_15"); //Ты ответишь за смерть Каната!
 	AI_WaitTillEnd(self, hero);
-	AI_Output(self, other, "DIA_BARON_OUTRO_HERO_DECISION_REVENGE_01_10"); //Идиот! Как ты посмел поднять оружие против меня?
+	AI_Output(self, other, "DIA_BARON_OUTRO_HERO_DECISION_REVENGE_01_10"); //Идиот! Как ты посмел поднять оружие против меня!?
 	AI_StopProcessInfos(self);
 	AI_WaitTillEnd(hero, self);
 	AI_Function(hero, MIS_Final_OutroStartBaronFightAlone);
