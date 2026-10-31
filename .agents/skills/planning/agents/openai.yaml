@@ -1,0 +1,4 @@
+interface:
+  display_name: "Planning"
+  short_description: "Plan TheReef scope from TODO and Git changes"
+  default_prompt: "Use $planning to read the full TODO list, reconcile current Git changes with open tasks, and plan the next project work."
