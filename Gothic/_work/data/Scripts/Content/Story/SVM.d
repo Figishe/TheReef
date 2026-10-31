@@ -573,11 +573,11 @@ instance SVM_5 (C_SVM)				//Lebenskьnstler, offen, Frцhlich. humorvoller Verarsc
 	RiggerInspectRock07			=	"DIA_RIGGER_ASCENT_INSPECT_ROCK_MUTTER_06_05";//А здесь?
 	RiggerInspectRock08			=	"DIA_RIGGER_ASCENT_INSPECT_ROCK_MUTTER_07_05";//Может, тут...
 	RiggerInspectRock09			=	"DIA_RIGGER_ASCENT_INSPECT_ROCK_MUTTER_08_05";//Надо прикинуть.
-	RiggerCombatLowHp01			=	"SVM_5_RiggerCombatLowHp01";//Черт!
-	RiggerCombatLowHp02			=	"SVM_5_RiggerCombatLowHp02";//Помоги!
-	RiggerCombatLowHp03			=	"SVM_5_RiggerCombatLowHp03";//Прикрой!
-	RiggerCombatLowHp04			=	"SVM_5_RiggerCombatLowHp04";//Паскуда!
-	RiggerCombatLowHp05			=	"SVM_5_RiggerCombatLowHp05";//Твою мать!
+	RiggerCombatLowHp01			=	"DIA_RIGGER_COMBAT_LOW_HP_00_05";//Черт!
+	RiggerCombatLowHp02			=	"DIA_RIGGER_COMBAT_LOW_HP_01_05";//Помоги!
+	RiggerCombatLowHp03			=	"DIA_RIGGER_COMBAT_LOW_HP_02_05";//Прикрой!
+	RiggerCombatLowHp04			=	"DIA_RIGGER_COMBAT_LOW_HP_03_05";//Паскуда!
+	RiggerCombatLowHp05			=	"DIA_RIGGER_COMBAT_LOW_HP_04_05";//Твою мать!
 	Om							= 	"SVM_5_Om"							;//Оммм...
 	FinalSmalltalkFear01 = "DIA_RIGGER_FINAL_SMALLTALK_FEAR_00_05"; //Я не уверен...
 	FinalSmalltalkFear02 = "DIA_RIGGER_FINAL_SMALLTALK_FEAR_02_05"; //Может, не стоит?
