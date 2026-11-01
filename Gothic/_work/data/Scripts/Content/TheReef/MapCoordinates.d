@@ -36,8 +36,7 @@
  * textureWidth/textureHeight must be the actual dimensions of the SAME TGA
  * used to measure pixelX/pixelY. 
  * 
- * The current source is 1024x762, with neither side above 1024. This is the chosen
- * asset format, not an API limit. Source dimensions need not be square or powers
+ * Source dimensions need not be square or powers
  * of two. The hook normalizes u/textureWidth and v/textureHeight, then maps the
  * result into the page's actual display rectangle. The installed Union.patch
  * includes MAP - 4:3 aspect ratio, so that rectangle need not match the source

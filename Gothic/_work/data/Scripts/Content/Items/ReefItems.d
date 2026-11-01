@@ -931,9 +931,9 @@ func void UseReefCoastMap()
 				Doc_SetLevel	( nDocID,	"THEREEF\REEFCOAST.ZEN" ); 
 				Rf_MapSetCoordinates(
 					nDocID,
-					-54026, 35071, 538, 84,        // upper left
-					45973, -64928, 858, 401,        // lower right
-					1024, 762                      // source TGA size
+					-3336, 2658, 574, 345,        // upper left: path to forest
+					26766, -40061, 761, 636,        // lower right: ch3 island southern end
+					973, 1024                      // source TGA size
 				);
 				Doc_SetPages	( nDocID, 1 );                         
 				Doc_SetPage 	( nDocID, 0, "RfCoastMap.tga", 	1	);  //  1 -> DO NOT SCALE 
