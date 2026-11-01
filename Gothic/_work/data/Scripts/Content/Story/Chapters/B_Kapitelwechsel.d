@@ -8,15 +8,15 @@ func void B_Kapitelwechsel (VAR INT neues_Kapitel)
 
 	if (neues_Kapitel == 1)
 	{
-		IntroduceChapter(Act1_Name, Act1_Text, "CHAPTER1.TGA", "CHAPTER.WAV", 6000);
+		IntroduceChapter(Act1_Name, Act1_Text, "RF_ACT1.TGA", "CHAPTER.WAV", 6000);
 	}
 	else if (neues_Kapitel == 2)
 	{
-		IntroduceChapter(Act2_Name, Act2_Text, "CHAPTER2.TGA", "CHAPTER.WAV", 6000);
+		IntroduceChapter(Act2_Name, Act2_Text, "RF_ACT2.TGA", "CHAPTER.WAV", 6000);
 	}
 	else if (neues_Kapitel == 3)
 	{
-		IntroduceChapter(Act3_Name, Act3_Text, "CHAPTER3.TGA", "CHAPTER.WAV", 6000);
+		IntroduceChapter(Act3_Name, Act3_Text, "RF_ACT3.TGA", "CHAPTER.WAV", 6000);
 	};
 	
 
