@@ -3,6 +3,7 @@ func void INIT_GLOBAL()
 	PrintDebug("INIT_GLOBAL");
 
     MEM_InitAll();
+    InitVobVisibility();
     InitTheReefDebugConfig();
 
     LeGo_Init(
