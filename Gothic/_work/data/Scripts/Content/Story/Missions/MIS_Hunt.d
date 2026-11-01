@@ -665,7 +665,7 @@ func void MIS_Debug_Clear_Hunt()
 
 func void MIS_Debug_Finish_Hunt_Molerat()
 {
-    BridgeRepaired = TRUE;
+    B_TriggerBridgeRepairedByRigger();
     RopeBridgeObserved = TRUE;
     Hunt_Butcher_Active = FALSE;
     Hunt_Butcher_Done = TRUE;
@@ -685,7 +685,7 @@ func void MIS_Debug_Finish_Hunt_Molerat()
 
 func void MIS_Debug_Finish_Hunt_Shadowbeast()
 {
-    BridgeRepaired = TRUE;
+    B_TriggerBridgeRepairedByRigger();
     RopeBridgeObserved = TRUE;
     Hunt_Butcher_Active = FALSE;
     Hunt_Butcher_Done = TRUE;

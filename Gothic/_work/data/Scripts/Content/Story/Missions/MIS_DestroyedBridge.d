@@ -725,8 +725,15 @@ func void DIA_Rigger_PlanksDelivered_Info()
 
 func void B_TriggerBridgeRepairedByRigger()
 {
-	Wld_SendTrigger ("BRIDGE_MOVER");
-	BridgeRepaired = TRUE;
+	LogWarning("B_TriggerBridgeRepairedByRigger");
+    if (BridgeRepaired) 
+	{
+		LogWarning("BridgeRepaired flag was already set, ignore another trigger call"); 
+		return; 
+	};
+	
+    Wld_SendTrigger("BRIDGE_MOVER");
+    BridgeRepaired = true;
 };
 
 func void TRIGGER_OBSERVE_ROPE_BRIDGE()
@@ -833,7 +840,6 @@ func void MIS_Debug_Clear_DestroyedBridge()
     PlanksFoundInBarn = FALSE;
     PlanksDelivered = FALSE;
     BridgeSeen = FALSE;
-    BridgeRepaired = FALSE;
     RopeBridgeObserved = FALSE;
 	RopeBridgeEarthquakeTriggered = FALSE;
     DestroyedBridge_IdeasProposed = 0;
