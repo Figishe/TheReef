@@ -216,7 +216,7 @@ instance ItFoMoleratMeatRaw (C_Item)
 	name 				=	ItFoMoleratMeatRaw_NAME; 
 
 	mainflag 			=	ITEM_KAT_FOOD;
-	flags 				=	ITEM_MULTI;	
+	flags 				=	ITEM_MULTI | ITEM_MISSION;
 
 	value 				=	Value_FleischRoh;
 
@@ -241,7 +241,7 @@ instance ItFoShadowbeastMeatRaw (C_Item)
 	name 				=	ItFoShadowbeastMeatRaw_NAME;
 
 	mainflag 			=	ITEM_KAT_FOOD;
-	flags 				=	ITEM_MULTI;	
+	flags 				=	ITEM_MULTI | ITEM_MISSION;
 
 	value 				=	Value_FleischRoh;
 
