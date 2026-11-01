@@ -20,6 +20,7 @@ func void INIT_GLOBAL()
     InitProjectileTriggerCollisionFix();
     InitUndying();
     InitDialogueSubtitles();
+    InitFogZoneVisibility();
     InitInstantDeath();
     InitRiggerUndying();
     InitRiggerSelectiveDamage();
