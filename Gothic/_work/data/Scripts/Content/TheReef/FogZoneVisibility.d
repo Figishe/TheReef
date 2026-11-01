@@ -1,7 +1,26 @@
 // Gothic 1 1.08k_mod: rebuild fog distance at CalcFog entry EVERY FRAME.
 // ProcessZoneList may not run outside local zones (confirmed in runtime logs).
 // Scale default first, blend local zones with the native GetActiveFarZ method,
-// then let CalcFog apply normal height/weather/underwater corrections.
+// then let CalcFog determine fogFar with normal height/weather corrections.
+// The post-CalcFog hook overrides fogNear; camera clipping has a separate margin.
+//
+// User intentions
+// - Preserve the forest/scene atmosphere authored in Spacer: the visibility
+//   setting must not stretch local fog. Keep that setting useful outdoors by
+//   scaling only the default zone before blending with local zones.
+// - Vanilla haze felt absent for too long, then changed abruptly into full fog.
+//   With vanilla fogNear = 0.3*fogFar, halfway to fogFar gives only about 29%
+//   fog. Start haze at the camera instead, so halfway to fogFar mixes 50% fog
+//   colour and distant scenery visibly loses colour and contrast earlier.
+// - Separate the haze from hard geometry clipping. Keep the current experiment
+//   at clipFar = fogFar + 500 metres instead of vanilla's +5 metres.
+// - The user approved this visual result in game. Keep the linear distance/fogFar
+//   ramp; this is an earlier onset, not a nonlinear or perceptual colour curve.
+const int RF_FOG_CLIP_PADDING_OPERAND = 6032492; // 0x005C0C6C
+const int RF_FOG_CLIP_PADDING_DEFAULT = 8205196; // 0x007D338C: 500.0 units
+var int RfFogClipPadding;
+
+const int RF_FOG_CURVE_HOOK = 6032287; // 0x005C0B9F, after CalcFog
 const int RF_FOG_RENDER_HOOK = 6029728; // 0x005C01A0, CalcFog entry
 const int RF_FOG_LOCAL_VTABLE = 8242764; // 0x007DC64C, zCZoneZFog
 const int RF_FOG_VISIBILITY_MULTIPLY = 6029982; // 0x005C029E
@@ -89,6 +108,48 @@ func int _Rf_FogMultiplyIsPatched()
         && (MEM_ReadByte(RF_FOG_VISIBILITY_MULTIPLY + 5) == 144);
 };
 
+func void _Rf_FogInitClipPadding()
+{
+    // Redirect only this FADD operand; the engine's shared 500.0 stays intact.
+    RfFogClipPadding = mkf(50000); // 500 metres, 100 world units per metre
+    var int operand; operand = MEM_ReadInt(RF_FOG_CLIP_PADDING_OPERAND);
+    if (MEM_ReadByte(RF_FOG_CLIP_PADDING_OPERAND - 2) != 216)
+        || (MEM_ReadByte(RF_FOG_CLIP_PADDING_OPERAND - 1) != 5)
+        || ((operand != RF_FOG_CLIP_PADDING_DEFAULT)
+            && (operand != MEM_GetIntAddress(RfFogClipPadding)))
+    {
+        LogError("FOG_ZONE_VISIBILITY: incompatible far-plane code; padding unchanged");
+        return;
+    };
+    MemoryProtectionOverride(RF_FOG_CLIP_PADDING_OPERAND, 4);
+    MEM_WriteInt(RF_FOG_CLIP_PADDING_OPERAND, MEM_GetIntAddress(RfFogClipPadding));
+};
+
+// Haze fraction = distance / fogFar instead of
+// (distance - 0.3*fogFar) / (0.7*fogFar). At half fogFar, mix 50% fog.
+func void _Rf_FogApplyCurve()
+{
+    if (EBP != MEM_World.skyControlerOutdoor) { return; };
+    // CalcFog has finished; overriding near does not alter fogFar or camera far.
+    MEM_WriteInt(EBP + 1392, 0); // resultFogNear = 0.0
+};
+
+func void _Rf_FogInitCurve()
+{
+    if (!IsHooked(RF_FOG_CURVE_HOOK))
+    {
+        // mov ecx,[zrenderer] (6 bytes), immediately after CalcFog returns.
+        if (MEM_ReadByte(RF_FOG_CURVE_HOOK) != 139)
+            || (MEM_ReadByte(RF_FOG_CURVE_HOOK + 1) != 13)
+            || (MEM_ReadInt(RF_FOG_CURVE_HOOK + 2) != 9199312)
+        {
+            LogError("FOG_ZONE_VISIBILITY: incompatible fog-curve code; hook disabled");
+            return;
+        };
+    };
+    HookEngineF(RF_FOG_CURVE_HOOK, 6, _Rf_FogApplyCurve);
+};
+
 func void InitFogZoneVisibility()
 {
     // INIT_GLOBAL runs on save load/world change. Rebind LeGo's listener each
@@ -122,4 +183,6 @@ func void InitFogZoneVisibility()
     MEM_WriteByte(RF_FOG_VISIBILITY_MULTIPLY + 3, 144);
     MEM_WriteByte(RF_FOG_VISIBILITY_MULTIPLY + 4, 144);
     MEM_WriteByte(RF_FOG_VISIBILITY_MULTIPLY + 5, 144);
+    _Rf_FogInitClipPadding();
+    _Rf_FogInitCurve();
 };
