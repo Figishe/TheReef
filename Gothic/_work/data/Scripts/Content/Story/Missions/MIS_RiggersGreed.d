@@ -153,7 +153,14 @@ func void DIA_Rigger_FoolBaron_Info()
 {
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_00_05"); //Слушай, приятель, мне все меньше нравится, как Барон ведет это дело.
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_01_05"); //Он знает больше, чем говорит. А мы лезем первыми, пока он там сзади со своим арбалетом наготове.
+	
 	AI_RiggerMoral_AddGreed(Rigger, 10); // chapter 1 end - fool proposal
+
+	AI_Output(self, other, "DIA_RIGGER_SCARED_OF_BARON_00_05"); //Знаешь, что меня беспокоит?
+	AI_Output(self, other, "DIA_RIGGER_SCARED_OF_BARON_01_05"); //Если это такая важная миссия - почему мы? Почему Барон не взял своих людей?
+	AI_Output(self, other, "DIA_RIGGER_SCARED_OF_BARON_02_05"); //Он не доверяет им?
+	AI_Output(self, other, "DIA_RIGGER_SCARED_OF_BARON_03_05"); //Все это не просто так.
+
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_02_05"); //Мы и вдвоем доберемся до корабля и заберем все! Зачем он нам?
 	AI_Output(hero, Rigger, "DIA_RIGGER_FOOL_BARON_03_15"); //Если ты не понял, он обещал мне свободу. Я не хотел бы остаток жизни провести в шахте, если план сорвется.
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_04_05"); //Свободу? Так ты уже не под стражей! Бери свою долю да и все!
