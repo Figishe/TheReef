@@ -227,7 +227,7 @@ func void DIA_Baron_CrossbowLucky_Info()
 instance DIA_Baron_CrossbowReturn (C_INFO)
 {
 	npc			= NPC_Baron;
-	nr			= 1;
+	nr			= 2;
 	condition	= DIA_Baron_CrossbowReturn_Condition;
 	information	= DIA_Baron_CrossbowReturn_Info;
 	permanent	= false;
@@ -236,7 +236,7 @@ instance DIA_Baron_CrossbowReturn (C_INFO)
 
 func int DIA_Baron_CrossbowReturn_Condition()
 {
-	return HarpiesAttackedCamp && Npc_HasItems(hero, ItRw_Crossbow_Baron) > 0;
+	return HarpiesAttackedCamp && Npc_HasItems(hero, ItRw_Crossbow_Baron) > 0 && Npc_KnowsInfo(hero, DIA_Baron_CrossbowStolen);
 };
 
 func void DIA_Baron_CrossbowReturn_Info()
