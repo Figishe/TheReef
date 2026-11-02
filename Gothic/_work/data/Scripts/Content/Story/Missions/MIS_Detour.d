@@ -429,6 +429,7 @@ func void DIA_Detour_WaitForOthers_Info()
 {
 	DetourCampBenchChoiceActive = FALSE;
 	AI_StopProcessInfos(self);
+	PlayVideo("camp_reached.bik");
 	SetWorldTimeFrozen(TIME_STORM_PEAK_END_H, TIME_STORM_PEAK_END_M);
 	PrepareDetourCamp();
 };
