@@ -686,6 +686,7 @@ instance DIA_Rigger_RivalsCommentMore (C_INFO)
 
 func int DIA_Rigger_RivalsCommentMore_Condition()
 {
+	if Npc_KnowsInfo(hero, DIA_Rigger_Egg) { return false; }; // chapter 3 focus, too late
 	return MIS_Rivals_RiggerInitialReportTold() && !RivalsRiggerFinalCommentDone;
 };
 
