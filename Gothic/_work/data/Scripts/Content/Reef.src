@@ -21,6 +21,7 @@ THEREEF\LogOnscreen.D
 THEREEF\offsets_G1.D
 THEREEF\MapCoordinates.d
 THEREEF\ProjectileTriggerCollision.d
+THEREEF\CorpseDespawn.d
 THEREEF\Undying.D
 THEREEF\DialogueSubtitles.d
 THEREEF\FogZoneVisibility.d

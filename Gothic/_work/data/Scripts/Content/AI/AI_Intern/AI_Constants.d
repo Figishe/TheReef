@@ -69,6 +69,7 @@ const int	AIV_DEALDAY						= 41;	//SN: wird für Ambient NSCs benutzt, um sich de
 
 const int 	AIV_ITEMSCHWEIN					= 42;   //MH: NSCs, die dieses Flag auf TRUE haben, gehen IMMER, wenn im FreeLos der HERO ein Item nimmt (assessTheft-Wn) von DIEBSTAHL aus (--> ZS_CatchThief)
 const int   AIV_INSTANT_DEATH               = 43;   //Skip unconscious state, die instead
+const int   AIV_NO_CORPSE_DESPAWN            = 44;   //Keep corpse even with an empty inventory
 
 /********************************************************************
 **					NPC-Typ											*

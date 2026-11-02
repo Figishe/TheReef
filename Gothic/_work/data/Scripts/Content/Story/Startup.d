@@ -18,6 +18,7 @@ func void INIT_GLOBAL()
 
     InitRfMapCoordinates();
     InitProjectileTriggerCollisionFix();
+    InitCorpseDespawnProtection();
     InitUndying();
     InitDialogueSubtitles();
     InitFogZoneVisibility();

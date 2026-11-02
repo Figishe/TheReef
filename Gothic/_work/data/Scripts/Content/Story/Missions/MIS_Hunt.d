@@ -20,18 +20,21 @@ var int Hunt_Butcher_Done;
 
 instance Molerat_Hunt_1 (Mst_Default_Molerat)
 {
+    self.aivar[AIV_NO_CORPSE_DESPAWN] = true;
 	Set_Molerat_Visuals();
 	Npc_SetToFistMode(self);
 };
 
 instance Molerat_Hunt_2 (Mst_Default_Molerat)
 {
+    self.aivar[AIV_NO_CORPSE_DESPAWN] = true;
 	Set_Molerat_Visuals();
 	Npc_SetToFistMode(self);
 };
 
 instance Shadowbeast_Hunt	(Mst_Default_Shadowbeast)
 {
+    self.aivar[AIV_NO_CORPSE_DESPAWN] = true;
 	Set_Shadowbeast_Visuals();
 	Npc_SetToFistMode(self);
 	CreateInvItems (self,ItFoShadowbeastMeatRaw,4);
