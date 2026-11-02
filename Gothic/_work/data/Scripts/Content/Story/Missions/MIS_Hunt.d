@@ -180,7 +180,10 @@ instance DIA_Baron_HuntShadowbeastDead (C_INFO)
 
 func int DIA_Baron_HuntShadowbeastDead_Condition()
 {
-	return shadowbeastKilledNearBaron;
+	if !shadowbeastKilledNearBaron { return false; };
+
+	var C_NPC shadowbeast; shadowbeast = Hlp_GetNpc(Shadowbeast_Hunt);
+	return Hlp_IsValidNpc(Shadowbeast_Hunt); // corpse could be despawned
 };
 
 func void DIA_Baron_HuntShadowbeastDead_Info()
