@@ -167,7 +167,7 @@ func void MIS_Rivals_Monitor()
 	if (RivalsResult == RIVALS_RESULT_NONE)
 	&& (Npc_IsDead(VagrantLeader) || Npc_IsDead(VagrantArcher))
 	{
-		if MIS_Rivals_NegotiationStarted()
+		if MIS_Rivals_NegotiationStarted() || RivalsNegotiationPrepared
 		{
 			LogOnscreen("Rivals: camp defeat");
 			RivalsResult = RIVALS_RESULT_CAMP_DEFEAT;
