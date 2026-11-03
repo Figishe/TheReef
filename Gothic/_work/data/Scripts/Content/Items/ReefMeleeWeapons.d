@@ -52,7 +52,7 @@ INSTANCE ItMwRf_1H_Sword_Short_01 (C_Item)
 	material			= MAT_METAL;
 
 	value				= 44;
-	damageTotal			= 14;
+	damageTotal			= 11;
 	damagetype			= DAM_EDGE;
 	range				= 100;
 
@@ -81,7 +81,7 @@ INSTANCE ItMwRf_1H_Sword_Short_04 (C_Item)
 	material			= MAT_METAL;
 
 	value				= 120;
-	damageTotal			= 15;
+	damageTotal			= 14;
 	damagetype			= DAM_EDGE;
 	range				= 100;
 
@@ -110,7 +110,7 @@ instance ItMwRf_1H_Sword_Short_03 (C_Item)
 	material			= MAT_METAL;
 
 	value				= 88;
-	damageTotal			= 20;
+	damageTotal			= 18;
 	damagetype			= DAM_EDGE;
 	range				= 100;
 
@@ -139,7 +139,7 @@ instance ItMwRf_1H_Sword_Short_05 (C_Item)
 	material			= MAT_METAL;
 
 	value				= 160;
-	damageTotal			= 25;
+	damageTotal			= 22;
 	damagetype			= DAM_EDGE;
 	range				= 100;
 
