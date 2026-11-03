@@ -339,6 +339,7 @@ func void DIA_VagrantLeader_RivalsHeroLegendTruth()
 
 	TRIA_Next(VagrantLeader);
 	TRIA_Finish();
+	AI_StopProcessInfos(self);
 };
 
 func void DIA_VagrantLeader_RivalsHeroLegendLooting()
@@ -360,6 +361,7 @@ func void DIA_VagrantLeader_RivalsHeroLegendLooting()
 
 	TRIA_Next(VagrantLeader);
 	TRIA_Finish();
+	AI_StopProcessInfos(self);
 };
 
 func void DIA_VagrantLeader_RivalsAttackHeroInCamp()
@@ -422,6 +424,7 @@ func void DIA_VagrantLeader_RivalsHeroLegendWreckMoreSurvivors()
 	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_MORE_SURVIVORS_04_15"); //Мы сами справимся. Все не так плохо.
 
 	TRIA_Finish();
+	AI_StopProcessInfos(self);
 };
 
 func void DIA_VagrantLeader_RivalsHeroLegendWreckOnlySurvivor()
