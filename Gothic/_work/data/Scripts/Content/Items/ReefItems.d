@@ -849,7 +849,6 @@ instance ItFoAlchemySeed (C_ITEM)
 
 	visual 					=	"ItFo_Plants_Bloodwood_01.3ds";
 	material 				=	MAT_WOOD;
-	scemeName				=	"FOOD";
 
 	description			= name;
 	TEXT[1]				= ItFoAlchemySeed_DESC;                  	
