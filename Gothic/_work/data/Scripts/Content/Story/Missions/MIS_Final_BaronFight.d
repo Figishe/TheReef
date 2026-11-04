@@ -120,7 +120,6 @@ func void MIS_Final_InitBaronFight()
 func void MIS_Final_OutroStartBaronFightWithRigger()
 {
     MIS_Final_RiggerAttacksBaron();
-    MIS_Final_OutroBaronAttacksHero();
 };
 
 func void MIS_Final_OutroStartBaronFightAlone()

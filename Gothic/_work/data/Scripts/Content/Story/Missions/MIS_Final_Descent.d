@@ -372,7 +372,6 @@ func void DIA_Baron_EggFinishGreedPassword_Info()
 	MIS_Final_SayAssassinationPassword();
 	TRIA_Finish();
 	MIS_Final_EndGrottoDialogue();
-	AI_DrawWeapon(hero);
 	AI_Function(hero, MIS_Final_OutroStartBaronFightWithRigger);
 };
 
