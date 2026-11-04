@@ -305,7 +305,7 @@ func void DIA_Rigger_WreckFirstImpression_Info()
 	AI_Output(hero, Rigger, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_07_15"); //Хорошо, я поищу, где разбить лагерь.
 	AI_Function(Rigger, DIA_Rigger_WreckFirstImpression_StopCinematicCam);
 	AI_StopProcessInfos(self);
-	AI_Function(self, StartChapterTwo);
+	FF_ApplyOnce(StartChapterTwo);
 };
 
 func void PrepareDetourCamp()
@@ -836,6 +836,16 @@ func void MIS_Debug_Enter_Wreck()
 
 func void StartChapterTwo()
 {
+	// Let ZS_Talk finish before StartDetourCampSearch changes Rigger's routine.
+	if (!InfoManager_HasFinished())
+	|| Npc_IsInState(Rigger, ZS_Talk)
+	|| hero.aivar[AIV_INVINCIBLE]
+	|| hero.aivar[AIV_IMPORTANT]
+	{
+		return;
+	};
+
+	FF_Remove(StartChapterTwo);
 	B_Kapitelwechsel(2);
 
 	if MIS_Hunt_status == MIS_ACTIVE
