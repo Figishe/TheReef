@@ -784,7 +784,7 @@ INSTANCE ItFo_Plants_mushroom_02(C_Item)
 /*****************************************************************************************/
 INSTANCE ItFo_Plants_Herb_01(C_Item)
 {	
-	name 				=	"oелительные травы";
+	name 				=	"Целительные травы";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -810,7 +810,7 @@ INSTANCE ItFo_Plants_Herb_01(C_Item)
 /******************************************************************************************/
 INSTANCE ItFo_Plants_Herb_02(C_Item)
 {	
-	name 				=	"oелительные травы";
+	name 				=	"Целительные травы";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -836,7 +836,7 @@ INSTANCE ItFo_Plants_Herb_02(C_Item)
 /******************************************************************************************/
 INSTANCE ItFo_Plants_Herb_03(C_Item)
 {	
-	name 				=	"oелительные травы";
+	name 				=	"Целительные травы";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
