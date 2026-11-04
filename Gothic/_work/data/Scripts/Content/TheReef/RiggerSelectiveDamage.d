@@ -1,8 +1,8 @@
-const int RIGGER_SELECTIVE_DAMAGE_NPC_BITFIELD_OFFSET = 1948; //0x079C
+const int RIGGER_SELECTIVE_DAMAGE_HIT_RETURN = 7567340; // 0x7377EC
+const int RIGGER_SELECTIVE_DAMAGE_CHANGE_ATTRIBUTE_ENTRY = 6870976; // 0x68D7C0
+const int RIGGER_SELECTIVE_DAMAGE_DESCRIPTOR_STACK_OFFSET = 560; // 0x230
 
 var int RiggerSelectiveDamage_Active;
-var int RiggerSelectiveDamage_VictimPtr;
-var int RiggerSelectiveDamage_AttackerPtr;
 
 func void RiggerSelectiveDamage_Activate()
 {
@@ -19,8 +19,6 @@ func void RiggerSelectiveDamage_Activate()
 func void RiggerSelectiveDamage_Deactivate()
 {
     RiggerSelectiveDamage_Active = false;
-    RiggerSelectiveDamage_VictimPtr = 0;
-    RiggerSelectiveDamage_AttackerPtr = 0;
 
     if (Hlp_IsValidNpc(Rigger)) && (!Npc_IsDead(Rigger))
     {
@@ -28,38 +26,11 @@ func void RiggerSelectiveDamage_Deactivate()
     };
 };
 
-// oCNpc::OnDamage_Hit(oSDamageDescriptor&): ECX is the victim and the
-// descriptor pointer is the first stack argument. In Gothic 1, +8 is
-// oSDamageDescriptor::pNpcAttacker.
-func void _RiggerSelectiveDamage_OnDamageHit()
-{
-    var int descriptorPtr;
-
-    RiggerSelectiveDamage_VictimPtr = ECX;
-    RiggerSelectiveDamage_AttackerPtr = 0;
-
-    descriptorPtr = MEM_ReadInt(ESP + 4);
-    if (descriptorPtr)
-    {
-        RiggerSelectiveDamage_AttackerPtr = MEM_ReadInt(
-            descriptorPtr + oSDamageDescriptor_npcAttacker_offset
-        );
-    };
-};
-
-func int RiggerSelectiveDamage_IsInsideOnDamage(var int victimPtr)
-{
-    return MEM_ReadInt(
-        victimPtr + RIGGER_SELECTIVE_DAMAGE_NPC_BITFIELD_OFFSET
-    ) & oCNpc_bitfield0_inOnDamage;
-};
-
-// This runs before the engine applies EDX to the attribute. Compensating the
-// stored HP by -EDX makes the displaced ADD leave HP unchanged.
+// ChangeAttribute has not moved ESP at the ADD. The OnDamage_Hit caller
+// keeps its descriptor at ESP+0x224 before pushing two arguments and calling.
 func void _RiggerSelectiveDamage_BeforeAttributeChange()
 {
-    var C_NPC victim;
-    var int allowDamage;
+    var int descriptorPtr;
 
     if (!RiggerSelectiveDamage_Active)
     || (EAX != ATR_HITPOINTS)
@@ -69,52 +40,38 @@ func void _RiggerSelectiveDamage_BeforeAttributeChange()
         return;
     };
 
-    allowDamage =
-        (RiggerSelectiveDamage_VictimPtr == ECX)
-        && (RiggerSelectiveDamage_AttackerPtr == MEM_InstToPtr(Baron))
-        && RiggerSelectiveDamage_IsInsideOnDamage(ECX);
-
-    RiggerSelectiveDamage_VictimPtr = 0;
-    RiggerSelectiveDamage_AttackerPtr = 0;
-
-    if (allowDamage)
+    if (MEM_ReadInt(ESP) == RIGGER_SELECTIVE_DAMAGE_HIT_RETURN)
     {
-        return;
+        descriptorPtr = MEM_ReadInt(
+            ESP + RIGGER_SELECTIVE_DAMAGE_DESCRIPTOR_STACK_OFFSET
+        );
+        if (descriptorPtr)
+        && (MEM_ReadInt(descriptorPtr + oSDamageDescriptor_npcAttacker_offset)
+            == MEM_InstToPtr(Baron))
+        {
+            return;
+        };
     };
 
-    victim = _^(ECX);
-    victim.attribute[ATR_HITPOINTS] =
-        victim.attribute[ATR_HITPOINTS] - EDX;
-};
-
-func int C_RiggerSelectiveDamageHookAddressIsCompatible()
-{
-    // GothicMod.exe 1.08k_mod function prologue:
-    // push -1; push <exception handler>
-    return
-        (MEM_ReadByte(oCNpc__OnDamage_Hit + 0) == 106)
-        && (MEM_ReadByte(oCNpc__OnDamage_Hit + 1) == 255)
-        && (MEM_ReadByte(oCNpc__OnDamage_Hit + 2) == 104);
+    EDX = 0;
 };
 
 func void InitRiggerSelectiveDamage()
 {
-    RiggerSelectiveDamage_VictimPtr = 0;
-    RiggerSelectiveDamage_AttackerPtr = 0;
-
-    if (!C_RiggerSelectiveDamageHookAddressIsCompatible())
+    // InitUndying owns the shared attribute hook and runs before this init.
+    // Verify the CALL that supplies the damage frame used by this listener.
+    if (!IsHooked(oCNpc__ChangeAttribute_apply))
+    || (MEM_ReadByte(RIGGER_SELECTIVE_DAMAGE_HIT_RETURN - 5) != 232)
+    || (RIGGER_SELECTIVE_DAMAGE_HIT_RETURN
+        + MEM_ReadInt(RIGGER_SELECTIVE_DAMAGE_HIT_RETURN - 4)
+        != RIGGER_SELECTIVE_DAMAGE_CHANGE_ATTRIBUTE_ENTRY)
     {
         LogError(
-            "RIGGER_SELECTIVE_DAMAGE: incompatible GothicMod.exe; hook disabled"
+            "RIGGER_SELECTIVE_DAMAGE: incompatible damage call site; hook disabled"
         );
         return;
     };
 
-    HookEngineF(
-        oCNpc__OnDamage_Hit,
-        7,
-        _RiggerSelectiveDamage_OnDamageHit
-    );
     HookEngineF(
         oCNpc__ChangeAttribute_apply,
         7,
