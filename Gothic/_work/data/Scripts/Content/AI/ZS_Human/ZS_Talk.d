@@ -22,8 +22,9 @@ FUNC void ZS_Talk ()
 	};
 	
 	C_ZSInit();	
-	B_SetFaceExpression(self, other); //Attitüde bestimmt Gesichtsausdruck
+	B_SetFaceExpression(self, other); //Attitï¿½de bestimmt Gesichtsausdruck
 
+	PrintDebugNpc(PD_ZS_CHECK,"Set AIV_INVINCIBLE for self and other");
 	self.aivar[AIV_INVINCIBLE]=TRUE;
 	other.aivar[AIV_INVINCIBLE]=TRUE;
 
@@ -55,7 +56,7 @@ FUNC void ZS_Talk ()
 	};
 	
 	// AMBIENT-INFOS werden nur Ambient-NSCs (Nicht-Main-NSCs) zugeordnet, 
-	// die KEINE anderen Infos/Aufträge haben
+	// die KEINE anderen Infos/Auftrï¿½ge haben
 	//if ( (self.npctype != npctype_main) && (self.npctype != npctype_friend) && (!NPC_CheckInfo(self,0)) && (!Npc_CheckInfo(self,1)) )
 	//{
 	//	B_AssignAmbientInfos (self);
@@ -85,7 +86,7 @@ FUNC void ZS_Talk ()
 	B_FullStop			(hero);
 	AI_TurnToNpc		(hero,	self); // SC dreht sich zum Npc
 				
-	// NSC begrüßt dich, wenn der Spieler ihn angesprochen hat
+	// NSC begrï¿½ï¿½t dich, wenn der Spieler ihn angesprochen hat
 	if (!hero.aivar[AIV_IMPORTANT])
 	{
 		B_GuildGreetings ();
@@ -106,7 +107,7 @@ FUNC void ZS_Talk ()
 		B_ReactToMemory ();
 	};
 	
-	// Kenne SC (wird für FindNSC-Infos gebraucht)
+	// Kenne SC (wird fï¿½r FindNSC-Infos gebraucht)
 	self.aivar[AIV_FINDABLE] = TRUE; 
 	
 	// START Multiple Choice Dialog
@@ -128,6 +129,7 @@ FUNC INT ZS_Talk_Loop ()
    	if ( InfoManager_HasFinished() )
    	{
 		PrintDebugNpc(PD_ZS_CHECK,"...InfoManager beendet!");
+		PrintDebugNpc(PD_ZS_CHECK,"Reset AIV_INVINCIBLE for self and other");
 		self.aivar[AIV_INVINCIBLE] = FALSE;
 		other.aivar[AIV_INVINCIBLE] = FALSE;
 		//AI_StopLookAt(self); // sitzende NSCs glotzen dem SC nach dem Dialog nach.
