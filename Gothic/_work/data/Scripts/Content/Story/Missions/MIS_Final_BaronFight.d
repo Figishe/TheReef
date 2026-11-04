@@ -1,5 +1,6 @@
 func void MIS_Final_OutroBaronAttacksHero()
 {
+    LogMessage("MIS_Final_OutroBaronAttacksHero()");
     hero.guild = GIL_ORG;
     Npc_SetPermAttitude(Baron, ATT_HOSTILE);
     Npc_ClearAIQueue(Baron);
@@ -12,12 +13,17 @@ func void MIS_Final_RiggerAttacksBaron()
     if !Hlp_IsValidNpc(Rigger) || !Hlp_IsValidNpc(Baron) { return; };
     if Npc_IsDead(Rigger) || Npc_IsDead(Baron) { return; };
 
+    LogMessage("MIS_Final_RiggerAttacksBaron()");
     RiggerSelectiveDamage_Activate();
     Rigger.guild = GIL_ORG;
     Npc_PercDisable(Rigger, PERC_ASSESSPLAYER);
     Npc_ClearAIQueue(Rigger);
     Npc_SetTarget(Rigger, Baron);
     AI_StartState(Rigger, ZS_Attack, 0, "");
+
+    // hero is guilty too, but no target should be forced
+    hero.guild = GIL_ORG;
+    Npc_SetPermAttitude(Baron, ATT_HOSTILE);
 };
 
 func void MIS_Final_MonitorBaronFight()
