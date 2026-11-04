@@ -534,35 +534,51 @@ instance DIA_Baron_RivalsComments (C_INFO)
 	description = "Насчет бродяг...";
 };
 
-func int DIA_Baron_RivalsComments_Condition()
+func int DIA_Baron_RivalsComments_CheckChoices(var int addChoices)
 {
-	return MIS_Rivals_BaronInitialReportTold() && MIS_Rivals_Status == MIS_ACTIVE;
-};
+	var int hasChoices;
+	hasChoices = false;
 
-func void DIA_Baron_RivalsComments_AddChoices()
-{
-	Info_ClearChoices(DIA_Baron_RivalsComments);
-	Info_AddChoice(DIA_Baron_RivalsComments, DIALOG_BACK, DIA_Baron_RivalsComments_Back);
-
+	if addChoices
+	{
+		Info_ClearChoices(DIA_Baron_RivalsComments);
+		Info_AddChoice(DIA_Baron_RivalsComments, DIALOG_BACK, DIA_Baron_RivalsComments_Back);
+	};
 
 	if !RivalsBaronEarlyDefeatCommentDone
 	&& (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT_BY_PC)
 	{
-		Info_AddChoice(DIA_Baron_RivalsComments, "Они нас не побеспокоят.", DIA_Baron_RivalsNotifyAggressiveDefeated);
+		hasChoices = true;
+		if addChoices
+		{
+			Info_AddChoice(DIA_Baron_RivalsComments, "Они нас не побеспокоят.", DIA_Baron_RivalsNotifyAggressiveDefeated);
+		};
 	};
 
 	if !RivalsBaronSpyCommentDone
 	&& MIS_Rivals_SpyMet()
 	&& !RivalsConflict
 	{
-		Info_AddChoice(DIA_Baron_RivalsComments, "Они наблюдают за нами.", DIA_Baron_RivalsNotifySpy);
+		hasChoices = true;
+		if addChoices
+		{
+			Info_AddChoice(DIA_Baron_RivalsComments, "Они наблюдают за нами.", DIA_Baron_RivalsNotifySpy);
+		};
 	};
+
+	return hasChoices;
+};
+
+func int DIA_Baron_RivalsComments_Condition()
+{
+	return MIS_Rivals_BaronInitialReportTold() && MIS_Rivals_Status == MIS_ACTIVE
+		&& DIA_Baron_RivalsComments_CheckChoices(false);
 };
 
 func void DIA_Baron_RivalsComments_Info()
 {
 	AI_Output(hero, self, "DIA_RIGGER_RIVALS_COMMENT_MORE_00_15"); //Насчет бродяг...
-	DIA_Baron_RivalsComments_AddChoices();
+	DIA_Baron_RivalsComments_CheckChoices(true);
 };
 
 func void DIA_Baron_RivalsComments_Back()
@@ -687,34 +703,45 @@ instance DIA_Rigger_RivalsCommentMore (C_INFO)
 	description = "Насчет бродяг...";
 };
 
-func int DIA_Rigger_RivalsCommentMore_Condition()
+func int DIA_Rigger_RivalsCommentMore_CheckChoices(var int addChoices)
 {
-	if Npc_KnowsInfo(hero, DIA_Rigger_Egg) { return false; }; // chapter 3 focus, too late
-	return MIS_Rivals_RiggerInitialReportTold() && !RivalsRiggerFinalCommentDone;
-};
+	var int hasChoices;
+	hasChoices = false;
 
-func void DIA_Rigger_RivalsCommentMore_AddChoices()
-{
-	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
-	Info_AddChoice(DIA_Rigger_RivalsCommentMore, DIALOG_BACK, DIA_Rigger_RivalsCommentMore_Back);
-
+	if addChoices
+	{
+		Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
+		Info_AddChoice(DIA_Rigger_RivalsCommentMore, DIALOG_BACK, DIA_Rigger_RivalsCommentMore_Back);
+	};
 
 	if !RivalsRiggerEarlyDefeatCommentDone
 	&& (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT_BY_PC)
 	{
-		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Они больше нас не потревожат.", DIA_Rigger_RivalsNotifyAggressiveDefeated);
+		hasChoices = true;
+		if addChoices
+		{
+			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Они больше нас не потревожат.", DIA_Rigger_RivalsNotifyAggressiveDefeated);
+		};
 	};
 
 	if !RivalsRiggerLegendCommentDone
 	&& (RivalsLegend == RIVALS_LEGEND_SURVIVORS)
 	{
-		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Я прикинулся выжившим с корабля.", DIA_Rigger_RivalsCommentSurvivors);
+		hasChoices = true;
+		if addChoices
+		{
+			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Я прикинулся выжившим с корабля.", DIA_Rigger_RivalsCommentSurvivors);
+		};
 	};
 
 	if !RivalsRiggerLegendCommentDone
 	&& ((RivalsLegend == RIVALS_LEGEND_TRUTH) || (RivalsLegend == RIVALS_LEGEND_LOOTING))
 	{
-		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Спрашивали, сколько людей со мной.", DIA_Rigger_RivalsCommentTruth);
+		hasChoices = true;
+		if addChoices
+		{
+			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Спрашивали, сколько людей со мной.", DIA_Rigger_RivalsCommentTruth);
+		};
 	};
 
 	if !RivalsRiggerBaronCommentDone
@@ -722,29 +749,54 @@ func void DIA_Rigger_RivalsCommentMore_AddChoices()
 	&& !RivalsConflict
 	&& !MIS_Rivals_NegotiationStarted()
 	{
-		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Барон велел оставить их в покое.", DIA_Rigger_RivalsCommentBaron);
+		hasChoices = true;
+		if addChoices
+		{
+			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Барон велел оставить их в покое.", DIA_Rigger_RivalsCommentBaron);
+		};
 	};
 
 	if !RivalsRiggerFinalCommentDone && (RivalsResult == RIVALS_RESULT_SHOT_BY_BARON)
 	{
-		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Барон застрелил их.", DIA_Rigger_RivalsCrossbowComment);
+		hasChoices = true;
+		if addChoices
+		{
+			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Барон застрелил их.", DIA_Rigger_RivalsCrossbowComment);
+		};
 	};
 
 	if !RivalsRiggerFinalCommentDone && (RivalsResult == RIVALS_RESULT_CAMP_DEFEAT)
 	{
-		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Мы прикончили их.", DIA_Rigger_RivalsKilledCampComment);
+		hasChoices = true;
+		if addChoices
+		{
+			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Мы прикончили их.", DIA_Rigger_RivalsKilledCampComment);
+		};
 	};
 
 	if !RivalsRiggerFinalCommentDone && (RivalsResult == RIVALS_RESULT_RETREATED)
 	{
-		Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Они предпочли убраться подальше.", DIA_Rigger_RivalsRetiredComment);
+		hasChoices = true;
+		if addChoices
+		{
+			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Они предпочли убраться подальше.", DIA_Rigger_RivalsRetiredComment);
+		};
 	};
+
+	return hasChoices;
+};
+
+func int DIA_Rigger_RivalsCommentMore_Condition()
+{
+	if Npc_KnowsInfo(hero, DIA_Rigger_Egg) { return false; }; // chapter 3 focus, too late
+	return MIS_Rivals_RiggerInitialReportTold() && !RivalsRiggerFinalCommentDone
+		&& DIA_Rigger_RivalsCommentMore_CheckChoices(false);
 };
 
 func void DIA_Rigger_RivalsCommentMore_Info()
 {
 	AI_Output(hero, self, "DIA_RIGGER_RIVALS_COMMENT_MORE_00_15"); //Насчет бродяг...
-	DIA_Rigger_RivalsCommentMore_AddChoices();
+	DIA_Rigger_RivalsCommentMore_CheckChoices(true);
 };
 
 func void DIA_Rigger_RivalsCommentMore_Back()
@@ -770,7 +822,7 @@ func void DIA_Rigger_RivalsNotifyAggressiveDefeated()
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_02_05"); //Ладно, не хочу знать.
 
 	RivalsRiggerEarlyDefeatCommentDone = true;
-	DIA_Rigger_RivalsCommentMore_AddChoices();
+	DIA_Rigger_RivalsCommentMore_CheckChoices(true);
 };
 
 func void DIA_Rigger_RivalsNotifyAggressive()
@@ -817,7 +869,7 @@ func void DIA_Rigger_RivalsCommentSurvivors()
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_SURVIVORS_05_05"); //Еще тут их не хватало.
 
 	RivalsRiggerLegendCommentDone = true;
-	DIA_Rigger_RivalsCommentMore_AddChoices();
+	DIA_Rigger_RivalsCommentMore_CheckChoices(true);
 };
 
 func void DIA_Rigger_RivalsCommentTruth()
@@ -829,7 +881,7 @@ func void DIA_Rigger_RivalsCommentTruth()
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_TRUTH_03_05"); //Может, это немного поумерит их пыл.
 
 	RivalsRiggerLegendCommentDone = true;
-	DIA_Rigger_RivalsCommentMore_AddChoices();
+	DIA_Rigger_RivalsCommentMore_CheckChoices(true);
 };
 
 func void DIA_Rigger_RivalsCommentBaron()
@@ -851,7 +903,7 @@ func void DIA_Rigger_RivalsCommentBaron()
 	};
 
 	RivalsRiggerBaronCommentDone = true;
-	DIA_Rigger_RivalsCommentMore_AddChoices();
+	DIA_Rigger_RivalsCommentMore_CheckChoices(true);
 };
 
 func void DIA_Rigger_RivalsCrossbowComment()
@@ -862,7 +914,7 @@ func void DIA_Rigger_RivalsCrossbowComment()
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_CROSSBOW_COMMENT_02_05"); //Двух незнакомцев или одного "хорошего знакомого" с арбалетом.
 
 	RivalsRiggerFinalCommentDone = true;
-	DIA_Rigger_RivalsCommentMore_AddChoices();
+	DIA_Rigger_RivalsCommentMore_CheckChoices(true);
 };
 
 func void DIA_Rigger_RivalsKilledCampComment()
@@ -875,7 +927,7 @@ func void DIA_Rigger_RivalsKilledCampComment()
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_KILLED_CAMP_COMMENT_04_05"); //День еще не закончился, а тут уже два трупа. Жуть.
 
 	RivalsRiggerFinalCommentDone = true;
-	DIA_Rigger_RivalsCommentMore_AddChoices();
+	DIA_Rigger_RivalsCommentMore_CheckChoices(true);
 };
 
 func void DIA_Rigger_RivalsRetiredComment()
@@ -888,7 +940,7 @@ func void DIA_Rigger_RivalsRetiredComment()
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_RETIRED_COMMENT_04_05"); //Надеюсь, они не устроят нам засаду на пути назад.
 
 	RivalsRiggerFinalCommentDone = true;
-	DIA_Rigger_RivalsCommentMore_AddChoices();
+	DIA_Rigger_RivalsCommentMore_CheckChoices(true);
 };
 
 
