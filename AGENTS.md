@@ -23,6 +23,8 @@ This file is a working guide for AI/code agents in this repository.
 - `Gothic/_work/data/Scripts/Content/TheReef/` - mod-specific helpers/constants.
 - `Tools/` - local helper scripts and notebooks.
 - `./../OpenGothic/` - OpenGothic sources for engine behavior reference. It is a separate reimplementation; verify ZenGin-specific conclusions against Gothic runtime logs or disassembly.
+- `./../SpacerNET_Union/` - Spacer.NET C++/Union back-end sources for editor hooks and engine integration reference: https://github.com/postm1/SpacerNET_Union.
+- `./../SpacerNET_Interface/` - Spacer.NET C# interface sources for editor UI and back-end communication reference: https://github.com/postm1/SpacerNET_Interface.
 
 ## Setup And Build Notes
 
