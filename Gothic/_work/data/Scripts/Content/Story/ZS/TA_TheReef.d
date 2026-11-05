@@ -45,14 +45,8 @@ func void TA_StandSilent(var int start_h, var int start_m, var int stop_h, var i
 
 func void TA_FinalSmalltalk(var int start_h, var int start_m, var int stop_h, var int stop_m, var string waypoint)
 {
-    if RiggerMoral_IsNeutral()
-    {
-        TA_Smalltalk(start_h, start_m, stop_h, stop_m, waypoint);
-    }
-    else
-    {
-        TA_Min(self, start_h, start_m, stop_h, stop_m, ZS_FinalSmalltalk, waypoint);
-    };
+    // Save loading rebuilds routines before restoring Rigger's moral scores.
+    TA_Min(self, start_h, start_m, stop_h, stop_m, ZS_FinalSmalltalk, waypoint);
 };
 
 func void TA_FollowPC_BaronRage(var int start_h, var int start_m, var int stop_h, var int stop_m, var string waypoint)
