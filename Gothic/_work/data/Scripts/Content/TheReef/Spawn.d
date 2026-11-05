@@ -49,6 +49,7 @@ func void SPAWN_CHAPTER1()
 	Wld_InsertNpc(Bloodfly, "CAPE_PATH_42");
 
 	Wld_InsertNpc(YoungLurker, "CAPE_GROTTO_05");
+	Wld_InsertNpc(YoungLurker, "CAPE_GROTTO_06");
 
 	Wld_InsertNpc(Wolf, "FOREST_22");
 	Wld_InsertNpc(Wolf, "FOREST_26");
@@ -119,6 +120,8 @@ func void SPAWN_CHAPTER1()
 
 	
 	Wld_InsertNpc(YoungLurker, "FOREST_POND_07");
+
+	Wld_InsertNpc(Wolf, "FOREST_066");
 
 	Wld_InsertNpc(Waran, "ROAD_PATH_BACK_GROVE_17");
 	Wld_InsertNpc(Waran, "ROAD_PATH_BACK_GROVE_17");
@@ -341,7 +344,12 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(Scavenger, "BALCONY_ABOVE_ROAD_014");
 	Wld_InsertNpc(Scavenger, "BALCONY_ABOVE_ROAD_015");
 	
-	
+	Wld_InsertNpc(BlackGobboMace, "LAKE_BALCONY_CAVE_004");
+	Wld_InsertNpc(BlackGobboMace, "LAKE_BALCONY_CAVE_004");
+	Wld_InsertNpc(BlackGobboMace, "LAKE_BALCONY_CAVE_005");
+	Wld_InsertNpc(BlackGobboMace, "LAKE_BALCONY_CAVE_005");
+	Wld_InsertNpc(BlackGobboMace, "LAKE_BALCONY_CAVE_006");
+	Wld_InsertNpc(BlackGobboMace, "LAKE_BALCONY_CAVE_006");
 
 	//  ---------------------- LAKE ----------------------
 
