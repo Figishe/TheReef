@@ -63,7 +63,7 @@ func void STARTUP_REEFCOAST ()
 
 	Dist_ReactBridgeDestroyed = 350;
 	Dist_ReactRoadRockslide = 500;
-	Dist_ReactGoSeekPlanksOnCape = 1200;
+	Dist_ReactGoSeekPlanksOnCape = 1500;
 	Dist_ReactGoSeekPlanksInBarn = 1200;
 	Dist_ReactGoSeekPlanksInForest = 1200;
 	Dist_ReactGoSeekPlanksInArrivalBay = 700;
