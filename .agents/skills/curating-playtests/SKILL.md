@@ -43,6 +43,7 @@ Apply these rules:
 - Group bugs by practical categories such as `Квесты и диалоги`, `Интерактивные объекты`, `Боевая система и существа`, `Визуал и мир`, and `Предметы`. Include only categories that have entries.
 - Put balance, encounter composition, placement, pacing, level design, content requests, and research questions under `Фидбэк`; group these when it helps scanning.
 - Put elapsed-time checkpoints, route coverage, and broad run-level observations under `Общие комментарии`.
+- Do not write raw clock timestamps if not asked for it directly. То что баг пойман в 9:21 вечера - никак не поможет потом его фиксить. Поможет скорее относительное время, такое же как в youtube timecodes секции.
 - Prefix every new bullet under `Очевидные баги` with the Obsidian type tag `#🐞` (red ladybug).
 - Prefix every new actionable task under `Фидбэк` with the Obsidian type tag `#☑️`. Keep `#☑️` exclusively for task-type entries; do not use it for bugs.
 - Do not add either type tag to timing or run-level bullets in `Общие комментарии`. Preserve an existing type or status marker when updating an older report instead of resetting it.
