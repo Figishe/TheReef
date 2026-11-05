@@ -96,7 +96,7 @@ func void DIA_Baron_Intro()
 func void DIA_Baron_Intro_Rigger()
 {
     AI_Output(other, self, "DIA_BARON_MISSION_INTRO_RIGGER_00_15"); //Мой приятель? О ком ты?
-    AI_Output(self, other, "DIA_BARON_MISSION_INTRO_RIGGER_01_10"); //Марсовой, канатчик. Он уже ждет у лодки. Именно он рекомендовал твою кандидатуру.
+    AI_Output(self, other, "DIA_BARON_MISSION_INTRO_RIGGER_01_10"); //Марсовой по прозвищу Канат. Он уже ждет у лодки. Именно он рекомендовал твою кандидатуру.
     AI_Output(self, other, "DIA_BARON_MISSION_INTRO_RIGGER_02_10"); //Скажи ему спасибо. Если бы он не намекнул перехватить тебя у стражи - отправили бы на рудники. Времена сейчас такие, всем нелегко.
 };
 
