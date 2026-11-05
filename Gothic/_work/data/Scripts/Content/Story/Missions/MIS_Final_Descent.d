@@ -96,7 +96,7 @@ func void DIA_Rigger_Egg_Info()
 	{
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_GREED_00_05"); //Маги дали этой штуке имя, засекретили весь рейс и подвесили ее под кораблем.
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_GREED_00_05"); //Обмотали цепями, свесили под корабль и тайно перевозили!
 		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_GREED_01_05"); //Значит, это или оружие, или сокровище. А может, и то и другое.
 		TRIA_Next(Baron);
 		TRIA_Wait();
@@ -154,16 +154,10 @@ func void DIA_Rigger_Egg_Info()
 		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_03_10"); //Маг не смог определить его происхождение.
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_04_05"); //Но решил назвать Яйцом морей.
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_04_05"); //То есть о нем почти ничего не известно.
 		TRIA_Next(Baron);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_05_10"); //Название подходит его форме и месту находки.
-		TRIA_Next(Rigger);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_06_05"); //То есть о нем почти ничего не известно.
-		TRIA_Next(Baron);
-		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_07_10"); //Известно достаточно для его транспортировки.
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_05_10"); //Известно достаточно для его транспортировки.
 	};
 
 	if (RiggerMoral_IsGreedy()
@@ -272,7 +266,7 @@ func void DIA_Baron_EggQuestionBreak_Info()
 
 	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_BREAK_00_15"); //Что случится, если оболочка треснет?
 	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_BREAK_01_10"); //Не знаю. Проверять не будем.
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_BREAK_02_10"); //Цепь надо опускать очень аккуратно.
+	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_BREAK_02_10"); //Действовать будем очень аккуратно.
 
 	if RiggerMoral_IsScared()
 	{
