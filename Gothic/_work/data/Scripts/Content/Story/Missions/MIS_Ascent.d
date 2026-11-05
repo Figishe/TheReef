@@ -314,6 +314,8 @@ func void DIA_Baron_FoliantBaronComment_AddChoices()
 		return;	
 	};
 
+	if (MIS_Ascent_status == MIS_COMPLETED) { return; }; // only one MageAlive option was autoselected 
+
 	Info_ClearChoices(DIA_Baron_FoliantBaronComment);
 
 	if !(FoliantBaronComment_MagicTrap)
@@ -328,23 +330,6 @@ func void DIA_Baron_FoliantBaronComment_AddChoices()
 	{
 		Info_AddChoice(DIA_Baron_FoliantBaronComment, "Маг выжил?", DIA_Baron_FoliantMageAlive_Info);
 	};
-};
-
-
-func void DIA_Baron_FoliantBaronComment_Info()
-{
-	MIS_Ascent_ShowLevel2Ropes();
-
-	AI_Output(hero, self, "DIA_BARON_FOLIANT_BARON_COMMENT_00_15"); //Мы нашли эту книгу на скале.
-	if DIA_Baron_TryAbortIfHeadache() { return; };
-
-	B_GiveInvItems(other, self, ItWrMagicFoliant, 1);
-	AI_Output(self, other, "DIA_BARON_FOLIANT_BARON_COMMENT_01_10"); //Дай сюда.
-	AI_Output(self, other, "DIA_BARON_FOLIANT_BARON_COMMENT_02_10"); //Эта книга принадлежит магу и должна быть возвращена в замок.
-	AI_Output(hero, self, "DIA_BARON_FOLIANT_BARON_COMMENT_03_15"); //Магу? На корабле был маг?
-	AI_Output(self, other, "DIA_BARON_FOLIANT_BARON_COMMENT_04_10"); //Да, на корабле был маг. Если хочешь знать, только он и спасся при крушении.
-	AI_Output(self, other, "DIA_BARON_FOLIANT_BARON_COMMENT_05_10"); //По его же наводке мы и нашли место крушения.
-	DIA_Baron_FoliantBaronComment_AddChoices();
 };
 
 func void DIA_Baron_FoliantMageAlive_Info()
@@ -376,6 +361,28 @@ func void DIA_Baron_FoliantMagicCargo_Info()
 	AI_Output(self, other, "DIA_BARON_FOLIANT_MAGIC_CARGO_02_10"); //Большего я вам сказать не могу - это военная тайна.
 	AI_Output(self, other, "DIA_BARON_FOLIANT_MAGIC_CARGO_03_10"); //Магический он или нет - никак не влияет на нашу миссию.
 	DIA_Baron_FoliantBaronComment_AddChoices();
+};
+
+func void DIA_Baron_FoliantBaronComment_Info()
+{
+	MIS_Ascent_ShowLevel2Ropes();
+
+	AI_Output(hero, self, "DIA_BARON_FOLIANT_BARON_COMMENT_00_15"); //Мы нашли эту книгу на скале.
+	if DIA_Baron_TryAbortIfHeadache() { return; };
+
+	B_GiveInvItems(other, self, ItWrMagicFoliant, 1);
+	AI_Output(self, other, "DIA_BARON_FOLIANT_BARON_COMMENT_01_10"); //Дай сюда.
+	AI_Output(self, other, "DIA_BARON_FOLIANT_BARON_COMMENT_02_10"); //Эта книга принадлежит магу и должна быть возвращена в замок.
+	AI_Output(hero, self, "DIA_BARON_FOLIANT_BARON_COMMENT_03_15"); //Магу? На корабле был маг?
+	AI_Output(self, other, "DIA_BARON_FOLIANT_BARON_COMMENT_04_10"); //Да, на корабле был маг. Если хочешь знать, только он и спасся при крушении.
+	AI_Output(self, other, "DIA_BARON_FOLIANT_BARON_COMMENT_05_10"); //По его же наводке мы и нашли место крушения.
+	
+	if MIS_Ascent_status != MIS_COMPLETED {
+		DIA_Baron_FoliantBaronComment_AddChoices(); // ship not yet reached: more questions
+	} else {
+		DIA_Baron_FoliantMageAlive_Info(); // only mage question valid since ship is already reached
+	};
+	
 };
 
 
