@@ -167,7 +167,6 @@ func void DIA_Rigger_ReachDestroyedBridge_Info()
     AI_WaitTillEnd(Baron, Rigger);
     AI_Output(Baron, hero, "DIA_RIGGER_BRIDGE_IDEA_02_10"); //Так найдите их! Сходите назад по дороге, может там что есть. Но не задерживайтесь!
     AI_StopProcessInfos(self);
-    AI_StopProcessInfos(Baron);
     Npc_ExchangeRoutine(Rigger, "follow_seek_planks_BRIDGE_RIGGER");
 	Npc_ExchangeRoutine(Baron, "wait_bridge_repair");
 	Baron.aivar[AIV_PARTYMEMBER] = FALSE;

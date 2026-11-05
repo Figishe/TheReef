@@ -830,6 +830,7 @@ func void DIA_Rigger_ShipDescent_Info()
 	AI_StopProcessInfos(self);
 
 	Npc_ExchangeRoutine(self, "ship_fetch_ropes");
+	Npc_ExchangeRoutine(Baron, "ship_descent_cliff_wait");
 };
 
 

@@ -189,6 +189,12 @@ func void Rtn_ship_descent_cliff_101 ()
 	TA_GuidePC_Baron			(23,00,	24,00,"SHIP_DESCENT_CLIFF_BARON");
 };
 
+func void Rtn_ship_descent_cliff_wait_101 ()
+{
+	TA_Stand			(00,00,	23,00,"SHIP_DESCENT_CLIFF_BARON");
+	TA_Stand			(23,00,	24,00,"SHIP_DESCENT_CLIFF_BARON");
+};
+
 func void Rtn_ship_grotto_101 ()
 {
 	TA_FinalSmalltalk			(00,00,	23,00,"SHIP_GROTTO_BARON");
