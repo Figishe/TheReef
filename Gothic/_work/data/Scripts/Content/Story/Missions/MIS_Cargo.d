@@ -712,6 +712,10 @@ func void MIS_Cargo_HeroesAdvancedToTheGrotto()
 	Npc_ClearAIQueue(Rigger);
 	AI_Teleport(Baron, "SHIP_GROTTO_BARON");
 	AI_Teleport(Rigger, "SHIP_GROTTO_RIGGER");
+
+	// fix minecrawler reaction
+	Baron.senses_range = 700;
+	Rigger.senses_range = 700;
 };
 
 func void TRIGGER_SHIP_DESCENT_CAVE_CLIFF()
