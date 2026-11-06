@@ -45,6 +45,24 @@ func void DIA_Hermit_WindcatcherWhatWings_Info()
 	AI_Function(other, LearnHowToGetBFWings);
 };
 
+func void DIA_Hermit_RewardTelekinesis()
+{
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_00_04"); //А я вот свиток написал. Телекинез. Держи, твоим будет.
+	B_GiveInvItems(self, other, ItArScrollTelekinesis, 1);
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_01_04"); //Если что силой не возьмется - так хитростью достанется!
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_02_04"); //Думал шершня так тянуть - а тот рыпается, вырывается.
+	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_03_15"); //Благодарю. Может и пригодится мне.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_04_04"); //Только не надо вот с ним носиться как безумец!
+	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_05_15"); //Да я и подумать не мог...
+};
+
+func void DIA_Hermit_RewardPermHealthPotion()
+{
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_05_04"); //Вот, держи, поправь здоровье.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_06_04"); //Пей, пей, я плохого не предлагаю!
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_07_04"); //Из местных трав отвар.
+	B_GiveInvItems(self, other, ItFo_Potion_Health_Perma_02, 1);
+};
 
 instance DIA_Hermit_WindcatcherFirewaranDead (C_INFO)
 {
@@ -70,10 +88,8 @@ func void DIA_Hermit_WindcatcherFirewaranDead_Info()
 	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_02_15"); //Забил.
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_03_04"); //А я бы не посмел. Опасные же твари.
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_04_04"); //Выручил меня. К озеру ведь подход нужен. Благодарен я тебе.
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_05_04"); //Вот, держи, поправь здоровье.
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_06_04"); //Пей, пей, я плохого не предлагаю!
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_07_04"); //Из местных трав отвар.
-	B_GiveInvItems(self, other, ItFo_Potion_Health_Perma_03, 1);
+
+	DIA_Hermit_RewardTelekinesis();
 };
 
 
@@ -105,19 +121,11 @@ func void DIA_Hermit_WindcatcherDeliverWings_Info()
 		AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_HERBS_TOLERATED_00_04"); //Там взял, тут принес. Равновесие, благодать.
 	};
 
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_00_04"); //А я вот свиток написал. Телекинез. Держи, твоим будет.
-	B_GiveInvItems(self, other, ItArScrollTelekinesis, 1);
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_01_04"); //Если что силой не возьмется - так хитростью достанется!
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_02_04"); //Думал шершня так тянуть - а тот рыпается, вырывается.
-	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_03_15"); //Благодарю. Может и пригодится мне.
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_04_04"); //Только не надо вот с ним носиться как безумец!
-	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_05_15"); //Да я и подумать не мог...
+	DIA_Hermit_RewardPermHealthPotion();
 
-	
 	MIS_WindCatcher_status = MIS_COMPLETED;
 	HermitMutterTheme = MUTTER_SHIPWRECK;
 };
-
 
 // ------------------ Debug -------------------
 

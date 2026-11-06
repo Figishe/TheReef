@@ -160,7 +160,7 @@ instance DIA_Hermit_AlchemyAsk (C_INFO)
 
 func int DIA_Hermit_AlchemyAsk_Condition()
 {
-	return Npc_KnowsInfo(other, DIA_Hermit_WindcatcherFirewaranDead);
+	return Npc_KnowsInfo(other, DIA_Hermit_WindcatcherDeliverWings);
 };
 
 func void DIA_Hermit_AlchemyAsk_Info()
