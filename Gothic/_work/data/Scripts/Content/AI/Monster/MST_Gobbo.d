@@ -82,7 +82,7 @@ INSTANCE GreenGobboClub	(Mst_Default_GreenGobbo)
 INSTANCE GreenGobboSword (Mst_Default_GreenGobbo)
 {
 	Set_GreenGobbo_Visuals();
-	Npc_SetToFightMode (self, ItMw_1H_Sword_Old_01); //+10
+	Npc_SetToFightMode (self, ItMwRf_1H_Sword_Old_01); //+10
 	attribute[ATR_STRENGTH] = attribute	[ATR_STRENGTH] + 10; // da technisch im Faustkampf
 };
 

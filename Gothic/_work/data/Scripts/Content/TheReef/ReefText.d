@@ -109,6 +109,7 @@ const string ItMwRf_1H_Sword_Short_05_NAME = "Наказанье рудокопа";
 const string ItMwRf_2H_Staff_03_NAME = "Посох священника";
 const string ItMwRf_1H_Mace_01_NAME = "Булава";
 const string ItMwRf_1H_Mace_02_NAME = "Жалящая булава";
+const string ItMwRf_1H_Sword_Old_01_NAME = "Ржавый меч";
 const string ItMwRf_1H_Sword_01_NAME = "Простой меч";
 const string ItMwRf_1H_Sword_Long_01_NAME = "Длинный меч";
 const string ItMwRf_1H_Sword_Long_02_NAME = "Меч бастарда";
