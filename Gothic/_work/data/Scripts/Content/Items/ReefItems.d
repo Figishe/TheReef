@@ -37,8 +37,8 @@ instance RF_ARMOR_BARN(C_Item)
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
 
-	protection [PROT_EDGE]	=	10;
-	protection [PROT_BLUNT] = 	10;
+	protection [PROT_EDGE]	=	15;
+	protection [PROT_BLUNT] = 	15;
 	protection [PROT_POINT] = 	0;
 	protection [PROT_FIRE] 	= 	5;
 	protection [PROT_MAGIC] = 	0;
