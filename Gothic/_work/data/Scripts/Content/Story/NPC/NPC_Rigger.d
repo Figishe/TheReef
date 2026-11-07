@@ -105,8 +105,8 @@ func void Rtn_wait_near_barn_102()
 
 func void Rtn_repair_bridge_102()
 {
-	TA_Stand			(00,00,	23,00,"BRIDGE_REPAIR_RIGGER");    
-	TA_Stand			(23,00,	24,00,"BRIDGE_REPAIR_RIGGER");    
+	TA_PickRice			(00,00,	23,00,"BRIDGE_REPAIR_RIGGER");    
+	TA_PickRice			(23,00,	24,00,"BRIDGE_REPAIR_RIGGER");    
 };
 
 func void Rtn_bridge_repaired_102 ()

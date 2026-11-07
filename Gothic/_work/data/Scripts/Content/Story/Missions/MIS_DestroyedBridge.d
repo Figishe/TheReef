@@ -633,6 +633,7 @@ func void SetPlanksDelivered()
 		Wld_SendTrigger("BARN_PLANKS");
 	};
 
+	Wld_SendTrigger("MOVER_BRIDGE_PLANKS_STOCK_SHOW");
 	PlanksDelivered = TRUE;
 };
 
@@ -732,6 +733,8 @@ func void B_TriggerBridgeRepairedByRigger()
 	};
 	
     Wld_SendTrigger("BRIDGE_MOVER");
+	Wld_SendTrigger("MOVER_BRIDGE_PLANKS_STOCK_HIDE");
+
     BridgeRepaired = true;
 };
 
