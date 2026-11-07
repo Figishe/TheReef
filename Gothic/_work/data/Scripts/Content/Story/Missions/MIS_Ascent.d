@@ -274,7 +274,7 @@ var int Ascent_Level2RopesShown;
 func void MIS_Ascent_ShowLevel2Ropes()
 {
 	if Ascent_Level2RopesShown { return; };
-	Wld_SendTrigger("MOVER_LEVEL2_ROPES");
+	Wld_SendTrigger("MOVER_ROPES_LEVEL2_SHOW");
 	Ascent_Level2RopesShown = true;
 };
 
@@ -693,7 +693,6 @@ func void Ascent2Pre()
 func void Ascent2Post()
 {
 	PlayVideo("ascent.bik");
-	MIS_Ascent_HideLevel2Ropes();
 	AI_Teleport(hero, "REEF_LEVEL2_HERO");
 };
 
