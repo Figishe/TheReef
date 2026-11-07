@@ -172,7 +172,7 @@ instance RF_ARMOR_RIGGER(C_Item)
 	wear 					= WEAR_TORSO;
 
 	visual 					= "orgl.3ds";
-	visual_change 			= "Hum_ORGL_ARMOR.asc";
+	visual_change 			= "Hum_RIGGER_ARMOR.asc";
 	visual_skin 				= 0;
 	material 				= MAT_LEATHER;
 
