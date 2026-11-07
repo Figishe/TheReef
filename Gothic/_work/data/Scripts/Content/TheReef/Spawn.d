@@ -276,8 +276,8 @@ func void SPAWN_CHAPTER2()
 
 	//  ---------------------- ASCENT ----------------------
 
-	Wld_InsertNpc(Bloodfly, "ASCENT0_PATH_09");
-	Wld_InsertNpc(Bloodfly, "ASCENT0_PATH_09");
+	Wld_InsertNpc(GreenGobboClub, "ASCENT0_PATH_09");
+	Wld_InsertNpc(GreenGobboSword, "ASCENT0_PATH_09");
 
 	Wld_InsertNpc(Waran, "ASCENT0_PATH_18");
 	Wld_InsertNpc(Waran, "ASCENT0_PATH_18");
@@ -324,6 +324,8 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(Scavenger, "CAMP_CLIFF_020");
 	Wld_InsertNpc(Scavenger, "CAMP_CLIFF_020");
 	Wld_InsertNpc(Scavenger, "CAMP_CLIFF_020");
+
+	Wld_InsertNpc(Snapper, "CAMP_CLIFF_010");
 
 	Wld_InsertNpc(Waran, "CAMP_CLIFF_029");
 	Wld_InsertNpc(Waran, "CAMP_CLIFF_029");
