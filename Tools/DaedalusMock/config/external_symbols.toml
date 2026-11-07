@@ -713,3 +713,453 @@ returns = "void"
 [[functions]]
 name = "DisplayRiggerMoral"
 returns = "void"
+
+# Gothic engine
+
+[[functions]]
+name = "AI_AlignToWP"
+returns = "void"
+
+[[functions]]
+name = "AI_DrawWeapon"
+returns = "void"
+
+[[functions]]
+name = "AI_EquipBestMeleeWeapon"
+returns = "void"
+
+[[functions]]
+name = "AI_EquipBestRangedWeapon"
+returns = "void"
+
+[[functions]]
+name = "AI_GotoNextFP"
+returns = "void"
+
+[[functions]]
+name = "AI_PointAt"
+returns = "void"
+
+[[functions]]
+name = "AI_PointAtNpc"
+returns = "void"
+
+[[functions]]
+name = "AI_ReadyMeleeWeapon"
+returns = "void"
+
+[[functions]]
+name = "AI_ReadyRangedWeapon"
+returns = "void"
+
+[[functions]]
+name = "AI_RemoveWeapon"
+returns = "void"
+
+[[functions]]
+name = "AI_StopPointAt"
+returns = "void"
+
+[[functions]]
+name = "AI_UseItem"
+returns = "void"
+
+[[functions]]
+name = "AI_UseMob"
+returns = "int"
+
+[[functions]]
+name = "Doc_Create"
+returns = "int"
+
+[[functions]]
+name = "Doc_CreateMap"
+returns = "int"
+
+[[functions]]
+name = "Doc_PrintLine"
+returns = "void"
+
+[[functions]]
+name = "Doc_PrintLines"
+returns = "void"
+
+[[functions]]
+name = "Doc_SetFont"
+returns = "void"
+
+[[functions]]
+name = "Doc_SetLevel"
+returns = "void"
+
+[[functions]]
+name = "Doc_SetMargins"
+returns = "void"
+
+[[functions]]
+name = "Doc_SetPage"
+returns = "void"
+
+[[functions]]
+name = "Doc_SetPages"
+returns = "void"
+
+[[functions]]
+name = "Doc_Show"
+returns = "void"
+
+[[functions]]
+name = "Hlp_Random"
+returns = "int"
+
+[[functions]]
+name = "InfoManager_HasFinished"
+returns = "int"
+
+[[functions]]
+name = "Mdl_SetModelFatness"
+returns = "void"
+
+[[functions]]
+name = "Npc_CanSeeNpcFreeLOS"
+returns = "int"
+
+[[functions]]
+name = "Npc_ChangeAttribute"
+returns = "void"
+
+[[functions]]
+name = "Npc_GetAttitude"
+returns = "int"
+
+[[functions]]
+name = "Npc_GetInvItem"
+returns = "C_ITEM"
+
+[[functions]]
+name = "Npc_GetPermAttitude"
+returns = "int"
+
+[[functions]]
+name = "Npc_GetStateTime"
+returns = "int"
+
+[[functions]]
+name = "Npc_HasEquippedRangedWeapon"
+returns = "int"
+
+[[functions]]
+name = "Npc_HasReadiedMeleeWeapon"
+returns = "int"
+
+[[functions]]
+name = "Npc_HasReadiedRangedWeapon"
+returns = "int"
+
+[[functions]]
+name = "Npc_IsPlayer"
+returns = "int"
+
+[[functions]]
+name = "Npc_PercDisable"
+returns = "void"
+
+[[functions]]
+name = "Npc_RemoveInvItem"
+returns = "void"
+
+[[functions]]
+name = "Npc_RemoveInvItems"
+returns = "void"
+
+[[functions]]
+name = "Npc_SetStateTime"
+returns = "void"
+
+[[functions]]
+name = "Npc_SetTarget"
+returns = "void"
+
+[[functions]]
+name = "Npc_SetTempAttitude"
+returns = "void"
+
+[[functions]]
+name = "Snd_Play"
+returns = "void"
+
+[[functions]]
+name = "Wld_InsertItem"
+returns = "void"
+
+[[functions]]
+name = "Wld_IsNextFPAvailable"
+returns = "int"
+
+[[functions]]
+name = "Wld_SendUntrigger"
+returns = "void"
+
+[[functions]]
+name = "Wld_SetGuildAttitude"
+returns = "void"
+
+# Ikarus and LeGo
+
+[[functions]]
+name = "AI_Function_NS"
+returns = "void"
+
+[[functions]]
+name = "CALL__thiscall"
+returns = "void"
+
+[[functions]]
+name = "CALL_PtrParam"
+returns = "void"
+
+[[functions]]
+name = "DiaCAM_Disable"
+returns = "void"
+
+[[functions]]
+name = "DiaCAM_Enable"
+returns = "void"
+
+[[functions]]
+name = "FF_Active"
+returns = "int"
+
+[[functions]]
+name = "FF_ApplyExt"
+returns = "void"
+
+[[functions]]
+name = "FF_ApplyOnce"
+returns = "void"
+
+[[functions]]
+name = "FF_ApplyOnceExtGT"
+returns = "void"
+
+[[functions]]
+name = "FF_Remove"
+returns = "void"
+
+[[functions]]
+name = "FF_RemoveAll"
+returns = "void"
+
+[[functions]]
+name = "MEM_GetModOpt"
+returns = "string"
+
+[[functions]]
+name = "MEM_Info"
+returns = "void"
+
+[[functions]]
+name = "Npc_GetRangedWeapon"
+returns = "int"
+
+[[functions]]
+name = "STR_ToInt"
+returns = "int"
+
+[[functions]]
+name = "TimerGT"
+returns = "int"
+
+[[functions]]
+name = "TRIA_Wait"
+returns = "void"
+
+# Game scripts outside the mock manifest
+
+[[functions]]
+name = "_RiggerMoralHUD_IsSignedInteger"
+returns = "int"
+
+[[functions]]
+name = "AI_ReadFakeBook"
+returns = "void"
+
+[[functions]]
+name = "AI_ReadFakeMap"
+returns = "void"
+
+[[functions]]
+name = "AI_ReadFakeScroll"
+returns = "void"
+
+[[functions]]
+name = "B_CheckForImportantInfo"
+returns = "int"
+
+[[functions]]
+name = "B_CheckForImportantInfoNear"
+returns = "int"
+
+[[functions]]
+name = "B_DropWeapon"
+returns = "void"
+
+[[functions]]
+name = "B_KillNpc"
+returns = "void"
+
+[[functions]]
+name = "B_RaiseAttribute"
+returns = "void"
+
+[[functions]]
+name = "B_Say"
+returns = "void"
+
+[[functions]]
+name = "B_Scale"
+returns = "void"
+
+[[functions]]
+name = "B_SetPerception"
+returns = "void"
+
+[[functions]]
+name = "InitCorpseDespawnProtection"
+returns = "void"
+
+[[functions]]
+name = "InitDialogueSubtitles"
+returns = "void"
+
+[[functions]]
+name = "InitFogZoneVisibility"
+returns = "void"
+
+[[functions]]
+name = "InitProjectileTriggerCollisionFix"
+returns = "void"
+
+[[functions]]
+name = "InitRangedFightAnimations"
+returns = "void"
+
+[[functions]]
+name = "InitRfMapCoordinates"
+returns = "void"
+
+[[functions]]
+name = "InitRiggerSelectiveDamage"
+returns = "void"
+
+[[functions]]
+name = "InitVobVisibility"
+returns = "void"
+
+[[functions]]
+name = "LogError"
+returns = "void"
+
+[[functions]]
+name = "LogMessage"
+returns = "void"
+
+[[functions]]
+name = "LogWarning"
+returns = "void"
+
+[[functions]]
+name = "Npc_GetTempAttitude"
+returns = "int"
+
+[[functions]]
+name = "Npc_SetPermAttitude"
+returns = "void"
+
+[[functions]]
+name = "PrintDebugNpc"
+returns = "void"
+
+[[functions]]
+name = "RestoreWorldTimeControl"
+returns = "void"
+
+[[functions]]
+name = "Rf_MapSetCoordinates"
+returns = "void"
+
+[[functions]]
+name = "RiggerSelectiveDamage_Activate"
+returns = "void"
+
+[[functions]]
+name = "RiggerSelectiveDamage_Deactivate"
+returns = "void"
+
+[[functions]]
+name = "RunWorldTimeUntilFrozen"
+returns = "void"
+
+[[functions]]
+name = "SPAWN_CHAPTER1"
+returns = "void"
+
+[[functions]]
+name = "SPAWN_CHAPTER2"
+returns = "void"
+
+[[functions]]
+name = "SPAWN_CHAPTER3"
+returns = "void"
+
+[[functions]]
+name = "SPAWN_CHAPTER_1_5"
+returns = "void"
+
+[[functions]]
+name = "TA_FinalSmalltalk"
+returns = "void"
+
+[[functions]]
+name = "TA_FollowPC"
+returns = "void"
+
+[[functions]]
+name = "TA_FollowPC_BaronRage"
+returns = "void"
+
+[[functions]]
+name = "TA_FollowPC_HelpDefeatBaron"
+returns = "void"
+
+[[functions]]
+name = "TA_ReachPC"
+returns = "void"
+
+[[functions]]
+name = "TA_RunAway"
+returns = "void"
+
+[[functions]]
+name = "TA_SitAndMutter"
+returns = "void"
+
+[[functions]]
+name = "TA_SitAround"
+returns = "void"
+
+[[functions]]
+name = "TA_StandSilent"
+returns = "void"
+
+[[functions]]
+name = "ZS_FollowPC"
+returns = "void"
+
+[[functions]]
+name = "ZS_FollowPC_End"
+returns = "void"
+
+[[functions]]
+name = "ZS_FollowPC_Loop"
+returns = "int"

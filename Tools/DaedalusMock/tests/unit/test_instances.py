@@ -137,4 +137,9 @@ def test_thereef_manifest_materializes_all_dialogue_infos() -> None:
     assert all(isinstance(info, RuntimeObject) for info in infos)
     assert all(isinstance(info["npc"], RuntimeObject) for info in infos)
     assert all(isinstance(info["condition"], Symbol) for info in infos)
-    assert all(isinstance(info["information"], Symbol) for info in infos)
+    for info in infos:
+        if info.name == "DIA_Baron_PrepareHarpieAttackHook":
+            # This hook runs in the condition and never opens a dialogue.
+            assert info["information"] is None
+        else:
+            assert isinstance(info["information"], Symbol)

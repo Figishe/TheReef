@@ -94,6 +94,14 @@
             "${workspaceFolder}/Tools/DaedalusMock/tests",
             "-q"
         ],
+        "osx": {
+            "command": "/bin/sh",
+            "args": [
+                "${workspaceFolder}/Tools/DaedalusMock/run-tests-macos.sh",
+                "${workspaceFolder}/Tools/DaedalusMock/tests",
+                "-q"
+            ]
+        },
         "options": {
             "cwd": "${workspaceFolder}"
         },
@@ -115,6 +123,14 @@
             "${workspaceFolder}/Tools/DaedalusMock/tests/integration",
             "-q"
         ],
+        "osx": {
+            "command": "/bin/sh",
+            "args": [
+                "${workspaceFolder}/Tools/DaedalusMock/run-tests-macos.sh",
+                "${workspaceFolder}/Tools/DaedalusMock/tests/integration",
+                "-q"
+            ]
+        },
         "options": {
             "cwd": "${workspaceFolder}"
         },

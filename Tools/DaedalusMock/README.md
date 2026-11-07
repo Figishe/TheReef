@@ -377,7 +377,18 @@ convenient for exploration and debugging.
 
 ## Setup
 
-From `Tools/DaedalusMock`:
+On macOS, open the repository in VS Code and choose **Tasks: Run Test Task →
+test-daedalus-mock**. For integration tests only, choose **Tasks: Run Task →
+test-thereef-story**. Both tasks use `python3` (3.12 or newer) to create
+`Tools/DaedalusMock/.macos.venv` and install dependencies on the first run.
+Later runs reuse that environment. To run the same suite from a macOS terminal
+at the repository root:
+
+```sh
+/bin/sh Tools/DaedalusMock/run-tests-macos.sh Tools/DaedalusMock/tests -q
+```
+
+On Windows, set up the environment from `Tools/DaedalusMock`:
 
 ```powershell
 python -m venv .venv
@@ -399,10 +410,11 @@ runs reuse them. Deleting this directory is safe. Linked symbols and game state
 are rebuilt for each load. Parsed ZEN data is reused only within a process,
 by file content, with a separate Waynet object for every game.
 
-In VS Code, `Ctrl+Shift+B` runs the TheReef integration tests and then builds
-Output Units. If an integration test fails, the Output Units task is not
-started. Use `Tasks: Run Test Task` to run the complete `test-daedalus-mock`
-self-test suite, including parser, linker, interpreter, and runtime unit tests.
+On Windows in VS Code, `Ctrl+Shift+B` runs the TheReef integration tests and
+then builds Output Units. If an integration test fails, the Output Units task
+is not started. Use `Tasks: Run Test Task` to run the complete
+`test-daedalus-mock` suite, including parser, linker, interpreter, and runtime
+unit tests.
 
 ## What Is Simulated
 
