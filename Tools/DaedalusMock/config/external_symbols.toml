@@ -675,6 +675,10 @@ name = "TA_WashSelf"
 returns = "void"
 
 [[functions]]
+name = "TA_PickRice"
+returns = "void"
+
+[[functions]]
 name = "TRIA_Barrier"
 returns = "void"
 
