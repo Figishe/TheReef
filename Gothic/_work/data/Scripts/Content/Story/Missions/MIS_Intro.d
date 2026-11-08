@@ -144,6 +144,9 @@ func void DIA_Baron_Intro_Accepted()
     AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_05_10"); //Тогда готовься, отчаливаем сейчас. Следуй за мной!
     AI_StopProcessInfos(self);
 
+    ReefDiary_ChapterOneInitialized = true;
+    ReefDiary_Update(TOPIC_GLOBAL, LOG_RUNNING, "Барон обещал снять с меня обвинения, если я проведу его лодку через рифы. Отчаливаем прямо сейчас. Зачем ему в море в такой шторм?");
+
     Npc_ExchangeRoutine(self, "departure");
     Wld_SendTrigger("DOOR_GUARD_MOVER"); // force lock the door behind
     AI_Teleport(Guard, "WP_GUARD_ROOM_02");

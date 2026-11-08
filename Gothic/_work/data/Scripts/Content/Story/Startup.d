@@ -89,9 +89,76 @@ func void STARTUP_REEFCOAST ()
 	SPAWN_CHAPTER3();
 };
 
+// Older saves already have mission state but no journal topics. Restore current goals quietly.
+func void ReefDiary_RestoreChapterOne()
+{
+    if (ReefDiary_ChapterOneInitialized || Kapitel > 1 || !Npc_KnowsInfo(hero, DIA_Baron_ArrivalBoat))
+    {
+        return;
+    };
+
+    ReefDiary_ChapterOneInitialized = true;
+    ReefDiary_SetStatus(TOPIC_GLOBAL, LOG_RUNNING);
+    Log_AddEntry(TOPIC_GLOBAL, "Барон обещал снять с меня обвинения за помощь. Он ищет ценный груз с разбитого корабля и пока держит при себе, что там везли.");
+
+    ReefDiary_SetStatus(TOPIC_SEARCH_SHIP, LOG_RUNNING);
+    if (Npc_KnowsInfo(hero, DIA_Baron_RoadRockslideObserve))
+    {
+        Log_AddEntry(TOPIC_SEARCH_SHIP, "Старую дорогу завалило. Надо проверить с Канатом тропу вдоль скал.");
+    }
+    else
+    {
+        Log_AddEntry(TOPIC_SEARCH_SHIP, "Надо идти на запад по старой дороге и найти разбитый корабль.");
+    };
+
+    if (MIS_DestroyedBridge_status == MIS_ACTIVE)
+    {
+        ReefDiary_SetStatus(TOPIC_DESTROYED_BRIDGE, LOG_RUNNING);
+        if (BridgeRepaired)
+        {
+            Log_AddEntry(TOPIC_DESTROYED_BRIDGE, "Канат навел веревочный мост. Теперь можно перебраться через ущелье.");
+        }
+        else if (PlanksDelivered)
+        {
+            Log_AddEntry(TOPIC_DESTROYED_BRIDGE, "Доски у моста. Канат готовит переправу.");
+        }
+        else if (PlanksFoundInBarn || PlanksFoundInGrotto)
+        {
+            Log_AddEntry(TOPIC_DESTROYED_BRIDGE, "Я нашел доски. Надо отнести их с Канатом к мосту.");
+        }
+        else if (Npc_KnowsInfo(hero, DIA_Rigger_ReachDestroyedBridge))
+        {
+            Log_AddEntry(TOPIC_DESTROYED_BRIDGE, "Канат может навести веревочный мост. Надо найти сухие доски.");
+        }
+        else
+        {
+            Log_AddEntry(TOPIC_DESTROYED_BRIDGE, "Мост обвалился. Надо решить, как перебраться через ущелье.");
+        };
+    };
+
+    if (MIS_Hunt_status == MIS_ACTIVE)
+    {
+        ReefDiary_SetStatus(TOPIC_HUNT, LOG_RUNNING);
+        if (Hunt_Butcher_Done)
+        {
+            Log_AddEntry(TOPIC_HUNT, "С добычей разобрались. Надо отнести мясо Барону у моста.");
+        }
+        else
+        {
+            Log_AddEntry(TOPIC_HUNT, "Пока Канат готовит переправу, нужно помочь Барону добыть мясо.");
+        };
+    }
+    else if (MIS_Hunt_status == MIS_COMPLETED)
+    {
+        ReefDiary_SetStatus(TOPIC_HUNT, LOG_RUNNING);
+        Log_AddEntry(TOPIC_HUNT, "Я отдал мясо Барону. На стоянке можно будет его поджарить.");
+    };
+};
+
 func void INIT_REEFCOAST ()	
 {
 	INIT_GLOBAL();
+	ReefDiary_RestoreChapterOne();
 	FF_ApplyExt(StoryDebug_ApplyConfiguredCheckpoint, 0, 1);
 };
 

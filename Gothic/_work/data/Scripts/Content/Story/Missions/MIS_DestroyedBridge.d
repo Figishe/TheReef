@@ -57,6 +57,8 @@ func void DIA_Baron_ReachDestroyedBridge_Info()
 
     Npc_ExchangeRoutine(Rigger, "observe_bridge");
 
+    ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_RUNNING, "Старая дорога упирается в обвалившийся мост. К скалам с лодки не пристать. Надо придумать, как перебраться через ущелье.");
+
     TRIA_Invite(Rigger);
     TRIA_Start();
 
@@ -166,6 +168,16 @@ func void DIA_Rigger_ReachDestroyedBridge_Info()
     AI_TurnToNpc(Baron, Rigger);
     AI_WaitTillEnd(Baron, Rigger);
     AI_Output(Baron, hero, "DIA_RIGGER_BRIDGE_IDEA_02_10"); //Так найдите их! Сходите назад по дороге, может там что есть. Но не задерживайтесь!
+
+    if (PlanksFoundInBarn || PlanksFoundInGrotto)
+    {
+        ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_RUNNING, "Канат может навести веревочный мост. Где взять доски, я уже знаю. Надо показать ему и отнести их к ущелью.");
+    }
+    else
+    {
+        ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_RUNNING, "Канат наведет веревочный мост, если найдем сухие доски. Стоит вернуться по старой дороге и осмотреться.");
+    };
+
     AI_StopProcessInfos(self);
     Npc_ExchangeRoutine(Rigger, "follow_seek_planks_BRIDGE_RIGGER");
 	Npc_ExchangeRoutine(Baron, "wait_bridge_repair");
@@ -272,6 +284,11 @@ func void DIA_Rigger_GoSeekPlanksObserveBarn_Info()
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_OBSERVE_BARN_00_05"); //Там какая-то хижина, левее от дороги! Давай осмотрим ее.
 	AI_RiggerMoral_AddGreed(self, 5); // chapter 1: barn branch
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_OBSERVE_BARN_01_05"); //Никто уже не обидится, если мы украдем там доску-другую.
+	if (MIS_DestroyedBridge_status == MIS_ACTIVE && !PlanksDelivered && !PlanksFoundInBarn && !PlanksFoundInGrotto)
+	{
+		ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_RUNNING, "Слева от старой дороги Канат заметил сарай. Надо заглянуть, вдруг там осталось что-нибудь на доски.");
+	};
+
 	Npc_ExchangeRoutine(self, "follow_seek_planks_SEEK_PLANKS_OBSERVE_BARN");
     AI_StopProcessInfos(self);
 };
@@ -298,6 +315,11 @@ func void DIA_Rigger_GoSeekPlanksOnCape_Info()
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_01_05"); //Там есть сквозной грот. Я слышал байки о том, как там укрывался один пират.
 	AI_RiggerMoral_AddGreed(self, 5); // chapter 1: cape branch
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_02_05"); //Может, он оставил и нам подарок?
+	if (MIS_DestroyedBridge_status == MIS_ACTIVE && !PlanksDelivered && !PlanksFoundInBarn && !PlanksFoundInGrotto)
+	{
+		ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_RUNNING, "Канат говорит, что на мысе есть сквозной грот. В нем будто бы прятался пират. Может, найдем там доски.");
+	};
+
 	Npc_ExchangeRoutine(self, "follow_seek_planks_SEEK_PLANKS_CAPE");
     AI_StopProcessInfos(self);
 };
@@ -337,6 +359,11 @@ func void TRIGGER_GROTTO_PLANKS_FOUND()
 	};
 
 	PlanksFoundInGrotto = TRUE;
+
+	if (MIS_DestroyedBridge_status == MIS_ACTIVE && !PlanksDelivered && Npc_KnowsInfo(hero, DIA_Rigger_ReachDestroyedBridge))
+	{
+		ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_RUNNING, "В гроте на мысе остались доски. Надо сказать Канату, чтобы помог отнести их к мосту.");
+	};
 
 	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksOnCape) {
 		AI_Output(hero, self, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_00_15"); //А тут и правда логово пирата! И есть доски.
@@ -421,6 +448,11 @@ func void TRIGGER_BARN_PLANKS_FOUND()
 
 	PlanksFoundInBarn = TRUE;
 	AI_Output(hero, NULL, "DIA_HERO_BARN_PLANKS_FOUND_00_15"); //Бочки и ящики. На доски сгодится.
+
+	if (MIS_DestroyedBridge_status == MIS_ACTIVE && !PlanksDelivered && Npc_KnowsInfo(hero, DIA_Rigger_ReachDestroyedBridge))
+	{
+		ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_RUNNING, "В придорожном сарае есть старые бочки и ящики. Разберем их на доски и отнесем к мосту.");
+	};
 };
 
 
@@ -661,6 +693,7 @@ func void DeliverPlanksPost()
 {
 	PlayVideo("deliver_planks.bik");
 	AI_Teleport(hero, "BRIDGE_REPAIR_HERO");
+	ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_RUNNING, "Мы с Канатом принесли доски. Пока он крепит веревки на том берегу, можно передохнуть.");
 };
 
 instance DIA_Baron_PlanksFoundButNotDelivered (C_INFO)
@@ -777,6 +810,13 @@ func void DIA_Baron_BridgeOvercome_Info()
 {
     MIS_DestroyedBridge_status = MIS_COMPLETED;
     MIS_Detour_status = MIS_ACTIVE;
+
+    ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_SUCCESS, "Канат навел мост. Мы перебрались через ущелье и можем идти дальше по дороге.");
+    if (Kapitel < 2)
+    {
+        ReefDiary_SetStatus(TOPIC_SEARCH_SHIP, LOG_RUNNING);
+        Log_AddEntry(TOPIC_SEARCH_SHIP, "Переправа позади. Пойдем дальше по старой дороге, на подъем.");
+    };
 
     TRIA_Invite(Rigger);
     TRIA_Start();

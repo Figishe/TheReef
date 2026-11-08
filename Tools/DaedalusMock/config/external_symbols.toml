@@ -527,6 +527,22 @@ name = "LogOnscreen"
 returns = "void"
 
 [[functions]]
+name = "Log_CreateTopic"
+returns = "void"
+
+[[functions]]
+name = "Log_SetTopicStatus"
+returns = "void"
+
+[[functions]]
+name = "Log_AddEntry"
+returns = "void"
+
+[[functions]]
+name = "B_LogEntry"
+returns = "void"
+
+[[functions]]
 name = "Mdl_ApplyOverlayMds"
 returns = "void"
 

@@ -32,6 +32,11 @@ func void DIA_Baron_ArrivalBoat_Info()
 	AI_WaitTillEnd(Baron, Rigger);
 	AI_Output(self, hero, "DIA_BARON_ARRIVAL_GOAL_06_10"); //Отсюда пойдем по суше. Здесь когда-то проходил торговый путь. Потом землетрясение внесло... коррективы.
 	AI_Output(self, hero, "DIA_BARON_ARRIVAL_GOAL_07_10"); //По крайней мере частично старая дорога должна была сохраниться. Нам надо выйти на нее - и двигаться на запад.
+
+	ReefDiary_ChapterOneInitialized = true;
+	ReefDiary_SetStatus(TOPIC_GLOBAL, LOG_RUNNING);
+	Log_AddEntry(TOPIC_GLOBAL, "Только в бухте Барон сказал, зачем мы сюда приплыли. Ему нужен ценный груз с разбитого корабля. Что за груз, он пока держит при себе.");
+	ReefDiary_Update(TOPIC_SEARCH_SHIP, LOG_RUNNING, "Дальше морем хода нет. Надо выйти на старую торговую дорогу и идти по ней на запад, пока мародеры не добрались до корабля первыми.");
 	AI_StopProcessInfos(self);
 };
 

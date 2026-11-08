@@ -66,6 +66,7 @@ func void DIA_Baron_GoHunt_Info()
 	AI_StopProcessInfos(self);
 
 	MIS_Hunt_status = MIS_ACTIVE;
+	ReefDiary_Update(TOPIC_HUNT, LOG_RUNNING, "Пока Канат возится с мостом, Барон зовет на охоту. Пойду за ним и помогу освежевать добычу.");
 
 	Npc_ExchangeRoutine(self, "hunt");
     self.aivar[AIV_PARTYMEMBER] = TRUE;
@@ -190,6 +191,10 @@ func void DIA_Baron_HuntShadowbeastDead_Info()
 	AI_Output(hero, self, "DIA_BARON_HUNT_SHADOWBEAST_DEAD_01_15"); //Но ведь не убила, да?
 	AI_Output(self, other, "DIA_BARON_HUNT_SHADOWBEAST_DEAD_02_10"); //Это невероятная удача. Без арбалета у нас не было бы ни единого шанса.
 	var C_NPC shadowbeast; shadowbeast = Hlp_GetNpc(Shadowbeast_Hunt);
+	if (MIS_Hunt_status == MIS_ACTIVE)
+	{
+		ReefDiary_Update(TOPIC_HUNT, LOG_RUNNING, "Прикончили мракориса. Без арбалета Барона нам бы туго пришлось. Осталось разделать тушу.");
+	};
 	DIA_Baron_ProceedButcher(shadowbeast);
 };
 
@@ -215,6 +220,7 @@ func void DIA_Baron_MoleratHoleOutside_Info()
 	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_00_10"); //Похоже, это нора кротокрысов. Имел с ними дело?
 	AI_Output(hero, self, "DIA_BARON_MOLERAT_HOLE_01_15"); //Доводилось.
 	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_02_10"); //С них можно добыть жир. Под пузом толстая прослойка. Пригодится, чтобы факела сделать.
+	ReefDiary_Update(TOPIC_HUNT, LOG_RUNNING, "Нашли нору кротокрысов. С них можно взять мясо и жир. Барон говорит, жир сгодится для факелов.");
     AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self, "molerat_hole");
 
@@ -263,6 +269,11 @@ func void MIS_Hunt_TakeRemainingMeat(var C_NPC beast, var int meatInstance)
 
 func void ZS_ButcherDone()
 {
+	if (!Hunt_Butcher_Done && MIS_Hunt_status == MIS_ACTIVE)
+	{
+		ReefDiary_Update(TOPIC_HUNT, LOG_RUNNING, "С добычей разобрались. Надо отнести мясо Барону у моста.");
+	};
+
 	StartWorldTimeTransition(TIME_HUNT_END_H, TIME_HUNT_END_M, TIME_LIGHT_RAIN_H, TIME_LIGHT_RAIN_M);
     Hunt_Butcher_Done   = TRUE;
     Hunt_Butcher_Active = FALSE;
@@ -531,6 +542,15 @@ func void DIA_Baron_HuntFinallyMeat_Info()
 	B_GiveInvItems(other, self, ItFoMoleratMeatRaw, moleratMeat);
 	B_GiveInvItems(other, self, ItFoShadowbeastMeatRaw, shadowbeastMeat);
 
+	if (MIS_Hunt_status == MIS_FAILED)
+	{
+		ReefDiary_Update(TOPIC_HUNT, LOG_FAILED, "Я вернулся к Барону без мяса. Похоже, следующего зверя он и правда велит добывать самому.");
+	}
+	else
+	{
+		ReefDiary_Update(TOPIC_HUNT, LOG_RUNNING, "Я отдал мясо Барону. Он разведет костер, когда остановимся.");
+	};
+
 	AI_StopProcessInfos(self);
 };
 
@@ -582,6 +602,10 @@ func void MIS_Hunt_BaronGivesMeat(var int meatInstance)
 	if meatToGive > 0
 	{
 		B_GiveInvItems(self, other, meatInstance, meatToGive);
+		if (MIS_Hunt_status == MIS_COMPLETED && !ReefDiary_HuntSkipped)
+		{
+			ReefDiary_Update(TOPIC_HUNT, LOG_SUCCESS, "Барон наконец поджарил добычу и поделился со мной. Стоило повозиться.");
+		};
 	};
 
 	moleratMeat = Npc_HasItems(Baron, ItFoMoleratMeatRoasted);

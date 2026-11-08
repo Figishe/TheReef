@@ -52,6 +52,11 @@ func void DIA_Rigger_TripleSalary_Info()
 	AI_Output(hero, self, "DIA_RIGGER_TRIPLE_SALARY_04_15"); //Интересно. Что же они такое перевозили?
 	AI_RiggerMoral_AddGreed(self, 20); // additional talks in chapter 1
 	AI_Output(self, hero, "DIA_RIGGER_TRIPLE_SALARY_05_05"); //А знаешь, что еще интересно? Три дня с отплытия уже прошло. Корабль не вернулся. И я вот думаю - а не тот ли мы корабль ищем?
+
+	if (Kapitel == 1)
+	{
+		ReefDiary_Update(TOPIC_GLOBAL, LOG_RUNNING, "Канат говорит, что матросам Барона за три дня плавания заплатили как за две недели. Судно до сих пор не вернулось. Может, его мы и ищем?");
+	};
 };
 
 
@@ -179,6 +184,11 @@ func void DIA_Rigger_FoolBaronAgree()
 	AI_RiggerMoral_AddGreed(Rigger, 25); // chapter 1 end - fool agreement with hero
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_AGREE_01_05"); //Я рад, что мы понимаем друг друга.
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_AGREE_02_05"); //Не будем делать резких движений. Кто знает? Может, никакого корабля и вовсе нет?
+
+	if (Kapitel == 1)
+	{
+		ReefDiary_Update(TOPIC_GLOBAL, LOG_RUNNING, "Канат предлагает забрать груз вдвоем. Я дал понять, что готов об этом подумать. Сперва надо еще найти корабль.");
+	};
 	AI_StopProcessInfos(Rigger);
 };
 
@@ -189,6 +199,10 @@ func void DIA_Rigger_FoolBaronDecline()
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_DECLINE_01_05"); //Ладно, я понял твою позицию. Но ты поразмысли над моими словами.
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_DECLINE_02_05"); //Ведь твоя синица - это лишь слово барона.
 	RiggerFoolBaronPlayerAgreed = FALSE;
+	if (Kapitel == 1)
+	{
+		ReefDiary_Update(TOPIC_GLOBAL, LOG_RUNNING, "Канат предлагает забрать груз вдвоем. Я пока держусь сделки с Бароном. Без его слова меня еще могут отправить на рудники.");
+	};
 	AI_StopProcessInfos(Rigger);
 };
 

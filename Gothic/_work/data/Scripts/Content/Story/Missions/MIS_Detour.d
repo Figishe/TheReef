@@ -107,6 +107,11 @@ func void DIA_Baron_RoadRockslideObserve_Info()
 	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB_02_05"); //Если корабль сел на рифы, нам понадобится еще, чтобы спуститься к нему.
 	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB_03_05"); //Вон там, вроде, есть путь вдоль скал. Проверим?
 
+	if (Kapitel < 2)
+	{
+		ReefDiary_Update(TOPIC_SEARCH_SHIP, LOG_RUNNING, "За мостом дорогу завалило. Барон остался передохнуть, а мы с Канатом проверим тропу вдоль скал.");
+	};
+
 	Info_ClearChoices(DIA_Baron_RoadRockslideObserve);
 	Info_AddChoice(DIA_Baron_RoadRockslideObserve, "Тогда идем искать обходную тропу.", DIA_Baron_RoadRockslideIdeasPath);
 	Info_AddChoice(DIA_Baron_RoadRockslideObserve, "Почему ты так бережешь веревку?", DIA_Baron_RoadRockslideIdeasClimb);
@@ -846,15 +851,28 @@ func void StartChapterTwo()
 	};
 
 	FF_Remove(StartChapterTwo);
+	ReefDiary_SetStatus(TOPIC_SEARCH_SHIP, LOG_SUCCESS);
+	Log_AddEntry(TOPIC_SEARCH_SHIP, "Обходная тропа вывела к кораблю. Он застрял высоко на скалах. Какая же волна могла забросить его так высоко?");
+	ReefDiary_Update(TOPIC_GLOBAL, LOG_RUNNING, "Корабль нашли, а до груза еще надо добраться. Канат пошел за Бароном, а мне надо найти укрытие для лагеря, пока не зарядил дождь.");
 	B_Kapitelwechsel(2);
 
 	if MIS_Hunt_status == MIS_ACTIVE
 	{
+		ReefDiary_HuntSkipped = true;
+		ReefDiary_Update(TOPIC_HUNT, LOG_OBSOLETE, "До корабля добрались раньше, чем закончили с охотой. Теперь есть дела поважнее.");
 		MIS_Debug_Finish_Hunt_Molerat();
 	};
 
 	if MIS_DestroyedBridge_status == MIS_ACTIVE
 	{
+		if (BridgeRepaired)
+		{
+			ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_SUCCESS, "Канат закончил переправу. Ущелье уже позади.");
+		}
+		else
+		{
+			ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_OBSOLETE, "Я добрался до места крушения. Возвращаться к обвалившемуся мосту уже незачем.");
+		};
 		MIS_Debug_Apply_DestroyedBridgeCompleted();
 	};
 	
