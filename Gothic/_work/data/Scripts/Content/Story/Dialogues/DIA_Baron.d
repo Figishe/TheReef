@@ -62,6 +62,8 @@ func void DIA_Baron_ReceiveHeadacheHerbs()
 	Mdl_ApplyOverlayMds(self, "Humans_Militia.mds");
 	Npc_ExchangeRoutine(Baron, "camp_observe");
 	MIS_Headache_status = MIS_COMPLETED;
+	Log_SetTopicStatus(TOPIC_HEADACHE, LOG_SUCCESS);
+	AI_LogToDiary(TOPIC_HEADACHE, "я принес Ѕарону целебные травы. ћожет, теперь удастс€ нормально поговорить.");
 };
 
 // ----------------------------- Written note comments -------------------------------

@@ -339,7 +339,13 @@ func void FinishDetour()
 {
 	MIS_Detour_status = MIS_COMPLETED;
 	MIS_Headache_status = MIS_ACTIVE;
+	Log_CreateTopic(TOPIC_HEADACHE, LOG_MISSION);
+	Log_SetTopicStatus(TOPIC_HEADACHE, LOG_RUNNING);
+	Log_AddEntry(TOPIC_HEADACHE, "У Барона раскалывается голова. Надо найти ему целебные травы.");
 	MIS_Ascent_status = MIS_ACTIVE;
+	Log_CreateTopic(TOPIC_ASCENT, LOG_MISSION);
+	Log_SetTopicStatus(TOPIC_ASCENT, LOG_RUNNING);
+	Log_AddEntry(TOPIC_ASCENT, "Канат осмотрит скалу под кораблем. Сейчас лезть в дождь - самоубийство. Как только он стихнет, надо будет найти способ подняться к кораблю.");
 
 	Npc_ExchangeRoutine(Baron, "headache_camp");
 	Npc_ExchangeRoutine(Rigger, "reef_level0");

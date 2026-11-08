@@ -31,11 +31,17 @@ func void DIA_Hermit_HerbsAsk_Info()
 {
 	AI_Output(hero, self, "DIA_HERMIT_HERBS_ASK_00_15"); //Есть у тебя трава, чтобы успокоить головную боль?
 	AI_Output(self, other, "DIA_HERMIT_HERBS_ASK_01_04"); //Есть, есть травушки. На грядке погляди! Мне пары листьев не жалко.
+	AI_LogToDiary(TOPIC_HEADACHE, "Отшельник разрешил сорвать пару целебных растений у него на грядке. Отнесу их Барону.");
 	AI_StopProcessInfos(self);
 
 	if (MIS_WindCatcher_status == MIS_INACTIVE)
 	{
 		MIS_WindCatcher_status = MIS_ACTIVE;
+		if (Npc_KnowsInfo(hero, DIA_Hermit_WindcatcherWhatWings))
+		{
+			Log_SetTopicStatus(TOPIC_WINDCATCHER, LOG_RUNNING);
+			Log_AddEntry(TOPIC_WINDCATCHER, "Могу принести отшельнику крылья шершня в благодарность за травы.");
+		};
 	};
 };
 
@@ -70,12 +76,18 @@ func void DIA_Hermit_HerbsStolen_Info()
 	AI_Output(self, other, "DIA_HERMIT_HERBS_STOLEN_00_04"); //Взял... сорвал, не спросив. Должок, должок...
 	AI_Output(hero, self, "DIA_HERMIT_HERBS_STOLEN_01_15"); //Чего? Ты о траве?
 	AI_Output(self, other, "DIA_HERMIT_HERBS_STOLEN_02_04"); //Должок! Должок...
+	AI_LogToDiary(TOPIC_HEADACHE, "Отшельник твердит про должок. Видимо, не понравилось, что я сорвал пару листьев с его грядки.");
 	HermitMutterTheme = MUTTER_HERBS_STOLEN;
 	AI_StopProcessInfos(self);
 
 	if (MIS_WindCatcher_status == MIS_INACTIVE)
 	{
 		MIS_WindCatcher_status = MIS_ACTIVE;
+		if (Npc_KnowsInfo(hero, DIA_Hermit_WindcatcherWhatWings))
+		{
+			Log_SetTopicStatus(TOPIC_WINDCATCHER, LOG_RUNNING);
+			Log_AddEntry(TOPIC_WINDCATCHER, "Может, если принесу Отшельнику крылья шершня, он перестанет твердить про должок.");
+		};
 	};
 };
 

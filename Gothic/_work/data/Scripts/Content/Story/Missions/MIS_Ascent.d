@@ -85,6 +85,7 @@ func void DIA_Rigger_AscentBaseCargo_Info()
 	AI_RiggerMoral_AddGreed(self, 10); // chapter 2: ascent start
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_BASE_CARGO_03_05"); //Думаю, надо осмотреть то, до чего можем дотянуться сразу.
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_BASE_CARGO_04_05"); //Ладно, все равно лезть придется. А тут так, может, пару монет прикарманим.
+	AI_LogToDiary(TOPIC_ASCENT, "У подножия полно ящиков с корабля. Канат предлагает оглядеться, пока есть случай. За тем, что ищет Барон, похоже, все равно придется лезть.");
     AI_StopProcessInfos(self);
 };
 
@@ -228,6 +229,9 @@ func void DIA_Rigger_AscentFoliantGive_Info()
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_GIVE_05_05"); //И что мне об этом думать? Вот что ТЫ думаешь?
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_GIVE_06_05"); //Можешь сходить, узнать у Барона, что это значит?
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_GIVE_07_05"); //Я сам спрашивать не хочу на эмоциях. Подумает еще, что я боюсь.
+	Log_CreateTopic(TOPIC_FOLIANT, LOG_MISSION);
+	Log_SetTopicStatus(TOPIC_FOLIANT, LOG_RUNNING);
+	AI_LogToDiary(TOPIC_FOLIANT, "Среди грузов Канат нашел книгу с рунами. Она его здорово встревожила. Надо бы его успокоить, разузнать, что это за книга.");
 
 	DIA_Rigger_AscentFoliantFound_AddChoices();
 };
@@ -269,6 +273,7 @@ func void DIA_Rigger_AscentIsRiggerScared_Info()
 	{
 		AI_Output(self, other, "DIA_RIGGER_ASCENT_IS_RIGGER_SCARED_04_05"); //Кстати, ты же говорил что тот отшельник - он был магом.
 		AI_Output(self, other, "DIA_RIGGER_ASCENT_IS_RIGGER_SCARED_05_05"); //А что, если это его книга? А что, если это он погубил корабль?
+		AI_LogToDiary(TOPIC_FOLIANT, "Канат подозревает, что отшельник, живущий неподалеку, может быть связан с этой книгой. Тот же сам рассказал, что был магом.");
 	};
 
 	DIA_Rigger_AscentFoliantFound_AddChoices();
@@ -356,6 +361,7 @@ func void DIA_Baron_FoliantMageAlive_Info()
 	AI_Output(self, other, "DIA_BARON_FOLIANT_MAGE_ALIVE_01_10"); //Маг выжил. Но его состояние тяжелое.
 	AI_Output(self, other, "DIA_BARON_FOLIANT_MAGE_ALIVE_02_10"); //Думаешь, телепортация - это как щелчок пальцами?
 	AI_Output(self, other, "DIA_BARON_FOLIANT_MAGE_ALIVE_03_10"); //Он полностью истощен.
+	AI_LogToDiary(TOPIC_FOLIANT, "Барон говорит, что маг выжил, но полностью исчерпал свои силы на телепортацию с корабля. Вот почему его нет с нами. По крайней мере, если верить Барону.");
 	DIA_Baron_FoliantBaronComment_AddChoices();
 };
 
@@ -393,6 +399,7 @@ func void DIA_Baron_FoliantBaronComment_Info()
 	AI_Output(hero, self, "DIA_BARON_FOLIANT_BARON_COMMENT_03_15"); //Магу? На корабле был маг?
 	AI_Output(self, other, "DIA_BARON_FOLIANT_BARON_COMMENT_04_10"); //Да, на корабле был маг. Если хочешь знать, только он и спасся при крушении.
 	AI_Output(self, other, "DIA_BARON_FOLIANT_BARON_COMMENT_05_10"); //По его же наводке мы и нашли место крушения.
+	AI_LogToDiary(TOPIC_FOLIANT, "Барон сразу же забрал у меня фолиант. По его словам, книга принадлежит магу. Тот - единственный, кто пережил крушение. Он же и указал Барону место. Что ж, это объясняет, откуда Барон вообще знал, где искать корабль.");
 	
 	if MIS_Ascent_status != MIS_COMPLETED {
 		DIA_Baron_FoliantBaronComment_AddChoices(); // ship not yet reached: more questions
@@ -459,6 +466,7 @@ func void DIA_Hermit_FoliantHermitComment_Info()
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_05_04"); //Маги написали, маги.
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_06_04"); //Тут из моря достать, там вернуть... В цепи заковать!
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_07_04"); //То ли правда, то ли одна лишь соль морская.
+	AI_LogToDiary(TOPIC_FOLIANT, "Отшельник увидел в книге что-то о море и цепях. Будто что-то достали из воды, заковали, а потом хотели вернуть. То ли и правда в книге про это написано, то ли он бредит.");
 
 	DIA_Hermit_FoliantHermitComment_AddOptions();
 };
@@ -493,6 +501,7 @@ func void DIA_Hermit_FoliantAbsurd_Info()
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_ABSURD_04_04"); //Причем тут я? Мое дело - быт вести.
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_ABSURD_05_04"); //Мое дело - наблюдать издалека. Устал я.
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_ABSURD_06_04"); //Забирай книгу. Пусть она другим языком рассказывает.
+	AI_LogToDiary(TOPIC_FOLIANT, "Что-то внятное про книгу от отшельника услышать сложно. Может, Барон объяснит лучше?");
 	AI_StopProcessInfos(self);
 };
 
@@ -578,6 +587,7 @@ func void DIA_Rigger_FoliantInterpretTreasureChest_Info()
 
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_08_05"); //Но вот неудача - разбились! Да только корабль теперь не на дне, а вполне досягаем!
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_TREASURE_CHEST_09_05"); //Ты только представь, сколько там золота тогда!
+	AI_LogToDiary(TOPIC_GLOBAL, "Канат решил, что маги подняли сокровища с затонувшего купеческого корабля. Тогда наверху может лежать целое состояние!");
 };
 
 func void DIA_Rigger_FoliantInterpretChainedBeast_Info()
@@ -592,6 +602,7 @@ func void DIA_Rigger_FoliantInterpretChainedBeast_Info()
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_CHAINED_BEAST_05_05"); //Интересно, на что надеется Барон? На то что детеныш так и остался на корабле? И что мы его сами дотащим в замок?
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_CHAINED_BEAST_06_05"); //К черту, что толку гадать. Он ведь все равно ничего не скажет прямо.
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_INTERPRET_CHAINED_BEAST_07_05"); //Все у него тайна, тайна. Пока сами не залезем - не узнаем!
+	AI_LogToDiary(TOPIC_GLOBAL, "Канат решил, что маги заковали детеныша морской твари, а крушение устроила взрослая особь. Это вполне объясняет положение корабля!");
 };
 
 func void DIA_Rigger_FoliantQuoteHermit_Info()
@@ -603,6 +614,7 @@ func void DIA_Rigger_FoliantQuoteHermit_Info()
 	AI_Output(hero, self, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_04_15"); //Он сказал, что там описано, как что-то достали из моря и заковали в цепи.
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_05_05"); //Достали из моря?
 	AI_Output(self, other, "DIA_RIGGER_FOLIANT_QUOTE_HERMIT_06_05"); //Слушай, я начинаю понимать!
+	AI_LogToDiary(TOPIC_FOLIANT, "Похоже, Каната устроило прочтение фолианта отшельником. Видимо, любая версия лучше неизвестности.");
 
 	if (!RiggerMoral_IsScared())
 	{
@@ -645,6 +657,9 @@ func void DIA_Rigger_AscentLevel2RopesReady_Info()
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_ROPES_READY_04_05"); //Так что перед этим соберите все необходимое вам на вершине!
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_ROPES_READY_05_05"); //По десять раз я не собираюсь вас тягать туда-сюда!
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_ROPES_READY_06_05"); //Собирайтесь. И пусть Барон тащит сюда свою задницу!
+	Log_SetTopicStatus(TOPIC_FOLIANT, LOG_SUCCESS);
+	Log_AddEntry(TOPIC_FOLIANT, "Что бы ни было в той книге, дальше придется смотреть своими глазами.");
+	AI_LogToDiary(TOPIC_ASCENT, "Канат проложил путь к кораблю. Лестницу там не закрепить, так что он подтянет нас на веревках. Скажу Барону, что все готово для восхождения.");
 	MIS_Rivals_PrepareNegotiation();
 };
 
@@ -676,6 +691,8 @@ func void DIA_Baron_AscentLevel2LetsGo_Info()
 	{
 		AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_LETS_GO_03_10"); //Жаль, конечно, что арбалета я лишился. Но что уж теперь об этом.
 		MIS_Crossbow_status = MIS_FAILED;
+		Log_SetTopicStatus(TOPIC_CROSSBOW, LOG_FAILED);
+		AI_LogToDiary(TOPIC_CROSSBOW, "Мы лезем наверх, к кораблю. Барону придется обойтись без своего арбалета.");
 	};
 	
 	AI_Wait(self, 0.3);
@@ -711,6 +728,9 @@ func void Ascent2Post()
 {
 	PlayVideo("ascent.bik");
 	AI_Teleport(hero, "REEF_LEVEL2_HERO");
+	Log_SetTopicStatus(TOPIC_ASCENT, LOG_SUCCESS);
+	Log_AddEntry(TOPIC_ASCENT, "Канат поднял нас на риф на веревках. Это был последний рубеж.")
+	AI_LogToDiary(TOPIC_GLOBAL, "Канат поднял нас на риф. Корабль теперь прямо перед нами. Значит, и конец миссии близок.");
 };
 
 // ------------------ Debug -------------------

@@ -26,6 +26,10 @@ func void DIA_Rigger_Egg_Info_UnlockCam()
 func void DIA_Rigger_Egg_Info()
 {
 	Final_GrottoTrialogueStarted = true;
+	Log_SetTopicStatus(TOPIC_CARGO, LOG_SUCCESS);
+	Log_AddEntry(TOPIC_CARGO, "Мы спустились вниз. Груз и правда оказался под кораблем.");
+	Log_CreateTopic(TOPIC_GLOBAL, LOG_MISSION);
+	Log_SetTopicStatus(TOPIC_GLOBAL, LOG_RUNNING);
     MIS_Final_InitBaronFight();
 
 	AI_AlignToWP(self);
@@ -46,6 +50,7 @@ func void DIA_Rigger_Egg_Info()
 	AI_GotoWP(hero, "SHIP_GROTTO_HERO_TRIA");
 	AI_LookAt(hero, "EGG");
 	AI_WaitTillEnd(self, hero);
+	AI_LogToDiary(TOPIC_GLOBAL, "На цепи под кораблем висит нечто вроде каменного яйца. Что это?");
 
 	if (RiggerMoral_IsGreedy()
 		&& Npc_KnowsInfo(hero, DIA_Rigger_FoliantQuoteHermit)
@@ -59,6 +64,7 @@ func void DIA_Rigger_Egg_Info()
 		TRIA_Wait();
 		AI_AlignToWP(self);
 		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_GREED_04_10"); //Внутри нет никаких сокровищ.
+		AI_LogToDiary(TOPIC_GLOBAL, "Канат считает, что его достали со дна моря, и что оно представляет огромную ценность. Действительно, зачем бы иначе Барон так к нему рвался? Но сам Барон отрицает наличие в нем сокровищ.");
 	}
 	else if (RiggerMoral_IsScared()
 		&& Npc_KnowsInfo(hero, DIA_Rigger_FoliantQuoteHermit)
@@ -72,6 +78,7 @@ func void DIA_Rigger_Egg_Info()
 		TRIA_Next(Rigger);
 		TRIA_Wait();
 		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_FEAR_03_05"); //И маг единственный пережил крушение. Как знал, от чего надо бежать!
+		AI_LogToDiary(TOPIC_GLOBAL, "На цепи под кораблем висит нечто вроде яйца. Неужели это яйцо морской бестии, как и догадывался Канат? Барон же считает это 'сказками о чудовищах'.");
 	}
 	else
 	{
@@ -106,6 +113,7 @@ func void DIA_Rigger_Egg_Info()
 		TRIA_Next(Rigger);
 		TRIA_Wait();
 		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_GREED_05_05"); //Ну конечно. Чтобы мы взяли свои гроши и замолчали.
+		AI_LogToDiary(TOPIC_GLOBAL, "Барон, похоже, не собирается сообщать нам никаких подробностей. 'Военная тайна'. Канат уже на взводе - чувствует, что продешевил.");
 	}
 	else if RiggerMoral_IsScared()
 	{
@@ -134,6 +142,7 @@ func void DIA_Rigger_Egg_Info()
 		TRIA_Next(Baron);
 		TRIA_Wait();
 		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_08_10"); //Никакой твари нет.
+		AI_LogToDiary(TOPIC_GLOBAL, "Барон отрицает связь с морскими тварями. Говорит, это не живое существо. Но может ли он знать наверняка?");
 		TRIA_Next(Rigger);
 		TRIA_Wait();
 		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_09_05"); //Ну конечно. А корабль сам очутился на скале.
@@ -146,6 +155,7 @@ func void DIA_Rigger_Egg_Info()
 		TRIA_Next(Baron);
 		TRIA_Wait();
 		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_01_10"); //Это источник магической силы со дна моря.
+		AI_LogToDiary(TOPIC_GLOBAL, "Барон заявил, что это источник магической силы со дна моря.");
 		TRIA_Next(Rigger);
 		TRIA_Wait();
 		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_02_05"); //Это камень? Кристалл? Живое существо?
@@ -428,6 +438,7 @@ func void DIA_Baron_EggLetsUseWinch_Info()
 	AI_Output(other, self, "DIA_BARON_EGG_YOU_TWO_00_15"); //А вы двое?
 	AI_Output(self, other, "DIA_BARON_EGG_YOU_TWO_01_10"); //Мы останемся здесь и проследим за цепью.
 	AI_Output(self, other, "DIA_BARON_EGG_YOU_TWO_02_10"); //Если она застрянет, остановим тебя криком.
+	AI_LogToDiary(TOPIC_GLOBAL, "Барон требует осторожно опустить артефакт в воду. Он считает, что это повлияет на море, и оно успокоится. Интересная теория. Тогда мне нужно вернуться к корабельной лебедке и медленно опускать цепь. Или что?");
 
 	if RiggerMoral_IsGreedy()
 	{
@@ -444,6 +455,7 @@ func void DIA_Baron_EggLetsUseWinch_Info()
 		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_GREED_02_05"); //Сначала договоримся о долях. Потом Боцман полезет к лебедке.
 		TRIA_Next(Baron);
 		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_GREED_03_10"); //Никаких долей не будет.
+		AI_LogToDiary(TOPIC_GLOBAL, "Похоже, дошло до конфликта. Канат требует пересмотра награды, Барон требует спускать цепь сейчас же. Настало время выбирать, на чьей я стороне.");
 		Info_ClearChoices(DIA_Baron_EggLetsUseWinch);
 		Info_AddChoice(DIA_Baron_EggLetsUseWinch, "(промолчать)", DIA_Baron_EggFinishGreedSilence_Info);
 		Info_AddChoice(DIA_Baron_EggLetsUseWinch, "Работа и правда непростая. Мы не на такое соглашались.", DIA_Baron_EggFinishGreedHeroSupport_Info);
@@ -465,6 +477,7 @@ func void DIA_Baron_EggLetsUseWinch_Info()
 		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_FEAR_03_05"); //А что, если море успокоится только тогда, когда мы уйдем и перестанем его трогать?
 		TRIA_Next(Baron);
 		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_FEAR_04_10"); //Успокойся. Сейчас мы разберемся с лебедкой и дело останется за малым.
+		AI_LogToDiary(TOPIC_GLOBAL, "Похоже, Канат в панике. Он уже не хочет участвовать в перевозке артефакта, а хочет вместо этого сбросить груз на дно. Как бы то ни было, чинить лебедку мне.");
 	}
 	else
 	{

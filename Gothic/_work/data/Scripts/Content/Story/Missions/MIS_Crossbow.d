@@ -114,6 +114,7 @@ func void DIA_Rigger_AscentToMiddle_Info()
     TRIA_Next(Rigger);
     AI_TurnToNpc(self, hero);
     AI_Output(self, other, "DIA_RIGGER_ASCENT_TO_MIDDLE_05_05"); //Боцман, пойдем вместе, там помощь нужна.
+    AI_LogToDiary(TOPIC_ASCENT, "Канат закрепил первую лестницу. Выше придется цеплять веревки за сам риф. Просит моей помощи.");
     Wld_SendTrigger("LADDER_L0_L1_MOVER");
     Npc_ExchangeRoutine(Rigger, "reef_level1_show_foliant");
 
@@ -164,6 +165,9 @@ func void DIA_Baron_CrossbowStolen_Info()
     TRIA_Next(Baron);
 	AI_Output(self, other, "DIA_BARON_CROSSBOW_STOLEN_03_10"); //Сверху на скалах - развалины старого форта. Думаю, они гнездятся там.
 	AI_Output(self, other, "DIA_BARON_CROSSBOW_STOLEN_04_10"); //Наверняка и утащили туда!
+	Log_CreateTopic(TOPIC_CROSSBOW, LOG_MISSION);
+	Log_SetTopicStatus(TOPIC_CROSSBOW, LOG_RUNNING);
+	AI_LogToDiary(TOPIC_CROSSBOW, "Гарпия утащила арбалет Барона. Он думает, что они гнездятся в развалинах старого форта над лагерем.");
 
     DIA_Baron_CrossbowHeadache_Info();
     DIA_Rigger_AscentToMiddle_Info();
@@ -249,6 +253,8 @@ func void DIA_Baron_CrossbowReturn_Info()
     B_GiveInvItems(other, self, ItRw_Crossbow_Baron, 1);
 	Baron.fight_tactic	=	FAI_HUMAN_RANGED;
     MIS_Crossbow_status = MIS_COMPLETED;
+    Log_SetTopicStatus(TOPIC_CROSSBOW, LOG_SUCCESS);
+    AI_LogToDiary(TOPIC_CROSSBOW, "Я нашел арбалет в гнезде гарпий. Барон теперь снова вооружен. Второй раз гарпии не застанут нас врасплох!");
     AI_EquipBestRangedWeapon(self);
     AI_StopProcessInfos(self);
 };
@@ -325,17 +331,20 @@ func void DIA_Rigger_BaronUnarmedSearchCrossbow_Info()
 	{
 		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_FEAR_00_05"); //Барон с арбалетом за спиной мне не нравится. Но стая гарпий нравится еще меньше.
 		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_FEAR_01_05"); //На корабле черт его знает, что нас ждет. Лучше туда лезть вооруженными.
+		AI_LogToDiary(TOPIC_CROSSBOW, "Канат считает, что лучше не лезть на корабль безоружными. Тогда стоит поискать арбалет перед восхождением.");
 	}
 	else if (RiggerMoral_IsGreedy() && RiggerFoolBaronPlayerAgreed)
 	{
 		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_GREED_00_05"); //Барон с арбалетом за спиной мне не нравится. Барон без арбалета - не нравится чуть меньше.
 		AI_RiggerMoral_AddGreed(self, 5); // chapter 2: increase greed on fool baron line
 		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_GREED_01_05"); //С гарпиями как-нибудь справимся. А дальше - сам подумай - слабость Барона только нам на пользу!
+		AI_LogToDiary(TOPIC_CROSSBOW, "Канат считает, что разоружение Барона - только нам на пользу. Это и правда увеличивает наши шансы, если мы решим встать против него.");
 	}
 	else
 	{
 		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_NEUTRAL_00_05"); //Не знаю, сложно сказать, что хуже - опасные гарпии или Барон с арбалетом у тебя за спиной.
 		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_NEUTRAL_01_05"); //Еще этот чертов фолиант...
+		AI_LogToDiary(TOPIC_CROSSBOW, "Я спросил Каната, стоит ли мне искать арбалет - но он сейчас похоже озабочен только найденным магическим фолиантом.");
 	};
 
 	AI_StopProcessInfos(self);

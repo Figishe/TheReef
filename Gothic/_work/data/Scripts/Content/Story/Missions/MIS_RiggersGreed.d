@@ -610,6 +610,7 @@ func void DIA_Rigger_AssassinationAgree()
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_AGREE_03_05"); //Предлагаю такую: "Чайки орут!"
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_AGREE_04_05"); //Он не поймет, а у нас будет преимущество.
     AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_AGREE_05_15"); //Чайки орут. Я запомню.
+    AI_LogToDiary(TOPIC_GLOBAL, "Я согласился поддержать Каната в случае конфликта с Бароном. Если решусь взяться за оружие, скажу пароль: 'Чайки орут'.");
     AI_StopProcessInfos(self);
 };
 
@@ -634,6 +635,7 @@ func void DIA_Rigger_AssassinationDecline()
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_GREED_04_05"); //Мы можем рассчитывать только на то, что возьмем сами. Здесь и сейчас.
     };
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_THINK_00_05"); //Ты подумай. Только дай знать. Хочу понимать, что я могу рассчитывать на тебя.
+    AI_LogToDiary(TOPIC_GLOBAL, "Канат хочет пойти против Барона. Я попытался переубедить его, но, похоже, он настроен категорично. Теперь ждет от меня, что я все-таки соглашусь с ним.");
     AI_StopProcessInfos(self);
 };
 
@@ -663,6 +665,7 @@ func void DIA_Rigger_AssassinationProposalFear_Info()
 	AI_Function_I(self, RiggerMoral_AddFear, 5); // mark moral close to chapter 3
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_FEAR_01_05"); //Чем больше думаю над всем этим - тем больше кажется, что Барон ведет нас в ловушку.
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_FEAR_02_05"); //Я бы не хотел доходить до крайностей. Но, видимо, либо мы его остановим, либо все погибнем.
+	AI_LogToDiary(TOPIC_GLOBAL, "Канат боится, что Барон заведет нас в ловушку с этой миссией. И теперь считает, что мы должны остановить Барона. Похоже, он неслабо перепугался от увиденного.");
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_ASK_00_05"); //Поэтому я спрошу прямо. В решающий момент ты поддержишь меня?
     Info_ClearChoices(DIA_Rigger_AssassinationProposalFear);
     Info_AddChoice(DIA_Rigger_AssassinationProposalFear, "Я поддержу тебя.", DIA_Rigger_AssassinationAgree);
@@ -692,6 +695,7 @@ func void DIA_Rigger_AssassinationProposalGreed_Info()
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_02_05"); //То, что он обещал тебе свободу - это ничто по сравнению с настоящей ценой.
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_03_05"); //Я бы не хотел доходить до крайностей, но либо мы договоримся...
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_04_05"); //Либо придется взять свое силой.
+	AI_LogToDiary(TOPIC_GLOBAL, "Канат считает, что продешевил. Он хочет договориться с Бароном на новых условиях или же взять свое силой.");
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_ASK_00_05"); //Поэтому я спрошу прямо. В решающий момент ты поддержишь меня?
     Info_ClearChoices(DIA_Rigger_AssassinationProposalGreed);
     Info_AddChoice(DIA_Rigger_AssassinationProposalGreed, "Я поддержу тебя.", DIA_Rigger_AssassinationAgree);

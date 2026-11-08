@@ -193,6 +193,9 @@ func void DIA_Rigger_AscentLevel2HarpiesReport_Info()
 	AI_TurnToNpc(self, other);
 	AI_RiggerMoral_AddFear(self, 5); // Chapter 3: harpie fear
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_HARPIES_REPORT_01_05"); //Они меня одного раздерут.
+	Log_CreateTopic(TOPIC_CARGO, LOG_MISSION);
+	Log_SetTopicStatus(TOPIC_CARGO, LOG_RUNNING);
+	AI_LogToDiary(TOPIC_CARGO, "Мы добрались до корабля, но гарпии захватили его раньше нас. Нужно расчистить путь, а потом искать груз.");
 	AI_TurnToNpc(self, Baron);
 
 	if (Npc_HasItems(Baron, ItRw_Crossbow_Baron) > 0)
@@ -241,6 +244,8 @@ func void DIA_Baron_ShipHarpiesDefeated_Info()
 	TRIA_Wait();
 	AI_TurnToNpc(self, Rigger);
 	AI_Output(self, other, "DIA_BARON_SHIP_HARPIES_DEFEATED_03_10"); //Вы все увидите.
+	Log_AddEntry(TOPIC_GLOBAL, "Барон даже не взглянул на груз в трюме. Ведет нас на корму. Похоже, он с самого начала знал, где искать.")
+	AI_LogToDiary(TOPIC_CARGO, "С гарпиями разобрались. Барон ведет нас на корму. Похоже, он с самого начала знал, где искать.");
 	TRIA_Finish();
 	AI_StopProcessInfos(self);
 };
@@ -384,6 +389,7 @@ func void DIA_Baron_ShipDoorBlocked_Info()
 	AI_TurnToNpc(self, Rigger); // TRIA magic swap
 	AI_Output(self, other, "DIA_RIGGER_SHIP_DOOR_BLOCKED_02_05"); //Я попробую залезть через пролом в потолке.
 	AI_Output(self, other, "DIA_RIGGER_SHIP_DOOR_BLOCKED_03_05"); //Подождите пока. Я быстро.
+	AI_LogToDiary(TOPIC_CARGO, "Дверь на палубу заклинило. Канат попробует пролезть через пролом в потолке и открыть ее с другой стороны.");
 	AI_StopLookAt(self);
 
 	TRIA_Finish();
@@ -486,6 +492,7 @@ func void DIA_Baron_ChainFirstLook_Info()
 	AI_Wait(self, 1);
 	AI_Output(self, other, "DIA_BARON_CHAIN_FIRST_LOOK_00_10"); //Боцман! Проверь лебедку. Это по твоей части.
 	AI_Output(self, other, "DIA_BARON_CHAIN_FIRST_LOOK_01_10"); //Есть ход цепи? Груз на ней закреплен?
+	AI_LogToDiary(TOPIC_CARGO, "С кормы свисает цепь. Барон велел проверить лебедку и посмотреть, держится ли на цепи груз.");
 	AI_Output(other, self, "DIA_BARON_CHAIN_FIRST_LOOK_02_15"); //Посмотрю, выйдет ли.
 	AI_StopProcessInfos(self);
 };	
@@ -577,6 +584,7 @@ func void MIS_Cargo_PlayChainNeedDescent(var int winchTried)
 	TRIA_Wait();
 	AI_LookAtNpc(self, other);
 	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_05_10"); //Нужно спускаться под корабль и смотреть на состояние цепи.
+	AI_LogToDiary(TOPIC_CARGO, "Барон признал, что нужный ему груз висит на цепи. С палубы его не видно. Надо спуститься под корабль и посмотреть, уцелел ли он.");
 
 	TRIA_Next(Rigger);
 	TRIA_Wait();
@@ -730,6 +738,7 @@ func void TRIGGER_SHIP_DESCENT_CAVE_CLIFF()
 	MIS_Cargo_HeroesAdvancedToTheGrotto();
 
 	AI_Output(hero, null, "DIA_RIGGER_SHIP_DESCENT_CAVE_SLOPE_00_15"); //Подняться тут назад будет непросто.
+	AI_LogToDiary(TOPIC_CARGO, "Я съехал вниз по мокрым пещерным камням. Обратно так просто не взобраться. Надеюсь, пещера и правда выведет меня с другой стороны.");
 };
 
 
@@ -818,6 +827,7 @@ func void DIA_Rigger_ShipDescent_Info()
 	AI_TurnToNpc(Baron, self);
 	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_RIGGER_PLAN_00_05"); //А я тогда корабельные ванты использую для спуска. Думаю, получится сделать из них лестницу.
 	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_RIGGER_PLAN_01_05"); //В общем, я назад на корабль - и обратно.
+	AI_LogToDiary(TOPIC_CARGO, "Канат попробует соорудить лестницу из корабельных вант, а я проверю путь через пещеру. Из нее тянет холодом, значит, где-то внизу может быть выход.");
 
 	TRIA_Next(Baron);
 	TRIA_Wait();
