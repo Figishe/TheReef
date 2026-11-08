@@ -34,7 +34,7 @@ block: "{" statement* "}"
           | block ";"?
           | ";"
 
-if_stmt: IF expr block else_if* else_clause? ";"?
+if_stmt: IF expr block else_if* (else_clause ";" | ";"?)
 else_if: ELSE IF expr block
 else_clause: ELSE block
 return_stmt: RETURN expr? ";"

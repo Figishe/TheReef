@@ -89,27 +89,44 @@ func void DIA_Rigger_AscentBaseCargo_Info()
 };
 
 
-instance DIA_Rigger_AscentStatusBaseRigger (C_INFO)
+instance DIA_Rigger_AscentStatusRigger (C_INFO)
 {
 	npc			= NPC_Rigger;
 	nr			= 1;
-	condition	= DIA_Rigger_AscentStatusBaseRigger_Condition;
-	information	= DIA_Rigger_AscentStatusBaseRigger_Info;
+	condition	= DIA_Rigger_AscentStatusRigger_Condition;
+	information	= DIA_Rigger_AscentStatusRigger_Info;
 	permanent	= true;
 	important	= false;
 	description = "Ну что?";
 };
 
-func int DIA_Rigger_AscentStatusBaseRigger_Condition()
+func int DIA_Rigger_AscentStatusRigger_Condition()
 {
-	return (MIS_Ascent_status == MIS_ACTIVE) && (MIS_Ascent_Level == 0);
+	return (MIS_Ascent_status == MIS_ACTIVE);
 };
 
-func void DIA_Rigger_AscentStatusBaseRigger_Info()
+func void DIA_Rigger_AscentStatusRigger_Info()
 {
 	AI_Output(hero, self, "DIA_HERO_ASK_RIGGER_STATUS_00_15"); //Ну что?
-	AI_Output(self, other, "DIA_RIGGER_ASCENT_STATUS_BASE_RIGGER_00_05"); //Да вот, думаю, как бы тут пролезть.
-	AI_Output(self, other, "DIA_RIGGER_ASCENT_STATUS_BASE_RIGGER_01_05"); //Под дождем на мачте привычно, а вот по скалам я так еще не лазал.
+
+	if MIS_Ascent_Level == 0
+	{ 
+		AI_Output(self, other, "DIA_RIGGER_ASCENT_STATUS_BASE_RIGGER_00_05"); //Да вот, думаю, как бы тут пролезть.
+		AI_Output(self, other, "DIA_RIGGER_ASCENT_STATUS_BASE_RIGGER_01_05"); //Под дождем на мачте привычно, а вот по скалам я так еще не лазал.
+	}
+	else if Npc_KnowsInfo(other, DIA_Rigger_AscentLevel2RopesReady)
+	{
+		AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_ROPES_READY_06_05"); //Собирайтесь. И пусть Барон тащит сюда свою задницу!
+	}
+	else if Npc_KnowsInfo(hero, DIA_Rigger_AscentFoliantFound)
+	{
+		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_FOOL_02_05"); //Понимаешь, эта книга очень меня беспокоит...
+		AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_GIVE_06_05"); //Можешь сходить, узнать у Барона, что это значит?
+	}
+	else 
+	{
+		AI_Output(self, other, "DIA_RIGGER_ASCENT_STATUS_BASE_RIGGER_00_05"); //Да вот, думаю, как бы тут пролезть.
+	};
 };
 
 
