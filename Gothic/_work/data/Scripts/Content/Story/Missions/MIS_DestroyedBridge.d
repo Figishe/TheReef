@@ -8,6 +8,7 @@ var int RopeBridgeObserved;
 var int RopeBridgeEarthquakeTriggered;
 var int PlanksDeliveryReminderAt;
 var int PlanksIdeasWhereAsked;
+var int PlanksSeekTooFarCommentedForest;
 
 const int PLANKS_DELIVERY_REMINDER_DELAY = 180000;
 
@@ -86,7 +87,6 @@ func void DIA_Baron_ReachDestroyedBridge_Info()
 
     TRIA_Next(Baron);
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_05_10"); //Значит, морем не пройти. Ваши идеи?
-    AI_LogToDiary(Baron, TOPIC_DESTROYED_BRIDGE, "Старая дорога упирается в обвалившийся мост. К скалам с лодки не пристать. Надо придумать, как перебраться через ущелье.");
 	AI_TurnToNpc(hero, self);
 	AI_TurnToNpc(self, hero);
 
@@ -108,6 +108,7 @@ func void DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea()
 
         AI_TurnToNpc(self, Rigger);
         AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA3_01_10"); //Вот ты же хваленый канатчик! Так используй свои веревки!
+		AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "Старая дорога упирается в обвалившийся мост. Барон считает, что Канат должен использовать свои веревки, чтобы перебраться на ту сторону. Что-нибудь придумаем.");
 
         TRIA_Finish();
         AI_StopProcessInfos(self);
@@ -142,6 +143,7 @@ func void DIA_Baron_BridgeDestroyedIdea3()
     AI_TurnToNpc(hero, self);
 
     AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA3_00_15"); //Канат, может, придумаешь что-то с веревками?
+	AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "Старая дорога упирается в обвалившийся мост. Хорошо, что у Каната есть веревки. Что-нибудь придумаем.");
 
     TRIA_Finish();
     AI_StopProcessInfos(Baron);
@@ -168,14 +170,7 @@ func void DIA_Rigger_ReachDestroyedBridge_Info()
 	AI_Output(Rigger, hero, "DIA_RIGGER_BRIDGE_IDEA_00_05"); //Думаю, я могу соорудить тут что-то вроде веревочного моста.
 	AI_Output(Rigger, hero, "DIA_RIGGER_BRIDGE_IDEA_01_05"); //Веревки у нас достаточно. Правда вот доски придется поискать.
 
-    if (PlanksFoundInBarn || PlanksFoundInGrotto)
-    {
-        AI_LogToDiary(Rigger, TOPIC_DESTROYED_BRIDGE, "Канат может навести веревочный мост. Где взять доски, я уже знаю. Надо показать ему и отнести их к ущелью.");
-    }
-    else
-    {
-        AI_LogToDiary(Rigger, TOPIC_DESTROYED_BRIDGE, "Канат наведет веревочный мост, если найдем сухие доски. Стоит вернуться по старой дороге и осмотреться.");
-    };
+    AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "Канат готов соорудить веревочный мост, если найдем крепкие сухие доски. Стоит поискать в округе - Барон предлагает сходить назад по дороге. Может, наткнемся на старые постройки.");
 
     AI_TurnToNpc(Baron, Rigger);
     AI_WaitTillEnd(Baron, Rigger);
@@ -233,6 +228,7 @@ func void DIA_Rigger_DestroyedBridgeStatus_Info()
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_01_05"); //Даже не знаю.
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_02_05"); //На побережье шторм вынес бревна - но это не годится. Они вымокшие насквозь.
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_03_05"); //Веревки такой вес не выдержат. Нам бы что-то сухое.
+		AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "Канат считает, что на побережье мы ничего не найдем - все вымокло.");
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_04_05"); //Пойдем, пройдемся. По пути подумаем.
 	}
 	else
@@ -277,6 +273,7 @@ instance DIA_Rigger_GoSeekPlanksObserveBarn(C_INFO)
 
 func int DIA_Rigger_GoSeekPlanksObserveBarn_Condition()
 {
+	if PlanksFoundInBarn { return false; };
 	return ((Npc_GetDistToWP(self, "SEEK_PLANKS_OBSERVE_BARN") < Dist_ReactGoSeekPlanksInBarn) && Npc_KnowsInfo(hero, DIA_Rigger_ReachDestroyedBridge));
 };
 
@@ -286,10 +283,7 @@ func void DIA_Rigger_GoSeekPlanksObserveBarn_Info()
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_OBSERVE_BARN_00_05"); //Там какая-то хижина, левее от дороги! Давай осмотрим ее.
 	AI_RiggerMoral_AddGreed(self, 5); // chapter 1: barn branch
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_OBSERVE_BARN_01_05"); //Никто уже не обидится, если мы украдем там доску-другую.
-	if (MIS_DestroyedBridge_status == MIS_ACTIVE && !PlanksDelivered && !PlanksFoundInBarn && !PlanksFoundInGrotto)
-	{
-		AI_LogToDiary(self, TOPIC_DESTROYED_BRIDGE, "Слева от старой дороги Канат заметил сарай. Надо заглянуть, вдруг там осталось что-нибудь на доски.");
-	};
+	AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "Слева от дороги Канат заметил сарай. Надо заглянуть, вдруг там осталось что-нибудь на доски.");
 
 	Npc_ExchangeRoutine(self, "follow_seek_planks_SEEK_PLANKS_OBSERVE_BARN");
     AI_StopProcessInfos(self);
@@ -317,9 +311,9 @@ func void DIA_Rigger_GoSeekPlanksOnCape_Info()
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_01_05"); //Там есть сквозной грот. Я слышал байки о том, как там укрывался один пират.
 	AI_RiggerMoral_AddGreed(self, 5); // chapter 1: cape branch
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_02_05"); //Может, он оставил и нам подарок?
-	if (MIS_DestroyedBridge_status == MIS_ACTIVE && !PlanksDelivered && !PlanksFoundInBarn && !PlanksFoundInGrotto)
+	if (!PlanksFoundInGrotto)
 	{
-		AI_LogToDiary(self, TOPIC_DESTROYED_BRIDGE, "Канат говорит, что на мысе есть сквозной грот. В нем будто бы прятался пират. Может, найдем там доски.");
+		AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "Канат говорит, что на мысу есть сквозной грот, где прятался пират. Стоит заглянуть туда.");
 	};
 
 	Npc_ExchangeRoutine(self, "follow_seek_planks_SEEK_PLANKS_CAPE");
@@ -348,6 +342,7 @@ func void DIA_Rigger_GoSeekPlanksInCapeGrotto_Info()
 	AI_Output(self, hero, "DIA_RIGGER_CAPE_GROTTO_ENTER_01_05"); //Не люблю я эти пещеры. Не дышится мне в них. То ли дело в шторм, да на мачте привязанным!
 	AI_RiggerMoral_AddFear(self, 5); // Chapter 1, Planks - cape path, fear of caves
 	AI_Output(self, hero, "DIA_RIGGER_CAPE_GROTTO_ENTER_02_05"); //Я тут, пожалуй, подожду. Ты глянь, есть там чего или нет.
+	AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "Канат в грот не полезет - боится, что камнем пришибет.");
 	AI_Output(hero, self, "DIA_RIGGER_CAPE_GROTTO_ENTER_03_15"); //Ладно, я зайду. А ты - берегись летучих мышей!
     AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self, "wait_cape_grotto_entrance");
@@ -367,11 +362,7 @@ func void TRIGGER_GROTTO_PLANKS_FOUND()
 	} else {
 		AI_Output(hero, self, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_01_15"); //Тут есть доски. Интересно, чье это логово?
 	};
-
-	if (MIS_DestroyedBridge_status == MIS_ACTIVE && !PlanksDelivered && Npc_KnowsInfo(hero, DIA_Rigger_ReachDestroyedBridge))
-	{
-		AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "В гроте на мысе остались доски. Надо сказать Канату, чтобы помог отнести их к мосту.");
-	};
+	AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "В гроте на мысу можно взять доски. Надо сказать Канату, чтобы помог отнести их к мосту.");
 
 	if (!GrottoPlanksAmbushSpawned)
 	{
@@ -451,9 +442,9 @@ func void TRIGGER_BARN_PLANKS_FOUND()
 	PlanksFoundInBarn = TRUE;
 	AI_Output(hero, NULL, "DIA_HERO_BARN_PLANKS_FOUND_00_15"); //Бочки и ящики. На доски сгодится.
 
-	if (MIS_DestroyedBridge_status == MIS_ACTIVE && !PlanksDelivered && Npc_KnowsInfo(hero, DIA_Rigger_ReachDestroyedBridge))
+	if (MIS_DestroyedBridge_status == MIS_ACTIVE)
 	{
-		AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "В придорожном сарае есть старые бочки и ящики. Разберем их на доски и отнесем к мосту.");
+		AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "В сарае есть старые бочки и ящики. Разберем их на доски и отнесем к мосту. Нужно сказать Канату.");
 	};
 };
 
@@ -535,6 +526,11 @@ func void DIA_Rigger_SearchPlanksTooFar_Info()
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_01_05"); //Мой топор, конечно, хорош, но эти столетние деревья мы не повалим, если ты об этом подумал.
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_02_05"); //А эти опавшие ветки... Они никуда не годятся. Это же труха!
 		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_03_05"); //И черт его знает, кто водится в этом лесу. Давай оставим этот вариант напоследок. А сейчас пройдемся по побережью.
+		if !PlanksSeekTooFarCommentedForest
+		{
+			PlanksSeekTooFarCommentedForest = true;
+			AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "В лес Канат идти не хочет. Рубить дерево самим - слишком много хлопот. Лучше сначала поискать еще где-то.");
+		};
 		AI_StopProcessInfos(self);
 	}
 	else if (toofarLoc == PLANKS_TOOFAR_BAY)
@@ -695,7 +691,7 @@ func void DeliverPlanksPost()
 {
 	PlayVideo("deliver_planks.bik");
 	AI_Teleport(hero, "BRIDGE_REPAIR_HERO");
-	AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "Мы с Канатом принесли доски. Пока он крепит веревки на том берегу, можно передохнуть.");
+	AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "Мы с Канатом принесли доски. Пока он крепит веревки, можно передохнуть.");
 };
 
 instance DIA_Baron_PlanksFoundButNotDelivered (C_INFO)
@@ -780,6 +776,7 @@ func void TRIGGER_OBSERVE_ROPE_BRIDGE()
 	Wld_SendTrigger("CAM_ROPE_BRIDGE");
 	AI_Wait(hero, 6);
 	AI_Output(hero, self, "DIA_HERO_OBSERVE_ROPE_BRIDGE_00_15"); //Ну вот, пропустил все самое интересное.
+	AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "Пока мы охотились, Канат успел возвести веревочный мост.");
 	RopeBridgeObserved = TRUE;
 };
 
@@ -814,10 +811,7 @@ func void DIA_Baron_BridgeOvercome_Info()
     MIS_Detour_status = MIS_ACTIVE;
 
     Log_SetTopicStatus(TOPIC_DESTROYED_BRIDGE, LOG_SUCCESS);
-    if (Kapitel < 2)
-    {
-        Log_AddEntry(TOPIC_SEARCH_SHIP, "Переправа позади. Пойдем дальше по старой дороге, на подъем.");
-    };
+    Log_AddEntry(TOPIC_SEARCH_SHIP, "Переправа позади. Пойдем дальше по старой дороге.");
 
     TRIA_Invite(Rigger);
     TRIA_Start();
@@ -843,7 +837,7 @@ func void DIA_Baron_BridgeOvercome_Info()
     TRIA_Next(Baron);
     AI_TurnToNpc(Baron, other);
     AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_06_10"); //Идем дальше! Впереди подъем.
-    AI_LogToDiary(Baron, TOPIC_DESTROYED_BRIDGE, "Канат навел мост. Мы перебрались через ущелье и можем идти дальше по дороге.");
+    AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "Благодаря Канату мы перебрались через ущелье и можем продвигаться дальше по дороге.");
 
     Npc_ExchangeRoutine(Baron, "road_rockslide");
     Npc_ExchangeRoutine(Rigger, "road_rockslide");
@@ -890,6 +884,7 @@ func void MIS_Debug_Clear_DestroyedBridge()
     Rigger_SearchPlanksTooFarComment = FALSE;
     PlanksDeliveryReminderAt = 0;
     PlanksIdeasWhereAsked = FALSE;
+	PlanksSeekTooFarCommentedForest = false;
 };
 
 func void MIS_Debug_Apply_DestroyedBridgeReached()
