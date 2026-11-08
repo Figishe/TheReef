@@ -146,7 +146,7 @@ func void DIA_Baron_Intro_Accepted()
 
     Log_CreateTopic(TOPIC_GLOBAL, LOG_MISSION);
     Log_SetTopicStatus(TOPIC_GLOBAL, LOG_RUNNING);
-    B_LogEntry(TOPIC_GLOBAL, "Барон обещал снять с меня обвинения, если я проведу его лодку через рифы. Отчаливаем прямо сейчас. Зачем ему в море в такой шторм?");
+    B_LogEntry(TOPIC_GLOBAL, "Барон обещал снять с меня обвинения, если я проведу его лодку через рифы. На карте отмечена цель. Отчаливаем прямо сейчас. Зачем ему в море в такой шторм?");
 
     Npc_ExchangeRoutine(self, "departure");
     Wld_SendTrigger("DOOR_GUARD_MOVER"); // force lock the door behind
