@@ -44,7 +44,6 @@ func int DIA_Rigger_TripleSalary_Condition()
 
 func void DIA_Rigger_TripleSalary_Info()
 {
-
 	AI_Output(self, hero, "DIA_RIGGER_TRIPLE_SALARY_00_05"); //Ты многое пропустил, пока был под стражей.
 	AI_Output(self, hero, "DIA_RIGGER_TRIPLE_SALARY_01_05"); //Я расскажу тебе, что было в порту на неделе. Корабль Барона куда-то снаряжали.
 	AI_Output(self, hero, "DIA_RIGGER_TRIPLE_SALARY_02_05"); //Матросы, которых на него взяли, как-то неохотно рассказывали о рейсе. Да что уж там! Как будто им языки повырывали всем.
@@ -52,11 +51,7 @@ func void DIA_Rigger_TripleSalary_Info()
 	AI_Output(hero, self, "DIA_RIGGER_TRIPLE_SALARY_04_15"); //Интересно. Что же они такое перевозили?
 	AI_RiggerMoral_AddGreed(self, 20); // additional talks in chapter 1
 	AI_Output(self, hero, "DIA_RIGGER_TRIPLE_SALARY_05_05"); //А знаешь, что еще интересно? Три дня с отплытия уже прошло. Корабль не вернулся. И я вот думаю - а не тот ли мы корабль ищем?
-
-	if (Kapitel == 1)
-	{
-		AI_LogToDiary(TOPIC_GLOBAL, "Канат говорит, что матросам Барона за три дня плавания заплатили как за две недели. Судно до сих пор не вернулось. Может, его мы и ищем?");
-	};
+	AI_LogToDiary(TOPIC_GLOBAL, "Канат говорит, что матросам Барона за три дня плавания заплатили как за две недели. Судно до сих пор не вернулось. Может, его мы и ищем? И что же они перевозили?");
 };
 
 
@@ -127,6 +122,7 @@ func void DIA_Rigger_RiggerPayment_Info()
 	AI_RiggerMoral_AddGreed(self, 10); // additional talks in chapter 1
 	AI_Output(self, hero, "DIA_RIGGER_RIGGER_PAYMENT_01_05"); //Все просто. Барон обещал мне кучу золота.
 	AI_Output(self, hero, "DIA_RIGGER_RIGGER_PAYMENT_02_05"); //А всего-то надо веревки прокинуть да путь проложить.
+	AI_LogToDiary(TOPIC_GLOBAL, "Канат ввязался в дело Барона ради денег. Похоже, тот пообещал ему золотые горы.");
 };
 
 instance DIA_Rigger_FoolBaron (C_INFO)
@@ -184,11 +180,7 @@ func void DIA_Rigger_FoolBaronAgree()
 	AI_RiggerMoral_AddGreed(Rigger, 25); // chapter 1 end - fool agreement with hero
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_AGREE_01_05"); //Я рад, что мы понимаем друг друга.
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_AGREE_02_05"); //Не будем делать резких движений. Кто знает? Может, никакого корабля и вовсе нет?
-
-	if (Kapitel == 1)
-	{
-		AI_LogToDiary(TOPIC_GLOBAL, "Канат предлагает забрать груз вдвоем. Я дал понять, что готов об этом подумать. Сперва надо еще найти корабль.");
-	};
+	AI_LogToDiary(TOPIC_GLOBAL, "Канат недоволен тем, что Барон, как лидер, недоговаривает нам все детали миссии. Он считает, что мы и вдвоем, без Барона, можем теперь претендовать на груз. Я дал понять, что готов об этом подумать. Сперва надо еще найти этот корабль.");
 	AI_StopProcessInfos(Rigger);
 };
 
@@ -199,10 +191,7 @@ func void DIA_Rigger_FoolBaronDecline()
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_DECLINE_01_05"); //Ладно, я понял твою позицию. Но ты поразмысли над моими словами.
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_DECLINE_02_05"); //Ведь твоя синица - это лишь слово барона.
 	RiggerFoolBaronPlayerAgreed = FALSE;
-	if (Kapitel == 1)
-	{
-		AI_LogToDiary(TOPIC_GLOBAL, "Канат предлагает забрать груз вдвоем. Я пока держусь сделки с Бароном. Без его слова меня еще могут отправить на рудники.");
-	};
+	AI_LogToDiary(TOPIC_GLOBAL, "Канат недоволен тем, что Барон, как лидер, недоговаривает нам все детали миссии. Он считает, что мы и вдвоем, без Барона, можем теперь претендовать на груз. Я пока не готов импульсивно соглашаться на такие интриги. Без слова Барона меня все еще могут отправить на рудники - тогда как он лично обещал мне свободу.");
 	AI_StopProcessInfos(Rigger);
 };
 
@@ -410,6 +399,7 @@ func void DIA_Rigger_GreedShareLoot()
 	AI_Output(self, other, "DIA_RIGGER_GREED_SHARE_LOOT_01_05"); //Спасибо, дружище!
 	AI_Output(self, other, "DIA_RIGGER_GREED_SHARE_LOOT_02_05"); //Знаешь, если бы не Барон за спиной - мы бы и не такого урвали!
 	AI_Output(self, other, "DIA_RIGGER_GREED_SHARE_LOOT_03_05"); //Но ничего, и его бдительность не вечна.
+	AI_LogToDiary(TOPIC_GLOBAL, "В обломках под кораблем уже нашлась пара ценных вещичек. Я поделился с Канатом частью добычи. Раз уж он пока занят веревкам - так будет честно. Уверен, что как только мы доберемся до корабля - наберем там еще больше.");
 	AI_StopProcessInfos(self);
 };
 
@@ -420,6 +410,7 @@ func void DIA_Rigger_GreedKeepLoot()
 	AI_Output(self, other, "DIA_RIGGER_GREED_KEEP_LOOT_02_05"); //Но пока что обстоятельства не в мою пользу.
 	AI_RiggerMoral_AddGreed(self, 10); // MIS_Ascent loot: do not share
 	AI_Output(self, other, "DIA_RIGGER_GREED_KEEP_LOOT_03_05"); //Но ничего, я еще получу свою долю!
+	AI_LogToDiary(TOPIC_GLOBAL, "В обломках под кораблем уже нашлась пара ценных вещичек. Похоже, у нас с Канатом гонка - кто приберет к рукам больше. Пока что он занят веревками, но я уверен, что как только он доберется до корабля - его будет не остановить.");
 	AI_StopProcessInfos(self);
 };
 
