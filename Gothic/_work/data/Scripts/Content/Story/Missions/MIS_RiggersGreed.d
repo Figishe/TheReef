@@ -368,7 +368,7 @@ instance DIA_Rigger_GreedAskToShare (C_INFO)
 
 func int DIA_Rigger_GreedAskToShare_Condition()
 {
-	return ((RiggerGreedLootFoundByHero >= 2) && !RiggerGreedRingTakenFromCorpse);
+	return RiggerGreedLootFoundByHero >= 2;
 };
 
 func void DIA_Rigger_GreedAskToShare_Info()
@@ -421,6 +421,14 @@ func void ShareLootNecklace()
 
 func void DIA_Rigger_GreedShareLootRing()
 {
+	if (RiggerGreedRingTakenFromCorpse)
+	{
+		AI_Output(other, self, "DIA_RIGGER_GREED_SHARE_LOOT_00_15"); //Почему бы и нет? Держи.
+		AI_Output(self, other, "DIA_RIGGER_GREED_SHARE_LOOT_DECLINE_SIGNET_00_05"); //Перстень с мертвеца ты лучше себе оставь.
+		AI_Output(self, other, "DIA_RIGGER_GREED_SHARE_LOOT_DECLINE_SIGNET_01_05"); //Ожерельем поделишься?
+		return;
+	};
+
 	DIA_Rigger_GreedShareLoot();
 	AI_Function(hero, ShareLootRing);
 };
