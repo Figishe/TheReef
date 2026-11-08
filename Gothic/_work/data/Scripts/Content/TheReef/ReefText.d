@@ -11,6 +11,24 @@ const string NPC_Rigger_NAME    = "Канат";
 const string NPC_Hermit_NAME    = "Отшельник";
 const string NPC_Vagrant_NAME   = "Бродяга";
 
+// Diary topics
+
+const string TOPIC_GLOBAL			= "Тайная миссия"; // from intro to outro (stores main story milestones)
+const string TOPIC_HUNT				= "Жрать охота"; // from hunt start to cooked meat received, or fail
+const string TOPIC_SEARCH_SHIP		= "Поиски корабля"; // from arrival to detour shipwreck scene
+const string TOPIC_DESTROYED_BRIDGE	= "Разрушенный мост"; // from bridge discovery to rope bridge passed (same as MIS_DestroyedBridge)
+const string TOPIC_HEADACHE			= "Голова раскалывается"; // same as MIS_Headache
+const string TOPIC_ASCENT			= "Восхождение"; // same as MIS_Ascent
+const string TOPIC_RIVALS			= "Конкуренты"; // same as MIS_Rivals
+const string TOPIC_CROSSBOW			= "Украденный арбалет"; // same as MIS_Crossbow
+const string TOPIC_WINDCATCHER		= "Ловец ветра"; // MIS_WindCatcher, till wings delivered and firewaran killed
+const string TOPIC_FOLIANT			= "Магический фолиант"; // part of MIS_Ascent related to Foliant
+const string TOPIC_CARGO			= "Поиски груза"; // same as MIS_Cargo
+const string TOPIC_FINAL			= "Артефакт на цепи"; // Final_Descent, Final_Outro
+
+// ---
+
+
 const string NAME_OneHandedLight		= "Легкое одноручное оружие";
 
 const string MOBNAME_CORPSE_SAILOR	= "Тело матроса";
