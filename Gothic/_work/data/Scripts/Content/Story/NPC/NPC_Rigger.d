@@ -31,7 +31,7 @@ INSTANCE NPC_Rigger(NPC_DEFAULT)
 	Npc_SetTalentSkill (self, NPC_TALENT_1H,1);			
 	
 	//-------- inventory --------
-	EquipItem     (self, Fortunos_Keule);
+	EquipItem     (self, ItMwRf_1H_Axe_Rigger);
 	CreateInvItem (self, ItFoSoup);
 	CreateInvItem (self, RiggerToken);
 	CreateInvItems(self, ItFo_Potion_Health_01, 1000);

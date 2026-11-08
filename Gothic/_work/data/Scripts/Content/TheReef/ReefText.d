@@ -120,6 +120,7 @@ const string Necklace_TEXT0 = "Драгоценное перламутровое ожерелье";
 const string Necklace_TEXT1 = "из настоящего жемчуга.";
 
 // TheReef weapons
+const string ItMwRf_1H_Axe_Rigger_NAME = "Топор Каната";
 const string ItMwRf_1H_Sword_Short_01_NAME = "Короткий меч";
 const string ItMwRf_1H_Sword_Short_04_NAME = "Ранящий шип";
 const string ItMwRf_1H_Sword_Short_03_NAME = "Укус шныги";
