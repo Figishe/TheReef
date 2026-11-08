@@ -74,6 +74,9 @@ func void DIA_Baron_Criminal_Info()
 
 func void DIA_Baron_Intro()
 {
+    Log_CreateTopic(TOPIC_GLOBAL, LOG_MISSION);
+    Log_SetTopicStatus(TOPIC_GLOBAL, LOG_RUNNING);
+
     AI_Output(other, self, "DIA_BARON_CRIMINAL_08_15"); //Дайте мне все объяснить! Я не преступник!
     AI_Output(self, other, "DIA_BARON_CRIMINAL_09_10"); //Мне плевать, что ты там натворил. Это не имеет значения.
 
@@ -83,6 +86,7 @@ func void DIA_Baron_Intro()
     AI_Output(self, other, "DIA_BARON_MISSION_INTRO_03_10"); //Так уж вышло, что мне нужна помощь опытных моряков. А кандидатов тут не так много.
     AI_Output(self, other, "DIA_BARON_MISSION_INTRO_04_10"); //У меня к тебе предложение. Ты помогаешь мне провести лодку через рифы, а я - освобождаю тебя от обвинений.
     AI_Output(self, other, "DIA_BARON_MISSION_INTRO_05_10"); //Надеюсь, тебя устраивают такие условия?
+    AI_LogToDiary(TOPIC_GLOBAL, "Мне выдался шанс выбраться из-под стражи! Барон обещает снять с меня обвинения, если я проведу лодку через рифы. Говорит, нужна помощь опытных моряков. Интересно, а где же все остальные 'опытные моряки', почему я?");
 
 	Info_ClearChoices	(DIA_Baron_Criminal);
 
@@ -131,16 +135,13 @@ func void DIA_Baron_Intro_Accepted()
 {
     VAR C_NPC Guard;	Guard = Hlp_GetNpc(NPC_Guard);
 
-    Log_CreateTopic(TOPIC_GLOBAL, LOG_MISSION);
-    Log_SetTopicStatus(TOPIC_GLOBAL, LOG_RUNNING);
-
     Info_ClearChoices	(DIA_Baron_Criminal);
 
     AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_00_15"); //Не то чтобы у меня было много вариантов... Не спешу оказаться на рудниках.
     AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_01_10"); //Я могу считать это согласием?
     AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_02_15"); //Да, я согласен.
     AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_03_10"); //Вот, я отметил на карте нашу цель. Продумай маршрут.
-    AI_LogToDiary(TOPIC_GLOBAL, "Барон обещал снять с меня обвинения, если я проведу его лодку через рифы. Говорит, нужна помощь опытных моряков. На карте отмечена цель. Отчаливаем прямо сейчас. Куда он спешит в такой шторм?");
+    AI_LogToDiary(TOPIC_GLOBAL, "Было бы глупо не согласиться. Барон дал мне карту, на ней отмечена цель. Километров десять отсюда. Требует отчаливать прямо сейчас. Да уж, надеюсь, не потонем. Куда он спешит в такой шторм?");
 
     AI_ReadFakeMap(hero, 1);
 
