@@ -17,7 +17,6 @@ units, not a 1:1 mass conversion.
 
 var int Hunt_Butcher_Active;
 var int Hunt_Butcher_Done;
-var int Hunt_DiaryAwaitingMeal;
 
 instance Molerat_Hunt_1 (Mst_Default_Molerat)
 {
@@ -68,7 +67,7 @@ func void DIA_Baron_GoHunt_Info()
 	MIS_Hunt_status = MIS_ACTIVE;
 	Log_CreateTopic(TOPIC_HUNT, LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_HUNT, LOG_RUNNING);
-	AI_LogToDiary(self, TOPIC_HUNT, "Пока Канат возится с мостом, Барон зовет на охоту. Пойду за ним и помогу освежевать добычу.");
+	AI_LogToDiary(hero, TOPIC_HUNT, "Пока Канат занят веревочным мостом, Барон зовет на охоту. Пойду с ним и помогу освежевать добычу.");
 	AI_StopProcessInfos(self);
 
 	Npc_ExchangeRoutine(self, "hunt");
@@ -194,10 +193,7 @@ func void DIA_Baron_HuntShadowbeastDead_Info()
 	AI_Output(hero, self, "DIA_BARON_HUNT_SHADOWBEAST_DEAD_01_15"); //Но ведь не убила, да?
 	AI_Output(self, other, "DIA_BARON_HUNT_SHADOWBEAST_DEAD_02_10"); //Это невероятная удача. Без арбалета у нас не было бы ни единого шанса.
 	var C_NPC shadowbeast; shadowbeast = Hlp_GetNpc(Shadowbeast_Hunt);
-	if (MIS_Hunt_status == MIS_ACTIVE)
-	{
-		AI_LogToDiary(self, TOPIC_HUNT, "Прикончили мракориса. Без арбалета Барона нам бы туго пришлось. Осталось разделать тушу.");
-	};
+	AI_LogToDiary(hero, TOPIC_HUNT, "Прикончили мракориса. Без арбалета Барона нам бы туго пришлось. Осталось разделать тушу.");
 	DIA_Baron_ProceedButcher(shadowbeast);
 };
 
@@ -223,7 +219,7 @@ func void DIA_Baron_MoleratHoleOutside_Info()
 	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_00_10"); //Похоже, это нора кротокрысов. Имел с ними дело?
 	AI_Output(hero, self, "DIA_BARON_MOLERAT_HOLE_01_15"); //Доводилось.
 	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_02_10"); //С них можно добыть жир. Под пузом толстая прослойка. Пригодится, чтобы факела сделать.
-	AI_LogToDiary(self, TOPIC_HUNT, "Нашли нору кротокрысов. С них можно взять мясо и жир. Барон говорит, жир сгодится для факелов.");
+	AI_LogToDiary(hero, TOPIC_HUNT, "Барон вышел на нору кротокрысов. Пора готовить засаду.");
     AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self, "molerat_hole");
 
@@ -272,10 +268,7 @@ func void MIS_Hunt_TakeRemainingMeat(var C_NPC beast, var int meatInstance)
 
 func void ZS_ButcherDone()
 {
-	if (!Hunt_Butcher_Done && MIS_Hunt_status == MIS_ACTIVE)
-	{
-		AI_LogToDiary(hero, TOPIC_HUNT, "С добычей разобрались. Надо отнести мясо Барону у моста.");
-	};
+	B_LogEntry(TOPIC_HUNT, "Я разделал тушу. Теперь нужно нести мясо к мосту. Интересно, Канат уже справился с переправой?");
 
 	StartWorldTimeTransition(TIME_HUNT_END_H, TIME_HUNT_END_M, TIME_LIGHT_RAIN_H, TIME_LIGHT_RAIN_M);
     Hunt_Butcher_Done   = TRUE;
@@ -548,12 +541,11 @@ func void DIA_Baron_HuntFinallyMeat_Info()
 	if (MIS_Hunt_status == MIS_FAILED)
 	{
 		Log_SetTopicStatus(TOPIC_HUNT, LOG_FAILED);
-		AI_LogToDiary(self, TOPIC_HUNT, "Я вернулся к Барону без мяса. Похоже, следующего зверя он и правда велит добывать самому.");
+		AI_LogToDiary(hero, TOPIC_HUNT, "Я вернулся к Барону без мяса. Похоже, он не рад. Впрочем, сам нас взял корабль искать, а не мясом пировать.");
 	}
 	else
 	{
-		Hunt_DiaryAwaitingMeal = true;
-		AI_LogToDiary(self, TOPIC_HUNT, "Я отдал мясо Барону. Он разведет костер, когда остановимся.");
+		AI_LogToDiary(hero, TOPIC_HUNT, "Я отдал мясо Барону. Теперь сытный обед нам обеспечен. Главное - найти сухое место для костра, а то дождь начинается.");
 	};
 
 	AI_StopProcessInfos(self);
@@ -607,12 +599,8 @@ func void MIS_Hunt_BaronGivesMeat(var int meatInstance)
 	if meatToGive > 0
 	{
 		B_GiveInvItems(self, other, meatInstance, meatToGive);
-		if (Hunt_DiaryAwaitingMeal)
-		{
-			Hunt_DiaryAwaitingMeal = false;
-			Log_SetTopicStatus(TOPIC_HUNT, LOG_SUCCESS);
-			AI_LogToDiary(self, TOPIC_HUNT, "Барон наконец поджарил добычу и поделился со мной. Стоило повозиться.");
-		};
+		Log_SetTopicStatus(TOPIC_HUNT, LOG_SUCCESS);
+		AI_LogToDiary(hero, TOPIC_HUNT, "Барон наконец-то приготовил мясо. Сочное!");
 	};
 
 	moleratMeat = Npc_HasItems(Baron, ItFoMoleratMeatRoasted);
@@ -687,7 +675,6 @@ func void DIA_Baron_CookedShadowbeast_Info()
 func void MIS_Debug_Clear_Hunt()
 {
     MIS_Hunt_status = MIS_INACTIVE;
-    Hunt_DiaryAwaitingMeal = false;
     MIS_Debug_SetKnowsInfo(DIA_Baron_GoHunt, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_HuntShadowbeastDead, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_MoleratHoleOutside, FALSE);

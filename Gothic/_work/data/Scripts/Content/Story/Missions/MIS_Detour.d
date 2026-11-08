@@ -617,6 +617,7 @@ func void DIA_Baron_CampReached_StayHere()
 	AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_01_05"); //Здесь можно скинуть снаряжение и укрыться от дождя.
 	AI_TurnToNpc(Baron, Rigger);
 	AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_02_05"); //И пожарить мясо! Черт, как же хочется жрать.
+	AI_LogToDiary(hero, TOPIC_HUNT, "Под навесом можно развести огонь. Все уже голодны, но раз Барон забрал мясо - ему и готовить. Надеюсь, он хотя бы не испортит мясо.");
 
 	TRIA_Next(Baron);
 	AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_03_10"); //Сначала - дело, мясо потом! Мы не пировать сюда пришли.
