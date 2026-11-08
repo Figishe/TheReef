@@ -57,7 +57,9 @@ func void DIA_Baron_ReachDestroyedBridge_Info()
 
     Npc_ExchangeRoutine(Rigger, "observe_bridge");
 
-    ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_RUNNING, "Старая дорога упирается в обвалившийся мост. К скалам с лодки не пристать. Надо придумать, как перебраться через ущелье.");
+    Log_CreateTopic(TOPIC_DESTROYED_BRIDGE, LOG_MISSION);
+    Log_SetTopicStatus(TOPIC_DESTROYED_BRIDGE, LOG_RUNNING);
+    B_LogEntry(TOPIC_DESTROYED_BRIDGE, "Старая дорога упирается в обвалившийся мост. К скалам с лодки не пристать. Надо придумать, как перебраться через ущелье.");
 
     TRIA_Invite(Rigger);
     TRIA_Start();
@@ -171,11 +173,11 @@ func void DIA_Rigger_ReachDestroyedBridge_Info()
 
     if (PlanksFoundInBarn || PlanksFoundInGrotto)
     {
-        ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_RUNNING, "Канат может навести веревочный мост. Где взять доски, я уже знаю. Надо показать ему и отнести их к ущелью.");
+        B_LogEntry(TOPIC_DESTROYED_BRIDGE, "Канат может навести веревочный мост. Где взять доски, я уже знаю. Надо показать ему и отнести их к ущелью.");
     }
     else
     {
-        ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_RUNNING, "Канат наведет веревочный мост, если найдем сухие доски. Стоит вернуться по старой дороге и осмотреться.");
+        B_LogEntry(TOPIC_DESTROYED_BRIDGE, "Канат наведет веревочный мост, если найдем сухие доски. Стоит вернуться по старой дороге и осмотреться.");
     };
 
     AI_StopProcessInfos(self);
@@ -286,7 +288,7 @@ func void DIA_Rigger_GoSeekPlanksObserveBarn_Info()
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_OBSERVE_BARN_01_05"); //Никто уже не обидится, если мы украдем там доску-другую.
 	if (MIS_DestroyedBridge_status == MIS_ACTIVE && !PlanksDelivered && !PlanksFoundInBarn && !PlanksFoundInGrotto)
 	{
-		ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_RUNNING, "Слева от старой дороги Канат заметил сарай. Надо заглянуть, вдруг там осталось что-нибудь на доски.");
+		B_LogEntry(TOPIC_DESTROYED_BRIDGE, "Слева от старой дороги Канат заметил сарай. Надо заглянуть, вдруг там осталось что-нибудь на доски.");
 	};
 
 	Npc_ExchangeRoutine(self, "follow_seek_planks_SEEK_PLANKS_OBSERVE_BARN");
@@ -317,7 +319,7 @@ func void DIA_Rigger_GoSeekPlanksOnCape_Info()
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_02_05"); //Может, он оставил и нам подарок?
 	if (MIS_DestroyedBridge_status == MIS_ACTIVE && !PlanksDelivered && !PlanksFoundInBarn && !PlanksFoundInGrotto)
 	{
-		ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_RUNNING, "Канат говорит, что на мысе есть сквозной грот. В нем будто бы прятался пират. Может, найдем там доски.");
+		B_LogEntry(TOPIC_DESTROYED_BRIDGE, "Канат говорит, что на мысе есть сквозной грот. В нем будто бы прятался пират. Может, найдем там доски.");
 	};
 
 	Npc_ExchangeRoutine(self, "follow_seek_planks_SEEK_PLANKS_CAPE");
@@ -362,7 +364,7 @@ func void TRIGGER_GROTTO_PLANKS_FOUND()
 
 	if (MIS_DestroyedBridge_status == MIS_ACTIVE && !PlanksDelivered && Npc_KnowsInfo(hero, DIA_Rigger_ReachDestroyedBridge))
 	{
-		ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_RUNNING, "В гроте на мысе остались доски. Надо сказать Канату, чтобы помог отнести их к мосту.");
+		B_LogEntry(TOPIC_DESTROYED_BRIDGE, "В гроте на мысе остались доски. Надо сказать Канату, чтобы помог отнести их к мосту.");
 	};
 
 	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksOnCape) {
@@ -451,7 +453,7 @@ func void TRIGGER_BARN_PLANKS_FOUND()
 
 	if (MIS_DestroyedBridge_status == MIS_ACTIVE && !PlanksDelivered && Npc_KnowsInfo(hero, DIA_Rigger_ReachDestroyedBridge))
 	{
-		ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_RUNNING, "В придорожном сарае есть старые бочки и ящики. Разберем их на доски и отнесем к мосту.");
+		B_LogEntry(TOPIC_DESTROYED_BRIDGE, "В придорожном сарае есть старые бочки и ящики. Разберем их на доски и отнесем к мосту.");
 	};
 };
 
@@ -693,7 +695,7 @@ func void DeliverPlanksPost()
 {
 	PlayVideo("deliver_planks.bik");
 	AI_Teleport(hero, "BRIDGE_REPAIR_HERO");
-	ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_RUNNING, "Мы с Канатом принесли доски. Пока он крепит веревки на том берегу, можно передохнуть.");
+	B_LogEntry(TOPIC_DESTROYED_BRIDGE, "Мы с Канатом принесли доски. Пока он крепит веревки на том берегу, можно передохнуть.");
 };
 
 instance DIA_Baron_PlanksFoundButNotDelivered (C_INFO)
@@ -811,10 +813,10 @@ func void DIA_Baron_BridgeOvercome_Info()
     MIS_DestroyedBridge_status = MIS_COMPLETED;
     MIS_Detour_status = MIS_ACTIVE;
 
-    ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_SUCCESS, "Канат навел мост. Мы перебрались через ущелье и можем идти дальше по дороге.");
+    Log_SetTopicStatus(TOPIC_DESTROYED_BRIDGE, LOG_SUCCESS);
+    B_LogEntry(TOPIC_DESTROYED_BRIDGE, "Канат навел мост. Мы перебрались через ущелье и можем идти дальше по дороге.");
     if (Kapitel < 2)
     {
-        ReefDiary_SetStatus(TOPIC_SEARCH_SHIP, LOG_RUNNING);
         Log_AddEntry(TOPIC_SEARCH_SHIP, "Переправа позади. Пойдем дальше по старой дороге, на подъем.");
     };
 

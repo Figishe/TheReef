@@ -109,7 +109,7 @@ func void DIA_Baron_RoadRockslideObserve_Info()
 
 	if (Kapitel < 2)
 	{
-		ReefDiary_Update(TOPIC_SEARCH_SHIP, LOG_RUNNING, "За мостом дорогу завалило. Барон остался передохнуть, а мы с Канатом проверим тропу вдоль скал.");
+		B_LogEntry(TOPIC_SEARCH_SHIP, "За мостом дорогу завалило. Барон остался передохнуть, а мы с Канатом проверим тропу вдоль скал.");
 	};
 
 	Info_ClearChoices(DIA_Baron_RoadRockslideObserve);
@@ -851,15 +851,15 @@ func void StartChapterTwo()
 	};
 
 	FF_Remove(StartChapterTwo);
-	ReefDiary_SetStatus(TOPIC_SEARCH_SHIP, LOG_SUCCESS);
+	Log_SetTopicStatus(TOPIC_SEARCH_SHIP, LOG_SUCCESS);
 	Log_AddEntry(TOPIC_SEARCH_SHIP, "Обходная тропа вывела к кораблю. Он застрял высоко на скалах. Какая же волна могла забросить его так высоко?");
-	ReefDiary_Update(TOPIC_GLOBAL, LOG_RUNNING, "Корабль нашли, а до груза еще надо добраться. Канат пошел за Бароном, а мне надо найти укрытие для лагеря, пока не зарядил дождь.");
+	B_LogEntry(TOPIC_GLOBAL, "Корабль нашли, а до груза еще надо добраться. Канат пошел за Бароном, а мне надо найти укрытие для лагеря, пока не зарядил дождь.");
 	B_Kapitelwechsel(2);
 
 	if MIS_Hunt_status == MIS_ACTIVE
 	{
-		ReefDiary_HuntSkipped = true;
-		ReefDiary_Update(TOPIC_HUNT, LOG_OBSOLETE, "До корабля добрались раньше, чем закончили с охотой. Теперь есть дела поважнее.");
+		Log_SetTopicStatus(TOPIC_HUNT, LOG_OBSOLETE);
+		B_LogEntry(TOPIC_HUNT, "До корабля добрались раньше, чем закончили с охотой. Теперь есть дела поважнее.");
 		MIS_Debug_Finish_Hunt_Molerat();
 	};
 
@@ -867,11 +867,13 @@ func void StartChapterTwo()
 	{
 		if (BridgeRepaired)
 		{
-			ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_SUCCESS, "Канат закончил переправу. Ущелье уже позади.");
+			Log_SetTopicStatus(TOPIC_DESTROYED_BRIDGE, LOG_SUCCESS);
+			B_LogEntry(TOPIC_DESTROYED_BRIDGE, "Канат закончил переправу. Ущелье уже позади.");
 		}
 		else
 		{
-			ReefDiary_Update(TOPIC_DESTROYED_BRIDGE, LOG_OBSOLETE, "Я добрался до места крушения. Возвращаться к обвалившемуся мосту уже незачем.");
+			Log_SetTopicStatus(TOPIC_DESTROYED_BRIDGE, LOG_OBSOLETE);
+			B_LogEntry(TOPIC_DESTROYED_BRIDGE, "Я добрался до места крушения. Возвращаться к обвалившемуся мосту уже незачем.");
 		};
 		MIS_Debug_Apply_DestroyedBridgeCompleted();
 	};

@@ -17,6 +17,7 @@ units, not a 1:1 mass conversion.
 
 var int Hunt_Butcher_Active;
 var int Hunt_Butcher_Done;
+var int Hunt_DiaryAwaitingMeal;
 
 instance Molerat_Hunt_1 (Mst_Default_Molerat)
 {
@@ -66,7 +67,9 @@ func void DIA_Baron_GoHunt_Info()
 	AI_StopProcessInfos(self);
 
 	MIS_Hunt_status = MIS_ACTIVE;
-	ReefDiary_Update(TOPIC_HUNT, LOG_RUNNING, "Пока Канат возится с мостом, Барон зовет на охоту. Пойду за ним и помогу освежевать добычу.");
+	Log_CreateTopic(TOPIC_HUNT, LOG_MISSION);
+	Log_SetTopicStatus(TOPIC_HUNT, LOG_RUNNING);
+	B_LogEntry(TOPIC_HUNT, "Пока Канат возится с мостом, Барон зовет на охоту. Пойду за ним и помогу освежевать добычу.");
 
 	Npc_ExchangeRoutine(self, "hunt");
     self.aivar[AIV_PARTYMEMBER] = TRUE;
@@ -193,7 +196,7 @@ func void DIA_Baron_HuntShadowbeastDead_Info()
 	var C_NPC shadowbeast; shadowbeast = Hlp_GetNpc(Shadowbeast_Hunt);
 	if (MIS_Hunt_status == MIS_ACTIVE)
 	{
-		ReefDiary_Update(TOPIC_HUNT, LOG_RUNNING, "Прикончили мракориса. Без арбалета Барона нам бы туго пришлось. Осталось разделать тушу.");
+		B_LogEntry(TOPIC_HUNT, "Прикончили мракориса. Без арбалета Барона нам бы туго пришлось. Осталось разделать тушу.");
 	};
 	DIA_Baron_ProceedButcher(shadowbeast);
 };
@@ -220,7 +223,7 @@ func void DIA_Baron_MoleratHoleOutside_Info()
 	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_00_10"); //Похоже, это нора кротокрысов. Имел с ними дело?
 	AI_Output(hero, self, "DIA_BARON_MOLERAT_HOLE_01_15"); //Доводилось.
 	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_02_10"); //С них можно добыть жир. Под пузом толстая прослойка. Пригодится, чтобы факела сделать.
-	ReefDiary_Update(TOPIC_HUNT, LOG_RUNNING, "Нашли нору кротокрысов. С них можно взять мясо и жир. Барон говорит, жир сгодится для факелов.");
+	B_LogEntry(TOPIC_HUNT, "Нашли нору кротокрысов. С них можно взять мясо и жир. Барон говорит, жир сгодится для факелов.");
     AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self, "molerat_hole");
 
@@ -271,7 +274,7 @@ func void ZS_ButcherDone()
 {
 	if (!Hunt_Butcher_Done && MIS_Hunt_status == MIS_ACTIVE)
 	{
-		ReefDiary_Update(TOPIC_HUNT, LOG_RUNNING, "С добычей разобрались. Надо отнести мясо Барону у моста.");
+		B_LogEntry(TOPIC_HUNT, "С добычей разобрались. Надо отнести мясо Барону у моста.");
 	};
 
 	StartWorldTimeTransition(TIME_HUNT_END_H, TIME_HUNT_END_M, TIME_LIGHT_RAIN_H, TIME_LIGHT_RAIN_M);
@@ -544,11 +547,13 @@ func void DIA_Baron_HuntFinallyMeat_Info()
 
 	if (MIS_Hunt_status == MIS_FAILED)
 	{
-		ReefDiary_Update(TOPIC_HUNT, LOG_FAILED, "Я вернулся к Барону без мяса. Похоже, следующего зверя он и правда велит добывать самому.");
+		Log_SetTopicStatus(TOPIC_HUNT, LOG_FAILED);
+		B_LogEntry(TOPIC_HUNT, "Я вернулся к Барону без мяса. Похоже, следующего зверя он и правда велит добывать самому.");
 	}
 	else
 	{
-		ReefDiary_Update(TOPIC_HUNT, LOG_RUNNING, "Я отдал мясо Барону. Он разведет костер, когда остановимся.");
+		Hunt_DiaryAwaitingMeal = true;
+		B_LogEntry(TOPIC_HUNT, "Я отдал мясо Барону. Он разведет костер, когда остановимся.");
 	};
 
 	AI_StopProcessInfos(self);
@@ -602,9 +607,11 @@ func void MIS_Hunt_BaronGivesMeat(var int meatInstance)
 	if meatToGive > 0
 	{
 		B_GiveInvItems(self, other, meatInstance, meatToGive);
-		if (MIS_Hunt_status == MIS_COMPLETED && !ReefDiary_HuntSkipped)
+		if (Hunt_DiaryAwaitingMeal)
 		{
-			ReefDiary_Update(TOPIC_HUNT, LOG_SUCCESS, "Барон наконец поджарил добычу и поделился со мной. Стоило повозиться.");
+			Hunt_DiaryAwaitingMeal = false;
+			Log_SetTopicStatus(TOPIC_HUNT, LOG_SUCCESS);
+			B_LogEntry(TOPIC_HUNT, "Барон наконец поджарил добычу и поделился со мной. Стоило повозиться.");
 		};
 	};
 
@@ -680,6 +687,7 @@ func void DIA_Baron_CookedShadowbeast_Info()
 func void MIS_Debug_Clear_Hunt()
 {
     MIS_Hunt_status = MIS_INACTIVE;
+    Hunt_DiaryAwaitingMeal = false;
     MIS_Debug_SetKnowsInfo(DIA_Baron_GoHunt, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_HuntShadowbeastDead, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_MoleratHoleOutside, FALSE);
