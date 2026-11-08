@@ -131,21 +131,22 @@ func void DIA_Baron_Intro_Accepted()
 {
     VAR C_NPC Guard;	Guard = Hlp_GetNpc(NPC_Guard);
 
+    Log_CreateTopic(TOPIC_GLOBAL, LOG_MISSION);
+    Log_SetTopicStatus(TOPIC_GLOBAL, LOG_RUNNING);
+
     Info_ClearChoices	(DIA_Baron_Criminal);
 
     AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_00_15"); //Не то чтобы у меня было много вариантов... Не спешу оказаться на рудниках.
     AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_01_10"); //Я могу считать это согласием?
     AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_02_15"); //Да, я согласен.
     AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_03_10"); //Вот, я отметил на карте нашу цель. Продумай маршрут.
+    AI_LogToDiary(self, TOPIC_GLOBAL, "Барон обещал снять с меня обвинения, если я проведу его лодку через рифы. Говорит, нужна помощь опытных моряков. На карте отмечена цель. Отчаливаем прямо сейчас. Куда он спешит в такой шторм?");
 
     AI_ReadFakeMap(hero, 1);
 
     AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_04_15"); //Это будет непросто. Но я в жизни рисковал и сильнее.
     AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_05_10"); //Тогда готовься, отчаливаем сейчас. Следуй за мной!
 
-    Log_CreateTopic(TOPIC_GLOBAL, LOG_MISSION);
-    Log_SetTopicStatus(TOPIC_GLOBAL, LOG_RUNNING);
-    AI_LogToDiary(self, TOPIC_GLOBAL, "Барон обещал снять с меня обвинения, если я проведу его лодку через рифы. На карте отмечена цель. Отчаливаем прямо сейчас. Зачем ему в море в такой шторм?");
     AI_StopProcessInfos(self);
 
     Npc_ExchangeRoutine(self, "departure");
@@ -220,6 +221,7 @@ func void DIA_Rigger_Hello_Info()
         AI_Output(self, hero, "DIA_RIGGER_RIGGER_HELLO_01_05"); //Конечно. Ты ведь мне должен за выпивку. Как ты отдашь долг, если будешь сидеть в темнице? Или того хуже - уплывешь на Хоринис.
         AI_Output(self, hero, "DIA_RIGGER_RIGGER_HELLO_02_05"); //Лодка выдержит, я проверил. Ты сам-то готов?
         AI_Output(hero, self, "DIA_RIGGER_RIGGER_HELLO_03_15"); //Все весьма сумбурно. Но не похоже, чтобы у меня был выбор.
+        AI_LogToDiary(self, TOPIC_GLOBAL, "Мой знакомый, Канат, тоже в деле. Он взял верёвки - значит, куда-то придется лезть. Впрочем, как и всегда - он в этом специалист.");
         AI_WaitTillEnd(Baron, hero);
         AI_TurnToNpc(Baron, hero);
         AI_Output(Baron, hero, "DIA_RIGGER_RIGGER_HELLO_04_10"); //Хватит болтать! Спускайте лодку! За дело!
