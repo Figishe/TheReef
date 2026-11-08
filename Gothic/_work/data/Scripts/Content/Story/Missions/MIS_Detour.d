@@ -97,6 +97,7 @@ func void DIA_Baron_RoadRockslideObserve_Info()
 	AI_Output(self, other, "DIA_BARON_ROAD_ROCKSLIDE_OBSERVE_03_10"); //Хочется в это верить.
 	AI_Output(self, other, "DIA_BARON_ROAD_ROCKSLIDE_OBSERVE_04_10"); //Черт, от этой погоды у меня раскалывается голова.
 	AI_Output(self, other, "DIA_BARON_ROAD_ROCKSLIDE_OBSERVE_05_10"); //Мне надо немного посидеть. Вы пока посмотрите, можно ли как-то обойти этот завал.
+	AI_LogToDiary(hero, TOPIC_SEARCH_SHIP, "Дорога завалена камнями, дальше не пройти. Барон жалуется на головные боли и явно не готов лезть по камням. Хочет, чтобы мы нашли обходной путь.");
 	Npc_ExchangeRoutine(Baron, "road_rockslide_headache");
 
 	TRIA_Next(Rigger);
@@ -106,11 +107,7 @@ func void DIA_Baron_RoadRockslideObserve_Info()
 	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB_01_05"); //Я мог бы забраться и тут, но часть веревки уже пошла на мост.
 	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB_02_05"); //Если корабль сел на рифы, нам понадобится еще, чтобы спуститься к нему.
 	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB_03_05"); //Вон там, вроде, есть путь вдоль скал. Проверим?
-
-	if (Kapitel < 2)
-	{
-		AI_LogToDiary(Rigger, TOPIC_SEARCH_SHIP, "За мостом дорогу завалило. Барон остался передохнуть, а мы с Канатом проверим тропу вдоль скал.");
-	};
+	AI_LogToDiary(hero, TOPIC_SEARCH_SHIP, "Канат тоже не настроен лезть напрямик через обвал - бережет веревку. Предлагает проверить обходной путь в стороне от дороги.");
 
 	Info_ClearChoices(DIA_Baron_RoadRockslideObserve);
 	Info_AddChoice(DIA_Baron_RoadRockslideObserve, "Тогда идем искать обходную тропу.", DIA_Baron_RoadRockslideIdeasPath);
@@ -157,6 +154,7 @@ func void DIA_Baron_RoadRockslideIdeasClimb()
 	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_03_05"); //Это тебе не скала-монолит. Это завал! Там любая глыба может покатиться дальше, как только ты за нее схватишься.
 	AI_RiggerMoral_AddFear(self, 10); // Chapter 1, Detour - fear bite (hero conflict)
 	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_04_05"); //Я и так чуть не сорвался, пока перелезал ущелье. Нужно отдохнуть.
+	AI_LogToDiary(hero, TOPIC_SEARCH_SHIP, "Кажется, Канат не в восторге от моего предложения перелезть завал по веревкам. Ладно, ему виднее, поищем обход.");
 	TRIA_Next(Baron);
 	AI_TurnToNpc(self, hero);
 	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_05_10"); //Он дело говорит. Не тратим силы попусту!
@@ -193,6 +191,7 @@ func void DIA_Rigger_SlopeApproach_Info()
 	AI_Output(hero, self, "DIA_RIGGER_SLOPE_APPROACH_02_15"); //Как бы тут не сорваться со скалы.
 	AI_Output(self, other, "DIA_RIGGER_SLOPE_APPROACH_03_05"); //Не боись, не сорвемся! Тут даже веревка не нужна.
 	AI_Output(self, other, "DIA_RIGGER_SLOPE_APPROACH_04_05"); //Давай я спущусь первым, а снизу тебя подстрахую.
+	AI_LogToDiary(hero, TOPIC_SEARCH_SHIP, "Мы вышли к крутому склону, другого пути нет. Канат настроен решительно - значит, будем спускаться.");
 	Npc_ExchangeRoutine(self, "slope_below");
 	AI_StopProcessInfos(self);
 	AI_SetWalkmode(self, NPC_RUN);	
@@ -240,6 +239,7 @@ func void TRIGGER_SLOPE_HERO()
 	{
 		// edge case: player somehow rushed down before any dialogue
 		LogOnscreen("rushed the slope early");
+		AI_LogToDiary(hero, TOPIC_SEARCH_SHIP, "Я скатился по крутому склону вниз. Похоже, этот мыс можно обойти только так.");
 		return;
 	};
 
@@ -247,6 +247,10 @@ func void TRIGGER_SLOPE_HERO()
 	{
 		Npc_ClearAIQueue(Rigger);
 		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_HERO_FIRST_00_05"); //Это ты смело! Подожди меня!
+	}
+	else 
+	{
+		AI_LogToDiary(hero, TOPIC_SEARCH_SHIP, "Я скатился по крутому склону вслед за Канатом. Надеюсь, здесь и правда найдется обходной путь.");
 	};
 };
 
@@ -294,6 +298,10 @@ func void DIA_Rigger_WreckFirstImpression_Info()
 {
 	Wld_SendTrigger("CAM_DETOUR_SHIP_OBSERVE");
 	DiaCAM_Disable();
+
+	Log_AddEntry	(TOPIC_SEARCH_SHIP, "Мы нашли корабль. Правда, добраться до него будет сложнее, чем мы думали.");
+	Log_SetTopicStatus(TOPIC_SEARCH_SHIP, LOG_SUCCESS);
+
 	AI_GotoWP(Rigger, "DETOUR_SHIP_OBSERVE_RIGGER");
 	AI_PointAt(Rigger, "SHIP_WINCH");
 	AI_GotoWP(hero, "DETOUR_SHIP_OBSERVE_HERO");
@@ -302,13 +310,14 @@ func void DIA_Rigger_WreckFirstImpression_Info()
 	AI_StopPointAt(Rigger);
 	AI_Output(hero, Rigger, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_01_15"); //Такое ни с чем не спутаешь.
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_02_05"); //Да тут пол сотни метров! Это невозможно!
+	AI_LogToDiary(hero, TOPIC_GLOBAL, "Мы нашли корабль. Он висит на скале высоко над морем. Как это возможно? Какой же была волна? Так или иначе, Канату придется попотеть, чтобы мы смогли забраться туда.");
 	AI_RiggerMoral_AddFear(Rigger, 50); // Chapter 1 to 2 transition: Wreck first view
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_03_05"); //Шторм конечно был, но чтобы так! Это что за волна такая?
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_04_05"); //Добраться до груза будет сложнее, чем я думал.
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_05_05"); //Я вернусь назад за бароном. У меня появились к нему некоторые вопросы.
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_06_05"); //Ты пока пройди вперед, ладно? Погода портится. Нам точно понадобится место для лагеря с крышей над головой.
+	AI_LogToDiary(hero, TOPIC_GLOBAL, "Канат возвращается за Бароном, а мне надо найти место для лагеря, пока дождь не усилился.");
 	AI_Output(hero, Rigger, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_07_15"); //Хорошо, я поищу, где разбить лагерь.
-	AI_LogToDiary(hero, TOPIC_GLOBAL, "Корабль нашли, а до груза еще надо добраться. Канат пошел за Бароном, а мне надо найти укрытие для лагеря, пока не зарядил дождь.");
 	AI_Function(Rigger, DIA_Rigger_WreckFirstImpression_StopCinematicCam);
 	AI_StopProcessInfos(self);
 	FF_ApplyOnce(StartChapterTwo);
@@ -372,6 +381,7 @@ func void TRIGGER_CAMP_FOUND_NEAR()
 	DetourCampBenchWaitCommented = TRUE;
 
 	AI_Output(hero, NULL, "DIA_HERO_CAMP_BENCH_WAIT_00_15"); //Неплохое место для лагеря. Может, посидеть, подождать тут остальных?
+	AI_LogToDiary(hero, TOPIC_GLOBAL, "Под навесом у дороги - неплохое место для лагеря. Остальные должны вскоре тоже добраться досюда. Подождать ли их прямо здесь? Или пройтись, осмотреть окрестности?");
 };
 
 func void TRIGGER_DETOUR_RAIN()
@@ -395,6 +405,7 @@ func void TRIGGER_DETOUR_RAIN()
 func void TRIGGER_DETOUR_RAIN_HERO_COMMENT()
 {
 	AI_Output(hero, NULL, "DIA_HERO_STARTS_RAINING_00_15"); // Погода портится. Надеюсь, остальные уже добрались до лагеря.
+	AI_LogToDiary(hero, TOPIC_GLOBAL, "Погода портится. Я осмотрел окрестности - навес у дороги это лучшее место, чтобы сложить веревки и подготовиться к восхождению. Думаю, они уже добрались дотуда.");
 };
 
 func int DETOUR_WAIT_S1()
@@ -586,6 +597,7 @@ func void DIA_Baron_CampReached_Info()
 
 	TRIA_Next(Baron);
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_04_10"); //Боцман, к тебе другая просьба. У меня голова раскалывается от этой погоды. Найдешь целебные травы - принесешь мне.
+	AI_LogToDiary(hero, TOPIC_GLOBAL, "Мы встали лагерем под старым навесом у дороги. Здесь хотя бы не заливает дождь и можно подготовиться к восхождению. Канат осмотрит скалы под кораблем - в дождь не полезем, но нужно хотя бы оценить подъем. От меня же Барон хочет, чтобы я поискал ему целебных трав - похоже, голова у него разболелась нешуточно.");
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_05_10"); //Есть вопросы?
 
 	DIA_Baron_CampReached_AddChoices();
@@ -852,29 +864,17 @@ func void StartChapterTwo()
 	};
 
 	FF_Remove(StartChapterTwo);
-	Log_SetTopicStatus(TOPIC_SEARCH_SHIP, LOG_SUCCESS);
-	Log_AddEntry(TOPIC_SEARCH_SHIP, "Обходная тропа вывела к кораблю. Он застрял высоко на скалах. Какая же волна могла забросить его так высоко?");
 	B_Kapitelwechsel(2);
 
 	if MIS_Hunt_status == MIS_ACTIVE
 	{
 		Log_SetTopicStatus(TOPIC_HUNT, LOG_OBSOLETE);
-		AI_LogToDiary(hero, TOPIC_HUNT, "До корабля добрались раньше, чем закончили с охотой. Теперь есть дела поважнее.");
 		MIS_Debug_Finish_Hunt_Molerat();
 	};
 
 	if MIS_DestroyedBridge_status == MIS_ACTIVE
 	{
-		if (BridgeRepaired)
-		{
-			Log_SetTopicStatus(TOPIC_DESTROYED_BRIDGE, LOG_SUCCESS);
-			AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "Канат закончил переправу. Ущелье уже позади.");
-		}
-		else
-		{
-			Log_SetTopicStatus(TOPIC_DESTROYED_BRIDGE, LOG_OBSOLETE);
-			AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "Я добрался до места крушения. Возвращаться к обвалившемуся мосту уже незачем.");
-		};
+		Log_SetTopicStatus(TOPIC_DESTROYED_BRIDGE, LOG_OBSOLETE);
 		MIS_Debug_Apply_DestroyedBridgeCompleted();
 	};
 	

@@ -811,7 +811,7 @@ func void DIA_Baron_BridgeOvercome_Info()
     MIS_Detour_status = MIS_ACTIVE;
 
     Log_SetTopicStatus(TOPIC_DESTROYED_BRIDGE, LOG_SUCCESS);
-    Log_AddEntry(TOPIC_SEARCH_SHIP, "Переправа позади. Пойдем дальше по старой дороге.");
+    Log_AddEntry(TOPIC_SEARCH_SHIP, "Мост позади. Пойдем дальше по старой дороге.");
 
     TRIA_Invite(Rigger);
     TRIA_Start();
