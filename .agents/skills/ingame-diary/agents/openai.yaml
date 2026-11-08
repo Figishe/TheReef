@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ingame Diary"
+  short_description: "Темы и записи игрового дневника Gothic 1"
+  default_prompt: "Используй $ingame-diary, чтобы добавить квестовую тему и записи в игровой дневник Gothic 1."
