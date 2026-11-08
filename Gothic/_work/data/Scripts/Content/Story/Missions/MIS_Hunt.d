@@ -67,7 +67,7 @@ func void DIA_Baron_GoHunt_Info()
 	MIS_Hunt_status = MIS_ACTIVE;
 	Log_CreateTopic(TOPIC_HUNT, LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_HUNT, LOG_RUNNING);
-	AI_LogToDiary(hero, TOPIC_HUNT, "Пока Канат занят веревочным мостом, Барон зовет на охоту. Пойду с ним и помогу освежевать добычу.");
+	AI_LogToDiary(TOPIC_HUNT, "Пока Канат занят веревочным мостом, Барон зовет на охоту. Пойду с ним и помогу освежевать добычу.");
 	AI_StopProcessInfos(self);
 
 	Npc_ExchangeRoutine(self, "hunt");
@@ -193,7 +193,7 @@ func void DIA_Baron_HuntShadowbeastDead_Info()
 	AI_Output(hero, self, "DIA_BARON_HUNT_SHADOWBEAST_DEAD_01_15"); //Но ведь не убила, да?
 	AI_Output(self, other, "DIA_BARON_HUNT_SHADOWBEAST_DEAD_02_10"); //Это невероятная удача. Без арбалета у нас не было бы ни единого шанса.
 	var C_NPC shadowbeast; shadowbeast = Hlp_GetNpc(Shadowbeast_Hunt);
-	AI_LogToDiary(hero, TOPIC_HUNT, "Прикончили мракориса. Без арбалета Барона нам бы туго пришлось. Осталось разделать тушу.");
+	AI_LogToDiary(TOPIC_HUNT, "Прикончили мракориса. Без арбалета Барона нам бы туго пришлось. Осталось разделать тушу.");
 	DIA_Baron_ProceedButcher(shadowbeast);
 };
 
@@ -219,7 +219,7 @@ func void DIA_Baron_MoleratHoleOutside_Info()
 	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_00_10"); //Похоже, это нора кротокрысов. Имел с ними дело?
 	AI_Output(hero, self, "DIA_BARON_MOLERAT_HOLE_01_15"); //Доводилось.
 	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_02_10"); //С них можно добыть жир. Под пузом толстая прослойка. Пригодится, чтобы факела сделать.
-	AI_LogToDiary(hero, TOPIC_HUNT, "Барон вышел на нору кротокрысов. Пора готовить засаду.");
+	AI_LogToDiary(TOPIC_HUNT, "Барон вышел на нору кротокрысов. Пора готовить засаду.");
     AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self, "molerat_hole");
 
@@ -541,11 +541,11 @@ func void DIA_Baron_HuntFinallyMeat_Info()
 	if (MIS_Hunt_status == MIS_FAILED)
 	{
 		Log_SetTopicStatus(TOPIC_HUNT, LOG_FAILED);
-		AI_LogToDiary(hero, TOPIC_HUNT, "Я вернулся к Барону без мяса. Похоже, он не рад. Впрочем, сам нас взял корабль искать, а не мясом пировать.");
+		AI_LogToDiary(TOPIC_HUNT, "Я вернулся к Барону без мяса. Похоже, он не рад. Впрочем, сам нас взял корабль искать, а не мясом пировать.");
 	}
 	else
 	{
-		AI_LogToDiary(hero, TOPIC_HUNT, "Я отдал мясо Барону. Теперь сытный обед нам обеспечен. Главное - найти сухое место для костра, а то дождь начинается.");
+		AI_LogToDiary(TOPIC_HUNT, "Я отдал мясо Барону. Теперь сытный обед нам обеспечен. Главное - найти сухое место для костра, а то дождь начинается.");
 	};
 
 	AI_StopProcessInfos(self);
@@ -600,7 +600,7 @@ func void MIS_Hunt_BaronGivesMeat(var int meatInstance)
 	{
 		B_GiveInvItems(self, other, meatInstance, meatToGive);
 		Log_SetTopicStatus(TOPIC_HUNT, LOG_SUCCESS);
-		AI_LogToDiary(hero, TOPIC_HUNT, "Барон наконец-то приготовил мясо. Сочное!");
+		AI_LogToDiary(TOPIC_HUNT, "Барон наконец-то приготовил мясо. Сочное!");
 	};
 
 	moleratMeat = Npc_HasItems(Baron, ItFoMoleratMeatRoasted);

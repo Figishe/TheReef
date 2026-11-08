@@ -25,7 +25,7 @@ func void DIA_Baron_ArrivalBoat_Info()
 	AI_WaitTillEnd(Baron, Rigger);
 	AI_TurnToNpc(Baron, Rigger);
 	AI_Output(Baron, hero, "DIA_BARON_ARRIVAL_GOAL_02_10"); //Я ищу корабль, который потерпел крушение. На нем перевозили ценный груз. Мне нужно вернуть его.
-	AI_LogToDiary(self, TOPIC_GLOBAL, "Только в бухте Барон сказал, зачем мы сюда поплыли в шторм. Ему нужен ценный груз с разбившегося корабля. Судя по всему, крушение случилось недавно - Барон обеспокоен тем, что мародеры доберутся до корабля раньше него.");
+	AI_LogToDiary(TOPIC_GLOBAL, "Только в бухте Барон сказал, зачем мы сюда поплыли в шторм. Ему нужен ценный груз с разбившегося корабля. Судя по всему, крушение случилось недавно - Барон обеспокоен тем, что мародеры доберутся до корабля раньше него.");
 	AI_WaitTillEnd(Rigger, Baron);
 	AI_RiggerMoral_AddGreed(Rigger, 35); // Chapter 1 entry (moral tutorial / preview)
 	AI_TurnToNpc(Baron, hero);
@@ -44,7 +44,7 @@ func void DIA_Baron_ArrivalBoat_Info()
 		Log_SetTopicStatus(TOPIC_GLOBAL, LOG_RUNNING);
 	};
 
-	AI_LogToDiary(self, TOPIC_SEARCH_SHIP, "Дальше морем хода нет. Надо выйти на старую торговую дорогу и двигаться по ней. пока мародеры не добрались до корабля первыми.");
+	AI_LogToDiary(TOPIC_SEARCH_SHIP, "Дальше морем хода нет. Надо выйти на старую торговую дорогу и двигаться по ней. пока мародеры не добрались до корабля первыми.");
 	AI_StopProcessInfos(self);
 };
 

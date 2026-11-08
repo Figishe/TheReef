@@ -97,7 +97,7 @@ func void DIA_Baron_RoadRockslideObserve_Info()
 	AI_Output(self, other, "DIA_BARON_ROAD_ROCKSLIDE_OBSERVE_03_10"); //Хочется в это верить.
 	AI_Output(self, other, "DIA_BARON_ROAD_ROCKSLIDE_OBSERVE_04_10"); //Черт, от этой погоды у меня раскалывается голова.
 	AI_Output(self, other, "DIA_BARON_ROAD_ROCKSLIDE_OBSERVE_05_10"); //Мне надо немного посидеть. Вы пока посмотрите, можно ли как-то обойти этот завал.
-	AI_LogToDiary(hero, TOPIC_SEARCH_SHIP, "Дорога завалена камнями, дальше не пройти. Барон жалуется на головные боли и явно не готов лезть по камням. Хочет, чтобы мы нашли обходной путь.");
+	AI_LogToDiary(TOPIC_SEARCH_SHIP, "Дорога завалена камнями, дальше не пройти. Барон жалуется на головные боли и явно не готов лезть по камням. Хочет, чтобы мы нашли обходной путь.");
 	Npc_ExchangeRoutine(Baron, "road_rockslide_headache");
 
 	TRIA_Next(Rigger);
@@ -107,7 +107,7 @@ func void DIA_Baron_RoadRockslideObserve_Info()
 	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB_01_05"); //Я мог бы забраться и тут, но часть веревки уже пошла на мост.
 	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB_02_05"); //Если корабль сел на рифы, нам понадобится еще, чтобы спуститься к нему.
 	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB_03_05"); //Вон там, вроде, есть путь вдоль скал. Проверим?
-	AI_LogToDiary(hero, TOPIC_SEARCH_SHIP, "Канат тоже не настроен лезть напрямик через обвал - бережет веревку. Предлагает проверить обходной путь в стороне от дороги.");
+	AI_LogToDiary(TOPIC_SEARCH_SHIP, "Канат тоже не настроен лезть напрямик через обвал - бережет веревку. Предлагает проверить обходной путь в стороне от дороги.");
 
 	Info_ClearChoices(DIA_Baron_RoadRockslideObserve);
 	Info_AddChoice(DIA_Baron_RoadRockslideObserve, "Тогда идем искать обходную тропу.", DIA_Baron_RoadRockslideIdeasPath);
@@ -154,7 +154,7 @@ func void DIA_Baron_RoadRockslideIdeasClimb()
 	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_03_05"); //Это тебе не скала-монолит. Это завал! Там любая глыба может покатиться дальше, как только ты за нее схватишься.
 	AI_RiggerMoral_AddFear(self, 10); // Chapter 1, Detour - fear bite (hero conflict)
 	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_04_05"); //Я и так чуть не сорвался, пока перелезал ущелье. Нужно отдохнуть.
-	AI_LogToDiary(hero, TOPIC_SEARCH_SHIP, "Кажется, Канат не в восторге от моего предложения перелезть завал по веревкам. Ладно, ему виднее, поищем обход.");
+	AI_LogToDiary(TOPIC_SEARCH_SHIP, "Кажется, Канат не в восторге от моего предложения перелезть завал по веревкам. Ладно, ему виднее, поищем обход.");
 	TRIA_Next(Baron);
 	AI_TurnToNpc(self, hero);
 	AI_Output(self, other, "DIA_RIGGER_ROAD_ROCKSLIDE_IDEAS_CLIMB2_05_10"); //Он дело говорит. Не тратим силы попусту!
@@ -191,7 +191,7 @@ func void DIA_Rigger_SlopeApproach_Info()
 	AI_Output(hero, self, "DIA_RIGGER_SLOPE_APPROACH_02_15"); //Как бы тут не сорваться со скалы.
 	AI_Output(self, other, "DIA_RIGGER_SLOPE_APPROACH_03_05"); //Не боись, не сорвемся! Тут даже веревка не нужна.
 	AI_Output(self, other, "DIA_RIGGER_SLOPE_APPROACH_04_05"); //Давай я спущусь первым, а снизу тебя подстрахую.
-	AI_LogToDiary(hero, TOPIC_SEARCH_SHIP, "Мы вышли к крутому склону, другого пути нет. Канат настроен решительно - значит, будем спускаться.");
+	AI_LogToDiary(TOPIC_SEARCH_SHIP, "Мы вышли к крутому склону, другого пути нет. Канат настроен решительно - значит, будем спускаться.");
 	Npc_ExchangeRoutine(self, "slope_below");
 	AI_StopProcessInfos(self);
 	AI_SetWalkmode(self, NPC_RUN);	
@@ -239,7 +239,7 @@ func void TRIGGER_SLOPE_HERO()
 	{
 		// edge case: player somehow rushed down before any dialogue
 		LogOnscreen("rushed the slope early");
-		AI_LogToDiary(hero, TOPIC_SEARCH_SHIP, "Я скатился по крутому склону вниз. Похоже, этот мыс можно обойти только так.");
+		AI_LogToDiary(TOPIC_SEARCH_SHIP, "Я скатился по крутому склону вниз. Похоже, этот мыс можно обойти только так.");
 		return;
 	};
 
@@ -250,7 +250,7 @@ func void TRIGGER_SLOPE_HERO()
 	}
 	else 
 	{
-		AI_LogToDiary(hero, TOPIC_SEARCH_SHIP, "Я скатился по крутому склону вслед за Канатом. Надеюсь, здесь и правда найдется обходной путь.");
+		AI_LogToDiary(TOPIC_SEARCH_SHIP, "Я скатился по крутому склону вслед за Канатом. Надеюсь, здесь и правда найдется обходной путь.");
 	};
 };
 
@@ -310,13 +310,13 @@ func void DIA_Rigger_WreckFirstImpression_Info()
 	AI_StopPointAt(Rigger);
 	AI_Output(hero, Rigger, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_01_15"); //Такое ни с чем не спутаешь.
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_02_05"); //Да тут пол сотни метров! Это невозможно!
-	AI_LogToDiary(hero, TOPIC_GLOBAL, "Мы нашли корабль. Он висит на скале высоко над морем. Как это возможно? Какой же была волна? Так или иначе, Канату придется попотеть, чтобы мы смогли забраться туда.");
+	AI_LogToDiary(TOPIC_GLOBAL, "Мы нашли корабль. Он висит на скале высоко над морем. Как это возможно? Какой же была волна? Так или иначе, Канату придется попотеть, чтобы мы смогли забраться туда.");
 	AI_RiggerMoral_AddFear(Rigger, 50); // Chapter 1 to 2 transition: Wreck first view
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_03_05"); //Шторм конечно был, но чтобы так! Это что за волна такая?
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_04_05"); //Добраться до груза будет сложнее, чем я думал.
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_05_05"); //Я вернусь назад за бароном. У меня появились к нему некоторые вопросы.
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_06_05"); //Ты пока пройди вперед, ладно? Погода портится. Нам точно понадобится место для лагеря с крышей над головой.
-	AI_LogToDiary(hero, TOPIC_GLOBAL, "Канат возвращается за Бароном, а мне надо найти место для лагеря, пока дождь не усилился.");
+	AI_LogToDiary(TOPIC_GLOBAL, "Канат возвращается за Бароном, а мне надо найти место для лагеря, пока дождь не усилился.");
 	AI_Output(hero, Rigger, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_07_15"); //Хорошо, я поищу, где разбить лагерь.
 	AI_Function(Rigger, DIA_Rigger_WreckFirstImpression_StopCinematicCam);
 	AI_StopProcessInfos(self);
@@ -381,7 +381,7 @@ func void TRIGGER_CAMP_FOUND_NEAR()
 	DetourCampBenchWaitCommented = TRUE;
 
 	AI_Output(hero, NULL, "DIA_HERO_CAMP_BENCH_WAIT_00_15"); //Неплохое место для лагеря. Может, посидеть, подождать тут остальных?
-	AI_LogToDiary(hero, TOPIC_GLOBAL, "Под навесом у дороги - неплохое место для лагеря. Остальные должны вскоре тоже добраться досюда. Подождать ли их прямо здесь? Или пройтись, осмотреть окрестности?");
+	AI_LogToDiary(TOPIC_GLOBAL, "Под навесом у дороги - неплохое место для лагеря. Остальные должны вскоре тоже добраться досюда. Подождать ли их прямо здесь? Или пройтись, осмотреть окрестности?");
 };
 
 func void TRIGGER_DETOUR_RAIN()
@@ -405,7 +405,7 @@ func void TRIGGER_DETOUR_RAIN()
 func void TRIGGER_DETOUR_RAIN_HERO_COMMENT()
 {
 	AI_Output(hero, NULL, "DIA_HERO_STARTS_RAINING_00_15"); // Погода портится. Надеюсь, остальные уже добрались до лагеря.
-	AI_LogToDiary(hero, TOPIC_GLOBAL, "Погода портится. Я осмотрел окрестности - навес у дороги это лучшее место, чтобы сложить веревки и подготовиться к восхождению. Думаю, они уже добрались дотуда.");
+	AI_LogToDiary(TOPIC_GLOBAL, "Погода портится. Я осмотрел окрестности - навес у дороги это лучшее место, чтобы сложить веревки и подготовиться к восхождению. Думаю, они уже добрались дотуда.");
 };
 
 func int DETOUR_WAIT_S1()
@@ -597,7 +597,7 @@ func void DIA_Baron_CampReached_Info()
 
 	TRIA_Next(Baron);
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_04_10"); //Боцман, к тебе другая просьба. У меня голова раскалывается от этой погоды. Найдешь целебные травы - принесешь мне.
-	AI_LogToDiary(hero, TOPIC_GLOBAL, "Мы встали лагерем под старым навесом у дороги. Здесь хотя бы не заливает дождь и можно подготовиться к восхождению. Канат осмотрит скалы под кораблем - в дождь не полезем, но нужно хотя бы оценить подъем. От меня же Барон хочет, чтобы я поискал ему целебных трав - похоже, голова у него разболелась нешуточно.");
+	AI_LogToDiary(TOPIC_GLOBAL, "Мы встали лагерем под старым навесом у дороги. Здесь хотя бы не заливает дождь и можно подготовиться к восхождению. Канат осмотрит скалы под кораблем - в дождь не полезем, но нужно хотя бы оценить подъем. От меня же Барон хочет, чтобы я поискал ему целебных трав - похоже, голова у него разболелась нешуточно.");
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_05_10"); //Есть вопросы?
 
 	DIA_Baron_CampReached_AddChoices();
@@ -617,7 +617,7 @@ func void DIA_Baron_CampReached_StayHere()
 	AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_01_05"); //Здесь можно скинуть снаряжение и укрыться от дождя.
 	AI_TurnToNpc(Baron, Rigger);
 	AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_02_05"); //И пожарить мясо! Черт, как же хочется жрать.
-	AI_LogToDiary(hero, TOPIC_HUNT, "Под навесом можно развести огонь. Все уже голодны, но раз Барон забрал мясо - ему и готовить. Надеюсь, он хотя бы не испортит мясо.");
+	AI_LogToDiary(TOPIC_HUNT, "Под навесом можно развести огонь. Все уже голодны, но раз Барон забрал мясо - ему и готовить. Надеюсь, он хотя бы не испортит мясо.");
 
 	TRIA_Next(Baron);
 	AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_03_10"); //Сначала - дело, мясо потом! Мы не пировать сюда пришли.

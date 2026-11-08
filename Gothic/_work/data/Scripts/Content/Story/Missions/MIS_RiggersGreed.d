@@ -55,7 +55,7 @@ func void DIA_Rigger_TripleSalary_Info()
 
 	if (Kapitel == 1)
 	{
-		AI_LogToDiary(self, TOPIC_GLOBAL, "Канат говорит, что матросам Барона за три дня плавания заплатили как за две недели. Судно до сих пор не вернулось. Может, его мы и ищем?");
+		AI_LogToDiary(TOPIC_GLOBAL, "Канат говорит, что матросам Барона за три дня плавания заплатили как за две недели. Судно до сих пор не вернулось. Может, его мы и ищем?");
 	};
 };
 
@@ -187,7 +187,7 @@ func void DIA_Rigger_FoolBaronAgree()
 
 	if (Kapitel == 1)
 	{
-		AI_LogToDiary(Rigger, TOPIC_GLOBAL, "Канат предлагает забрать груз вдвоем. Я дал понять, что готов об этом подумать. Сперва надо еще найти корабль.");
+		AI_LogToDiary(TOPIC_GLOBAL, "Канат предлагает забрать груз вдвоем. Я дал понять, что готов об этом подумать. Сперва надо еще найти корабль.");
 	};
 	AI_StopProcessInfos(Rigger);
 };
@@ -201,7 +201,7 @@ func void DIA_Rigger_FoolBaronDecline()
 	RiggerFoolBaronPlayerAgreed = FALSE;
 	if (Kapitel == 1)
 	{
-		AI_LogToDiary(Rigger, TOPIC_GLOBAL, "Канат предлагает забрать груз вдвоем. Я пока держусь сделки с Бароном. Без его слова меня еще могут отправить на рудники.");
+		AI_LogToDiary(TOPIC_GLOBAL, "Канат предлагает забрать груз вдвоем. Я пока держусь сделки с Бароном. Без его слова меня еще могут отправить на рудники.");
 	};
 	AI_StopProcessInfos(Rigger);
 };
