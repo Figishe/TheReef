@@ -109,7 +109,7 @@ func void DIA_Baron_RoadRockslideObserve_Info()
 
 	if (Kapitel < 2)
 	{
-		B_LogEntry(TOPIC_SEARCH_SHIP, "За мостом дорогу завалило. Барон остался передохнуть, а мы с Канатом проверим тропу вдоль скал.");
+		AI_LogToDiary(Rigger, TOPIC_SEARCH_SHIP, "За мостом дорогу завалило. Барон остался передохнуть, а мы с Канатом проверим тропу вдоль скал.");
 	};
 
 	Info_ClearChoices(DIA_Baron_RoadRockslideObserve);
@@ -308,6 +308,7 @@ func void DIA_Rigger_WreckFirstImpression_Info()
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_05_05"); //Я вернусь назад за бароном. У меня появились к нему некоторые вопросы.
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_06_05"); //Ты пока пройди вперед, ладно? Погода портится. Нам точно понадобится место для лагеря с крышей над головой.
 	AI_Output(hero, Rigger, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_07_15"); //Хорошо, я поищу, где разбить лагерь.
+	AI_LogToDiary(hero, TOPIC_GLOBAL, "Корабль нашли, а до груза еще надо добраться. Канат пошел за Бароном, а мне надо найти укрытие для лагеря, пока не зарядил дождь.");
 	AI_Function(Rigger, DIA_Rigger_WreckFirstImpression_StopCinematicCam);
 	AI_StopProcessInfos(self);
 	FF_ApplyOnce(StartChapterTwo);
@@ -853,13 +854,12 @@ func void StartChapterTwo()
 	FF_Remove(StartChapterTwo);
 	Log_SetTopicStatus(TOPIC_SEARCH_SHIP, LOG_SUCCESS);
 	Log_AddEntry(TOPIC_SEARCH_SHIP, "Обходная тропа вывела к кораблю. Он застрял высоко на скалах. Какая же волна могла забросить его так высоко?");
-	B_LogEntry(TOPIC_GLOBAL, "Корабль нашли, а до груза еще надо добраться. Канат пошел за Бароном, а мне надо найти укрытие для лагеря, пока не зарядил дождь.");
 	B_Kapitelwechsel(2);
 
 	if MIS_Hunt_status == MIS_ACTIVE
 	{
 		Log_SetTopicStatus(TOPIC_HUNT, LOG_OBSOLETE);
-		B_LogEntry(TOPIC_HUNT, "До корабля добрались раньше, чем закончили с охотой. Теперь есть дела поважнее.");
+		AI_LogToDiary(hero, TOPIC_HUNT, "До корабля добрались раньше, чем закончили с охотой. Теперь есть дела поважнее.");
 		MIS_Debug_Finish_Hunt_Molerat();
 	};
 
@@ -868,12 +868,12 @@ func void StartChapterTwo()
 		if (BridgeRepaired)
 		{
 			Log_SetTopicStatus(TOPIC_DESTROYED_BRIDGE, LOG_SUCCESS);
-			B_LogEntry(TOPIC_DESTROYED_BRIDGE, "Канат закончил переправу. Ущелье уже позади.");
+			AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "Канат закончил переправу. Ущелье уже позади.");
 		}
 		else
 		{
 			Log_SetTopicStatus(TOPIC_DESTROYED_BRIDGE, LOG_OBSOLETE);
-			B_LogEntry(TOPIC_DESTROYED_BRIDGE, "Я добрался до места крушения. Возвращаться к обвалившемуся мосту уже незачем.");
+			AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "Я добрался до места крушения. Возвращаться к обвалившемуся мосту уже незачем.");
 		};
 		MIS_Debug_Apply_DestroyedBridgeCompleted();
 	};

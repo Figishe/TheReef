@@ -64,12 +64,12 @@ func void DIA_Baron_GoHunt_Info()
 	AI_Output(self, hero, "DIA_BARON_GO_HUNT_03_10"); //Поможешь мне освежевать тушу.
 	AI_Output(hero, self, "DIA_BARON_GO_HUNT_04_15"); //Что ж, все лучше чем сидеть без дела.
 	AI_Output(self, hero, "DIA_BARON_GO_HUNT_05_10"); //Следуй за мной!
-	AI_StopProcessInfos(self);
 
 	MIS_Hunt_status = MIS_ACTIVE;
 	Log_CreateTopic(TOPIC_HUNT, LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_HUNT, LOG_RUNNING);
-	B_LogEntry(TOPIC_HUNT, "Пока Канат возится с мостом, Барон зовет на охоту. Пойду за ним и помогу освежевать добычу.");
+	AI_LogToDiary(self, TOPIC_HUNT, "Пока Канат возится с мостом, Барон зовет на охоту. Пойду за ним и помогу освежевать добычу.");
+	AI_StopProcessInfos(self);
 
 	Npc_ExchangeRoutine(self, "hunt");
     self.aivar[AIV_PARTYMEMBER] = TRUE;
@@ -196,7 +196,7 @@ func void DIA_Baron_HuntShadowbeastDead_Info()
 	var C_NPC shadowbeast; shadowbeast = Hlp_GetNpc(Shadowbeast_Hunt);
 	if (MIS_Hunt_status == MIS_ACTIVE)
 	{
-		B_LogEntry(TOPIC_HUNT, "Прикончили мракориса. Без арбалета Барона нам бы туго пришлось. Осталось разделать тушу.");
+		AI_LogToDiary(self, TOPIC_HUNT, "Прикончили мракориса. Без арбалета Барона нам бы туго пришлось. Осталось разделать тушу.");
 	};
 	DIA_Baron_ProceedButcher(shadowbeast);
 };
@@ -223,7 +223,7 @@ func void DIA_Baron_MoleratHoleOutside_Info()
 	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_00_10"); //Похоже, это нора кротокрысов. Имел с ними дело?
 	AI_Output(hero, self, "DIA_BARON_MOLERAT_HOLE_01_15"); //Доводилось.
 	AI_Output(self, hero, "DIA_BARON_MOLERAT_HOLE_02_10"); //С них можно добыть жир. Под пузом толстая прослойка. Пригодится, чтобы факела сделать.
-	B_LogEntry(TOPIC_HUNT, "Нашли нору кротокрысов. С них можно взять мясо и жир. Барон говорит, жир сгодится для факелов.");
+	AI_LogToDiary(self, TOPIC_HUNT, "Нашли нору кротокрысов. С них можно взять мясо и жир. Барон говорит, жир сгодится для факелов.");
     AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self, "molerat_hole");
 
@@ -274,7 +274,7 @@ func void ZS_ButcherDone()
 {
 	if (!Hunt_Butcher_Done && MIS_Hunt_status == MIS_ACTIVE)
 	{
-		B_LogEntry(TOPIC_HUNT, "С добычей разобрались. Надо отнести мясо Барону у моста.");
+		AI_LogToDiary(hero, TOPIC_HUNT, "С добычей разобрались. Надо отнести мясо Барону у моста.");
 	};
 
 	StartWorldTimeTransition(TIME_HUNT_END_H, TIME_HUNT_END_M, TIME_LIGHT_RAIN_H, TIME_LIGHT_RAIN_M);
@@ -548,12 +548,12 @@ func void DIA_Baron_HuntFinallyMeat_Info()
 	if (MIS_Hunt_status == MIS_FAILED)
 	{
 		Log_SetTopicStatus(TOPIC_HUNT, LOG_FAILED);
-		B_LogEntry(TOPIC_HUNT, "Я вернулся к Барону без мяса. Похоже, следующего зверя он и правда велит добывать самому.");
+		AI_LogToDiary(self, TOPIC_HUNT, "Я вернулся к Барону без мяса. Похоже, следующего зверя он и правда велит добывать самому.");
 	}
 	else
 	{
 		Hunt_DiaryAwaitingMeal = true;
-		B_LogEntry(TOPIC_HUNT, "Я отдал мясо Барону. Он разведет костер, когда остановимся.");
+		AI_LogToDiary(self, TOPIC_HUNT, "Я отдал мясо Барону. Он разведет костер, когда остановимся.");
 	};
 
 	AI_StopProcessInfos(self);
@@ -611,7 +611,7 @@ func void MIS_Hunt_BaronGivesMeat(var int meatInstance)
 		{
 			Hunt_DiaryAwaitingMeal = false;
 			Log_SetTopicStatus(TOPIC_HUNT, LOG_SUCCESS);
-			B_LogEntry(TOPIC_HUNT, "Барон наконец поджарил добычу и поделился со мной. Стоило повозиться.");
+			AI_LogToDiary(self, TOPIC_HUNT, "Барон наконец поджарил добычу и поделился со мной. Стоило повозиться.");
 		};
 	};
 
@@ -648,9 +648,9 @@ func int DIA_Baron_CookedMolerat_Condition()
 
 func void DIA_Baron_CookedMolerat_Info()
 {
-	MIS_Hunt_BaronGivesMeat(ItFoMoleratMeatRoasted);
 	AI_Output(self, other, "DIA_BARON_COOKED_MOLERAT_00_10"); //Вот ты где! Держи - сочная нога кротокрыса.
 	AI_Output(self, other, "DIA_BARON_COOKED_MOLERAT_01_10"); //Только-только с огня.
+	MIS_Hunt_BaronGivesMeat(ItFoMoleratMeatRoasted);
 	AI_Output(hero, self, "DIA_BARON_COOKED_MOLERAT_02_15"); //Благодарю.
 	AI_StopProcessInfos(self);
 };
@@ -674,10 +674,10 @@ func int DIA_Baron_CookedShadowbeast_Condition()
 
 func void DIA_Baron_CookedShadowbeast_Info()
 {
-	MIS_Hunt_BaronGivesMeat(ItFoShadowbeastMeatRoasted);
 	AI_Output(self, other, "DIA_BARON_COOKED_SHADOWBEAST_00_10"); //Вот ты где! Держи - мясо мракориса.
 	AI_Output(self, other, "DIA_BARON_COOKED_SHADOWBEAST_01_10"); //Где ты еще такое попробуешь?
 	AI_Output(self, other, "DIA_BARON_COOKED_SHADOWBEAST_02_10"); //Получилось жестковатым, но зато какой вкус!
+	MIS_Hunt_BaronGivesMeat(ItFoShadowbeastMeatRoasted);
 	AI_Output(hero, self, "DIA_BARON_COOKED_SHADOWBEAST_03_15"); //Благодарю.
 	AI_StopProcessInfos(self);
 };

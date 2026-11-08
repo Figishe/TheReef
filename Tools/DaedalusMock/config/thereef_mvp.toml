@@ -7,6 +7,7 @@ entries = [
     "AI/AI_Intern/AI_Constants.d",
     "AI/AI_Intern/AI_MM_Constants.d",
     "TheReef/ReefText.d",
+    "TheReef/AI_LogToDiary.d",
     "TheReef/offsets_G1.d",
     "TheReef/Undying.d",
     "Story/Story_Globals.d",

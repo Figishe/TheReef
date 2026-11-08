@@ -59,7 +59,6 @@ func void DIA_Baron_ReachDestroyedBridge_Info()
 
     Log_CreateTopic(TOPIC_DESTROYED_BRIDGE, LOG_MISSION);
     Log_SetTopicStatus(TOPIC_DESTROYED_BRIDGE, LOG_RUNNING);
-    B_LogEntry(TOPIC_DESTROYED_BRIDGE, "Старая дорога упирается в обвалившийся мост. К скалам с лодки не пристать. Надо придумать, как перебраться через ущелье.");
 
     TRIA_Invite(Rigger);
     TRIA_Start();
@@ -87,6 +86,7 @@ func void DIA_Baron_ReachDestroyedBridge_Info()
 
     TRIA_Next(Baron);
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_05_10"); //Значит, морем не пройти. Ваши идеи?
+    AI_LogToDiary(Baron, TOPIC_DESTROYED_BRIDGE, "Старая дорога упирается в обвалившийся мост. К скалам с лодки не пристать. Надо придумать, как перебраться через ущелье.");
 	AI_TurnToNpc(hero, self);
 	AI_TurnToNpc(self, hero);
 
@@ -167,19 +167,19 @@ func void DIA_Rigger_ReachDestroyedBridge_Info()
 {
 	AI_Output(Rigger, hero, "DIA_RIGGER_BRIDGE_IDEA_00_05"); //Думаю, я могу соорудить тут что-то вроде веревочного моста.
 	AI_Output(Rigger, hero, "DIA_RIGGER_BRIDGE_IDEA_01_05"); //Веревки у нас достаточно. Правда вот доски придется поискать.
-    AI_TurnToNpc(Baron, Rigger);
-    AI_WaitTillEnd(Baron, Rigger);
-    AI_Output(Baron, hero, "DIA_RIGGER_BRIDGE_IDEA_02_10"); //Так найдите их! Сходите назад по дороге, может там что есть. Но не задерживайтесь!
 
     if (PlanksFoundInBarn || PlanksFoundInGrotto)
     {
-        B_LogEntry(TOPIC_DESTROYED_BRIDGE, "Канат может навести веревочный мост. Где взять доски, я уже знаю. Надо показать ему и отнести их к ущелью.");
+        AI_LogToDiary(Rigger, TOPIC_DESTROYED_BRIDGE, "Канат может навести веревочный мост. Где взять доски, я уже знаю. Надо показать ему и отнести их к ущелью.");
     }
     else
     {
-        B_LogEntry(TOPIC_DESTROYED_BRIDGE, "Канат наведет веревочный мост, если найдем сухие доски. Стоит вернуться по старой дороге и осмотреться.");
+        AI_LogToDiary(Rigger, TOPIC_DESTROYED_BRIDGE, "Канат наведет веревочный мост, если найдем сухие доски. Стоит вернуться по старой дороге и осмотреться.");
     };
 
+    AI_TurnToNpc(Baron, Rigger);
+    AI_WaitTillEnd(Baron, Rigger);
+    AI_Output(Baron, hero, "DIA_RIGGER_BRIDGE_IDEA_02_10"); //Так найдите их! Сходите назад по дороге, может там что есть. Но не задерживайтесь!
     AI_StopProcessInfos(self);
     Npc_ExchangeRoutine(Rigger, "follow_seek_planks_BRIDGE_RIGGER");
 	Npc_ExchangeRoutine(Baron, "wait_bridge_repair");
@@ -288,7 +288,7 @@ func void DIA_Rigger_GoSeekPlanksObserveBarn_Info()
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_OBSERVE_BARN_01_05"); //Никто уже не обидится, если мы украдем там доску-другую.
 	if (MIS_DestroyedBridge_status == MIS_ACTIVE && !PlanksDelivered && !PlanksFoundInBarn && !PlanksFoundInGrotto)
 	{
-		B_LogEntry(TOPIC_DESTROYED_BRIDGE, "Слева от старой дороги Канат заметил сарай. Надо заглянуть, вдруг там осталось что-нибудь на доски.");
+		AI_LogToDiary(self, TOPIC_DESTROYED_BRIDGE, "Слева от старой дороги Канат заметил сарай. Надо заглянуть, вдруг там осталось что-нибудь на доски.");
 	};
 
 	Npc_ExchangeRoutine(self, "follow_seek_planks_SEEK_PLANKS_OBSERVE_BARN");
@@ -319,7 +319,7 @@ func void DIA_Rigger_GoSeekPlanksOnCape_Info()
 	AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_02_05"); //Может, он оставил и нам подарок?
 	if (MIS_DestroyedBridge_status == MIS_ACTIVE && !PlanksDelivered && !PlanksFoundInBarn && !PlanksFoundInGrotto)
 	{
-		B_LogEntry(TOPIC_DESTROYED_BRIDGE, "Канат говорит, что на мысе есть сквозной грот. В нем будто бы прятался пират. Может, найдем там доски.");
+		AI_LogToDiary(self, TOPIC_DESTROYED_BRIDGE, "Канат говорит, что на мысе есть сквозной грот. В нем будто бы прятался пират. Может, найдем там доски.");
 	};
 
 	Npc_ExchangeRoutine(self, "follow_seek_planks_SEEK_PLANKS_CAPE");
@@ -362,15 +362,15 @@ func void TRIGGER_GROTTO_PLANKS_FOUND()
 
 	PlanksFoundInGrotto = TRUE;
 
-	if (MIS_DestroyedBridge_status == MIS_ACTIVE && !PlanksDelivered && Npc_KnowsInfo(hero, DIA_Rigger_ReachDestroyedBridge))
-	{
-		B_LogEntry(TOPIC_DESTROYED_BRIDGE, "В гроте на мысе остались доски. Надо сказать Канату, чтобы помог отнести их к мосту.");
-	};
-
 	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksOnCape) {
 		AI_Output(hero, self, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_00_15"); //А тут и правда логово пирата! И есть доски.
 	} else {
 		AI_Output(hero, self, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_01_15"); //Тут есть доски. Интересно, чье это логово?
+	};
+
+	if (MIS_DestroyedBridge_status == MIS_ACTIVE && !PlanksDelivered && Npc_KnowsInfo(hero, DIA_Rigger_ReachDestroyedBridge))
+	{
+		AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "В гроте на мысе остались доски. Надо сказать Канату, чтобы помог отнести их к мосту.");
 	};
 
 	if (!GrottoPlanksAmbushSpawned)
@@ -453,7 +453,7 @@ func void TRIGGER_BARN_PLANKS_FOUND()
 
 	if (MIS_DestroyedBridge_status == MIS_ACTIVE && !PlanksDelivered && Npc_KnowsInfo(hero, DIA_Rigger_ReachDestroyedBridge))
 	{
-		B_LogEntry(TOPIC_DESTROYED_BRIDGE, "В придорожном сарае есть старые бочки и ящики. Разберем их на доски и отнесем к мосту.");
+		AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "В придорожном сарае есть старые бочки и ящики. Разберем их на доски и отнесем к мосту.");
 	};
 };
 
@@ -695,7 +695,7 @@ func void DeliverPlanksPost()
 {
 	PlayVideo("deliver_planks.bik");
 	AI_Teleport(hero, "BRIDGE_REPAIR_HERO");
-	B_LogEntry(TOPIC_DESTROYED_BRIDGE, "Мы с Канатом принесли доски. Пока он крепит веревки на том берегу, можно передохнуть.");
+	AI_LogToDiary(hero, TOPIC_DESTROYED_BRIDGE, "Мы с Канатом принесли доски. Пока он крепит веревки на том берегу, можно передохнуть.");
 };
 
 instance DIA_Baron_PlanksFoundButNotDelivered (C_INFO)
@@ -814,7 +814,6 @@ func void DIA_Baron_BridgeOvercome_Info()
     MIS_Detour_status = MIS_ACTIVE;
 
     Log_SetTopicStatus(TOPIC_DESTROYED_BRIDGE, LOG_SUCCESS);
-    B_LogEntry(TOPIC_DESTROYED_BRIDGE, "Канат навел мост. Мы перебрались через ущелье и можем идти дальше по дороге.");
     if (Kapitel < 2)
     {
         Log_AddEntry(TOPIC_SEARCH_SHIP, "Переправа позади. Пойдем дальше по старой дороге, на подъем.");
@@ -844,6 +843,7 @@ func void DIA_Baron_BridgeOvercome_Info()
     TRIA_Next(Baron);
     AI_TurnToNpc(Baron, other);
     AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_06_10"); //Идем дальше! Впереди подъем.
+    AI_LogToDiary(Baron, TOPIC_DESTROYED_BRIDGE, "Канат навел мост. Мы перебрались через ущелье и можем идти дальше по дороге.");
 
     Npc_ExchangeRoutine(Baron, "road_rockslide");
     Npc_ExchangeRoutine(Rigger, "road_rockslide");

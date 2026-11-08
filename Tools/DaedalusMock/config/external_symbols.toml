@@ -383,6 +383,10 @@ name = "AI_Function_S"
 returns = "void"
 
 [[functions]]
+name = "AI_Function_SS"
+returns = "void"
+
+[[functions]]
 name = "AI_LookAt"
 returns = "void"
 

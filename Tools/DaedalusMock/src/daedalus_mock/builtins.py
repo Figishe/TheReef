@@ -40,6 +40,7 @@ class _Builtin:
 
 TIER_B_RECORDED_NOOPS = (
     "AI_Output",
+    "AI_Function_SS",
     "AI_OutputSVM_Overlay",
     "AI_Wait",
     "AI_WaitTillEnd",

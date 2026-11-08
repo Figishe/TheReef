@@ -42,7 +42,7 @@ func void DIA_Baron_ArrivalBoat_Info()
 	Log_AddEntry(TOPIC_GLOBAL, "“олько в бухте Ѕарон сказал, зачем мы сюда приплыли. ≈му нужен ценный груз с разбитого корабл€. „то за груз, он пока держит при себе.");
 	Log_CreateTopic(TOPIC_SEARCH_SHIP, LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_SEARCH_SHIP, LOG_RUNNING);
-	B_LogEntry(TOPIC_SEARCH_SHIP, "ƒальше морем хода нет. Ќадо выйти на старую торговую дорогу и идти по ней на запад, пока мародеры не добрались до корабл€ первыми.");
+	AI_LogToDiary(self, TOPIC_SEARCH_SHIP, "ƒальше морем хода нет. Ќадо выйти на старую торговую дорогу и идти по ней на запад, пока мародеры не добрались до корабл€ первыми.");
 	AI_StopProcessInfos(self);
 };
 

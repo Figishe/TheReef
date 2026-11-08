@@ -142,11 +142,11 @@ func void DIA_Baron_Intro_Accepted()
 
     AI_Output(other, self, "DIA_BARON_MISSION_ACCEPTED_04_15"); //Это будет непросто. Но я в жизни рисковал и сильнее.
     AI_Output(self, other, "DIA_BARON_MISSION_ACCEPTED_05_10"); //Тогда готовься, отчаливаем сейчас. Следуй за мной!
-    AI_StopProcessInfos(self);
 
     Log_CreateTopic(TOPIC_GLOBAL, LOG_MISSION);
     Log_SetTopicStatus(TOPIC_GLOBAL, LOG_RUNNING);
-    B_LogEntry(TOPIC_GLOBAL, "Барон обещал снять с меня обвинения, если я проведу его лодку через рифы. На карте отмечена цель. Отчаливаем прямо сейчас. Зачем ему в море в такой шторм?");
+    AI_LogToDiary(self, TOPIC_GLOBAL, "Барон обещал снять с меня обвинения, если я проведу его лодку через рифы. На карте отмечена цель. Отчаливаем прямо сейчас. Зачем ему в море в такой шторм?");
+    AI_StopProcessInfos(self);
 
     Npc_ExchangeRoutine(self, "departure");
     Wld_SendTrigger("DOOR_GUARD_MOVER"); // force lock the door behind
