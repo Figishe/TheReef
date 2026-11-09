@@ -158,8 +158,10 @@ func void MIS_Rivals_Monitor()
 		};
 		if MIS_Rivals_Status != MIS_ACTIVE
 		{
-			// TODO: custom diary entry - hero attacked with no dialogue
 			MIS_Rivals_Status = MIS_ACTIVE;
+			Log_CreateTopic(TOPIC_RIVALS, LOG_MISSION);
+			Log_SetTopicStatus(TOPIC_RIVALS, LOG_RUNNING);
+			AI_LogToDiary(TOPIC_RIVALS, "У корабля объявились двое чужаков. Такие понимают только грубую силу - переговоры бессмысленны. Надо предупредить Барона.");
 		};
 		MIS_Rivals_SetPermanentHostile();
 	};
@@ -306,6 +308,9 @@ func void DIA_VagrantLeader_RivalsFirstMeet_Info()
 	TRIA_Next(VagrantLeader);
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_FIRST_MEET_04_07"); //Мы-то когда сюда двинули - видим, корабль на скале!
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_FIRST_MEET_05_07"); //А ты, что ли, выживший с корабля?
+	Log_CreateTopic(TOPIC_RIVALS, LOG_MISSION);
+	Log_SetTopicStatus(TOPIC_RIVALS, LOG_RUNNING);
+	AI_LogToDiary(TOPIC_RIVALS, "На мысу встретил двоих. Говорят, что охотятся. Xотели вызнать, не с корабля ли я. Надо предупредить Барона.");
 
 	DIA_VagrantLeader_RivalsFirstMeet_AddChoices();
 };
@@ -332,6 +337,7 @@ func void DIA_VagrantLeader_RivalsHeroLegendTruth()
 	TRIA_Next(VagrantLeader);
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_TRUTH_02_07"); //С миссией, говоришь? И что за груз такой?
 	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_TRUTH_03_15"); //Да я и сам не знаю деталей, если честно.
+	AI_LogToDiary(TOPIC_RIVALS, "Я сказал им правду - что я тут не один и что у нас тайная миссия. И что я и сам не знаю всех деталей. Как ни странно, их устроил такой ответ.");
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_TRUTH_04_07"); //Ну ты даешь!
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_TRUTH_05_07"); //Ладно, не хочешь рассказывать - не надо.
 	TRIA_Next(VagrantArcher);
@@ -358,6 +364,7 @@ func void DIA_VagrantLeader_RivalsHeroLegendLooting()
 	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_LOOTING_04_12"); //Вы мародеры? У груза ведь есть владелец.
 	AI_Output(other, self, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_LOOTING_05_15"); //Владелец уже на дне морском кормит рыб.
 	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_LOOTING_06_12"); //Ну ты даешь!
+	AI_LogToDiary(TOPIC_RIVALS, "Я прикинулся мародером. Лучше так, чем рассказывать про тайную миссию, о которой я и сам знаю не сильно больше.");
 
 	TRIA_Next(VagrantLeader);
 	TRIA_Finish();
@@ -391,6 +398,7 @@ func void DIA_VagrantLeader_RivalsHeroLegendNaive()
 	AI_Output(other, self, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_NAIVE_03_15"); //Значит, мне особенно повезло.
 	TRIA_Next(VagrantArcher);
 	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_NAIVE_04_12"); //Это как посмотреть.
+	AI_LogToDiary(TOPIC_RIVALS, "Я прикинулся дурачком. Сказал, что просто мимо проходил. А они, похоже, готовы напасть на первого встречного.");
 
 	DIA_VagrantLeader_RivalsAttackHeroInCamp();
 };
@@ -422,6 +430,7 @@ func void DIA_VagrantLeader_RivalsHeroLegendWreckMoreSurvivors()
 	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_MORE_SURVIVORS_02_15"); //Остались в лагере. Я пошел вперед осмотреться.
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_MORE_SURVIVORS_03_12"); //Помощь нужна?
 	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_MORE_SURVIVORS_04_15"); //Мы сами справимся. Все не так плохо.
+	AI_LogToDiary(TOPIC_RIVALS, "Я прикинулся одним из выживших с корабля. Пусть лучше думают, что они не одни тут.");
 
 	TRIA_Finish();
 	AI_StopProcessInfos(self);
@@ -440,6 +449,7 @@ func void DIA_VagrantLeader_RivalsHeroLegendWreckOnlySurvivor()
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_ONLY_SURVIVOR_03_12"); //Да ты само везение!
 	TRIA_Next(VagrantLeader);
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_ONLY_SURVIVOR_04_07"); //И никто не знает, что ты здесь?
+	AI_LogToDiary(TOPIC_RIVALS, "Я прикинулся единственным выжившим с корабля. Похоже, зря.");
 	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_ONLY_SURVIVOR_05_15"); //А тебе какая разница?
 
 	DIA_VagrantLeader_RivalsAttackHeroInCamp();
@@ -475,6 +485,7 @@ func void DIA_Hermit_RivalsHermitComment_Info()
 	AI_Output(hero, self, "DIA_HERMIT_RIVALS_HERMIT_COMMENT_02_15"); //Говорят, пришли, потому что местность дикая и зверья много.
 	AI_Output(self, other, "DIA_HERMIT_RIVALS_HERMIT_COMMENT_03_04"); //Люди всякое говорят. А ты слушай больше!
 	AI_Output(self, other, "DIA_HERMIT_RIVALS_HERMIT_COMMENT_04_04"); //Как знал - сбегутся на корабль этот. Как знал ведь!
+	AI_LogToDiary(TOPIC_RIVALS, "Отшельник говорит, что охотников в этих краях не бывает. Считает, что сбежались на корабль за добычей.");
 };
 
 func int MIS_Rivals_BaronInitialReportTold()
@@ -594,6 +605,7 @@ func void DIA_Baron_RivalsNotifyPeaceful()
 	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_PEACEFUL_02_15"); //Не знаю, с запада пришли?
 	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_PEACEFUL_03_10"); //Нам тут лишние глаза не нужны. Оставь этих бродяг в покое.
 	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_PEACEFUL_04_10"); //Если попробуют сунуться к кораблю - придется объяснить им, что их тут не ждут.
+	AI_LogToDiary(TOPIC_RIVALS, "Я рассказал Барону об охотниках. Он велел оставить их в покое, по крайней мере до момента, пока они сами не сунутся к кораблю.");
 
 };
 
@@ -606,6 +618,7 @@ func void DIA_Baron_RivalsNotifySpy()
 	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_SPY_03_15"); //Но между делом и посматривают, как Канат лезет.
 	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_SPY_04_10"); //Ничего хорошего для нас. Как минимум - лишние глаза. А может и сами они мародеры.
 	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_SPY_05_10"); //Я вот больше во второе верю. Будь начеку.
+	AI_LogToDiary(TOPIC_RIVALS, "Барон тоже думает, что эти двое - мародеры, пришедшие разграбить корабль. Теперь они знают, где Канат прокладывает путь. Стоит смотреть в оба.");
 
 	RivalsBaronSpyCommentDone = true;
 };
@@ -618,6 +631,8 @@ func void DIA_Baron_RivalsNotifyAggressiveDefeated()
 	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_DEFEATED_02_15"); //Это было непросто, но тут уж либо они, либо я.
 	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_DEFEATED_03_10"); //Надеюсь, ты не морочишь мне голову выдумками.
 	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_DEFEATED_04_10"); //Но если все и правда так - это вызывает уважение.
+	Log_SetTopicStatus(TOPIC_RIVALS, LOG_SUCCESS);
+	AI_LogToDiary(TOPIC_RIVALS, "Я справился с бродягами сам и доложил об этом Барону. Одной заботой меньше.");
 
 	RivalsBaronEarlyDefeatCommentDone = true;
 	MIS_Rivals_Status = MIS_COMPLETED;
@@ -644,6 +659,7 @@ func void DIA_Baron_RivalsNotifyAggressive()
 		AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_RUNAWAY_02_10"); //Надеюсь, ты теперь понимаешь, что разгуливать тут одному не стоит.
 		AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_RUNAWAY_03_10"); //А если они сунутся ближе - придется их встретить с оружием наготове.
 		AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_RUNAWAY_04_10"); //Дорога просматривается хорошо. Тут они не проскочат незаметно.
+		AI_LogToDiary(TOPIC_RIVALS, "Я предупредил Барона о драке. Он присмотрит за дорогой к лагерю. Если бродяги сунутся к кораблю - встретим с оружием.");
 	};
 
 };
@@ -998,6 +1014,9 @@ func void DIA_VagrantLeader_RivalsSpyFirstMeet_Info()
 	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_03_15"); //Так далеко?
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_04_07"); //Место тут хорошее, зверья много. Трофеи хорошо брать.
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_05_07"); //А ты, видно, из мародеров. На корабль лезете?
+	Log_CreateTopic(TOPIC_RIVALS, LOG_MISSION);
+	Log_SetTopicStatus(TOPIC_RIVALS, LOG_RUNNING);
+	AI_LogToDiary(TOPIC_RIVALS, "Встретил двух охотников. Они уже заметили, что мы лезем к кораблю. Пришли сюда за той же добычей?");
 
 	Info_ClearChoices(DIA_VagrantLeader_RivalsSpyFirstMeet);
 	Info_AddChoice(DIA_VagrantLeader_RivalsSpyFirstMeet, "Да, лезем.", DIA_VagrantLeader_RivalsSpyFirstMeetHonest);
@@ -1073,6 +1092,7 @@ func int DIA_VagrantLeader_RivalsSpySecondMeet_Condition()
 func void DIA_VagrantLeader_RivalsSpySecondMeet_Info()
 {
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_2ND_MEET_00_07"); //Снова ты? Чего высматриваешь?
+	AI_LogToDiary(TOPIC_RIVALS, "Эти двое теперь встали совсем близко к лагерю. Говорят, что охотятся на глорхов.");
 	DIA_VagrantLeader_RivalsSpyLegendSnappers();
 };
 
@@ -1214,6 +1234,8 @@ func void MIS_Rivals_FinishRetreat()
 	};
 	
 	AI_Output(Baron, null, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_02_10"); //Еще раз здесь появитесь - и вы покойники!
+	Log_SetTopicStatus(TOPIC_RIVALS, LOG_SUCCESS);
+	AI_LogToDiary(TOPIC_RIVALS, "Барон выставил бродяг из лагеря под прицелом арбалета. Надеюсь, у них хватит ума не возвращаться.");
 	AI_Wait(Baron, 5);
 	AI_Output(Baron, null, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_03_10"); //Пусть только посмеют...
 	AI_RemoveWeapon(Baron);
@@ -1339,6 +1361,7 @@ func void DIA_Baron_RivalsNegotiateLootShare()
 	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_05_07"); //Отдайте нам скромную долю, и мы пойдем своей дорогой.
 	TRIA_Next(VagrantArcher);
 	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_06_12"); //Да, и вы нас больше не увидите.
+	AI_LogToDiary(TOPIC_RIVALS, "Охотники явились в лагерь требовать долю с корабля. Так вот за какой дичью они сюда пришли!");
 	DIA_Baron_RivalsNegotiateBaronNo();
 };
 
@@ -1356,6 +1379,7 @@ func void DIA_Baron_RivalsNegotiateHeroGuiltyRage()
 	AI_DrawWeapon(hero);
 	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_RAGE_00_15"); //Скоро ты будешь просить о пощаде.
 	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_RAGE_01_15"); //Посмотрим, чего ты стоишь в честном бою, трус.
+	AI_LogToDiary(TOPIC_RIVALS, "Похоже, они не поняли с первого раза. Значит, будут молить о пощаде. В честном бою у них нет шансов.");
 	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_RAGE_02_07"); //Наглая тварь! Что ты о себе возомнил?
 
 	TRIA_Finish();
@@ -1401,6 +1425,7 @@ func void DIA_Baron_RivalsNegotiateHeroGuilty()
 	AI_StopPointAt(self);
 	TRIA_Next(VagrantLeader);
 	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_02_07"); //Пришел к нам в лагерь и набросился на нас.
+	AI_LogToDiary(TOPIC_RIVALS, "Они заявились к нам в лагерь и теперь рассказывают Барону, что я напал на них первым.");
 
 	Info_ClearChoices(DIA_Baron_RivalsNegotiate);
 	Info_AddChoice(DIA_Baron_RivalsNegotiate, "Это правда. И раз они сами явились - могу повторить.", DIA_Baron_RivalsNegotiateHeroGuiltyAgree);
@@ -1411,8 +1436,10 @@ func void DIA_Baron_RivalsNegotiate_Info()
 {
 	if MIS_Rivals_Status != MIS_ACTIVE
 	{
-		// TODO: custom diary entry
 		MIS_Rivals_Status = MIS_ACTIVE;
+		Log_CreateTopic(TOPIC_RIVALS, LOG_MISSION);
+		Log_SetTopicStatus(TOPIC_RIVALS, LOG_RUNNING);
+		AI_LogToDiary(TOPIC_RIVALS, "Когда я подошел к лагерю - там Барон говорил с двумя незнакомцами. Какие-то бродяги.");
 	};
 	
 	AI_EquipBestMeleeWeapon(Baron);
@@ -1455,6 +1482,7 @@ func void DIA_Baron_RivalsDefeatedEnding_Conclusion()
 	// TODO: what if initial report was never told to Baron?
 	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_ENDING_00_10"); //Да, они точно тут не охотились. Очевидно, пришли за грузом с корабля.
 	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_ENDING_01_10"); //Я надеюсь, что теперь уж никто не пойдет по нашим следам.
+	Log_SetTopicStatus(TOPIC_RIVALS, LOG_SUCCESS);
 	MIS_Rivals_Status = MIS_COMPLETED;
 };
 
@@ -1497,6 +1525,7 @@ func void DIA_Baron_RivalsDefeatedCrossbow_Info()
 	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_CROSSBOW_01_10"); //Как бы не так!
 	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_CROSSBOW_02_10"); //Пришлось выпустить пару болтов.
 	AI_Output(hero, self, "DIA_BARON_RIVALS_DEFEATED_CROSSBOW_03_15"); //Жуть какая.
+	AI_LogToDiary(TOPIC_RIVALS, "С бродягами покончено. Барон застрелил их из арбалета на подходе к лагерю.");
 	DIA_Baron_RivalsDefeatedEnding_Conclusion();
 };
 
