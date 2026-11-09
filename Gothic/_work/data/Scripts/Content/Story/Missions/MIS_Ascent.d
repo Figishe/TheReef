@@ -729,7 +729,7 @@ func void Ascent2Post()
 	PlayVideo("ascent.bik");
 	AI_Teleport(hero, "REEF_LEVEL2_HERO");
 	Log_SetTopicStatus(TOPIC_ASCENT, LOG_SUCCESS);
-	Log_AddEntry(TOPIC_ASCENT, "Канат поднял нас на риф на веревках. Это был последний рубеж.")
+	Log_AddEntry(TOPIC_ASCENT, "Канат поднял нас на риф на веревках. Это был последний рубеж.");
 	AI_LogToDiary(TOPIC_GLOBAL, "Канат поднял нас на риф. Корабль теперь прямо перед нами. Значит, и конец миссии близок.");
 };
 

@@ -244,7 +244,7 @@ func void DIA_Baron_ShipHarpiesDefeated_Info()
 	TRIA_Wait();
 	AI_TurnToNpc(self, Rigger);
 	AI_Output(self, other, "DIA_BARON_SHIP_HARPIES_DEFEATED_03_10"); //Вы все увидите.
-	Log_AddEntry(TOPIC_GLOBAL, "Барон даже не взглянул на груз в трюме. Ведет нас на корму. Похоже, он с самого начала знал, где искать.")
+	Log_AddEntry(TOPIC_GLOBAL, "Барон даже не взглянул на груз в трюме. Ведет нас на корму. Похоже, он с самого начала знал, где искать.");
 	AI_LogToDiary(TOPIC_CARGO, "С гарпиями разобрались. Барон ведет нас на корму. Похоже, он с самого начала знал, где искать.");
 	TRIA_Finish();
 	AI_StopProcessInfos(self);
