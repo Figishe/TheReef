@@ -21,7 +21,7 @@ const string TOPIC_HEADACHE			= "Голова раскалывается"; // same as MIS_Headache
 const string TOPIC_ASCENT			= "Восхождение"; // same as MIS_Ascent
 const string TOPIC_RIVALS			= "Конкуренты"; // same as MIS_Rivals
 const string TOPIC_CROSSBOW			= "Украденный арбалет"; // same as MIS_Crossbow
-const string TOPIC_WINDCATCHER		= "Ловец ветра"; // MIS_WindCatcher, till wings delivered and firewaran killed
+const string TOPIC_WINGS			= "Крылья"; // MIS_WindCatcher, till wings delivered and firewaran killed
 const string TOPIC_FOLIANT			= "Магический фолиант"; // part of MIS_Ascent related to Foliant
 const string TOPIC_CARGO			= "Поиски груза"; // same as MIS_Cargo
 

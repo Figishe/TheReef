@@ -28,6 +28,8 @@ func void LearnHowToGetBFWings()
 
 func void DIA_Hermit_WindcatcherWhatWings_Info()
 {
+	MIS_WindCatcher_LogHerbsAndWingsRelation();
+
 	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_00_15"); //О каких крыльях ты говоришь?
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_01_04"); //Ловец ветра! Он из крыльев.
 	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_02_15"); //Ловец ветра?
@@ -36,10 +38,13 @@ func void DIA_Hermit_WindcatcherWhatWings_Info()
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_05_04"); //А шершни опасные! Яд сильный!
 	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_06_15"); //Ты делаешь эти штуки из крыльев шершней?
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_07_04"); //Да, из них! Берешь да вырываешь крылья! Они тонкие, прочные.
+	AI_LogToDiary(TOPIC_WINGS, "Он делает ловцы ветра из крыльев шершней. Хочет сделать новый - на это ему и нужны крылья.");
 	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_08_15"); //Никогда бы не подумал, что их крылья кому-то полезны.
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_09_04"); //Все полезно, что в рот полезло.
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_10_04"); //У озера шершней полно. Прям вот рой!
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_11_04"); //Но там паскудный ящер поселился. Проходу не дает. Изжарит до костей.
+	AI_LogToDiary(TOPIC_WINGS, "Сам отшельник не может подойти к озеру из-за огненного ящера.");
+
 	HermitMutterTheme = MUTTER_WINGS;
 	Knows_GetBFWings = TRUE;
 	AI_Function(other, LearnHowToGetBFWings);
@@ -88,6 +93,16 @@ func void DIA_Hermit_WindcatcherFirewaranDead_Info()
 	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_02_15"); //Забил.
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_03_04"); //А я бы не посмел. Опасные же твари.
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_04_04"); //Выручил меня. К озеру ведь подход нужен. Благодарен я тебе.
+	if (MIS_WindCatcher_status == MIS_ACTIVE)
+	{
+		AI_LogToDiary(TOPIC_WINGS, "Огненного ящера больше нет. Осталось принести отшельнику крылья шершня.");
+	}
+	else
+	{
+		Log_SetTopicStatus(TOPIC_WINGS, LOG_SUCCESS);
+		MIS_WindCatcher_status = MIS_COMPLETED;
+		AI_LogToDiary(TOPIC_WINGS, "Огненный ящер убит. Теперь отшельник может спокойно ходить к озеру.");
+	};
 
 	DIA_Hermit_RewardTelekinesis();
 };
@@ -116,6 +131,17 @@ func void DIA_Hermit_WindcatcherDeliverWings_Info()
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_DELIVER_WINGS_01_04"); //Крылья? Да, да, крылья! Давай сюда!
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_DELIVER_WINGS_02_04"); //Будет новый ловец. Старый-то истрепался.
 
+	if !Npc_KnowsInfo(hero, DIA_Hermit_WindcatcherFirewaranDead)
+	{
+		AI_LogToDiary(TOPIC_WINGS, "Крылья у отшельника. Теперь осталось разобраться с ящером у озера.");
+	}
+	else
+	{
+		Log_SetTopicStatus(TOPIC_WINGS, LOG_SUCCESS);
+		MIS_WindCatcher_status = MIS_COMPLETED;
+		AI_LogToDiary(TOPIC_WINGS, "Я отдал отшельнику два крыла шершня. Он говорит, из них получится новый ловец ветра.");
+	};
+
 	if Npc_KnowsInfo(other, DIA_Hermit_HerbsStolen)
 	{
 		AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_HERBS_TOLERATED_00_04"); //Там взял, тут принес. Равновесие, благодать.
@@ -123,7 +149,6 @@ func void DIA_Hermit_WindcatcherDeliverWings_Info()
 
 	DIA_Hermit_RewardPermHealthPotion();
 
-	MIS_WindCatcher_status = MIS_COMPLETED;
 	HermitMutterTheme = MUTTER_SHIPWRECK;
 };
 

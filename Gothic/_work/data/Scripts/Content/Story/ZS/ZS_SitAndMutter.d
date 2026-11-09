@@ -88,6 +88,10 @@ func void WindCatcher_OnMutterHeard(var C_NPC speaker)
 	};
 
 	WindCatcherHeardMutter = TRUE;
+    MIS_WindCatcher_status = MIS_ACTIVE;
+    Log_CreateTopic(TOPIC_WINGS, LOG_MISSION);
+	Log_SetTopicStatus(TOPIC_WINGS, LOG_RUNNING);
+    Log_AddEntry(TOPIC_WINGS, "Отшельник бормочет о каких-то крыльях. Совсем выжил из ума. Что он хочет сказать?");
 };
 
 func void ZS_SitAndMutter()

@@ -2,6 +2,18 @@
 // 						Headache herbs
 // ************************************************************
 
+func void MIS_WindCatcher_LogHerbsAndWingsRelation()
+{
+	if (!Knows_GetBFWings) { return false; }; // @HACK: can't reference DIA_Hermit_WindcatcherWhatWings from here so check the global bool modified in same dia
+
+	if Npc_KnowsInfo(hero, DIA_Hermit_HerbsAsk) {
+		Log_AddEntry(TOPIC_WINGS, "Я мог бы принести отшельнику крылья шершня в благодарность за травы.");
+	} 
+	else if Npc_KnowsInfo(hero, DIA_Hermit_HerbsStolen) {
+		Log_AddEntry(TOPIC_WINGS, "Может, если принесу отшельнику крылья шершня, он перестанет твердить про должок.");
+	};
+};
+
 instance DIA_Hermit_HerbsAsk (C_INFO)
 {
 	npc			= NPC_Hermit;
@@ -33,18 +45,8 @@ func void DIA_Hermit_HerbsAsk_Info()
 	AI_Output(self, other, "DIA_HERMIT_HERBS_ASK_01_04"); //Есть, есть травушки. На грядке погляди! Мне пары листьев не жалко.
 	AI_LogToDiary(TOPIC_HEADACHE, "Отшельник разрешил сорвать пару целебных растений у него на грядке. Отнесу их Барону.");
 	AI_StopProcessInfos(self);
-
-	if (MIS_WindCatcher_status == MIS_INACTIVE)
-	{
-		MIS_WindCatcher_status = MIS_ACTIVE;
-		if (Npc_KnowsInfo(hero, DIA_Hermit_WindcatcherWhatWings))
-		{
-			Log_SetTopicStatus(TOPIC_WINDCATCHER, LOG_RUNNING);
-			Log_AddEntry(TOPIC_WINDCATCHER, "Могу принести отшельнику крылья шершня в благодарность за травы.");
-		};
-	};
+	MIS_WindCatcher_LogHerbsAndWingsRelation();
 };
-
 
 instance DIA_Hermit_HerbsStolen (C_INFO)
 {
@@ -79,16 +81,7 @@ func void DIA_Hermit_HerbsStolen_Info()
 	AI_LogToDiary(TOPIC_HEADACHE, "Отшельник твердит про должок. Видимо, не понравилось, что я сорвал пару листьев с его грядки.");
 	HermitMutterTheme = MUTTER_HERBS_STOLEN;
 	AI_StopProcessInfos(self);
-
-	if (MIS_WindCatcher_status == MIS_INACTIVE)
-	{
-		MIS_WindCatcher_status = MIS_ACTIVE;
-		if (Npc_KnowsInfo(hero, DIA_Hermit_WindcatcherWhatWings))
-		{
-			Log_SetTopicStatus(TOPIC_WINDCATCHER, LOG_RUNNING);
-			Log_AddEntry(TOPIC_WINDCATCHER, "Может, если принесу Отшельнику крылья шершня, он перестанет твердить про должок.");
-		};
-	};
+	MIS_WindCatcher_LogHerbsAndWingsRelation();
 };
 
 
