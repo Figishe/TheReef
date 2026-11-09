@@ -42,7 +42,12 @@ func int CARGO_SHIP_WINCH_USE_CONDITION()
                 AI_Function_I(hero, CARGO_SHIP_WINCH_USE_REPAIR_SOUND_DELAYED, 950);
                 AI_PlayAni	( self, "T_BORINGKICK");
                 AI_Wait(hero, 0.5);
+                AI_LogToDiary(TOPIC_GLOBAL, "Корабельная лебедка снова в рабочем состоянии. Барон хочет, чтобы я спустил артефакт ровно до погружения в воду, чтобы его потом можно было отцепить и прикрепить к лодке.");
                 AI_Function(hero, MIS_Final_SetChainWinchRepaired);
+            }
+            else
+            {
+                AI_LogToDiary(TOPIC_GLOBAL, "Чтобы спустить артефакт, нужно использовать корабельную лебедку. Но ее заклинило, понадобится смазка для ремонта. На корабле такая точно должна быть - надо осмотреться, поискать.");
             };
             
             return false;
@@ -57,6 +62,7 @@ func int CARGO_SHIP_WINCH_USE_CONDITION()
 	if !Cargo_ChainWinchTried
 	{
 		AI_Output(hero, NULL, "DIA_RIGGER_CHAIN_STUCK_REPORT_00_15"); //Заклинило.
+        AI_LogToDiary(TOPIC_CARGO, "Лебедку заклинило, понадобится смазка для ремонта. Пока что лучше ее не трогать просто так. Скажу Барону.");
 		AI_Wait(hero, 0.5);
 		AI_Function(hero, MIS_Cargo_SetChainWinchTried);
         return false;

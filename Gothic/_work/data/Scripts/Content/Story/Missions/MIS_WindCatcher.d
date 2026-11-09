@@ -43,7 +43,7 @@ func void DIA_Hermit_WindcatcherWhatWings_Info()
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_09_04"); //Все полезно, что в рот полезло.
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_10_04"); //У озера шершней полно. Прям вот рой!
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_11_04"); //Но там паскудный ящер поселился. Проходу не дает. Изжарит до костей.
-	AI_LogToDiary(TOPIC_WINGS, "Сам отшельник не может подойти к озеру из-за огненного ящера.");
+	AI_LogToDiary(TOPIC_WINGS, "Шершни водятся у озера. Сам отшельник не может подойти к озеру из-за огненного ящера.");
 
 	HermitMutterTheme = MUTTER_WINGS;
 	Knows_GetBFWings = TRUE;
@@ -93,7 +93,7 @@ func void DIA_Hermit_WindcatcherFirewaranDead_Info()
 	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_02_15"); //Забил.
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_03_04"); //А я бы не посмел. Опасные же твари.
 	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_04_04"); //Выручил меня. К озеру ведь подход нужен. Благодарен я тебе.
-	if (MIS_WindCatcher_status == MIS_ACTIVE)
+	if !Npc_KnowsInfo(hero, DIA_Hermit_WindcatcherDeliverWings)
 	{
 		AI_LogToDiary(TOPIC_WINGS, "Огненного ящера больше нет. Осталось принести отшельнику крылья шершня.");
 	}

@@ -101,6 +101,7 @@ func void DIA_Hermit_SeenShipwreck_Info()
 	AI_Output(hero, self, "DIA_HERMIT_SEEN_SHIPWRECK_04_15"); //Поэтому я и спрашиваю тебя.
 	AI_Output(self, other, "DIA_HERMIT_SEEN_SHIPWRECK_05_04"); //А я тут был. Не там, не на корабле.
 	AI_Output(self, other, "DIA_HERMIT_SEEN_SHIPWRECK_06_04"); //О корабле мертвецов теперь спрашивай!
+	AI_LogToDiary(TOPIC_GLOBAL, "Я встретил отшельника, живущего неподалеку. Похоже, что он видел крушение, но не стремится пересказывать события. Предлагает о корабле спрашивать мертвецов.");
 	HermitMutterTheme = MUTTER_SHIPWRECK;
 };
 

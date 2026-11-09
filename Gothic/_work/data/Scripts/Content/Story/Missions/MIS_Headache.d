@@ -4,12 +4,14 @@
 
 func void MIS_WindCatcher_LogHerbsAndWingsRelation()
 {
-	if (!Knows_GetBFWings) { return false; }; // @HACK: can't reference DIA_Hermit_WindcatcherWhatWings from here so check the global bool modified in same dia
+	if !Knows_GetBFWings { 
+		// @HACK: can't reference DIA_Hermit_WindcatcherWhatWings from here so check the global bool modified in same dia
+		return; 
+	};
 
 	if Npc_KnowsInfo(hero, DIA_Hermit_HerbsAsk) {
 		Log_AddEntry(TOPIC_WINGS, "я мог бы принести отшельнику крыль€ шершн€ в благодарность за травы.");
-	} 
-	else if Npc_KnowsInfo(hero, DIA_Hermit_HerbsStolen) {
+	} else if Npc_KnowsInfo(hero, DIA_Hermit_HerbsStolen) {
 		Log_AddEntry(TOPIC_WINGS, "ћожет, если принесу отшельнику крыль€ шершн€, он перестанет твердить про должок.");
 	};
 };

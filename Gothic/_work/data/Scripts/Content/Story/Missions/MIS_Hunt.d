@@ -515,6 +515,7 @@ func void DIA_Baron_HuntFinallyMeat_Info()
 		AI_Output(self, other, "DIA_BARON_HUNT_FINALLY_MEAT_00_10"); //Где ты пропадал? Нам надо двигаться дальше.
 		AI_Output(hero, self, "DIA_BARON_HUNT_FINALLY_MEAT_01_15"); //Да вот, несу мясо.
 		AI_Output(self, other, "DIA_BARON_HUNT_FINALLY_MEAT_02_10"); //Отлично. Давай сюда. Позже разведем костер.
+		AI_LogToDiary(TOPIC_HUNT, "Я отдал мясо Барону. Теперь сытный обед нам обеспечен. Главное - найти сухое место для костра, а то дождь начинается.");
 		MIS_Hunt_status = MIS_COMPLETED;
 	}
 	else if carriedMeat > 0
@@ -523,6 +524,7 @@ func void DIA_Baron_HuntFinallyMeat_Info()
 		AI_Output(hero, self, "DIA_BARON_HUNT_FINALLY_LOW_MEAT_01_15"); //Это все мясо, что я донес.
 		AI_Output(self, other, "DIA_BARON_HUNT_FINALLY_LOW_MEAT_02_10"); //Да уж, негусто. Волкам все оставил?
 		AI_Output(self, other, "DIA_BARON_HUNT_FINALLY_LOW_MEAT_03_10"); //Ладно, неважно. Мы не пировать сюда пришли.
+		AI_LogToDiary(TOPIC_HUNT, "Я отдал мясо Барону. Его не очень много, но на перекус нам хватит. Главное - найти сухое место для костра, а то дождь начинается.");
 		MIS_Hunt_status = MIS_COMPLETED;
 	}
 	else
@@ -532,21 +534,13 @@ func void DIA_Baron_HuntFinallyMeat_Info()
 		AI_Output(self, other, "DIA_BARON_HUNT_FINALLY_NO_MEAT_02_10"); //Ты дурак? Сырое?
 		AI_Output(hero, self, "DIA_BARON_HUNT_FINALLY_NO_MEAT_03_15"); //А что? Сковородки у нас все равно нет.
 		AI_Output(self, other, "DIA_BARON_HUNT_FINALLY_NO_MEAT_04_10"); //Ты меня удивляешь. Следующего зверя будешь сам добывать.
+		AI_LogToDiary(TOPIC_HUNT, "Я вернулся к Барону без мяса. Похоже, он не рад. Впрочем, сам нас взял корабль искать, а не мясом пировать.");
 		MIS_Hunt_status = MIS_FAILED;
+		Log_SetTopicStatus(TOPIC_HUNT, LOG_FAILED);
 	};
 
 	B_GiveInvItems(other, self, ItFoMoleratMeatRaw, moleratMeat);
 	B_GiveInvItems(other, self, ItFoShadowbeastMeatRaw, shadowbeastMeat);
-
-	if (MIS_Hunt_status == MIS_FAILED)
-	{
-		Log_SetTopicStatus(TOPIC_HUNT, LOG_FAILED);
-		AI_LogToDiary(TOPIC_HUNT, "Я вернулся к Барону без мяса. Похоже, он не рад. Впрочем, сам нас взял корабль искать, а не мясом пировать.");
-	}
-	else
-	{
-		AI_LogToDiary(TOPIC_HUNT, "Я отдал мясо Барону. Теперь сытный обед нам обеспечен. Главное - найти сухое место для костра, а то дождь начинается.");
-	};
 
 	AI_StopProcessInfos(self);
 };

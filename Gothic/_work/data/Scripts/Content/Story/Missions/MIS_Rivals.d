@@ -1493,11 +1493,13 @@ func void DIA_Baron_RivalsDefeatedEnding_Info()
 		AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_HERO_RAGE_00_10"); //На этот раз повезло! Но какого черта ты их спровоцировал?
 		AI_Output(hero, self, "DIA_BARON_RIVALS_DEFEATED_HERO_RAGE_01_15"); //Если драки не избежать, то...
 		AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_HERO_RAGE_02_10"); //Знаю я, знаю! Можешь не продолжать.
+		AI_LogToDiary(TOPIC_RIVALS, "С бродягами покончено. Драки было не избежать.");
 	}
 	else
 	{
 		AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_BARON_RAGE_00_10"); //Сраные мародеры! На что они только надеялись?
 		AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_BARON_RAGE_01_10"); //Отдать им долю? Их доля - висеть на петле. Жаль, что я этого не увижу.
+		AI_LogToDiary(TOPIC_RIVALS, "С бродягами покончено. Барон явно не был настроен вести переговоры.");
 	};
 
 	DIA_Baron_RivalsDefeatedEnding_Conclusion();

@@ -621,12 +621,18 @@ func void DIA_Baron_CampReached_StayHere()
 	AI_TurnToNpc(hero, Rigger);
 	AI_TurnToNpc(self, hero);
 	AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_01_05"); //Здесь можно скинуть снаряжение и укрыться от дождя.
-	AI_TurnToNpc(Baron, Rigger);
-	AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_02_05"); //И пожарить мясо! Черт, как же хочется жрать.
-	AI_LogToDiary(TOPIC_HUNT, "Под навесом можно развести огонь. Все уже голодны, но раз Барон забрал мясо - ему и готовить. Надеюсь, он хотя бы не испортит мясо.");
-
-	TRIA_Next(Baron);
-	AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_03_10"); //Сначала - дело, мясо потом! Мы не пировать сюда пришли.
+	
+	if MIS_Hunt_status != MIS_FAILED {
+		AI_TurnToNpc(Baron, Rigger);
+		AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_02_05"); //И пожарить мясо! Черт, как же хочется жрать.
+		TRIA_Next(Baron);
+		AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_03_10"); //Сначала - дело, мясо потом! Мы не пировать сюда пришли.
+		AI_LogToDiary(TOPIC_HUNT, "Под навесом можно развести огонь. Все уже голодны, но раз Барон забрал мясо - ему и готовить. Надеюсь, он хотя бы не испортит мясо.");
+	} else {
+		// TODO: "no luck on hunt - no meat" phrase
+		AI_LogToDiary(TOPIC_HUNT, "Под навесом можно развести огонь. Охота не задалась - хоть погреемся.");
+	};
+	
 	AI_TurnToNpc(self, hero);
 	AI_TurnToNpc(hero, Baron);
 	AI_Output(self, other, "DIA_RIGGER_CAMP_REACHED_STAY_HERE_04_10"); //И да, мы остановимся здесь. Крыша, огонь - все что сейчас нужно.

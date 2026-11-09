@@ -399,7 +399,7 @@ func void DIA_Baron_FoliantBaronComment_Info()
 	AI_Output(hero, self, "DIA_BARON_FOLIANT_BARON_COMMENT_03_15"); //Магу? На корабле был маг?
 	AI_Output(self, other, "DIA_BARON_FOLIANT_BARON_COMMENT_04_10"); //Да, на корабле был маг. Если хочешь знать, только он и спасся при крушении.
 	AI_Output(self, other, "DIA_BARON_FOLIANT_BARON_COMMENT_05_10"); //По его же наводке мы и нашли место крушения.
-	AI_LogToDiary(TOPIC_FOLIANT, "Барон сразу же забрал у меня фолиант. По его словам, книга принадлежит магу. Тот - единственный, кто пережил крушение. Он же и указал Барону место. Что ж, это объясняет, откуда Барон вообще знал, где искать корабль.");
+	AI_LogToDiary(TOPIC_FOLIANT, "Барон сразу же забрал у меня фолиант. По его словам, книга принадлежит магу. Тот - единственный, кто пережил крушение. Он же и указал Барону место. Что ж, это объясняет, откуда Барон вообще знал, где искать корабль. Надо успокоить Каната.");
 	
 	if MIS_Ascent_status != MIS_COMPLETED {
 		DIA_Baron_FoliantBaronComment_AddChoices(); // ship not yet reached: more questions
@@ -478,6 +478,7 @@ func void DIA_Hermit_FoliantChicken_Info()
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_CHICKEN_01_04"); //Поднять! Спустить! Украсть!
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_CHICKEN_02_04"); //Не знаю. Непонятно. Они и сами не знали?
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_CHICKEN_03_04"); //Будто курочка снесла. Ко-ко-ко.
+	AI_LogToDiary(TOPIC_FOLIANT, "Отшельник использовал слово 'украсть'. Будто что-то украли у моря. Тогда неудивительно, что море отомстило. А если украли тот самый 'груз', который мы ищем, то...");
 	DIA_Hermit_FoliantHermitComment_AddOptions();
 };
 
@@ -489,6 +490,7 @@ func void DIA_Hermit_FoliantChains_Info()
 	AI_Output(hero, self, "DIA_HERMIT_FOLIANT_CHAINS_02_15"); //В книге говорится про живое существо?
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_CHAINS_03_04"); //Живое, неживое - это как посмотреть.
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_CHAINS_04_04"); //Снаружи ли, изнутри ли?
+	AI_LogToDiary(TOPIC_FOLIANT, "Отшельник говорит, кого-то заковали в цепи словно узника. Или что-то. Так оно живое или нет? Это, говорит он, как посмотреть: снаружи или изнутри.");
 	DIA_Hermit_FoliantHermitComment_AddOptions();
 };
 
@@ -501,7 +503,7 @@ func void DIA_Hermit_FoliantAbsurd_Info()
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_ABSURD_04_04"); //Причем тут я? Мое дело - быт вести.
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_ABSURD_05_04"); //Мое дело - наблюдать издалека. Устал я.
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_ABSURD_06_04"); //Забирай книгу. Пусть она другим языком рассказывает.
-	AI_LogToDiary(TOPIC_FOLIANT, "Что-то внятное про книгу от отшельника услышать сложно. Может, Барон объяснит лучше?");
+	AI_LogToDiary(TOPIC_FOLIANT, "Что-то внятное про книгу от отшельника услышать сложно - одни загадки. Может, Барон объяснит лучше? Или, может, Канат поймет слова отшельника лучше меня?");
 	AI_StopProcessInfos(self);
 };
 
