@@ -135,7 +135,7 @@ instance ItMwRf_1H_Sword_Short_03 (C_Item)
 	material			= MAT_METAL;
 
 	value				= 88;
-	damageTotal			= 18;
+	damageTotal			= 23;
 	damagetype			= DAM_EDGE;
 	range				= 100;
 
@@ -164,7 +164,7 @@ instance ItMwRf_1H_Sword_Short_05 (C_Item)
 	material			= MAT_METAL;
 
 	value				= 160;
-	damageTotal			= 22;
+	damageTotal			= 30;
 	damagetype			= DAM_EDGE;
 	range				= 100;
 
@@ -215,7 +215,7 @@ INSTANCE ItMwRf_1H_Mace_01 (C_Item)
 	flags				= ITEM_AXE;
 	material			= MAT_WOOD;
 
-	value				= 55;
+	value				= 50;
 	damageTotal			= 28;
 	damagetype			= DAM_BLUNT;
 	range				= 100;
