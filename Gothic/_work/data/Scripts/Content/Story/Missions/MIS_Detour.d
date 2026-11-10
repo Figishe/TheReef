@@ -58,8 +58,10 @@ func void DIA_Rigger_AboveTheAbyssStatus_Info()
 		AI_Output(self, hero, "DIA_BARON_ABOVE_THE_ABYSS_STATUS_ROAD_01_05"); //Идем вверх по дороге.
 	} else if (!DetourRiggerDown) {
 		AI_Output(self, hero, "DIA_RIGGER_ABOVE_THE_ABYSS_STATUS_DETOUR_01_05"); //Нужно поискать обход завала. Пойдем.
-	} else {
+	} else if (!Npc_KnowsInfo(hero, DIA_Rigger_WreckFirstImpression)) {
 		AI_Output(self, hero, "DIA_RIGGER_ABOVE_THE_ABYSS_STATUS_DETOUR_02_05"); //Идем дальше. Нам нужно обогнуть эту скалу.
+	} else {
+		AI_Output(self, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_05_05"); //Я вернусь назад за бароном. У меня появились к нему некоторые вопросы.
 	};
 	AI_StopProcessInfos(self);
 };
