@@ -834,7 +834,7 @@ func void DIA_Baron_BridgeOvercome_Info()
     AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_04_10"); //Лучше бы ее не расходовать каждые сто метров.
 
     TRIA_Next(Rigger);
-    AI_TurnToNpc(Rigger, Baron);
+    AI_TurnToNpc(Baron, Rigger); // TRIA swap magic: Rigger turns to Baron 
     AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_05_05"); //А что я тут сделаю? Не я же этот мост обвалил!
 
     TRIA_Next(Baron);
