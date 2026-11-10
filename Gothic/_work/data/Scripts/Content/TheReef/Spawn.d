@@ -18,7 +18,6 @@ func void SPAWN_CHAPTER1()
 	Wld_InsertNpc(Bloodfly, "CAPE_PATH_07");
 
 	Wld_InsertNpc(Wolf, "CAPE_PATH_14");
-	Wld_InsertNpc(Wolf, "CAPE_PATH_14");
 	
 	Wld_InsertNpc(Waran, "ARRIVAL_PATH_17");
 	Wld_InsertNpc(Waran, "ARRIVAL_PATH_17");
