@@ -39,14 +39,14 @@ name = "start_short_sword"
 attacks_per_minute = 123
 damage_type = "edge"
 strength = 10
-weapon_damage = 14
+weapon_damage = 11
 
 [[combat_presets]]
 name = "planks_wounding_spike"
 attacks_per_minute = 123
 damage_type = "edge"
 strength = 12
-weapon_damage = 15
+weapon_damage = 14
 
 [[combat_presets]]
 name = "planks_simple_sword"

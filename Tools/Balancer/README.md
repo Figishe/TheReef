@@ -55,8 +55,8 @@ expected DPS   = ((1 - crit chance) * normal damage + crit chance * critical dam
 `blocked` means zero modelled damage; no engine minimum damage is assumed.
 Normal/critical counts are extremes. Final-duel expected counts use independent
 critical rolls and include the lethal hit. Baron starts at full HP or 75% HP in
-the greedy Rigger branch. The outro currently respawns him with a crossbow;
-the no-crossbow scenario does not verify quest-state persistence.
+the greedy Rigger branch. The outro initializer equips Baron's crossbow when
+`MIS_Crossbow_status != MIS_FAILED`. The report models both equipment scenarios.
 
 `attack_rates` stores observed uninterrupted cadence. Light 1H classification
 uses `TEXT[1] == NAME_OneHandedLight`; its equip callback must grant the talent.

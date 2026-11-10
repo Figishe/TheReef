@@ -485,7 +485,7 @@ def _markdown_report(
             "_Solo duel, full player HP; Baron at full / 75% HP (greedy Rigger branch). "
             "Weapons maximize expected DPS after protection; armor follows configured discovery probabilities. "
             "Expected hits include critical chance; blank counts mean blocked. "
-            "The outro respawns Baron with a crossbow regardless of the earlier quest choice._\n\n"
+            "The outro equips the crossbow when MIS_Crossbow_status != MIS_FAILED._\n\n"
             + _final_battle_markdown_body(final_battle)
         )
     return "\n\n".join(sections) + "\n"

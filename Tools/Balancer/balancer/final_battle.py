@@ -37,6 +37,30 @@ def _expected_hits(hp, normal, critical, chance):
     return remaining(hp)
 
 
+def _duel_constructor_statements(block, conditional=False):
+    allowed_calls = {"equipitem"}
+    if not conditional:
+        allowed_calls.update(("mdl_setvisualbody", "npc_settalentvalue"))
+    for statement in block.statements:
+        if isinstance(statement, ast.IfStmt):
+            # Collect possible equipment for the duel scenarios without running quest logic.
+            for branch in statement.branches:
+                yield from _duel_constructor_statements(branch.body, conditional=True)
+            if statement.else_body is not None:
+                yield from _duel_constructor_statements(statement.else_body, conditional=True)
+        elif isinstance(statement, ast.Assignment) and not conditional:
+            target = statement.target
+            if (isinstance(target, ast.Index)
+                    and isinstance(target.value, ast.Name)
+                    and target.value.value.casefold() in {"attribute", "protection"}):
+                yield statement
+        elif isinstance(statement, ast.ExprStmt):
+            call = statement.expression
+            if (isinstance(call, ast.Call) and isinstance(call.function, ast.Name)
+                    and call.function.value.casefold() in allowed_calls):
+                yield statement
+
+
 def load_baron(content_root, manifest, externals):
     """Evaluate inherited stats, equipment and talents without AI side effects."""
     corpus = load_manifest(manifest)
@@ -53,21 +77,8 @@ def load_baron(content_root, manifest, externals):
         for declaration in module.declarations:
             if not isinstance(declaration, (ast.PrototypeDecl, ast.InstanceDecl)):
                 continue
-            statements = []
-            for statement in declaration.body.statements:
-                if isinstance(statement, ast.Assignment):
-                    target = statement.target
-                    if (isinstance(target, ast.Index)
-                            and isinstance(target.value, ast.Name)
-                            and target.value.value.casefold() in {"attribute", "protection"}):
-                        statements.append(statement)
-                elif isinstance(statement, ast.ExprStmt):
-                    call = statement.expression
-                    if (isinstance(call, ast.Call) and isinstance(call.function, ast.Name)
-                            and call.function.value.casefold() in {
-                                "equipitem", "mdl_setvisualbody", "npc_settalentvalue"}):
-                        statements.append(statement)
-            declarations.append(replace(declaration, body=ast.Block(tuple(statements))))
+            statements = tuple(_duel_constructor_statements(declaration.body))
+            declarations.append(replace(declaration, body=ast.Block(statements)))
         modules.append(replace(module, declarations=tuple(declarations)))
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", UnimplementedBuiltinWarning)

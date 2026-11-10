@@ -17,6 +17,10 @@ name = "ItMw_1H_Sword_Old_01"
 type = "C_ITEM"
 
 [[data]]
+name = "ItMwRf_1H_Sword_Old_01"
+type = "C_ITEM"
+
+[[data]]
 name = "ItFoMuttonRaw"
 type = "C_ITEM"
 
