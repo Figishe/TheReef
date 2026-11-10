@@ -268,7 +268,7 @@ instance ItMwRf_1H_Sword_Old_01 (C_Item)
 	range    			=  	100;		
 
 	cond_atr[2]   		= 	ATR_STRENGTH;
-	cond_value[2]  		= 	5;
+	cond_value[2]  		= 	12;
 	visual 				=	"ItMw_1H_Sword_Old_01.3DS";
 
 	description			= name;
