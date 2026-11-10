@@ -263,10 +263,10 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(Waran, "DETOUR_FORT_003");
 	Wld_InsertNpc(Waran, "DETOUR_FORT_003");
 
-	Wld_InsertNpc(Scavenger, "DETOUR_CAMP_037");
-	Wld_InsertNpc(Scavenger, "DETOUR_CAMP_037");
-	Wld_InsertNpc(Scavenger, "DETOUR_CAMP_037");
-	Wld_InsertNpc(Scavenger, "DETOUR_CAMP_037");
+	Wld_InsertNpc(Scavenger, "DETOUR_CAMP_029");
+	Wld_InsertNpc(Scavenger, "DETOUR_CAMP_029");
+	Wld_InsertNpc(Scavenger, "DETOUR_CAMP_029");
+	Wld_InsertNpc(Scavenger, "DETOUR_CAMP_029");
 
 	Wld_InsertNpc(GreenGobboSword, "DETOUR_CAMP_040");
 	Wld_InsertNpc(GreenGobboSword, "DETOUR_CAMP_040");
