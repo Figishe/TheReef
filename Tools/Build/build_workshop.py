@@ -4,6 +4,7 @@ import argparse
 import json
 import re
 import subprocess
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -245,9 +246,11 @@ def render_vm(
         r"_work\Data\Textures\_compiled\STARTSCREEN-C.TEX",
         r"_work\Data\Textures\_compiled\Hum_NovS_Armor_V1-C.TEX",
         r"_work\Data\Textures\_compiled\Hum_Body_Rigger_V0_C0-C.TEX",
+        r"_work\Data\Textures\_compiled\OWODWAMOUNTAINCLOSE06-C.TEX",
         r"_work\Data\Textures\_compiled\ITWRITTEN-C.TEX",
         r"_work\Data\Anims\_compiled\COAST_WAVE*.*",
         r"_work\Data\Anims\_compiled\KARAKA_*.*",
+        r"_work\Data\Anims\_compiled\*RIGGER*.*",
         r"_work\DATA\Scripts\Content\Cutscene\OU.BIN",
         r"_work\DATA\Scripts\Content\Cutscene\OU.CSL",
         r"_work\Data\Sound\SPEECH_THEREEF\*.WAV -r",
@@ -270,10 +273,24 @@ def render_vm(
     )
 
 
+def resolve_gothic_vdfs(gothic_root: Path) -> Path:
+    tool = Path("GothicVDFS") / "GothicVDFS.exe"
+    legacy_path = gothic_root / "_work" / "Tools" / tool
+    if legacy_path.is_file():
+        return legacy_path
+    return gothic_root / "tools" / tool
+
+
 def build_mod_archives(config: BuildConfig, gothic_vdfs: Path | None = None, dry_run: bool = False) -> BuildResult:
+    gothic_vdfs = gothic_vdfs or resolve_gothic_vdfs(config.gothic_root)
+    if not gothic_vdfs.is_file():
+        message = f"GothicVDFS executable not found: {gothic_vdfs}"
+        if not dry_run:
+            raise FileNotFoundError(message)
+        print(f"Warning: {message}", file=sys.stderr)
+
     validate_referenced_videos(config)
     result = prepare_workshop_package(config)
-    gothic_vdfs = gothic_vdfs or config.gothic_root / "_work" / "Tools" / "GothicVDFS" / "GothicVDFS.exe"
     for vm_file in result.vm_files:
         command = [str(gothic_vdfs), "-B", str(vm_file)]
         if dry_run:
@@ -328,6 +345,7 @@ def deploy_workshop(
     gothic_vdfs: Path | None = None,
     dry_run: bool = False,
 ) -> list[list[str]]:
+    gothic_vdfs = gothic_vdfs or resolve_gothic_vdfs(build_config.gothic_root)
     build_result = build_mod_archives(build_config, gothic_vdfs=gothic_vdfs, dry_run=dry_run)
     upload_command = upload_workshop(
         UploadConfig(
@@ -345,7 +363,7 @@ def deploy_workshop(
         dry_run=dry_run,
     )
     build_commands = [
-        [str(gothic_vdfs or build_config.gothic_root / "_work" / "Tools" / "GothicVDFS" / "GothicVDFS.exe"), "-B", str(vm_file)]
+        [str(gothic_vdfs), "-B", str(vm_file)]
         for vm_file in build_result.vm_files
     ]
     return [*build_commands, upload_command]
