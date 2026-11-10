@@ -115,9 +115,10 @@ func void DIA_Baron_HeadacheStatus_Info()
 
 func void MIS_Debug_Clear_Headache()
 {
-		MIS_Headache_status = MIS_INACTIVE;
+	MIS_Headache_status = MIS_INACTIVE;
 	MIS_Debug_SetKnowsInfo(DIA_Hermit_HerbsAsk, FALSE);
 	MIS_Debug_SetKnowsInfo(DIA_Hermit_HerbsStolen, FALSE);
+	Wld_SendTrigger("MOVER_HEADACHE_HERBS_HIDE");
 };
 
 func void MIS_Debug_Finish_Headache()
