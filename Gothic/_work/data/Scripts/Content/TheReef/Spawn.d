@@ -349,9 +349,11 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(BlackGobboMace, "LAKE_BALCONY_CAVE_004");
 	Wld_InsertNpc(BlackGobboMace, "LAKE_BALCONY_CAVE_004");
 	Wld_InsertNpc(BlackGobboMace, "LAKE_BALCONY_CAVE_005");
-	Wld_InsertNpc(BlackGobboMace, "LAKE_BALCONY_CAVE_005");
 	Wld_InsertNpc(BlackGobboMace, "LAKE_BALCONY_CAVE_006");
-	Wld_InsertNpc(BlackGobboMace, "LAKE_BALCONY_CAVE_006");
+
+	Wld_InsertNpc(BlackGobboMace, "LAKE_HERMIT_BALCONY_004");
+	Wld_InsertNpc(BlackGobboMace, "LAKE_HERMIT_BALCONY_004");
+	Wld_InsertNpc(BlackGobboMace, "LAKE_HERMIT_BALCONY_004");
 
 	//  ---------------------- LAKE ----------------------
 
