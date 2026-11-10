@@ -386,6 +386,8 @@ func void TRIGGER_CAMP_FOUND_NEAR()
 	};
 
 	LogOnscreen("TRIGGER_CAMP_FOUND_NEAR");
+	MIS_Rivals_StartMonitor();
+	DetourCampFound = TRUE;
 	DetourCampBenchWaitCommented = TRUE;
 
 	AI_Output(hero, NULL, "DIA_HERO_CAMP_BENCH_WAIT_00_15"); //Неплохое место для лагеря. Может, посидеть, подождать тут остальных?
