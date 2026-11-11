@@ -31,7 +31,8 @@ func void MIS_Debug_Clear_Final()
 	Final_BaronKilledBeforeOutro = false;
     Final_BaronFightResolved = false;
     Final_LastCutsceneStarted = false;
-	Final_WeatherCalmDownCutsceneStarted = false;
+    Final_WeatherCalmDownCutsceneStarted = false;
+	Final_WeatherCalmDownCutsceneActive = false;
     Final_ShipChainWinch_Repaired = false;
     Final_RiggerDestiny = RIGGER_DESTINY_SURVIVED;
     ShipChainWinch_ChoiceActive = false;

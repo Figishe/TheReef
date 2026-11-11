@@ -56,6 +56,11 @@ func void DIA_Hero_ObserveWeatherBaronRage_Info()
 	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_BARON_RAGE_01_15"); //Тут уже словами не поможешь. Придется драться.
 };
 
+func void MIS_Final_FinishWeatherCalmDownCutscene() 
+{
+	Final_WeatherCalmDownCutsceneActive = false;
+};
+
 func void DIA_Hero_ObserveWeather_Info()
 {
 	AI_PlayAni(hero, "R_SCRATCHHEAD");
@@ -63,19 +68,22 @@ func void DIA_Hero_ObserveWeather_Info()
 	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_COMMENT_01_15"); //Совпадение?
 	AI_PlayAni(hero, "R_SCRATCHLSHOULDER");
 
-	if Final_BaronKilledBeforeOutro
-	{
+	if Final_BaronKilledBeforeOutro {
 		if Final_RiggerDestiny != RIGGER_DESTINY_SURVIVED {
+			// this branch is probably unreachable
+			AI_Function(hero, MIS_Final_FinishWeatherCalmDownCutscene);
 			AI_Function(hero, MIS_Final_StartCutscene);
+			return;
 		};
-	}
-	else if Final_EggDecision == EGG_LOWERED
-	{
-		DIA_Hero_ObserveWeatherBaronPlan_Info();
-	}
-	else if Final_EggDecision == EGG_DROPPED{
-		DIA_Hero_ObserveWeatherBaronRage_Info();
-	};
+	} else {
+		if Final_EggDecision == EGG_LOWERED {
+			DIA_Hero_ObserveWeatherBaronPlan_Info();
+		} else if Final_EggDecision == EGG_DROPPED {
+			DIA_Hero_ObserveWeatherBaronRage_Info();
+		};
+	}; 
+
+	AI_Function(hero, MIS_Final_FinishWeatherCalmDownCutscene); // after all nested AI calls
 };
 
 func void MIS_Final_StartWeatherCalmDownCutsceneCamera()
@@ -88,6 +96,7 @@ func void MIS_Final_StartWeatherCalmDownCutscene()
 {
 	LogMessage("MIS_Final_StartWeatherCalmDownCutscene");
 	Final_WeatherCalmDownCutsceneStarted = true;
+	Final_WeatherCalmDownCutsceneActive = true;
 	FF_ApplyOnceExtGT(MIS_Final_StartWeatherCalmDownCutsceneCamera, 100, 1);
 	
 };
@@ -179,7 +188,7 @@ func void MIS_Final_InitOutro()
 	if !Final_WeatherCalmDownCutsceneStarted
 	{
 		MIS_Final_StartWeatherCalmDownCutscene();
-	};
+    };
 };
 
 func void MIS_Final_StartupOutro()
@@ -620,8 +629,9 @@ instance DIA_Rigger_OutroAssassinationSuccessCrime (C_INFO)
 
 func int DIA_Rigger_OutroAssassinationSuccessCrime_Condition()
 {
-    if !LoadedToReefOutro || Final_LastCutsceneStarted { return false; };
-
+    if !LoadedToReefOutro { return false; };
+	if Final_LastCutsceneStarted { return false; };
+	if Final_WeatherCalmDownCutsceneActive { return false; };
     return true;
 };
 
