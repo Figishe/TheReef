@@ -13,6 +13,7 @@ entries = [
     "Story/Story_Globals.d",
     "TheReef/TheReefStoryGlobals.d",
     "TheReef/RiggerMoral.d",
+    "TheReef/RiggerMoralActions.d",
     "Story/NPC_Globals.d",
     "TheReef/RiggerUndying.d",
     "Story/Text.d",

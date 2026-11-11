@@ -768,7 +768,7 @@ func void MIS_Debug_Enter_Final_Grotto()
 	MIS_Cargo_status = MIS_COMPLETED;
 	MIS_Final_status = MIS_ACTIVE;
 	Final_EggDecision = EGG_STILL_HANGING;
-	DisplayRiggerMoral(RiggerMoral_GetPercent());
+	RiggerMoral_ShowCurrent();
 	Npc_ExchangeRoutine(Baron, "ship_grotto");
 	Npc_ExchangeRoutine(Rigger, "ship_grotto");
 	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);

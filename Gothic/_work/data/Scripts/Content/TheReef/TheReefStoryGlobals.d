@@ -97,7 +97,6 @@ const int MUTTER_SHIPWRECK = 2;
 const int MUTTER_HERBS_STOLEN = 3;
 const int MUTTER_FOLIANT = 4;
 
-// Story thresholds use raw score differences. The HUD maps those onto its scale.
+// Story thresholds use raw score differences.
 const int RIGGER_MORAL_THRESHOLD = 15;
 const int RIGGER_MORAL_EXTREME_THRESHOLD = 55;
-const int RIGGER_MORAL_MAX_SCORE = 150;

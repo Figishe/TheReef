@@ -33,8 +33,9 @@ THEREEF\AI_UseFakeItem.d
 STORY\STORY_GLOBALS.D
 THEREEF\TheReefStoryGlobals.d
 THEREEF\Antistuck.d
-THEREEF\RiggerMoralHUD.D
 THEREEF\RiggerMoral.D
+THEREEF\RiggerMoralHUD.D
+THEREEF\RiggerMoralActions.D
 STORY\NPC_Globals.D
 THEREEF\StoryDebugRuntime.D
 STORY\LOG_CONSTANTS.D

@@ -26,6 +26,16 @@ fields = [
     { name = "pos", type = "int" },
 ]
 
+[[types]]
+name = "MEMINT_StackPos"
+fields = [
+    { name = "position", type = "int" },
+]
+
+[[data]]
+name = "MEM_StackPos"
+type = "MEMINT_StackPos"
+
 [[data]]
 name = "PD_ITEM_MOBSI"
 type = "string"
@@ -999,10 +1009,6 @@ name = "TRIA_Wait"
 returns = "void"
 
 # Game scripts outside the mock manifest
-
-[[functions]]
-name = "_RiggerMoralHUD_IsSignedInteger"
-returns = "int"
 
 [[functions]]
 name = "AI_ReadFakeBook"

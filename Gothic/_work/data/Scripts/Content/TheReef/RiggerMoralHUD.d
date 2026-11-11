@@ -1,8 +1,8 @@
 /**
  * Rigger moral HUD.
  *
- * Displays an already normalized fear/greed balance in the range
- * [-100, 100]. Negative values fill the red fear half to the left;
+ * Maps the raw fear/greed balance to the display range [-100, 100].
+ * Negative values fill the red fear half to the left;
  * positive values fill the yellow greed half to the right. The HUD
  * never changes the story-owned moral value. Compact generated skull
  * and coin-purse icons flank the bar. Pixel dimensions use an explicit
@@ -11,16 +11,18 @@
  * Short ticks mark the ordinary thresholds; tall dividers mark the extremes.
  *
  * Public API:
- * - DisplayRiggerMoral(value) caches and displays a normalized value.
+ * - DisplayRiggerMoral(score, finalConfrontation) maps and displays the current balance.
  * - ShowRiggerMoral() displays the last cached value without changing it.
  * - HideRiggerMoral() hides the HUD immediately.
- * - CC_RiggerMoral(param) exposes "rigger moral <value>" for debugging.
  *
- * Every display call restarts the five-second visibility timeout.
+ * Every display call restarts the visibility timeout.
  */
 
-const int RIGGER_MORAL_HUD_MIN = -100;
-const int RIGGER_MORAL_HUD_MAX = 100;
+const int RIGGER_MORAL_HUD_FULL_SCORE = 150;
+const int RIGGER_MORAL_HUD_PRE_FINAL_LIMIT = 90;
+// Positions on each HUD half: 20% neutral, 50% ordinary, 30% extreme.
+const int RIGGER_MORAL_HUD_NEAR_PERCENT = 20;
+const int RIGGER_MORAL_HUD_EXTREME_PERCENT = 70;
 const int RIGGER_MORAL_HUD_DURATION_MS = 7000;
 const int RIGGER_MORAL_HUD_ANIMATION_DURATION_MS = 1500;
 const int RIGGER_MORAL_HUD_SCALE = 2;
@@ -28,14 +30,16 @@ const int RIGGER_MORAL_HUD_SCALE = 2;
 const int RIGGER_MORAL_HUD_WIDTH_PX = 360;
 const int RIGGER_MORAL_HUD_HEIGHT_PX = 28;
 const int RIGGER_MORAL_HUD_FILL_HALF_WIDTH_PX = 166;
-const int RIGGER_MORAL_HUD_FILL_HEIGHT_PX = 24;
+const int RIGGER_MORAL_HUD_FILL_HEIGHT_PX = 22;
 const int RIGGER_MORAL_HUD_Y_PERCENT = 18;
 const int RIGGER_MORAL_HUD_ICON_SIZE_PX = 56;
 const int RIGGER_MORAL_HUD_ICON_GAP_PX = 20;
+const int RIGGER_MORAL_HUD_CENTER_WIDTH_PX = 8;
+const int RIGGER_MORAL_HUD_CENTER_HEIGHT_PX = 22;
 const int RIGGER_MORAL_HUD_DIVIDER_WIDTH_PX = 24;
 const int RIGGER_MORAL_HUD_DIVIDER_HEIGHT_PX = 42;
-const int RIGGER_MORAL_HUD_TICK_WIDTH_PX = 8;
-const int RIGGER_MORAL_HUD_TICK_HEIGHT_PX = 24;
+const int RIGGER_MORAL_HUD_TICK_WIDTH_PX = 20;
+const int RIGGER_MORAL_HUD_TICK_HEIGHT_PX = 32;
 
 var int _RiggerMoralHUD_Back;
 var int _RiggerMoralHUD_Fear;
@@ -159,7 +163,7 @@ func void _RiggerMoralHUD_EnsureCreated()
     );
     View_SetTexture(
         _RiggerMoralHUD_Divider,
-        "RF_UI_RIGGER_MORAL_DIVIDER.TGA"
+        "RF_UI_RIGGER_MORAL_CENTER.TGA"
     );
     View_SetTexture(
         _RiggerMoralHUD_GreedThreshold,
@@ -190,9 +194,42 @@ func void _RiggerMoralHUD_EnsureCreated()
     View_Close(_RiggerMoralHUD_GreedExtremeThreshold);
 };
 
+func int _RiggerMoralHUD_ScoreToPercent(var int score)
+{
+    var int sign; sign = 1;
+    if score < 0
+    {
+        sign = -1;
+        score = -score;
+    };
+
+    if score >= RIGGER_MORAL_HUD_FULL_SCORE { return (sign * 100); };
+    if score <= RIGGER_MORAL_THRESHOLD
+    {
+        return (sign * ((score * RIGGER_MORAL_HUD_NEAR_PERCENT) / RIGGER_MORAL_THRESHOLD));
+    };
+
+    var int percent;
+    if score <= RIGGER_MORAL_EXTREME_THRESHOLD
+    {
+        percent = RIGGER_MORAL_HUD_NEAR_PERCENT
+            + (((score - RIGGER_MORAL_THRESHOLD)
+                * (RIGGER_MORAL_HUD_EXTREME_PERCENT - RIGGER_MORAL_HUD_NEAR_PERCENT))
+                / (RIGGER_MORAL_EXTREME_THRESHOLD - RIGGER_MORAL_THRESHOLD));
+    }
+    else
+    {
+        percent = RIGGER_MORAL_HUD_EXTREME_PERCENT
+            + (((score - RIGGER_MORAL_EXTREME_THRESHOLD)
+                * (100 - RIGGER_MORAL_HUD_EXTREME_PERCENT))
+                / (RIGGER_MORAL_HUD_FULL_SCORE - RIGGER_MORAL_EXTREME_THRESHOLD));
+    };
+    return (sign * percent);
+};
+
 func void _RiggerMoralHUD_LayoutThreshold(var int view, var int score, var int width, var int height)
 {
-    var int percent; percent = (score * 100) / RIGGER_MORAL_MAX_SCORE;
+    var int percent; percent = _RiggerMoralHUD_ScoreToPercent(score);
     var int offset; offset = (RIGGER_MORAL_HUD_FILL_HALF_WIDTH_PX
         * RIGGER_MORAL_HUD_SCALE * percent) / 100;
     width *= RIGGER_MORAL_HUD_SCALE;
@@ -251,19 +288,11 @@ func void _RiggerMoralHUD_Layout()
         iconTop
     );
 
-    View_ResizePxl(
+    _RiggerMoralHUD_LayoutThreshold(
         _RiggerMoralHUD_Divider,
-        RIGGER_MORAL_HUD_DIVIDER_WIDTH_PX * RIGGER_MORAL_HUD_SCALE,
-        RIGGER_MORAL_HUD_DIVIDER_HEIGHT_PX * RIGGER_MORAL_HUD_SCALE
-    );
-    View_MoveToPxl(
-        _RiggerMoralHUD_Divider,
-        (Print_Screen[PS_X] / 2)
-            - ((RIGGER_MORAL_HUD_DIVIDER_WIDTH_PX
-                * RIGGER_MORAL_HUD_SCALE) / 2),
-        ((Print_Screen[PS_Y] * RIGGER_MORAL_HUD_Y_PERCENT) / 100)
-            - ((RIGGER_MORAL_HUD_DIVIDER_HEIGHT_PX
-                * RIGGER_MORAL_HUD_SCALE) / 2)
+        0,
+        RIGGER_MORAL_HUD_CENTER_WIDTH_PX,
+        RIGGER_MORAL_HUD_CENTER_HEIGHT_PX
     );
     _RiggerMoralHUD_LayoutThreshold(
         _RiggerMoralHUD_FearThreshold,
@@ -482,56 +511,23 @@ func void ShowRiggerMoral()
     FF_ApplyExt(HideRiggerMoral, RIGGER_MORAL_HUD_DURATION_MS, 1);
 };
 
-func void DisplayRiggerMoral(var int value)
+func void DisplayRiggerMoral(var int score, var int finalConfrontation)
 {
-    if (value < RIGGER_MORAL_HUD_MIN)
+    var int value; value = _RiggerMoralHUD_ScoreToPercent(score);
+
+    // Reserve the full bar for the final confrontation.
+    if !finalConfrontation
     {
-        value = RIGGER_MORAL_HUD_MIN;
-    }
-    else if (value > RIGGER_MORAL_HUD_MAX)
-    {
-        value = RIGGER_MORAL_HUD_MAX;
+        if value > RIGGER_MORAL_HUD_PRE_FINAL_LIMIT
+        {
+            value = RIGGER_MORAL_HUD_PRE_FINAL_LIMIT;
+        }
+        else if value < -RIGGER_MORAL_HUD_PRE_FINAL_LIMIT
+        {
+            value = -RIGGER_MORAL_HUD_PRE_FINAL_LIMIT;
+        };
     };
 
     _RiggerMoralHUD_Value = value;
     ShowRiggerMoral();
-};
-
-func int _RiggerMoralHUD_IsSignedInteger(var string value)
-{
-    var int len; len = STR_Len(value);
-
-    if (len <= 0)
-    {
-        return FALSE;
-    };
-
-    var int i; i = 0;
-
-    if (STR_GetCharAt(value, 0) == 45)
-    {
-        if (len == 1)
-        {
-            return FALSE;
-        };
-
-        i = 1;
-    };
-
-    var int loopStart; loopStart = MEM_StackPos.position;
-
-    if (i < len)
-    {
-        var int chr; chr = STR_GetCharAt(value, i);
-
-        if ((chr < 48) || (chr > 57))
-        {
-            return FALSE;
-        };
-
-        i += 1;
-        MEM_StackPos.position = loopStart;
-    };
-
-    return TRUE;
 };

@@ -19,17 +19,7 @@ func void StoryDebug_EnsureHasItems(var C_NPC npc, var int itemInstance, var int
 
 func void StoryDebug_ApplyConfiguredMoral()
 {
-    RiggerMoral_FinalConfrontation = false;
-    RiggerMoral_GreedScore = 0;
-    RiggerMoral_FearScore = 0;
-    if (DbgRiggerMoral > 0)
-    {
-        RiggerMoral_GreedScore = DbgRiggerMoral;
-    }
-    else
-    {
-        RiggerMoral_FearScore = -DbgRiggerMoral;
-    };
+    RiggerMoral_SetBalance(DbgRiggerMoral);
 };
 
 func void StoryDebug_PrepareHeroForChapter(var int chapter)
