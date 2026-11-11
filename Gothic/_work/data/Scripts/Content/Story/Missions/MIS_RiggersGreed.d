@@ -586,6 +586,8 @@ var int RiggerAssassinationPlayerAgreed;
 func int MIS_RiggersGreed_CanProposeAssassination()
 {
     return (Kapitel >= 2)
+        && !RiggerMoral_FinalConfrontation
+        && !RiggerAssassinationPlayerAgreed
         && !Npc_IsDead(Baron)
         && C_RiggerFarEnoughFromBaronForPrivate()
         && (Npc_GetDistToNpc(self, hero) <= PERC_DIST_DIALOG)
@@ -656,7 +658,7 @@ instance DIA_Rigger_AssassinationProposalFear (C_INFO)
 
 func int DIA_Rigger_AssassinationProposalFear_Condition()
 {
-    return MIS_RiggersGreed_CanProposeAssassination() && RiggerMoral_IsScared();
+    return MIS_RiggersGreed_CanProposeAssassination() && RiggerMoral_IsExtremelyScared();
 };
 
 func void DIA_Rigger_AssassinationProposalFear_Info()
@@ -684,7 +686,7 @@ instance DIA_Rigger_AssassinationProposalGreed (C_INFO)
 
 func int DIA_Rigger_AssassinationProposalGreed_Condition()
 {
-    return MIS_RiggersGreed_CanProposeAssassination() && RiggerMoral_IsGreedy();
+    return MIS_RiggersGreed_CanProposeAssassination() && RiggerMoral_IsExtremelyGreedy();
 };
 
 func void DIA_Rigger_AssassinationProposalGreed_Info()

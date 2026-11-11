@@ -97,5 +97,7 @@ const int MUTTER_SHIPWRECK = 2;
 const int MUTTER_HERBS_STOLEN = 3;
 const int MUTTER_FOLIANT = 4;
 
-// Shared by moral classification, conspiracy and HUD markers.
-const int RIGGER_MORAL_PERCENT_THRESHOLD = 50;
+// Story thresholds use raw score differences. The HUD maps those onto its scale.
+const int RIGGER_MORAL_THRESHOLD = 15;
+const int RIGGER_MORAL_EXTREME_THRESHOLD = 55;
+const int RIGGER_MORAL_MAX_SCORE = 150;

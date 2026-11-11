@@ -2,6 +2,7 @@ var int Final_GrottoTrialogueStarted;
 var int Final_GrottoTrialogueFinished;
 var int Final_ShipChainWinch_Repaired;
 var int Final_BaronKilledBeforeOutro;
+var int Final_AssassinationPasswordUsed;
 
 var int Final_EggDecision;
 

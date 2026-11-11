@@ -8,7 +8,7 @@
  * and coin-purse icons flank the bar. Pixel dimensions use an explicit
  * 2x scale because LeGo pixel views do not inherit SystemPack UI scaling.
  * The displayed value animates from its current state to the new target.
- * Metal I-shaped dividers mark the center and both moral thresholds.
+ * Short ticks mark the ordinary thresholds; tall dividers mark the extremes.
  *
  * Public API:
  * - DisplayRiggerMoral(value) caches and displays a normalized value.
@@ -34,6 +34,8 @@ const int RIGGER_MORAL_HUD_ICON_SIZE_PX = 56;
 const int RIGGER_MORAL_HUD_ICON_GAP_PX = 20;
 const int RIGGER_MORAL_HUD_DIVIDER_WIDTH_PX = 24;
 const int RIGGER_MORAL_HUD_DIVIDER_HEIGHT_PX = 42;
+const int RIGGER_MORAL_HUD_TICK_WIDTH_PX = 8;
+const int RIGGER_MORAL_HUD_TICK_HEIGHT_PX = 24;
 
 var int _RiggerMoralHUD_Back;
 var int _RiggerMoralHUD_Fear;
@@ -43,6 +45,8 @@ var int _RiggerMoralHUD_GreedIcon;
 var int _RiggerMoralHUD_Divider;
 var int _RiggerMoralHUD_FearThreshold;
 var int _RiggerMoralHUD_GreedThreshold;
+var int _RiggerMoralHUD_FearExtremeThreshold;
+var int _RiggerMoralHUD_GreedExtremeThreshold;
 var int _RiggerMoralHUD_Value;
 var int _RiggerMoralHUD_DisplayValue;
 var int _RiggerMoralHUD_AnimationSourceValue;
@@ -90,6 +94,16 @@ func void _RiggerMoralHUD_DeleteViews()
         View_Delete(_RiggerMoralHUD_FearThreshold);
     };
 
+    if (Hlp_IsValidHandle(_RiggerMoralHUD_FearExtremeThreshold))
+    {
+        View_Delete(_RiggerMoralHUD_FearExtremeThreshold);
+    };
+
+    if (Hlp_IsValidHandle(_RiggerMoralHUD_GreedExtremeThreshold))
+    {
+        View_Delete(_RiggerMoralHUD_GreedExtremeThreshold);
+    };
+
     _RiggerMoralHUD_Back = 0;
     _RiggerMoralHUD_Fear = 0;
     _RiggerMoralHUD_Greed = 0;
@@ -98,6 +112,8 @@ func void _RiggerMoralHUD_DeleteViews()
     _RiggerMoralHUD_Divider = 0;
     _RiggerMoralHUD_GreedThreshold = 0;
     _RiggerMoralHUD_FearThreshold = 0;
+    _RiggerMoralHUD_FearExtremeThreshold = 0;
+    _RiggerMoralHUD_GreedExtremeThreshold = 0;
 };
 
 func void _RiggerMoralHUD_EnsureCreated()
@@ -110,6 +126,8 @@ func void _RiggerMoralHUD_EnsureCreated()
     && (Hlp_IsValidHandle(_RiggerMoralHUD_Divider))
     && (Hlp_IsValidHandle(_RiggerMoralHUD_GreedThreshold))
     && (Hlp_IsValidHandle(_RiggerMoralHUD_FearThreshold))
+    && (Hlp_IsValidHandle(_RiggerMoralHUD_FearExtremeThreshold))
+    && (Hlp_IsValidHandle(_RiggerMoralHUD_GreedExtremeThreshold))
     {
         return;
     };
@@ -125,6 +143,8 @@ func void _RiggerMoralHUD_EnsureCreated()
     _RiggerMoralHUD_Divider = View_CreatePxl(0, 0, 1, 1);
     _RiggerMoralHUD_GreedThreshold = View_CreatePxl(0, 0, 1, 1);
     _RiggerMoralHUD_FearThreshold = View_CreatePxl(0, 0, 1, 1);
+    _RiggerMoralHUD_FearExtremeThreshold = View_CreatePxl(0, 0, 1, 1);
+    _RiggerMoralHUD_GreedExtremeThreshold = View_CreatePxl(0, 0, 1, 1);
 
     View_SetTexture(_RiggerMoralHUD_Back, "BAR_BACK.TGA");
     View_SetTexture(_RiggerMoralHUD_Fear, "BAR_HEALTH.TGA");
@@ -149,6 +169,14 @@ func void _RiggerMoralHUD_EnsureCreated()
         _RiggerMoralHUD_FearThreshold,
         "RF_UI_RIGGER_MORAL_DIVIDER.TGA"
     );
+    View_SetTexture(
+        _RiggerMoralHUD_FearExtremeThreshold,
+        "RF_UI_RIGGER_MORAL_DIVIDER.TGA"
+    );
+    View_SetTexture(
+        _RiggerMoralHUD_GreedExtremeThreshold,
+        "RF_UI_RIGGER_MORAL_DIVIDER.TGA"
+    );
 
     View_Close(_RiggerMoralHUD_Back);
     View_Close(_RiggerMoralHUD_Fear);
@@ -158,6 +186,23 @@ func void _RiggerMoralHUD_EnsureCreated()
     View_Close(_RiggerMoralHUD_Divider);
     View_Close(_RiggerMoralHUD_GreedThreshold);
     View_Close(_RiggerMoralHUD_FearThreshold);
+    View_Close(_RiggerMoralHUD_FearExtremeThreshold);
+    View_Close(_RiggerMoralHUD_GreedExtremeThreshold);
+};
+
+func void _RiggerMoralHUD_LayoutThreshold(var int view, var int score, var int width, var int height)
+{
+    var int percent; percent = (score * 100) / RIGGER_MORAL_MAX_SCORE;
+    var int offset; offset = (RIGGER_MORAL_HUD_FILL_HALF_WIDTH_PX
+        * RIGGER_MORAL_HUD_SCALE * percent) / 100;
+    width *= RIGGER_MORAL_HUD_SCALE;
+    height *= RIGGER_MORAL_HUD_SCALE;
+    View_ResizePxl(view, width, height);
+    View_MoveToPxl(
+        view,
+        (Print_Screen[PS_X] / 2) + offset - (width / 2),
+        ((Print_Screen[PS_Y] * RIGGER_MORAL_HUD_Y_PERCENT) / 100) - (height / 2)
+    );
 };
 
 func void _RiggerMoralHUD_Layout()
@@ -220,37 +265,29 @@ func void _RiggerMoralHUD_Layout()
             - ((RIGGER_MORAL_HUD_DIVIDER_HEIGHT_PX
                 * RIGGER_MORAL_HUD_SCALE) / 2)
     );
-    View_ResizePxl(
+    _RiggerMoralHUD_LayoutThreshold(
         _RiggerMoralHUD_FearThreshold,
-        RIGGER_MORAL_HUD_DIVIDER_WIDTH_PX * RIGGER_MORAL_HUD_SCALE,
-        RIGGER_MORAL_HUD_DIVIDER_HEIGHT_PX * RIGGER_MORAL_HUD_SCALE
+        -RIGGER_MORAL_THRESHOLD,
+        RIGGER_MORAL_HUD_TICK_WIDTH_PX,
+        RIGGER_MORAL_HUD_TICK_HEIGHT_PX
     );
-    View_MoveToPxl(
-        _RiggerMoralHUD_FearThreshold,
-        (Print_Screen[PS_X] / 2)
-            - ((RIGGER_MORAL_HUD_FILL_HALF_WIDTH_PX * RIGGER_MORAL_HUD_SCALE
-                * RIGGER_MORAL_PERCENT_THRESHOLD) / 100)
-            - ((RIGGER_MORAL_HUD_DIVIDER_WIDTH_PX
-                * RIGGER_MORAL_HUD_SCALE) / 2),
-        ((Print_Screen[PS_Y] * RIGGER_MORAL_HUD_Y_PERCENT) / 100)
-            - ((RIGGER_MORAL_HUD_DIVIDER_HEIGHT_PX
-                * RIGGER_MORAL_HUD_SCALE) / 2)
-    );
-    View_ResizePxl(
+    _RiggerMoralHUD_LayoutThreshold(
         _RiggerMoralHUD_GreedThreshold,
-        RIGGER_MORAL_HUD_DIVIDER_WIDTH_PX * RIGGER_MORAL_HUD_SCALE,
-        RIGGER_MORAL_HUD_DIVIDER_HEIGHT_PX * RIGGER_MORAL_HUD_SCALE
+        RIGGER_MORAL_THRESHOLD,
+        RIGGER_MORAL_HUD_TICK_WIDTH_PX,
+        RIGGER_MORAL_HUD_TICK_HEIGHT_PX
     );
-    View_MoveToPxl(
-        _RiggerMoralHUD_GreedThreshold,
-        (Print_Screen[PS_X] / 2)
-            + ((RIGGER_MORAL_HUD_FILL_HALF_WIDTH_PX * RIGGER_MORAL_HUD_SCALE
-                * RIGGER_MORAL_PERCENT_THRESHOLD) / 100)
-            - ((RIGGER_MORAL_HUD_DIVIDER_WIDTH_PX
-                * RIGGER_MORAL_HUD_SCALE) / 2),
-        ((Print_Screen[PS_Y] * RIGGER_MORAL_HUD_Y_PERCENT) / 100)
-            - ((RIGGER_MORAL_HUD_DIVIDER_HEIGHT_PX
-                * RIGGER_MORAL_HUD_SCALE) / 2)
+    _RiggerMoralHUD_LayoutThreshold(
+        _RiggerMoralHUD_FearExtremeThreshold,
+        -RIGGER_MORAL_EXTREME_THRESHOLD,
+        RIGGER_MORAL_HUD_DIVIDER_WIDTH_PX,
+        RIGGER_MORAL_HUD_DIVIDER_HEIGHT_PX
+    );
+    _RiggerMoralHUD_LayoutThreshold(
+        _RiggerMoralHUD_GreedExtremeThreshold,
+        RIGGER_MORAL_EXTREME_THRESHOLD,
+        RIGGER_MORAL_HUD_DIVIDER_WIDTH_PX,
+        RIGGER_MORAL_HUD_DIVIDER_HEIGHT_PX
     );
 
 };
@@ -315,6 +352,16 @@ func void _RiggerMoralHUD_UpdateFill()
     if (Hlp_IsValidHandle(_RiggerMoralHUD_FearThreshold))
     {
         View_Top(_RiggerMoralHUD_FearThreshold);
+    };
+
+    if (Hlp_IsValidHandle(_RiggerMoralHUD_FearExtremeThreshold))
+    {
+        View_Top(_RiggerMoralHUD_FearExtremeThreshold);
+    };
+
+    if (Hlp_IsValidHandle(_RiggerMoralHUD_GreedExtremeThreshold))
+    {
+        View_Top(_RiggerMoralHUD_GreedExtremeThreshold);
     };
 };
 
@@ -396,6 +443,16 @@ func void HideRiggerMoral()
     {
         View_Close(_RiggerMoralHUD_FearThreshold);
     };
+
+    if (Hlp_IsValidHandle(_RiggerMoralHUD_FearExtremeThreshold))
+    {
+        View_Close(_RiggerMoralHUD_FearExtremeThreshold);
+    };
+
+    if (Hlp_IsValidHandle(_RiggerMoralHUD_GreedExtremeThreshold))
+    {
+        View_Close(_RiggerMoralHUD_GreedExtremeThreshold);
+    };
 };
 
 func void ShowRiggerMoral()
@@ -413,9 +470,13 @@ func void ShowRiggerMoral()
     View_Open(_RiggerMoralHUD_Divider);
     View_Open(_RiggerMoralHUD_GreedThreshold);
     View_Open(_RiggerMoralHUD_FearThreshold);
+    View_Open(_RiggerMoralHUD_FearExtremeThreshold);
+    View_Open(_RiggerMoralHUD_GreedExtremeThreshold);
     View_Top(_RiggerMoralHUD_Divider);
     View_Top(_RiggerMoralHUD_FearThreshold);
     View_Top(_RiggerMoralHUD_GreedThreshold);
+    View_Top(_RiggerMoralHUD_FearExtremeThreshold);
+    View_Top(_RiggerMoralHUD_GreedExtremeThreshold);
 
     FF_RemoveAll(HideRiggerMoral);
     FF_ApplyExt(HideRiggerMoral, RIGGER_MORAL_HUD_DURATION_MS, 1);

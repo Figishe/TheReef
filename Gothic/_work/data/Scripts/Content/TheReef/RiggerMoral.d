@@ -1,20 +1,22 @@
 var int RiggerMoral_GreedScore;
 var int RiggerMoral_FearScore;
 
-// Raw fear/greed difference represented by a completely filled HUD half.
-// Story state thresholds remain percentage-based
-const int RIGGER_MORAL_MAX_SCORE = 150;
 var int RiggerMoral_FinalConfrontation;
 
 const string RIGGER_MORAL_COMMAND_USAGE =
     "rigger moral <neg/pos value>";
+
+func int RiggerMoral_GetBalance()
+{
+    return (RiggerMoral_GreedScore - RiggerMoral_FearScore);
+};
 
 func int RiggerMoral_GetPercent()
 {
     var int diff;
     var int percent;
 
-    diff = RiggerMoral_GreedScore - RiggerMoral_FearScore;
+    diff = RiggerMoral_GetBalance();
     percent = (diff * 100) / RIGGER_MORAL_MAX_SCORE;
 
     // Reserve the endpoints for the final confrontation.
@@ -36,18 +38,28 @@ func int RiggerMoral_GetPercent()
 
 func int RiggerMoral_IsNeutral()
 {
-    var int percent; percent = RiggerMoral_GetPercent();
-    return (percent > -RIGGER_MORAL_PERCENT_THRESHOLD && percent < RIGGER_MORAL_PERCENT_THRESHOLD);
+    var int balance; balance = RiggerMoral_GetBalance();
+    return (balance > -RIGGER_MORAL_THRESHOLD && balance < RIGGER_MORAL_THRESHOLD);
 };
 
 func int RiggerMoral_IsScared()
 {
-    return (RiggerMoral_GetPercent() <= -RIGGER_MORAL_PERCENT_THRESHOLD);
+    return (RiggerMoral_GetBalance() <= -RIGGER_MORAL_THRESHOLD);
 };
 
 func int RiggerMoral_IsGreedy()
 {
-    return (RiggerMoral_GetPercent() >= RIGGER_MORAL_PERCENT_THRESHOLD);
+    return (RiggerMoral_GetBalance() >= RIGGER_MORAL_THRESHOLD);
+};
+
+func int RiggerMoral_IsExtremelyScared()
+{
+    return (RiggerMoral_GetBalance() <= -RIGGER_MORAL_EXTREME_THRESHOLD);
+};
+
+func int RiggerMoral_IsExtremelyGreedy()
+{
+    return (RiggerMoral_GetBalance() >= RIGGER_MORAL_EXTREME_THRESHOLD);
 };
 
 func void RiggerMoral_LogValues(var int percent)
@@ -68,6 +80,7 @@ func void RiggerMoral_AddGreed(var int greed)
 {  
     var int percent;
 
+    if RiggerMoral_FinalConfrontation { return; };
     RiggerMoral_GreedScore += greed;
     percent = RiggerMoral_GetPercent();
     RiggerMoral_LogValues(percent);
@@ -78,6 +91,7 @@ func void RiggerMoral_AddFear(var int fear)
 {
     var int percent;
 
+    if RiggerMoral_FinalConfrontation { return; };
     RiggerMoral_FearScore += fear;
     percent = RiggerMoral_GetPercent();
     RiggerMoral_LogValues(percent);
@@ -115,6 +129,7 @@ func string CC_RiggerMoral(var string param)
 
     var int score; score = STR_ToInt(valueArg);
 
+    RiggerMoral_FinalConfrontation = false;
     RiggerMoral_FearScore = 0;
     RiggerMoral_GreedScore = 0;
 
@@ -135,16 +150,8 @@ func string CC_RiggerMoral(var string param)
 
 func void RiggerMoral_FinalizeConfrontation()
 {
-    if RiggerMoral_IsNeutral() { return; };
+    if RiggerMoral_FinalConfrontation { return; };
     RiggerMoral_FinalConfrontation = true;
-    if RiggerMoral_IsGreedy()
-    {
-        RiggerMoral_GreedScore = RiggerMoral_FearScore + RIGGER_MORAL_MAX_SCORE;
-    }
-    else
-    {
-        RiggerMoral_FearScore = RiggerMoral_GreedScore + RIGGER_MORAL_MAX_SCORE;
-    };
     RiggerMoral_LogValues(RiggerMoral_GetPercent());
     DisplayRiggerMoral(RiggerMoral_GetPercent());
 };

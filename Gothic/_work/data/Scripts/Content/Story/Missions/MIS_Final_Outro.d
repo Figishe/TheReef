@@ -657,12 +657,13 @@ func void DIA_FinalCutscene_Info()
         {
             if Final_RiggerDestiny == RIGGER_DESTINY_KILLED_IN_FIGHT
             {
+                var int motive; motive = MIS_Final_GetBaronFightMotive();
                 AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_00_15"); //Канат убит. Не пережил бой.
-                if RiggerMoral_IsGreedy()
+                if motive > 0
                 {
                     AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_GREED_00_15"); //Его алчность привела нас к открытому конфликту.
                     AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_GREED_01_15"); //Но теперь никакое золото с корабля ему не поможет.
-                } else if RiggerMoral_IsScared() {
+                } else if motive < 0 {
                     AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_FEAR_00_15"); //Его страх перед артефактом оказался сильнее страха открытого конфликта.
                     AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_FEAR_01_15"); //Можно ли сказать, что артефакт и погубил его?
                 };
@@ -749,6 +750,7 @@ func void MIS_Debug_Clear_Final()
 	Final_WeatherCalmDownCutsceneStarted = false;
     Final_ShipChainWinch_Repaired = false;
     RiggerMoral_FinalConfrontation = false;
+    Final_AssassinationPasswordUsed = false;
     MIS_Debug_SetKnowsInfo(DIA_Rigger_AssassinationSayPassword, false);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_AssassinationBaronDead, false);
 	MIS_Debug_Clear_FinalOutro();
@@ -799,13 +801,12 @@ func void MIS_Debug_Enter_Final_Winch()
 	MIS_Final_status = MIS_ACTIVE;
 	Final_EggDecision = EGG_STILL_HANGING;
 
-	DisplayRiggerMoral(RiggerMoral_GetPercent());
-
 	Npc_ExchangeRoutine(Baron, "ship_grotto");
 	Npc_ExchangeRoutine(Rigger, "ship_grotto");
 
 	Final_GrottoTrialogueStarted = true;
 	Final_GrottoTrialogueFinished = true;
+	RiggerMoral_FinalizeConfrontation();
 
 	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);
 
