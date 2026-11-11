@@ -310,6 +310,17 @@ def _parse_source(text: str, source_path: Path) -> ast.Module:
             f"{source_path.as_posix()}:{error.line}:{error.column}: {error}\n{context}"
         )
         raise DaedalusSyntaxError(message) from error
+    for function in tree.find_data("function_decl"):
+        _keyword, return_type, name, *_ = function.children
+        if return_type.children[0].casefold() != "void":
+            continue
+        for statement in function.find_data("return_stmt"):
+            if len(statement.children) > 1:
+                position = statement.meta
+                raise DaedalusSyntaxError(
+                    f"{source_path.as_posix()}:{position.line}:{position.column}: "
+                    f"void function {name} cannot return a value"
+                )
     declarations = _AstBuilder(source_path).transform(tree)
     return ast.Module(source_path, declarations)
 
