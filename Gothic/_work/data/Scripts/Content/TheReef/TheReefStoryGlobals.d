@@ -34,6 +34,7 @@ func void InitTheReefDebugConfig()
 	DbgRiggerMoral = STR_ToInt(MEM_GetModOpt("THEREEF_DEBUG", "DbgRiggerMoral"));
 	DbgCrossbowReturned = STR_ToInt(MEM_GetModOpt("THEREEF_DEBUG", "DbgCrossbowReturned")) != 0;
 	LogOnscreenEnabled = STR_ToInt( MEM_GetModOpt("THEREEF_DEBUG", "LogOnscreenEnabled") );
+	AssertionsEnabled = STR_ToInt(MEM_GetModOpt("THEREEF_DEBUG", "AssertionsEnabled"));
 };
 
 func void RememberTheReefDebugStage(var string stage)

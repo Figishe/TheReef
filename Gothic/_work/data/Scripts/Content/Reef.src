@@ -19,6 +19,7 @@ AI\AI_INTERN\BALANCING.D
 THEREEF\ReefText.d
 THEREEF\AI_LogToDiary.d
 THEREEF\LogOnscreen.D
+THEREEF\Assert.d
 THEREEF\offsets_G1.D
 THEREEF\MapCoordinates.d
 THEREEF\ProjectileTriggerCollision.d
