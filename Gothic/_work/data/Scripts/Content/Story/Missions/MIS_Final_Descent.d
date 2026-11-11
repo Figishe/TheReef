@@ -12,8 +12,6 @@ instance DIA_Rigger_Egg (C_INFO)
 
 func int DIA_Rigger_Egg_Condition()
 {
-	if Final_BaronFightResolved || Final_BaronKilledBeforeOutro { return false; };
-
 	return (MIS_Final_status == MIS_ACTIVE)
 		&& !Npc_KnowsInfo(other, DIA_Rigger_Egg)
 		&& (Npc_GetDistToNpc(Rigger, Baron) <= Dist_WaypointFar);
