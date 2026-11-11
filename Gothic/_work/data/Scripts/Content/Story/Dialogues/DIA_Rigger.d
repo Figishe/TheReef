@@ -161,6 +161,7 @@ instance DIA_Rigger_CommentWinchReport (C_INFO)
 
 func int DIA_Rigger_CommentWinchReport_Condition()
 {
+	if Cargo_WinchDeckReached { return false; };
 	if Final_GrottoTrialogueFinished { return false; };
 	return Npc_HasItems(other, ItWrReefWinchFaultReport)
 		&& Read_WinchFaultReport

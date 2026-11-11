@@ -59,6 +59,8 @@ var int MIS_Crossbow_status;
 var int MIS_Cargo_status;
 var int MIS_Final_status;
 
+var int Cargo_WinchDeckReached;
+
 var int NecklaceEquipped;
 var int SignetRingEquipped;
 

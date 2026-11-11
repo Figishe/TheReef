@@ -425,7 +425,6 @@ func void DIA_Baron_ShipDoorWait_Info()
 
 // ------------------ Ship chain -------------------
 
-var int Cargo_WinchDeckReached;
 var int Cargo_WinchFirstlookCameraDone;
 
 func void MIS_Cargo_WinchFirstlookAiStart()
