@@ -1,5 +1,4 @@
 const string FINAL_OUTRO_HERO_WEATHER_WP = "SHIP_WINCH_HERO_OBSERVE_WEATHER";
-var int Final_OutroDeckReady;
 
 func int MIS_Final_IsDialogueFinished()
 {
@@ -57,11 +56,6 @@ func void DIA_Hero_ObserveWeatherBaronRage_Info()
 	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_BARON_RAGE_01_15"); //Тут уже словами не поможешь. Придется драться.
 };
 
-func void MIS_Final_EnableOutroDeckDialogue()
-{
-    Final_OutroDeckReady = true;
-};
-
 func void DIA_Hero_ObserveWeather_Info()
 {
 	AI_PlayAni(hero, "R_SCRATCHHEAD");
@@ -71,9 +65,7 @@ func void DIA_Hero_ObserveWeather_Info()
 
 	if Final_BaronKilledBeforeOutro
 	{
-		if Final_RiggerDestiny == RIGGER_DESTINY_SURVIVED {
-			AI_Function(hero, MIS_Final_EnableOutroDeckDialogue);
-		} else {
+		if Final_RiggerDestiny != RIGGER_DESTINY_SURVIVED {
 			AI_Function(hero, MIS_Final_StartCutscene);
 		};
 	}
@@ -616,18 +608,6 @@ func void DIA_Baron_OutroHeroDecisionObey_Info()
 // Baron is dead: the last exchange takes place on the deck of ReefOutro.
 // -----------------------------------------------------------------------------
 
-func void MIS_Final_StageOutroDeckAfterFight()
-{
-    if !MIS_Final_IsDialogueFinished() { return; };
-    FF_Remove(MIS_Final_StageOutroDeckAfterFight);
-
-    Npc_ClearAIQueue(Rigger);
-    Npc_ExchangeRoutine(Rigger, "outro_baron_dead");
-    AI_Teleport(Rigger, Rigger.wp);
-    AI_Teleport(hero, FINAL_OUTRO_HERO_WEATHER_WP);
-    Final_OutroDeckReady = true;
-};
-
 instance DIA_Rigger_OutroAssassinationSuccessCrime (C_INFO)
 {
     npc = NPC_Rigger;
@@ -640,15 +620,14 @@ instance DIA_Rigger_OutroAssassinationSuccessCrime (C_INFO)
 
 func int DIA_Rigger_OutroAssassinationSuccessCrime_Condition()
 {
-    if !LoadedToReefOutro || !Final_OutroDeckReady || Final_LastCutsceneStarted { return false; };
+    if !LoadedToReefOutro || Final_LastCutsceneStarted { return false; };
 
-    return (Npc_GetDistToWP(self, self.wp) <= Dist_WaypointClose);
+    return true;
 };
 
 func void DIA_Rigger_OutroAssassinationSuccessCrime_Info()
 {
     DiaCAM_Disable();
-    AI_AlignToWP(self);
     AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_00_15"); //Натворили мы дел.
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_01_05"); //Барона не найдут. Свидетелей нет. О миссии никто не знает.
     AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_02_15"); //Так меня за прошлые дела в порту снова схватят.

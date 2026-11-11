@@ -262,8 +262,8 @@ func void Rtn_outro_default_102 ()
 
 func void Rtn_outro_baron_dead_102 ()
 {
-    TA_Stand(00,00, 23,00, "SHIP_WINCH_HERO_004");
-    TA_Stand(23,00, 24,00, "SHIP_WINCH_HERO_004");
+    TA_Stand(00,00, 23,00, "SHIP_WINCH_RIGGER_OBSERVE_WEATHER");
+    TA_Stand(23,00, 24,00, "SHIP_WINCH_RIGGER_OBSERVE_WEATHER");
 };
 
 func void Rtn_outro_baron_alive_102 ()

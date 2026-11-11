@@ -82,7 +82,7 @@ func void DIA_Rigger_AssassinationBaronDead_Info()
     if LoadedToReefOutro
     {
         AI_StopProcessInfos(self);
-        FF_ApplyOnceExt(MIS_Final_StageOutroDeckAfterFight, 0, -1);
+        Npc_ExchangeRoutine(self, "outro_baron_dead");
         return;
     };
 

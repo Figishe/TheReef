@@ -4,8 +4,6 @@ func void MIS_Debug_Clear_FinalOutro()
 {
 	MIS_Debug_SetKnowsInfo(DIA_FinalCutscene, false);
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_OutroAssassinationSuccessCrime, false);
-	Final_OutroDeckReady = false;
-	FF_Remove(MIS_Final_StageOutroDeckAfterFight);
 	FF_Remove(MIS_Final_StartCutsceneAfterRiggerDialogue);
 	FF_Remove(MIS_Final_MonitorBaronFight);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_OutroRiggerDeadFear, false);
