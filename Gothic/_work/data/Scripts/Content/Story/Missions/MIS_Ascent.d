@@ -322,6 +322,7 @@ instance DIA_Baron_FoliantBaronComment (C_INFO)
 
 func int DIA_Baron_FoliantBaronComment_Condition()
 {
+	if Final_GrottoTrialogueFinished { return false; };
 	return Npc_HasItems(other, ItWrMagicFoliant);
 };
 
@@ -426,6 +427,7 @@ instance DIA_Hermit_FoliantHermitComment (C_INFO)
 
 func int DIA_Hermit_FoliantHermitComment_Condition()
 {
+	if Final_GrottoTrialogueFinished { return false; };
 	return Npc_HasItems(other, ItWrMagicFoliant)
 		&& Npc_KnowsInfo(other, DIA_Hermit_AsceticStory);
 };
@@ -524,6 +526,7 @@ instance DIA_Rigger_FoliantQuoteBaron (C_INFO)
 
 func int DIA_Rigger_FoliantQuoteBaron_Condition()
 {
+	if Final_GrottoTrialogueFinished { return false; };
 	return Npc_KnowsInfo(hero, DIA_Baron_FoliantBaronComment)
 		|| (Npc_HasItems(Baron, ItWrMagicFoliant) > 0);
 };
@@ -560,6 +563,7 @@ instance DIA_Rigger_FoliantQuoteHermit (C_INFO)
 
 func int DIA_Rigger_FoliantQuoteHermit_Condition()
 {
+	if Final_GrottoTrialogueFinished { return false; };
 	return Kapitel >= 2
 		&& Npc_KnowsInfo(other, DIA_Hermit_FoliantHermitComment)
 		&& Npc_KnowsInfo(other, DIA_Rigger_MetHermit)

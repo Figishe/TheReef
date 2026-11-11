@@ -1,5 +1,6 @@
 // Story callbacks apply a moral change, then refresh the player feedback.
 const string RIGGER_MORAL_COMMAND_USAGE = "rigger moral <neg/pos value>";
+var int RiggerMoral_FinalConfrontation;
 
 func void RiggerMoral_ShowCurrent()
 {
@@ -18,38 +19,33 @@ func void _RiggerMoral_LogAndShow()
     RiggerMoral_ShowCurrent();
 };
 
-func void RiggerMoral_AddGreed(var int greed)
+func void _RiggerMoral_AddGreedAndShow(var int greed)
 {
-    if RiggerMoral_TryAddGreed(greed)
-    {
-        _RiggerMoral_LogAndShow();
-    };
+    RiggerMoral_AddGreed(greed);
+    _RiggerMoral_LogAndShow();
 };
 
-func void RiggerMoral_AddFear(var int fear)
+func void _RiggerMoral_AddFearAndShow(var int fear)
 {
-    if RiggerMoral_TryAddFear(fear)
-    {
-        _RiggerMoral_LogAndShow();
-    };
+    RiggerMoral_AddFear(fear);
+    _RiggerMoral_LogAndShow();
 };
 
 func void AI_RiggerMoral_AddGreed(var C_NPC npc, var int greed)
 {
-    AI_Function_I(npc, RiggerMoral_AddGreed, greed);
+    AI_Function_I(npc, _RiggerMoral_AddGreedAndShow, greed);
 };
 
 func void AI_RiggerMoral_AddFear(var C_NPC npc, var int fear)
 {
-    AI_Function_I(npc, RiggerMoral_AddFear, fear);
+    AI_Function_I(npc, _RiggerMoral_AddFearAndShow, fear);
 };
 
 func void RiggerMoral_FinalizeConfrontation()
 {
-    if RiggerMoral_TryFinalizeConfrontation()
-    {
-        _RiggerMoral_LogAndShow();
-    };
+    RiggerMoral_ResolveConfrontation();
+    RiggerMoral_FinalConfrontation = true;
+    _RiggerMoral_LogAndShow();
 };
 
 func int _RiggerMoralCommand_IsSignedInteger(var string value)
@@ -104,6 +100,7 @@ func string CC_RiggerMoral(var string param)
         return RIGGER_MORAL_COMMAND_USAGE;
     };
 
+    RiggerMoral_FinalConfrontation = false;
     RiggerMoral_SetBalance(STR_ToInt(valueArg));
     RiggerMoral_ShowCurrent();
     return ConcatStrings("Rigger moral balance: ", IntToString(RiggerMoral_GetBalance()));

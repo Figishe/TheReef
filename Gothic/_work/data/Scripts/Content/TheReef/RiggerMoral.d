@@ -1,7 +1,7 @@
 var int RiggerMoral_GreedScore;
 var int RiggerMoral_FearScore;
 
-var int RiggerMoral_FinalConfrontation;
+const int RIGGER_MORAL_FINAL_EXTREME_SCORE = 150;
 
 func int RiggerMoral_GetBalance()
 {
@@ -36,7 +36,6 @@ func int RiggerMoral_IsExtremelyGreedy()
 
 func void RiggerMoral_SetBalance(var int score)
 {
-    RiggerMoral_FinalConfrontation = false;
     RiggerMoral_FearScore = 0;
     RiggerMoral_GreedScore = 0;
 
@@ -50,23 +49,36 @@ func void RiggerMoral_SetBalance(var int score)
     };
 };
 
-func int RiggerMoral_TryAddGreed(var int greed)
+func void RiggerMoral_AddGreed(var int delta)
 {
-    if RiggerMoral_FinalConfrontation { return false; };
-    RiggerMoral_GreedScore += greed;
-    return true;
+    RiggerMoral_GreedScore += delta;
 };
 
-func int RiggerMoral_TryAddFear(var int fear)
+func void RiggerMoral_AddFear(var int delta)
 {
-    if RiggerMoral_FinalConfrontation { return false; };
-    RiggerMoral_FearScore += fear;
-    return true;
+    RiggerMoral_FearScore += delta;
 };
 
-func int RiggerMoral_TryFinalizeConfrontation()
+func void RiggerMoral_ResolveConfrontation()
 {
-    if RiggerMoral_FinalConfrontation { return false; };
-    RiggerMoral_FinalConfrontation = true;
-    return true;
+    var int target; target = 0;
+    if RiggerMoral_IsScared()
+    {
+        target = -RIGGER_MORAL_FINAL_EXTREME_SCORE;
+    }
+    else if RiggerMoral_IsGreedy()
+    {
+        target = RIGGER_MORAL_FINAL_EXTREME_SCORE;
+    };
+
+    // Reach the target by adding to one score and keeping the other intact.
+    var int adjustment; adjustment = target - RiggerMoral_GetBalance();
+    if adjustment > 0
+    {
+        RiggerMoral_AddGreed(adjustment);
+    }
+    else if adjustment < 0
+    {
+        RiggerMoral_AddFear(-adjustment);
+    };
 };

@@ -18,7 +18,6 @@
  * Every display call restarts the visibility timeout.
  */
 
-const int RIGGER_MORAL_HUD_FULL_SCORE = 150;
 const int RIGGER_MORAL_HUD_PRE_FINAL_LIMIT = 90;
 // Positions on each HUD half: 20% neutral, 50% ordinary, 30% extreme.
 const int RIGGER_MORAL_HUD_NEAR_PERCENT = 20;
@@ -203,7 +202,7 @@ func int _RiggerMoralHUD_ScoreToPercent(var int score)
         score = -score;
     };
 
-    if score >= RIGGER_MORAL_HUD_FULL_SCORE { return (sign * 100); };
+    if score >= RIGGER_MORAL_FINAL_EXTREME_SCORE { return (sign * 100); };
     if score <= RIGGER_MORAL_THRESHOLD
     {
         return (sign * ((score * RIGGER_MORAL_HUD_NEAR_PERCENT) / RIGGER_MORAL_THRESHOLD));
@@ -222,7 +221,7 @@ func int _RiggerMoralHUD_ScoreToPercent(var int score)
         percent = RIGGER_MORAL_HUD_EXTREME_PERCENT
             + (((score - RIGGER_MORAL_EXTREME_THRESHOLD)
                 * (100 - RIGGER_MORAL_HUD_EXTREME_PERCENT))
-                / (RIGGER_MORAL_HUD_FULL_SCORE - RIGGER_MORAL_EXTREME_THRESHOLD));
+                / (RIGGER_MORAL_FINAL_EXTREME_SCORE - RIGGER_MORAL_EXTREME_THRESHOLD));
     };
     return (sign * percent);
 };

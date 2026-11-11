@@ -19,6 +19,7 @@ func void StoryDebug_EnsureHasItems(var C_NPC npc, var int itemInstance, var int
 
 func void StoryDebug_ApplyConfiguredMoral()
 {
+    RiggerMoral_FinalConfrontation = false;
     RiggerMoral_SetBalance(DbgRiggerMoral);
 };
 

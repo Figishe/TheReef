@@ -586,7 +586,7 @@ var int RiggerAssassinationPlayerAgreed;
 func int MIS_RiggersGreed_CanProposeAssassination()
 {
     return (Kapitel >= 2)
-        && !RiggerMoral_FinalConfrontation
+        && !Final_GrottoTrialogueFinished
         && !RiggerAssassinationPlayerAgreed
         && !Npc_IsDead(Baron)
         && C_RiggerFarEnoughFromBaronForPrivate()
@@ -623,14 +623,14 @@ func void DIA_Rigger_AssassinationDecline()
     if RiggerMoral_IsScared()
     {
         AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_FEAR_00_15"); //Нет никакой ловушки. Есть корабль, до которого он бы без нас не добрался.
-		AI_Function_I(hero, RiggerMoral_AddFear, -15); // calm down before chapter 3
+		AI_RiggerMoral_AddFear(hero, -15); // calm down before chapter 3
         AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_FEAR_01_15"); //Мы ему нужны.
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_FEAR_02_05"); //Да? А будем ли нужны после того, как доберемся до груза?
     }
     else
     {
         AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_GREED_00_15"); //Не думаю, что стоит идти в открытый конфликт ради наживы.
-		AI_Function_I(hero, RiggerMoral_AddGreed, -15); // calm down before chapter 3
+		AI_RiggerMoral_AddGreed(hero, -15); // calm down before chapter 3
         AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_GREED_01_15"); //Мне обещана свобода. Лично меня это устраивает.
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_GREED_02_05"); //Все эти обещания держатся на честном слове Барона.
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_DECLINE_GREED_03_05"); //Думаешь, он самый благородный человек в округе?
@@ -664,7 +664,7 @@ func int DIA_Rigger_AssassinationProposalFear_Condition()
 func void DIA_Rigger_AssassinationProposalFear_Info()
 {
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_FEAR_00_05"); //Послушай, я серьезно обеспокоен.
-	AI_Function_I(self, RiggerMoral_AddFear, 5); // mark moral close to chapter 3
+	AI_RiggerMoral_AddFear(self, 5); // mark moral close to chapter 3
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_FEAR_01_05"); //Чем больше думаю над всем этим - тем больше кажется, что Барон ведет нас в ловушку.
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_FEAR_02_05"); //Я бы не хотел доходить до крайностей. Но, видимо, либо мы его остановим, либо все погибнем.
 	AI_LogToDiary(TOPIC_GLOBAL, "Канат боится, что Барон заведет нас в ловушку с этой миссией. И теперь считает, что мы должны остановить Барона. Похоже, он неслабо перепугался от увиденного.");
@@ -693,7 +693,7 @@ func void DIA_Rigger_AssassinationProposalGreed_Info()
 {
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_00_05"); //Послушай, я тут взвесил все "за" и "против".
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_01_05"); //Те гроши, что Барон мне обещал... Да что уж там!
-	AI_Function_I(self, RiggerMoral_AddGreed, 5); // mark moral close to chapter 3
+	AI_RiggerMoral_AddGreed(self, 5); // mark moral close to chapter 3
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_02_05"); //То, что он обещал тебе свободу - это ничто по сравнению с настоящей ценой.
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_03_05"); //Я бы не хотел доходить до крайностей, но либо мы договоримся...
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_PROPOSAL_PROPOSAL_GREED_04_05"); //Либо придется взять свое силой.

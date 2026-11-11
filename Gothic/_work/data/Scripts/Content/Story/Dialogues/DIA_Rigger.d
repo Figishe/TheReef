@@ -74,6 +74,7 @@ instance DIA_Rigger_CommentSecrecyOrder (C_INFO)
 
 func int DIA_Rigger_CommentSecrecyOrder_Condition()
 {
+	if Final_GrottoTrialogueFinished { return false; };
 	return Kapitel >= 2 && Npc_HasItems(other, ItWrReefSecrecyOrder) && Read_SecrecyOrder;
 };
 
@@ -102,6 +103,7 @@ instance DIA_Rigger_CommentWeatherReport (C_INFO)
 
 func int DIA_Rigger_CommentWeatherReport_Condition()
 {
+	if Final_GrottoTrialogueFinished { return false; };
 	return Npc_HasItems(other, ItWrReefNavigatorWeatherLog) && Read_NavigatorWeatherLog;
 };
 
@@ -132,6 +134,7 @@ instance DIA_Rigger_CommentSailorLetter (C_INFO)
 
 func int DIA_Rigger_CommentSailorLetter_Condition()
 {
+	if Final_GrottoTrialogueFinished { return false; };
 	return Npc_HasItems(other, ItWrReefSailorLetter) && Read_SailorLetter;
 };
 
@@ -158,6 +161,7 @@ instance DIA_Rigger_CommentWinchReport (C_INFO)
 
 func int DIA_Rigger_CommentWinchReport_Condition()
 {
+	if Final_GrottoTrialogueFinished { return false; };
 	return Npc_HasItems(other, ItWrReefWinchFaultReport)
 		&& Read_WinchFaultReport
 		&& !Npc_KnowsInfo(other, DIA_Rigger_Egg);
@@ -220,6 +224,7 @@ instance DIA_Rigger_CommentCaptainLog (C_INFO)
 
 func int DIA_Rigger_CommentCaptainLog_Condition()
 {
+	if Final_GrottoTrialogueFinished { return false; };
 	return Npc_HasItems(other, ItWrReefCaptainChainLog)
 		&& Read_CaptainChainLog
 		&& !Npc_KnowsInfo(other, DIA_Rigger_Egg);
