@@ -12,11 +12,6 @@ func int MIS_Final_IsDialogueFinished()
 func void MIS_Final_TransitionToOutro()
 {
 	Final_BaronKilledBeforeOutro = Npc_IsDead(Baron);
-    if Final_BaronKilledBeforeOutro && Npc_IsDead(Rigger)
-        && Final_RiggerDestiny == RIGGER_DESTINY_SURVIVED
-    {
-        Final_RiggerDestiny = RIGGER_DESTINY_KILLED_IN_FIGHT;
-    };
 	hero.name = "ß"; // restore original name same as in PC_Hero; was modified by MIS_Final_PrepareSpeakerForWinchScene 
 	AI_Teleport(hero, "REEFOUTRO");
 };
@@ -40,10 +35,12 @@ func void MIS_Final_PrintDebugStatus()
         message = ConcatStrings(message, ", Baron alive");
     };
 
-    if Final_RiggerDestiny != RIGGER_DESTINY_SURVIVED {
-        message = ConcatStrings(message, ", Rigger dead");
+    if Final_RiggerDestiny == RIGGER_DESTINY_KILLED_IN_FIGHT {
+        message = ConcatStrings(message, ", Rigger killed in fight");
+	} else if Final_RiggerDestiny == RIGGER_DESTINY_FEEDING_FISH {
+		message = ConcatStrings(message, ", Rigger is feeding fish");
     } else {
-        message = ConcatStrings(message, ", Rigger alive");
+        message = ConcatStrings(message, ", Rigger survived");
     };
 
     LogOnscreen(message);
@@ -74,12 +71,9 @@ func void DIA_Hero_ObserveWeather_Info()
 
 	if Final_BaronKilledBeforeOutro
 	{
-		if Final_RiggerDestiny == RIGGER_DESTINY_SURVIVED
-		{
+		if Final_RiggerDestiny == RIGGER_DESTINY_SURVIVED {
 			AI_Function(hero, MIS_Final_EnableOutroDeckDialogue);
-		}
-		else
-		{
+		} else {
 			AI_Function(hero, MIS_Final_StartCutscene);
 		};
 	}
@@ -119,12 +113,7 @@ func void MIS_Final_Outro_SpawnDeadRigger()
 func void MIS_Final_Outro_SpawnAliveRigger()
 {
 	LogMessage("MIS_Final_Outro_SpawnAliveRigger");
-	var string waypoint; waypoint = "SHIP_GROTTO_RIGGER";
-	if Final_BaronKilledBeforeOutro
-	{
-		waypoint = MIS_Final_GetRiggerDeckWaypoint();
-	};
-	Wld_InsertNpc(NPC_Rigger, waypoint);
+	Wld_InsertNpc(NPC_Rigger, "SHIP_GROTTO_RIGGER");
 	Rigger = Hlp_GetNpc(NPC_Rigger);
 
 	if Final_BaronKilledBeforeOutro {
@@ -149,7 +138,10 @@ func void MIS_Final_Outro_SpawnAliveBaron()
 
 func void MIS_Final_SpawnOutroCharacters()
 {
-	if !Final_BaronKilledBeforeOutro {
+	if Final_BaronKilledBeforeOutro {
+		LogMessage("Baron was killed before outro: he is feeding fish now");
+        MIS_Final_Outro_SpawnAliveRigger();
+	} else {
 		MIS_Final_Outro_SpawnAliveBaron();
 		if RiggerMoral_IsGreedy() || RiggerMoral_IsScared() {
 			LogMessage("Rigger moral was unstable: he is dead now");
@@ -194,11 +186,6 @@ func void MIS_Final_InitOutro()
 
 	if !Final_WeatherCalmDownCutsceneStarted
 	{
-		// The deck waypoint lookup needs the world bindings initialized by INIT_GLOBAL.
-		if Final_BaronKilledBeforeOutro && Final_RiggerDestiny == RIGGER_DESTINY_SURVIVED
-		{
-			MIS_Final_Outro_SpawnAliveRigger();
-		};
 		MIS_Final_StartWeatherCalmDownCutscene();
 	};
 };
