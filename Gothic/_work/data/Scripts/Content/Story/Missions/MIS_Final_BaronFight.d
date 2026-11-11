@@ -41,11 +41,9 @@ func void MIS_Final_MonitorBaronFight()
         
         Final_BaronFightResolved = true;
         FF_Remove(MIS_Final_MonitorBaronFight);
-        if !Final_GrottoTrialogueFinished
-        {
-            Final_GrottoTrialogueFinished = true;
-            RiggerMoral_FinalizeConfrontation();
-        };
+
+        assert(Final_GrottoTrialogueFinished, "GrottoTrialogue should be Finished upon Baron death");
+        
         if Hlp_IsValidNpc(Rigger) && !Npc_IsDead(Rigger)
         {
             RiggerSelectiveDamage_Deactivate();
