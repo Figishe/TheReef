@@ -51,8 +51,8 @@ func void MIS_Final_EndBaronDeadDialogue(var int decision)
 
 func void DIA_Rigger_AssassinationSuccessNeutralDrop_Info()
 {
-    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_DROP_00_15"); //Сбросим эту штуку в воду, да и все.
-    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_DROP_01_15"); //Может, шторм и правда прекратится. Хоть спокойно уйдем отсюда морем.
+    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_DROP_00_15"); //Сбросим эту штуку на дно, да и все.
+    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_DROP_01_15"); //Посмотрим, правда ли эта штука успокоит море. Неохота тут выжидать погоды ещё три дня.
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_DROP_02_05"); //Воля твоя.
     MIS_Final_EndBaronDeadDialogue(EGG_DROPPED);
 };
@@ -60,7 +60,7 @@ func void DIA_Rigger_AssassinationSuccessNeutralDrop_Info()
 func void DIA_Rigger_AssassinationSuccessNeutralLower_Info()
 {
     AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_LOWER_00_15"); //Спустим в воду, ровно как Барон хотел.
-    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_LOWER_01_15"); //Может, шторм и правда прекратится. Тогда его и к лодке сможем подцепить.
+    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_LOWER_01_15"); //Посмотрим, правда ли эта штука успокоит море. И правда ли её можно прицепить к лодке.
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_LOWER_02_05"); //Воля твоя.
     MIS_Final_EndBaronDeadDialogue(EGG_LOWERED);
 };
@@ -109,7 +109,7 @@ func void DIA_Rigger_AssassinationBaronDead_Info()
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_01_05"); //А знаешь, решай ты. Я что-то запутался уже.
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_02_05"); //Штука явно ценная, но с ней вон и целый корабль не совладал.
         Info_ClearChoices(DIA_Rigger_AssassinationBaronDead);
-        Info_AddChoice(DIA_Rigger_AssassinationBaronDead, "Сбросим эту штуку в воду, да и все.", DIA_Rigger_AssassinationSuccessNeutralDrop_Info);
+        Info_AddChoice(DIA_Rigger_AssassinationBaronDead, "Сбросим эту штуку на дно, да и все.", DIA_Rigger_AssassinationSuccessNeutralDrop_Info);
         Info_AddChoice(DIA_Rigger_AssassinationBaronDead, "Спустим в воду, ровно как Барон хотел.", DIA_Rigger_AssassinationSuccessNeutralLower_Info);
     };
 };

@@ -628,6 +628,16 @@ func int DIA_Rigger_OutroAssassinationSuccessCrime_Condition()
 func void DIA_Rigger_OutroAssassinationSuccessCrime_Info()
 {
     DiaCAM_Disable();
+
+	if Final_EggDecision == EGG_LOWERED {
+		AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_COMMENT_EGG_LOWERED_00_15"); //Теперь можно подогнать лодку к артефакту.
+		AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_COMMENT_EGG_LOWERED_01_05"); //Откреплять его с цепи - та еще морока будет!
+		AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_COMMENT_EGG_LOWERED_02_15"); //Как бы лодку не потопить...
+	} else if Final_EggDecision == EGG_DROPPED {
+		AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_COMMENT_EGG_DROPPED_00_15"); //Артефакт теперь на дне.
+		AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_COMMENT_EGG_DROPPED_01_05"); //Да и хрен с ним! Одной заботой меньше.
+	};
+
     AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_00_15"); //Натворили мы дел.
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_01_05"); //Барона не найдут. Свидетелей нет. О миссии никто не знает.
     AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_02_15"); //Так меня за прошлые дела в порту снова схватят.
