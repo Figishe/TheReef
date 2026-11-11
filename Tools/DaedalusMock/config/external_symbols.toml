@@ -367,6 +367,14 @@ name = "STR_Upper"
 returns = "string"
 
 [[functions]]
+name = "STR_Len"
+returns = "int"
+
+[[functions]]
+name = "STR_GetCharAt"
+returns = "int"
+
+[[functions]]
 name = "Hlp_StrCmp"
 returns = "int"
 
