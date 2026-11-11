@@ -207,7 +207,9 @@ STORY\Missions\MIS_Final.D
 STORY\Missions\MIS_Final_BaronFight.D
 STORY\Missions\MIS_Final_ObserveEgg.D
 STORY\Missions\MIS_Final_Assassination.D
-STORY\Missions\MIS_Final_Outro.D
+STORY\Missions\MIS_Final_WinchUsed.D
+STORY\Missions\MIS_Final_OutroCutscene.D
+STORY\Missions\MIS_Final_Debug.D
 STORY\Events\ShipChainWinch.d
 STORY\Missions\*.D
 THEREEF\Spawn.D
