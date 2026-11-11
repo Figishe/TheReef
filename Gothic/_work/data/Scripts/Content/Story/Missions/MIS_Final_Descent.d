@@ -598,30 +598,29 @@ func int DIA_Rigger_AssassinationBaronDead_Condition()
         && !Final_LastCutsceneStarted;
 };
 
-// Each normal playthrough can hear only one of the proposal infos.
-func int MIS_Final_GetBaronFightMotive()
-{
-    if Final_AssassinationPasswordUsed
-    {
-        var int heardFear; heardFear = Npc_KnowsInfo(hero, DIA_Rigger_AssassinationProposalFear);
-        var int heardGreed; heardGreed = Npc_KnowsInfo(hero, DIA_Rigger_AssassinationProposalGreed);
-        if heardFear && !heardGreed { return -1; };
-        if heardGreed && !heardFear { return 1; };
-    };
-
-    // Also used for fights started without the password.
-    if RiggerMoral_IsScared() { return -1; };
-    if RiggerMoral_IsGreedy() { return 1; };
-    return 0;
-};
-
 func void DIA_Rigger_AssassinationBaronDead_Info()
 {
-    var int motive; motive = MIS_Final_GetBaronFightMotive();
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_BARON_DEAD_00_05"); //Вот и все.
     AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_BARON_DEAD_01_15"); //И что теперь?
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_BARON_DEAD_02_05"); //Сбросим тело в воду. Пусть кормит рыб.
-    if motive > 0
+
+	// Full outcome matrix:
+	// HANGING, NEUTRAL -> 
+	// HANGING, GREEDY  -> sell
+	// HANGING, SCARED  -> drop
+	// LOWERED, NEUTRAL -> 
+	// LOWERED, GREEDY  -> Rigger dead
+	// LOWERED, SCARED  -> Rigger dead
+	// DROPPED, NEUTRAL -> 
+	// DROPPED, GREEDY  -> Rigger dead
+	// DROPPED, SCARED  -> Rigger dead
+
+	if RiggerMoral_IsNeutral() && Final_EggDecision == EGG_STILL_HANGING
+	{
+		// TODO: Neutral Rigger comments hero initiated fight + winch decision
+		Final_EggDecision = EGG_LOWERED;
+	}
+    else if RiggerMoral_IsGreedy()
     {
         Final_EggDecision = EGG_LOWERED;
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_GREED_00_05"); //А эту хрень зацепим за лодку, как Барон хотел.
@@ -631,17 +630,18 @@ func void DIA_Rigger_AssassinationBaronDead_Info()
         AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_GREED_04_15"); //Человека готов убить, а что с ней делать - не знаешь.
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_GREED_05_05"); //Да покупатель найдется, ты не беспокойся!
     }
-    else if motive < 0
+    else if RiggerMoral_IsScared()
     {
         Final_EggDecision = EGG_DROPPED;
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_FEAR_00_05"); //А эту хрень сбросим на дно!
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_FEAR_01_05"); //Ничего хорошего она не принесет.
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_FEAR_02_05"); //Ее из моря вытащили - там ей и место. Что бы это ни было.
     }
-    else if Final_EggDecision == EGG_STILL_HANGING
+    else
     {
-        Final_EggDecision = EGG_LOWERED;
+		// should be unreachable
     };
+	
     AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_00_15"); //Натворили мы дел.
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_01_05"); //Барона не найдут. Свидетелей нет. О миссии никто не знает.
     AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_02_15"); //Так меня за прошлые дела в порту снова схватят.
@@ -649,6 +649,7 @@ func void DIA_Rigger_AssassinationBaronDead_Info()
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_04_05"); //Да и ты натворил-то пустяк такой!
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_05_05"); //Думаешь, будут теперь по всему королевству искать? Да кому ты нужен!
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_06_05"); //Не отправят тебя в долину рудников, не боись!
+
     AI_StopProcessInfos(self);
     AI_WaitTillEnd(hero, self);
     AI_Function(hero, MIS_Final_StartCutscene);
