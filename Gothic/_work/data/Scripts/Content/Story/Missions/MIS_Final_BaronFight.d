@@ -43,7 +43,7 @@ func void MIS_Final_MonitorBaronFight()
         FF_Remove(MIS_Final_MonitorBaronFight);
 
         assert(Final_GrottoTrialogueFinished, "GrottoTrialogue should be Finished upon Baron death");
-        
+
         if Hlp_IsValidNpc(Rigger) && !Npc_IsDead(Rigger)
         {
             RiggerSelectiveDamage_Deactivate();
@@ -53,7 +53,7 @@ func void MIS_Final_MonitorBaronFight()
             AI_RemoveWeapon(Rigger);
             AI_StartState(Rigger, ZS_ReachPC, 1, "");
         }
-        else if LoadedToReefOutro
+        else
         {
             AI_Wait(hero, 1);
             AI_Output(hero, null, "DIA_HERO_OUTRO_BARON_DEFEATED_00_15"); //Вот и все.
