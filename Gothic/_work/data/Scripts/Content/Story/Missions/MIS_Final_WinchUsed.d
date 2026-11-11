@@ -623,7 +623,7 @@ func void MIS_Final_StageOutroDeckAfterFight()
 
     Npc_ClearAIQueue(Rigger);
     Npc_ExchangeRoutine(Rigger, "outro_baron_dead");
-    AI_Teleport(Rigger, MIS_Final_GetRiggerDeckWaypoint());
+    AI_Teleport(Rigger, Rigger.wp);
     AI_Teleport(hero, FINAL_OUTRO_HERO_WEATHER_WP);
     Final_OutroDeckReady = true;
 };
@@ -642,15 +642,12 @@ func int DIA_Rigger_OutroAssassinationSuccessCrime_Condition()
 {
     if !LoadedToReefOutro || !Final_OutroDeckReady || Final_LastCutsceneStarted { return false; };
 
-    return (Npc_GetDistToWP(hero, FINAL_OUTRO_HERO_WEATHER_WP) <= Dist_WaypointClose)
-        && (Npc_GetDistToWP(self, MIS_Final_GetRiggerDeckWaypoint()) <= Dist_WaypointClose);
+    return (Npc_GetDistToWP(self, self.wp) <= Dist_WaypointClose);
 };
 
 func void DIA_Rigger_OutroAssassinationSuccessCrime_Info()
 {
     DiaCAM_Disable();
-    hero.wp = FINAL_OUTRO_HERO_WEATHER_WP;
-    AI_AlignToWP(hero);
     AI_AlignToWP(self);
     AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_00_15"); //Натворили мы дел.
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_01_05"); //Барона не найдут. Свидетелей нет. О миссии никто не знает.
