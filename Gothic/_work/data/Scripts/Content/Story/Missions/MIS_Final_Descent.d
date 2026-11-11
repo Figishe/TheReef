@@ -592,9 +592,8 @@ instance DIA_Rigger_AssassinationBaronDead (C_INFO)
 
 func int DIA_Rigger_AssassinationBaronDead_Condition()
 {
-    if !Final_BaronFightResolved || Final_BaronKilledBeforeOutro { return false; };
-
-    return Npc_IsDead(Baron)
+    return Final_BaronFightResolved
+        && Npc_IsDead(Baron)
         && !Npc_IsDead(self)
         && !Final_LastCutsceneStarted;
 };
