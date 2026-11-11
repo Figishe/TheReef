@@ -18,3 +18,13 @@ var int Final_RiggerDestiny;
 const int RIGGER_DESTINY_SURVIVED = 0;
 const int RIGGER_DESTINY_KILLED_IN_FIGHT = 1;
 const int RIGGER_DESTINY_FEEDING_FISH = 2;
+
+var int ShipChainWinch_ChoiceActive;
+
+func void MIS_Final_QueueWinchScene(var int decision)
+{
+    if Final_EggDecision != EGG_STILL_HANGING { return; };
+    ShipChainWinch_ChoiceActive = false;
+    Final_EggDecision = decision;
+    FF_ApplyOnceExt(MIS_Final_StartWinchScene, 0, -1);
+};

@@ -260,10 +260,20 @@ func void Rtn_outro_default_102 ()
 	TA_FollowPC			(23,00,	24,00,"SHIP_GROTTO_RIGGER");     
 };
 
+func string MIS_Final_GetRiggerDeckWaypoint()
+{
+    if GetWaypointPtrByName("SHIP_WINCH_RIGGER_OBSERVE_WEATHER")
+    {
+        return "SHIP_WINCH_RIGGER_OBSERVE_WEATHER";
+    };
+    return "SHIP_WINCH_HERO_004";
+};
+
 func void Rtn_outro_baron_dead_102 ()
-{	
-	TA_FollowPC			(00,00,	23,00,"SHIP_GROTTO_RIGGER");    
-	TA_FollowPC			(23,00,	24,00,"SHIP_GROTTO_RIGGER");     
+{
+    var string waypoint; waypoint = MIS_Final_GetRiggerDeckWaypoint();
+    TA_Stand(00,00, 23,00, waypoint);
+    TA_Stand(23,00, 24,00, waypoint);
 };
 
 func void Rtn_outro_baron_alive_102 ()

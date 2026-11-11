@@ -763,6 +763,14 @@ name = "AI_AlignToWP"
 returns = "void"
 
 [[functions]]
+name = "AI_GotoFP"
+returns = "void"
+
+[[functions]]
+name = "AI_AlignToFP"
+returns = "void"
+
+[[functions]]
 name = "AI_DrawWeapon"
 returns = "void"
 

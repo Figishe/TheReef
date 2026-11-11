@@ -1,5 +1,3 @@
-var int ShipChainWinch_ChoiceActive;
-
 func void CARGO_SHIP_WINCH_USE_REPAIR_SOUND()
 {
     Snd_Play3D(hero, "CS_IAO_ME_WO");
@@ -22,13 +20,13 @@ func int CARGO_SHIP_WINCH_USE_CONDITION()
 		return false;
 	};
 
-    // The important victory dialogue owns the ending after the fight.
-    if Final_BaronFightResolved || Npc_IsDead(Baron) { return false; };
-
     if Final_EggDecision != EGG_STILL_HANGING
     {
         return false;
     };
+
+    // A living Rigger starts the winch scene from the victory dialogue.
+    if Npc_IsDead(Baron) && !Npc_IsDead(Rigger) { return false; };
 
 	if (Final_GrottoTrialogueFinished)
 	{
@@ -97,58 +95,110 @@ func int DIA_CHAIN_Choice_Condition()
 
 func void MIS_Final_PrepareSpeakerForWinchScene()
 {
-    hero.name = NPC_Baron_NAME; // dirty hack for subtitles
-    AI_StopProcessInfos(hero);
+    // The player is the voice source at the camera position.
+    if !Npc_IsDead(Baron)
+    {
+        hero.name = NPC_Baron_NAME;
+    }
+    else if !Npc_IsDead(Rigger)
+    {
+        hero.name = NPC_Rigger_NAME;
+    };
     AI_Teleport(hero, "CHAIN_CAM_VOICE_POS");
 };
 
-func void MIS_Final_StartChainLoweredTimeline()
+func void MIS_Final_QueueBaronWinchDirections()
 {
-    Wld_SendTrigger ("CHAIN_LOWER");
-    Snd_Play("GATE_START");
     AI_Wait(hero, 3);
     AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_03_10"); //Спускай!
     AI_Wait(hero, 1);
-	AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_01_10"); //Еще!
+    AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_01_10"); //Еще!
     AI_Wait(hero, 1);
-	AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_02_10"); //Давай еще ниже!
+    AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_02_10"); //Давай еще ниже!
     AI_Wait(hero, 3);
     AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_04_10"); //Стоп!
     AI_Wait(hero, 1);
     AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_00_10"); //Отлично! Спускайся!
+};
+
+func void MIS_Final_QueueRiggerWinchDirections()
+{
+    AI_Wait(hero, 3);
+    AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_00_05"); //Еще!
+    AI_Wait(hero, 1);
+    AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_01_05"); //Давай еще ниже!
+    AI_Wait(hero, 1);
+    AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_02_05"); //Спускай!
+    AI_Wait(hero, 3);
+    AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_03_05"); //Стоп!
+    AI_Wait(hero, 1);
+    AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_04_05"); //Отлично! Спускайся!
+};
+
+func void MIS_Final_StartChainLoweredTimeline()
+{
+    Wld_SendTrigger("CHAIN_LOWER");
+    Snd_Play("GATE_START");
+
+    if !Npc_IsDead(Baron)
+    {
+        MIS_Final_QueueBaronWinchDirections();
+    }
+    else if !Npc_IsDead(Rigger)
+    {
+        MIS_Final_QueueRiggerWinchDirections();
+    }
+    else
+    {
+        AI_Wait(hero, 9);
+    };
     AI_Function(hero, MIS_Final_TransitionToOutro);
 };
 
 func void MIS_Final_StartChainDroppedTimeline()
 {
-    Wld_SendTrigger ("CHAIN_DROP");
+    Wld_SendTrigger("CHAIN_DROP");
     Snd_Play("GATE_START");
     AI_Wait(hero, 1.65);
     AI_Function_S(hero, Snd_Play, "FALLINTOWATER");
     AI_Wait(hero, 0.5);
-    AI_Output(hero, null, "DIA_BARON_WINCH_DROPPED_REACTION_00_10"); //Ты что наделал? Идиот!
+    if !Npc_IsDead(Baron)
+    {
+        AI_Output(hero, null, "DIA_BARON_WINCH_DROPPED_REACTION_00_10"); //Ты что наделал? Идиот!
+    };
     AI_Wait(hero, 2);
     AI_Function(hero, MIS_Final_TransitionToOutro);
 };
 
+func void MIS_Final_StartWinchScene()
+{
+    // A grotto dialogue must release the hero before the cinematic teleports him.
+    if !MIS_Final_IsDialogueFinished() { return; };
+    FF_Remove(MIS_Final_StartWinchScene);
+
+    MIS_Final_PrepareSpeakerForWinchScene();
+    if Final_EggDecision == EGG_LOWERED
+    {
+        Wld_SendTrigger("CAM_CHAIN_LOWER");
+        FF_ApplyOnceExtGT(MIS_Final_StartChainLoweredTimeline, 100, 1);
+    }
+    else
+    {
+        Wld_SendTrigger("CAM_CHAIN_DROP");
+        FF_ApplyOnceExtGT(MIS_Final_StartChainDroppedTimeline, 100, 1);
+    };
+};
+
 func void DIA_CHAIN_Lower_Info()
 {
-    ShipChainWinch_ChoiceActive = false;
-    Final_EggDecision = EGG_LOWERED;
-
-    Wld_SendTrigger ("CAM_CHAIN_LOWER");
-    MIS_Final_PrepareSpeakerForWinchScene();
-    FF_ApplyOnceExtGT(MIS_Final_StartChainLoweredTimeline, 100, 1);    
+    AI_StopProcessInfos(hero);
+    MIS_Final_QueueWinchScene(EGG_LOWERED);
 };
 
 func void DIA_CHAIN_Drop_Info()
 {
-    ShipChainWinch_ChoiceActive = false;
-    Final_EggDecision = EGG_DROPPED;
-
-    Wld_SendTrigger ("CAM_CHAIN_DROP");
-    MIS_Final_PrepareSpeakerForWinchScene();
-    FF_ApplyOnceExtGT(MIS_Final_StartChainDroppedTimeline, 100, 1);   
+    AI_StopProcessInfos(hero);
+    MIS_Final_QueueWinchScene(EGG_DROPPED);
 };
 
 INSTANCE DIA_CHAIN_Lower (C_INFO)

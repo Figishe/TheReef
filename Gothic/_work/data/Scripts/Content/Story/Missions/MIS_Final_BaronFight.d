@@ -41,16 +41,21 @@ func void MIS_Final_MonitorBaronFight()
         
         Final_BaronFightResolved = true;
         FF_Remove(MIS_Final_MonitorBaronFight);
+        if !Final_GrottoTrialogueFinished
+        {
+            Final_GrottoTrialogueFinished = true;
+            RiggerMoral_FinalizeConfrontation();
+        };
         if Hlp_IsValidNpc(Rigger) && !Npc_IsDead(Rigger)
         {
             RiggerSelectiveDamage_Deactivate();
-            // Resume normal perceptions; the important victory info owns the ending.
+            // Resume normal perceptions so Rigger can start the victory dialogue.
             Npc_ClearAIQueue(Rigger);
             Npc_SetPermAttitude(Rigger, ATT_FRIENDLY);
             AI_RemoveWeapon(Rigger);
             AI_StartState(Rigger, ZS_ReachPC, 1, "");
         }
-        else
+        else if LoadedToReefOutro
         {
             AI_Wait(hero, 1);
             AI_Output(hero, null, "DIA_HERO_OUTRO_BARON_DEFEATED_00_15"); //Вот и все.
