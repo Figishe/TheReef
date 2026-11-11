@@ -129,7 +129,7 @@ func void MIS_Final_QueueRiggerWinchDirections()
     AI_Wait(hero, 3);
     AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_03_05"); //Стоп!
     AI_Wait(hero, 1);
-    AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_04_05"); //Отлично! Спускайся!
+    AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_04_05"); //Отлично!
 };
 
 func void MIS_Final_StartChainLoweredTimeline()

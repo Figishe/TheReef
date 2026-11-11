@@ -94,7 +94,7 @@ func void DIA_FinalCutscene_Info()
                     AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_GREED_01_15"); //Или все было наоборот?
                     AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_GREED_02_15"); //Так или иначе, теперь золото уже не имеет для него значения.
                 } else if RiggerMoral_IsScared() {
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_FEAR_00_15"); //Он правда пытался добраться до цепи по скале? Зачем? Это же глупо.
+                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_FEAR_00_15"); //Он правда полез прямо к артефакту на глазах у Барона?
                     AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_FEAR_01_15"); //Или все было совсем не так?
                     AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_FEAR_02_15"); //Так или иначе, артефакт действительно оказался для него роковым.
                     AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_FEAR_03_15"); //Самосбывающееся пророчество.
