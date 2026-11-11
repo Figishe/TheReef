@@ -353,13 +353,12 @@ func void MIS_Final_EndGrottoDialogue()
 
 func int MIS_Final_CanSayAssassinationPassword()
 {
-	if Final_BaronFightResolved || Final_BaronKilledBeforeOutro { return false; };
-
 	return RiggerAssassinationPlayerAgreed
 		&& Npc_KnowsInfo(hero, DIA_Rigger_Egg)
 		&& !Final_AssassinationPasswordUsed
 		&& !Npc_IsDead(Rigger)
 		&& !Npc_IsDead(Baron)
+		&& !Final_BaronFightResolved
 		&& !Final_LastCutsceneStarted;
 };
 
