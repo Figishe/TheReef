@@ -87,7 +87,10 @@ func void DIA_FinalCutscene_Info()
                     AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_FEAR_01_15"); //Можно ли сказать, что артефакт и погубил его?
                 };
             } else if Final_RiggerDestiny == RIGGER_DESTINY_FEEDING_FISH {
-                AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_00_15"); //Канат мертв. Как сказал Барон, сорвался со скалы.
+                AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_00_15"); //Канат мертв.
+                if Npc_KnowsInfo(hero, DIA_Baron_OutroRiggerDeadFear) || Npc_KnowsInfo(hero, DIA_Baron_OutroRiggerDeadGreed) {
+                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_01_15"); //Как сказал Барон, сорвался со скалы.
+                };
                 if RiggerMoral_IsGreedy()
                 {
                     AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_GREED_00_15"); //Он напал на Барона в одиночку? Зачем? Это же глупо.
