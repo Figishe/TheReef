@@ -536,7 +536,7 @@ instance DIA_Rigger_EggLadderHint (C_INFO)
 
 func int DIA_Rigger_EggLadderHint_Condition()
 {
-	if MIS_Final_status != MIS_ACTIVE || Final_BaronFightResolved { return false; };
+	if MIS_Final_status != MIS_ACTIVE { return false; };
 	if Final_EggDecision != EGG_STILL_HANGING { return false; };
 	return Npc_KnowsInfo(hero, DIA_Baron_EggLetsUseWinch);
 };
