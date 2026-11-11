@@ -109,7 +109,7 @@ func void DIA_Rigger_AssassinationBaronDead_Info()
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_01_05"); //А знаешь, решай ты. Я что-то запутался уже.
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_02_05"); //Штука явно ценная, но с ней вон и целый корабль не совладал.
         Info_ClearChoices(DIA_Rigger_AssassinationBaronDead);
-        Info_AddChoice(DIA_Rigger_AssassinationBaronDead, "Сбросим эту штуку в воду, да и всё.", DIA_Rigger_AssassinationSuccessNeutralDrop_Info);
+        Info_AddChoice(DIA_Rigger_AssassinationBaronDead, "Сбросим эту штуку в воду, да и все.", DIA_Rigger_AssassinationSuccessNeutralDrop_Info);
         Info_AddChoice(DIA_Rigger_AssassinationBaronDead, "Спустим в воду, ровно как Барон хотел.", DIA_Rigger_AssassinationSuccessNeutralLower_Info);
     };
 };
