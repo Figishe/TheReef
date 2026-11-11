@@ -44,8 +44,25 @@ func int DIA_Rigger_AssassinationBaronDead_Condition()
 
 func void MIS_Final_EndBaronDeadDialogue(var int decision)
 {
+    Info_ClearChoices(DIA_Rigger_AssassinationBaronDead);
     AI_StopProcessInfos(self);
     MIS_Final_QueueWinchScene(decision);
+};
+
+func void DIA_Rigger_AssassinationSuccessNeutralDrop_Info()
+{
+    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_DROP_00_15"); //Сбросим эту штуку в воду, да и все.
+    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_DROP_01_15"); //Может, шторм и правда прекратится. Хоть спокойно уйдем отсюда морем.
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_DROP_02_05"); //Воля твоя.
+    MIS_Final_EndBaronDeadDialogue(EGG_DROPPED);
+};
+
+func void DIA_Rigger_AssassinationSuccessNeutralLower_Info()
+{
+    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_LOWER_00_15"); //Спустим в воду, ровно как Барон хотел.
+    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_LOWER_01_15"); //Может, шторм и правда прекратится. Тогда его и к лодке сможем подцепить.
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_LOWER_02_05"); //Воля твоя.
+    MIS_Final_EndBaronDeadDialogue(EGG_LOWERED);
 };
 
 func void DIA_Rigger_AssassinationBaronDead_Info()
@@ -91,52 +108,8 @@ func void DIA_Rigger_AssassinationBaronDead_Info()
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_00_05"); //Так и что теперь будем делать с этим яйцом?
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_01_05"); //Решай ты. Я что-то запутался уже, то ли бояться его стоит, то ли красть.
         AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_02_05"); //Штука явно ценная, но с ней вон и целый корабль не совладал.
+        Info_ClearChoices(DIA_Rigger_AssassinationBaronDead);
+        Info_AddChoice(DIA_Rigger_AssassinationBaronDead, "Спустим в воду, ровно как Барон хотел.", DIA_Rigger_AssassinationSuccessNeutralLower_Info);
+        Info_AddChoice(DIA_Rigger_AssassinationBaronDead, "Сбросим эту штуку в воду, да и всё.", DIA_Rigger_AssassinationSuccessNeutralDrop_Info);
     };
-};
-
-func int MIS_Final_NeutralWinchChoice_Condition()
-{
-    return Final_BaronFightResolved
-        && !LoadedToReefOutro
-        && Final_EggDecision == EGG_STILL_HANGING
-        && Npc_KnowsInfo(hero, DIA_Rigger_AssassinationBaronDead)
-        && RiggerMoral_IsNeutral();
-};
-
-instance DIA_Rigger_AssassinationSuccessNeutralDrop (C_INFO)
-{
-    npc = NPC_Rigger;
-    nr = 1;
-    condition = MIS_Final_NeutralWinchChoice_Condition;
-    information = DIA_Rigger_AssassinationSuccessNeutralDrop_Info;
-    permanent = false;
-    important = false;
-    description = "Сбросим эту штуку в воду, да и всё.";
-};
-
-func void DIA_Rigger_AssassinationSuccessNeutralDrop_Info()
-{
-    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_DROP_00_15"); //Сбросим эту штуку в воду, да и все.
-    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_DROP_01_15"); //Может, шторм и правда прекратится. Хоть спокойно уйдем отсюда морем.
-    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_DROP_02_05"); //Воля твоя.
-    MIS_Final_EndBaronDeadDialogue(EGG_DROPPED);
-};
-
-instance DIA_Rigger_AssassinationSuccessNeutralLower (C_INFO)
-{
-    npc = NPC_Rigger;
-    nr = 2;
-    condition = MIS_Final_NeutralWinchChoice_Condition;
-    information = DIA_Rigger_AssassinationSuccessNeutralLower_Info;
-    permanent = false;
-    important = false;
-    description = "Спустим в воду, ровно как Барон хотел.";
-};
-
-func void DIA_Rigger_AssassinationSuccessNeutralLower_Info()
-{
-    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_LOWER_00_15"); //Спустим в воду, ровно как Барон хотел.
-    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_LOWER_01_15"); //Может, шторм и правда прекратится. Тогда его и к лодке сможем подцепить.
-    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_LOWER_02_05"); //Воля твоя.
-    MIS_Final_EndBaronDeadDialogue(EGG_LOWERED);
 };

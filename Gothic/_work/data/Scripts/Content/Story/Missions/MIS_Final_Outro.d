@@ -859,8 +859,6 @@ func void MIS_Debug_Clear_Final()
     Final_AssassinationPasswordUsed = false;
     MIS_Debug_SetKnowsInfo(DIA_Rigger_AssassinationSayPassword, false);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_AssassinationBaronDead, false);
-    MIS_Debug_SetKnowsInfo(DIA_Rigger_AssassinationSuccessNeutralDrop, false);
-    MIS_Debug_SetKnowsInfo(DIA_Rigger_AssassinationSuccessNeutralLower, false);
 	MIS_Debug_Clear_FinalOutro();
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_Egg, false);
 	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionBreak, false);
