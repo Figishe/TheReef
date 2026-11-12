@@ -155,7 +155,7 @@ instance REEF_ARMOR_BARON(C_Item)
 	TEXT[5]					=	NAME_Value;				COUNT[5]	= value;
 };
 
-instance RF_ARMOR_RIGGER(C_Item)
+instance RF_ARMOR_RIGGER_WITH_ROPES(C_Item)
 {
 	name 					= RF_ARMOR_RIGGER_NAME;
 
@@ -172,13 +172,36 @@ instance RF_ARMOR_RIGGER(C_Item)
 	wear 					= WEAR_TORSO;
 
 	visual 					= "orgl.3ds";
-	visual_change 			= "Hum_RIGGER_ARMOR.asc";
-	visual_skin 				= 0;
+	visual_change 			= "Hum_RIGGER_CLOTH_W_ROPES.asc";
+	visual_skin 			= 0;
 	material 				= MAT_LEATHER;
 
 	description				= name;
 };
 
+instance RF_ARMOR_RIGGER_NO_ROPES(C_Item)
+{
+	name 					= RF_ARMOR_RIGGER_NAME;
+
+	mainflag 				= ITEM_KAT_ARMOR;
+	flags 					= ITEM_MISSION;
+
+	protection [PROT_EDGE]	= 32;
+	protection [PROT_BLUNT]	= 18;
+	protection [PROT_POINT]	= 5;
+	protection [PROT_FIRE]	= 5;
+	protection [PROT_MAGIC]	= 0;
+
+	value 					= 0;
+	wear 					= WEAR_TORSO;
+
+	visual 					= "orgl.3ds";
+	visual_change 			= "Hum_RIGGER_CLOTH_NO_ROPES.asc";
+	visual_skin 			= 0;
+	material 				= MAT_LEATHER;
+
+	description				= name;
+};
 
 instance RF_ARMOR_HERMIT(C_Item)
 {

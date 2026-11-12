@@ -20,7 +20,7 @@ INSTANCE NPC_Rigger(NPC_DEFAULT)
 	//-------- visuals --------
 	Mdl_SetVisual		(self,"HUMANS.MDS");
 	//				body mesh,				head mesh,				hairmesh,	face-tex,	hair-tex,	skin	
-	Mdl_SetVisualBody (self,"hum_body_Naked0",0, 1,"Hum_Head_FatBald", 39, 2, RF_ARMOR_RIGGER);
+	Mdl_SetVisualBody (self,"hum_body_Naked0",0, 1,"Hum_Head_FatBald", 39, 2, RF_ARMOR_RIGGER_WITH_ROPES);
 
     fight_tactic	=	FAI_HUMAN_STRONG;
 	
@@ -33,7 +33,8 @@ INSTANCE NPC_Rigger(NPC_DEFAULT)
 	//-------- inventory --------
 	EquipItem     (self, ItMwRf_1H_Axe_Rigger);
 	CreateInvItem (self, ItFoSoup);
-	CreateInvItem (self, RiggerToken);
+	CreateInvItem (self, ItFoSoup);
+	CreateInvItem (self, RF_ARMOR_RIGGER_NO_ROPES);
 	CreateInvItems(self, ItFo_Potion_Health_01, 1000);
 	
 	//-------- ai --------
