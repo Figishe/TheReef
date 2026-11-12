@@ -13,6 +13,7 @@ entries = [
     # Keep item declarations in their Reef.src order.
     "Items/Food.d",
     "Items/Melee_Weapons.d",
+    "Items/Potions.d",
     "Items/Ranged_Weapons.d",
     "Items/Weapons.d",
     "Items/ReefItems.d",

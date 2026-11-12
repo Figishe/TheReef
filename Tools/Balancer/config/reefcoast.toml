@@ -8,6 +8,10 @@ melee_critical_chance = 0.10
 ranged_critical_chance = 0.0
 
 # Observed uninterrupted attacks per minute in the current build.
+[resources]
+# Baron clears these two opening encounters.
+excluded_spawn_points = ["ARRIVAL_BEACH_05", "ARRIVAL_PATH_02"]
+
 [attack_rates]
 bow = 52
 melee_2h = 73

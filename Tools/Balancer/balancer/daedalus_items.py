@@ -3,10 +3,11 @@ from __future__ import annotations
 from pathlib import Path
 import warnings
 
+from daedalus_mock.ast import Module
 from daedalus_mock.builtins import UnimplementedBuiltinWarning
 from daedalus_mock.interpreter import Interpreter
 from daedalus_mock.linker import Linker, load_external_symbols
-from daedalus_mock.parser import parse_document
+from daedalus_mock.parser import parse_document, parse_source
 from daedalus_mock.source_loader import load_manifest
 from daedalus_mock.values import RuntimeObject
 
@@ -41,17 +42,65 @@ def _weapon_type(flags: int, constants: dict[str, int], *, ranged: bool) -> str:
     return "ranged" if ranged else "melee"
 
 
-def load_item_definitions(
+def _load_item_interpreter(
     manifest_path: str | Path,
     external_symbols_path: str | Path,
-) -> tuple[dict[str, WeaponDefinition], dict[str, ArmorDefinition]]:
+    extra_modules: tuple[Module, ...] = (),
+) -> Interpreter:
     corpus = load_manifest(manifest_path)
     modules = [parse_document(document) for document in corpus.documents]
+    modules.extend(extra_modules)
     externals = load_external_symbols(external_symbols_path)
 
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", UnimplementedBuiltinWarning)
-        interpreter = Interpreter(Linker(externals).link(modules))
+        return Interpreter(Linker(externals).link(modules))
+
+
+def load_healing_definitions(
+    manifest_path: str | Path,
+    external_symbols_path: str | Path,
+    placed_instances: set[str],
+) -> dict[str, int]:
+    changes: list[tuple[int, int]] = []
+
+    def record_attribute_change(_npc: object, attribute: int, amount: int) -> None:
+        changes.append((attribute, amount))
+
+    interpreter = _load_item_interpreter(
+        manifest_path, external_symbols_path,
+        (parse_source("instance BalancerHealTarget(C_NPC) {};"),),
+    )
+    interpreter.builtin_registry.register("Npc_ChangeAttribute", record_attribute_change)
+    target = interpreter.get_instance("BalancerHealTarget")
+    hitpoints = interpreter.get_global("ATR_HITPOINTS")
+    consumable_categories = {
+        interpreter.get_global("ITEM_KAT_FOOD"),
+        interpreter.get_global("ITEM_KAT_POTIONS"),
+    }
+    healing = {}
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UnimplementedBuiltinWarning)
+        for item in interpreter.instances("C_ITEM"):
+            instance = item.name.upper()
+            if instance not in placed_instances or item["mainflag"] not in consumable_categories:
+                continue
+            callback = item["on_state"][0]
+            if not callback:
+                continue
+            changes.clear()
+            interpreter.call(callback.name, bindings={"self": target, "hero": target})
+            amount = sum(amount for attribute, amount in changes if attribute == hitpoints)
+            if amount > 0:
+                healing[instance] = amount
+    return healing
+
+
+def load_item_definitions(
+    manifest_path: str | Path,
+    external_symbols_path: str | Path,
+) -> tuple[dict[str, WeaponDefinition], dict[str, ArmorDefinition]]:
+    interpreter = _load_item_interpreter(manifest_path, external_symbols_path)
 
     constant_names = (
         "ITEM_KAT_NF",

@@ -53,6 +53,7 @@ def _consume_frame(
     frame: _Frame,
     objects: list[WorldObject],
     waypoints: list[Waypoint],
+    freepoints: list[Waypoint],
     ordinal: int,
 ) -> None:
     header_upper = frame.header.upper()
@@ -70,6 +71,11 @@ def _consume_frame(
     if not raw_position:
         return
     position = _position(raw_position, context=frame.header)
+    if "ZCVOBSPOT" in header_upper:
+        name = fields.get("vobname", "").upper()
+        if name:
+            freepoints.append(Waypoint(name, position))
+        return
     object_id = _object_id(frame.header, ordinal)
 
     if "OCITEM" in header_upper:
@@ -106,6 +112,7 @@ def parse_zen(path: str | Path) -> ZenWorld:
     stack: list[_Frame] = []
     objects: list[WorldObject] = []
     waypoints: list[Waypoint] = []
+    freepoints: list[Waypoint] = []
     ordinal = 0
 
     for line_number, line in enumerate(text.splitlines(), start=1):
@@ -114,7 +121,7 @@ def parse_zen(path: str | Path) -> ZenWorld:
                 raise ValueError(f"Unexpected [] at {zen_path}:{line_number}")
             frame = stack.pop()
             ordinal += 1
-            _consume_frame(frame, objects, waypoints, ordinal)
+            _consume_frame(frame, objects, waypoints, freepoints, ordinal)
             continue
 
         opened = _OPEN_BLOCK.match(line)
@@ -135,5 +142,6 @@ def parse_zen(path: str | Path) -> ZenWorld:
         path=zen_path,
         objects=tuple(objects),
         waypoints=tuple(waypoints),
+        freepoints=tuple(freepoints),
     )
 
