@@ -13,6 +13,7 @@ entries = [
     "Story/Story_Globals.d",
     "TheReef/TheReefStoryGlobals.d",
     "TheReef/RiggerMoral.d",
+    "TheReef/ZonkRules.d",
     "TheReef/RiggerMoralActions.d",
     "Story/NPC_Globals.d",
     "TheReef/RiggerUndying.d",
@@ -48,6 +49,7 @@ entries = [
     "Story/Dialogues/DIA_FoundArmor.d",
     "Story/Dialogues/DIA_Hermit.d",
     "Story/Dialogues/DIA_Rigger.d",
+    "Story/Dialogues/DIA_Rigger_Zonk.d",
 
     "Story/Missions/C_Rigger_SearchPlanksTooFar.d",
     "Story/Missions/MIS_Intro.d",

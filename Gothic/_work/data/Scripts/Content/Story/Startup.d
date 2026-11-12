@@ -21,6 +21,7 @@ func void INIT_GLOBAL()
     InitCorpseDespawnProtection();
     InitUndying();
     InitDialogueSubtitles();
+    InitZonk();
     InitFogZoneVisibility();
     InitInstantDeath();
     InitRiggerUndying();

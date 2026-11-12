@@ -1201,3 +1201,49 @@ returns = "void"
 [[functions]]
 name = "ZS_FollowPC_Loop"
 returns = "int"
+
+# Zonk uses the real integer core in the harness. LeGo rendering, keyboard
+# polling and asynchronous AI execution still require an in-engine check.
+[[functions]]
+name = "_AI_Function"
+returns = "void"
+
+[[functions]]
+name = "MEM_GetSymbolIndex"
+returns = "int"
+
+[[functions]]
+name = "Zonk_UIClose"
+returns = "void"
+
+[[functions]]
+name = "Zonk_UIStatus"
+returns = "void"
+
+[[functions]]
+name = "Zonk_AIShouldBank"
+returns = "int"
+
+[[functions]]
+name = "Zonk_AISelect"
+returns = "void"
+
+[[functions]]
+name = "Zonk_UIRoll"
+returns = "void"
+
+[[functions]]
+name = "Zonk_UISelect"
+returns = "void"
+
+[[functions]]
+name = "Zonk_UIDecide"
+returns = "void"
+
+[[functions]]
+name = "Zonk_UIOpen"
+returns = "void"
+
+[[functions]]
+name = "InitZonk"
+returns = "void"

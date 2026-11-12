@@ -35,6 +35,8 @@ THEREEF\TheReefStoryGlobals.d
 THEREEF\Antistuck.d
 THEREEF\RiggerMoral.D
 THEREEF\RiggerMoralHUD.D
+THEREEF\ZonkRules.d
+THEREEF\ZonkUI.d
 THEREEF\RiggerMoralActions.D
 STORY\NPC_Globals.D
 THEREEF\StoryDebugRuntime.D

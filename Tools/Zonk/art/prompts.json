@@ -1,0 +1,39 @@
+{
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "assets": [
+    {
+      "file": "die_1.png",
+      "prompt": "Use case: stylized-concept. Asset type: standalone 2D game sprite for a medieval dice minigame. One minimalist isometric ivory dice cube, viewed from above, top face a diamond and shallow left/right sides. TOP FACE HAS EXACTLY ONE RED ROUND PIP AT ITS CENTER. Side faces unmarked, no pips. Flat hand-drawn 2D shapes, fine dark brown outline, ivory top and two slightly darker cream side faces, subtle rounded corners. No photorealism, no texture, no text, no numbers, no floor, no ground shadow. Entire object centered in square transparent canvas with generous padding; object occupies about 70 percent of width. Orthographic isometric viewpoint consistent for a set of six dice. Truly transparent background."
+    },
+    {
+      "file": "die_2.png",
+      "reference": "die_1.png",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied minimalist isometric dice sprite. Change ONLY the top-face pip pattern to show value 2: exactly 2 black round pips arranged in the standard dice pattern on the top diamond face, respecting the top plane perspective. Preserve cube silhouette, size, padding, outline, ivory colors, shading, orientation, and unmarked side faces exactly. Remove the original single pip. No text, no numbers, no added objects, no shadow. Transparent background preserved."
+    },
+    {
+      "file": "die_3.png",
+      "reference": "die_1.png",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied minimalist isometric dice sprite. Change ONLY the top-face pip pattern to show value 3: exactly 3 black round pips arranged in the standard dice pattern on the top diamond face, respecting the top plane perspective. Preserve cube silhouette, size, padding, outline, ivory colors, shading, orientation, and unmarked side faces exactly. Remove the original single pip. No text, no numbers, no added objects, no shadow. Transparent background preserved."
+    },
+    {
+      "file": "die_4.png",
+      "reference": "die_1.png",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied minimalist isometric dice sprite. Change ONLY the top-face pip pattern to show value 4: exactly 4 black round pips arranged in the standard dice pattern on the top diamond face, respecting the top plane perspective. Preserve cube silhouette, size, padding, outline, ivory colors, shading, orientation, and unmarked side faces exactly. Remove the original single pip. No text, no numbers, no added objects, no shadow. Transparent background preserved."
+    },
+    {
+      "file": "die_5.png",
+      "reference": "die_1.png",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied minimalist isometric dice sprite. Change ONLY the top-face pip pattern to show value 5: exactly 5 red round pips arranged in the standard dice pattern on the top diamond face, respecting the top plane perspective. Preserve cube silhouette, size, padding, outline, ivory colors, shading, orientation, and unmarked side faces exactly. Remove the original single pip. No text, no numbers, no added objects, no shadow. Transparent background preserved."
+    },
+    {
+      "file": "die_6.png",
+      "reference": "die_1.png",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied minimalist isometric dice sprite. Change ONLY the top-face pip pattern to show value 6: exactly 6 black round pips arranged in the standard dice pattern on the top diamond face, respecting the top plane perspective. Preserve cube silhouette, size, padding, outline, ivory colors, shading, orientation, and unmarked side faces exactly. Remove the original single pip. No text, no numbers, no added objects, no shadow. Transparent background preserved."
+    },
+    {
+      "file": "cup.png",
+      "prompt": "Use case: stylized-concept. Asset type: single standalone 2D game sprite for a medieval dice minigame. A minimalist inverted brown leather dice cup, open rim down on an imaginary table, CLOSED circular base visible at top. Orthographic isometric view from above, matching an isometric dice icon. Broad circular bottom rim and narrower closed top; simple squat tapered cylindrical silhouette, flat warm brown and tan fills, fine dark brown outline, very sparse seam detail. 2D illustration, clean readable at small size. No handle, no lid, no visible opening, no dice, no hands, no table, no text, no ground shadow, no photorealism. Centered complete object in square canvas with generous transparent padding; about 75 percent width. Truly transparent background."
+    }
+  ]
+}
