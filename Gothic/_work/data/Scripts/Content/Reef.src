@@ -19,6 +19,7 @@ AI\AI_INTERN\BALANCING.D
 THEREEF\ReefText.d
 THEREEF\AI_LogToDiary.d
 THEREEF\LogOnscreen.D
+THEREEF\Assert.d
 THEREEF\offsets_G1.D
 THEREEF\MapCoordinates.d
 THEREEF\ProjectileTriggerCollision.d
@@ -204,8 +205,11 @@ STORY\Missions\MIS_Ascent.D
 STORY\Missions\MIS_Cargo.D
 STORY\Missions\MIS_Final.D
 STORY\Missions\MIS_Final_BaronFight.D
-STORY\Missions\MIS_Final_Descent.D
-STORY\Missions\MIS_Final_Outro.D
+STORY\Missions\MIS_Final_ObserveEgg.D
+STORY\Missions\MIS_Final_Assassination.D
+STORY\Missions\MIS_Final_WinchUsed.D
+STORY\Missions\MIS_Final_OutroCutscene.D
+STORY\Missions\MIS_Final_Debug.D
 STORY\Events\ShipChainWinch.d
 STORY\Missions\*.D
 THEREEF\Spawn.D

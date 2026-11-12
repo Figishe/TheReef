@@ -1001,6 +1001,10 @@ name = "FF_RemoveAll"
 returns = "void"
 
 [[functions]]
+name = "MEM_AssertFail"
+returns = "void"
+
+[[functions]]
 name = "MEM_GetModOpt"
 returns = "string"
 

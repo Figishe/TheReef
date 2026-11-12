@@ -222,7 +222,7 @@ func void DIA_Rigger_Hello_Info()
         AI_Output(self, hero, "DIA_RIGGER_RIGGER_HELLO_01_05"); //Конечно. Ты ведь мне должен за выпивку. Как ты отдашь долг, если будешь сидеть в темнице? Или того хуже - уплывешь на Хоринис.
         AI_Output(self, hero, "DIA_RIGGER_RIGGER_HELLO_02_05"); //Лодка выдержит, я проверил. Ты сам-то готов?
         AI_Output(hero, self, "DIA_RIGGER_RIGGER_HELLO_03_15"); //Все весьма сумбурно. Но не похоже, чтобы у меня был выбор.
-        AI_LogToDiary(TOPIC_GLOBAL, "Мой знакомый, Канат, тоже в деле. Он взял верёвки - значит, куда-то придется лезть. Впрочем, как и всегда - он в этом специалист.");
+        AI_LogToDiary(TOPIC_GLOBAL, "Мой знакомый, Канат, тоже в деле. Он взял веревки - значит, куда-то придется лезть. Впрочем, как и всегда - он в этом специалист.");
         AI_WaitTillEnd(Baron, hero);
         AI_TurnToNpc(Baron, hero);
         AI_Output(Baron, hero, "DIA_RIGGER_RIGGER_HELLO_04_10"); //Хватит болтать! Спускайте лодку! За дело!

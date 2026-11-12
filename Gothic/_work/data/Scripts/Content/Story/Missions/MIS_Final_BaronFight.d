@@ -26,6 +26,33 @@ func void MIS_Final_RiggerAttacksBaron()
     Npc_SetPermAttitude(Baron, ATT_HOSTILE);
 };
 
+func void MIS_Final_HandleBaronDeath()
+{
+    assert(Final_GrottoTrialogueFinished, "GrottoTrialogue should be Finished upon Baron death");
+
+    if Npc_IsDead(Rigger) && Final_RiggerDestiny == RIGGER_DESTINY_SURVIVED // survived till now
+    {
+        Final_RiggerDestiny = RIGGER_DESTINY_KILLED_IN_FIGHT;
+    };
+
+    if Hlp_IsValidNpc(Rigger) && !Npc_IsDead(Rigger)
+    {
+        RiggerSelectiveDamage_Deactivate();
+        // Resume normal perceptions so Rigger can start the victory dialogue.
+        Npc_ClearAIQueue(Rigger);
+        Npc_SetPermAttitude(Rigger, ATT_FRIENDLY);
+        AI_RemoveWeapon(Rigger);
+        AI_StartState(Rigger, ZS_ReachPC, 1, "");
+    }
+    else
+    {
+        AI_Wait(hero, 1);
+        AI_Output(hero, null, "DIA_HERO_OUTRO_BARON_DEFEATED_00_15"); //Вот и все.
+        AI_Wait(hero, 1);
+        AI_Function(hero, MIS_Final_StartCutscene);
+    };
+};
+
 func void MIS_Final_MonitorBaronFight()
 {
     if Final_LastCutsceneStarted || Final_BaronFightResolved { return; };
@@ -34,34 +61,9 @@ func void MIS_Final_MonitorBaronFight()
     // Check death before attitude: even a lethal first hit must finish the branch.
     if Npc_IsDead(Baron)
     {
-        if Npc_IsDead(Rigger) && Final_RiggerDestiny == RIGGER_DESTINY_SURVIVED // survived till now
-        {
-            Final_RiggerDestiny = RIGGER_DESTINY_KILLED_IN_FIGHT;
-        };
-        
         Final_BaronFightResolved = true;
         FF_Remove(MIS_Final_MonitorBaronFight);
-        if !Final_GrottoTrialogueFinished
-        {
-            Final_GrottoTrialogueFinished = true;
-            RiggerMoral_FinalizeConfrontation();
-        };
-        if Hlp_IsValidNpc(Rigger) && !Npc_IsDead(Rigger)
-        {
-            RiggerSelectiveDamage_Deactivate();
-            // Resume normal perceptions so Rigger can start the victory dialogue.
-            Npc_ClearAIQueue(Rigger);
-            Npc_SetPermAttitude(Rigger, ATT_FRIENDLY);
-            AI_RemoveWeapon(Rigger);
-            AI_StartState(Rigger, ZS_ReachPC, 1, "");
-        }
-        else if LoadedToReefOutro
-        {
-            AI_Wait(hero, 1);
-            AI_Output(hero, null, "DIA_HERO_OUTRO_BARON_DEFEATED_00_15"); //Вот и все.
-            AI_Wait(hero, 1);
-            AI_Function(hero, MIS_Final_StartCutscene);
-        };
+        MIS_Final_HandleBaronDeath();
         return;
     };
 

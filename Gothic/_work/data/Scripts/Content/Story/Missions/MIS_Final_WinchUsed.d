@@ -1,5 +1,4 @@
 const string FINAL_OUTRO_HERO_WEATHER_WP = "SHIP_WINCH_HERO_OBSERVE_WEATHER";
-var int Final_OutroDeckReady;
 
 func int MIS_Final_IsDialogueFinished()
 {
@@ -12,11 +11,6 @@ func int MIS_Final_IsDialogueFinished()
 func void MIS_Final_TransitionToOutro()
 {
 	Final_BaronKilledBeforeOutro = Npc_IsDead(Baron);
-    if Final_BaronKilledBeforeOutro && Npc_IsDead(Rigger)
-        && Final_RiggerDestiny == RIGGER_DESTINY_SURVIVED
-    {
-        Final_RiggerDestiny = RIGGER_DESTINY_KILLED_IN_FIGHT;
-    };
 	hero.name = "Я"; // restore original name same as in PC_Hero; was modified by MIS_Final_PrepareSpeakerForWinchScene 
 	AI_Teleport(hero, "REEFOUTRO");
 };
@@ -40,10 +34,12 @@ func void MIS_Final_PrintDebugStatus()
         message = ConcatStrings(message, ", Baron alive");
     };
 
-    if Final_RiggerDestiny != RIGGER_DESTINY_SURVIVED {
-        message = ConcatStrings(message, ", Rigger dead");
+    if Final_RiggerDestiny == RIGGER_DESTINY_KILLED_IN_FIGHT {
+        message = ConcatStrings(message, ", Rigger killed in fight");
+	} else if Final_RiggerDestiny == RIGGER_DESTINY_FEEDING_FISH {
+		message = ConcatStrings(message, ", Rigger is feeding fish");
     } else {
-        message = ConcatStrings(message, ", Rigger alive");
+        message = ConcatStrings(message, ", Rigger survived");
     };
 
     LogOnscreen(message);
@@ -60,9 +56,9 @@ func void DIA_Hero_ObserveWeatherBaronRage_Info()
 	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_BARON_RAGE_01_15"); //Тут уже словами не поможешь. Придется драться.
 };
 
-func void MIS_Final_EnableOutroDeckDialogue()
+func void MIS_Final_FinishWeatherCalmDownCutscene() 
 {
-    Final_OutroDeckReady = true;
+	Final_WeatherCalmDownCutsceneActive = false;
 };
 
 func void DIA_Hero_ObserveWeather_Info()
@@ -72,24 +68,22 @@ func void DIA_Hero_ObserveWeather_Info()
 	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_COMMENT_01_15"); //Совпадение?
 	AI_PlayAni(hero, "R_SCRATCHLSHOULDER");
 
-	if Final_BaronKilledBeforeOutro
-	{
-		if Final_RiggerDestiny == RIGGER_DESTINY_SURVIVED
-		{
-			AI_Function(hero, MIS_Final_EnableOutroDeckDialogue);
-		}
-		else
-		{
+	if Final_BaronKilledBeforeOutro {
+		if Final_RiggerDestiny != RIGGER_DESTINY_SURVIVED {
+			// this branch is probably unreachable
+			AI_Function(hero, MIS_Final_FinishWeatherCalmDownCutscene);
 			AI_Function(hero, MIS_Final_StartCutscene);
+			return;
 		};
-	}
-	else if Final_EggDecision == EGG_LOWERED
-	{
-		DIA_Hero_ObserveWeatherBaronPlan_Info();
-	}
-	else if Final_EggDecision == EGG_DROPPED{
-		DIA_Hero_ObserveWeatherBaronRage_Info();
-	};
+	} else {
+		if Final_EggDecision == EGG_LOWERED {
+			DIA_Hero_ObserveWeatherBaronPlan_Info();
+		} else if Final_EggDecision == EGG_DROPPED {
+			DIA_Hero_ObserveWeatherBaronRage_Info();
+		};
+	}; 
+
+	AI_Function(hero, MIS_Final_FinishWeatherCalmDownCutscene); // after all nested AI calls
 };
 
 func void MIS_Final_StartWeatherCalmDownCutsceneCamera()
@@ -102,6 +96,7 @@ func void MIS_Final_StartWeatherCalmDownCutscene()
 {
 	LogMessage("MIS_Final_StartWeatherCalmDownCutscene");
 	Final_WeatherCalmDownCutsceneStarted = true;
+	Final_WeatherCalmDownCutsceneActive = true;
 	FF_ApplyOnceExtGT(MIS_Final_StartWeatherCalmDownCutsceneCamera, 100, 1);
 	
 };
@@ -119,12 +114,7 @@ func void MIS_Final_Outro_SpawnDeadRigger()
 func void MIS_Final_Outro_SpawnAliveRigger()
 {
 	LogMessage("MIS_Final_Outro_SpawnAliveRigger");
-	var string waypoint; waypoint = "SHIP_GROTTO_RIGGER";
-	if Final_BaronKilledBeforeOutro
-	{
-		waypoint = MIS_Final_GetRiggerDeckWaypoint();
-	};
-	Wld_InsertNpc(NPC_Rigger, waypoint);
+	Wld_InsertNpc(NPC_Rigger, "SHIP_GROTTO_RIGGER");
 	Rigger = Hlp_GetNpc(NPC_Rigger);
 
 	if Final_BaronKilledBeforeOutro {
@@ -149,7 +139,10 @@ func void MIS_Final_Outro_SpawnAliveBaron()
 
 func void MIS_Final_SpawnOutroCharacters()
 {
-	if !Final_BaronKilledBeforeOutro {
+	if Final_BaronKilledBeforeOutro {
+		LogMessage("Baron was killed before outro: he is feeding fish now");
+        MIS_Final_Outro_SpawnAliveRigger();
+	} else {
 		MIS_Final_Outro_SpawnAliveBaron();
 		if RiggerMoral_IsGreedy() || RiggerMoral_IsScared() {
 			LogMessage("Rigger moral was unstable: he is dead now");
@@ -194,13 +187,8 @@ func void MIS_Final_InitOutro()
 
 	if !Final_WeatherCalmDownCutsceneStarted
 	{
-		// The deck waypoint lookup needs the world bindings initialized by INIT_GLOBAL.
-		if Final_BaronKilledBeforeOutro && Final_RiggerDestiny == RIGGER_DESTINY_SURVIVED
-		{
-			MIS_Final_Outro_SpawnAliveRigger();
-		};
 		MIS_Final_StartWeatherCalmDownCutscene();
-	};
+    };
 };
 
 func void MIS_Final_StartupOutro()
@@ -629,18 +617,6 @@ func void DIA_Baron_OutroHeroDecisionObey_Info()
 // Baron is dead: the last exchange takes place on the deck of ReefOutro.
 // -----------------------------------------------------------------------------
 
-func void MIS_Final_StageOutroDeckAfterFight()
-{
-    if !MIS_Final_IsDialogueFinished() { return; };
-    FF_Remove(MIS_Final_StageOutroDeckAfterFight);
-
-    Npc_ClearAIQueue(Rigger);
-    Npc_ExchangeRoutine(Rigger, "outro_baron_dead");
-    AI_Teleport(Rigger, MIS_Final_GetRiggerDeckWaypoint());
-    AI_Teleport(hero, FINAL_OUTRO_HERO_WEATHER_WP);
-    Final_OutroDeckReady = true;
-};
-
 instance DIA_Rigger_OutroAssassinationSuccessCrime (C_INFO)
 {
     npc = NPC_Rigger;
@@ -653,18 +629,25 @@ instance DIA_Rigger_OutroAssassinationSuccessCrime (C_INFO)
 
 func int DIA_Rigger_OutroAssassinationSuccessCrime_Condition()
 {
-    if !LoadedToReefOutro || !Final_OutroDeckReady || Final_LastCutsceneStarted { return false; };
-
-    return (Npc_GetDistToWP(hero, FINAL_OUTRO_HERO_WEATHER_WP) <= Dist_WaypointClose)
-        && (Npc_GetDistToWP(self, MIS_Final_GetRiggerDeckWaypoint()) <= Dist_WaypointClose);
+    if !LoadedToReefOutro { return false; };
+	if Final_LastCutsceneStarted { return false; };
+	if Final_WeatherCalmDownCutsceneActive { return false; };
+    return true;
 };
 
 func void DIA_Rigger_OutroAssassinationSuccessCrime_Info()
 {
     DiaCAM_Disable();
-    hero.wp = FINAL_OUTRO_HERO_WEATHER_WP;
-    AI_AlignToWP(hero);
-    AI_AlignToWP(self);
+
+	if Final_EggDecision == EGG_LOWERED {
+		AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_COMMENT_EGG_LOWERED_00_15"); //Теперь можно подогнать лодку к артефакту.
+		AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_COMMENT_EGG_LOWERED_01_05"); //Откреплять его с цепи - та еще морока будет!
+		AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_COMMENT_EGG_LOWERED_02_15"); //Как бы лодку не потопить...
+	} else if Final_EggDecision == EGG_DROPPED {
+		AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_COMMENT_EGG_DROPPED_00_15"); //Артефакт теперь на дне.
+		AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_COMMENT_EGG_DROPPED_01_05"); //Да и хрен с ним! Одной заботой меньше.
+	};
+
     AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_00_15"); //Натворили мы дел.
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_01_05"); //Барона не найдут. Свидетелей нет. О миссии никто не знает.
     AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_02_15"); //Так меня за прошлые дела в порту снова схватят.
@@ -674,271 +657,4 @@ func void DIA_Rigger_OutroAssassinationSuccessCrime_Info()
     AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_06_05"); //Не отправят тебя в долину рудников, не боись!
     AI_StopProcessInfos(self);
     FF_ApplyOnceExt(MIS_Final_StartCutsceneAfterRiggerDialogue, 0, -1);
-};
-
-// -----------------------------------------------------------------------------
-// Final cutscene
-// -----------------------------------------------------------------------------
-
-func void MIS_Final_StartCutsceneInfos()
-{
-	LogMessage("MIS_Final_StartCutsceneInfos");
-	Ai_ProcessInfos(hero);
-};
-
-func void MIS_Final_TeleportToCutscene()
-{
-	LogMessage("MIS_Final_TeleportToCutscene");
-	AI_Teleport(hero, "FINAL_OUTRO_01");
-	// Hero AI queue cleared after teleporting so add ai task delayed
-	FF_ApplyOnceExtGT(MIS_Final_StartCutsceneInfos, 100, 1);
-};
-
-func void MIS_Final_StartCutsceneCamera()
-{
-	LogMessage("MIS_Final_StartCutsceneCamera");
-    DiaCAM_Disable();
-	Wld_SendTrigger("CAM_FINAL_OUTRO");
-	FF_ApplyOnceExtGT(MIS_Final_TeleportToCutscene, 100, 1);
-};
-
-func void MIS_Final_StartCutscene()
-{
-	LogMessage("MIS_Final_StartCutscene");
-    if Final_LastCutsceneStarted { return; };
-    Final_LastCutsceneStarted = true;
-    MIS_Final_status = MIS_COMPLETED;
-    FF_Remove(MIS_Final_MonitorBaronFight);
-	DiaCAM_Disable();
-	FF_ApplyOnceExtGT(MIS_Final_StartCutsceneCamera, 100, 1);
-};
-
-func void MIS_Final_StartCutsceneAfterRiggerDialogue()
-{
-    if !MIS_Final_IsDialogueFinished() { return; };
-    FF_Remove(MIS_Final_StartCutsceneAfterRiggerDialogue);
-    MIS_Final_StartCutscene();
-};
-
-func void MIS_Final_FinishCutscene()
-{
-	AI_StopProcessInfos(hero);
-	DiaCAM_Enable();
-	PlayVideo("Credits.bik");
-    //ExitGame();
-};
-
-instance DIA_FinalCutscene (C_INFO)
-{
-    npc         = PC_Hero;
-    nr          = 1;
-    condition   = DIA_FinalCutscene_Condition;
-    information = DIA_FinalCutscene_Info;
-    permanent   = false;
-	important   = true;
-	description = "OUTRO";
-};
-
-func int DIA_FinalCutscene_Condition()
-{
-    return Final_LastCutsceneStarted;
-};
-
-func void DIA_FinalCutscene_Info()
-{
-    if Final_BaronKilledBeforeOutro || Final_BaronFightResolved
-    {
-        AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_BARON_KILLED_00_15"); //Барон мертв.
-        AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_BARON_KILLED_01_15"); //Он обещал мне свободу, но все обернулось иначе.
-        AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_BARON_KILLED_02_15"); //Да и стоило ли верить его обещаниям?
-        if Final_RiggerDestiny != RIGGER_DESTINY_SURVIVED
-        {
-            if Final_RiggerDestiny == RIGGER_DESTINY_KILLED_IN_FIGHT
-            {
-                AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_00_15"); //Канат убит. Не пережил бой.
-                if RiggerMoral_IsGreedy()
-                {
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_GREED_00_15"); //Его алчность привела нас к открытому конфликту.
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_GREED_01_15"); //Но теперь никакое золото с корабля ему не поможет.
-                } else if RiggerMoral_IsScared() {
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_FEAR_00_15"); //Его страх перед артефактом оказался сильнее страха открытого конфликта.
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_FEAR_01_15"); //Можно ли сказать, что артефакт и погубил его?
-                };
-            } else if Final_RiggerDestiny == RIGGER_DESTINY_FEEDING_FISH {
-                AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_00_15"); //Канат мертв. Как сказал Барон, сорвался со скалы.
-                if RiggerMoral_IsGreedy()
-                {
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_GREED_00_15"); //Он напал на Барона в одиночку? Зачем? Это же глупо.
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_GREED_01_15"); //Или все было наоборот?
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_GREED_02_15"); //Так или иначе, теперь золото уже не имеет для него значения.
-                } else if RiggerMoral_IsScared() {
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_FEAR_00_15"); //Он правда пытался добраться до цепи по скале? Зачем? Это же глупо.
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_FEAR_01_15"); //Или все было совсем не так?
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_FEAR_02_15"); //Так или иначе, артефакт действительно оказался для него роковым.
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_FEAR_03_15"); //Самосбывающееся пророчество.
-                };
-            };
-            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_ALONE_00_15"); //Что делать дальше - не вполне ясно.
-            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_ALONE_01_15"); //Я - последний, кого видели с Бароном. Ко мне будут вопросы.
-            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_ALONE_02_15"); //Может, попросить ночлега у отшельника?
-            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_ALONE_03_15"); //А завтра, лодка есть - как-нибудь выберусь.
-            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_ALONE_04_15"); //Но это уже совсем другая история...
-        } else {
-            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_WITH_RIGGER_00_15"); //Что делать дальше - вопрос открытый.
-            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_WITH_RIGGER_01_05"); //Что делать дальше - завтра решим! Темнеет.
-            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_WITH_RIGGER_02_05"); //Смотри, уже закат. Либо возвращаемся в лагерь сейчас, либо будем спать на корабле!
-            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_WITH_RIGGER_03_15"); //И ведь правда. То, что будет дальше - это уже совсем другая история...
-        };
-    } else {
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_MISSION_COMPLETED_00_10"); //Моя миссия была успешна.
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_MISSION_COMPLETED_01_10"); //Артефакт снова под контролем, хоть за это и пришлось заплатить немалую цену.
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_MISSION_COMPLETED_02_10"); //Корабль. Экипаж.
-        if Final_RiggerDestiny != RIGGER_DESTINY_SURVIVED
-        {
-            AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_RIGGERS_DEATH_00_10"); //Не все оказались сильны духом. И не все пережили этот день.
-            AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_RIGGERS_DEATH_01_10"); //Артефакт опасен, и события этого вечера еще раз об этом напомнили.
-        } else {
-            AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_TEAM_ALIVE_00_10"); //Хоть команда и собиралась в спешке, в нее попали лишь достойные люди.
-            AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_TEAM_ALIVE_01_10"); //Артефакт опасен, но им удалось остаться в здравом рассудке.
-        };
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_00_10"); //Стоило осторожнее отнестись к силе артефакта.
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_01_10"); //Доставить его в столицу будет непросто с потерей корабля.
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_02_10"); //Но это необходимо.
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_03_10"); //Король сделал ставку на магию. В чистой силе орки нас превосходят.
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_04_10"); //Вся магическая руда, добываемая в королевстве - должна быть доставлена в столицу.
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_05_10"); //Любые артефакты, в которых маги видят силу - тоже.
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_06_10"); //Мы одержим победу. Не завтра, не через неделю, но одержим!
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_07_10"); //Но это уже совсем другая история...
-    };
-    AI_Function(hero, MIS_Final_FinishCutscene);
-};
-
-// ------------------ Debug -------------------
-
-func void MIS_Debug_Clear_FinalOutro()
-{
-	MIS_Debug_SetKnowsInfo(DIA_FinalCutscene, false);
-	MIS_Debug_SetKnowsInfo(DIA_Rigger_OutroAssassinationSuccessCrime, false);
-	Final_OutroDeckReady = false;
-	FF_Remove(MIS_Final_StageOutroDeckAfterFight);
-	FF_Remove(MIS_Final_StartCutsceneAfterRiggerDialogue);
-	FF_Remove(MIS_Final_MonitorBaronFight);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_OutroRiggerDeadFear, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_OutroRiggerDeadGreed, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_OutroRiggerDeadNoQuestions, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_OutroRiggerDeadQuestion, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_OutroRiggerDeadOpinionGuilty, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_OutroRiggerDeadOpinionAccident, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_OutroRiggerDeadWasAFriend, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_OutroRiggerDeadWasATeammate, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_OutroChainLoweredIntro, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_OutroChainDroppedRiggerAlive, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_OutroChainDroppedRiggerDead, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_OutroHeroDecisionRevenge, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_OutroHeroDecisionObey, false);
-};
-
-func void MIS_Debug_Clear_Final()
-{
-	RiggerSelectiveDamage_Deactivate();
-	MIS_Final_status = MIS_INACTIVE;
-	Final_EggDecision = EGG_STILL_HANGING;
-	Final_GrottoTrialogueStarted = false;
-	Final_GrottoTrialogueFinished = false;
-	Final_BaronKilledBeforeOutro = false;
-    Final_BaronFightResolved = false;
-    Final_LastCutsceneStarted = false;
-	Final_WeatherCalmDownCutsceneStarted = false;
-    Final_ShipChainWinch_Repaired = false;
-    Final_RiggerDestiny = RIGGER_DESTINY_SURVIVED;
-    ShipChainWinch_ChoiceActive = false;
-    FF_Remove(MIS_Final_StartWinchScene);
-    MIS_Debug_SetKnowsInfo(DIA_CHAIN_Lower, false);
-    MIS_Debug_SetKnowsInfo(DIA_CHAIN_Drop, false);
-    RiggerMoral_FinalConfrontation = false;
-    Final_AssassinationPasswordUsed = false;
-    MIS_Debug_SetKnowsInfo(DIA_Rigger_AssassinationSayPassword, false);
-    MIS_Debug_SetKnowsInfo(DIA_Rigger_AssassinationBaronDead, false);
-    MIS_Debug_SetKnowsInfo(DIA_Rigger_AssassinationSuccessNeutralDrop, false);
-    MIS_Debug_SetKnowsInfo(DIA_Rigger_AssassinationSuccessNeutralLower, false);
-	MIS_Debug_Clear_FinalOutro();
-	MIS_Debug_SetKnowsInfo(DIA_Rigger_Egg, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionBreak, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionTransport, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionStormCause, false);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggLetsUseWinch, false);
-};
-
-func void MIS_Debug_Enter_Final_Grotto()
-{
-	MIS_Debug_PrepareActors();
-	MIS_Debug_Clear_Final();
-	Kapitel = 3;
-	MIS_Cargo_status = MIS_COMPLETED;
-	MIS_Final_status = MIS_ACTIVE;
-	Final_EggDecision = EGG_STILL_HANGING;
-	RiggerMoral_ShowCurrent();
-	Npc_ExchangeRoutine(Baron, "ship_grotto");
-	Npc_ExchangeRoutine(Rigger, "ship_grotto");
-	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);
-	CreateInvItems(hero, ItMi_Alchemy_Moleratlubric_01, 1);
-	AI_Teleport(hero, "SHIP_GROTTO_HERO");
-	AI_Teleport(Baron, "SHIP_GROTTO_BARON");
-	AI_Teleport(Rigger, "SHIP_GROTTO_RIGGER");
-	Final_GrottoTrialogueStarted = false;
-	Final_GrottoTrialogueFinished = false;
-	MIS_Debug_SetKnowsInfo(DIA_Rigger_FoliantQuoteHermit, true);
-	MIS_Debug_SetKnowsInfo(DIA_Rigger_GreedNecklaceFound, true);
-	MIS_Debug_SetKnowsInfo(DIA_Rigger_GreedRingFound, true);
-};
-
-func void MIS_Debug_Final_Winch_ClearHarpies()
-{
-	B_KillNpc(Harpie_Ship_10);
-	B_KillNpc(Harpie_Ship_9);
-	B_KillNpc(Harpie_Ship_8);
-};
-
-func void MIS_Debug_Enter_Final_Winch()
-{
-	MIS_Debug_PrepareActors();
-	MIS_Debug_Clear_Final();
-
-	Kapitel = 3;
-	MIS_Cargo_status = MIS_COMPLETED;
-	MIS_Final_status = MIS_ACTIVE;
-	Final_EggDecision = EGG_STILL_HANGING;
-
-	Npc_ExchangeRoutine(Baron, "ship_grotto");
-	Npc_ExchangeRoutine(Rigger, "ship_grotto");
-
-	Final_GrottoTrialogueStarted = true;
-	Final_GrottoTrialogueFinished = true;
-	RiggerMoral_FinalizeConfrontation();
-
-	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);
-
-	CreateInvItems(hero, ItMi_Alchemy_Moleratlubric_01, 1);
-	MIS_Final_SetChainWinchRepaired();
-
-	AI_Teleport(hero, "SHIP_WINCH_HERO_CLOSE");
-	AI_Teleport(Baron, "SHIP_GROTTO_BARON");
-	AI_Teleport(Rigger, "SHIP_GROTTO_RIGGER");
-
-	MIS_Debug_Final_Winch_ClearHarpies();
-
-	MIS_Debug_SetKnowsInfo(DIA_Rigger_Egg, true);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionBreak, true);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionTransport, true);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggQuestionStormCause, true);
-	MIS_Debug_SetKnowsInfo(DIA_Baron_EggLetsUseWinch, true);
-
-    MIS_Final_InitBaronFight();
-};
-
-func void MIS_Debug_Finish_Final()
-{
-	MIS_Final_status = MIS_COMPLETED;
-	Final_GrottoTrialogueStarted = true;
-	Final_GrottoTrialogueFinished = true;
 };

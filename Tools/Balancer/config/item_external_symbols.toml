@@ -13,6 +13,10 @@ type = "int"
 name = "LogOnscreenEnabled"
 type = "int"
 
+[[data]]
+name = "AssertionsEnabled"
+type = "int"
+
 [[functions]]
 name = "MEM_SetModOptTransient"
 returns = "void"

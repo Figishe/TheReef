@@ -9,6 +9,8 @@
 *.zip
 *.mb
 *.xcf
+*.kra
+*~
 OU.BIN
 OU.CSL
 _compiled

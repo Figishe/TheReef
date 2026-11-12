@@ -73,7 +73,7 @@ func int EVT_WINCH_S1()
 {
     LogOnscreen	("EVT_WINCH_S1");
 
-    ShipChainWinch_ChoiceActive = 1;
+    ShipChainWinch_ChoiceActive = true;
 
     var C_NPC her; 	her = Hlp_GetNpc(PC_Hero); 
 	
@@ -87,10 +87,7 @@ func int EVT_WINCH_S1()
 
 func int DIA_CHAIN_Choice_Condition()
 {
-    if (ShipChainWinch_ChoiceActive == 1)
-    {
-        return TRUE;
-    };
+    return ShipChainWinch_ChoiceActive;
 };
 
 func void MIS_Final_PrepareSpeakerForWinchScene()
@@ -132,7 +129,7 @@ func void MIS_Final_QueueRiggerWinchDirections()
     AI_Wait(hero, 3);
     AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_03_05"); //Стоп!
     AI_Wait(hero, 1);
-    AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_04_05"); //Отлично! Спускайся!
+    AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_04_05"); //Отлично!
 };
 
 func void MIS_Final_StartChainLoweredTimeline()
