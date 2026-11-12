@@ -13,13 +13,14 @@ pytestmark = pytest.mark.filterwarnings("ignore:.*unimplemented builtin Zonk_UIS
 
 def _choices(game: TheReefGame) -> tuple[bool, bool]:
     vm = game.interpreter
-    availability = []
-    vm.builtin_registry.register(
-        "Zonk_UIDecide", lambda reroll, bank: availability.append((bool(reroll), bool(bank)))
-    )
+    vm.builtin_registry.register("Zonk_UICanRefreshChoices", lambda: 1)
+    vm.builtin_registry.register("Zonk_UIRefreshChoices", lambda: None)
     vm.call("_Zonk_Menu")
-    (choices,) = availability
-    return choices
+    callbacks = {
+        choice.callback.name
+        for choice in game.runtime.choices(game.dialogue.info("DIA_Rigger_Zonk"))
+    }
+    return "_Zonk_HeroReroll" in callbacks, "_Zonk_HeroBank" in callbacks
 
 
 def test_bank_choice_requires_both_constraints(reefcoast_game: TheReefGame) -> None:

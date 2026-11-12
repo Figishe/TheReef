@@ -4,9 +4,28 @@
 // deliberately use Hlp_GetNpc(NPC_Rigger), never dialogue-context aliases.
 var int _Zonk_HotCommented;
 
+// Log transitions only, not the polling frames.
+func void _Zonk_Trace(var string eventName)
+{
+    var string msg; msg = ConcatStrings("ZONK ", eventName);
+    msg = ConcatStrings(msg, ConcatStrings(" turn=", IntToString(Zonk_Turn)));
+    msg = ConcatStrings(msg, ConcatStrings(" ui=", IntToString(Zonk_UIState)));
+    msg = ConcatStrings(msg, ConcatStrings(" active=", IntToString(Zonk_Active)));
+    msg = ConcatStrings(msg, ConcatStrings(" faces=", IntToString(Zonk_Faces)));
+    msg = ConcatStrings(msg, ConcatStrings(" available=", IntToString(Zonk_Available)));
+    msg = ConcatStrings(msg, ConcatStrings(" selected=", IntToString(Zonk_Selected)));
+    msg = ConcatStrings(msg, ConcatStrings(" selectedScore=", IntToString(Zonk_SelectedScore())));
+    msg = ConcatStrings(msg, ConcatStrings(" bank=", IntToString(Zonk_Bank)));
+    msg = ConcatStrings(msg, ConcatStrings(" canBank=", IntToString(Zonk_CanBank())));
+    msg = ConcatStrings(msg, ConcatStrings(" hero=", IntToString(Zonk_HeroScore)));
+    msg = ConcatStrings(msg, ConcatStrings(" rigger=", IntToString(Zonk_RiggerScore)));
+    LogMessage(msg);
+};
+
 func void _Zonk_Queue(var string functionName)
 {
     var C_NPC opponent; opponent = Hlp_GetNpc(NPC_Rigger);
+    LogMessage(ConcatStrings("ZONK queue ", functionName));
     AI_WaitTillEnd(hero, opponent);
     _AI_Function(hero, IntToString(MEM_GetSymbolIndex(functionName)));
 };
@@ -42,6 +61,7 @@ func void _Zonk_EndConversation()
 
 func void _Zonk_Result()
 {
+    _Zonk_Trace("match.result");
     var C_NPC opponent; opponent = Hlp_GetNpc(NPC_Rigger);
     Info_ClearChoices(DIA_Rigger_Zonk);
     if (Zonk_LastResult == ZONK_RESULT_WIN)
@@ -61,6 +81,7 @@ func void _Zonk_Result()
 
 func void _Zonk_Abort()
 {
+    _Zonk_Trace("choice.abort");
     if (!Zonk_Active) { _Zonk_Close(); return; };
     Info_ClearChoices(DIA_Rigger_Zonk);
     Zonk_Finish(ZONK_RESULT_ABORT);
@@ -81,13 +102,21 @@ func void _Zonk_KeepGameMenu()
 
 func void _Zonk_ChooseAgain()
 {
+    _Zonk_Trace("choice.edit");
     if (!Zonk_Active) { return; };
+    _Zonk_KeepGameMenu();
     _Zonk_Queue("_Zonk_BeginSelection");
 };
 
 func void _Zonk_HeroReroll()
 {
-    if (Zonk_Turn != 0) || (!Zonk_Reroll()) { return; };
+    _Zonk_Trace("choice.reroll");
+    if (Zonk_Turn != 0)
+    { _Zonk_Trace("choice.reroll.reject.turn"); return; };
+    if (!Zonk_Reroll())
+    { _Zonk_Trace("choice.reroll.reject.rules"); return; };
+    _Zonk_Trace("choice.reroll.applied");
+    _Zonk_KeepGameMenu();
     var C_NPC opponent; opponent = Hlp_GetNpc(NPC_Rigger);
     AI_Output(hero, opponent, "DIA_RIGGER_ZONK_HERO_REROLL_00_15"); //Еще раз.
     _Zonk_Queue("_Zonk_BeginRoll");
@@ -95,23 +124,48 @@ func void _Zonk_HeroReroll()
 
 func void _Zonk_HeroBank()
 {
-    if (Zonk_Turn != 0) || (!Zonk_BankTurn()) { return; };
+    _Zonk_Trace("choice.bank");
+    if (Zonk_Turn != 0)
+    { _Zonk_Trace("choice.bank.reject.turn"); return; };
+    if (!Zonk_BankTurn())
+    { _Zonk_Trace("choice.bank.reject.rules"); return; };
+    _Zonk_Trace("choice.bank.applied");
+    Zonk_UIStatus("");
+    _Zonk_KeepGameMenu();
     var C_NPC opponent; opponent = Hlp_GetNpc(NPC_Rigger);
     AI_Output(hero, opponent, "DIA_RIGGER_ZONK_HERO_BANK_00_15"); //Хватит. Записывай.
     if (Zonk_Active) { _Zonk_Queue("_Zonk_BeginRoll"); }
     else { _Zonk_Queue("_Zonk_Result"); };
 };
 
-func void _Zonk_Menu()
+func int _Zonk_Menu()
 {
-    if (!Zonk_Active) { return; };
+    if (!Zonk_Active) { return true; };
     var string status; status = "";
     if (Zonk_SelectedScore() > 0) && (!Zonk_CanBank())
     {
         status = ConcatStrings("Нужно от ", IntToString(ZONK_MIN_BANK));
         status = ConcatStrings(status, " очков, остаток — до 3 костей.");
     };
-    Zonk_UIDecide(Zonk_SelectedScore() > 0, Zonk_CanBank());
+    var int canReroll; canReroll = Zonk_SelectedScore() > 0;
+    var int canBank; canBank = Zonk_CanBank();
+    var int nativeMenu; nativeMenu = Zonk_UICanRefreshChoices();
+    if (nativeMenu)
+    {
+        Info_ClearChoices(DIA_Rigger_Zonk);
+        Info_AddChoice(DIA_Rigger_Zonk, "Закончить партию", _Zonk_Abort);
+        Info_AddChoice(DIA_Rigger_Zonk, "Выбрать другие кости", _Zonk_ChooseAgain);
+        if (canBank) { Info_AddChoice(DIA_Rigger_Zonk, "Остановиться", _Zonk_HeroBank); };
+        if (canReroll) { Info_AddChoice(DIA_Rigger_Zonk, "Перебросить", _Zonk_HeroReroll); };
+        _Zonk_Trace("menu.native");
+        Zonk_UIRefreshChoices();
+    }
+    else
+    {
+        _Zonk_KeepGameMenu();
+        _Zonk_Trace("menu.fallback");
+        Zonk_UIDecide(canReroll, canBank);
+    };
     Zonk_UIStatus(status);
     if (Zonk_Selected == Zonk_Available) && (!_Zonk_HotCommented)
     {
@@ -119,6 +173,7 @@ func void _Zonk_Menu()
         var C_NPC opponent; opponent = Hlp_GetNpc(NPC_Rigger);
         AI_Output(opponent, hero, "DIA_RIGGER_ZONK_HERO_HOT_00_05"); //Все забрал! Ну что, еще по кругу?
     };
+    return nativeMenu;
 };
 
 func void _Zonk_AIDecide()
@@ -127,7 +182,8 @@ func void _Zonk_AIDecide()
     var C_NPC opponent; opponent = Hlp_GetNpc(NPC_Rigger);
     if (Zonk_AIShouldBank())
     {
-        if (!Zonk_BankTurn()) { return; };
+        if (!Zonk_BankTurn()) { _Zonk_Trace("ai.bank.reject"); return; };
+        _Zonk_Trace("ai.bank.applied");
         if (Zonk_Active)
         {
             AI_Output(opponent, hero, "DIA_RIGGER_ZONK_RIGGER_BANK_00_05"); //Пожалуй, хватит. Твой ход.
@@ -137,7 +193,8 @@ func void _Zonk_AIDecide()
     }
     else
     {
-        if (!Zonk_Reroll()) { return; };
+        if (!Zonk_Reroll()) { _Zonk_Trace("ai.reroll.reject"); return; };
+        _Zonk_Trace("ai.reroll.applied");
         AI_Output(opponent, hero, "DIA_RIGGER_ZONK_RIGGER_REROLL_00_05"); //Маловато. Брошу еще.
         _Zonk_Queue("_Zonk_BeginRoll");
     };
@@ -145,6 +202,7 @@ func void _Zonk_AIDecide()
 
 func void _Zonk_RollDone()
 {
+    _Zonk_Trace("roll.complete");
     if (!Zonk_Active) { return; };
     var C_NPC opponent; opponent = Hlp_GetNpc(NPC_Rigger);
     if (!Zonk_HasScore())
@@ -159,6 +217,7 @@ func void _Zonk_RollDone()
             AI_Output(opponent, hero, "DIA_RIGGER_ZONK_RIGGER_BUST_00_05"); //Вот говно! Все насмарку.
         };
         Zonk_Bust();
+        _Zonk_Trace("roll.bust");
         AI_Wait(hero, 0.8);
         _Zonk_Queue("_Zonk_BeginRoll");
         return;
@@ -198,12 +257,15 @@ func void _Zonk_AwaitUI()
     };
     var int event; event = Zonk_UIEvent;
     Zonk_UIEvent = 0;
+    if (event) { LogMessage(ConcatStrings("ZONK ui.event=", IntToString(event))); };
     if (event == ZONK_EVENT_ROLLED) { _Zonk_RollDone(); }
     else if (event == ZONK_EVENT_SELECTED) || (event == ZONK_EVENT_CANCEL)
     {
-        _Zonk_Menu();
-        AI_Wait(hero, 0.1);
-        AI_Function(hero, _Zonk_AwaitUI);
+        if (!_Zonk_Menu())
+        {
+            AI_Wait(hero, 0.1);
+            AI_Function(hero, _Zonk_AwaitUI);
+        };
     }
     else if (event == ZONK_EVENT_REROLL) { _Zonk_HeroReroll(); }
     else if (event == ZONK_EVENT_BANK) { _Zonk_HeroBank(); }
@@ -220,6 +282,7 @@ func void _Zonk_AwaitUI()
 
 func void _Zonk_BeginRoll()
 {
+    _Zonk_Trace("roll.begin");
     if (!Zonk_Active) { return; };
     _Zonk_HotCommented = false;
     Zonk_UIRoll();
@@ -229,7 +292,10 @@ func void _Zonk_BeginRoll()
 
 func void _Zonk_BeginSelection()
 {
+    _Zonk_Trace("selection.begin");
     if (!Zonk_Active) { return; };
+    if (Zonk_Turn != 0)
+    { _Zonk_Trace("selection.reject.turn"); return; };
     Zonk_UISelect();
     AI_Wait(hero, 0.1);
     AI_Function(hero, _Zonk_AwaitUI);
@@ -245,6 +311,7 @@ func void _Zonk_BeginMatch()
 func void _Zonk_StartMatch(var int limit)
 {
     if (!Zonk_Start(limit)) { return; };
+    _Zonk_Trace(ConcatStrings("match.start limit=", IntToString(limit)));
     _Zonk_KeepGameMenu();
     _Zonk_Queue("_Zonk_BeginMatch");
 };

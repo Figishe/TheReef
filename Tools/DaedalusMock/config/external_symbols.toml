@@ -1241,6 +1241,14 @@ name = "Zonk_UIDecide"
 returns = "void"
 
 [[functions]]
+name = "Zonk_UICanRefreshChoices"
+returns = "int"
+
+[[functions]]
+name = "Zonk_UIRefreshChoices"
+returns = "void"
+
+[[functions]]
 name = "Zonk_UIOpen"
 returns = "void"
 

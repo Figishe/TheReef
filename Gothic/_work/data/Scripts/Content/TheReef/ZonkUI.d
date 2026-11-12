@@ -81,7 +81,7 @@ func void Zonk_UIRefreshText()
     text = ConcatStrings(text, ConcatStrings("   За ход: ", IntToString(Zonk_Bank + score)));
     _Zonk_CenteredText(text, cx, Print_Screen[PS_Y] * 58 / 100, ZONK_FONT_MAIN);
     _Zonk_CenteredText(_Zonk_Status, cx, Print_Screen[PS_Y] * 72 / 100, ZONK_FONT_SMALL);
-    if (Zonk_UIState == ZONK_UI_SELECT)
+    if (Zonk_UIState == ZONK_UI_SELECT) && (Zonk_Turn == 0)
     {
         _Zonk_CenteredText("Стрелки: выбор   Действие: отметить   Enter: решения",
             cx, Print_Screen[PS_Y] * 77 / 100, ZONK_FONT_SMALL);
@@ -153,7 +153,7 @@ func void _Zonk_DrawDice()
         i += 1;
     end;
     View_Close(_Zonk_CursorView);
-    if (Zonk_UIState == ZONK_UI_SELECT)
+    if (Zonk_UIState == ZONK_UI_SELECT) && (Zonk_Turn == 0)
     {
         x = Print_Screen[PS_X] / 2 + _Zonk_Px((_Zonk_Cursor % 3 - 1) * 100);
         y = _Zonk_DieY(_Zonk_Cursor);
@@ -255,6 +255,35 @@ func void _Zonk_SelectionFrame()
     };
     _Zonk_DrawDice();
     Zonk_UIRefreshText();
+};
+
+// Gothic 1 1.08k_mod, oCInformationManager::CollectChoices(oCInfo*).
+// The engine normally calls it immediately after OnChoice. A queued callback
+// can change the C_INFO list later, before the engine opens the native view.
+const int ZONK_COLLECT_CHOICES = 7524288; // 0x0072CFC0
+const int ZONK_INFO_MODE_CHOICE = 2;
+
+func int Zonk_UICanRefreshChoices()
+{
+    if (MEM_InformationMan.IsDone) || (!MEM_InformationMan.IsWaitingForScript)
+    || (MEM_InformationMan.Mode != ZONK_INFO_MODE_CHOICE)
+    || (!MEM_InformationMan.MustOpen)
+    || (!MEM_InformationMan.DlgChoice) || (!MEM_InformationMan.Info)
+    { return false; };
+    var oCInfo info; info = MEM_PtrToInst(MEM_InformationMan.Info);
+    if (info._instance != MEM_GetSymbolIndex("DIA_Rigger_Zonk")) { return false; };
+
+    // Verify the function entry and its argument setup before using the address.
+    return (MEM_ReadInt(ZONK_COLLECT_CHOICES) == 1393093763)
+        && (MEM_ReadInt(ZONK_COLLECT_CHOICES + 32) == 1418316683);
+};
+
+func void Zonk_UIRefreshChoices()
+{
+    CALL__fastcall(MEMINT_oCInformationManager_Address,
+        MEM_InformationMan.Info, ZONK_COLLECT_CHOICES);
+    var int result; result = CALL_RetValAsInt();
+    LogMessage(ConcatStrings("ZONK native.collect result=", IntToString(result)));
 };
 
 func void Zonk_UIDecide(var int canReroll, var int canBank)
@@ -380,6 +409,15 @@ func void _Zonk_Frame()
         FF_RemoveAll(_Zonk_Frame);
         return;
     };
+    // A stale player input phase must not survive a turn transition.
+    if (Zonk_Turn != 0) && ((Zonk_UIState == ZONK_UI_SELECT)
+        || (Zonk_UIState == ZONK_UI_RELEASE) || (Zonk_UIState == ZONK_UI_DECIDE))
+    {
+        LogWarning("ZONK ui.clear stale hero input during Rigger turn");
+        Zonk_UIState = ZONK_UI_MENU;
+        Zonk_UIEvent = 0;
+        Zonk_UIStatus("");
+    };
     Print_GetScreenSize();
     if (_Zonk_Width != Print_Screen[PS_X]) || (_Zonk_Height != Print_Screen[PS_Y])
     {
@@ -388,7 +426,7 @@ func void _Zonk_Frame()
         _Zonk_Layout();
     };
     if (Zonk_UIState == ZONK_UI_ROLL) { _Zonk_AnimateCup(); }
-    else if (Zonk_UIState == ZONK_UI_SELECT) { _Zonk_SelectionFrame(); }
+    else if (Zonk_UIState == ZONK_UI_SELECT) && (Zonk_Turn == 0) { _Zonk_SelectionFrame(); }
     else if (Zonk_UIState == ZONK_UI_DECIDE) { _Zonk_DecisionFrame(); }
     else if (Zonk_UIState == ZONK_UI_RELEASE)
     {
@@ -397,6 +435,8 @@ func void _Zonk_Frame()
             Zonk_UIState = ZONK_UI_MENU;
             Zonk_UIEvent = ZONK_EVENT_SELECTED;
             if (_Zonk_ExitRequested) { Zonk_UIEvent = ZONK_EVENT_CANCEL; };
+            _Zonk_DrawDice();
+            Zonk_UIRefreshText();
         };
     };
 };
