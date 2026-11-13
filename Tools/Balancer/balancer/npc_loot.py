@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 import re
 
@@ -42,7 +43,7 @@ def add_meatbug_loot(world: ZenWorld, content_root: str | Path) -> ZenWorld:
                 position=waypoint.position,
                 source="monster:Meatbug",
             ))
-    return ZenWorld(world.path, tuple(objects), world.waypoints)
+    return replace(world, objects=tuple(objects))
 
 
 def add_lootable_npc_weapons(
@@ -82,8 +83,4 @@ def add_lootable_npc_weapons(
                 )
             )
 
-    return ZenWorld(
-        path=world.path,
-        objects=tuple(objects),
-        waypoints=world.waypoints,
-    )
+    return replace(world, objects=tuple(objects))

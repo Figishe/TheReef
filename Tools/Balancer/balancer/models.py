@@ -27,6 +27,7 @@ class ZenWorld:
     path: Path
     objects: tuple[WorldObject, ...]
     waypoints: tuple[Waypoint, ...]
+    freepoints: tuple[Waypoint, ...] = ()
 
 
 @dataclass(frozen=True)

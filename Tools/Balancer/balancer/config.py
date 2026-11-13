@@ -27,6 +27,7 @@ class BalanceConfig:
     attack_rates: dict[str, int] = field(default_factory=lambda: {
         "bow": 52, "melee_2h": 73, "melee_1h": 88, "light_1h": 123,
     })
+    resource_excluded_spawn_points: frozenset[str] = frozenset()
 
 
 def _upper(value: str) -> str:
@@ -214,4 +215,7 @@ def load_config(path: str | Path) -> BalanceConfig:
         ranged_critical_chance=ranged_critical_chance,
         lootable_npcs=tuple(lootable_npcs),
         attack_rates=rates,
+        resource_excluded_spawn_points=frozenset(
+            _upper(point) for point in raw.get("resources", {}).get("excluded_spawn_points", [])
+        ),
     )
