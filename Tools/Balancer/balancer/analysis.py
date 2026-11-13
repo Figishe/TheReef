@@ -1,8 +1,10 @@
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
+from collections.abc import Sequence
 from dataclasses import dataclass
 import math
+import warnings
 
 import pandas as pd
 
@@ -198,7 +200,7 @@ def _distance(
 
 
 def _nearest(
-    position: tuple[float, float, float], candidates: list[Waypoint]
+    position: tuple[float, float, float], candidates: Sequence[Waypoint]
 ) -> tuple[Waypoint, float]:
     if not candidates:
         raise ValueError("Cannot find a nearest waypoint in an empty collection")
@@ -509,6 +511,96 @@ def _hits_to_kill(hitpoints: int, damage: int) -> object:
     if damage <= 0:
         return pd.NA
     return math.ceil(hitpoints / damage)
+
+
+def build_resource_frame(
+    world: ZenWorld,
+    config: BalanceConfig,
+    progression: pd.DataFrame,
+    weapons: pd.DataFrame,
+    healing: dict[str, int],
+    monsters: dict[str, MonsterDefinition],
+    spawns: list[tuple[str, str]],
+) -> pd.DataFrame:
+    locations = _build_location_index(world, config)
+    supplies: dict[str, Counter[str]] = defaultdict(Counter)
+    for obj in world.objects:
+        if obj.source not in ("world", "container"):
+            continue
+        if obj.instance == "ITAMARROW" or obj.instance in healing:
+            _, sector = _location_fields(obj, locations)
+            supplies[sector.name][obj.instance] += 1
+
+    positions = {point.name: point.position for point in world.freepoints}
+    positions.update({point.name: point.position for point in world.waypoints})
+    enemies: dict[str, Counter[str]] = defaultdict(Counter)
+    missing_points: Counter[str] = Counter()
+    for instance, point in spawns:
+        if point in config.resource_excluded_spawn_points or instance == "MEATBUG":
+            continue
+        if instance not in monsters and instance.startswith("HARPIE_"):
+            instance = "HARPIE"
+        if instance not in monsters:
+            continue
+        if point not in positions:
+            missing_points[point] += 1
+            continue
+        anchor, _ = _nearest(positions[point], locations.anchors)
+        enemies[locations.anchor_sector[anchor.name].name][instance] += 1
+    if missing_points:
+        points = ", ".join(
+            f"{point} ({count})" for point, count in sorted(missing_points.items())
+        )
+        warnings.warn(f"Resource report skipped spawns at missing ZEN points: {points}")
+
+    bows = weapons[weapons["weapon_type"] == "bow"].sort_values(
+        ["damage", "instance"], ascending=[False, True]
+    )
+    rows = []
+    for stage in progression.itertuples(index=False):
+        available = bows[
+            (bows["stage_order"] <= stage.stage_order)
+            & (bows["required_value"] <= stage.median_dexterity_exit)
+            & (bows["required_dexterity"] <= stage.median_dexterity_exit)
+        ]
+        bow = next(available.itertuples(index=False), None)
+        damage = int(bow.damage) if bow is not None else 0
+        sectors = [
+            sector.name for sector in config.sectors
+            if locations.sector_stage[sector.name].order == stage.stage_order
+        ]
+        for sector, members in [(None, sectors), *((name, [name]) for name in sectors)]:
+            items = sum((supplies[name] for name in members), Counter())
+            mobs = sum((enemies[name] for name in members), Counter())
+            arrows = items["ITAMARROW"]
+            hits = blocked = 0
+            for instance, count in mobs.items():
+                monster = monsters[instance]
+                effective_damage = damage - monster.protection_point if bow is not None else 0
+                per_kill = _hits_to_kill(monster.hitpoints, effective_damage)
+                if pd.isna(per_kill):
+                    blocked += count
+                else:
+                    hits += count * per_kill
+            half_hits = (hits + 1) // 2 if hits else None
+            rows.append({
+                "chapter": stage.chapter,
+                "stage": stage.stage,
+                "sector": sector,
+                "best_bow": bow.instance if bow is not None else None,
+                "best_bow_damage": damage,
+                "num_arrows": arrows,
+                "cumm_ranged_damage": arrows * damage,
+                "num_mobs": mobs.total(),
+                "blocked_mobs": blocked,
+                "hits_to_clear_shootable": hits if hits else None,
+                "arrows_for_half": half_hits,
+                "arrows_vs_half": arrows - half_hits if half_hits is not None else None,
+                "hit_coverage_pct": round(100 * arrows / hits, 1) if hits else None,
+                "num_heal_items": sum(items[instance] for instance in healing),
+                "cumm_healed_hp": sum(items[instance] * hp for instance, hp in healing.items()),
+            })
+    return pd.DataFrame(rows).convert_dtypes()
 
 
 def select_armor(armors, stage_order, profile, damage_type):

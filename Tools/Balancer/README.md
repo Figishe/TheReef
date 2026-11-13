@@ -14,7 +14,7 @@ Tools\Balancer\.venv\Scripts\python.exe -m unittest discover -s Tools/Balancer/t
 
 On macOS, use `Tools/Balancer/.venv/bin/python` instead.
 Reports: `items`, `progression`, `weapons`, `monsters`, `combat`, `power`,
-`survival`, `final-battle`, `all`. Use `--help` for input overrides.
+`survival`, `resources`, `final-battle`, `all`. Use `--help` for input overrides.
 `--markdown` / `--md` writes Markdown; `--csv` requires a single report.
 
 Configuration is in `config/reefcoast.toml`. Item probabilities apply per physical
@@ -62,7 +62,29 @@ the greedy Rigger branch. The outro initializer equips Baron's crossbow when
 uses `TEXT[1] == NAME_OneHandedLight`; its equip callback must grant the talent.
 Monster counts cover Startup/Spawn sources, not every mission spawn.
 Quest rewards (including exclusive `MIS_Hunt` branches), trainers, temporary
-effects, healing, companions, misses, spacing and animation safety are excluded.
+effects, companions, misses, spacing and animation safety are excluded.
+
+## Arrows and healing
+
+`resources` lists local supplies by sector and totals by stage (blank sector).
+It counts `ItAmArrow` and healing consumables placed loose or in ZEN containers.
+`cumm_ranged_damage` multiplies the arrow count by the raw damage of the
+strongest placed bow usable at median stage exit, including earlier stages.
+`cumm_healed_hp` sums direct current-HP recovery from the live use callbacks
+of placed food and potions. It measures nominal healing before overheal.
+The totals represent supplies found within the row's area, with no carryover
+or spending from other stages, trades, monster drops, or scripted rewards.
+
+The arrow benchmark sums ordinary hits to kill shootable Startup/Spawn monsters
+after point protection. Spawn waypoints and freepoints use the same nearest-anchor
+sector assignment as items. The sector's configured stage determines the row
+even when the spawn function is named for a different chapter.
+`arrows_for_half` is half the hit count, rounded up.
+`arrows_vs_half` shows the local surplus or deficit against that target.
+When no bow is available or no mobs can be damaged by it, the hit benchmark is
+blank. `blocked_mobs` counts targets with zero modelled damage. Passive Meatbugs
+and the scripted encounters in `resources.excluded_spawn_points` are excluded.
+Spawns with missing ZEN points produce a warning and are omitted.
 
 After adding an item source, update `config/item_sources.toml` in `Reef.src`
 order. Keep TheReef weapon mechanics in `ReefMeleeWeapons.d` / `ReefRangedWeapons.d`

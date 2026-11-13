@@ -12,6 +12,7 @@ from .analysis import (
     build_monster_frame,
     build_player_power_frame,
     build_progression_frame,
+    build_resource_frame,
     build_player_survival_frame,
     build_weapon_frame,
 )
@@ -46,6 +47,12 @@ ITEM_STAT_MARKDOWN_SECTIONS = (
     ("PROT boosts", "protection"),
 )
 ITEM_STAT_COLUMNS = tuple(stat for _, stat in ITEM_STAT_MARKDOWN_SECTIONS)
+RESOURCE_REPORT_NOTE = (
+    "Blank sector cells give stage totals. The bow is the strongest one usable "
+    "at median stage exit. Coverage is local arrows divided by ordinary hits "
+    "to clear shootable mobs. The 50% target rounds up to a whole arrow. "
+    "Blocked mobs are shown separately. Healing sums nominal HP from placed consumables."
+)
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -66,6 +73,7 @@ def _parser() -> argparse.ArgumentParser:
             "combat",
             "power",
             "survival",
+            "resources",
             "final-battle",
             "all",
         ),
@@ -425,6 +433,7 @@ def _markdown_report(
     armors: pd.DataFrame,
     survival: pd.DataFrame,
     final_battle: pd.DataFrame | None = None,
+    resources: pd.DataFrame | None = None,
 ) -> str:
     sections: list[str] = ["# TheReef balance report"]
     if report in ("items", "all"):
@@ -479,6 +488,11 @@ def _markdown_report(
             "damage per hit. Permanent PROT is added to the equipped armor._\n\n"
             f"{survival_body}"
         )
+    if report in ("resources", "all") and resources is not None:
+        sections.append(
+            f"## Arrows and healing by stage and sector\n\n_{RESOURCE_REPORT_NOTE}_\n\n"
+            + _markdown_table(resources)
+        )
     if report in ("final-battle", "all") and final_battle is not None:
         sections.append(
             "## Final Baron duel\n\n"
@@ -501,28 +515,27 @@ def main(argv: list[str] | None = None) -> int:
     progression = build_progression_frame(items, config)
     weapons = pd.DataFrame()
     armors = pd.DataFrame()
-    if args.report in ("weapons", "power", "survival", "final-battle", "all"):
+    if args.report in ("weapons", "power", "survival", "resources", "final-battle", "all"):
         from .daedalus_items import load_item_definitions
 
         definitions, armor_definitions = load_item_definitions(
             args.item_manifest, args.item_externals
         )
-        if args.report in ("weapons", "power", "final-battle", "all"):
+        if args.report in ("weapons", "power", "resources", "final-battle", "all"):
             weapons = build_weapon_frame(world, config, definitions, progression)
         if args.report in ("survival", "final-battle", "all"):
             armors = build_armor_frame(world, config, armor_definitions)
     monsters = pd.DataFrame()
     combat = pd.DataFrame()
-    if args.report in ("monsters", "combat", "survival", "all"):
+    if args.report in ("monsters", "combat", "survival", "resources", "all"):
         from .daedalus_monsters import load_monster_definitions
 
-        monsters = build_monster_frame(
-            load_monster_definitions(
-                args.content_root,
-                args.startup,
-                args.monster_externals,
-            )
+        monster_definitions = load_monster_definitions(
+            args.content_root,
+            args.startup,
+            args.monster_externals,
         )
+        monsters = build_monster_frame(monster_definitions)
     if args.report in ("combat", "all"):
         combat = build_combat_frame(
             monsters, config.combat_presets,
@@ -539,6 +552,20 @@ def main(argv: list[str] | None = None) -> int:
     survival = pd.DataFrame()
     if args.report in ("survival", "all"):
         survival = build_player_survival_frame(progression, armors, monsters)
+
+    resources = pd.DataFrame()
+    if args.report in ("resources", "all"):
+        from .daedalus_items import load_healing_definitions
+        from .daedalus_monsters import load_monster_spawn_points
+
+        healing = load_healing_definitions(
+            args.item_manifest, args.item_externals,
+            {obj.instance for obj in world.objects if obj.source in ("world", "container")},
+        )
+        spawns = load_monster_spawn_points(args.content_root, args.startup)
+        resources = build_resource_frame(
+            world, config, progression, weapons, healing, monster_definitions, spawns,
+        )
 
     final_battle = pd.DataFrame()
     if args.report in ("final-battle", "all"):
@@ -563,6 +590,7 @@ def main(argv: list[str] | None = None) -> int:
                 armors,
                 survival,
                 final_battle,
+                resources,
             ),
             encoding="utf-8",
         )
@@ -604,6 +632,11 @@ def main(argv: list[str] | None = None) -> int:
                 "Enemy hits to kill player",
                 _survival_console_frame(survival),
             )
+        if args.report in ("resources", "all"):
+            if args.report == "all":
+                print()
+            _print_frame("Arrows and healing by stage and sector", resources)
+            print(RESOURCE_REPORT_NOTE)
         if args.report in ("final-battle", "all"):
             _print_frame("Final Baron duel", final_battle)
     if args.csv:
@@ -619,6 +652,7 @@ def main(argv: list[str] | None = None) -> int:
             "combat": combat,
             "power": power,
             "survival": survival,
+            "resources": resources,
             "final-battle": final_battle,
         }[args.report]
         args.csv.parent.mkdir(parents=True, exist_ok=True)

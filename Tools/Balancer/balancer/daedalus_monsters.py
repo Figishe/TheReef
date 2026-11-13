@@ -20,6 +20,10 @@ INSERT_NPC_RE = re.compile(
     r"\bWld_InsertNpc\s*\(\s*([A-Za-z_][A-Za-z0-9_]*)",
     re.IGNORECASE,
 )
+INSERT_NPC_AT_POINT_RE = re.compile(
+    r'\bWld_InsertNpc\s*\(\s*(\w+)\s*,\s*"([^"]+)"\s*\)',
+    re.IGNORECASE,
+)
 INSTANCE_RE = re.compile(
     r"\bINSTANCE\s+([A-Za-z_][A-Za-z0-9_]*)\s*"
     r"\(\s*([A-Za-z_][A-Za-z0-9_]*)\s*\)",
@@ -56,6 +60,22 @@ def _display_name(npc: RuntimeObject) -> str:
 def _startup_spawns(startup_path: Path) -> Counter[str]:
     text = startup_path.read_bytes().decode("cp1251")
     return Counter(match.upper() for match in INSERT_NPC_RE.findall(text))
+
+
+def load_monster_spawn_points(
+    content_root: Path, startup_path: Path,
+) -> list[tuple[str, str]]:
+    spawns = []
+    for path in (startup_path, *(content_root / source for source in SPAWN_SOURCES)):
+        if not path.exists():
+            continue
+        text = path.read_text(encoding="cp1251")
+        text = re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.DOTALL)
+        spawns.extend(
+            (instance.upper(), point.upper())
+            for instance, point in INSERT_NPC_AT_POINT_RE.findall(text)
+        )
+    return spawns
 
 
 def _instance_parents(path: Path) -> dict[str, str]:
