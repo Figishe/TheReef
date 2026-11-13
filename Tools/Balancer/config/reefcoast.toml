@@ -271,6 +271,7 @@ anchors = [
     "ROCK_ABOVE_ARRIVAL_023",
     "ROCK_ABOVE_ARRIVAL_035",
     "ROCK_ABOVE_ARRIVAL_049",
+    "CAVE_ARRIVA_013",
 ]
 
 [[sectors]]
@@ -282,6 +283,7 @@ anchors = [
     "BARN_MEADOW_022",
     "BARN_MEADOW_024",
     "BARN_MEADOW_034",
+    "CH1_ROAD_END_SKELETON",
 ]
 
 [[sectors]]
@@ -293,6 +295,10 @@ anchors = [
     "SEEK_PLANKS_FOREST",
     "FOREST_POND_01",
     "FOREST_033",
+    "FOREST_SKELETON_HANGED_ON_TREE",
+    "FOREST_SKELETON_MACE",
+    "FOREST_SHADOWBEAST",
+    "HUNT_MOLERAT_HOLE",
 ]
 
 [[sectors]]
