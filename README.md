@@ -1,6 +1,8 @@
 
 https://github.com/VaanaCZ/gothic-1-classic-scripts Unified Snowball scripts are used as a base.
 
+See [TheReef licensing](LICENSE.md) for the terms covering original code and assets, and [third-party notices](THIRD_PARTY.md) for dependencies and Gothic resources.
+
 To make the game use repository contents, add symlinks using VSCode task 'Link Gothic Data (PS)'
 
 Initial workspace setup steps:
@@ -17,8 +19,7 @@ Toolset used:
 - [GMDK](https://github.com/PhoenixTales/gothic-devkit)
 - [Kerrax Blender Plugin (3ds, asc export)](https://krximpexp.sourceforge.net)
 - [GMBT](https://github.com/Szmyk/gmbt/releases/tag/v0.22) for OU build automation
-- [ffmpeg](https://ffmpeg.org) for .wav to .avi convertion
-- [RAD Video](https://www.videohelp.com/software/Rad-Video-Tools/old-versions) for .avi to .bik video convertion (specifically older **1994i** version)
+- [FFmpeg](https://ffmpeg.org) and [RAD Video Tools 1994i](https://www.videohelp.com/software/Rad-Video-Tools/old-versions) for [converting cinematics to Bink 1](Tools/Build/README.md#convert-cinematics-to-bink-1)
 
 Workshop build/upload:
 - `Tools/Build/README.md` documents the staged Steam Workshop packaging flow.
