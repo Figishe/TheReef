@@ -8,6 +8,7 @@ $ErrorActionPreference = "Stop"
 
 $repoRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $sourceIni = Join-Path $repoRoot "Gothic/system/TheReef.ini"
+$trailerIni = Join-Path $repoRoot "Gothic/system/TheReef_Trailer.ini"
 $templateIni = Join-Path $repoRoot "Gothic/system/TheReef_test.ini"
 $storyDebug = Join-Path $repoRoot "Gothic/_work/data/Scripts/Content/TheReef/StoryDebug.d"
 
@@ -37,6 +38,7 @@ if ($stages.Count -eq 0) {
 
 New-Item -ItemType Directory -Path $Destination -Force | Out-Null
 Copy-Item -LiteralPath $sourceIni -Destination (Join-Path $Destination "TheReef.ini") -Force
+Copy-Item -LiteralPath $trailerIni -Destination (Join-Path $Destination "TheReef_Trailer.ini") -Force
 foreach ($stage in $stages) {
     $output = Join-Path $Destination ("TheReef_{0}.ini" -f $stage.ToLowerInvariant())
     $checkpointIni = $template.Replace('{CHECKPOINT}', $stage)
@@ -50,4 +52,4 @@ foreach ($stage in $stages) {
     }
     [System.IO.File]::WriteAllBytes($output, $encoding.GetBytes($checkpointIni))
 }
-Write-Host "Copied TheReef.ini and generated $($stages.Count) checkpoint INIs in $Destination"
+Write-Host "Copied TheReef.ini and TheReef_Trailer.ini and generated $($stages.Count) checkpoint INIs in $Destination"
