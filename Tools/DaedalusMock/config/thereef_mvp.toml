@@ -40,7 +40,9 @@ entries = [
     "Story/NPC/NPC_VagrantLeader.d",
     "Story/NPC/NPC_VagrantArcher.d",
     "Story/NPC/PC_Hero.d",
+    "Story/NPC/PC_Psionic.d",
     "Story/NPC/PC_Rockefeller.d",
+    "Story/NPC/PC_Thief.d",
 
     "Story/B/B_CheckDeadMissionNPCs.d",
 
