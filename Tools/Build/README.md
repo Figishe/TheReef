@@ -70,11 +70,17 @@ Output goes to:
 ```text
 Tools/Build/out/workshop/
   Content/
-    Data/ModVDF/TheReef_ru.mod
+    Data/ModVDF/TheReef_Common.mod
+    Data/ModVDF/TheReef_Speech_ru.mod
+    Data/ModVDF/TheReef_scripts_ru.mod
+    Data/ModVDF/TheReef_scripts_pl.mod
     System/TheReef_ru.ini
     System/TheReef_pl.ini
   languages.yaml
-  vm/TheReef_ru.vm
+  vm/TheReef_scripts_ru.vm
+  vm/TheReef_scripts_pl.vm
+  vm/TheReef_Common.vm
+  vm/TheReef_Speech_ru.vm
 ```
 
 The `.vm` manifest reads compiled files from the Steam Gothic `_work/data`
@@ -117,6 +123,49 @@ russian: TheReef_ru.ini
 polish: TheReef_pl.ini
 ```
 
-`TheReef_pl.ini` is currently a Polish launcher option that duplicates the
-Russian build and points at the same `TheReef_ru.mod`. Replace its text/content
-bindings later when Polish localization exists.
+Each INI selects the shared resources, one scripts/OU archive, and Russian speech.
+Archive names in `vdf` are separated by two spaces.
+
+```ini
+vdf=TheReef_Common.mod  TheReef_scripts_pl.mod  TheReef_Speech_ru.mod
+```
+
+- `TheReef_Common.mod` contains worlds, meshes, textures, animations, presets and videos.
+- `TheReef_Speech_ru.mod` contains `SPEECH_THEREEF` WAV files.
+- Each language archive contains `REEF.DAT`, `OUINFO.INF` and `OU.CSL`.
+  The current OU build writes `OU.CSL`; the packager omits `OU.BIN`.
+
+Each language defaults to the compiled files from `-GothicRoot`. Use
+`-LanguageGothicRoots` on either PowerShell wrapper to override individual roots.
+Keys match the language names in `languages.yaml`. Each root must contain
+`_work/data/Scripts` with that language's compiled files.
+
+```powershell
+Tools\Build\build_mod_archives.ps1 -LanguageGothicRoots @{ polish = 'C:\Build\Gothic PL' } -DryRun
+```
+
+Python commands `prepare`, `build-mods` and `deploy` accept a repeatable
+`--language-gothic-root LANGUAGE=PATH` option. Common resources and Russian
+speech always use `-GothicRoot`.
+
+Actual builds require the three language artifacts and a DAT newer than the `.d`
+sources present in each input tree. OutputUnits must also be rebuilt for the same
+source revision. `-DryRun` prepares manifests and prints commands without rebuilding
+or validating freshness of compiled files.
+
+## RU and PL worktrees
+
+The selected localization workflow uses `main` for RU and shared gameplay and
+`main-pl` for PL, checked out simultaneously in separate worktrees. Transfer shared
+changes with explicit merges and review incoming text even when Git reports no
+conflict. Git ancestry records integrated commits; translation review is still needed.
+
+The initial `main-pl` worktree is `.worktrees/main-pl`, created from `main` at
+`2aa2fb9`. It starts with Russian content. Uncommitted changes in the primary
+worktree are not included. Obsidian is a separate submodule and must have its own
+checkout and PL branch prepared before translation starts.
+
+Compile RU and PL DAT/OU into separate output trees, then package from the primary
+checkout using the two explicit input paths. A branch checkout does not create
+ignored compiled files or redirect existing Gothic junctions. The packager reads
+artifacts and never switches branches. Record both source revisions for a release.
