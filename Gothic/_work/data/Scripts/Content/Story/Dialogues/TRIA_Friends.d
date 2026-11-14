@@ -30,6 +30,7 @@ func void DIA_Diego_HeroStoryStart_Info()
 	AI_Output(self, other, "DIA_DIEGO_HERO_STORY_START_02_11"); //У Гомеза пьянка была ночью - так они дрыхнуть будут до обеда.
     AI_Function_N(hero, AI_StopLookAt, hero);
 	AI_Output(hero, self, "DIA_DIEGO_HERO_STORY_START_03_15"); //Ладно, слушайте. Дело было так:
+    AI_Output(hero, self, "DIA_DIEGO_HERO_STORY_START_04_15"); //Притащила меня стража к местному Барону...
     AI_StopProcessInfos(self);
     FF_ApplyOnceExt(MIS_Intro_TransitionToReefIntro, 100, -1);
 };
