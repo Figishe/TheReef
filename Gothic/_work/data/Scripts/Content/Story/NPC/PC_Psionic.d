@@ -48,6 +48,6 @@ INSTANCE PC_Psionic(NPC_DEFAULT)
 
 FUNC VOID Rtn_TheReefTrailer_4 ()
 {	
-	TA_Smalltalk	(08,00,	23,00,"TRIA_LESTER");    
-	TA_Smalltalk	(23,00,	08,00,"TRIA_LESTER");
+	TA_Position	(08,00,	23,00,"TRIA_LESTER");    
+	TA_Position	(23,00,	08,00,"TRIA_LESTER");
 };

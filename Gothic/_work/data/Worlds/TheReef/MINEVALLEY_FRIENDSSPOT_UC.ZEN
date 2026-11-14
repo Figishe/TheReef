@@ -3,7 +3,7 @@ ver 1
 zCArchiverGeneric
 ASCII
 saveGame 0
-date 14.11.2026 18:39:5
+date 14.11.2026 19:51:28
 user efimplotnikov
 END
 objects 179      
@@ -264,9 +264,9 @@ END
 		[% zCVobStartpoint:zCVob 12289 14]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:-8080.3374 1173.56067 -12781.8857 -8080.3374 1173.56067 -12781.8857 
-			trafoOSToWSRot=raw:9f7560bf000000002834f63e000000000000803f000000002834f6be000000009f7560bf
-			trafoOSToWSPos=vec3:-8080.3374 1173.56067 -12781.8857
+			bbox3DWS=rawFloat:-8134.3208 1173.56067 -12674.5342 -8134.3208 1173.56067 -12674.5342 
+			trafoOSToWSRot=raw:af2560bf00000000cd56f73e000000000000803f00000000cd56f7be00000000af2560bf
+			trafoOSToWSPos=vec3:-8134.3208 1173.56067 -12674.5342
 			vobName=string:
 			visual=string:
 			showVisual=bool:1
@@ -302,7 +302,7 @@ END
 			lightPresetInUse=string:
 			lightType=enum:0
 			range=float:2000
-			color=color:223 173 117 255
+			color=color:225 197 100 255
 			spotConeAngle=float:0
 			lightStatic=bool:0
 			lightQuality=enum:2
@@ -312,14 +312,14 @@ END
 			rangeAniFPS=float:0
 			rangeAniSmooth=bool:1
 			colorAniList=string:(211 147 107) (223 173 117) (211 147 107) (223 173 117) (225 197 100) (223 173 117) (227 209 106) (223 173 117) (211 147 107) (223 173 117) (225 197 100) (227 209 106) (223 173 117) (211 147 107) (225 197 100) (223 173 117) (225 197 100) (211 147 107) (223 173 117) (227 209 106) (225 197 100) (211 147 107) (225 197 100) (223 173 117) (225 197 100) (227 209 106) (223 173 117) (211 147 107) (223 173 117) (211 147 107) (225 197 100) (227 209 106) (223 173 117) 
-			colorAniFPS=float:11.0000086
+			colorAniFPS=float:11.0000105
 			colorAniSmooth=bool:0
 		[]
 		childs13=int:0
 		[% zCVob 12289 16]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:-8011.28467 1193.02197 -12994.1582 -7981.29199 1201.25024 -12956.9717 
+			bbox3DWS=rawFloat:-8014.68506 1193.02197 -12989.9434 -7973.94336 1200.53809 -12956.9707 
 			trafoOSToWSRot=raw:fdff7f3f000000008741203a000000000000803f00000000874120ba00000000fdff7f3f
 			trafoOSToWSPos=vec3:-7994.83643 1196.22192 -12985.6738
 			vobName=string:
@@ -339,9 +339,9 @@ END
 		[% zCVob 12289 18]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:-8117.88086 978.628906 -13082.7256 -7889.87695 1341.22253 -12858.3867 
+			bbox3DWS=rawFloat:-8116.90186 972.379883 -13088.5996 -7887.05371 1283.40161 -12860.998 
 			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
-			trafoOSToWSPos=vec3:-8004.38379 1087.59937 -12972.6162
+			trafoOSToWSPos=vec3:-8002.92871 1087.59937 -12975.0967
 			vobName=string:
 			visual=string:FIRE.pfx
 			showVisual=bool:1
@@ -374,7 +374,7 @@ END
 			[]
 			[ai % 0 0]
 			[]
-			sndVolume=float:100
+			sndVolume=float:40
 			sndMode=enum:0
 			sndRandDelay=float:5
 			sndRandDelayVar=float:2
@@ -2447,21 +2447,21 @@ END
 				wpName=string:TRIA_LESTER
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-8111.51807 1118.33728 -13018.9521
-				direction=vec3:0.323464215 0 0.946241498
+				position=vec3:-8157.99512 1118.33728 -12777.7783
+				direction=vec3:0.971038222 0 0.238931537
 			[]
 			[wayr0 zCWaypoint 0 145]
 				wpName=string:TRIA_HERO
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-8107.75244 1145.03101 -12728.8682
-				direction=vec3:0.500123799 0 -0.865953565
+				position=vec3:-8152.57471 1145.03101 -12630.2861
+				direction=vec3:0.585483968 0 -0.810683548
 			[]
 			[wayl1 zCWaypoint 0 146]
 				wpName=string:TRIA_DIEGO
 				waterDepth=int:0
 				underWater=bool:0
-				position=vec3:-7897.56006 1139.51611 -12893.5488
+				position=vec3:-7991.94385 1139.51611 -12749.666
 				direction=vec3:-0.943403602 0 0.331643105
 			[]
 			[wayr1 § 0 144]
