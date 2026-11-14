@@ -34,6 +34,7 @@ const int	Value_Orkblatt		=	13;		const int	HP_Orkblatt			=	26;
 const int	Value_Eichenblatt	=	14;		const int	HP_Eichenblatt		=	28;
 
 const int	Value_Hollenpilz	=	 3;		const int	HP_Hollenpilz		=	 6;
+const int	MP_Hollenpilz		=	 2;
 const int	Value_Sklavenbrot	=	 9;		const int	HP_Sklavenbrot		=	15;
 
 const int	Value_Heilkrauter1	=	14;		const int	HP_Heilkrauter1		=	30;
@@ -729,7 +730,7 @@ INSTANCE ItFo_Plants_OrcHerb_02(C_Item)
 /*****************************************************************************************/
 INSTANCE ItFo_Plants_mushroom_01(C_Item)
 {	
-	name 				=	"Аaский гриб";
+	name 				=	"Адский гриб";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -743,12 +744,14 @@ INSTANCE ItFo_Plants_mushroom_01(C_Item)
 
 	description			= name;
 	TEXT[1]				= NAME_Bonus_HP;				COUNT[1]	= HP_Hollenpilz;
+	TEXT[2]				= NAME_Bonus_Mana;				COUNT[2]	= MP_Hollenpilz;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Hollenpilz;
 };
 
 		func void Usemush ()
 		{
 			Npc_ChangeAttribute	(self,	ATR_HITPOINTS,	HP_Hollenpilz);
+			Npc_ChangeAttribute	(self,	ATR_MANA,	MP_Hollenpilz);
 			PrintDebugNpc 		(PD_ITEM_MOBSI, "Ich esse Hollenpilz");
 		};
 
