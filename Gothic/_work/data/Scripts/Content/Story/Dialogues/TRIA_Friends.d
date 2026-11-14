@@ -13,6 +13,16 @@ func int DIA_Diego_FriendsIntro_Condition()
 	return true;
 };
 
+func void MIS_Intro_TransitionToReefIntro()
+{
+    if (!InfoManager_HasFinished()) { return; };
+    if (hero.aivar[AIV_INVINCIBLE]) { return; };
+    if (hero.aivar[AIV_IMPORTANT]) { return; };
+
+    FF_Remove(MIS_Intro_TransitionToReefIntro);
+    AI_Teleport(hero, "TO_REEFINTRO");
+};
+
 func void DIA_Diego_HeroStoryStart_Info()
 {
 	AI_Output(hero, self, "DIA_DIEGO_HERO_STORY_START_00_15"); //История долгая, да и в голове туман уже. Даже не знаю, с чего начать...
@@ -20,6 +30,8 @@ func void DIA_Diego_HeroStoryStart_Info()
 	AI_Output(self, other, "DIA_DIEGO_HERO_STORY_START_02_11"); //У Гомеза пьянка была ночью - так они дрыхнуть будут до обеда.
     AI_Function_N(hero, AI_StopLookAt, hero);
 	AI_Output(hero, self, "DIA_DIEGO_HERO_STORY_START_03_15"); //Ладно, слушайте. Дело было так:
+    AI_StopProcessInfos(self);
+    FF_ApplyOnceExt(MIS_Intro_TransitionToReefIntro, 100, -1);
 };
 
 func void DIA_Diego_FriendsIntro_Info()
