@@ -15,7 +15,6 @@ func int DIA_Diego_FriendsIntro_Condition()
 
 func void DIA_Diego_HeroStoryStart_Info()
 {
-    AI_Function_NN(hero, AI_LookAtNpc, hero, Diego);
 	AI_Output(hero, self, "DIA_DIEGO_HERO_STORY_START_00_15"); //История долгая, да и в голове туман уже. Даже не знаю, с чего начать...
 	AI_Output(self, other, "DIA_DIEGO_HERO_STORY_START_01_11"); //А ты не ерзай. Времени у нас тут полно.
 	AI_Output(self, other, "DIA_DIEGO_HERO_STORY_START_02_11"); //У Гомеза пьянка была ночью - так они дрыхнуть будут до обеда.
@@ -58,7 +57,10 @@ func void DIA_Diego_FriendsIntro_Info()
     AI_WaitTillEnd(Diego, hero);
     AI_Function_NN(Diego, AI_LookAtNpc, Diego, Hero);
     AI_TurnToNpc(hero, Diego);
-	AI_Output(self, other, "DIA_DIEGO_FRIENDS_INTRO_05_11"); //Давай-ка, теперь ты рассказывай! Тебя-то за что сюда закинули?
+    AI_Wait(hero, 1);
+    AI_Function_NN(hero, AI_LookAtNpc, hero, Diego);
+	AI_Output(self, null, "DIA_DIEGO_FRIENDS_INTRO_05_11"); //Давай-ка, теперь ты рассказывай! Тебя-то за что сюда закинули?
+    AI_WaitTillEnd(hero, self);
     DIA_Diego_HeroStoryStart_Info();
     TRIA_Finish();
     AI_Function(hero, DiaCAM_Enable);
