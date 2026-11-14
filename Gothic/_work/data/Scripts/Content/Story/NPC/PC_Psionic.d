@@ -26,7 +26,7 @@ INSTANCE PC_Psionic(NPC_DEFAULT)
 	//							Body-Mesh			Body-Tex	Skin-Color	Head-MMS				Head-Tex	Teeth-Tex
 	Mdl_SetVisualBody (self,	"hum_body_Naked0", 1,	0,			"Hum_Head_Bald", 	17, 		2,	NOV_ARMOR_M);
 
-	MDL_APPLYOVERLAYMDS (self, "Humans_Mage.mds");
+	MDL_APPLYOVERLAYMDS (self, "Humans_Relaxed.mds");
 
     fight_tactic	=	FAI_HUMAN_STRONG;
 	
