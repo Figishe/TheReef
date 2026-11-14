@@ -17,6 +17,13 @@ Install the Python dependencies from `requirements.txt` into `Tools/TTS/.venv`
 before using the notebooks or command-line tools. The examples below assume the
 repository root as the working directory.
 
+Trailer speakers: `Ди` / `DIEGO` uses `PC_Thief` (voice 11), and
+`Ле` / `LESTER` uses `PC_Psionic` (voice 5). Both support the usual mood
+suffixes. For TTS, supply each character's reference audio and its UTF-8
+transcript in `samples/DIEGO/neutral.WAV` + `neutral.txt` and
+`samples/LESTER/neutral.WAV` + `neutral.txt`. Optional mood references use
+`question`, `rage`, or `sarcasm` in place of `neutral`.
+
 ## Dialogue and voice audit
 
 Run the read-only audit after editing dialogue Markdown, Daedalus dialogue
