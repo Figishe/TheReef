@@ -59,6 +59,11 @@ func void INIT_REEFINTRO ()
 
 func void STARTUP_REEFCOAST ()	
 {
+	if Npc_KnowsInfo(hero, DIA_Baron_Criminal) {
+		PlayVideo("arrival.bik");
+	} else {
+		// Test INI can start directly on the coast, skipping the intro
+	};
 	ArrivedToReefCoast = TRUE;
 
 	Dist_ReactBridgeDestroyed = 350;
@@ -115,6 +120,7 @@ func void INIT_TESTREEFCOAST ()
 
 func void STARTUP_REEFOUTRO ()	
 {
+	PlayVideo("weather_calm_down.bik");
 	LoadedToReefOutro = true;
 	Wld_SetTime(TIME_CH2_END_H, TIME_CH2_END_M);
 	MIS_Final_StartupOutro();
