@@ -1,4 +1,0 @@
-interface:
-  display_name: "TheReef Steam Deploy"
-  short_description: "Build and deploy TheReef to Steam Workshop"
-  default_prompt: "Use $thereef-workshop-build-upload to validate, build, and deploy the current TheReef Workshop package."
