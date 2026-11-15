@@ -132,7 +132,8 @@ vdf=TheReef_Common.mod  TheReef_scripts_pl.mod  TheReef_Speech_ru.mod
 
 - `TheReef_Common.mod` contains worlds, meshes, textures, animations, presets and videos.
 - `TheReef_Speech_ru.mod` contains `SPEECH_THEREEF` WAV files.
-- Each language archive contains `REEF.DAT`, `OUINFO.INF` and `OU.CSL`.
+- Each language archive contains `REEF.DAT` and `OU.CSL`. The packager includes
+  `OUINFO.INF` when the language's build tree provides it.
   The current OU build writes `OU.CSL`; the packager omits `OU.BIN`.
 
 Each language defaults to the compiled files from `-GothicRoot`. Use
@@ -148,7 +149,7 @@ Python commands `prepare`, `build-mods` and `deploy` accept a repeatable
 `--language-gothic-root LANGUAGE=PATH` option. Common resources and Russian
 speech always use `-GothicRoot`.
 
-Actual builds require the three language artifacts and a DAT newer than the `.d`
+Actual builds require DAT and CSL and a DAT newer than the `.d`
 sources present in each input tree. OutputUnits must also be rebuilt for the same
 source revision. `-DryRun` prepares manifests and prints commands without rebuilding
 or validating freshness of compiled files.
@@ -169,3 +170,28 @@ Compile RU and PL DAT/OU into separate output trees, then package from the prima
 checkout using the two explicit input paths. A branch checkout does not create
 ignored compiled files or redirect existing Gothic junctions. The packager reads
 artifacts and never switches branches. Record both source revisions for a release.
+
+## Standalone Windows installer
+
+Install Inno Setup on the build PC. From the repository root, with compiled DAT
+and OU in both worktrees, run:
+
+```powershell
+Tools\DaedalusMock\.venv\Scripts\python.exe -m Tools.Build.build_installer --version 0.1.0
+```
+
+The script uses `Gothic` and `.worktrees/main-pl/Gothic` for RU and PL. Override them
+with `--ru-root` and `--pl-root` if the compiled files are elsewhere. The Steam
+Gothic tree supplies GothicVDFS, compiled common assets, speech and videos.
+Override it with `--gothic-root`. Use `--iscc` to specify a compiler path.
+
+The build writes `TheReef-<version>-Setup.exe` and its SHA-256 file to
+`Tools/Build/out/standalone`. Attach both to the corresponding GitHub release.
+
+The installer asks for the Gothic 1 root and requires `System\GothicStarter.exe`.
+The language of the wizard and the language of the game can be chosen separately.
+The installer copies shared assets, Russian speech, the selected scripts and OU,
+and Gothic 1 Bink videos. Start The Reef through GothicStarter. Reinstall in
+the same directory to change the game language. The same launcher entry is
+updated to reference the newly selected script archive. The uninstaller tracks
+both versions' installed files and preserves saves.

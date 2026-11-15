@@ -22,9 +22,9 @@ COMMON_MOD = "TheReef_Common.mod"
 SPEECH_MOD = "TheReef_Speech_ru.mod"
 SCRIPT_FILES = (
     r"_work\Data\Scripts\_compiled\REEF.DAT",
-    r"_work\Data\Scripts\_compiled\OUINFO.INF",
     r"_work\DATA\Scripts\Content\Cutscene\OU.CSL",
 )
+OPTIONAL_SCRIPT_FILE = r"_work\Data\Scripts\_compiled\OUINFO.INF"
 SPEECH_FILES = (r"_work\Data\Sound\SPEECH_THEREEF\*.WAV -r",)
 
 
@@ -50,6 +50,7 @@ class BuildConfig:
     source_ini: Path | None = None
     language_variants: tuple[LanguageVariant, ...] = DEFAULT_LANGUAGE_VARIANTS
     language_gothic_roots: dict[str, Path] = field(default_factory=dict)
+    loose_videos: bool = False
 
     def gothic_root_for(self, variant: LanguageVariant) -> Path:
         return self.language_gothic_roots.get(variant.language, self.gothic_root).resolve()
@@ -122,7 +123,7 @@ def prepare_workshop_package(config: BuildConfig) -> BuildResult:
     )
 
     vm_files = []
-    videos = find_mod_videos(repository_root)
+    videos = () if config.loose_videos else find_mod_videos(repository_root)
     for mod_name, archive_root, layer in dict.fromkeys(archives):
         vm_path = vm_dir / f"{Path(mod_name).stem}.vm"
         vm_path.write_text(
@@ -273,6 +274,8 @@ def render_vm(
     files.extend(rf"_work\Data\Video\{video}" for video in videos)
     if layer == "scripts":
         files = list(SCRIPT_FILES)
+        if (gothic_root / OPTIONAL_SCRIPT_FILE).is_file():
+            files.append(OPTIONAL_SCRIPT_FILE)
     elif layer == "speech":
         files = list(SPEECH_FILES)
     elif layer != "common":
