@@ -20,6 +20,7 @@ const int TIME_RAIN_END_M = 30;
 const int TIME_CH2_END_H = 19; // 19:00 - chapter 2 ends.
 const int TIME_CH2_END_M = 0;
 
+var int DepartedForReef;
 var int ArrivedToReefCoast;
 var int LoadedToReefOutro;
 
