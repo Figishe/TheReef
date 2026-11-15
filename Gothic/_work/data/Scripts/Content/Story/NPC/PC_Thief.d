@@ -36,7 +36,6 @@ INSTANCE PC_Thief(NPC_DEFAULT)
 	Npc_SetTalentSkill	(self, NPC_TALENT_BOW,1);
 	
 	//-------- inventory --------
-	EquipItem			(self, Diegos_Bogen);
 	EquipItem			(self, ItMw_1H_Sword_04);
 	CreateInvItems		(self, ItAmArrow, 100);
 
