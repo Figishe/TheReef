@@ -31,6 +31,18 @@ var int DbgCrossbowReturned;
 
 func void InitTheReefDebugConfig()
 {
+	var string buildCommit;
+	buildCommit = MEM_GetModOpt("THEREEF_DEBUG", "BuildCommit");
+	if (!Hlp_StrCmp(buildCommit, ""))
+	{
+		var string buildTimestamp;
+		buildTimestamp = MEM_GetModOpt("THEREEF_DEBUG", "BuildTimestamp");
+		var string message;
+		message = ConcatStrings("Build commit=", buildCommit);
+		message = ConcatStrings(message, " timestamp=");
+		LogMessage(ConcatStrings(message, buildTimestamp));
+	};
+
 	DbgStorySkipStage = MEM_GetModOpt("THEREEF_DEBUG", "DbgStorySkipStage");
 	DbgRiggerMoral = STR_ToInt(MEM_GetModOpt("THEREEF_DEBUG", "DbgRiggerMoral"));
 	DbgCrossbowReturned = STR_ToInt(MEM_GetModOpt("THEREEF_DEBUG", "DbgCrossbowReturned")) != 0;

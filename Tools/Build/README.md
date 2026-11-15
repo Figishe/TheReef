@@ -130,6 +130,13 @@ Archive names in `vdf` are separated by two spaces.
 vdf=TheReef_Common.mod  TheReef_scripts_pl.mod  TheReef_Speech_ru.mod
 ```
 
+Workshop packages and standalone installers fill `BuildCommit` and `BuildTimestamp`
+under `[THEREEF_DEBUG]` in every generated INI. The commit is the full hash of
+local `main` and the timestamp is UTC in `YYYY-MM-DDTHH:MM:SSZ` format. Both
+describe the packaging run, including when the standalone installer reuses archives.
+When a world initializes, zSpy logs both values on an info line starting with
+`[TheReef] Build commit=`.
+
 - `TheReef_Common.mod` contains worlds, meshes, textures, animations, presets and videos.
 - `TheReef_Speech_ru.mod` contains `SPEECH_THEREEF` WAV files.
 - Each language archive contains `REEF.DAT`, `OU.BIN`, and `OU.CSL`. The packager includes

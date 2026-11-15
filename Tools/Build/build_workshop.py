@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
 
 
@@ -58,6 +59,22 @@ class BuildConfig:
 
 
 @dataclass(frozen=True)
+class BuildMetadata:
+    commit: str
+    timestamp: str
+
+    @classmethod
+    def capture(cls, repository_root: Path) -> BuildMetadata:
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "--verify", "refs/heads/main^{commit}"],
+            cwd=repository_root,
+            text=True,
+        ).strip()
+        timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        return cls(commit, timestamp)
+
+
+@dataclass(frozen=True)
 class BuildResult:
     staging_root: Path
     content_root: Path
@@ -87,7 +104,7 @@ class LauncherBindingConfig:
     language: str = "russian"
 
 
-def prepare_workshop_package(config: BuildConfig) -> BuildResult:
+def prepare_workshop_package(config: BuildConfig, metadata: BuildMetadata | None = None) -> BuildResult:
     repository_root = config.repository_root.resolve()
     staging_root = (config.staging_root or repository_root / "Tools" / "Build" / "out" / "workshop").resolve()
     content_root = staging_root / "Content"
@@ -110,7 +127,7 @@ def prepare_workshop_package(config: BuildConfig) -> BuildResult:
         archives.append((mod_name, config.gothic_root_for(variant), "scripts"))
         generated_ini = system_dir / variant.ini_name
         generated_ini.write_text(
-            render_language_ini(source_ini, "  ".join((COMMON_MOD, mod_name, SPEECH_MOD)), variant.title),
+            render_language_ini(source_ini, "  ".join((COMMON_MOD, mod_name, SPEECH_MOD)), variant.title, metadata),
             encoding="cp1251",
             newline="\r\n",
         )
@@ -143,14 +160,21 @@ def prepare_workshop_package(config: BuildConfig) -> BuildResult:
     )
 
 
-def render_language_ini(source_ini: Path, mod_name: str, title: str) -> str:
+def render_language_ini(
+    source_ini: Path, mod_name: str, title: str, metadata: BuildMetadata | None = None,
+) -> str:
     text = read_text_with_fallback(source_ini)
     lines = text.splitlines()
     rendered: list[str] = []
     in_info = False
     in_files = False
+    in_debug = False
     saw_title = False
     saw_vdf = False
+    saw_debug = False
+    build_fields = []
+    if metadata is not None:
+        build_fields = [f"BuildCommit={metadata.commit}", f"BuildTimestamp={metadata.timestamp}"]
 
     for line in lines:
         stripped = line.strip()
@@ -162,9 +186,13 @@ def render_language_ini(source_ini: Path, mod_name: str, title: str) -> str:
                 rendered.append(f"vdf={mod_name}")
             in_info = section == "[info]"
             in_files = section == "[files]"
+            in_debug = section == "[thereef_debug]"
             saw_title = False if in_info else saw_title
             saw_vdf = False if in_files else saw_vdf
             rendered.append(line)
+            if in_debug and not saw_debug:
+                rendered.extend(build_fields)
+                saw_debug = True
             continue
 
         if in_info and stripped.lower().startswith("title="):
@@ -175,6 +203,10 @@ def render_language_ini(source_ini: Path, mod_name: str, title: str) -> str:
             rendered.append(f"vdf={mod_name}")
             saw_vdf = True
             continue
+        if in_debug and build_fields and stripped.partition("=")[0].strip().lower() in (
+            "buildcommit", "buildtimestamp",
+        ):
+            continue
 
         rendered.append(line)
 
@@ -182,6 +214,8 @@ def render_language_ini(source_ini: Path, mod_name: str, title: str) -> str:
         rendered.append(f"Title={title}")
     if in_files and not saw_vdf:
         rendered.append(f"vdf={mod_name}")
+    if build_fields and not saw_debug:
+        rendered.extend(("", "[THEREEF_DEBUG]", *build_fields))
 
     return "\n".join(rendered).rstrip() + "\n"
 
@@ -306,7 +340,10 @@ def resolve_gothic_vdfs(gothic_root: Path) -> Path:
     return gothic_root / "tools" / tool
 
 
-def build_mod_archives(config: BuildConfig, gothic_vdfs: Path | None = None, dry_run: bool = False) -> BuildResult:
+def build_mod_archives(
+    config: BuildConfig, gothic_vdfs: Path | None = None, dry_run: bool = False,
+    *, metadata: BuildMetadata | None = None,
+) -> BuildResult:
     gothic_vdfs = gothic_vdfs or resolve_gothic_vdfs(config.gothic_root)
     if not gothic_vdfs.is_file():
         message = f"GothicVDFS executable not found: {gothic_vdfs}"
@@ -331,7 +368,9 @@ def build_mod_archives(config: BuildConfig, gothic_vdfs: Path | None = None, dry
                 newest = max(sources, key=lambda path: path.stat().st_mtime_ns)
                 if dat.stat().st_mtime_ns <= newest.stat().st_mtime_ns:
                     raise RuntimeError(f"REEF.DAT must be recompiled before packaging: {dat}; newest source: {newest}")
-    result = prepare_workshop_package(config)
+    if not dry_run and metadata is None:
+        metadata = BuildMetadata.capture(config.repository_root)
+    result = prepare_workshop_package(config, metadata)
     for vm_file in result.vm_files:
         command = [str(gothic_vdfs), "-B", str(vm_file)]
         if dry_run:
@@ -572,7 +611,8 @@ def main(argv: list[str] | None = None) -> int:
                 staging_root=args.staging_root,
                 source_ini=args.source_ini,
                 language_gothic_roots=args.language_gothic_roots,
-            )
+            ),
+            BuildMetadata.capture(args.repository_root),
         )
         print(result.staging_root)
         return 0

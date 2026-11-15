@@ -17,6 +17,7 @@ from Tools.Build.build_workshop import (
     DEFAULT_LANGUAGE_VARIANTS,
     SPEECH_MOD,
     BuildConfig,
+    BuildMetadata,
     build_mod_archives,
     find_mod_videos,
     render_language_ini,
@@ -47,6 +48,7 @@ def find_iscc() -> Path:
 
 def compile_installer(
     iscc: Path, version: str, content: Path, gothic_root: Path, output_dir: Path,
+    metadata: BuildMetadata,
 ) -> Path:
     source_ini = REPOSITORY_ROOT / "Gothic" / "system" / "TheReef.ini"
     system_dir = content / "System"
@@ -66,7 +68,7 @@ def compile_installer(
             (variant.ini_name, (common_name, script_name, speech_name)),
             (no_speech_ini, (common_name, script_name)),
         ):
-            ini = render_language_ini(source_ini, "  ".join(mods), variant.title)
+            ini = render_language_ini(source_ini, "  ".join(mods), variant.title, metadata)
             (system_dir / ini_name).write_text(
                 ini.replace("Icon=TheReef.ico\n", "Icon=TheReef_Standalone.ico\n"),
                 encoding="cp1251", newline="\r\n",
@@ -122,6 +124,7 @@ def main() -> None:
             parser.error("No saved archives. Build once without --reuse-archives or pass a ModVDF directory.")
         archive_source = max(snapshots, key=lambda path: path.stat().st_mtime_ns)
 
+    metadata = BuildMetadata.capture(REPOSITORY_ROOT)
     with TemporaryDirectory(prefix="staging-", dir=args.output_dir) as staging_dir:
         staging = Path(staging_dir)
         if archive_source is None:
@@ -132,7 +135,7 @@ def main() -> None:
                 language_gothic_roots={"russian": args.ru_root, "polish": args.pl_root},
                 loose_videos=True,
             )
-            content = build_mod_archives(config).content_root
+            content = build_mod_archives(config, metadata=metadata).content_root
         else:
             print(f"Reusing mod archives from {archive_source.resolve()}", flush=True)
             content = staging / "Content"
@@ -140,7 +143,7 @@ def main() -> None:
             for name in ARCHIVE_NAMES:
                 shutil.copyfile(archive_source / name, content / MODVDF_DIR / name)
 
-        setup = compile_installer(iscc, args.version, content, args.gothic_root, args.output_dir)
+        setup = compile_installer(iscc, args.version, content, args.gothic_root, args.output_dir, metadata)
         if not reuse_latest:
             cache_dir.mkdir(exist_ok=True)
             (content / MODVDF_DIR).rename(cache_dir / staging.name)
