@@ -4,7 +4,7 @@
 
 PROTOTYPE Mst_Default_Scavenger(C_Npc)			
 {
-	name							=	"ѕадальщик";
+	name							=	"Мcierwojad";
 	guild							=	GIL_SCAVENGER;
 	aivar[AIV_MM_REAL_ID]			= 	ID_SCAVENGER;
 	level							=	5;
@@ -83,7 +83,7 @@ INSTANCE Scavenger	(Mst_Default_Scavenger)
 
 INSTANCE YScavenger	(Mst_Default_Scavenger)
 {
-	name							=	"ћолодой падальщик";
+	name							=	"M≥ody Ьcierwojad";
 	level							=	4;
 
 	attribute	[ATR_STRENGTH]		=	6;

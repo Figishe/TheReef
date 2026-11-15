@@ -4,7 +4,7 @@
 
 PROTOTYPE Mst_Default_Skeleton(C_Npc)			
 {
-	name							=	"Скелет";
+	name							=	"Szkielet";
 	guild							=	GIL_SKELETON;
 	//REAL ID IN INSTANZEN!
 	level							=	25;
@@ -133,7 +133,7 @@ INSTANCE SkeletonSH			(Mst_Default_Skeleton)
 
 INSTANCE SkeletonScout		(Mst_Default_Skeleton)
 {
-	name							=	"Разведчик скелетов";
+	name							=	"Szkielet zwiadowca";
 	aivar[AIV_MM_REAL_ID]			= 	ID_SKELETONSCOUT;
 	Set_SkeletonScout_Visuals();
 	Npc_SetToFightMode		(self, ItMw_1H_Scythe_01);
@@ -148,7 +148,7 @@ INSTANCE SkeletonScout		(Mst_Default_Skeleton)
 
 INSTANCE SkeletonWarrior	(Mst_Default_Skeleton)
 {
-	name							=	"Боец скелетов";
+	name							=	"Szkielet wojownik";
 	Set_SkeletonWarrior_Visuals();
 	level							=	30;
 	attribute	[ATR_STRENGTH]		=	120;
@@ -167,7 +167,7 @@ INSTANCE SkeletonMage		(Mst_Default_Skeleton)
 {
 	aivar[AIV_MM_REAL_ID]	= 	ID_SKELETONMAGE;
 	Set_SkeletonMage_Visuals();
-	name					=	"Маг скелетов";
+	name					=	"Szkielet mag";
 	guild					=	GIL_DEMON;	// "fliegende" Gilde nцtig, damit es nicht Watet/Schwimmt/... !
 	level					=	50;
 	
@@ -225,7 +225,7 @@ INSTANCE SummonedByNPC_Skeleton	(Mst_Default_Skeleton)
 
 INSTANCE SummonedByPC_SkeletonWarrior (Mst_Default_Skeleton)
 {
-	name							=	"Боец скелетов";
+	name							=	"Szkielet wojownik";
 	level							=	30;
 	attribute	[ATR_STRENGTH]		=	120;
 	senses						= SENSE_HEAR | SENSE_SEE;
@@ -244,7 +244,7 @@ INSTANCE SummonedByPC_SkeletonWarrior (Mst_Default_Skeleton)
 
 INSTANCE SummonedByNPC_SkeletonWarrior (Mst_Default_Skeleton)
 {
-	name							=	"Боец скелетов";
+	name							=	"Szkielet wojownik";
 	level							=	30;
 	attribute	[ATR_STRENGTH]		=	120;
 	aivar[AIV_MM_REAL_ID]			= 	ID_SKELETONWARRIOR;

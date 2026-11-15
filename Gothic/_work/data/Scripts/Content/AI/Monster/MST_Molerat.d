@@ -4,7 +4,7 @@
 
 PROTOTYPE Mst_Default_Molerat(C_Npc)			
 {
-	name							=	"Кротокрыс";
+	name							=	"Kretoszczur";
 	guild							=	GIL_MOLERAT;
 	aivar[AIV_MM_REAL_ID]			= 	ID_MOLERAT;
 	level							=	5;
@@ -80,7 +80,7 @@ INSTANCE Molerat	(Mst_Default_Molerat)
 
 INSTANCE YMolerat	(Mst_Default_Molerat)
 {
-	name							=	"Молодой кротокрыс";
+	name							=	"Mіody Kretoszczur";
 	level							=	4;
 
 	attribute	[ATR_STRENGTH]		=	5;

@@ -4,7 +4,7 @@
 
 PROTOTYPE Mst_Default_Lurker(C_Npc)			
 {
-	name							=	"Ўныг";
+	name							=	"Topielec";
 	guild							=	GIL_LURKER;
 	aivar[AIV_MM_REAL_ID]			= 	ID_LURKER;
 	level							=	17;
@@ -77,7 +77,7 @@ INSTANCE Lurker	(Mst_Default_Lurker)
 
 INSTANCE YoungLurker (Mst_Default_Lurker)
 {
-	name							=	"Ўныжок";
+	name							=	"Topielczyk";
 	level							=	8;
 	fight_tactic					=	FAI_SCAVENGER;
 

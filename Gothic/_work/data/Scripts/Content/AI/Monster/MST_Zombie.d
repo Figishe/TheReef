@@ -4,7 +4,7 @@
 
 PROTOTYPE Mst_Default_Zombie(C_Npc)			
 {
-	name							=	"ַמלבט";
+	name							=	"Zombi";
 	guild							=	GIL_ZOMBIE;
 	aivar[AIV_MM_REAL_ID]			= 	ID_ZOMBIE;
 	level							=	20;
