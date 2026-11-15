@@ -148,11 +148,12 @@
             "copy-gmbt-config",
             "fake-src-for-gmbt"
         ],
-        "command": "gmbt",
+        "command": "${workspaceFolder}/Tools/GMBT/src/gmbt/bin/Release/GMBT.exe",
         "args": [
             "test",
             "--merge=scripts",
             "--noreparse",
+            "--code-page=1250",
             "--world=WORLD.ZEN",
             "--config=gmbt.yml"
         ],

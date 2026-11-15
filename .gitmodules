@@ -11,3 +11,7 @@
 	path = Tools/Blender/scripts/addons/KrxImpExp
 	url = https://gitlab.com/Patrix9999/krximpexp.git
 	branch = dev
+[submodule "Tools/GMBT"]
+	path = Tools/GMBT
+	url = https://github.com/Figishe/gmbt.git
+	branch = ou-standalone
