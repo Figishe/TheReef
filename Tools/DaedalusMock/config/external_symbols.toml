@@ -193,6 +193,22 @@ name = "NOV_ARMOR_M"
 type = "C_ITEM"
 
 [[data]]
+name = "STT_ARMOR_H"
+type = "C_ITEM"
+
+[[data]]
+name = "Diegos_Bogen"
+type = "C_ITEM"
+
+[[data]]
+name = "ItMw_1H_Sword_04"
+type = "C_ITEM"
+
+[[data]]
+name = "Streitschlichter"
+type = "C_ITEM"
+
+[[data]]
 name = "ORG_ARMOR_L"
 type = "C_ITEM"
 
@@ -694,6 +710,10 @@ returns = "void"
 
 [[functions]]
 name = "TA_RiggerInspectRock"
+returns = "void"
+
+[[functions]]
+name = "TA_Position"
 returns = "void"
 
 [[functions]]

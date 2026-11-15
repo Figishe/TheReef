@@ -1,0 +1,81 @@
+instance DIA_Diego_FriendsIntro (C_INFO)
+{
+	npc			= PC_Thief;
+	nr			= 1;
+	condition	= DIA_Diego_FriendsIntro_Condition;
+	information	= DIA_Diego_FriendsIntro_Info;
+	permanent	= false;
+	important	= true;
+};
+
+func int DIA_Diego_FriendsIntro_Condition()
+{
+	return true;
+};
+
+func void MIS_Intro_TransitionToReefIntro()
+{
+    if (!InfoManager_HasFinished()) { return; };
+    if (hero.aivar[AIV_INVINCIBLE]) { return; };
+    if (hero.aivar[AIV_IMPORTANT]) { return; };
+
+    FF_Remove(MIS_Intro_TransitionToReefIntro);
+    AI_Teleport(hero, "TO_REEFINTRO");
+};
+
+func void DIA_Diego_HeroStoryStart_Info()
+{
+	AI_Output(hero, self, "DIA_DIEGO_HERO_STORY_START_00_15"); //История долгая, да и в голове туман уже. Даже не знаю, с чего начать...
+	AI_Output(self, other, "DIA_DIEGO_HERO_STORY_START_01_11"); //А ты не ерзай. Времени у нас тут полно.
+	AI_Output(self, other, "DIA_DIEGO_HERO_STORY_START_02_11"); //У Гомеза пьянка была ночью - так они дрыхнуть будут до обеда.
+    AI_Function_N(hero, AI_StopLookAt, hero);
+	AI_Output(hero, self, "DIA_DIEGO_HERO_STORY_START_03_15"); //Ладно, слушайте. Дело было так:
+    AI_Output(hero, self, "DIA_DIEGO_HERO_STORY_START_04_15"); //Притащила меня стража к местному Барону...
+    AI_StopProcessInfos(self);
+    FF_ApplyOnceExt(MIS_Intro_TransitionToReefIntro, 100, -1);
+};
+
+func void DIA_Diego_FriendsIntro_Info()
+{
+    DiaCAM_Disable();
+    Wld_SendTrigger("CAM_TRIA_FRIENDS");
+
+    CreateInvItems(hero, ItMiJoint_1, 5);
+    CreateInvItems(Diego, ItMiJoint_1, 5);
+    CreateInvItems(Lester, ItMiJoint_1, 5);
+
+    AI_TurnToNpc(Diego, Lester);
+    AI_TurnToNpc(Lester, Diego);
+
+    TRIA_Invite(Lester);
+    TRIA_Start();
+    AI_TurnToNpc(hero, Lester);
+    TRIA_Next(Lester);
+    TRIA_Wait();
+    AI_TurnToNpc(Diego, Lester); // TRIA swap magic: Lester turns 
+    TRIA_Next(Diego);
+	AI_Output(self, other, "DIA_DIEGO_FRIENDS_INTRO_00_11"); //... вот так башня и рухнула. Люблю туда по ночам заглядывать.
+    AI_TurnToNpc(hero, Lester);
+	TRIA_Next(Lester);
+    AI_Output(self, other, "DIA_DIEGO_FRIENDS_INTRO_01_05"); //История мощная!
+	AI_Output(self, other, "DIA_DIEGO_FRIENDS_INTRO_02_05"); //Ну что, еще по одной?
+    TRIA_Next(Diego);
+    TRIA_Wait();
+    AI_TurnToNpc(Diego, Lester);
+	AI_Output(self, other, "DIA_DIEGO_FRIENDS_INTRO_03_11"); //А ты еще спрашиваешь!
+    AI_UseItem	( Diego, ItMiJoint_1);
+	AI_Output(hero, null, "DIA_DIEGO_FRIENDS_INTRO_04_15"); //Пока еще стоим на ногах.
+    AI_UseItem	( hero, ItMiJoint_1);
+    AI_UseItem	( Lester, ItMiJoint_1);
+    AI_WaitTillEnd(Diego, hero);
+    AI_Function_NN(Diego, AI_LookAtNpc, Diego, Hero);
+    AI_TurnToNpc(hero, Diego);
+    AI_Wait(hero, 1);
+    AI_Function_NN(hero, AI_LookAtNpc, hero, Diego);
+	AI_Output(self, null, "DIA_DIEGO_FRIENDS_INTRO_05_11"); //Давай-ка, теперь ты рассказывай! Тебя-то за что сюда закинули?
+    AI_WaitTillEnd(hero, self);
+    DIA_Diego_HeroStoryStart_Info();
+    TRIA_Finish();
+    AI_Function(hero, DiaCAM_Enable);
+};
+

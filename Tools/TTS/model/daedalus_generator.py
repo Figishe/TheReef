@@ -1,4 +1,5 @@
 from model.dialogue_model import DialogueModel
+from model.dialogue_schema import NPC_INSTANCES
 
 '''
 Syntax example:
@@ -47,7 +48,7 @@ def generate_section_instance(lines, row):
     inst_name = f"DIA_{row[DialogueModel.NPC].capitalize()}_{snake_to_camel(row[DialogueModel.SECTION])}"
     lines.append(f"instance {inst_name} (C_INFO)")
     lines.append("{")
-    lines.append(f"	npc			= NPC_{row[DialogueModel.NPC].capitalize()};")
+    lines.append(f"	npc			= {NPC_INSTANCES.get(row[DialogueModel.NPC], 'NPC_' + row[DialogueModel.NPC].capitalize())};")
     lines.append("	nr			= 1;")
     lines.append(f"	condition	= {inst_name}_Condition;")
     lines.append(f"	information	= {inst_name}_Info;")

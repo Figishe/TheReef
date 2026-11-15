@@ -41,6 +41,20 @@ func void INIT_GLOBAL()
 	B_InitNpcGlobals();
 };	
 
+func void STARTUP_MINEVALLEY_FRIENDSSPOT ()	
+{
+	PrintDebug("STARTUP_MINEVALLEY_FRIENDSSPOT");
+	Wld_InsertNpc(PC_Thief,"TRIA_DIEGO");
+	Wld_InsertNpc(PC_Psionic,"TRIA_LESTER");
+};
+
+func void INIT_MINEVALLEY_FRIENDSSPOT ()	
+{
+	PrintDebug("INIT_MINEVALLEY_FRIENDSSPOT");
+	INIT_GLOBAL();
+	SetWorldTimeFrozen(TIME_PREDAWN_H, TIME_PREDAWN_M);
+};
+
 func void STARTUP_REEFINTRO ()	
 {
 	PrintDebug("STARTUP_REEFINTRO");
