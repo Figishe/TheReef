@@ -365,7 +365,7 @@ func void UsePirateDiary()
 				Doc_SetPage 	( nDocID,  0, "Book_Brown_L.tga" ,	0 		); 
 				Doc_SetPage 	( nDocID,  1, "Book_Brown_R.tga" ,	0		);
 				
-				// --- 1.Seite (Левая страница) ---
+				// --- 1.Seite (Lewa strona) ---
 				Doc_SetFont 		( nDocID, -1, "font_15_book.tga"); 	// -1 -> all pages 
 				Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1);  //  0 -> margins are in pixels
 				Doc_PrintLine		( nDocID,  0,ItWrPirateDiary_HEADER1);
@@ -381,7 +381,7 @@ func void UsePirateDiary()
 				Doc_PrintLines	( nDocID,  0,ItWrPirateDiary_BODY2_1);
 				Doc_PrintLines	( nDocID,  0,ItWrPirateDiary_BODY2_2);
 
-				// --- 2.Seite (Правая страница) ---
+				// --- 2.Seite (Prawa strona) ---
 				Doc_SetFont 		( nDocID, -1, "font_15_book.tga"); 	
 				Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1); 
 				Doc_PrintLine		( nDocID,  1,ItWrPirateDiary_HEADER3);
@@ -916,7 +916,7 @@ instance FakeMap(C_Item)
 
 instance RiggerToken(C_Item)
 {	
-	name 					=	"Счастливая монета Каната";
+	name 					=	"Szczкњliwa moneta Wкzіa";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	ITEM_MISSION;	
@@ -927,7 +927,7 @@ instance RiggerToken(C_Item)
 
 instance ItWrReefCoastMap(C_Item)
 {	
-	name 					=	"Карта";
+	name 					=	"Mapa";
 	
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	ITEM_MISSION;
@@ -940,7 +940,7 @@ instance ItWrReefCoastMap(C_Item)
 	scemeName				=	"MAP";	
 	on_state[0]				=	UseReefCoastMap;
 
-	description				= "Карта скалистого побережья";
+	description				= "Mapa skalistego wybrzeїa";
 	TEXT[5]					= NAME_Value;
 	COUNT[5]				= value;
 };

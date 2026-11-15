@@ -1,145 +1,145 @@
-const string Act1_Name		= "Акт 1";
-const string Act1_Text		= "Поиски корабля";
-const string Act2_Name		= "Акт 2";
-const string Act2_Text		= "Корабль на рифе";
-const string Act3_Name		= "Акт 3";
-const string Act3_Text		= "Тайна груза";
+const string Act1_Name		= "Akt 1";
+const string Act1_Text		= "Poszukiwania statku";
+const string Act2_Name		= "Akt 2";
+const string Act2_Text		= "Statek na rafie";
+const string Act3_Name		= "Akt 3";
+const string Act3_Text		= "Tajemnica іadunku";
 
-const string NPC_Guard_NAME     = "Стражник";
-const string NPC_Baron_NAME     = "Барон";
-const string NPC_Rigger_NAME    = "Канат";
-const string NPC_Hermit_NAME    = "Отшельник";
-const string NPC_Vagrant_NAME   = "Бродяга";
+const string NPC_Guard_NAME     = "Straїnik";
+const string NPC_Baron_NAME     = "Baron";
+const string NPC_Rigger_NAME    = "Wкzeі";
+const string NPC_Hermit_NAME    = "Pustelnik";
+const string NPC_Vagrant_NAME   = "Wіуczкga";
 
 // Diary topics
 
-const string TOPIC_GLOBAL			= "Тайная миссия"; // from intro to outro (stores main story milestones)
-const string TOPIC_HUNT				= "Жрать охота"; // from hunt start to cooked meat received, or fail
-const string TOPIC_SEARCH_SHIP		= "Поиски корабля"; // from arrival to detour shipwreck scene
-const string TOPIC_DESTROYED_BRIDGE	= "Разрушенный мост"; // from bridge discovery to rope bridge passed (same as MIS_DestroyedBridge)
-const string TOPIC_HEADACHE			= "Голова раскалывается"; // same as MIS_Headache
-const string TOPIC_ASCENT			= "Восхождение"; // same as MIS_Ascent
-const string TOPIC_RIVALS			= "Конкуренты"; // same as MIS_Rivals
-const string TOPIC_CROSSBOW			= "Украденный арбалет"; // same as MIS_Crossbow
-const string TOPIC_WINGS			= "Крылья"; // MIS_WindCatcher, till wings delivered and firewaran killed
-const string TOPIC_FOLIANT			= "Магический фолиант"; // part of MIS_Ascent related to Foliant
-const string TOPIC_CARGO			= "Поиски груза"; // same as MIS_Cargo
+const string TOPIC_GLOBAL			= "Tajna misja"; // from intro to outro (stores main story milestones)
+const string TOPIC_HUNT				= "Coњ bym zeїarі"; // from hunt start to cooked meat received, or fail
+const string TOPIC_SEARCH_SHIP		= "Poszukiwania statku"; // from arrival to detour shipwreck scene
+const string TOPIC_DESTROYED_BRIDGE	= "Zniszczony most"; // from bridge discovery to rope bridge passed (same as MIS_DestroyedBridge)
+const string TOPIC_HEADACHE			= "Gіowa mi pкka"; // same as MIS_Headache
+const string TOPIC_ASCENT			= "Wspinaczka"; // same as MIS_Ascent
+const string TOPIC_RIVALS			= "Rywale"; // same as MIS_Rivals
+const string TOPIC_CROSSBOW			= "Skradziona kusza"; // same as MIS_Crossbow
+const string TOPIC_WINGS			= "Skrzydіa"; // MIS_WindCatcher, till wings delivered and firewaran killed
+const string TOPIC_FOLIANT			= "Magiczny foliaі"; // part of MIS_Ascent related to Foliant
+const string TOPIC_CARGO			= "Poszukiwania іadunku"; // same as MIS_Cargo
 
 // ---
 
 
-const string NAME_OneHandedLight		= "Легкое одноручное оружие";
+const string NAME_OneHandedLight		= "Lekka broс jednorкczna";
 
-const string MOBNAME_CORPSE_SAILOR	= "Тело матроса";
-const string MOBNAME_CORPSE_RICH	= "Тело";
-const string WINCH_REPAIRED_TEXT = "Лебедка починена";
+const string MOBNAME_CORPSE_SAILOR	= "Ciaіo marynarza";
+const string MOBNAME_CORPSE_RICH	= "Ciaіo";
+const string WINCH_REPAIRED_TEXT = "Wci№garka naprawiona";
 
-const string RF_ARMOR_GROTTO_NAME = "Доспех из грота";
-const string RF_ARMOR_GROTTO_DESC = "Этот доспех я нашел в тайнике сквозного грота";
+const string RF_ARMOR_GROTTO_NAME = "Zbroja z groty";
+const string RF_ARMOR_GROTTO_DESC = "Znalazіem j№ w skrytce w grocie.";
 
-const string RF_ARMOR_CAMP_NAME = "Доспех из аванпоста";
-const string RF_ARMOR_CAMP_DESC = "Этот доспех я нашел в здании старого аванпоста";
+const string RF_ARMOR_CAMP_NAME = "Zbroja z posterunku";
+const string RF_ARMOR_CAMP_DESC = "Znalazіem j№ w budynku starego posterunku.";
 
-const string REEF_ARMOR_BARON_NAME = "Тяжелые доспехи Барона";
+const string REEF_ARMOR_BARON_NAME = "Ciкїka zbroja Barona";
 
-const string RF_ARMOR_BARN_NAME = "Рабочие штаны";
-const string RF_ARMOR_BARN_DESC = "Прочные штаны хотя бы защитят от укуса";
-const string RF_ARMOR_RIGGER_NAME = "Одежда Каната";
-const string RF_ARMOR_HERMIT_NAME = "Накидка отшельника";
+const string RF_ARMOR_BARN_NAME = "Spodnie robocze";
+const string RF_ARMOR_BARN_DESC = "Mocne spodnie. Choж przed ugryzieniem ochroni№.";
+const string RF_ARMOR_RIGGER_NAME = "Ubranie Wкzіa";
+const string RF_ARMOR_HERMIT_NAME = "Peleryna pustelnika";
 
 
-const string ItFoMoleratMeatRaw_NAME = "Сырое мясо кротокрыса";
-const string ItFoMoleratMeatRaw_DESC = "Жирное сырое мясо";
+const string ItFoMoleratMeatRaw_NAME = "Surowe miкso kretoszczura";
+const string ItFoMoleratMeatRaw_DESC = "Tіuste surowe miкso";
 
-const string ItFoShadowbeastMeatRaw_NAME = "Сырое мясо мракориса";
-const string ItFoShadowbeastMeatRaw_DESC = "Cырое мясо благородного зверя";
+const string ItFoShadowbeastMeatRaw_NAME = "Surowe miкso cieniostwora";
+const string ItFoShadowbeastMeatRaw_DESC = "Surowe miкso szlachetnego zwierza";
 
-const string ItFoMoleratMeatRoasted_NAME = "Жареное мясо кротокрыса";
-const string ItFoMoleratMeatRoasted_DESC = "Жирное жареное мясо с корочкой";
+const string ItFoMoleratMeatRoasted_NAME = "Pieczone miкso kretoszczura";
+const string ItFoMoleratMeatRoasted_DESC = "Tіuste miкso z chrupi№c№ skуrk№";
 
-const string ItFoShadowbeastMeatRoasted_NAME = "Жареное мясо мракориса";
-const string ItFoShadowbeastMeatRoasted_DESC = "Жареное мясо благородного зверя";
+const string ItFoShadowbeastMeatRoasted_NAME = "Pieczone miкso cieniostwora";
+const string ItFoShadowbeastMeatRoasted_DESC = "Pieczone miкso szlachetnego zwierza";
 
-const string ItFoBoostIngredient_DESC = "Ингредиент для зелий";
-const string ItFoDexBoost_NAME = "Огневая колючка";
-const string ItFoStrBoost_NAME = "Горный мох";
-const string ItFoProtBoost_NAME = "Каменный корень";
-const string ItFoAlchemySeed_NAME = "Семя бука";
-const string ItFoAlchemySeed_DESC = "Алхимический катализатор";
-const string ItFoMeatbugHealthySnack_NAME = "Мясо жука";
+const string ItFoBoostIngredient_DESC = "Skіadnik mikstur";
+const string ItFoDexBoost_NAME = "Ogniocierс";
+const string ItFoStrBoost_NAME = "Gуrski mech";
+const string ItFoProtBoost_NAME = "Twardzieс";
+const string ItFoAlchemySeed_NAME = "Nasienie czerwonego buka";
+const string ItFoAlchemySeed_DESC = "Katalizator alchemiczny";
+const string ItFoMeatbugHealthySnack_NAME = "Miкso chrz№szcza";
 
-const string ItPl_HeadacheHerb_NAME = "Целебные травы";
+const string ItPl_HeadacheHerb_NAME = "Zioіa uzdrawiaj№ce";
 
-const string ItMwRf_1H_Sword_Baron_NAME = "Меч Барона";
-const string ItRw_Crossbow_Baron_NAME = "Aрбалет Барона";
+const string ItMwRf_1H_Sword_Baron_NAME = "Miecz Barona";
+const string ItRw_Crossbow_Baron_NAME = "Kusza Barona";
 
-const string ItWrMagicFoliant_NAME = "Магический фолиант";
+const string ItWrMagicFoliant_NAME = "Magiczny foliaі";
 
-const string ItWrPirateDiary_NAME = "Дневник";
-const string ItWrPirateDiary_TEXT0 = "Старые страницы";
-const string ItWrPirateDiary_TEXT1 = "От влажности часть страниц слиплась";
-const string ItWrPirateDiary_HEADER1 = "День 1";
-const string ItWrPirateDiary_BODY1_1 = "Сквозной грот на мысе - идеальное укрытие. Ветер воет здесь так, что заглушает любые звуки, а с утеса отлично видно море и берег.";
-const string ItWrPirateDiary_BODY1_2 = "Если королевские ищейки сунутся сюда, я замечу их первым.";
-const string ItWrPirateDiary_HEADER2 = "День 12";
-const string ItWrPirateDiary_BODY2_1 = "Сегодня на мыс забрел разведчик. Вынюхивал что-то у скал. Пришлось перерезать ему глотку, пока он не поднял тревогу.";
-const string ItWrPirateDiary_BODY2_2 = "Его доспех я снял и бросил в сундук. Отличная легкая броня, но мне она ни к чему - в ней меня примут за одного из этих армейских псов. Пусть полежит.";
-const string ItWrPirateDiary_HEADER3 = "День 15";
-const string ItWrPirateDiary_BODY3_1 = "Из-за этого проклятого сквозняка мне постоянно кажется, что в пещере кто-то шепчется. Прошлой ночью я слышал собачий лай. Разведчика точно ищут.";
-const string ItWrPirateDiary_BODY3_2 = "Нужно уходить, пока они не прочесали весь мыс. Заберу золото, а сундук с броней оставлю в тайнике. Слишком тяжело тащить его по скалам в темноте.";
-const string ItWrPirateDiary_BODY3_3 = "Если выживу - вернусь за ним. А если нет... что ж, пусть мой тайник достанется тому, кто окажется удачливее меня.";
+const string ItWrPirateDiary_NAME = "Dziennik";
+const string ItWrPirateDiary_TEXT0 = "Stare kartki";
+const string ItWrPirateDiary_TEXT1 = "Czкњж kartek skleiіa siк od wilgoci";
+const string ItWrPirateDiary_HEADER1 = "Dzieс 1";
+const string ItWrPirateDiary_BODY1_1 = "Grota na cyplu ma dwa wyjњcia. Idealna kryjуwka. Wiatr wyje tu tak, їe zagіusza kaїdy dџwiкk, a z urwiska њwietnie widaж morze i brzeg.";
+const string ItWrPirateDiary_BODY1_2 = "Jeњli krуlewskie psy siк tu zapuszcz№, pierwszy je zauwaїк.";
+const string ItWrPirateDiary_HEADER2 = "Dzieс 12";
+const string ItWrPirateDiary_BODY2_1 = "Dziњ na cypel zawкdrowaі zwiadowca. Wкszyі przy skaіach. Musiaіem mu poderїn№ж gardіo, zanim podniуsі alarm.";
+const string ItWrPirateDiary_BODY2_2 = "Zdj№іem z niego zbrojк i wrzuciіem do skrzyni. Њwietna, lekka zbroja, ale w niej wezm№ mnie za jednego z tych wojskowych psуw. Niech sobie leїy.";
+const string ItWrPirateDiary_HEADER3 = "Dzieс 15";
+const string ItWrPirateDiary_BODY3_1 = "Przez ten przeklкty przeci№g ci№gle mi siк zdaje, їe ktoњ w grocie szepcze. Zeszіej nocy sіyszaіem szczekanie. Na pewno szukaj№ zwiadowcy.";
+const string ItWrPirateDiary_BODY3_2 = "Trzeba siк wynosiж, pуki nie przeczesali caіego cypla. Zіoto zabiorк, skrzyniк ze zbroj№ zostawiк w skrytce. Za ciкїka, їeby j№ po ciemku taszczyж po skaіach.";
+const string ItWrPirateDiary_BODY3_3 = "Jeњli przeїyjк, wrуcк po ni№. A jeњli nie... cуї, niech moja skrytka przypadnie komuњ, kto miaі wiкcej szczкњcia.";
 
-const string ItWrReefSecrecyOrder_NAME = "Приказ о неразглашении";
-const string ItWrReefSecrecyOrder_TEXT0 = "Лист с приказом";
-const string ItWrReefSecrecyOrder_HEADER = "Капитану судна.";
-const string ItWrReefSecrecyOrder_BODY = "Особый груз в общую ведомость не вносить. Команде его назначение и конечное место доставки не сообщать. Все распоряжения по грузу передавать только через капитана. За разглашение сведений о грузе виновные отвечают по законам военного времени.";
+const string ItWrReefSecrecyOrder_NAME = "Rozkaz zachowania tajemnicy";
+const string ItWrReefSecrecyOrder_TEXT0 = "Pisemny rozkaz";
+const string ItWrReefSecrecyOrder_HEADER = "Do kapitana statku.";
+const string ItWrReefSecrecyOrder_BODY = "Јadunku specjalnego nie wpisywaж do ogуlnego wykazu. Nie informowaж zaіogi o jego przeznaczeniu ani o miejscu dostawy. Wszelkie rozkazy dotycz№ce іadunku przekazywaж wyі№cznie za poњrednictwem kapitana. Winni ujawnienia informacji o іadunku odpowiedz№ zgodnie z prawem wojennym.";
 
-const string ItWrReefNavigatorWeatherLog_NAME = "Запись штурмана о погоде";
-const string ItWrReefNavigatorWeatherLog_TEXT0 = "Вырванный лист";
-const string ItWrReefNavigatorWeatherLog_BODY = "Ветер крепчает с полудня. У рифов вода отступила дальше обычного, птицы ушли к берегу. Просил капитана взять западнее и переждать. Он ответил, что приказ не позволяет потерять еще один день. Если к ночи не отвернем, обратного пути может уже не быть.";
+const string ItWrReefNavigatorWeatherLog_NAME = "Notatka nawigatora o pogodzie";
+const string ItWrReefNavigatorWeatherLog_TEXT0 = "Wyrwana kartka";
+const string ItWrReefNavigatorWeatherLog_BODY = "Od poіudnia wiatr przybiera na sile. Woda przy rafach cofnкіa siк bardziej niї zwykle, ptaki poleciaіy ku l№dowi. Prosiіem kapitana, їeby odbiі na zachуd i przeczekaі. Odparі, їe rozkaz nie pozwala straciж kolejnego dnia. Jeњli do nocy nie zmienimy kursu, moїe juї nie byж odwrotu.";
 
-const string ItWrReefSailorLetter_NAME = "Неотправленное письмо";
-const string ItWrReefSailorLetter_TEXT0 = "Черновик письма";
-const string ItWrReefSailorLetter_BODY = "Скоро вернусь. Рейс обещали короткий, а за молчание капитан положил каждому лишнюю долю. Что везем - не говорят, да мне и без разницы. Если не проиграю все по дороге, наконец починю крышу. Скажи малому, что привезу ему настоящий морской нож.";
+const string ItWrReefSailorLetter_NAME = "Niewysіany list";
+const string ItWrReefSailorLetter_TEXT0 = "Szkic listu";
+const string ItWrReefSailorLetter_BODY = "Niedіugo wrуcк. Obiecali krуtki rejs, a kapitan przyznaі kaїdemu dodatkow№ dziaіkк za milczenie. Co wieziemy, nie mуwi№. Mnie to i tak obojкtne. Jak po drodze wszystkiego nie przegram, wreszcie naprawiк dach. Powiedz maіemu, їe przywiozк mu prawdziwy marynarski nуї.";
 
-const string ItWrReefWinchFaultReport_NAME = "Ведомость неисправности лебедки";
-const string ItWrReefWinchFaultReport_TEXT0 = "Корабельная ведомость";
-const string ItWrReefWinchFaultReport_BODY = "При полной нагрузке лебедку клинит, цепь срывается с зубьев. До ремонта лебедки груз не поднять. Капитану доложено.";
+const string ItWrReefWinchFaultReport_NAME = "Raport o awarii wci№garki";
+const string ItWrReefWinchFaultReport_TEXT0 = "Raport pokіadowy";
+const string ItWrReefWinchFaultReport_BODY = "Przy peіnym obci№їeniu wci№garka siк zacina, a іaсcuch zeskakuje z zкbуw. Do czasu naprawy nie da siк podnieњж іadunku. Kapitana powiadomiono.";
 
-const string ItWrReefCaptainChainLog_NAME = "Запись капитана о цепи";
-const string ItWrReefCaptainChainLog_TEXT0 = "Страница из журнала";
-const string ItWrReefCaptainChainLog_BODY = "Маг снова требует оставить груз за бортом, под водой. Цепь тянет корму и бьет по корпусу. Если ветер усилится, прикажу поднять груз на палубу, что бы он там ни говорил. За судно отвечаю я.";
+const string ItWrReefCaptainChainLog_NAME = "Notatka kapitana o іaсcuchu";
+const string ItWrReefCaptainChainLog_TEXT0 = "Kartka z dziennika";
+const string ItWrReefCaptainChainLog_BODY = "Mag znуw kaїe zostawiж іadunek za burt№, pod wod№. Јaсcuch ci№gnie rufк i bije o kadіub. Jeњli wiatr siк wzmocni, kaїк wci№gn№ж іadunek na pokіad, choжby mag nie wiem co mуwiі. To ja odpowiadam za statek.";
 
-const string Signet_Ring_NAME = "Перстень с печатью";
-const string Signet_Ring_TEXT0 = "Дорогой перстень с печатью.";
-const string Signet_Ring_TEXT1 = "Такие носят знатные купцы.";
+const string Signet_Ring_NAME = "Sygnet";
+const string Signet_Ring_TEXT0 = "Kosztowny pierњcieс z pieczкci№.";
+const string Signet_Ring_TEXT1 = "Takie nosz№ znamienici kupcy.";
 
-const string Necklace_NAME = "Ожерелье";
-const string Necklace_TEXT0 = "Драгоценное перламутровое ожерелье";
-const string Necklace_TEXT1 = "из настоящего жемчуга.";
+const string Necklace_NAME = "Naszyjnik";
+const string Necklace_TEXT0 = "Drogocenny naszyjnik";
+const string Necklace_TEXT1 = "z prawdziwych pereі.";
 
 // TheReef weapons
-const string ItMwRf_1H_Axe_Rigger_NAME = "Топор Каната";
-const string ItMwRf_1H_Sword_Short_01_NAME = "Короткий меч";
-const string ItMwRf_1H_Sword_Short_04_NAME = "Ранящий шип";
-const string ItMwRf_1H_Sword_Short_03_NAME = "Укус шныги";
-const string ItMwRf_1H_Sword_Short_05_NAME = "Наказанье рудокопа";
-const string ItMwRf_2H_Staff_03_NAME = "Посох священника";
-const string ItMwRf_1H_Mace_01_NAME = "Булава";
-const string ItMwRf_1H_Mace_02_NAME = "Жалящая булава";
-const string ItMwRf_1H_Sword_Old_01_NAME = "Ржавый меч";
-const string ItMwRf_1H_Sword_01_NAME = "Простой меч";
-const string ItMwRf_1H_Sword_Long_01_NAME = "Длинный меч";
-const string ItMwRf_1H_Sword_Long_02_NAME = "Меч бастарда";
-const string ItMwRf_2H_Sword_Old_01_NAME = "Ржавый двуручник";
-const string ItRwRf_Bow_Small_02_NAME = "Лук для конника";
-const string ItRwRf_Bow_Small_05_NAME = "Костяной лук";
-const string ItRwRf_Bow_Long_02_NAME = "Осиновый лук";
-const string ItRwRf_Bow_Long_04_NAME = "Тисовый лук";
-const string ItMwRf_1H_Warhammer_03_NAME = "Тяжелый молот";
-const string ItMwRf_1H_Axe_03_NAME = "Тяжелый топор";
-const string ItMwRf_1H_Sword_Bastard_02_NAME = "Полуторный меч";
-const string ItMwRf_2H_Axe_Old_01_NAME = "Старый двуручный топор";
-const string ItMwRf_2H_Sword_Light_02_NAME = "Легкий двуручник";
-const string ItMwRf_2H_Axe_Light_01_NAME = "Двуручный боевой топор";
-const string ItRwRf_Bow_Long_03_NAME = "Ивовый лук";
+const string ItMwRf_1H_Axe_Rigger_NAME = "Topуr Wкzіa";
+const string ItMwRf_1H_Sword_Short_01_NAME = "Krуtki miecz";
+const string ItMwRf_1H_Sword_Short_04_NAME = "Kіuj№cy cierс";
+const string ItMwRf_1H_Sword_Short_03_NAME = "Jкzyk topielca";
+const string ItMwRf_1H_Sword_Short_05_NAME = "Z№b Kopacza";
+const string ItMwRf_2H_Staff_03_NAME = "Laska kapіaсska";
+const string ItMwRf_1H_Mace_01_NAME = "Maczuga";
+const string ItMwRf_1H_Mace_02_NAME = "Жwiekowana maczuga";
+const string ItMwRf_1H_Sword_Old_01_NAME = "Zardzewiaіy miecz";
+const string ItMwRf_1H_Sword_01_NAME = "Niewykoсczony miecz";
+const string ItMwRf_1H_Sword_Long_01_NAME = "Dіugi miecz";
+const string ItMwRf_1H_Sword_Long_02_NAME = "Miecz bкkarta";
+const string ItMwRf_2H_Sword_Old_01_NAME = "Zardzewiaіy miecz oburкczny";
+const string ItRwRf_Bow_Small_02_NAME = "Јuk kawaleryjski";
+const string ItRwRf_Bow_Small_05_NAME = "Koњciany іuk";
+const string ItRwRf_Bow_Long_02_NAME = "Јuk kolczasty";
+const string ItRwRf_Bow_Long_04_NAME = "Јuk cisowy";
+const string ItMwRf_1H_Warhammer_03_NAME = "Ciкїki mіot";
+const string ItMwRf_1H_Axe_03_NAME = "Ciкїki topуr";
+const string ItMwRf_1H_Sword_Bastard_02_NAME = "Miecz pуіtorarкczny";
+const string ItMwRf_2H_Axe_Old_01_NAME = "Stary topуr dwurкczny";
+const string ItMwRf_2H_Sword_Light_02_NAME = "Lekki miecz dwurкczny";
+const string ItMwRf_2H_Axe_Light_01_NAME = "Dwurкczny topуr bojowy";
+const string ItRwRf_Bow_Long_03_NAME = "Јuk wierzbowy";
