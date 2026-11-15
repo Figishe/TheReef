@@ -24,6 +24,10 @@ from model.dialogue_schema import (
 from model.tts_corrections import apply_tts_corrections, load_tts_corrections
 
 
+def normalize_output_comment(text: str) -> str:
+    return text.replace("\n", " ").replace("ё", "е").replace("—", "-").replace("…", "...")
+
+
 def filter_dialogue_sections(
     df: pd.DataFrame,
     section_re: str,
@@ -65,6 +69,13 @@ class DialogueModel:
 
     def __init__(self, df: pd.DataFrame):
         self.df = df
+
+    def export_ou_text(self) -> str:
+        """Return one OU and script comment per line, separated by the first comma."""
+        return "".join(
+            f"{ou},{normalize_output_comment(line)}\n"
+            for ou, line in self.df[[VO_NAME, LINE]].itertuples(index=False, name=None)
+        )
 
     def filter_sections(
         self,

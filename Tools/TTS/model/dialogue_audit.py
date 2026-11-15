@@ -6,7 +6,7 @@ from typing import Any, Iterable
 
 import pandas as pd
 
-from model.daedalus_generator import normalize_output_comment
+from model.dialogue_model import normalize_output_comment
 from model.dialogue_sync import Finding, Severity, exclude_video_sections, is_video_section
 
 

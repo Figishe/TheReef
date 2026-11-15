@@ -24,6 +24,28 @@ transcript in `samples/DIEGO/neutral.WAV` + `neutral.txt` and
 `samples/LESTER/neutral.WAV` + `neutral.txt`. Optional mood references use
 `question`, `rage`, or `sarcasm` in place of `neutral`.
 
+## Exporting subtitles for localization
+
+Translate the `Реплика` cells in the dialogue Markdown in the language worktree.
+Keep the dialogue and section IDs, speaker tokens, and row order so the model
+generates the same OU IDs. Then run this from that worktree's repository root:
+
+```powershell
+Tools\TTS\.venv\Scripts\python.exe Tools\TTS\export_ou.py --section-re '^hero_story_start$' --output ou-translations.txt
+```
+
+Omit `--section-re` to export every section. The export uses UTF-8 and has one
+`OU,text` pair per line with no header. Split each line at the first comma
+(`split(",", 1)`), so commas in subtitles stay intact. The text uses the same
+comment normalization as the Daedalus generator, including converting Markdown
+`<br>` line breaks to spaces.
+
+Use each OU ID to locate the corresponding `AI_Output` call in the scripts and
+replace its trailing subtitle comment. Keep the language worktree's script
+encoding and review unmatched OU IDs before applying replacements. The same
+export is available in `notebooks/generate_d.ipynb` and through
+`DialogueModel.export_ou_text()`.
+
 ## Dialogue and voice audit
 
 Run the read-only audit after editing dialogue Markdown, Daedalus dialogue
