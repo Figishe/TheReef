@@ -1,0 +1,78 @@
+[CmdletBinding()]
+param(
+    [string]$GothicData = 'C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\data',
+    [string]$SpeechSource = 'G:\My Drive\Gothic\TheReef\SPEECH_THEREEF'
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+$repoRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+$projectData = Join-Path $repoRoot 'Gothic\_work\data'
+$GothicData = (Get-Item -LiteralPath $GothicData).FullName
+
+$links = @(
+    foreach ($relativePath in @('Scripts', 'Meshes\TheReef', 'Textures\TheReef', 'Worlds\TheReef', 'Anims\TheReef')) {
+        @{
+            Path = Join-Path $GothicData $relativePath
+            Target = Join-Path $projectData $relativePath
+            Type = 'Junction'
+        }
+    }
+    @{
+        Path = Join-Path $GothicData 'Sound\SPEECH_THEREEF'
+        Target = $SpeechSource
+        Type = 'SymbolicLink'
+    }
+)
+
+# Validate all destinations before replacing any links.
+$pending = foreach ($link in $links) {
+    try {
+        $existing = Get-Item -LiteralPath $link.Path -Force
+    } catch [System.Management.Automation.ItemNotFoundException] {
+        $existing = $null
+    }
+
+    if ($existing) {
+        if (-not $existing.PSIsContainer -or $existing.LinkType -notin @('Junction', 'SymbolicLink')) {
+            throw "Cannot replace '$($link.Path)' because it is a regular path or an unsupported reparse point."
+        }
+        if ($existing.LinkType -eq $link.Type -and [string]$existing.Target -eq $link.Target) {
+            Write-Host "Already linked: $($link.Path) -> $($link.Target)"
+            continue
+        }
+    }
+
+    if (-not (Test-Path -LiteralPath $link.Target -PathType Container)) {
+        throw "Link target directory is missing: '$($link.Target)'"
+    }
+    $link.Existing = $existing
+    $link
+}
+
+foreach ($link in $pending) {
+    $parent = Split-Path -LiteralPath $link.Path
+    [System.IO.Directory]::CreateDirectory($parent) | Out-Null
+    # Create the replacement first so a creation error leaves the old link intact.
+    $newPath = if ($link.Existing) { Join-Path $parent ('.reef-link-' + [guid]::NewGuid()) } else { $link.Path }
+    if ($link.Type -eq 'SymbolicLink') {
+        cmd.exe /d /c "mklink /D `"$newPath`" `"$($link.Target)`""
+        if ($LASTEXITCODE -ne 0) {
+            throw "mklink failed for '$($link.Path)' with exit code $LASTEXITCODE."
+        }
+    } else {
+        New-Item -ItemType Junction -Path $newPath -Target $link.Target | Out-Null
+    }
+    if ($link.Existing) {
+        try {
+            # Non-recursive deletion removes the directory link itself on Windows.
+            [System.IO.Directory]::Delete($link.Path, $false)
+            [System.IO.Directory]::Move($newPath, $link.Path)
+        } catch {
+            [System.IO.Directory]::Delete($newPath, $false)
+            throw
+        }
+    }
+    Write-Host "Linked: $($link.Path) -> $($link.Target)"
+}
