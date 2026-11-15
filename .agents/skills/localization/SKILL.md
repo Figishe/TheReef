@@ -1,6 +1,6 @@
 ---
 name: localization
-description: Localize TheReef for an additional language and synchronize new content from main into the corresponding language branch.
+description: Localize TheReef for an additional language and synchronize new content from main into the corresponding language branch. Use when asked to translate mod content into another language, for ex. into Polish.
 ---
 
 # TheReef Localization
