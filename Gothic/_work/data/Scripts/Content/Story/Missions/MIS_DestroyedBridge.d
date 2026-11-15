@@ -30,7 +30,7 @@ func void TRIGGER_DESTROYED_BRIDGE_APPROACH()
 
 	Npc_ClearAIQueue(Baron);
 	AI_StandUp(Baron);
-	AI_Output(Baron, NULL, "DIA_BARON_BRIDGE_APPROACH_00_10"); //Вижу впереди мост! К нему!
+	AI_Output(Baron, NULL, "DIA_BARON_BRIDGE_APPROACH_00_10"); //Widzк przed nami most! Do niego!
 	AI_ContinueRoutine(Baron);
 };
 
@@ -67,35 +67,35 @@ func void DIA_Baron_ReachDestroyedBridge_Info()
     Wld_SendTrigger("CAM_DESTROYED_BRIDGE");
 
     AI_Wait(self, 2);
-    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_00_10"); //Черт! Ни метра не пройти по этой дороге.
+    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_00_10"); //Cholera! T№ drog№ dalej nie przejdziemy.
 
     AI_TurnToNpc(Rigger, Baron);
     TRIA_Next(Rigger);
-    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_01_05"); //И давно этот мост обвалился?
+    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_01_05"); //A dawno ten most siк zawaliі?
 
     TRIA_Next(Baron);
 	AI_TurnToNpc(self, Rigger);
-    AI_Output(self, other, "DIA_BARON_BRIDGE_DESTROYED_02_10"); //А какая разница? Давайте думать, как быть дальше.
+    AI_Output(self, other, "DIA_BARON_BRIDGE_DESTROYED_02_10"); //Co za rуїnica? Lepiej pomyњlmy, co teraz zrobiж.
 
 
     TRIA_Next(Rigger);
 	AI_TurnToNpc(self, hero);
-    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_03_05"); //Может, вернемся к лодке да пройдем еще немного морем?
+    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_03_05"); //Moїe wrуcimy do іodzi i kawaіek dalej popіyniemy morzem?
 
 	AI_TurnToNpc(hero, self);
-    AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_04_15"); //Ты видишь эти скалы? Там даже негде причалить!
+    AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_04_15"); //Widzisz te skaіy? Tam nawet nie ma gdzie przybiж!
 
     TRIA_Next(Baron);
-    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_05_10"); //Значит, морем не пройти. Ваши идеи?
+    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_05_10"); //Czyli morzem nie przejdziemy. Macie jakieњ pomysіy?
 	AI_TurnToNpc(hero, self);
 	AI_TurnToNpc(self, hero);
 
     Info_ClearChoices   (DIA_Baron_ReachDestroyedBridge);
 
     DestroyedBridge_IdeasProposed = 0;
-    Info_AddChoice      (DIA_Baron_ReachDestroyedBridge,"Канат, может, придумаешь что-то с веревками?",DIA_Baron_BridgeDestroyedIdea3);
-	Info_AddChoice      (DIA_Baron_ReachDestroyedBridge,"Может, ущелье получится обойти?",DIA_Baron_BridgeDestroyedIdea1);
-    Info_AddChoice      (DIA_Baron_ReachDestroyedBridge,"Может, перекинем бревно на ту сторону?",DIA_Baron_BridgeDestroyedIdea2);
+    Info_AddChoice      (DIA_Baron_ReachDestroyedBridge,"Wкџle, moїe wymyњlisz coњ z linami?",DIA_Baron_BridgeDestroyedIdea3);
+	Info_AddChoice      (DIA_Baron_ReachDestroyedBridge,"Moїe da siк obejњж w№wуz?",DIA_Baron_BridgeDestroyedIdea1);
+    Info_AddChoice      (DIA_Baron_ReachDestroyedBridge,"Moїe przerzucimy pieс na drug№ stronк?",DIA_Baron_BridgeDestroyedIdea2);
 };
 
 func void DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea()
@@ -107,8 +107,8 @@ func void DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea()
         Info_ClearChoices (DIA_Baron_ReachDestroyedBridge);
 
         AI_TurnToNpc(self, Rigger);
-        AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA3_01_10"); //Вот ты же хваленый канатчик! Так используй свои веревки!
-		AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Старая дорога упирается в обвалившийся мост. Барон считает, что Канат должен использовать свои веревки, чтобы перебраться на ту сторону. Что-нибудь придумаем.");
+        AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA3_01_10"); //Taki z ciebie spec od lin! To zrуb z nich uїytek!
+		AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Stara droga koсczy siк przy zawalonym moњcie. Baron uwaїa, їe Wкzeі powinien uїyж swoich lin, їeby dostaж siк na drug№ stronк. Coњ wymyњlimy.");
 
         TRIA_Finish();
         AI_StopProcessInfos(self);
@@ -117,22 +117,22 @@ func void DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea()
 
 func void DIA_Baron_BridgeDestroyedIdea1()
 {
-    AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_00_15"); //Может, ущелье получится обойти?
-    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_01_10"); //Сильно сомневаюсь. Посмотри на карту.
+    AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_00_15"); //Moїe da siк obejњж w№wуz?
+    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_01_10"); //W№tpiк. Spуjrz na mapк.
 
 	AI_ReadFakeMap(hero, 1);
 
-    AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_02_15"); //На карте здесь единственный путь.
-    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_03_10"); //Видишь? Если бы его так просто было обойти - тут бы вообще не строили мост.
+    AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_02_15"); //Na mapie jest tylko jedna droga.
+    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA1_03_10"); //Widzisz? Gdyby tak іatwo byіo go obejњж, nikt by tu mostu nie stawiaі.
 
     DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea();
 };
 
 func void DIA_Baron_BridgeDestroyedIdea2()
 {
-    AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA2_00_15"); //Может, перекинем бревно на ту сторону?
-    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA2_01_10"); //Не представляю, как это возможно.
-    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA2_02_10"); //Оно же просто сорвется в ущелье.
+    AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA2_00_15"); //Moїe przerzucimy pieс na drug№ stronк?
+    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA2_01_10"); //Nie widzк, jak mielibyњmy to zrobiж.
+    AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_IDEA2_02_10"); //Przecieї poleci prosto w w№wуz.
 
     DIA_Baron_BridgeDestroyed_YetAnotherSillyIdea();
 };
@@ -142,8 +142,8 @@ func void DIA_Baron_BridgeDestroyedIdea3()
     TRIA_Next(Rigger);
     AI_TurnToNpc(hero, self);
 
-    AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA3_00_15"); //Канат, может, придумаешь что-то с веревками?
-	AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Старая дорога упирается в обвалившийся мост. Хорошо, что у Каната есть веревки. Что-нибудь придумаем.");
+    AI_Output(hero, self, "DIA_BARON_BRIDGE_DESTROYED_IDEA3_00_15"); //Wкџle, moїe wymyњlisz coњ z linami?
+	AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Stara droga koсczy siк przy zawalonym moњcie. Dobrze, їe Wкzeі ma liny. Coњ wymyњlimy.");
 
     TRIA_Finish();
     AI_StopProcessInfos(Baron);
@@ -167,15 +167,15 @@ func int DIA_Rigger_ReachDestroyedBridge_Condition()
 
 func void DIA_Rigger_ReachDestroyedBridge_Info()
 {
-	AI_Output(Rigger, hero, "DIA_RIGGER_BRIDGE_IDEA_00_05"); //Думаю, я могу соорудить тут что-то вроде веревочного моста.
-	AI_Output(Rigger, hero, "DIA_RIGGER_BRIDGE_IDEA_01_05"); //Веревки у нас достаточно. Правда вот доски придется поискать.
+	AI_Output(Rigger, hero, "DIA_RIGGER_BRIDGE_IDEA_00_05"); //Myњlк, їe daіbym radк skleciж tu coњ w rodzaju mostu linowego.
+	AI_Output(Rigger, hero, "DIA_RIGGER_BRIDGE_IDEA_01_05"); //Lin mamy doњж. Tylko desek trzeba bкdzie poszukaж.
 
-    AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Канат готов соорудить веревочный мост, если найдем крепкие сухие доски. Стоит поискать в округе - Барон предлагает сходить назад по дороге. Может, наткнемся на старые постройки.");
+    AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Wкzeі zbuduje most linowy, jeњli znajdziemy mocne, suche deski. Warto siк rozejrzeж. Baron proponuje wrуciж kawaіek drog№. Moїe trafimy na jakieњ stare zabudowania.");
 
     AI_TurnToNpc(Baron, Rigger);
     AI_WaitTillEnd(Baron, Rigger);
 	AI_SetWalkmode(Baron, NPC_WALK);
-    AI_Output(Baron, hero, "DIA_RIGGER_BRIDGE_IDEA_02_10"); //Так найдите их! Сходите назад по дороге, может там что есть. Но не задерживайтесь!
+    AI_Output(Baron, hero, "DIA_RIGGER_BRIDGE_IDEA_02_10"); //To ich poszukajcie! Wrужcie kawaіek drog№, moїe coњ tam znajdziecie. Tylko siк nie guzdrzcie!
 	AI_Wait(Baron, 3);
 	AI_SetWalkmode(Baron, NPC_RUN);
     AI_StopProcessInfos(self);
@@ -193,7 +193,7 @@ instance DIA_Rigger_DestroyedBridgeStatus (C_INFO)
 	information	= DIA_Rigger_DestroyedBridgeStatus_Info;
 	permanent	= TRUE;
 	important	= FALSE;
-	description = "Ну что?";
+	description = "No i co?";
 };
 
 func int DIA_Rigger_DestroyedBridgeStatus_Condition()
@@ -208,35 +208,35 @@ func void DIA_Rigger_DestroyedBridgeStatus_Info()
 	AI_Output(hero, self, "DIA_HERO_ASK_RIGGER_STATUS_00_15"); //No i co?
 	if ((PlanksFoundInBarn || PlanksFoundInGrotto) && !PlanksDelivered)
 	{
-		AI_Output(self, hero, "DIA_RIGGER_PLANKS_DELIVER_REMINDER_00_05"); //Ну что? Готов тащить доски?
+		AI_Output(self, hero, "DIA_RIGGER_PLANKS_DELIVER_REMINDER_00_05"); //No i co? Gotуw dџwigaж deski?
 		Info_ClearChoices(DIA_Rigger_DestroyedBridgeStatus);
-		Info_AddChoice(DIA_Rigger_DestroyedBridgeStatus, "(СЦЕНА) Готов, потащили.", DIA_Rigger_PlanksDeliveryReady);
-		Info_AddChoice(DIA_Rigger_DestroyedBridgeStatus, "Хочу еще немного осмотреться тут.", DIA_Rigger_PlanksDeliveryPause);
+		Info_AddChoice(DIA_Rigger_DestroyedBridgeStatus, "(SCENA) Gotуw. Bierzmy siк do noszenia.", DIA_Rigger_PlanksDeliveryReady);
+		Info_AddChoice(DIA_Rigger_DestroyedBridgeStatus, "Chcк siк tu jeszcze trochк rozejrzeж.", DIA_Rigger_PlanksDeliveryPause);
 	}
 	else if (PlanksDelivered)
 	{
-		AI_Output(self, hero, "DIA_RIGGER_PLANKS_DELIVERED_01_05"); //Мне надо перелезть на другую сторону по скале и закрепить там веревки. Это займет время.
+		AI_Output(self, hero, "DIA_RIGGER_PLANKS_DELIVERED_01_05"); //Muszк siк przedostaж po skale na drug№ stronк i zamocowaж tam liny. Trochк mi to zajmie.
 	}
 	else if (Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInCapeGrotto))
 	{
-		AI_Output(self, hero, "DIA_RIGGER_DESTROYED_BRIDGE_STATUS_GROTTO_00_05"); //Я в грот не полезу! Если хочешь, можешь осмотреть его сам.
+		AI_Output(self, hero, "DIA_RIGGER_DESTROYED_BRIDGE_STATUS_GROTTO_00_05"); //Do groty nie wlezк! Jak chcesz, sam j№ obejrzyj.
 	}
 	else if (Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksInBarn))
 	{
-		AI_Output(self, hero, "DIA_RIGGER_DESTROYED_BRIDGE_STATUS_BARN_00_05"); //Осмотри сарай, я пока умоюсь.
+		AI_Output(self, hero, "DIA_RIGGER_DESTROYED_BRIDGE_STATUS_BARN_00_05"); //Zajrzyj do szopy, a ja siк w tym czasie umyjк.
 	}
 	else if (!PlanksIdeasWhereAsked)
 	{
 		PlanksIdeasWhereAsked = TRUE;
-		AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_01_05"); //Даже не знаю.
-		AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_02_05"); //На побережье шторм вынес бревна - но это не годится. Они вымокшие насквозь.
-		AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_03_05"); //Веревки такой вес не выдержат. Нам бы что-то сухое.
-		AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Канат считает, что на побережье мы ничего не найдем - все вымокло.");
-		AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_04_05"); //Пойдем, пройдемся. По пути подумаем.
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_01_05"); //Sam nie wiem.
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_02_05"); //Sztorm wyrzuciі na brzeg trochк pni, ale siк nie nadadz№. Przemokіy na wylot.
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_03_05"); //Liny nie wytrzymaj№ takiego ciкїaru. Potrzebujemy czegoњ suchego.
+		AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Wкzeі uwaїa, їe na wybrzeїu niczego nie znajdziemy. Wszystko przemokіo.");
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_IDEAS_WHERE_04_05"); //Chodџ, przejdziemy siк. Po drodze pomyњlimy.
 	}
 	else
 	{
-		AI_Output(self, hero, "DIA_RIGGER_DESTROYED_BRIDGE_STATUS_SEARCH_00_05"); //Надо где-то найти доски. Идем.
+		AI_Output(self, hero, "DIA_RIGGER_DESTROYED_BRIDGE_STATUS_SEARCH_00_05"); //Musimy gdzieњ znaleџж deski. Chodџ.
 	};
 };
 
@@ -248,7 +248,7 @@ instance DIA_Baron_DestroyedBridgeStatus (C_INFO)
 	information	= DIA_Baron_DestroyedBridgeStatus_Info;
 	permanent	= TRUE;
 	important	= FALSE;
-	description = "Каков план?";
+	description = "Jaki jest plan?";
 };
 
 func int DIA_Baron_DestroyedBridgeStatus_Condition()
@@ -261,7 +261,7 @@ func int DIA_Baron_DestroyedBridgeStatus_Condition()
 func void DIA_Baron_DestroyedBridgeStatus_Info()
 {
 	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Jaki jest plan?
-	AI_Output(self, hero, "DIA_RIGGER_DESTROYED_BRIDGE_STATUS_SEARCH_01_10"); //Вам нужно найти материалы на веревочный мост.
+	AI_Output(self, hero, "DIA_RIGGER_DESTROYED_BRIDGE_STATUS_SEARCH_01_10"); //Musicie znaleџж materiaіy na most linowy.
 };
 
 instance DIA_Rigger_GoSeekPlanksObserveBarn(C_INFO)
@@ -283,10 +283,10 @@ func int DIA_Rigger_GoSeekPlanksObserveBarn_Condition()
 func void DIA_Rigger_GoSeekPlanksObserveBarn_Info()
 {
 	AI_GotoNpc(self, other);
-	AI_Output(self, other, "DIA_RIGGER_PLANKS_OBSERVE_BARN_00_05"); //Там какая-то хижина, левее от дороги! Давай осмотрим ее.
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_OBSERVE_BARN_00_05"); //Tam jest jakaњ chata, po lewej od drogi! Zajrzyjmy do њrodka.
 	AI_RiggerMoral_AddGreed(self, 5); // chapter 1: barn branch
-	AI_Output(self, other, "DIA_RIGGER_PLANKS_OBSERVE_BARN_01_05"); //Никто уже не обидится, если мы украдем там доску-другую.
-	AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Слева от дороги Канат заметил сарай. Надо заглянуть, вдруг там осталось что-нибудь на доски.");
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_OBSERVE_BARN_01_05"); //Nikt siк juї nie obrazi, jeњli zwкdzimy stamt№d deskк czy dwie.
+	AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Wкzeі wypatrzyі szopк po lewej stronie drogi. Trzeba zajrzeж, moїe zostaіo tam coњ, co da siк rozebraж na deski.");
 
 	Npc_ExchangeRoutine(self, "follow_seek_planks_SEEK_PLANKS_OBSERVE_BARN");
     AI_StopProcessInfos(self);
@@ -310,13 +310,13 @@ func int DIA_Rigger_GoSeekPlanksOnCape_Condition()
 func void DIA_Rigger_GoSeekPlanksOnCape_Info()
 {
 	AI_GotoNpc(self, other);
-    AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_00_05"); //Идем на мыс? Хорошая идея.
-	AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_01_05"); //Там есть сквозной грот. Я слышал байки о том, как там укрывался один пират.
+    AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_00_05"); //Idziemy na cypel? Dobry pomysі.
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_01_05"); //Jest tam grota, ktуr№ moїna przejњж na wylot. Sіyszaіem bajki, їe ukrywaі siк w niej jakiњ pirat.
 	AI_RiggerMoral_AddGreed(self, 5); // chapter 1: cape branch
-	AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_02_05"); //Может, он оставил и нам подарок?
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_CAPE_02_05"); //Moїe i nam zostawiі jakiњ prezent?
 	if (!PlanksFoundInGrotto)
 	{
-		AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Канат говорит, что на мысу есть сквозной грот, где прятался пират. Стоит заглянуть туда.");
+		AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Wкzeі mуwi, їe na cyplu jest grota z dwoma wyjњciami. Podobno ukrywaі siк tam pirat. Warto zajrzeж.");
 	};
 
 	Npc_ExchangeRoutine(self, "follow_seek_planks_SEEK_PLANKS_CAPE");
@@ -341,12 +341,12 @@ func int DIA_Rigger_GoSeekPlanksInCapeGrotto_Condition()
 func void DIA_Rigger_GoSeekPlanksInCapeGrotto_Info()
 {
 	AI_GotoNpc(self, other);
-	AI_Output(self, hero, "DIA_RIGGER_CAPE_GROTTO_ENTER_00_05"); //Береги голову! А то, знаешь, камень сверху отвалится и убьет.
-	AI_Output(self, hero, "DIA_RIGGER_CAPE_GROTTO_ENTER_01_05"); //Не люблю я эти пещеры. Не дышится мне в них. То ли дело в шторм, да на мачте привязанным!
+	AI_Output(self, hero, "DIA_RIGGER_CAPE_GROTTO_ENTER_00_05"); //Uwaїaj na gіowк! Jeszcze ciк jakiњ kamieс z gуry zabije.
+	AI_Output(self, hero, "DIA_RIGGER_CAPE_GROTTO_ENTER_01_05"); //Nie cierpiк tych jaskiс. Nie ma w nich czym oddychaж. Co innego sztorm, kiedy czіowiek przywi№їe siк do masztu!
 	AI_RiggerMoral_AddFear(self, 5); // Chapter 1, Planks - cape path, fear of caves
-	AI_Output(self, hero, "DIA_RIGGER_CAPE_GROTTO_ENTER_02_05"); //Я тут, пожалуй, подожду. Ты глянь, есть там чего или нет.
-	AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Канат в грот не полезет - боится, что камнем пришибет.");
-	AI_Output(hero, self, "DIA_RIGGER_CAPE_GROTTO_ENTER_03_15"); //Ладно, я зайду. А ты - берегись летучих мышей!
+	AI_Output(self, hero, "DIA_RIGGER_CAPE_GROTTO_ENTER_02_05"); //Ja tu chyba poczekam. Zobacz, czy coњ tam jest.
+	AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Wкzeі nie wejdzie do groty. Boi siк, їe oberwie kamieniem.");
+	AI_Output(hero, self, "DIA_RIGGER_CAPE_GROTTO_ENTER_03_15"); //Dobra, wejdк. A ty uwaїaj na nietoperze!
     AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(self, "wait_cape_grotto_entrance");
 };
@@ -361,11 +361,11 @@ func void TRIGGER_GROTTO_PLANKS_FOUND()
 	PlanksFoundInGrotto = TRUE;
 
 	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksOnCape) {
-		AI_Output(hero, self, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_00_15"); //А тут и правда логово пирата! И есть доски.
+		AI_Output(hero, self, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_00_15"); //To naprawdк kryjуwka pirata! I s№ tu deski.
 	} else {
-		AI_Output(hero, self, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_01_15"); //Тут есть доски. Интересно, чье это логово?
+		AI_Output(hero, self, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_01_15"); //S№ tu deski. Ciekawe, czyja to kryjуwka?
 	};
-	AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "В гроте на мысу можно взять доски. Надо сказать Канату, чтобы помог отнести их к мосту.");
+	AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Z groty na cyplu moїna wzi№ж deski. Muszк poprosiж Wкzіa, їeby pomуgі mi je zanieњж do mostu.");
 
 	if (!GrottoPlanksAmbushSpawned)
 	{
@@ -399,16 +399,16 @@ func void DIA_Rigger_PlanksFoundInGrotto_Info()
 	armor = Npc_GetEquippedArmor(hero);
 
 	if Hlp_IsItem(armor, RF_ARMOR_GROTTO) {
-		AI_Output(self, hero, "DIA_RIGGER_GROTTO_ARMOR_FOUND_00_05"); //Вот это доспех! Байки про пиратов оказались правдой?
+		AI_Output(self, hero, "DIA_RIGGER_GROTTO_ARMOR_FOUND_00_05"); //Ale zbroja! Czyli te bajki o piratach byіy prawdziwe?
 	} else {
-		AI_Output(self, hero, "DIA_RIGGER_PLANKS_IN_GROTTO_00_05"); //Ну как?
+		AI_Output(self, hero, "DIA_RIGGER_PLANKS_IN_GROTTO_00_05"); //No i jak?
 	};
 
-	AI_Output(hero, self, "DIA_RIGGER_PLANKS_IN_GROTTO_01_15"); //Там и правда скрывался пират. Остались ящики, бочки.
-	AI_Output(self, hero, "DIA_RIGGER_PLANKS_IN_GROTTO_02_05"); //На доски пойдет. Готов тащить?
+	AI_Output(hero, self, "DIA_RIGGER_PLANKS_IN_GROTTO_01_15"); //Naprawdк ukrywaі siк tam pirat. Zostaіy po nim skrzynie i beczki.
+	AI_Output(self, hero, "DIA_RIGGER_PLANKS_IN_GROTTO_02_05"); //Na deski siк nadadz№. Gotуw dџwigaж?
 	Info_ClearChoices(DIA_Rigger_PlanksFoundInGrotto);
-	Info_AddChoice(DIA_Rigger_PlanksFoundInGrotto, "(СЦЕНА) Готов, потащили.", DIA_Rigger_PlanksDeliveryReady);
-	Info_AddChoice(DIA_Rigger_PlanksFoundInGrotto, "Хочу еще немного осмотреться тут.", DIA_Rigger_PlanksDeliveryPause);
+	Info_AddChoice(DIA_Rigger_PlanksFoundInGrotto, "(SCENA) Gotуw. Bierzmy siк do noszenia.", DIA_Rigger_PlanksDeliveryReady);
+	Info_AddChoice(DIA_Rigger_PlanksFoundInGrotto, "Chcк siк tu jeszcze trochк rozejrzeж.", DIA_Rigger_PlanksDeliveryPause);
 };
 
 instance DIA_Rigger_GoSeekPlanksInBarn(C_INFO)
@@ -430,8 +430,8 @@ func void DIA_Rigger_GoSeekPlanksInBarn_Info()
 {
 	Npc_ExchangeRoutine(self, "wait_near_barn");
 	AI_GotoNpc(self, other);
-    AI_Output(self, other, "DIA_RIGGER_PLANKS_BARN_00_05"); //Тут источник! Без пресной воды не останемся. И наконец-то я смою эту чертову соль с лица!
-	AI_Output(self, other, "DIA_RIGGER_PLANKS_BARN_01_05"); //Загляни в сарай, есть там что?
+    AI_Output(self, other, "DIA_RIGGER_PLANKS_BARN_00_05"); //Tu jest џrуdіo! Sіodkiej wody nam nie zabraknie. I wreszcie zmyjк z twarzy tк cholern№ sуl!
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_BARN_01_05"); //Zajrzyj do szopy. Jest tam coњ?
     AI_StopProcessInfos(self);
 };
 
@@ -443,11 +443,11 @@ func void TRIGGER_BARN_PLANKS_FOUND()
 	};
 
 	PlanksFoundInBarn = TRUE;
-	AI_Output(hero, NULL, "DIA_HERO_BARN_PLANKS_FOUND_00_15"); //Бочки и ящики. На доски сгодится.
+	AI_Output(hero, NULL, "DIA_HERO_BARN_PLANKS_FOUND_00_15"); //Beczki i skrzynie. Bкd№ z tego deski.
 
 	if (MIS_DestroyedBridge_status == MIS_ACTIVE)
 	{
-		AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "В сарае есть старые бочки и ящики. Разберем их на доски и отнесем к мосту. Нужно сказать Канату.");
+		AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "W szopie s№ stare beczki i skrzynie. Rozbierzemy je na deski i zaniesiemy do mostu. Trzeba powiedzieж Wкzіowi.");
 	};
 };
 
@@ -469,12 +469,12 @@ func int DIA_Rigger_PlanksFoundInBarn_Condition()
 
 func void DIA_Rigger_PlanksFoundInBarn_Info()
 {
-	AI_Output(self, hero, "DIA_RIGGER_PLANKS_IN_BARN_00_05"); //Ну что там?
-	AI_Output(hero, self, "DIA_RIGGER_PLANKS_IN_BARN_01_15"); //То что нужно. Старые ящики, бочки.
-	AI_Output(self, hero, "DIA_RIGGER_PLANKS_IN_BARN_02_05"); //Пойдет на доски. Готов тащить?
+	AI_Output(self, hero, "DIA_RIGGER_PLANKS_IN_BARN_00_05"); //No i co tam?
+	AI_Output(hero, self, "DIA_RIGGER_PLANKS_IN_BARN_01_15"); //To, czego nam trzeba. Stare skrzynie i beczki.
+	AI_Output(self, hero, "DIA_RIGGER_PLANKS_IN_BARN_02_05"); //Bкd№ z tego deski. Gotуw dџwigaж?
 	Info_ClearChoices(DIA_Rigger_PlanksFoundInBarn);
-	Info_AddChoice(DIA_Rigger_PlanksFoundInBarn, "(СЦЕНА) Готов, потащили.", DIA_Rigger_PlanksDeliveryReady);
-	Info_AddChoice(DIA_Rigger_PlanksFoundInBarn, "Хочу еще немного осмотреться тут.", DIA_Rigger_PlanksDeliveryPause);
+	Info_AddChoice(DIA_Rigger_PlanksFoundInBarn, "(SCENA) Gotуw. Bierzmy siк do noszenia.", DIA_Rigger_PlanksDeliveryReady);
+	Info_AddChoice(DIA_Rigger_PlanksFoundInBarn, "Chcк siк tu jeszcze trochк rozejrzeж.", DIA_Rigger_PlanksDeliveryPause);
 };
 
 var int Rigger_SearchPlanksTooFarComment;
@@ -525,29 +525,29 @@ func void DIA_Rigger_SearchPlanksTooFar_Info()
 
 	if (toofarLoc == PLANKS_TOOFAR_FOREST)
 	{
-		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_00_05"); //Идем в лес? Ты уверен?
-		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_01_05"); //Мой топор, конечно, хорош, но эти столетние деревья мы не повалим, если ты об этом подумал.
-		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_02_05"); //А эти опавшие ветки... Они никуда не годятся. Это же труха!
-		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_03_05"); //И черт его знает, кто водится в этом лесу. Давай оставим этот вариант напоследок. А сейчас пройдемся по побережью.
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_00_05"); //Do lasu? Na pewno?
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_01_05"); //Topуr mam porz№dny, ale tych stuletnich drzew nie zetniemy, jeњli o tym myњlisz.
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_02_05"); //A te poіamane gaікzie... Do niczego siк nie nadaj№. To samo prуchno!
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_FOREST_03_05"); //I diabli wiedz№, co w tym lesie siedzi. Zostawmy go na koniec. Teraz przejdџmy siк wzdіuї brzegu.
 		if !PlanksSeekTooFarCommentedForest
 		{
 			PlanksSeekTooFarCommentedForest = true;
-			AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "В лес Канат идти не хочет. Рубить дерево самим - слишком много хлопот. Лучше сначала поискать еще где-то.");
+			AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Wкzeі nie chce iњж do lasu. Za duїo zachodu z samodzielnym њcinaniem drzew. Lepiej najpierw poszukaж gdzie indziej.");
 		};
 		AI_StopProcessInfos(self);
 	}
 	else if (toofarLoc == PLANKS_TOOFAR_BAY)
 	{
-		AI_Output(self, other, "DIA_RIGGER_PLANKS_BOAT_00_05"); //Назад? Ты же не думаешь пустить лодку на доски?
-		AI_Output(self, other, "DIA_RIGGER_PLANKS_BOAT_01_05"); //Дружище, я еще планирую вернуться отсюда!
-		AI_Output(other, self, "DIA_RIGGER_PLANKS_BOAT_02_15"); //Ты что, я и подумать не мог! Просто осматриваюсь.
-		AI_Output(self, other, "DIA_RIGGER_PLANKS_BOAT_03_05"); //Ладно, как знаешь. Я тут подожду.
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_BOAT_00_05"); //Wracamy? Chyba nie chcesz rozebraж іodzi na deski?
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_BOAT_01_05"); //Przyjacielu, ja jeszcze zamierzam st№d wrуciж!
+		AI_Output(other, self, "DIA_RIGGER_PLANKS_BOAT_02_15"); //Coњ ty, nawet mi to przez myњl nie przeszіo! Tylko siк rozgl№dam.
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_BOAT_03_05"); //Dobra, jak chcesz. Poczekam tutaj.
 		AI_StopProcessInfos(self);
 	}
 	else
 	{
-		AI_Output(self, other, "DIA_RIGGER_PLANKS_TOO_FAR_00_05"); //Постой! Кажется, мы зашли слишком далеко.
-		AI_Output(self, other, "DIA_RIGGER_PLANKS_TOO_FAR_01_05"); //Думаю, нужно искать ближе.
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_TOO_FAR_00_05"); //Stуj! Chyba zaszliњmy za daleko.
+		AI_Output(self, other, "DIA_RIGGER_PLANKS_TOO_FAR_01_05"); //Lepiej poszukaж bliїej.
 		AI_StopProcessInfos(self);
 	};
 
@@ -603,18 +603,18 @@ func int DIA_Rigger_PlanksAlreadyFound_Condition()
 
 func void DIA_Rigger_PlanksAlreadyFound_Info()
 {
-	AI_Output(other, self, "DIA_RIGGER_PLANKS_ALREADY_FOUND_00_15"); //Я нашел, где взять доски.
-	AI_Output(self, other, "DIA_RIGGER_PLANKS_ALREADY_FOUND_01_05"); //Да? Я уж подумал, что ты сбежал!
-	AI_Output(self, other, "DIA_RIGGER_PLANKS_ALREADY_FOUND_02_05"); //Ладно, покажи, где они. И потащим к мосту.
+	AI_Output(other, self, "DIA_RIGGER_PLANKS_ALREADY_FOUND_00_15"); //Wiem, sk№d wzi№ж deski.
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_ALREADY_FOUND_01_05"); //Tak? Juї myњlaіem, їe zwiaіeњ!
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_ALREADY_FOUND_02_05"); //Dobra, pokaї gdzie. Zaniesiemy je do mostu.
 	Info_ClearChoices(DIA_Rigger_PlanksAlreadyFound);
-	Info_AddChoice(DIA_Rigger_PlanksAlreadyFound, "(СЦЕНА) Готов, потащили.", DIA_Rigger_PlanksDeliveryReady);
-	Info_AddChoice(DIA_Rigger_PlanksAlreadyFound, "Хочу еще немного осмотреться тут.", DIA_Rigger_PlanksDeliveryPause);
+	Info_AddChoice(DIA_Rigger_PlanksAlreadyFound, "(SCENA) Gotуw. Bierzmy siк do noszenia.", DIA_Rigger_PlanksDeliveryReady);
+	Info_AddChoice(DIA_Rigger_PlanksAlreadyFound, "Chcк siк tu jeszcze trochк rozejrzeж.", DIA_Rigger_PlanksDeliveryPause);
 };
 
 func void DIA_Rigger_PlanksDeliveryReady()
 {
 	PlanksDeliveryReminderAt = 0;
-	AI_Output(hero, self, "DIA_HERO_PLANKS_DELIVER_READY_00_15"); //Готов, потащили.
+	AI_Output(hero, self, "DIA_HERO_PLANKS_DELIVER_READY_00_15"); //Gotуw. Bierzmy siк do noszenia.
 	AI_WaitTillEnd(self, hero);
 	AI_Wait(self, 0.3);
 	AI_StopProcessInfos(self);
@@ -623,8 +623,8 @@ func void DIA_Rigger_PlanksDeliveryReady()
 
 func void DIA_Rigger_PlanksDeliveryPause()
 {
-	AI_Output(hero, self, "DIA_RIGGER_PLANKS_DELIVER_PAUSE_00_15"); //Хочу еще немного осмотреться тут.
-	AI_Output(self, hero, "DIA_RIGGER_PLANKS_DELIVER_PAUSE_01_05"); //Как знаешь. Я подожду.
+	AI_Output(hero, self, "DIA_RIGGER_PLANKS_DELIVER_PAUSE_00_15"); //Chcк siк tu jeszcze trochк rozejrzeж.
+	AI_Output(self, hero, "DIA_RIGGER_PLANKS_DELIVER_PAUSE_01_05"); //Jak chcesz. Poczekam.
 	PlanksDeliveryReminderAt = TimerGT() + PLANKS_DELIVERY_REMINDER_DELAY;
 	AI_StopProcessInfos(self);
 };
@@ -649,10 +649,10 @@ func int DIA_Rigger_PlanksDeliveryReminder_Condition()
 
 func void DIA_Rigger_PlanksDeliveryReminder_Info()
 {
-	AI_Output(self, hero, "DIA_RIGGER_PLANKS_DELIVER_REMINDER_00_05"); //Ну что? Готов тащить доски?
+	AI_Output(self, hero, "DIA_RIGGER_PLANKS_DELIVER_REMINDER_00_05"); //No i co? Gotуw dџwigaж deski?
 	Info_ClearChoices(DIA_Rigger_PlanksDeliveryReminder);
-	Info_AddChoice(DIA_Rigger_PlanksDeliveryReminder, "(СЦЕНА) Готов, потащили.", DIA_Rigger_PlanksDeliveryReady);
-	Info_AddChoice(DIA_Rigger_PlanksDeliveryReminder, "Хочу еще немного осмотреться тут.", DIA_Rigger_PlanksDeliveryPause);
+	Info_AddChoice(DIA_Rigger_PlanksDeliveryReminder, "(SCENA) Gotуw. Bierzmy siк do noszenia.", DIA_Rigger_PlanksDeliveryReady);
+	Info_AddChoice(DIA_Rigger_PlanksDeliveryReminder, "Chcк siк tu jeszcze trochк rozejrzeж.", DIA_Rigger_PlanksDeliveryPause);
 };
 
 func void SetPlanksDelivered()
@@ -694,7 +694,7 @@ func void DeliverPlanksPost()
 {
 	PlayVideo("deliver_planks.bik");
 	AI_Teleport(hero, "BRIDGE_REPAIR_HERO");
-	AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Мы с Канатом принесли доски. Пока он крепит веревки, можно передохнуть.");
+	AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Razem z Wкzіem przynieњliњmy deski. Mogк odpocz№ж, pуki on mocuje liny.");
 };
 
 instance DIA_Baron_PlanksFoundButNotDelivered (C_INFO)
@@ -714,17 +714,17 @@ func int DIA_Baron_PlanksFoundButNotDelivered_Condition()
 
 func void DIA_Baron_PlanksFoundButNotDelivered_Info()
 {
-	AI_Output(self, other, "DIA_BARON_PLANKS_FOUND_BUT_NOT_DELIVERED_00_10"); //Чего вы там так долго?
-	AI_Output(hero, self, "DIA_BARON_PLANKS_FOUND_BUT_NOT_DELIVERED_01_15"); //Я нашел доски.
-	AI_Output(self, other, "DIA_BARON_PLANKS_FOUND_BUT_NOT_DELIVERED_02_10"); //Да? Тогда почему они еще не здесь?
-	Info_AddChoice(DIA_Baron_PlanksFoundButNotDelivered,"(СЦЕНА) Спокойно, все схвачено. Сейчас принесем.", DIA_Baron_PlanksFoundButNotDelivered_GoDeliver);
+	AI_Output(self, other, "DIA_BARON_PLANKS_FOUND_BUT_NOT_DELIVERED_00_10"); //Co wy tam tak dіugo robicie?
+	AI_Output(hero, self, "DIA_BARON_PLANKS_FOUND_BUT_NOT_DELIVERED_01_15"); //Znalazіem deski.
+	AI_Output(self, other, "DIA_BARON_PLANKS_FOUND_BUT_NOT_DELIVERED_02_10"); //Tak? To czemu ich tu jeszcze nie ma?
+	Info_AddChoice(DIA_Baron_PlanksFoundButNotDelivered,"(SCENA) Spokojnie, wszystko zaіatwione. Zaraz je przyniesiemy.", DIA_Baron_PlanksFoundButNotDelivered_GoDeliver);
 };
 
 func void DIA_Baron_PlanksFoundButNotDelivered_GoDeliver()
 {
 	PlanksDeliveryReminderAt = 0;
 	Info_ClearChoices	(DIA_Baron_PlanksFoundButNotDelivered);
-	AI_Output(hero, self, "DIA_BARON_PLANKS_FOUND_BUT_NOT_DELIVERED_03_15"); //Спокойно, все схвачено. Сейчас принесем.
+	AI_Output(hero, self, "DIA_BARON_PLANKS_FOUND_BUT_NOT_DELIVERED_03_15"); //Spokojnie, wszystko zaіatwione. Zaraz je przyniesiemy.
 	AI_WaitTillEnd(self, hero);
 	AI_Wait(self, 0.3);
 	AI_StopProcessInfos(self);
@@ -748,9 +748,9 @@ func int DIA_Rigger_PlanksDelivered_Condition()
 
 func void DIA_Rigger_PlanksDelivered_Info()
 {
-	AI_Output(other, self, "DIA_RIGGER_PLANKS_DELIVERED_00_15"); //Что дальше? Помощь нужна?
-	AI_Output(self, other, "DIA_RIGGER_PLANKS_DELIVERED_01_05"); //Мне надо перелезть на другую сторону по скале и закрепить там веревки. Это займет время.
-	AI_Output(self, other, "DIA_RIGGER_PLANKS_DELIVERED_02_05"); //Тут вы наврятли чем-то поможете. Расслабьтесь. Полюбуйтесь пейзажем.
+	AI_Output(other, self, "DIA_RIGGER_PLANKS_DELIVERED_00_15"); //Co dalej? Pomуc ci?
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_DELIVERED_01_05"); //Muszк siк przedostaж po skale na drug№ stronк i zamocowaж tam liny. Trochк mi to zajmie.
+	AI_Output(self, other, "DIA_RIGGER_PLANKS_DELIVERED_02_05"); //Tu mi raczej nie pomoїecie. Odpocznijcie. Popodziwiajcie widoki.
     self.aivar[AIV_PARTYMEMBER] = FALSE;
 	AI_StopProcessInfos(self);
 	AI_WaitTillEnd(Baron, self);
@@ -778,8 +778,8 @@ func void TRIGGER_OBSERVE_ROPE_BRIDGE()
 	LogOnscreen("TRIGGER_OBSERVE_ROPE_BRIDGE");
 	Wld_SendTrigger("CAM_ROPE_BRIDGE");
 	AI_Wait(hero, 6);
-	AI_Output(hero, self, "DIA_HERO_OBSERVE_ROPE_BRIDGE_00_15"); //Ну вот, пропустил все самое интересное.
-	AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Пока мы охотились, Канат успел возвести веревочный мост.");
+	AI_Output(hero, self, "DIA_HERO_OBSERVE_ROPE_BRIDGE_00_15"); //No proszк, przegapiіem caі№ zabawк.
+	AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Kiedy byliњmy na polowaniu, Wкzeі zd№їyі zbudowaж most linowy.");
 	RopeBridgeObserved = TRUE;
 };
 
@@ -814,33 +814,33 @@ func void DIA_Baron_BridgeOvercome_Info()
     MIS_Detour_status = MIS_ACTIVE;
 
     Log_SetTopicStatus(TOPIC_DESTROYED_BRIDGE, LOG_SUCCESS);
-    Log_AddEntry(TOPIC_SEARCH_SHIP, "Мост позади. Пойдем дальше по старой дороге.");
+    Log_AddEntry(TOPIC_SEARCH_SHIP, "Most za nami. Ruszymy dalej star№ drog№.");
 
     TRIA_Invite(Rigger);
     TRIA_Start();
 
     AI_TurnToNpc(Rigger, Baron);
-    AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_00_10"); //Не расслабляйтесь! Мы еще не на месте.
-    AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_01_10"); //Еще непонятно, насколько сложным будет спуск к кораблю.
+    AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_00_10"); //Nie rozluџniajcie siк! Jeszcze nie dotarliњmy na miejsce.
+    AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_01_10"); //Wci№ї nie wiemy, jak trudno bкdzie zejњж do statku.
 
     TRIA_Next(Rigger);
     //AI_TurnToNpc(other, Rigger);
-    AI_Output(other, self, "DIA_BARON_BRIDGE_OVERCOME_02_15"); //Надеюсь, у нас еще достаточно веревки.
-    AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_03_05"); //Часть веревки и правда ушла на мост. Но у меня еще достаточно.
+    AI_Output(other, self, "DIA_BARON_BRIDGE_OVERCOME_02_15"); //Mam nadziejк, їe zostaіo nam doњж liny.
+    AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_03_05"); //Trochк liny rzeczywiњcie poszіo na most. Ale mam jeszcze sporo.
 
     TRIA_Next(Baron);
     AI_TurnToNpc(Rigger, Baron);
     AI_TurnToNpc(other, Baron);
-    AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_04_10"); //Лучше бы ее не расходовать каждые сто метров.
+    AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_04_10"); //Lepiej, їebyњmy nie zuїywali jej co sto metrуw.
 
     TRIA_Next(Rigger);
     AI_TurnToNpc(Baron, Rigger); // TRIA swap magic: Rigger turns to Baron 
-    AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_05_05"); //А что я тут сделаю? Не я же этот мост обвалил!
+    AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_05_05"); //A co ja na to poradzк? Przecieї to nie ja zawaliіem ten most!
 
     TRIA_Next(Baron);
     AI_TurnToNpc(Baron, other);
-    AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_06_10"); //Идем дальше! Впереди подъем.
-    AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Благодаря Канату мы перебрались через ущелье и можем продвигаться дальше по дороге.");
+    AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_06_10"); //Dalej! Przed nami podejњcie.
+    AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Dziкki Wкzіowi przeprawiliњmy siк przez w№wуz i moїemy ruszyж dalej drog№.");
 
     Npc_ExchangeRoutine(Baron, "road_rockslide");
     Npc_ExchangeRoutine(Rigger, "road_rockslide");
