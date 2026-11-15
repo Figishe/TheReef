@@ -2,7 +2,7 @@ INSTANCE PC_Rockefeller(NPC_DEFAULT)
 // PlayerInstanz
 {
 	//-------- primary data --------
-	name 			= "Рокфеллер";
+	name 			= "Rockefeller";
 	Npctype			= Npctype_Main;
 	guild			= GIL_NONE;
 	level			= 30;
