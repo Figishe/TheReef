@@ -19,3 +19,4 @@ The main repository records Git references to the dependencies listed in [`.gitm
 | Ikarus | `Gothic/_work/data/Scripts/Content/Ikarus` | [Upstream repository](https://github.com/Lehona/Ikarus). Its README credits Sektenspinner as the original author. |
 | LeGo | `Gothic/_work/data/Scripts/Content/LeGo` | [TheReef's configured fork](https://github.com/Figishe/LeGo) and [upstream documentation](https://lego.worldofplayers.de/). |
 | KrxImpExp | `Tools/Blender/scripts/addons/KrxImpExp` | [Blender port by Patrix](https://gitlab.com/Patrix9999/krximpexp), tracked as a development tool. |
+| GMBT | `Tools/GMBT` | [GMBT fork](https://github.com/Figishe/gmbt), licensed under the [MIT License](https://github.com/Figishe/gmbt/blob/ou-standalone/LICENSE). |
