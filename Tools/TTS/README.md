@@ -40,11 +40,25 @@ Omit `--section-re` to export every section. The export uses UTF-8 and has one
 comment normalization as the Daedalus generator, including converting Markdown
 `<br>` line breaks to spaces.
 
-Use each OU ID to locate the corresponding `AI_Output` call in the scripts and
-replace its trailing subtitle comment. Keep the language worktree's script
-encoding and review unmatched OU IDs before applying replacements. The same
-export is available in `notebooks/generate_d.ipynb` and through
-`DialogueModel.export_ou_text()`.
+The same export is available in `notebooks/generate_d.ipynb` and through
+`DialogueModel.export_ou_text()`. Apply it to the Daedalus scripts in the
+language worktree:
+
+```powershell
+Tools\TTS\.venv\Scripts\python.exe Tools\TTS\apply_ou.py ou-translations.txt --scripts-root 'Gothic/_work/data/Scripts/Content/Story/Dialogues/TRIA_Friends.d'
+```
+
+`apply_ou.py` replaces the trailing `AI_Output` comments by OU ID and reports
+unmatched IDs. The default is CP1251 input and CP1250 output. Each file with a
+matching OU is encoded as a whole. If any file fails to decode or encode,
+the command reports the errors before writing scripts. Translate any remaining
+Russian strings or comments in the affected files before converting them.
+
+`--scripts-root` accepts a single `.d` file or a directory and defaults to
+`Gothic/_work/data/Scripts/Content/Story`. For a worktree with mixed encodings,
+run separately on files with the same known input encoding. Use
+`--source-encoding cp1250` for files already converted to CP1250. Use
+`--dry-run` to preview changes and encoding errors.
 
 ## Dialogue and voice audit
 
