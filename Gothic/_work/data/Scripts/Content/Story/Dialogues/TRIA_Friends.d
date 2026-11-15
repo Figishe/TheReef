@@ -25,12 +25,12 @@ func void MIS_Intro_TransitionToReefIntro()
 
 func void DIA_Diego_HeroStoryStart_Info()
 {
-	AI_Output(hero, self, "DIA_DIEGO_HERO_STORY_START_00_15"); //История долгая, да и в голове туман уже. Даже не знаю, с чего начать...
-	AI_Output(self, other, "DIA_DIEGO_HERO_STORY_START_01_11"); //А ты не ерзай. Времени у нас тут полно.
-	AI_Output(self, other, "DIA_DIEGO_HERO_STORY_START_02_11"); //У Гомеза пьянка была ночью - так они дрыхнуть будут до обеда.
+	AI_Output(hero, self, "DIA_DIEGO_HERO_STORY_START_00_15"); //Dіuga historia, a mnie juї siк w gіowie m№ci. Nawet nie wiem, od czego zacz№ж...
+	AI_Output(self, other, "DIA_DIEGO_HERO_STORY_START_01_11"); //Nie wierж siк. Mamy tu mnуstwo czasu.
+	AI_Output(self, other, "DIA_DIEGO_HERO_STORY_START_02_11"); //U Gomeza w nocy byіa popijawa. Bкd№ chrapaж do poіudnia.
     AI_Function_N(hero, AI_StopLookAt, hero);
-	AI_Output(hero, self, "DIA_DIEGO_HERO_STORY_START_03_15"); //Ладно, слушайте. Дело было так:
-    AI_Output(hero, self, "DIA_DIEGO_HERO_STORY_START_04_15"); //Притащила меня стража к местному Барону...
+	AI_Output(hero, self, "DIA_DIEGO_HERO_STORY_START_03_15"); //Dobra, sіuchajcie. Byіo tak...
+    AI_Output(hero, self, "DIA_DIEGO_HERO_STORY_START_04_15"); //Straї zaci№gnкіa mnie do miejscowego barona...
     AI_StopProcessInfos(self);
     FF_ApplyOnceExt(MIS_Intro_TransitionToReefIntro, 100, -1);
 };
@@ -54,17 +54,17 @@ func void DIA_Diego_FriendsIntro_Info()
     TRIA_Wait();
     AI_TurnToNpc(Diego, Lester); // TRIA swap magic: Lester turns 
     TRIA_Next(Diego);
-	AI_Output(self, other, "DIA_DIEGO_FRIENDS_INTRO_00_11"); //... вот так башня и рухнула. Люблю туда по ночам заглядывать.
+	AI_Output(self, other, "DIA_DIEGO_FRIENDS_INTRO_00_11"); //...i tak siк zawaliіa wieїa. Lubiк tam zagl№daж po nocach.
     AI_TurnToNpc(hero, Lester);
 	TRIA_Next(Lester);
-    AI_Output(self, other, "DIA_DIEGO_FRIENDS_INTRO_01_05"); //История мощная!
-	AI_Output(self, other, "DIA_DIEGO_FRIENDS_INTRO_02_05"); //Ну что, еще по одной?
+    AI_Output(self, other, "DIA_DIEGO_FRIENDS_INTRO_01_05"); //Ale historia!
+	AI_Output(self, other, "DIA_DIEGO_FRIENDS_INTRO_02_05"); //No to co, po jeszcze jednym?
     TRIA_Next(Diego);
     TRIA_Wait();
     AI_TurnToNpc(Diego, Lester);
-	AI_Output(self, other, "DIA_DIEGO_FRIENDS_INTRO_03_11"); //А ты еще спрашиваешь!
+	AI_Output(self, other, "DIA_DIEGO_FRIENDS_INTRO_03_11"); //I ty siк jeszcze pytasz!
     AI_UseItem	( Diego, ItMiJoint_1);
-	AI_Output(hero, null, "DIA_DIEGO_FRIENDS_INTRO_04_15"); //Пока еще стоим на ногах.
+	AI_Output(hero, null, "DIA_DIEGO_FRIENDS_INTRO_04_15"); //Jeszcze siк trzymamy na nogach.
     AI_UseItem	( hero, ItMiJoint_1);
     AI_UseItem	( Lester, ItMiJoint_1);
     AI_WaitTillEnd(Diego, hero);
@@ -72,7 +72,7 @@ func void DIA_Diego_FriendsIntro_Info()
     AI_TurnToNpc(hero, Diego);
     AI_Wait(hero, 1);
     AI_Function_NN(hero, AI_LookAtNpc, hero, Diego);
-	AI_Output(self, null, "DIA_DIEGO_FRIENDS_INTRO_05_11"); //Давай-ка, теперь ты рассказывай! Тебя-то за что сюда закинули?
+	AI_Output(self, null, "DIA_DIEGO_FRIENDS_INTRO_05_11"); //No, teraz ty opowiadaj! Za co ciк tu wrzucili?
     AI_WaitTillEnd(hero, self);
     DIA_Diego_HeroStoryStart_Info();
     TRIA_Finish();

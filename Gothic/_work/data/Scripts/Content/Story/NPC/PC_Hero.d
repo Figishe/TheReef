@@ -3,7 +3,7 @@ INSTANCE PC_Hero(NPC_DEFAULT)
 
 {
 	//-------- primary data --------		
-	name 			= "ﬂ";
+	name 			= "Ja";
 	Npctype			= NPCTYPE_MAIN;
 	guild			= GIL_NONE;
 	level			= 5;
@@ -44,7 +44,7 @@ INSTANCE PC_Hero(NPC_DEFAULT)
 
 INSTANCE XP_Map(C_Item)
 {	
-	name 					=	" ‡Ú‡";
+	name 					=	"Mapa";
 	
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -63,10 +63,10 @@ FUNC VOID Use_XP_Map()
 	CreateInvItems(self,ItMiNugget,1000);
 	hero.lp = hero.lp + 20;
 		
-	PrintScreen	("a·‡‚A¡¿¬", -1,40,"font_10_book.tga",10);
-	PrintScreen	("a·‡‚A¡¿¬", -1,50,"font_15_book.tga",10);
-	PrintScreen	("a·‡‚A¡¿¬", -1,60,"font_15_white.tga",10);
-	PrintScreen	("a·‡‚A¡¿¬", -1,70,"font_default.tga",10);
-	PrintScreen	("a·‡‚A¡¿¬", -1,80,"font_old_10_white.tga",10);
-	PrintScreen	("a·‡‚A¡¿¬", -1,90,"font_old_20_white.tga",10);
+	PrintScreen	("aπÊÍA•∆ ", -1,40,"font_10_book.tga",10);
+	PrintScreen	("aπÊÍA•∆ ", -1,50,"font_15_book.tga",10);
+	PrintScreen	("aπÊÍA•∆ ", -1,60,"font_15_white.tga",10);
+	PrintScreen	("aπÊÍA•∆ ", -1,70,"font_default.tga",10);
+	PrintScreen	("aπÊÍA•∆ ", -1,80,"font_old_10_white.tga",10);
+	PrintScreen	("aπÊÍA•∆ ", -1,90,"font_old_20_white.tga",10);
 };

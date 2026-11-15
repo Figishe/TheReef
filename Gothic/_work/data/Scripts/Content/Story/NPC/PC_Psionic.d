@@ -2,7 +2,7 @@ INSTANCE PC_Psionic(NPC_DEFAULT)
 // PlayerInstanz
 {
 	//-------- primary data --------
-	name			= "Ëåñòåð";
+	name			= "Lester";
 	Npctype			= NPCTYPE_FRIEND;
 	guild			= GIL_NOV;
 	level			= 999;			// real 15, aber 999 damit er nicht vor dem Brückegolem flieht!
