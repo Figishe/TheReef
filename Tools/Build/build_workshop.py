@@ -22,6 +22,7 @@ COMMON_MOD = "TheReef_Common.mod"
 SPEECH_MOD = "TheReef_Speech_ru.mod"
 SCRIPT_FILES = (
     r"_work\Data\Scripts\_compiled\REEF.DAT",
+    r"_work\DATA\Scripts\Content\Cutscene\OU.BIN",
     r"_work\DATA\Scripts\Content\Cutscene\OU.CSL",
 )
 OPTIONAL_SCRIPT_FILE = r"_work\Data\Scripts\_compiled\OUINFO.INF"

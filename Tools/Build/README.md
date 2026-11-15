@@ -132,9 +132,8 @@ vdf=TheReef_Common.mod  TheReef_scripts_pl.mod  TheReef_Speech_ru.mod
 
 - `TheReef_Common.mod` contains worlds, meshes, textures, animations, presets and videos.
 - `TheReef_Speech_ru.mod` contains `SPEECH_THEREEF` WAV files.
-- Each language archive contains `REEF.DAT` and `OU.CSL`. The packager includes
+- Each language archive contains `REEF.DAT`, `OU.BIN`, and `OU.CSL`. The packager includes
   `OUINFO.INF` when the language's build tree provides it.
-  The current OU build writes `OU.CSL`; the packager omits `OU.BIN`.
 
 Each language defaults to the compiled files from `-GothicRoot`. Use
 `-LanguageGothicRoots` on either PowerShell wrapper to override individual roots.
@@ -149,7 +148,7 @@ Python commands `prepare`, `build-mods` and `deploy` accept a repeatable
 `--language-gothic-root LANGUAGE=PATH` option. Common resources and Russian
 speech always use `-GothicRoot`.
 
-Actual builds require DAT and CSL and a DAT newer than the `.d`
+Actual builds require `REEF.DAT`, `OU.BIN`, and `OU.CSL`, with a DAT newer than the `.d`
 sources present in each input tree. OutputUnits must also be rebuilt for the same
 source revision. `-DryRun` prepares manifests and prints commands without rebuilding
 or validating freshness of compiled files.
