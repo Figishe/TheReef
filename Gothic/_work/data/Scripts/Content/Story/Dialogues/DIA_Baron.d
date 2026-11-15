@@ -34,7 +34,7 @@ func int DIA_Baron_TryAbortIfHeadache()
 {
 	if (MIS_Headache_status == MIS_ACTIVE) 
 	{ 
-		AI_Output(self, other, "DIA_BARON_HERBS_STILL_NEEDED_00_10"); //Черт... Дай мне посидеть спокойно.
+		AI_Output(self, other, "DIA_BARON_HERBS_STILL_NEEDED_00_10"); //Cholera... Daj mi posiedzieж w spokoju.
 		AI_StopProcessInfos(self);
 		return true; 
 	};
@@ -63,7 +63,7 @@ func void DIA_Baron_ReceiveHeadacheHerbs()
 	Npc_ExchangeRoutine(Baron, "camp_observe");
 	MIS_Headache_status = MIS_COMPLETED;
 	Log_SetTopicStatus(TOPIC_HEADACHE, LOG_SUCCESS);
-	AI_LogToDiary(TOPIC_HEADACHE, "Я принес Барону целебные травы. Может, теперь удастся нормально поговорить.");
+	AI_LogToDiary(TOPIC_HEADACHE, "Przyniosіem Baronowi lecznicze zioіa. Moїe teraz uda siк z nim spokojnie porozmawiaж.");
 };
 
 // ----------------------------- Written note comments -------------------------------
@@ -76,7 +76,7 @@ instance DIA_Baron_CommentSecrecyOrder (C_INFO)
 	information	= DIA_Baron_CommentSecrecyOrder_Info;
 	permanent	= false;
 	important	= false;
-	description = "Я нашел приказ о грузе."; 
+	description = "Znalazіem rozkaz w sprawie іadunku.";
 };
 
 func int DIA_Baron_CommentSecrecyOrder_Condition()
@@ -87,13 +87,13 @@ func int DIA_Baron_CommentSecrecyOrder_Condition()
 
 func void DIA_Baron_CommentSecrecyOrder_Info()
 {
-	AI_Output(hero, self, "DIA_BARON_COMMENT_SECRECY_ORDER_00_15"); //Я нашел приказ о грузе.
-	AI_Output(self, other, "DIA_BARON_COMMENT_SECRECY_ORDER_01_10"); //И что?
-	AI_Output(hero, self, "DIA_BARON_COMMENT_SECRECY_ORDER_02_15"); //Тут говорится, что груз - это военная тайна.
-	AI_Output(self, other, "DIA_BARON_COMMENT_SECRECY_ORDER_03_10"); //Значит, так оно и есть.
-	AI_Output(self, other, "DIA_BARON_COMMENT_SECRECY_ORDER_04_10"); //Я же не просто так вам не говорю подробностей о нем.
-	AI_Output(self, other, "DIA_BARON_COMMENT_SECRECY_ORDER_05_10"); //Ты пойми, ничего личного. Тут платят не за лишние вопросы.
-	AI_Output(self, other, "DIA_BARON_COMMENT_SECRECY_ORDER_06_10"); //Если бы все болтали об этой перевозке - пираты бы разгромили корабль еще раньше, чем он нарвался на эти скалы.
+	AI_Output(hero, self, "DIA_BARON_COMMENT_SECRECY_ORDER_00_15"); //Znalazіem rozkaz w sprawie іadunku.
+	AI_Output(self, other, "DIA_BARON_COMMENT_SECRECY_ORDER_01_10"); //I co z tego?
+	AI_Output(hero, self, "DIA_BARON_COMMENT_SECRECY_ORDER_02_15"); //Tu napisali, їe іadunek to tajemnica wojskowa.
+	AI_Output(self, other, "DIA_BARON_COMMENT_SECRECY_ORDER_03_10"); //Widocznie tak jest.
+	AI_Output(self, other, "DIA_BARON_COMMENT_SECRECY_ORDER_04_10"); //Mam powody, їeby nie mуwiж wam o szczegуіach.
+	AI_Output(self, other, "DIA_BARON_COMMENT_SECRECY_ORDER_05_10"); //Zrozum, to nic osobistego. Nie pіac№ nam za zadawanie pytaс.
+	AI_Output(self, other, "DIA_BARON_COMMENT_SECRECY_ORDER_06_10"); //Gdyby wszyscy rozpowiadali o tym transporcie, piraci roznieњliby statek, zanim wpadі na te skaіy.
 };
 
 
@@ -105,7 +105,7 @@ instance DIA_Baron_CommentWeatherReport (C_INFO)
 	information	= DIA_Baron_CommentWeatherReport_Info;
 	permanent	= false;
 	important	= false;
-	description = "Я нашел записи штурмана."; 
+	description = "Znalazіem notatkк nawigatora.";
 };
 
 func int DIA_Baron_CommentWeatherReport_Condition()
@@ -116,10 +116,10 @@ func int DIA_Baron_CommentWeatherReport_Condition()
 
 func void DIA_Baron_CommentWeatherReport_Info()
 {
-	AI_Output(hero, self, "DIA_BARON_COMMENT_WEATHER_REPORT_00_15"); //Я нашел записи штурмана.
-	AI_Output(self, other, "DIA_BARON_COMMENT_WEATHER_REPORT_01_10"); //И?
-	AI_Output(hero, self, "DIA_BARON_COMMENT_WEATHER_REPORT_02_15"); //Из них ясно, что если бы капитан прислушался к его предупреждениям...
-	AI_Output(self, other, "DIA_BARON_COMMENT_WEATHER_REPORT_03_10"); //Задним числом всем все ясно!
-	AI_Output(self, other, "DIA_BARON_COMMENT_WEATHER_REPORT_04_10"); //Не надо очернять капитана. Он был достойным человеком.
-	AI_Output(self, other, "DIA_BARON_COMMENT_WEATHER_REPORT_05_10"); //Жаль, что погиб тут.
+	AI_Output(hero, self, "DIA_BARON_COMMENT_WEATHER_REPORT_00_15"); //Znalazіem notatkк nawigatora.
+	AI_Output(self, other, "DIA_BARON_COMMENT_WEATHER_REPORT_01_10"); //I?
+	AI_Output(hero, self, "DIA_BARON_COMMENT_WEATHER_REPORT_02_15"); //Wynika z niej, їe gdyby kapitan posіuchaі jego ostrzeїeс...
+	AI_Output(self, other, "DIA_BARON_COMMENT_WEATHER_REPORT_03_10"); //Po fakcie kaїdy jest m№dry!
+	AI_Output(self, other, "DIA_BARON_COMMENT_WEATHER_REPORT_04_10"); //Nie szargaj imienia kapitana. To byі porz№dny czіowiek.
+	AI_Output(self, other, "DIA_BARON_COMMENT_WEATHER_REPORT_05_10"); //Szkoda, їe tu zgin№і.
 };

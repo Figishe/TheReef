@@ -19,9 +19,9 @@ func int DIA_Rigger_GrottoArmorFoundAlone_Condition()
 
 func void DIA_Rigger_GrottoArmorFoundAlone_Info()
 {
-	AI_Output(self, other, "DIA_RIGGER_GROTTO_ARMOR_FOUND_ALONE_00_05"); //Где ты успел найти доспех?
-	AI_Output(hero, self, "DIA_RIGGER_GROTTO_ARMOR_FOUND_ALONE_01_15"); //Залез в грот под мысом. Там был чей-то тайник.
-	AI_Output(self, other, "DIA_RIGGER_GROTTO_ARMOR_FOUND_ALONE_02_05"); //Уверен, что пиратский!
+	AI_Output(self, other, "DIA_RIGGER_GROTTO_ARMOR_FOUND_ALONE_00_05"); //Gdzieњ ty zd№їyі znaleџж zbrojк?
+	AI_Output(hero, self, "DIA_RIGGER_GROTTO_ARMOR_FOUND_ALONE_01_15"); //Wlazіem do groty pod cyplem. Ktoњ miaі tam skrytkк.
+	AI_Output(self, other, "DIA_RIGGER_GROTTO_ARMOR_FOUND_ALONE_02_05"); //Na pewno piracka!
     AI_StopProcessInfos(self);
 };
 
@@ -44,11 +44,11 @@ func int DIA_Baron_GrottoArmorStatus_Condition()
 
 func void DIA_Baron_GrottoArmorStatus_Info()
 {
-	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_00_10"); //Этот доспех. Где ты нашел его?
-	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_01_10"); //Вы же искали доски. Кого вы там ограбили?
-	AI_Output(hero, self, "DIA_BARON_GROTTO_ARMOR_STATUS_02_15"); //Я нашел пиратский тайник. И там в сундуке был этот доспех.
-	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_03_10"); //Неплохая находка, хотя тебе и не по статусу носить их.
-	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_04_10"); //Впрочем, мы не в городе. Отложим формальности, сейчас важно другое.
+	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_00_10"); //Ta zbroja. Gdzie j№ znalazіeњ?
+	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_01_10"); //Mieliњcie szukaж desek. Kogoњcie tam obrabowali?
+	AI_Output(hero, self, "DIA_BARON_GROTTO_ARMOR_STATUS_02_15"); //Znalazіem pirack№ skrytkк. Ta zbroja byіa w skrzyni.
+	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_03_10"); //Niezіe znalezisko, choж taka zbroja nie przystoi komuњ o twojej pozycji.
+	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_04_10"); //Zreszt№ nie jesteњmy w mieњcie. Odіуїmy formalnoњci, mamy teraz waїniejsze sprawy.
 	AI_StopProcessInfos(self);
 };
 
@@ -72,11 +72,11 @@ func int DIA_Baron_CampArmorStatus_Condition()
 
 func void DIA_Baron_CampArmorStatus_Info()
 {
-	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_00_10"); //Этот доспех. Где ты нашел его?
-	AI_Output(hero, self, "DIA_BARON_CAMP_ARMOR_STATUS_00_15"); //Он лежал в этой хижине.
-	AI_Output(self, other, "DIA_BARON_CAMP_ARMOR_STATUS_01_10"); //Тут был старый аванпост. Поразительно, что его не разграбили.
-	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_03_10"); //Неплохая находка, хотя тебе и не по статусу носить их.
-	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_04_10"); //Впрочем, мы не в городе. Отложим формальности, сейчас важно другое.
+	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_00_10"); //Ta zbroja. Gdzie j№ znalazіeњ?
+	AI_Output(hero, self, "DIA_BARON_CAMP_ARMOR_STATUS_00_15"); //Leїaіa w tej chacie.
+	AI_Output(self, other, "DIA_BARON_CAMP_ARMOR_STATUS_01_10"); //Byіa tu kiedyњ straїnica. Aї dziw, їe jej nie spl№drowano.
+	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_03_10"); //Niezіe znalezisko, choж taka zbroja nie przystoi komuњ o twojej pozycji.
+	AI_Output(self, other, "DIA_BARON_GROTTO_ARMOR_STATUS_04_10"); //Zreszt№ nie jesteњmy w mieњcie. Odіуїmy formalnoњci, mamy teraz waїniejsze sprawy.
 	AI_StopProcessInfos(self);
 };
 
@@ -101,18 +101,18 @@ func int DIA_Rigger_BarnArmorStatus_Condition()
 
 func void DIA_Rigger_BarnArmorStatus_Info()
 {
-	AI_Output(self, other, "DIA_RIGGER_BARN_ARMOR_STATUS_00_05"); //Вот это штаны! Ты времени даром не теряешь!
+	AI_Output(self, other, "DIA_RIGGER_BARN_ARMOR_STATUS_00_05"); //Ale portki! Nie tracisz czasu!
 	Info_ClearChoices	(DIA_Rigger_BarnArmorStatus);
-	Info_AddChoice		(DIA_Rigger_BarnArmorStatus,"Это лучшие штаны. Получше твоих!",DIA_Rigger_BarnArmorStatusBraggart);
-	Info_AddChoice		(DIA_Rigger_BarnArmorStatus,"Штаны как штаны. Лучше, чем ничего.",DIA_Rigger_BarnArmorStatusHumble);
+	Info_AddChoice		(DIA_Rigger_BarnArmorStatus,"Najlepsze portki! Lepsze od twoich!",DIA_Rigger_BarnArmorStatusBraggart);
+	Info_AddChoice		(DIA_Rigger_BarnArmorStatus,"Portki jak portki. Lepsze niї nic.",DIA_Rigger_BarnArmorStatusHumble);
 };
 
 
 func void DIA_Rigger_BarnArmorStatusHumble()
 {
-	AI_Output(hero, self, "DIA_RIGGER_BARN_ARMOR_STATUS_HUMBLE_00_15"); //Штаны как штаны. Лучше, чем ничего.
-	AI_Output(hero, self, "DIA_RIGGER_BARN_ARMOR_STATUS_HUMBLE_01_15"); //Вы же мне толком не дали времени подготовиться к этой авантюре.
-	AI_Output(self, other, "DIA_RIGGER_BARN_ARMOR_STATUS_HUMBLE_02_05"); //Да, я тоже только веревки и успел взять. Суета.
+	AI_Output(hero, self, "DIA_RIGGER_BARN_ARMOR_STATUS_HUMBLE_00_15"); //Portki jak portki. Lepsze niї nic.
+	AI_Output(hero, self, "DIA_RIGGER_BARN_ARMOR_STATUS_HUMBLE_01_15"); //Ledwo daliњcie mi chwilк, їeby siк przygotowaж do tej awantury.
+	AI_Output(self, other, "DIA_RIGGER_BARN_ARMOR_STATUS_HUMBLE_02_05"); //Ta, ja teї zd№їyіem tylko chwyciж liny. Ale byі mіyn.
 	Info_ClearChoices	(DIA_Rigger_BarnArmorStatus);
 	AI_StopProcessInfos(self);
 };
@@ -120,8 +120,8 @@ func void DIA_Rigger_BarnArmorStatusHumble()
 
 func void DIA_Rigger_BarnArmorStatusBraggart()
 {
-	AI_Output(hero, self, "DIA_RIGGER_BARN_ARMOR_STATUS_BRAGGART_00_15"); //Это лучшие штаны. Получше твоих!
-	AI_Output(self, other, "DIA_RIGGER_BARN_ARMOR_STATUS_BRAGGART_01_05"); //Ага, давай, не зазнавайся!
+	AI_Output(hero, self, "DIA_RIGGER_BARN_ARMOR_STATUS_BRAGGART_00_15"); //Najlepsze portki! Lepsze od twoich!
+	AI_Output(self, other, "DIA_RIGGER_BARN_ARMOR_STATUS_BRAGGART_01_05"); //Ta, jasne. Tylko nie zadzieraj nosa!
 	Info_ClearChoices	(DIA_Rigger_BarnArmorStatus);
 	AI_StopProcessInfos(self);
 };
@@ -150,9 +150,9 @@ func int DIA_Rigger_CampArmorFound_Condition()
 
 func void DIA_Rigger_CampArmorFound_Info()
 {
-	AI_Output(self, other, "DIA_RIGGER_CAMP_ARMOR_FOUND_00_05"); //Где ты успел найти доспех?
-	AI_Output(hero, self, "DIA_RIGGER_CAMP_ARMOR_FOUND_01_15"); //Он лежал в хижине, где мы встали лагерем.
-	AI_Output(self, other, "DIA_RIGGER_CAMP_ARMOR_FOUND_02_05"); //Неплохо ты обжился!
+	AI_Output(self, other, "DIA_RIGGER_CAMP_ARMOR_FOUND_00_05"); //Gdzieњ ty zd№їyі znaleџж zbrojк?
+	AI_Output(hero, self, "DIA_RIGGER_CAMP_ARMOR_FOUND_01_15"); //Leїaіa w chacie, w ktуrej rozbiliњmy obуz.
+	AI_Output(self, other, "DIA_RIGGER_CAMP_ARMOR_FOUND_02_05"); //Nieџle siк urz№dziіeњ!
 	AI_StopProcessInfos(self);
 };
 

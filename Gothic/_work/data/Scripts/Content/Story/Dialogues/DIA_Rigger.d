@@ -33,7 +33,7 @@ instance DIA_Rigger_MetHermit (C_INFO)
 	information	= DIA_Rigger_MetHermit_Info;
 	permanent	= false;
 	important	= false;
-	description = "Я встретил отшельника."; 
+	description = "Spotkaіem pustelnika.";
 };
 
 func int DIA_Rigger_MetHermit_Condition()
@@ -43,18 +43,18 @@ func int DIA_Rigger_MetHermit_Condition()
 
 func void DIA_Rigger_MetHermit_Info()
 {
-	AI_Output(hero, self, "DIA_RIGGER_MET_HERMIT_00_15"); //Я встретил отшельника.
-	AI_Output(hero, self, "DIA_RIGGER_MET_HERMIT_01_15"); //Он живет тут, неподалеку.
-	AI_Output(self, other, "DIA_RIGGER_MET_HERMIT_02_05"); //Надеюсь, он не претендует на груз с корабля.
-	AI_Output(hero, self, "DIA_RIGGER_MET_HERMIT_03_15"); //Кажется, ему нет дела до наживы. Старик выжил из ума.
-	AI_Output(hero, self, "DIA_RIGGER_MET_HERMIT_04_15"); //Постоянно что-то бормочет. Будто взволнован крушением.
-	AI_Output(self, other, "DIA_RIGGER_MET_HERMIT_05_05"); //Может, он видел, что произошло с кораблем.
-	AI_Output(hero, self, "DIA_RIGGER_HERMIT_WAS_A_MAGE_00_15"); //Оказывается, отшельник был магом.
-	AI_Output(self, other, "DIA_RIGGER_HERMIT_WAS_A_MAGE_01_05"); //Как это - "был"?
-	AI_Output(hero, self, "DIA_RIGGER_HERMIT_WAS_A_MAGE_02_15"); //Раньше изучал магию, а потом решил уйти жить на отшибе.
+	AI_Output(hero, self, "DIA_RIGGER_MET_HERMIT_00_15"); //Spotkaіem pustelnika.
+	AI_Output(hero, self, "DIA_RIGGER_MET_HERMIT_01_15"); //Mieszka tu niedaleko.
+	AI_Output(self, other, "DIA_RIGGER_MET_HERMIT_02_05"); //Oby nie roњciі sobie praw do іadunku ze statku.
+	AI_Output(hero, self, "DIA_RIGGER_MET_HERMIT_03_15"); //Chyba mu nie zaleїy na zysku. Staruch postradaі zmysіy.
+	AI_Output(hero, self, "DIA_RIGGER_MET_HERMIT_04_15"); //Ci№gle coњ mamrocze. Jakby nie mуgі siк otrz№sn№ж po katastrofie.
+	AI_Output(self, other, "DIA_RIGGER_MET_HERMIT_05_05"); //Moїe widziaі, co siк staіo ze statkiem.
+	AI_Output(hero, self, "DIA_RIGGER_HERMIT_WAS_A_MAGE_00_15"); //Pustelnik byі kiedyњ magiem.
+	AI_Output(self, other, "DIA_RIGGER_HERMIT_WAS_A_MAGE_01_05"); //Jak to „byі”?
+	AI_Output(hero, self, "DIA_RIGGER_HERMIT_WAS_A_MAGE_02_15"); //Kiedyњ zgікbiaі magiк, a potem zaszyі siк na odludziu.
 	if Npc_HasItems(other, ItWrMagicFoliant)
 	{
-		AI_Output(self, other, "DIA_RIGGER_HERMIT_WAS_A_MAGE_03_05"); //Так может ОН объяснит, о чем эта чертова книга?
+		AI_Output(self, other, "DIA_RIGGER_HERMIT_WAS_A_MAGE_03_05"); //To moїe ON wyjaњni, o czym jest ta cholerna ksiкga?
 	};
 };
 
@@ -69,7 +69,7 @@ instance DIA_Rigger_CommentSecrecyOrder (C_INFO)
 	information	= DIA_Rigger_CommentSecrecyOrder_Info;
 	permanent	= false;
 	important	= false;
-	description = "Я нашел приказ о грузе."; 
+	description = "Znalazіem rozkaz w sprawie іadunku.";
 };
 
 func int DIA_Rigger_CommentSecrecyOrder_Condition()
@@ -80,13 +80,13 @@ func int DIA_Rigger_CommentSecrecyOrder_Condition()
 
 func void DIA_Rigger_CommentSecrecyOrder_Info()
 {
-	AI_Output(hero, self, "DIA_RIGGER_COMMENT_SECRECY_ORDER_00_15"); //Я нашел приказ о грузе.
+	AI_Output(hero, self, "DIA_RIGGER_COMMENT_SECRECY_ORDER_00_15"); //Znalazіem rozkaz w sprawie іadunku.
 	AI_ReadFakeScroll(self, 1);
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_SECRECY_ORDER_01_05"); //Значит, перевозка была секретной.
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_SECRECY_ORDER_02_05"); //Приятно узнать, что это было тайной для всех. А не только для нас двоих.
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_SECRECY_ORDER_03_05"); //Значит, Барон не просто так держит нас за дураков. У него есть "основания".
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_SECRECY_ORDER_01_05"); //Czyli transport byі tajny.
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_SECRECY_ORDER_02_05"); //Miіo wiedzieж, їe ukrywali to przed wszystkimi. A nie tylko przed nami dwoma.
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_SECRECY_ORDER_03_05"); //Czyli Baron ma swoje „powody”, їeby robiж z nas durniуw.
 	AI_RiggerMoral_AddGreed(self, 20); // MIS_Ascent loot (written notes)
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_SECRECY_ORDER_04_05"); //Там что-то крайне секретное и крайне ценное, зуб даю!
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_SECRECY_ORDER_04_05"); //To musi byж coњ cholernie tajnego i cennego. Rкkк sobie dam uci№ж!
 };
 
 
@@ -98,7 +98,7 @@ instance DIA_Rigger_CommentWeatherReport (C_INFO)
 	information	= DIA_Rigger_CommentWeatherReport_Info;
 	permanent	= false;
 	important	= false;
-	description = "Я нашел записи штурмана."; 
+	description = "Znalazіem notatkк nawigatora.";
 };
 
 func int DIA_Rigger_CommentWeatherReport_Condition()
@@ -109,15 +109,15 @@ func int DIA_Rigger_CommentWeatherReport_Condition()
 
 func void DIA_Rigger_CommentWeatherReport_Info()
 {
-	AI_Output(hero, self, "DIA_RIGGER_COMMENT_WEATHER_REPORT_00_15"); //Я нашел записи штурмана.
+	AI_Output(hero, self, "DIA_RIGGER_COMMENT_WEATHER_REPORT_00_15"); //Znalazіem notatkк nawigatora.
 	AI_ReadFakeScroll(self, 1);
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_01_05"); //Когда вода отступает от берега - жди большую волну.
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_02_05"); //Я видал такие волны под десять метров.
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_03_05"); //Под десять. Они огромные!
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_01_05"); //Jak morze cofa siк od brzegu, szykuj siк na wielk№ falк.
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_02_05"); //Widziaіem takie na prawie dziesiкж metrуw.
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_03_05"); //Tak, prawie dziesiкж. Potкїne fale!
 	AI_RiggerMoral_AddFear(self, 5); // MIS_Ascent loot (written notes)
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_04_05"); //Но этот корабль закинуло сильно выше. Страшно подумать, что за волна такая.
-	AI_Output(hero, self, "DIA_RIGGER_COMMENT_WEATHER_REPORT_05_15"); //Такие волны чем ближе к берегу - тем выше. Если бы они отошли от берега - у них был бы шанс.
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_06_05"); //Но капитан решил, что приказ важнее жизней команды. Так всегда и бывает.
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_04_05"); //A ten statek wyrzuciіo jeszcze wyїej. Aї strach pomyњleж, jaka to musiaіa byж fala.
+	AI_Output(hero, self, "DIA_RIGGER_COMMENT_WEATHER_REPORT_05_15"); //Im bliїej brzegu, tym wyїsze takie fale. Gdyby wyszli dalej w morze, mieliby szansк.
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WEATHER_REPORT_06_05"); //Ale kapitan uznaі, їe rozkaz waїniejszy od їycia zaіogi. Jak zawsze.
 };
 
 
@@ -129,7 +129,7 @@ instance DIA_Rigger_CommentSailorLetter (C_INFO)
 	information	= DIA_Rigger_CommentSailorLetter_Info;
 	permanent	= false;
 	important	= false;
-	description = "Я нашел письмо матроса."; 
+	description = "Znalazіem list marynarza.";
 };
 
 func int DIA_Rigger_CommentSailorLetter_Condition()
@@ -140,11 +140,11 @@ func int DIA_Rigger_CommentSailorLetter_Condition()
 
 func void DIA_Rigger_CommentSailorLetter_Info()
 {
-	AI_Output(hero, self, "DIA_RIGGER_COMMENT_SAILOR_LETTER_00_15"); //Я нашел письмо матроса.
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_SAILOR_LETTER_01_05"); //Думаешь, можно прочесть?
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_SAILOR_LETTER_02_05"); //А, впрочем, уже не важно. Давай.
+	AI_Output(hero, self, "DIA_RIGGER_COMMENT_SAILOR_LETTER_00_15"); //Znalazіem list marynarza.
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_SAILOR_LETTER_01_05"); //Myњlisz, їe wypada go czytaж?
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_SAILOR_LETTER_02_05"); //A zreszt№, teraz juї wszystko jedno. Dawaj.
 	AI_ReadFakeScroll(self, 1);
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_SAILOR_LETTER_03_05"); //Жаль мужика. Что тут еще скажешь.
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_SAILOR_LETTER_03_05"); //Szkoda chіopa. Co tu wiкcej gadaж.
 };
 
 
@@ -156,7 +156,7 @@ instance DIA_Rigger_CommentWinchReport (C_INFO)
 	information	= DIA_Rigger_CommentWinchReport_Info;
 	permanent	= false;
 	important	= false;
-	description = "Я нашел ведомость о лебедке.";
+	description = "Znalazіem raport o awarii wci№garki.";
 };
 
 func int DIA_Rigger_CommentWinchReport_Condition()
@@ -170,32 +170,32 @@ func int DIA_Rigger_CommentWinchReport_Condition()
 
 func void DIA_Rigger_CommentWinchReportNoCargo_Info()
 {
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_NO_CARGO_00_05"); //И что это значит? Что груза на борту нет?
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_NO_CARGO_00_05"); //I co to ma znaczyж? Їe na pokіadzie nie ma іadunku?
 	AI_PlayAni(self, "R_SCRATCHHEAD");
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_NO_CARGO_01_05"); //А зачем мы тогда лезем туда?
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_NO_CARGO_02_05"); //Да нет, это было бы слишком глупо.
-	AI_Output(hero, self, "DIA_RIGGER_COMMENT_WINCH_REPORT_NO_CARGO_03_15"); //Если бы они не смогли поднять груз на корабль, то и не вышли бы в море.
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_NO_CARGO_04_05"); //Да, должно быть, починили. Раз уж этот груз так важен.
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_NO_CARGO_01_05"); //To po co my siк tam pchamy?
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_NO_CARGO_02_05"); //E, nie. To byіoby zbyt gіupie.
+	AI_Output(hero, self, "DIA_RIGGER_COMMENT_WINCH_REPORT_NO_CARGO_03_15"); //Gdyby nie zdoіali wci№gn№ж іadunku na pokіad, nie wyszliby w morze.
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_NO_CARGO_04_05"); //No tak, musieli to naprawiж. Skoro іadunek jest aї tak waїny.
 };
 
 func void DIA_Rigger_CommentWinchReportFearTheory_Info()
 {
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_FEAR_THEORY_00_05"); //Если я прав, то они ловили морскую бестию.
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_FEAR_THEORY_01_05"); //А цепь у них что, была вместо удочки?
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_FEAR_THEORY_02_05"); //Неудивительно, что заклинило.
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_FEAR_THEORY_00_05"); //Jeњli mam racjк, іowili morsk№ bestiк.
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_FEAR_THEORY_01_05"); //A іaсcuch robiі za wкdkк?
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_FEAR_THEORY_02_05"); //Nic dziwnego, їe siк zaciкіo.
 };
 
 func void DIA_Rigger_CommentWinchReportGreedTheory_Info()
 {
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_GREED_THEORY_00_05"); //Если я все же прав, то они пытались поднять сундуки с золотом.
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_GREED_THEORY_01_05"); //Ну неужели не смогли?
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_GREED_THEORY_00_05"); //Jeњli jednak mam racjк, prуbowali wci№gn№ж skrzynie ze zіotem.
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_GREED_THEORY_01_05"); //Serio nie dali rady?
 };
 
 func void DIA_Rigger_CommentWinchReport_Info()
 {
-	AI_Output(hero, self, "DIA_RIGGER_COMMENT_WINCH_REPORT_00_15"); //Я нашел ведомость о лебедке.
+	AI_Output(hero, self, "DIA_RIGGER_COMMENT_WINCH_REPORT_00_15"); //Znalazіem raport o awarii wci№garki.
 	AI_ReadFakeScroll(self, 1);
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_01_05"); //До ремонта лебедки груз не поднять...
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_WINCH_REPORT_01_05"); //Dopуki nie naprawimy wci№garki, іadunku nie podniesiemy...
 
 	if (RiggerFoliantTheory == RIGGER_FOLIANT_THEORY_NONE)
 	{
@@ -220,7 +220,7 @@ instance DIA_Rigger_CommentCaptainLog (C_INFO)
 	information	= DIA_Rigger_CommentCaptainLog_Info;
 	permanent	= false;
 	important	= false;
-	description = "Я нашел записи капитана.";
+	description = "Znalazіem notatkк kapitana.";
 };
 
 func int DIA_Rigger_CommentCaptainLog_Condition()
@@ -233,25 +233,25 @@ func int DIA_Rigger_CommentCaptainLog_Condition()
 
 func void DIA_Rigger_CommentCaptainLogGreedTheory_Info()
 {
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_GREED_THEORY_00_05"); //Почему маг не хотел поднимать сокровища на борт?
-	AI_Output(hero, self, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_GREED_THEORY_01_15"); //Похоже, он что-то знал.
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_GREED_THEORY_02_05"); //Сундуки что, были прокляты?
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_GREED_THEORY_00_05"); //Czemu mag nie chciaі wci№gn№ж skarbуw na pokіad?
+	AI_Output(hero, self, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_GREED_THEORY_01_15"); //Chyba coњ wiedziaі.
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_GREED_THEORY_02_05"); //Co, skrzynie byіy przeklкte?
 };
 
 func void DIA_Rigger_CommentCaptainLogFearTheory_Info()
 {
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_FEAR_THEORY_00_05"); //Неужели тварь морскую цепью тащили?
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_FEAR_THEORY_01_05"); //Хотя это еще как посмотреть, кто бы кого потащил!
-	AI_Output(hero, self, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_FEAR_THEORY_02_15"); //А что тут смотреть? Итоги мы видим.
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_FEAR_THEORY_00_05"); //Naprawdк ci№gnкli morsk№ bestiк na іaсcuchu?
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_FEAR_THEORY_01_05"); //Jeszcze pytanie, kto by kogo poci№gn№і!
+	AI_Output(hero, self, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_FEAR_THEORY_02_15"); //Co tu pytaж? Widzimy, jak siк skoсczyіo.
 };
 
 func void DIA_Rigger_CommentCaptainLog_Info()
 {
-	AI_Output(hero, self, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_00_15"); //Я нашел записи капитана.
+	AI_Output(hero, self, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_00_15"); //Znalazіem notatkк kapitana.
 	AI_ReadFakeScroll(self, 1);
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_01_05"); //Оставить груз за бортом... Цепь бьет по корпусу...
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_01_05"); //Zostawiж іadunek za burt№... Јaсcuch tіucze o kadіub...
 	AI_PlayAni(self, "R_SCRATCHHEAD");
-	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_02_05"); //Ничего не понимаю.
+	AI_Output(self, other, "DIA_RIGGER_COMMENT_CAPTAIN_LOG_02_05"); //Nic z tego nie rozumiem.
 
 	if (RiggerFoliantTheory == RIGGER_FOLIANT_THEORY_TREASURE)
 	{
