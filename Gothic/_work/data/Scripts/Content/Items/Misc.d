@@ -67,6 +67,8 @@ INSTANCE ItKeLockpick (C_Item)
 	material 			=	MAT_METAL;
 
 	description			= name;
+	TEXT[1]				= "Эта отмычка поразительно долго не ломается,";
+	TEXT[2]				= "С ней мне всегда везло.";
 	TEXT[4]				= NAME_Value;					COUNT[4]	= Value_Dietrich;
 };
 
