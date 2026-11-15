@@ -11,7 +11,7 @@ func int MIS_Final_IsDialogueFinished()
 func void MIS_Final_TransitionToOutro()
 {
 	Final_BaronKilledBeforeOutro = Npc_IsDead(Baron);
-	hero.name = "Я"; // restore original name same as in PC_Hero; was modified by MIS_Final_PrepareSpeakerForWinchScene 
+	hero.name = "Ja"; // restore original name same as in PC_Hero; was modified by MIS_Final_PrepareSpeakerForWinchScene
 	AI_Teleport(hero, "REEFOUTRO");
 };
 
@@ -47,13 +47,13 @@ func void MIS_Final_PrintDebugStatus()
 
 func void DIA_Hero_ObserveWeatherBaronPlan_Info()
 {
-	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_BARON_PLAN_00_15"); //Ладно, внизу обсудим с остальными. А тут дело сделано.
+	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_BARON_PLAN_00_15"); //Dobra, pogadam z reszt№ na dole. Tutaj skoсczyіem.
 };
 
 func void DIA_Hero_ObserveWeatherBaronRage_Info()
 {
-	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_BARON_RAGE_00_15"); //А он явно разозлился!
-	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_BARON_RAGE_01_15"); //Тут уже словами не поможешь. Придется драться.
+	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_BARON_RAGE_00_15"); //No, wњciekі siк!
+	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_BARON_RAGE_01_15"); //Teraz juї go nie przegadam. Trzeba bкdzie walczyж.
 };
 
 func void MIS_Final_FinishWeatherCalmDownCutscene() 
@@ -64,8 +64,8 @@ func void MIS_Final_FinishWeatherCalmDownCutscene()
 func void DIA_Hero_ObserveWeather_Info()
 {
 	AI_PlayAni(hero, "R_SCRATCHHEAD");
-	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_COMMENT_00_15"); //Море успокоилось. Сложно поверить, что это сработало.
-	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_COMMENT_01_15"); //Совпадение?
+	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_COMMENT_00_15"); //Morze siк uspokoiіo. Trudno uwierzyж, їe to zadziaіaіo.
+	AI_Output(hero, null, "DIA_HERO_OBSERVE_WEATHER_COMMENT_01_15"); //Przypadek?
 	AI_PlayAni(hero, "R_SCRATCHLSHOULDER");
 
 	if Final_BaronKilledBeforeOutro {
@@ -251,17 +251,17 @@ func int DIA_Baron_OutroChainLoweredIntro_Condition()
 func void DIA_Rigger_OutroChainLoweredRiggerAlive_Info()
 {
 	TRIA_Next(Rigger);
-	AI_Output(self, other, "DIA_RIGGER_OUTRO_CHAIN_LOWERED_RIGGER_ALIVE_00_05"); //И что теперь? Просто доставляем его назад?
+	AI_Output(self, other, "DIA_RIGGER_OUTRO_CHAIN_LOWERED_RIGGER_ALIVE_00_05"); //I co teraz? Po prostu odstawimy go z powrotem?
 
 	TRIA_Next(Baron);
 	TRIA_Barrier();
 	AI_TurnToNpc(self, Rigger);
-	AI_Output(self, other, "DIA_RIGGER_OUTRO_CHAIN_LOWERED_RIGGER_ALIVE_01_10"); //Да. И там мы расходимся.
+	AI_Output(self, other, "DIA_RIGGER_OUTRO_CHAIN_LOWERED_RIGGER_ALIVE_01_10"); //Tak. A potem kaїdy pуjdzie w swoj№ stronк.
 	AI_TurnToNpc(self, hero);
 
 	TRIA_Next(Rigger);
 	AI_TurnToNpc(self, hero);
-	AI_Output(self, other, "DIA_RIGGER_OUTRO_CHAIN_LOWERED_RIGGER_ALIVE_02_05"); //Отлично. Боцман, давай, теперь нам нужна лодка!
+	AI_Output(self, other, "DIA_RIGGER_OUTRO_CHAIN_LOWERED_RIGGER_ALIVE_02_05"); //Њwietnie. No, Bosmanie, teraz przyda nam siк іуdџ!
 	AI_StopLookAt(self);
 };
 
@@ -273,9 +273,9 @@ func void DIA_Baron_OutroChainLoweredIntro_Info()
 		TRIA_Start();
 	};
 
-	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_LOWERED_INTRO_00_10"); //Отличная работа. Артефакт вровень с водой.
-	AI_Output(hero, self, "DIA_BARON_OUTRO_CHAIN_LOWERED_INTRO_01_15"); //Море и правда успокоилось.
-	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_LOWERED_INTRO_02_10"); //Теперь дело за малым - подгоняй сюда лодку, будем перецеплять его.
+	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_LOWERED_INTRO_00_10"); //Њwietna robota. Artefakt jest na wysokoњci lustra wody.
+	AI_Output(hero, self, "DIA_BARON_OUTRO_CHAIN_LOWERED_INTRO_01_15"); //Morze naprawdк siк uspokoiіo.
+	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_LOWERED_INTRO_02_10"); //Teraz zostaіo niewiele. Podprowadџ tu іуdџ, przepniemy artefakt.
 
 	if !Npc_IsDead(Rigger)
 	{
@@ -309,10 +309,10 @@ func int DIA_Baron_OutroRiggerDeadFear_Condition()
 
 func void DIA_Baron_OutroRiggerDeadFear_Info()
 {
-	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_FEAR_00_10"); //Он сорвался вниз на камни. Попытался отцепить артефакт от цепи сам.
-	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_FEAR_01_10"); //Не знаю, что взбрело ему в голову. Я пытался его остановить.
-	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_FEAR_02_10"); //Он будто обезумел от страха. Кричал, что морю нужно вернуть долг.
-	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_FEAR_03_10"); //Неудачно схватился за уступ и сорвался.
+	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_FEAR_00_10"); //Spadі na skaіy. Prуbowaі sam odczepiж artefakt od іaсcucha.
+	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_FEAR_01_10"); //Nie wiem, co mu strzeliіo do gіowy. Prуbowaіem go powstrzymaж.
+	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_FEAR_02_10"); //Chyba oszalaі ze strachu. Krzyczaі, їe trzeba spіaciж dіug wobec morza.
+	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_FEAR_03_10"); //Џle chwyciі siк wystкpu skalnego i spadі.
 };
 
 instance DIA_Baron_OutroRiggerDeadGreed (C_INFO)
@@ -336,10 +336,10 @@ func int DIA_Baron_OutroRiggerDeadGreed_Condition()
 
 func void DIA_Baron_OutroRiggerDeadGreed_Info()
 {
-	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_GREED_00_10"); //Он сорвался вниз на камни. Полез прямо к артефакту по скале.
-	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_GREED_01_10"); //Попытался помешать нам, присвоить артефакт себе!
-	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_GREED_02_10"); //Совсем обезумел от алчности.
-	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_GREED_03_10"); //Я пытался остановить его, но он оглушил меня!
+	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_GREED_00_10"); //Spadі na skaіy. Wspinaі siк po skale prosto do artefaktu.
+	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_GREED_01_10"); //Prуbowaі nam przeszkodziж i zagarn№ж artefakt dla siebie!
+	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_GREED_02_10"); //Chciwoњж odebraіa mu rozum.
+	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_GREED_03_10"); //Prуbowaіem go powstrzymaж, ale mnie ogіuszyі!
 };
 
 instance DIA_Baron_OutroRiggerDeadNoQuestions (C_INFO)
@@ -350,7 +350,7 @@ instance DIA_Baron_OutroRiggerDeadNoQuestions (C_INFO)
 	information = DIA_Baron_OutroRiggerDeadNoQuestions_Info;
 	permanent = false;
 	important = false;
-	description = "(промолчать)";
+	description = "(Milcz)";
 };
 
 func int DIA_Baron_OutroRiggerDeadNoQuestions_Condition()
@@ -361,7 +361,7 @@ func int DIA_Baron_OutroRiggerDeadNoQuestions_Condition()
 
 func void DIA_Baron_OutroRiggerDeadChangeTheme_Info()
 {
-	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_CHANGE_THEME_00_10"); //Так или иначе...
+	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_CHANGE_THEME_00_10"); //Tak czy inaczej...
 	DIA_Baron_OutroChainLoweredIntro_Info();
 };
 
@@ -378,7 +378,7 @@ instance DIA_Baron_OutroRiggerDeadQuestion (C_INFO)
 	information = DIA_Baron_OutroRiggerDeadQuestion_Info;
 	permanent = false;
 	important = false;
-	description = "Канат мертв?";
+	description = "Wкzeі nie їyje?";
 };
 
 func int DIA_Baron_OutroRiggerDeadQuestion_Condition()
@@ -389,9 +389,9 @@ func int DIA_Baron_OutroRiggerDeadQuestion_Condition()
 
 func void DIA_Baron_OutroRiggerDeadQuestion_Info()
 {
-	AI_Output(hero, self, "DIA_BARON_OUTRO_RIGGER_DEAD_QUESTION_00_15"); //Канат мертв?
-	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_QUESTION_01_10"); //Он мертв. Неудачно схватился за уступ и сорвался.
-	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_QUESTION_02_10"); //Но, так или иначе, он сделал свою работу и мы сможем вернуться назад по веревкам.
+	AI_Output(hero, self, "DIA_BARON_OUTRO_RIGGER_DEAD_QUESTION_00_15"); //Wкzeі nie їyje?
+	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_QUESTION_01_10"); //Nie їyje. Џle chwyciі siк wystкpu skalnego i spadі.
+	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_QUESTION_02_10"); //Tak czy inaczej, zrobiі swoje i moїemy wrуciж po linach.
 };
 
 instance DIA_Baron_OutroRiggerDeadOpinionGuilty (C_INFO)
@@ -402,7 +402,7 @@ instance DIA_Baron_OutroRiggerDeadOpinionGuilty (C_INFO)
 	information = DIA_Baron_OutroRiggerDeadOpinionGuilty_Info;
 	permanent = false;
 	important = false;
-	description = "Сделал свою работу и перестал быть нужен?";
+	description = "Zrobiі swoje i przestaі byж potrzebny?";
 };
 
 func int DIA_Baron_OutroRiggerDeadOpinionGuilty_Condition()
@@ -413,10 +413,10 @@ func int DIA_Baron_OutroRiggerDeadOpinionGuilty_Condition()
 
 func void DIA_Baron_OutroRiggerDeadOpinionGuilty_Info()
 {
-	AI_Output(hero, self, "DIA_BARON_OUTRO_RIGGER_DEAD_OPINION_GUILTY_00_15"); //Сделал свою работу и перестал быть нужен?
-	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_OPINION_GUILTY_01_10"); //Ты обвиняешь меня?
-	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_OPINION_GUILTY_02_10"); //Думаешь, я столкнул его на камни?
-	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_OPINION_GUILTY_03_10"); //Ты вообще слышал его речи? Он обезумел!
+	AI_Output(hero, self, "DIA_BARON_OUTRO_RIGGER_DEAD_OPINION_GUILTY_00_15"); //Zrobiі swoje i przestaі byж potrzebny?
+	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_OPINION_GUILTY_01_10"); //Oskarїasz mnie?
+	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_OPINION_GUILTY_02_10"); //Myњlisz, їe zepchn№іem go na skaіy?
+	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_OPINION_GUILTY_03_10"); //Sіyszaіeњ w ogуle, co wygadywaі? Oszalaі!
 };
 
 instance DIA_Baron_OutroRiggerDeadOpinionAccident (C_INFO)
@@ -427,7 +427,7 @@ instance DIA_Baron_OutroRiggerDeadOpinionAccident (C_INFO)
 	information = DIA_Baron_OutroRiggerDeadOpinionAccident_Info;
 	permanent = false;
 	important = false;
-	description = "Несчастный случай.";
+	description = "Nieszczкњliwy wypadek.";
 };
 
 func int DIA_Baron_OutroRiggerDeadOpinionAccident_Condition()
@@ -438,8 +438,8 @@ func int DIA_Baron_OutroRiggerDeadOpinionAccident_Condition()
 
 func void DIA_Baron_OutroRiggerDeadOpinionAccident_Info()
 {
-	AI_Output(hero, self, "DIA_BARON_OUTRO_RIGGER_DEAD_OPINION_ACCIDENT_00_15"); //Несчастный случай.
-	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_OPINION_ACCIDENT_01_10"); //Мы обязательно почтим его память. Но сейчас нам нужно торопиться.
+	AI_Output(hero, self, "DIA_BARON_OUTRO_RIGGER_DEAD_OPINION_ACCIDENT_00_15"); //Nieszczкњliwy wypadek.
+	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_OPINION_ACCIDENT_01_10"); //Uczcimy jego pamiкж. Ale teraz musimy siк spieszyж.
 };
 
 instance DIA_Baron_OutroRiggerDeadWasAFriend (C_INFO)
@@ -450,7 +450,7 @@ instance DIA_Baron_OutroRiggerDeadWasAFriend (C_INFO)
 	information = DIA_Baron_OutroRiggerDeadWasAFriend_Info;
 	permanent = false;
 	important = false;
-	description = "Он был прежде всего моим другом.";
+	description = "Przede wszystkim byі moim przyjacielem.";
 };
 
 func int DIA_Baron_OutroRiggerDeadWasAFriend_Condition()
@@ -461,8 +461,8 @@ func int DIA_Baron_OutroRiggerDeadWasAFriend_Condition()
 
 func void DIA_Baron_OutroRiggerDeadWasAFriend_Info()
 {
-	AI_Output(hero, self, "DIA_BARON_OUTRO_RIGGER_DEAD_WAS_A_FRIEND_00_15"); //Он был прежде всего моим другом.
-	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_WAS_A_FRIEND_01_10"); //Мне правда жаль.
+	AI_Output(hero, self, "DIA_BARON_OUTRO_RIGGER_DEAD_WAS_A_FRIEND_00_15"); //Przede wszystkim byі moim przyjacielem.
+	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_WAS_A_FRIEND_01_10"); //Naprawdк mi przykro.
 	DIA_Baron_OutroRiggerDeadChangeTheme_Info();
 };
 
@@ -474,7 +474,7 @@ instance DIA_Baron_OutroRiggerDeadWasATeammate (C_INFO)
 	information = DIA_Baron_OutroRiggerDeadWasATeammate_Info;
 	permanent = false;
 	important = false;
-	description = "Он был прежде всего наемником на задании.";
+	description = "Przede wszystkim byі najemnikiem na sіuїbie.";
 };
 
 func int DIA_Baron_OutroRiggerDeadWasATeammate_Condition()
@@ -485,9 +485,9 @@ func int DIA_Baron_OutroRiggerDeadWasATeammate_Condition()
 
 func void DIA_Baron_OutroRiggerDeadWasATeammate_Info()
 {
-	AI_Output(hero, self, "DIA_BARON_OUTRO_RIGGER_DEAD_WAS_A_TEAMMATE_00_15"); //Он был прежде всего наемником на задании.
-	AI_Output(hero, self, "DIA_BARON_OUTRO_RIGGER_DEAD_WAS_A_TEAMMATE_01_15"); //Принял риски, как и я.
-	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_WAS_A_TEAMMATE_02_10"); //Это так. И ему повезло меньше.
+	AI_Output(hero, self, "DIA_BARON_OUTRO_RIGGER_DEAD_WAS_A_TEAMMATE_00_15"); //Przede wszystkim byі najemnikiem na sіuїbie.
+	AI_Output(hero, self, "DIA_BARON_OUTRO_RIGGER_DEAD_WAS_A_TEAMMATE_01_15"); //Podj№і ryzyko, tak jak ja.
+	AI_Output(self, other, "DIA_BARON_OUTRO_RIGGER_DEAD_WAS_A_TEAMMATE_02_10"); //To prawda. Miaі mniej szczкњcia.
 	DIA_Baron_OutroRiggerDeadChangeTheme_Info();
 };
 
@@ -515,9 +515,9 @@ func int DIA_Baron_OutroChainDroppedRiggerAlive_Condition()
 
 func void DIA_Baron_OutroChainDroppedRiggerAlive_Info()
 {
-	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_DROPPED_RIGGER_ALIVE_00_10"); //Ты идиот!
-	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_DROPPED_RIGGER_ALIVE_01_10"); //Артефакт теперь на дне!
-	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_DROPPED_RIGGER_ALIVE_02_10"); //Ты уже покойник.
+	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_DROPPED_RIGGER_ALIVE_00_10"); //Ty idioto!
+	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_DROPPED_RIGGER_ALIVE_01_10"); //Artefakt jest teraz na dnie!
+	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_DROPPED_RIGGER_ALIVE_02_10"); //Juї po tobie.
 	AI_StopProcessInfos(self);
 	AI_WaitTillEnd(hero, self);
     AI_DrawWeapon(hero);
@@ -544,10 +544,10 @@ func int DIA_Baron_OutroChainDroppedRiggerDead_Condition()
 
 func void DIA_Baron_OutroChainDroppedRiggerDead_Info()
 {
-	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_DROPPED_RIGGER_DEAD_00_10"); //Вы оба! Идиоты!
-	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_DROPPED_RIGGER_DEAD_01_10"); //Артефакт теперь на дне!
-	AI_Output(hero, self, "DIA_BARON_OUTRO_CHAIN_DROPPED_RIGGER_DEAD_02_15"); //Где Канат?
-	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_DROPPED_RIGGER_DEAD_03_10"); //Кормит рыб! И ты сейчас отправишься за ним!
+	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_DROPPED_RIGGER_DEAD_00_10"); //Obaj jesteњcie idiotami!
+	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_DROPPED_RIGGER_DEAD_01_10"); //Artefakt jest teraz na dnie!
+	AI_Output(hero, self, "DIA_BARON_OUTRO_CHAIN_DROPPED_RIGGER_DEAD_02_15"); //Gdzie jest Wкzeі?
+	AI_Output(self, other, "DIA_BARON_OUTRO_CHAIN_DROPPED_RIGGER_DEAD_03_10"); //Karmi ryby! Zaraz do niego doі№czysz!
 	AI_StopProcessInfos(self);
 	AI_WaitTillEnd(hero, self);
     AI_DrawWeapon(hero);
@@ -566,7 +566,7 @@ instance DIA_Baron_OutroHeroDecisionRevenge (C_INFO)
 	information = DIA_Baron_OutroHeroDecisionRevenge_Info;
 	permanent = false;
 	important = false;
-	description = "Ты ответишь за смерть Каната!";
+	description = "Odpowiesz za њmierж Wкzіa!";
 };
 
 func int DIA_Baron_OutroHeroDecisionRevenge_Condition()
@@ -578,9 +578,9 @@ func int DIA_Baron_OutroHeroDecisionRevenge_Condition()
 func void DIA_Baron_OutroHeroDecisionRevenge_Info()
 {
     AI_DrawWeapon(hero);
-	AI_Output(hero, self, "DIA_BARON_OUTRO_HERO_DECISION_REVENGE_00_15"); //Ты ответишь за смерть Каната!
+	AI_Output(hero, self, "DIA_BARON_OUTRO_HERO_DECISION_REVENGE_00_15"); //Odpowiesz za њmierж Wкzіa!
 	AI_WaitTillEnd(self, hero);
-	AI_Output(self, other, "DIA_BARON_OUTRO_HERO_DECISION_REVENGE_01_10"); //Идиот! Как ты посмел поднять оружие против меня!?
+	AI_Output(self, other, "DIA_BARON_OUTRO_HERO_DECISION_REVENGE_01_10"); //Idioto! Jak њmiesz podnosiж na mnie broс?!
 	AI_StopProcessInfos(self);
 	AI_WaitTillEnd(hero, self);
 	AI_Function(hero, MIS_Final_OutroStartBaronFightAlone);
@@ -596,7 +596,7 @@ instance DIA_Baron_OutroHeroDecisionObey (C_INFO)
 	information = DIA_Baron_OutroHeroDecisionObey_Info;
 	permanent = false;
 	important = false;
-	description = "(ФИНАЛ) Я за лодкой.";
+	description = "(FINAЈ) Idк po іуdџ.";
 };
 
 func int DIA_Baron_OutroHeroDecisionObey_Condition()
@@ -606,8 +606,8 @@ func int DIA_Baron_OutroHeroDecisionObey_Condition()
 
 func void DIA_Baron_OutroHeroDecisionObey_Info()
 {
-	AI_Output(hero, self, "DIA_BARON_OUTRO_HERO_DECISION_OBEY_00_15"); //Я за лодкой.
-	AI_Output(hero, self, "DIA_BARON_OUTRO_HERO_DECISION_OBEY_01_15"); //По спокойной воде привести ее сюда - не проблема.
+	AI_Output(hero, self, "DIA_BARON_OUTRO_HERO_DECISION_OBEY_00_15"); //Idк po іуdџ.
+	AI_Output(hero, self, "DIA_BARON_OUTRO_HERO_DECISION_OBEY_01_15"); //Na spokojnej wodzie bez trudu j№ tu sprowadzк.
 	AI_StopProcessInfos(self);
 	AI_WaitTillEnd(hero, self);
 	AI_Function(hero, MIS_Final_StartCutscene);
@@ -640,21 +640,21 @@ func void DIA_Rigger_OutroAssassinationSuccessCrime_Info()
     DiaCAM_Disable();
 
 	if Final_EggDecision == EGG_LOWERED {
-		AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_COMMENT_EGG_LOWERED_00_15"); //Теперь можно подогнать лодку к артефакту.
-		AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_COMMENT_EGG_LOWERED_01_05"); //Откреплять его с цепи - та еще морока будет!
-		AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_COMMENT_EGG_LOWERED_02_15"); //Как бы лодку не потопить...
+		AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_COMMENT_EGG_LOWERED_00_15"); //Teraz moїna podprowadziж іуdџ do artefaktu.
+		AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_COMMENT_EGG_LOWERED_01_05"); //Zdjкcie go z іaсcucha to bкdzie niezіa mordкga!
+		AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_COMMENT_EGG_LOWERED_02_15"); //Obyњmy tylko nie zatopili іodzi...
 	} else if Final_EggDecision == EGG_DROPPED {
-		AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_COMMENT_EGG_DROPPED_00_15"); //Артефакт теперь на дне.
-		AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_COMMENT_EGG_DROPPED_01_05"); //Да и хрен с ним! Одной заботой меньше.
+		AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_COMMENT_EGG_DROPPED_00_15"); //Artefakt jest teraz na dnie.
+		AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_COMMENT_EGG_DROPPED_01_05"); //A niech go diabli! Jeden kіopot mniej.
 	};
 
-    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_00_15"); //Натворили мы дел.
-    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_01_05"); //Барона не найдут. Свидетелей нет. О миссии никто не знает.
-    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_02_15"); //Так меня за прошлые дела в порту снова схватят.
-    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_03_05"); //Ну, значит, в тот порт не пойдем.
-    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_04_05"); //Да и ты натворил-то пустяк такой!
-    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_05_05"); //Думаешь, будут теперь по всему королевству искать? Да кому ты нужен!
-    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_06_05"); //Не отправят тебя в долину рудников, не боись!
+    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_00_15"); //Aleњmy narobili.
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_01_05"); //Barona nie znajd№. Њwiadkуw nie ma. O misji nikt nie wie.
+    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_02_15"); //A mnie znowu zіapi№ w porcie za to, co tam wczeњniej zrobiіem.
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_03_05"); //To do tego portu nie popіyniemy.
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_04_05"); //Zreszt№ to, co zrobiіeњ, to drobiazg!
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_05_05"); //Myњlisz, їe bкd№ ciк szukaж po caіym krуlestwie? A komu na tobie zaleїy?
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_CRIME_06_05"); //Nie poњl№ ciк do Gуrniczej Doliny, gіowa do gуry!
     AI_StopProcessInfos(self);
     FF_ApplyOnceExt(MIS_Final_StartCutsceneAfterRiggerDialogue, 0, -1);
 };

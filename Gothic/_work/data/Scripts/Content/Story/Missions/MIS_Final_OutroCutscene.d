@@ -70,70 +70,70 @@ func void DIA_FinalCutscene_Info()
 {
     if Final_BaronKilledBeforeOutro || Final_BaronFightResolved
     {
-        AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_BARON_KILLED_00_15"); //Барон мертв.
-        AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_BARON_KILLED_01_15"); //Он обещал мне свободу, но все обернулось иначе.
-        AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_BARON_KILLED_02_15"); //Да и стоило ли верить его обещаниям?
+        AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_BARON_KILLED_00_15"); //Baron nie їyje.
+        AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_BARON_KILLED_01_15"); //Obiecaі mi wolnoњж, ale wszystko potoczyіo siк inaczej.
+        AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_BARON_KILLED_02_15"); //Zreszt№ czy jego obietnice byіy cokolwiek warte?
         if Final_RiggerDestiny != RIGGER_DESTINY_SURVIVED
         {
             if Final_RiggerDestiny == RIGGER_DESTINY_KILLED_IN_FIGHT
             {
-                AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_00_15"); //Канат убит. Не пережил бой.
+                AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_00_15"); //Wкzeі zgin№і. Nie przeїyі walki.
                 if RiggerMoral_IsGreedy()
                 {
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_GREED_00_15"); //Его алчность привела нас к открытому конфликту.
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_GREED_01_15"); //Но теперь никакое золото с корабля ему не поможет.
+                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_GREED_00_15"); //Jego chciwoњж doprowadziіa nas do otwartego starcia.
+                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_GREED_01_15"); //Teraz їadne zіoto ze statku mu nie pomoїe.
                 } else if RiggerMoral_IsScared() {
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_FEAR_00_15"); //Его страх перед артефактом оказался сильнее страха открытого конфликта.
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_FEAR_01_15"); //Можно ли сказать, что артефакт и погубил его?
+                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_FEAR_00_15"); //Bardziej baі siк artefaktu niї otwartej walki.
+                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_KILLED_FEAR_01_15"); //Czy moїna powiedzieж, їe to artefakt go zgubiі?
                 };
             } else if Final_RiggerDestiny == RIGGER_DESTINY_FEEDING_FISH {
-                AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_00_15"); //Канат мертв.
+                AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_00_15"); //Wкzeі nie їyje.
                 if Npc_KnowsInfo(hero, DIA_Baron_OutroRiggerDeadFear) || Npc_KnowsInfo(hero, DIA_Baron_OutroRiggerDeadGreed) {
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_01_15"); //Как сказал Барон, сорвался со скалы.
+                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_01_15"); //Baron twierdziі, їe spadі ze skaіy.
                 };
                 if RiggerMoral_IsGreedy()
                 {
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_GREED_00_15"); //Он напал на Барона в одиночку? Зачем? Это же глупо.
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_GREED_01_15"); //Или все было наоборот?
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_GREED_02_15"); //Так или иначе, теперь золото уже не имеет для него значения.
+                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_GREED_00_15"); //Sam zaatakowaі Barona? Po co? To przecieї gіupota.
+                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_GREED_01_15"); //A moїe byіo odwrotnie?
+                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_GREED_02_15"); //Tak czy inaczej, zіoto juї mu siк nie przyda.
                 } else if RiggerMoral_IsScared() {
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_FEAR_00_15"); //Он правда полез прямо к артефакту на глазах у Барона?
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_FEAR_01_15"); //Или все было совсем не так?
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_FEAR_02_15"); //Так или иначе, артефакт действительно оказался для него роковым.
-                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_FEAR_03_15"); //Самосбывающееся пророчество.
+                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_FEAR_00_15"); //Naprawdк wspinaі siк do artefaktu na oczach Barona?
+                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_FEAR_01_15"); //A moїe staіo siк coњ zupeіnie innego?
+                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_FEAR_02_15"); //Tak czy inaczej, artefakt rzeczywiњcie okazaі siк dla niego zgub№.
+                    AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_RIGGER_DEAD_FEAR_03_15"); //Samospeіniaj№ca siк przepowiednia.
                 };
             };
-            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_ALONE_00_15"); //Что делать дальше - не вполне ясно.
-            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_ALONE_01_15"); //Я - последний, кого видели с Бароном. Ко мне будут вопросы.
-            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_ALONE_02_15"); //Может, попросить ночлега у отшельника?
-            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_ALONE_03_15"); //А завтра, лодка есть - как-нибудь выберусь.
-            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_ALONE_04_15"); //Но это уже совсем другая история...
+            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_ALONE_00_15"); //Nie bardzo wiem, co dalej.
+            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_ALONE_01_15"); //Jestem ostatnim, ktуrego widziano z Baronem. Bкd№ zadawaж pytania.
+            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_ALONE_02_15"); //Moїe poproszк pustelnika o nocleg?
+            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_ALONE_03_15"); //A jutro jakoњ siк st№d wydostanк. Јуdџ mam.
+            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_ALONE_04_15"); //Ale to juї zupeіnie inna historia...
         } else {
-            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_WITH_RIGGER_00_15"); //Что делать дальше - вопрос открытый.
-            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_WITH_RIGGER_01_05"); //Что делать дальше - завтра решим! Темнеет.
-            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_WITH_RIGGER_02_05"); //Смотри, уже закат. Либо возвращаемся в лагерь сейчас, либо будем спать на корабле!
-            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_WITH_RIGGER_03_15"); //И ведь правда. То, что будет дальше - это уже совсем другая история...
+            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_WITH_RIGGER_00_15"); //Pozostaje pytanie, co dalej.
+            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_WITH_RIGGER_01_05"); //Co dalej? Jutro zdecydujemy! Ciemno siк robi.
+            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_WITH_RIGGER_02_05"); //Patrz, sіoсce juї zachodzi. Albo wracamy teraz do obozu, albo њpimy na statku!
+            AI_Output(hero, hero, "DIA_RIGGER_OUTRO_CS_PC_ENDING_WITH_RIGGER_03_15"); //No tak. A to, co bкdzie dalej, to juї zupeіnie inna historia...
         };
     } else {
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_MISSION_COMPLETED_00_10"); //Моя миссия была успешна.
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_MISSION_COMPLETED_01_10"); //Артефакт снова под контролем, хоть за это и пришлось заплатить немалую цену.
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_MISSION_COMPLETED_02_10"); //Корабль. Экипаж.
+        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_MISSION_COMPLETED_00_10"); //Moja misja zakoсczyіa siк powodzeniem.
+        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_MISSION_COMPLETED_01_10"); //Odzyskaіem kontrolк nad artefaktem, choж przyszіo za to drogo zapіaciж.
+        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_MISSION_COMPLETED_02_10"); //Statek. Zaіoga.
         if Final_RiggerDestiny != RIGGER_DESTINY_SURVIVED
         {
-            AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_RIGGERS_DEATH_00_10"); //Не все оказались сильны духом. И не все пережили этот день.
-            AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_RIGGERS_DEATH_01_10"); //Артефакт опасен, и события этого вечера еще раз об этом напомнили.
+            AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_RIGGERS_DEATH_00_10"); //Nie wszystkim wystarczyіo hartu ducha. I nie wszyscy przeїyli ten dzieс.
+            AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_RIGGERS_DEATH_01_10"); //Artefakt jest niebezpieczny. Wydarzenia tego wieczoru znуw o tym przypomniaіy.
         } else {
-            AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_TEAM_ALIVE_00_10"); //Хоть команда и собиралась в спешке, в нее попали лишь достойные люди.
-            AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_TEAM_ALIVE_01_10"); //Артефакт опасен, но им удалось остаться в здравом рассудке.
+            AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_TEAM_ALIVE_00_10"); //Zaіogк zebrano w poњpiechu, a jednak trafili do niej sami godni ludzie.
+            AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_TEAM_ALIVE_01_10"); //Artefakt jest niebezpieczny, ale zdoіali zachowaж zdrowy rozs№dek.
         };
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_00_10"); //Стоило осторожнее отнестись к силе артефакта.
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_01_10"); //Доставить его в столицу будет непросто с потерей корабля.
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_02_10"); //Но это необходимо.
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_03_10"); //Король сделал ставку на магию. В чистой силе орки нас превосходят.
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_04_10"); //Вся магическая руда, добываемая в королевстве - должна быть доставлена в столицу.
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_05_10"); //Любые артефакты, в которых маги видят силу - тоже.
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_06_10"); //Мы одержим победу. Не завтра, не через неделю, но одержим!
-        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_07_10"); //Но это уже совсем другая история...
+        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_00_10"); //Z moc№ artefaktu naleїaіo obchodziж siк ostroїniej.
+        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_01_10"); //Bez statku trudno bкdzie dostarczyж go do stolicy.
+        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_02_10"); //Ale muszк to zrobiж.
+        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_03_10"); //Krуl postawiі na magiк. Pod wzglкdem siіy orkowie nas przewyїszaj№.
+        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_04_10"); //Caіa magiczna ruda wydobywana w krуlestwie ma trafiж do stolicy.
+        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_05_10"); //Tak samo wszystkie artefakty, w ktуrych magowie wyczuwaj№ moc.
+        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_06_10"); //Zwyciкїymy. Moїe nie jutro ani za tydzieс, ale zwyciкїymy!
+        AI_Output(hero, hero, "DIA_BARON_OUTRO_CS_B_ENDING_07_10"); //Ale to juї zupeіnie inna historia...
     };
     AI_Function(hero, MIS_Final_FinishCutscene);
 };

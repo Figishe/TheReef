@@ -47,7 +47,7 @@ func void MIS_Final_HandleBaronDeath()
     else
     {
         AI_Wait(hero, 1);
-        AI_Output(hero, null, "DIA_HERO_OUTRO_BARON_DEFEATED_00_15"); //Вот и все.
+        AI_Output(hero, null, "DIA_HERO_OUTRO_BARON_DEFEATED_00_15"); //I po wszystkim.
         AI_Wait(hero, 1);
         AI_Function(hero, MIS_Final_StartCutscene);
     };

@@ -27,7 +27,7 @@ func void DIA_Rigger_Egg_Info()
 {
 	Final_GrottoTrialogueStarted = true;
 	Log_SetTopicStatus(TOPIC_CARGO, LOG_SUCCESS);
-	Log_AddEntry(TOPIC_CARGO, "Мы спустились вниз. Груз и правда оказался под кораблем.");
+	Log_AddEntry(TOPIC_CARGO, "Zeszliњmy na dуі. Јadunek rzeczywiњcie byі pod statkiem.");
 	Log_CreateTopic(TOPIC_GLOBAL, LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_GLOBAL, LOG_RUNNING);
     MIS_Final_InitBaronFight();
@@ -50,51 +50,51 @@ func void DIA_Rigger_Egg_Info()
 	AI_GotoWP(hero, "SHIP_GROTTO_HERO_TRIA");
 	AI_LookAt(hero, "EGG");
 	AI_WaitTillEnd(self, hero);
-	AI_LogToDiary(TOPIC_GLOBAL, "На цепи под кораблем висит нечто вроде каменного яйца. Что это?");
+	AI_LogToDiary(TOPIC_GLOBAL, "Na іaсcuchu pod statkiem wisi coњ w rodzaju kamiennego jaja. Co to jest?");
 
 	if (RiggerMoral_IsGreedy()
 		&& Npc_KnowsInfo(hero, DIA_Rigger_FoliantQuoteHermit)
 		&& (RiggerFoliantTheory == RIGGER_FOLIANT_THEORY_TREASURE))
 	{
-		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_GREED_00_05"); //Помнишь, я говорил про затонувший купеческий корабль?
-		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_GREED_01_05"); //Выходит, маги достали со дна не сундуки, а вот это.
-		AI_Output(other, self, "DIA_RIGGER_EGG_INTRO_FOLIANT_GREED_02_15"); //Огромное каменное яйцо?
-		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_GREED_03_05"); //А кто сказал, что оно каменное? Может, внутри жемчужина с человеческую голову.
+		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_GREED_00_05"); //Pamiкtasz, jak ci mуwiіem o zatopionym statku handlowym?
+		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_GREED_01_05"); //Wygl№da na to, їe magowie wyci№gnкli z dna to coњ zamiast skrzyс.
+		AI_Output(other, self, "DIA_RIGGER_EGG_INTRO_FOLIANT_GREED_02_15"); //Wielkie kamienne jajo?
+		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_GREED_03_05"); //A kto powiedziaі, їe jest z kamienia? Moїe w њrodku jest perіa wielka jak ludzka gіowa.
 		TRIA_Next(Baron);
 		TRIA_Wait();
 		AI_AlignToWP(self);
-		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_GREED_04_10"); //Внутри нет никаких сокровищ.
-		AI_LogToDiary(TOPIC_GLOBAL, "Канат считает, что его достали со дна моря, и что оно представляет огромную ценность. Действительно, зачем бы иначе Барон так к нему рвался? Но сам Барон отрицает наличие в нем сокровищ.");
+		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_GREED_04_10"); //W њrodku nie ma їadnych skarbуw.
+		AI_LogToDiary(TOPIC_GLOBAL, "Wкzeі uwaїa, їe wyci№gniкto je z dna morza i їe jest warte fortunк. Inaczej Baron chyba by siк do niego tak nie rwaі. Sam Baron twierdzi jednak, їe w њrodku nie ma їadnego skarbu.");
 	}
 	else if (RiggerMoral_IsScared()
 		&& Npc_KnowsInfo(hero, DIA_Rigger_FoliantQuoteHermit)
 		&& (RiggerFoliantTheory == RIGGER_FOLIANT_THEORY_BEAST))
 	{
-		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_FEAR_00_05"); //Я же говорил! Маги вытащили из моря детеныша какой-то твари.
-		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_FEAR_01_05"); //В книге было про море и цепи. И что мы видим? Яйцо!
+		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_FEAR_00_05"); //A nie mуwiіem? Magowie wyci№gnкli z morza mіode jakiejњ bestii.
+		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_FEAR_01_05"); //W ksiкdze byіo o morzu i іaсcuchach. I co tu mamy? Jajo!
 		TRIA_Next(Baron);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_FEAR_02_10"); //В книге были наблюдения мага, а не сказки о чудовищах.
+		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_FEAR_02_10"); //W ksiкdze byіy zapiski maga. Bajki o potworach sam sobie dopowiadasz.
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_FEAR_03_05"); //И маг единственный пережил крушение. Как знал, от чего надо бежать!
-		AI_LogToDiary(TOPIC_GLOBAL, "На цепи под кораблем висит нечто вроде яйца. Неужели это яйцо морской бестии, как и догадывался Канат? Барон же считает это 'сказками о чудовищах'.");
+		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_FOLIANT_FEAR_03_05"); //I tylko mag przeїyі katastrofк. Jakby wiedziaі, przed czym uciekaж!
+		AI_LogToDiary(TOPIC_GLOBAL, "Na іaсcuchu pod statkiem wisi coњ w rodzaju jaja. Czyїby jajo morskiej bestii, jak podejrzewaі Wкzeі? Baron uwaїa to za bajki o potworach.");
 	}
 	else
 	{
-		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_NO_THEORY_00_05"); //Вот же хрень.
-		AI_Output(other, self, "DIA_RIGGER_EGG_INTRO_NO_THEORY_01_15"); //На яйцо похоже.
+		AI_Output(self, other, "DIA_RIGGER_EGG_INTRO_NO_THEORY_00_05"); //Co to, do cholery, jest?
+		AI_Output(other, self, "DIA_RIGGER_EGG_INTRO_NO_THEORY_01_15"); //Wygl№da jak jajo.
 	};
 
 	TRIA_Next(Baron);
 	TRIA_Wait();
-	AI_Output(self, other, "DIA_BARON_EGG_INTRO_BARON_ANSWER_00_10"); //Это артефакт, который мы должны вернуть.
+	AI_Output(self, other, "DIA_BARON_EGG_INTRO_BARON_ANSWER_00_10"); //To artefakt, ktуry mamy odzyskaж.
 	TRIA_Next(Rigger);
 	TRIA_Wait();
-	AI_Output(self, other, "DIA_BARON_EGG_INTRO_BARON_ANSWER_01_05"); //Вот так просто? «Артефакт»?
+	AI_Output(self, other, "DIA_BARON_EGG_INTRO_BARON_ANSWER_01_05"); //I tyle? „Artefakt”?
 	TRIA_Next(Baron);
 	TRIA_Wait();
-	AI_Output(self, other, "DIA_BARON_EGG_INTRO_BARON_ANSWER_02_10"); //А чего ты ожидал?
+	AI_Output(self, other, "DIA_BARON_EGG_INTRO_BARON_ANSWER_02_10"); //A czego siк spodziewaіeњ?
 
 	AI_WaitTillEnd(hero, self);
 	AI_Function(hero, DIA_Rigger_Egg_Info_UnlockCam);
@@ -103,71 +103,71 @@ func void DIA_Rigger_Egg_Info()
 	{
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_GREED_00_05"); //Обмотали цепями, свесили под корабль и тайно перевозили!
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_GREED_01_05"); //Значит, это или оружие, или сокровище. А может, и то и другое.
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_GREED_00_05"); //Opletli to іaсcuchami, podwiesili pod statkiem i przewozili po kryjomu!
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_GREED_01_05"); //Wiкc to broс albo skarb. Albo jedno i drugie.
 		TRIA_Next(Baron);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_GREED_02_10"); //Это военная тайна.
-		AI_Output(other, self, "DIA_RIGGER_EGG_REACTION_GREED_03_15"); //Разве мы забрались не достаточно далеко, чтобы знать?
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_GREED_04_10"); //Я уже сказал вам то, что необходимо для дела. Не больше.
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_GREED_02_10"); //To tajemnica wojskowa.
+		AI_Output(other, self, "DIA_RIGGER_EGG_REACTION_GREED_03_15"); //Zaszliњmy juї chyba doњж daleko, їeby siк dowiedzieж?
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_GREED_04_10"); //Powiedziaіem wam tyle, ile trzeba do wykonania zadania. Ani sіowa wiкcej.
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_GREED_05_05"); //Ну конечно. Чтобы мы взяли свои гроши и замолчали.
-		AI_LogToDiary(TOPIC_GLOBAL, "Барон, похоже, не собирается сообщать нам никаких подробностей. 'Военная тайна'. Канат уже на взводе - чувствует, что продешевил.");
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_GREED_05_05"); //No jasne. Mamy wzi№ж swoje grosze i siedzieж cicho.
+		AI_LogToDiary(TOPIC_GLOBAL, "Baron najwyraџniej nie zamierza zdradziж nam szczegуіуw. Tajemnica wojskowa. Wкzeі juї siк wњcieka, bo czuje, їe zaї№daі za maіo.");
 	}
 	else if RiggerMoral_IsScared()
 	{
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_00_05"); //Кто вообще решил, что эту штуку надо тащить на цепи?
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_00_05"); //Kto w ogуle wpadі na pomysі, їeby ci№gn№ж to na іaсcuchu?
 		TRIA_Next(Baron);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_01_10"); //Королевские маги.
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_01_10"); //Krуlewscy magowie.
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_02_05"); //И чье это яйцо? Морской твари?
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_02_05"); //A czyje to jajo? Jakiejњ morskiej bestii?
 		TRIA_Next(Baron);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_03_10"); //Это не живое существо.
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_03_10"); //To nie jest їywe stworzenie.
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_04_05"); //Откуда они знают? Нашли другое и дождались, пока оно вылупится?
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_04_05"); //A sk№d wiedz№? Znaleџli drugie i czekali, aї siк wykluje?
 		TRIA_Next(Baron);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_05_10"); //Не пори херни.
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_05_10"); //Nie pieprz gіupot.
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_06_05"); //Херня сейчас висит над водой! А корабль, что ее вез, нанизан на риф!
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_07_05"); //А если тварь морская подняла волну потому, что у нее украли яйцо?
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_06_05"); //Te gіupoty wisz№ teraz nad wod№! A statek, ktуry je wiуzі, nadziaі siк na rafк!
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_07_05"); //A jeњli morska bestia wzburzyіa morze, bo ukradli jej jajo?
 		TRIA_Next(Baron);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_08_10"); //Никакой твари нет.
-		AI_LogToDiary(TOPIC_GLOBAL, "Барон отрицает связь с морскими тварями. Говорит, это не живое существо. Но может ли он знать наверняка?");
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_08_10"); //Nie ma їadnej bestii.
+		AI_LogToDiary(TOPIC_GLOBAL, "Baron zaprzecza, by artefakt miaі coњ wspуlnego z morskimi bestiami. Twierdzi, їe to nie jest їywe stworzenie. Ale sk№d moїe mieж pewnoњж?");
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_09_05"); //Ну конечно. А корабль сам очутился на скале.
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_FEAR_09_05"); //No jasne. Statek sam wlazі na skaік.
 	}
 	else
 	{
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_00_05"); //Так а что это за артефакт?
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_00_05"); //To co to za artefakt?
 		TRIA_Next(Baron);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_01_10"); //Это источник магической силы со дна моря.
-		AI_LogToDiary(TOPIC_GLOBAL, "Барон заявил, что это источник магической силы со дна моря.");
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_01_10"); //Џrуdіo magicznej mocy z dna morza.
+		AI_LogToDiary(TOPIC_GLOBAL, "Baron twierdzi, їe to џrуdіo magicznej mocy z dna morza.");
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_02_05"); //Это камень? Кристалл? Живое существо?
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_02_05"); //Kamieс? Krysztaі? Їywe stworzenie?
 		TRIA_Next(Baron);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_03_10"); //Маг не смог определить его происхождение.
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_03_10"); //Mag nie zdoіaі ustaliж jego pochodzenia.
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_04_05"); //То есть о нем почти ничего не известно.
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_04_05"); //Czyli prawie nic o nim nie wiadomo.
 		TRIA_Next(Baron);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_05_10"); //Известно достаточно для его транспортировки.
+		AI_Output(self, other, "DIA_RIGGER_EGG_REACTION_NEUTRAL_05_10"); //Wiemy doњж, їeby go przewieџж.
 	};
 
 	if (RiggerMoral_IsGreedy()
@@ -178,15 +178,15 @@ func void DIA_Rigger_Egg_Info()
 	{
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_CALLBACK_VALUABLES_GREED_00_05"); //Среди обломков были и драгоценности.
-		AI_Output(self, other, "DIA_RIGGER_EGG_CALLBACK_VALUABLES_GREED_01_05"); //Но что-то никому до них даже дела не было.
-		AI_Output(self, other, "DIA_RIGGER_EGG_CALLBACK_VALUABLES_GREED_02_05"); //Теперь понятно, почему. Настоящее сокровище все это время висело здесь.
+		AI_Output(self, other, "DIA_RIGGER_EGG_CALLBACK_VALUABLES_GREED_00_05"); //We wraku byіy teї kosztownoњci.
+		AI_Output(self, other, "DIA_RIGGER_EGG_CALLBACK_VALUABLES_GREED_01_05"); //Tylko jakoњ nikogo nie obchodziіy.
+		AI_Output(self, other, "DIA_RIGGER_EGG_CALLBACK_VALUABLES_GREED_02_05"); //Teraz juї wiem dlaczego. Prawdziwy skarb caіy czas wisiaі tutaj.
 		TRIA_Next(Baron);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_CALLBACK_VALUABLES_GREED_03_10"); //Ты сравниваешь безделушки с артефактом государственной важности.
+		AI_Output(self, other, "DIA_RIGGER_EGG_CALLBACK_VALUABLES_GREED_03_10"); //Porуwnujesz bіyskotki z artefaktem o znaczeniu paсstwowym.
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_RIGGER_EGG_CALLBACK_VALUABLES_GREED_04_05"); //Я сравниваю цены. И разницу в том, сколько обещали нам.
+		AI_Output(self, other, "DIA_RIGGER_EGG_CALLBACK_VALUABLES_GREED_04_05"); //Porуwnujк ceny. I widzк, jak maіo nam obiecano.
 	};
 
 	TRIA_Finish();
@@ -228,7 +228,7 @@ instance DIA_Baron_EggQuestionTransport (C_INFO)
 	information	= DIA_Baron_EggQuestionTransport_Info;
 	permanent	= false;
 	important	= false;
-	description = "Почему его перевозили под водой?";
+	description = "Dlaczego przewoїono go pod wod№?";
 };
 
 func int DIA_Baron_EggQuestionTransport_Condition()
@@ -241,14 +241,14 @@ func void DIA_Baron_EggQuestionTransport_Info()
 	TRIA_Invite(Rigger);
 	TRIA_Start();
 
-	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_TRANSPORT_00_15"); //Почему его перевозили под водой?
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_TRANSPORT_01_10"); //Только под водой артефакт остается стабильным.
+	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_TRANSPORT_00_15"); //Dlaczego przewoїono go pod wod№?
+	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_TRANSPORT_01_10"); //Artefakt zachowuje siк stabilnie tylko pod wod№.
 	TRIA_Next(Rigger);
 	TRIA_Wait();
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_TRANSPORT_02_05"); //Отлично, а мы стоим и болтаем у нестабильного!
+	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_TRANSPORT_02_05"); //Њwietnie. A my stoimy tu i gadamy, kiedy wisi nad wod№!
 	TRIA_Next(Baron);
 	TRIA_Wait();
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_TRANSPORT_03_10"); //Поэтому и надо действовать быстро.
+	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_TRANSPORT_03_10"); //Dlatego musimy dziaіaж szybko.
 
 	TRIA_Finish();
 };
@@ -261,7 +261,7 @@ instance DIA_Baron_EggQuestionBreak (C_INFO)
 	information	= DIA_Baron_EggQuestionBreak_Info;
 	permanent	= false;
 	important	= false;
-	description = "Что случится, если оболочка треснет?";
+	description = "Co siк stanie, jeњli pкknie skorupa?";
 };
 
 func int DIA_Baron_EggQuestionBreak_Condition()
@@ -274,24 +274,24 @@ func void DIA_Baron_EggQuestionBreak_Info()
 	TRIA_Invite(Rigger);
 	TRIA_Start();
 
-	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_BREAK_00_15"); //Что случится, если оболочка треснет?
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_BREAK_01_10"); //Не знаю. Проверять не будем.
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_BREAK_02_10"); //Действовать будем очень аккуратно.
+	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_BREAK_00_15"); //Co siк stanie, jeњli pкknie skorupa?
+	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_BREAK_01_10"); //Nie wiem. Obyњmy siк nie dowiedzieli.
+	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_BREAK_02_10"); //Bкdziemy dziaіaж bardzo ostroїnie.
 
 	if RiggerMoral_IsScared()
 	{
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_BARON_EGG_QUESTION_BREAK_03_05"); //Может, вообще его не трогать тогда?
+		AI_Output(self, other, "DIA_BARON_EGG_QUESTION_BREAK_03_05"); //To moїe w ogуle go nie ruszaж?
 		TRIA_Next(Baron);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_BARON_EGG_QUESTION_BREAK_04_10"); //Поздно отказываться от задания.
+		AI_Output(self, other, "DIA_BARON_EGG_QUESTION_BREAK_04_10"); //Za pуџno, їeby siк wycofaж.
 	}
 	else
 	{
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_BARON_EGG_QUESTION_BREAK_05_05"); //Боцман, на тебя вся надежда!
+		AI_Output(self, other, "DIA_BARON_EGG_QUESTION_BREAK_05_05"); //Bosmanie, caіa nadzieja w tobie!
 	};
 
 	TRIA_Finish();
@@ -305,7 +305,7 @@ instance DIA_Baron_EggQuestionStormCause (C_INFO)
 	information	= DIA_Baron_EggQuestionStormCause_Info;
 	permanent	= false;
 	important	= false;
-	description = "Шторм вызван артефактом?";
+	description = "Czy to artefakt wywoіaі sztorm?";
 };
 
 func int DIA_Baron_EggQuestionStormCause_Condition()
@@ -318,18 +318,18 @@ func void DIA_Baron_EggQuestionStormCause_Info()
 	TRIA_Invite(Rigger);
 	TRIA_Start();
 
-	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_STORM_CAUSE_00_15"); //Шторм вызван артефактом?
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_STORM_CAUSE_01_10"); //Маг говорил, что артефакт способен на такое. Но лично я не знаю наверняка.
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_STORM_CAUSE_02_10"); //Да и он сам, честно говоря, метался между разными теориями.
+	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_STORM_CAUSE_00_15"); //Czy to artefakt wywoіaі sztorm?
+	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_STORM_CAUSE_01_10"); //Mag twierdziі, їe jest do tego zdolny. Ale ja nie mam pewnoњci.
+	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_STORM_CAUSE_02_10"); //Szczerze mуwi№c, on sam co chwila zmieniaі zdanie.
 
 	if RiggerMoral_IsScared()
 	{
 		TRIA_Next(Rigger);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_BARON_EGG_QUESTION_STORM_CAUSE_03_05"); //И теперь мы должны узнать вместо него?
+		AI_Output(self, other, "DIA_BARON_EGG_QUESTION_STORM_CAUSE_03_05"); //I teraz my mamy to za niego sprawdziж?
 		TRIA_Next(Baron);
 		TRIA_Wait();
-		AI_Output(self, other, "DIA_BARON_EGG_QUESTION_STORM_CAUSE_04_10"); //Мы должны вернуть его в воду. Это единственное правильное решение.
+		AI_Output(self, other, "DIA_BARON_EGG_QUESTION_STORM_CAUSE_04_10"); //Mamy go opuњciж z powrotem do wody. To jedyne rozs№dne wyjњcie.
 	};
 
 	TRIA_Finish();
@@ -339,8 +339,8 @@ func void MIS_Final_SayAssassinationPassword()
 {
 	Final_AssassinationPasswordUsed = true;
 	AI_TurnToNpc(other, self);
-	AI_Output(other, self, "DIA_RIGGER_ASSASSINATION_SAY_PASSWORD_00_15"); //Чайки орут.
-	AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SAY_PASSWORD_01_05"); //Орут, да.
+	AI_Output(other, self, "DIA_RIGGER_ASSASSINATION_SAY_PASSWORD_00_15"); //Mewy siк dr№.
+	AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SAY_PASSWORD_01_05"); //A dr№ siк.
 };
 
 func void MIS_Final_EndGrottoDialogue()
@@ -386,13 +386,13 @@ func void DIA_Baron_EggFinishGreedHeroSupport_Info()
 	TRIA_Next(Baron);
 	TRIA_Wait();
 	AI_TurnToNpc(hero, self);
-	AI_Output(other, self, "DIA_BARON_EGG_FINISH_GREED_HERO_SUPPORT_00_15"); //Работа и правда непростая. Мы не на такое соглашались.
+	AI_Output(other, self, "DIA_BARON_EGG_FINISH_GREED_HERO_SUPPORT_00_15"); //To naprawdк trudna robota. Na coњ takiego siк nie umawialiњmy.
 	AI_TurnToNpc(self, other);
-	AI_Output(self, other, "DIA_BARON_EGG_FINISH_GREED_HERO_SUPPORT_01_10"); //Я не буду повторять еще раз! Мы обсудим награду позже.
-	Info_AddChoice(DIA_Baron_EggLetsUseWinch, "(промолчать)", DIA_Baron_EggFinishGreedSilence_Info);
+	AI_Output(self, other, "DIA_BARON_EGG_FINISH_GREED_HERO_SUPPORT_01_10"); //Nie bкdк siк powtarzaі! O nagrodzie porozmawiamy pуџniej.
+	Info_AddChoice(DIA_Baron_EggLetsUseWinch, "(Milcz)", DIA_Baron_EggFinishGreedSilence_Info);
 	if MIS_Final_CanSayAssassinationPassword()
 	{
-		Info_AddChoice(DIA_Baron_EggLetsUseWinch, "Чайки орут.", DIA_Baron_EggFinishGreedPassword_Info);
+		Info_AddChoice(DIA_Baron_EggLetsUseWinch, "Mewy siк dr№.", DIA_Baron_EggFinishGreedPassword_Info);
 	};
 };
 
@@ -404,7 +404,7 @@ instance DIA_Baron_EggLetsUseWinch (C_INFO)
 	information	= DIA_Baron_EggLetsUseWinch_Info;
 	permanent	= false;
 	important	= false;
-	description = "(КОНЕЦ) Хорошо. Что нужно сделать?";
+	description = "(KONIEC) Dobrze. Co trzeba zrobiж?";
 };
 
 func int DIA_Baron_EggLetsUseWinch_Condition()
@@ -419,66 +419,66 @@ func void DIA_Baron_EggLetsUseWinch_Info()
 	TRIA_Next(Baron);
 	TRIA_Wait();
 	AI_TurnToNpc(other, self);
-	AI_Output(other, self, "DIA_BARON_EGG_LETS_USE_WINCH_00_15"); //Хорошо. Что нужно сделать?
-	AI_Output(self, other, "DIA_BARON_EGG_LETS_USE_WINCH_01_10"); //Яйцо нужно медленно опустить в воду с помощью корабельной лебедки.
-	AI_Output(self, other, "DIA_BARON_EGG_LETS_USE_WINCH_02_10"); //Без рывков, осторожно. Оно должно целиком уйти под воду.
-	AI_Output(other, self, "DIA_BARON_EGG_LETS_USE_WINCH_03_15"); //После этого море успокоится?
-	AI_Output(self, other, "DIA_BARON_EGG_LETS_USE_WINCH_04_10"); //Должно.
+	AI_Output(other, self, "DIA_BARON_EGG_LETS_USE_WINCH_00_15"); //Dobrze. Co trzeba zrobiж?
+	AI_Output(self, other, "DIA_BARON_EGG_LETS_USE_WINCH_01_10"); //Trzeba powoli opuњciж jajo do wody okrкtow№ wci№gark№.
+	AI_Output(self, other, "DIA_BARON_EGG_LETS_USE_WINCH_02_10"); //Ostroїnie, bez szarpania. Musi caіe znaleџж siк pod wod№.
+	AI_Output(other, self, "DIA_BARON_EGG_LETS_USE_WINCH_03_15"); //I wtedy morze siк uspokoi?
+	AI_Output(self, other, "DIA_BARON_EGG_LETS_USE_WINCH_04_10"); //Powinno.
 	TRIA_Next(Rigger);
 	TRIA_Wait();
 	AI_TurnToNpc(self, Rigger); // TRIA swap magic - turn to Baron
-	AI_Output(self, other, "DIA_BARON_EGG_LETS_USE_WINCH_05_05"); //А если не успокоится?
+	AI_Output(self, other, "DIA_BARON_EGG_LETS_USE_WINCH_05_05"); //A jeњli siк nie uspokoi?
 	TRIA_Next(Baron);
 	TRIA_Wait();
-	AI_Output(self, other, "DIA_BARON_EGG_LETS_USE_WINCH_06_10"); //Тогда будем решать по обстоятельствам.
-	AI_Output(other, self, "DIA_BARON_EGG_LETS_USE_WINCH_07_15"); //Если получится, то что дальше?
-	AI_Output(self, other, "DIA_BARON_EGG_LETS_USE_WINCH_08_10"); //Подведем сюда лодку. Обвяжем его веревками и снимем с цепи.
-	AI_Output(self, other, "DIA_BARON_EGG_LETS_USE_WINCH_09_10"); //Закрепим веревки по обоим бортам. Артефакт пойдет за лодкой, оставаясь в воде.
-	AI_Output(other, self, "DIA_BARON_EGG_LETS_USE_WINCH_10_15"); //Значит, мне обратно наверх.
+	AI_Output(self, other, "DIA_BARON_EGG_LETS_USE_WINCH_06_10"); //Wtedy zobaczymy, co robiж.
+	AI_Output(other, self, "DIA_BARON_EGG_LETS_USE_WINCH_07_15"); //A jeњli siк uda, to co dalej?
+	AI_Output(self, other, "DIA_BARON_EGG_LETS_USE_WINCH_08_10"); //Podprowadzimy tu іуdџ. Owi№їemy go linami i zdejmiemy z іaсcucha.
+	AI_Output(self, other, "DIA_BARON_EGG_LETS_USE_WINCH_09_10"); //Przymocujemy liny do obu burt. Artefakt popіynie za іodzi№, caіy czas pod wod№.
+	AI_Output(other, self, "DIA_BARON_EGG_LETS_USE_WINCH_10_15"); //Czyli wracam na gуrк.
 	
-	AI_Output(other, self, "DIA_BARON_EGG_YOU_TWO_00_15"); //А вы двое?
-	AI_Output(self, other, "DIA_BARON_EGG_YOU_TWO_01_10"); //Мы останемся здесь и проследим за цепью.
-	AI_Output(self, other, "DIA_BARON_EGG_YOU_TWO_02_10"); //Если она застрянет, остановим тебя криком.
-	AI_LogToDiary(TOPIC_GLOBAL, "Барон требует осторожно опустить артефакт в воду. Он считает, что это повлияет на море, и оно успокоится. Интересная теория. Тогда мне нужно вернуться к корабельной лебедке и медленно опускать цепь. Или что?");
+	AI_Output(other, self, "DIA_BARON_EGG_YOU_TWO_00_15"); //A wy dwaj?
+	AI_Output(self, other, "DIA_BARON_EGG_YOU_TWO_01_10"); //Zostaniemy tutaj i bкdziemy pilnowaж іaсcucha.
+	AI_Output(self, other, "DIA_BARON_EGG_YOU_TWO_02_10"); //Jeњli siк zaklinuje, krzykniemy, їebyњ przestaі.
+	AI_LogToDiary(TOPIC_GLOBAL, "Baron kaїe ostroїnie opuњciж artefakt do wody. Uwaїa, їe to uspokoi morze. Ciekawa teoria. W takim razie mam wrуciж do wci№garki i powoli opuszczaж іaсcuch. A moїe zrobiж coњ innego?");
 
 	if RiggerMoral_IsGreedy()
 	{
 		TRIA_Next(Rigger);
 		TRIA_Wait();
 		AI_TurnToNpc(self, Rigger); // TRIA swap magic: turn to Baron
-		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_GREED_00_05"); //Постойте. Мы так и не решили, сколько теперь стоит наша работа.
+		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_GREED_00_05"); //Chwileczkк. Wci№ї nie ustaliliњmy, ile teraz jest warta nasza robota.
 		AI_TurnToNpc(hero, self);
 		TRIA_Next(Baron);
 		TRIA_Wait();
 		AI_TurnToNpc(self, Rigger);
-		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_GREED_01_10"); //Решим после того, как вернемся с целым грузом.
+		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_GREED_01_10"); //Ustalimy to, kiedy wrуcimy z іadunkiem w caіoњci.
 		TRIA_Next(Rigger);
-		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_GREED_02_05"); //Сначала договоримся о долях. Потом Боцман полезет к лебедке.
+		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_GREED_02_05"); //Najpierw ustalimy udziaіy. Potem Bosman pуjdzie do wci№garki.
 		TRIA_Next(Baron);
-		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_GREED_03_10"); //Никаких долей не будет.
-		AI_LogToDiary(TOPIC_GLOBAL, "Похоже, дошло до конфликта. Канат требует пересмотра награды, Барон требует спускать цепь сейчас же. Настало время выбирать, на чьей я стороне.");
+		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_GREED_03_10"); //Nie bкdzie їadnych udziaіуw.
+		AI_LogToDiary(TOPIC_GLOBAL, "Chyba doszіo do konfliktu. Wкzeі chce ustaliж nagrodк na nowo, a Baron kaїe natychmiast opuњciж іaсcuch. Czas wybraж, po czyjej jestem stronie.");
 		Info_ClearChoices(DIA_Baron_EggLetsUseWinch);
-		Info_AddChoice(DIA_Baron_EggLetsUseWinch, "(промолчать)", DIA_Baron_EggFinishGreedSilence_Info);
-		Info_AddChoice(DIA_Baron_EggLetsUseWinch, "Работа и правда непростая. Мы не на такое соглашались.", DIA_Baron_EggFinishGreedHeroSupport_Info);
+		Info_AddChoice(DIA_Baron_EggLetsUseWinch, "(Milcz)", DIA_Baron_EggFinishGreedSilence_Info);
+		Info_AddChoice(DIA_Baron_EggLetsUseWinch, "To naprawdк trudna robota. Na coњ takiego siк nie umawialiњmy.", DIA_Baron_EggFinishGreedHeroSupport_Info);
 		return;
 	}
 	else if RiggerMoral_IsScared()
 	{
 		TRIA_Next(Rigger);
-		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_FEAR_00_05"); //Постойте! Может, отступим, пока не поздно?
+		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_FEAR_00_05"); //Chwileczkк! Moїe siк wycofamy, pуki jeszcze moїna?
 		AI_TurnToNpc(hero, self);
 		TRIA_Next(Baron);
 		TRIA_Wait();
 		AI_TurnToNpc(self, Rigger);
 		TRIA_Next(Rigger);
-		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_FEAR_01_05"); //Если оно успокаивается под водой, надо сбросить цепь на дно и забыть это все как страшный сон.
+		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_FEAR_01_05"); //Jeњli pod wod№ siк uspokaja, zrzuжmy іaсcuch na dno i zapomnijmy o tym koszmarze.
 		TRIA_Next(Baron);
-		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_FEAR_02_10"); //Мы не уничтожим королевский артефакт из-за твоих страхов.
+		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_FEAR_02_10"); //Twoje obawy to їaden powуd, їeby zniszczyж krуlewski artefakt.
 		TRIA_Next(Rigger);
-		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_FEAR_03_05"); //А что, если море успокоится только тогда, когда мы уйдем и перестанем его трогать?
+		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_FEAR_03_05"); //A jeњli morze siк uspokoi dopiero wtedy, gdy damy mu spokуj i st№d pуjdziemy?
 		TRIA_Next(Baron);
-		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_FEAR_04_10"); //Успокойся. Сейчас мы разберемся с лебедкой и дело останется за малым.
-		AI_LogToDiary(TOPIC_GLOBAL, "Похоже, Канат в панике. Он уже не хочет участвовать в перевозке артефакта, а хочет вместо этого сбросить груз на дно. Как бы то ни было, чинить лебедку мне.");
+		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_FEAR_04_10"); //Spokojnie. Zajmiemy siк wci№gark№, a potem zostanie juї tylko drobiazg.
+		AI_LogToDiary(TOPIC_GLOBAL, "Wкzeі chyba wpadі w panikк. Nie chce juї przewoziж artefaktu, tylko zrzuciж go na dno. Tak czy inaczej, wci№garkк muszк naprawiж ja.");
 	}
 	else
 	{
@@ -486,12 +486,12 @@ func void DIA_Baron_EggLetsUseWinch_Info()
 		TRIA_Wait();
 		AI_TurnToNpc(self, Rigger);
 		TRIA_Next(Rigger);
-		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_NEUTRAL_00_05"); //Ладно. Я прослежу, чтобы цепь не застряла.
+		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_NEUTRAL_00_05"); //Dobra. Dopilnujк, їeby іaсcuch siк nie zaklinowaі.
 		AI_TurnToNpc(hero, self);
-		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_NEUTRAL_01_05"); //Только опускай медленно.
-		AI_Output(other, self, "DIA_RIGGER_EGG_FINISH_NEUTRAL_02_15"); //Постараюсь вас не раздавить.
+		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_NEUTRAL_01_05"); //Tylko opuszczaj powoli.
+		AI_Output(other, self, "DIA_RIGGER_EGG_FINISH_NEUTRAL_02_15"); //Postaram siк was nie zmiaїdїyж.
 		TRIA_Next(Baron);
-		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_NEUTRAL_03_10"); //Закончили. За дело.
+		AI_Output(self, other, "DIA_RIGGER_EGG_FINISH_NEUTRAL_03_10"); //Koniec gadania. Do roboty.
 	};
 
 	TRIA_Finish();
@@ -506,7 +506,7 @@ instance DIA_Baron_EggStatus (C_INFO)
 	information	= DIA_Baron_EggStatus_Info;
 	permanent	= true;
 	important	= false;
-	description = "Каков план?";
+	description = "Jaki jest plan?";
 };
 
 func int DIA_Baron_EggStatus_Condition()
@@ -519,7 +519,7 @@ func int DIA_Baron_EggStatus_Condition()
 func void DIA_Baron_EggStatus_Info()
 {
 	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Jaki jest plan?
-	AI_Output(self, other, "DIA_BARON_EGG_STATUS_00_10"); //Боцман, лезь к лебедке! Время идет.
+	AI_Output(self, other, "DIA_BARON_EGG_STATUS_00_10"); //Bosmanie, do wci№garki! Czas leci.
 	AI_StopProcessInfos(self);
 };
 
@@ -531,7 +531,7 @@ instance DIA_Rigger_EggLadderHint (C_INFO)
 	information	= DIA_Rigger_EggLadderHint_Info;
 	permanent	= true;
 	important	= false;
-	description = "Как мне подняться к кораблю?"; 
+	description = "Jak mam siк dostaж na statek?";
 };
 
 func int DIA_Rigger_EggLadderHint_Condition()
@@ -543,9 +543,9 @@ func int DIA_Rigger_EggLadderHint_Condition()
 
 func void DIA_Rigger_EggLadderHint_Info()
 {
-	AI_Output(hero, self, "DIA_RIGGER_EGG_LADDER_HINT_00_15"); //Как мне подняться к кораблю?
-	AI_Output(self, other, "DIA_RIGGER_EGG_LADDER_HINT_01_05"); //Если не хочешь лезть назад через пещеру - поднимайся по вантам.
-	AI_Output(self, other, "DIA_RIGGER_EGG_LADDER_HINT_02_05"); //Ты увидишь лестницу, когда выйдешь из грота. Держится крепко - не сомневайся!
+	AI_Output(hero, self, "DIA_RIGGER_EGG_LADDER_HINT_00_15"); //Jak mam siк dostaж na statek?
+	AI_Output(self, other, "DIA_RIGGER_EGG_LADDER_HINT_01_05"); //Jeњli nie chcesz wracaж przez jaskiniк, wejdџ po wantach.
+	AI_Output(self, other, "DIA_RIGGER_EGG_LADDER_HINT_02_05"); //Jak wyjdziesz z groty, zobaczysz drabinkк. Trzyma siк mocno, spokojnie!
 };
 
 func void MIS_Final_SetChainWinchRepaired()

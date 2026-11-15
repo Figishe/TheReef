@@ -8,7 +8,7 @@ instance DIA_Rigger_AssassinationSayPassword (C_INFO)
     information = DIA_Rigger_AssassinationSayPassword_Info;
     permanent = false;
     important = false;
-    description = "Чайки орут.";
+    description = "Mewy siк dr№.";
 };
 
 func int DIA_Rigger_AssassinationSayPassword_Condition()
@@ -51,32 +51,32 @@ func void MIS_Final_EndBaronDeadDialogue(var int decision)
 
 func void DIA_Rigger_AssassinationSuccessNeutralDrop_Info()
 {
-    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_DROP_00_15"); //Сбросим эту штуку на дно, да и все.
-    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_DROP_01_15"); //Посмотрим, правда ли эта штука успокоит море. Неохота тут выжидать погоды ещё три дня.
-    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_DROP_02_05"); //Воля твоя.
+    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_DROP_00_15"); //Zrzuжmy to na dno i po sprawie.
+    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_DROP_01_15"); //Zobaczymy, czy to coњ naprawdк uspokoi morze. Nie mam ochoty czekaж tu kolejnych trzech dni na pogodк.
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_DROP_02_05"); //Jak chcesz.
     MIS_Final_EndBaronDeadDialogue(EGG_DROPPED);
 };
 
 func void DIA_Rigger_AssassinationSuccessNeutralLower_Info()
 {
-    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_LOWER_00_15"); //Спустим в воду, ровно как Барон хотел.
-    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_LOWER_01_15"); //Посмотрим, правда ли эта штука успокоит море. И правда ли её можно прицепить к лодке.
-    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_LOWER_02_05"); //Воля твоя.
+    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_LOWER_00_15"); //Opuњcimy je do wody, tak jak chciaі Baron.
+    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_LOWER_01_15"); //Zobaczymy, czy to coњ naprawdк uspokoi morze. I czy da siк je przyczepiж do іodzi.
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_LOWER_02_05"); //Jak chcesz.
     MIS_Final_EndBaronDeadDialogue(EGG_LOWERED);
 };
 
 func void DIA_Rigger_AssassinationBaronDead_Info()
 {
     AI_RemoveWeapon(hero);
-    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_BARON_DEAD_00_05"); //Вот и все.
-    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_BARON_DEAD_01_15"); //И что теперь?
-    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_BARON_DEAD_02_05"); //Сбросим тело в воду. Пусть кормит рыб.
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_BARON_DEAD_00_05"); //I po wszystkim.
+    AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_BARON_DEAD_01_15"); //I co teraz?
+    AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_BARON_DEAD_02_05"); //Zrzucimy ciaіo do wody. Niech ryby maj№ ucztк.
 
     if RiggerMoral_IsNeutral()
     {
-        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_REWARD_GONE_00_05"); //А ты, выходит, не поверил обещаниям Барона снять с тебя обвинения?
-        AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_REWARD_GONE_01_15"); //Да он просто использовал нас. Только не говори, что ты сам поверил в эти золотые горы.
-        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_REWARD_GONE_02_05"); //Да, все это крайне сомнительно. С каждой минутой будто все больше вязли в этом болоте.
+        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_REWARD_GONE_00_05"); //Czyli nie uwierzyіeњ, їe Baron oczyњci ciк z zarzutуw?
+        AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_REWARD_GONE_01_15"); //Po prostu nas wykorzystaі. Tylko mi nie mуw, їe uwierzyіeњ w te gуry zіota.
+        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_REWARD_GONE_02_05"); //No tak, od pocz№tku coњ tu њmierdziaіo. Z kaїd№ chwil№ grzкџliњmy w tym bagnie coraz gікbiej.
     };
 
     if LoadedToReefOutro
@@ -88,28 +88,28 @@ func void DIA_Rigger_AssassinationBaronDead_Info()
 
     if RiggerMoral_IsGreedy()
     {
-        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_GREED_00_05"); //А эту хрень зацепим за лодку, как Барон хотел.
-        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_GREED_01_05"); //Только осторожно!
-        AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_GREED_02_15"); //И куда ее?
-        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_GREED_03_05"); //Честно? Я пока сам не придумал.
-        AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_GREED_04_15"); //Человека готов убить, а что с ней делать - не знаешь.
-        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_GREED_05_05"); //Да покупатель найдется, ты не беспокойся!
+        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_GREED_00_05"); //A to cholerstwo przyczepimy do іodzi, tak jak chciaі Baron.
+        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_GREED_01_05"); //Tylko ostroїnie!
+        AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_GREED_02_15"); //I dok№d je zabierzemy?
+        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_GREED_03_05"); //Szczerze? Jeszcze nie wiem.
+        AI_Output(hero, self, "DIA_RIGGER_ASSASSINATION_SUCCESS_GREED_04_15"); //Zabiж czіowieka byіeњ gotуw, a co z tym zrobiж, to juї nie wiesz.
+        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_GREED_05_05"); //Kupiec siк znajdzie, o to siк nie martw!
         MIS_Final_EndBaronDeadDialogue(EGG_LOWERED);
     }
     else if RiggerMoral_IsScared()
     {
-        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_FEAR_00_05"); //А эту хрень сбросим на дно!
-        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_FEAR_01_05"); //Ничего хорошего она не принесет.
-        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_FEAR_02_05"); //Ее из моря вытащили - там ей и место. Что бы это ни было.
+        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_FEAR_00_05"); //A to cholerstwo zrzucimy na dno!
+        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_FEAR_01_05"); //Nic dobrego nam nie przyniesie.
+        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_FEAR_02_05"); //Wyci№gnкli je z morza i tam jego miejsce. Czymkolwiek jest.
         MIS_Final_EndBaronDeadDialogue(EGG_DROPPED);
     }
     else
     {
-        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_00_05"); //Так и что теперь будем делать с этим яйцом?
-        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_01_05"); //А знаешь, решай ты. Я что-то запутался уже.
-        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_02_05"); //Штука явно ценная, но с ней вон и целый корабль не совладал.
+        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_00_05"); //To co teraz zrobimy z tym jajem?
+        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_01_05"); //Wiesz co, ty zdecyduj. Sam juї nie wiem.
+        AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SUCCESS_NEUTRAL_02_05"); //To coњ musi byж sporo warte, ale nawet caіy statek sobie z tym nie poradziі.
         Info_ClearChoices(DIA_Rigger_AssassinationBaronDead);
-        Info_AddChoice(DIA_Rigger_AssassinationBaronDead, "Сбросим эту штуку на дно, да и все.", DIA_Rigger_AssassinationSuccessNeutralDrop_Info);
-        Info_AddChoice(DIA_Rigger_AssassinationBaronDead, "Спустим в воду, ровно как Барон хотел.", DIA_Rigger_AssassinationSuccessNeutralLower_Info);
+        Info_AddChoice(DIA_Rigger_AssassinationBaronDead, "Zrzuжmy to na dno i po sprawie.", DIA_Rigger_AssassinationSuccessNeutralDrop_Info);
+        Info_AddChoice(DIA_Rigger_AssassinationBaronDead, "Opuњcimy je do wody, tak jak chciaі Baron.", DIA_Rigger_AssassinationSuccessNeutralLower_Info);
     };
 };
