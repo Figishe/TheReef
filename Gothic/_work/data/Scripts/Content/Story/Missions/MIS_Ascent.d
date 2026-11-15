@@ -108,7 +108,7 @@ func int DIA_Rigger_AscentStatusRigger_Condition()
 
 func void DIA_Rigger_AscentStatusRigger_Info()
 {
-	AI_Output(hero, self, "DIA_HERO_ASK_RIGGER_STATUS_00_15"); //Ну что?
+	AI_Output(hero, self, "DIA_HERO_ASK_RIGGER_STATUS_00_15"); //No i co?
 
 	if MIS_Ascent_Level == 0
 	{ 
@@ -149,7 +149,7 @@ func int DIA_Baron_AscentStatusMiddleBaron_Condition()
 
 func void DIA_Baron_AscentStatusMiddleBaron_Info()
 {
-	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Jaki jest plan?
 	AI_Output(self, other, "DIA_BARON_ASCENT_STATUS_MIDDLE_BARON_00_10"); //Спроси у своего приятеля - он же там с веревками возится.
     if (MIS_Crossbow_status == MIS_ACTIVE)
     {

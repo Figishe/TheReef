@@ -518,7 +518,7 @@ func int DIA_Baron_EggStatus_Condition()
 
 func void DIA_Baron_EggStatus_Info()
 {
-	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Jaki jest plan?
 	AI_Output(self, other, "DIA_BARON_EGG_STATUS_00_10"); //Боцман, лезь к лебедке! Время идет.
 	AI_StopProcessInfos(self);
 };

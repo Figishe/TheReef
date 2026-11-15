@@ -870,7 +870,7 @@ func int DIA_Baron_CargoStatus_Condition()
 
 func void DIA_Baron_CargoStatus_Info()
 {
-	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Jaki jest plan?
 	
 	if (Cargo_CaveDescentPassed)
 	{
@@ -910,7 +910,7 @@ func int DIA_Rigger_CargoStatus_Condition()
 
 func void DIA_Rigger_CargoStatus_Info()
 {
-	AI_Output(hero, self, "DIA_HERO_ASK_RIGGER_STATUS_00_15"); //Ну что?
+	AI_Output(hero, self, "DIA_HERO_ASK_RIGGER_STATUS_00_15"); //No i co?
 	
 	if (Cargo_CaveDescentPassed)
 	{

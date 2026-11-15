@@ -105,7 +105,7 @@ func int DIA_Baron_HeadacheStatus_Condition()
 
 func void DIA_Baron_HeadacheStatus_Info()
 {
-	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Jaki jest plan?
 	DIA_Baron_TryAbortIfHeadache();
 };
 

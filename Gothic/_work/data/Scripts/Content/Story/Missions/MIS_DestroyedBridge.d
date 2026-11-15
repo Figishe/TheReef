@@ -205,7 +205,7 @@ func int DIA_Rigger_DestroyedBridgeStatus_Condition()
 
 func void DIA_Rigger_DestroyedBridgeStatus_Info()
 {
-	AI_Output(hero, self, "DIA_HERO_ASK_RIGGER_STATUS_00_15"); //Ну что?
+	AI_Output(hero, self, "DIA_HERO_ASK_RIGGER_STATUS_00_15"); //No i co?
 	if ((PlanksFoundInBarn || PlanksFoundInGrotto) && !PlanksDelivered)
 	{
 		AI_Output(self, hero, "DIA_RIGGER_PLANKS_DELIVER_REMINDER_00_05"); //Ну что? Готов тащить доски?
@@ -260,7 +260,7 @@ func int DIA_Baron_DestroyedBridgeStatus_Condition()
 
 func void DIA_Baron_DestroyedBridgeStatus_Info()
 {
-	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Jaki jest plan?
 	AI_Output(self, hero, "DIA_RIGGER_DESTROYED_BRIDGE_STATUS_SEARCH_01_10"); //Вам нужно найти материалы на веревочный мост.
 };
 

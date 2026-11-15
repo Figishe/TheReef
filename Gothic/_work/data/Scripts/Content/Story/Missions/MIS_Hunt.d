@@ -98,7 +98,7 @@ func int DIA_Baron_HuntStatus_Condition()
 
 func void DIA_Baron_HuntStatus_Info()
 {
-	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Jaki jest plan?
 	if (Hunt_Butcher_Active)
 	{
 		AI_Output(self, hero, "DIA_BARON_HUNT_STATUS_BUTCH_00_10"); //Разделай тушу и тащи к мосту.
@@ -128,7 +128,7 @@ func int DIA_Rigger_HuntStatus_Condition()
 
 func void DIA_Rigger_HuntStatus_Info()
 {
-	AI_Output(hero, self, "DIA_HERO_ASK_RIGGER_STATUS_00_15"); //Ну что?
+	AI_Output(hero, self, "DIA_HERO_ASK_RIGGER_STATUS_00_15"); //No i co?
 	AI_Output(self, hero, "DIA_BARON_HUNT_STATUS_FOLLOW_01_05"); //Идите на охоту. А я пока перелезу на ту сторону и закреплю веревки.
 };
 

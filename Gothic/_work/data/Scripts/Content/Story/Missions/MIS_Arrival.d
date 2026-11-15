@@ -18,24 +18,24 @@ func void DIA_Baron_ArrivalBoat_Info()
 	Log_CreateTopic(TOPIC_SEARCH_SHIP, LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_SEARCH_SHIP, LOG_RUNNING);
 
-	AI_Output(hero, Baron, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
+	AI_Output(hero, Baron, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Morzem dalej nie popіyniemy. To samobуjstwo.
 	AI_WaitTillEnd(Rigger, hero);
 	AI_TurnToNpc(Rigger, Baron);
-	AI_Output(Rigger, Baron, "DIA_BARON_ARRIVAL_GOAL_01_05"); //Так и что дальше? В чем наша цель?
+	AI_Output(Rigger, Baron, "DIA_BARON_ARRIVAL_GOAL_01_05"); //No i co dalej? Jaki mamy cel?
 	AI_WaitTillEnd(Baron, Rigger);
 	AI_TurnToNpc(Baron, Rigger);
-	AI_Output(Baron, hero, "DIA_BARON_ARRIVAL_GOAL_02_10"); //Я ищу корабль, который потерпел крушение. На нем перевозили ценный груз. Мне нужно вернуть его.
-	AI_LogToDiary(TOPIC_GLOBAL, "Только в бухте Барон сказал, зачем мы сюда поплыли в шторм. Ему нужен ценный груз с разбившегося корабля. Судя по всему, крушение случилось недавно - Барон обеспокоен тем, что мародеры доберутся до корабля раньше него.");
+	AI_Output(Baron, hero, "DIA_BARON_ARRIVAL_GOAL_02_10"); //Szukam statku, ktуry siк rozbiі. Wiуzі cenny іadunek. Muszк go odzyskaж.
+	AI_LogToDiary(TOPIC_GLOBAL, "Dopiero w zatoce Baron powiedziaі, po co pіynкliњmy tu w sztorm. Chce odzyskaж cenny іadunek z rozbitego statku. Chyba rozbiі siк niedawno, bo Baron obawia siк, їe szabrownicy dotr№ do wraku przed nim.");
 	AI_WaitTillEnd(Rigger, Baron);
 	AI_RiggerMoral_AddGreed(Rigger, 35); // Chapter 1 entry (moral tutorial / preview)
 	AI_TurnToNpc(Baron, hero);
-	AI_Output(hero, Baron, "DIA_BARON_ARRIVAL_GOAL_03_15"); //Корабль? А откуда ты знаешь, что он разбился здесь?
-	AI_Output(Baron, hero, "DIA_BARON_ARRIVAL_GOAL_04_10"); //У меня есть свои источники. А вам эти детали ни к чему. Ваша задача - помочь мне добраться до корабля раньше, чем до него доберутся мародеры.
+	AI_Output(hero, Baron, "DIA_BARON_ARRIVAL_GOAL_03_15"); //Statku? A sk№d wiesz, їe rozbiі siк akurat tutaj?
+	AI_Output(Baron, hero, "DIA_BARON_ARRIVAL_GOAL_04_10"); //Mam swoje џrуdіa. Wam te szczegуіy nie s№ do niczego potrzebne. Macie mi pomуc dotrzeж do statku, zanim zrobi№ to szabrownicy.
 	AI_WaitTillEnd(Rigger, Baron);
-	AI_Output(Rigger, hero, "DIA_BARON_ARRIVAL_GOAL_05_05"); //Дальше у моря отвесные скалы. Если корабль разбился под ними - придется спускаться по веревкам.
+	AI_Output(Rigger, hero, "DIA_BARON_ARRIVAL_GOAL_05_05"); //Dalej nad morzem s№ urwiska. Jeњli statek rozbiі siк u ich stуp, trzeba bкdzie zejњж po linach.
 	AI_WaitTillEnd(Baron, Rigger);
-	AI_Output(self, hero, "DIA_BARON_ARRIVAL_GOAL_06_10"); //Отсюда пойдем по суше. Здесь когда-то проходил торговый путь. Потом землетрясение внесло... коррективы.
-	AI_Output(self, hero, "DIA_BARON_ARRIVAL_GOAL_07_10"); //По крайней мере частично старая дорога должна была сохраниться. Нам надо выйти на нее - и двигаться на запад.
+	AI_Output(self, hero, "DIA_BARON_ARRIVAL_GOAL_06_10"); //St№d pуjdziemy l№dem. Kiedyњ biegі tкdy szlak handlowy. Potem trzкsienie ziemi wprowadziіo... pewne poprawki.
+	AI_Output(self, hero, "DIA_BARON_ARRIVAL_GOAL_07_10"); //Przynajmniej czкњж starej drogi powinna siк zachowaж. Musimy na ni№ wyjњж i ruszyж na zachуd.
 
 	// The test INI can start directly on the coast, skipping the intro.
 	if (!Npc_KnowsInfo(hero, DIA_Baron_Criminal))
@@ -44,7 +44,7 @@ func void DIA_Baron_ArrivalBoat_Info()
 		Log_SetTopicStatus(TOPIC_GLOBAL, LOG_RUNNING);
 	};
 
-	AI_LogToDiary(TOPIC_SEARCH_SHIP, "Дальше морем хода нет. Надо выйти на старую торговую дорогу и двигаться по ней. пока мародеры не добрались до корабля первыми.");
+	AI_LogToDiary(TOPIC_SEARCH_SHIP, "Morzem dalej siк nie da. Trzeba wyjњж na stary szlak handlowy i ruszyж nim dalej, zanim szabrownicy dopadn№ statku.");
 	AI_StopProcessInfos(self);
 };
 
@@ -56,7 +56,7 @@ instance DIA_Baron_ArrivalWreck (C_INFO)
 	information	= DIA_Baron_ArrivalWreck_Info;
 	permanent	= 0;
 	important 	= 0;
-    description = "Откуда ты знаешь о крушении? Кто-то выжил?";
+    description = "Sk№d wiesz o katastrofie? Ktoњ przeїyі?";
 };
 
 func int DIA_Baron_ArrivalWreck_Condition()
@@ -66,8 +66,8 @@ func int DIA_Baron_ArrivalWreck_Condition()
 
 func void DIA_Baron_ArrivalWreck_Info()
 {
-	AI_Output(other, self, "DIA_BARON_ARRIVAL_WRECK_00_15"); //Откуда ты знаешь о крушении? Кто-то выжил?
-    AI_Output(self, other, "DIA_BARON_ARRIVAL_WRECK_01_10"); //У меня есть свои источники. А вам эти детали ни к чему. Ваша задача - помочь мне добраться до корабля раньше, чем до него доберутся мародеры.
+	AI_Output(other, self, "DIA_BARON_ARRIVAL_WRECK_00_15"); //Sk№d wiesz o katastrofie? Ktoњ przeїyі?
+    AI_Output(self, other, "DIA_BARON_ARRIVAL_WRECK_01_10"); //Mam swoje џrуdіa. Wam te szczegуіy nie s№ do niczego potrzebne. Macie mi pomуc dotrzeж do statku, zanim zrobi№ to szabrownicy.
 };
 
 instance DIA_Baron_ArrivalCargo (C_INFO)
@@ -78,7 +78,7 @@ instance DIA_Baron_ArrivalCargo (C_INFO)
 	information	= DIA_Baron_ArrivalCargo_Info;
 	permanent	= 0;
 	important 	= 0;
-    description = "Что за груз ты ищешь?";
+    description = "Jakiego іadunku szukasz?";
 };
 
 func int DIA_Baron_ArrivalCargo_Condition()
@@ -88,9 +88,9 @@ func int DIA_Baron_ArrivalCargo_Condition()
 
 func void DIA_Baron_ArrivalCargo_Info()
 {
-	AI_Output(other, self, "DIA_BARON_ARRIVAL_CARGO_00_15"); //Что за груз ты ищешь?
-    AI_Output(self, other, "DIA_BARON_ARRIVAL_CARGO_01_10"); //Вы сами увидите, когда мы доберемся до корабля. Не хочу забивать вам голову такими нюансами.
-    AI_Output(self, other, "DIA_BARON_ARRIVAL_CARGO_02_10"); //Сейчас главная задача - найти сам корабль. Остальное обсудим позже.
+	AI_Output(other, self, "DIA_BARON_ARRIVAL_CARGO_00_15"); //Jakiego іadunku szukasz?
+    AI_Output(self, other, "DIA_BARON_ARRIVAL_CARGO_01_10"); //Sami zobaczycie, kiedy dotrzemy do statku. Nie chcк wam zawracaж gіowy szczegуіami.
+    AI_Output(self, other, "DIA_BARON_ARRIVAL_CARGO_02_10"); //Na razie najwaїniejsze jest odnalezienie statku. Resztк omуwimy pуџniej.
 };
 
 instance DIA_Rigger_ArrivalRigger (C_INFO)
@@ -116,18 +116,18 @@ func void DIA_Rigger_ArrivalRigger_Info()
 	Baron.aivar[AIV_PARTYMEMBER] = TRUE;
 	Rigger.aivar[AIV_PARTYMEMBER] = TRUE;
 
-	AI_Output(self, other, "DIA_RIGGER_ARRIVAL_RIGGER_00_05"); //Как тебе морская прогулка, а? Размялся?
-	AI_Output(other, self, "DIA_RIGGER_ARRIVAL_RIGGER_01_15"); //И не говори. Скажи спасибо, что мы еще не кормим рыб.
-	AI_Output(self, other, "DIA_RIGGER_ARRIVAL_RIGGER_02_05"); //Я в тебе и не сомневался. Стал бы я иначе рекомендовать именно ТЕБЯ Барону!
-	AI_Output(other, self, "DIA_RIGGER_ARRIVAL_RIGGER_03_15"); //Как видишь, мы пока живы. Но нам еще предстоит обратный путь.
+	AI_Output(self, other, "DIA_RIGGER_ARRIVAL_RIGGER_00_05"); //I jak ci siк podobaіa morska przejaїdїka? Rozruszaіeњ siк trochк?
+	AI_Output(other, self, "DIA_RIGGER_ARRIVAL_RIGGER_01_15"); //Nawet mi nie mуw. Ciesz siк, їe jeszcze nie karmimy ryb.
+	AI_Output(self, other, "DIA_RIGGER_ARRIVAL_RIGGER_02_05"); //Ani przez chwilк w ciebie nie w№tpiіem. Myњlisz, їe inaczej poleciіbym Baronowi akurat CIEBIE?
+	AI_Output(other, self, "DIA_RIGGER_ARRIVAL_RIGGER_03_15"); //Jak widzisz, na razie їyjemy. Ale jeszcze trzeba bкdzie wrуciж.
 	AI_RiggerMoral_AddFear(self, 45); // chapter 1 start (moral tutorial / preview)
-	AI_Output(self, other, "DIA_RIGGER_ARRIVAL_RIGGER_04_05"); //Об этом я пока предпочитаю не задумываться.
+	AI_Output(self, other, "DIA_RIGGER_ARRIVAL_RIGGER_04_05"); //Na razie wolк o tym nie myњleж.
 
 	AI_TurnToNpc(Baron, hero);
 	AI_WaitTillEnd(Baron, Rigger);
 	AI_Wait(Rigger, 1);
 	AI_TurnToNpc(Baron, Rigger);
-	AI_Output(Baron, hero, "DIA_RIGGER_ARRIVAL_RIGGER_05_10"); //Идемте! От этих водорослей уже тошнит.
+	AI_Output(Baron, hero, "DIA_RIGGER_ARRIVAL_RIGGER_05_10"); //Chodџcie! Niedobrze mi juї od tych wodorostуw.
 	AI_WaitTillEnd(Rigger, Baron);
 	AI_StopProcessInfos(self);
 	AI_ContinueRoutine(Baron);
@@ -143,7 +143,7 @@ instance DIA_Rigger_ArrivalStatus (C_INFO)
 	information	= DIA_Rigger_ArrivalStatus_Info;
 	permanent	= TRUE;
 	important	= FALSE;
-	description = "Ну что?";
+	description = "No i co?";
 };
 
 func int DIA_Rigger_ArrivalStatus_Condition()
@@ -153,8 +153,8 @@ func int DIA_Rigger_ArrivalStatus_Condition()
 
 func void DIA_Rigger_ArrivalStatus_Info()
 {
-	AI_Output(hero, self, "DIA_HERO_ASK_RIGGER_STATUS_00_15"); //Ну что?
-	AI_Output(self, hero, "DIA_RIGGER_ARRIVAL_STATUS_FOLLOW_00_05"); //Идем за Бароном!
+	AI_Output(hero, self, "DIA_HERO_ASK_RIGGER_STATUS_00_15"); //No i co?
+	AI_Output(self, hero, "DIA_RIGGER_ARRIVAL_STATUS_FOLLOW_00_05"); //Idziemy za Baronem!
 	AI_StopProcessInfos(self);
 };
 
@@ -166,7 +166,7 @@ instance DIA_Baron_ArrivalStatus (C_INFO)
 	information	= DIA_Baron_ArrivalStatus_Info;
 	permanent	= TRUE;
 	important	= FALSE;
-	description = "Каков план?";
+	description = "Jaki jest plan?";
 };
 
 func int DIA_Baron_ArrivalStatus_Condition()
@@ -178,8 +178,8 @@ func int DIA_Baron_ArrivalStatus_Condition()
 
 func void DIA_Baron_ArrivalStatus_Info()
 {
-	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
-	AI_Output(self, hero, "DIA_RIGGER_ARRIVAL_STATUS_FOLLOW_01_10"); //Идем! Нам нужно выйти на дорогу.
+	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Jaki jest plan?
+	AI_Output(self, hero, "DIA_RIGGER_ARRIVAL_STATUS_FOLLOW_01_10"); //Chodџ! Musimy wyjњж na drogк.
 	AI_StopProcessInfos(self);
 };
 
@@ -207,11 +207,11 @@ func void TRIGGER_FIREWARAN_OBSERVE()
 	Npc_ClearAIQueue(Baron);
 	AI_StandUp(Rigger);
 	AI_StandUp(Baron);
-	AI_Output(Baron, NULL, "DIA_BARON_ARRIVAL_FIREWARANS_00_10"); //Не подходите к ящерицам!
+	AI_Output(Baron, NULL, "DIA_BARON_ARRIVAL_FIREWARANS_00_10"); //Nie podchodџcie do jaszczurуw!
 	AI_TurnToNpc(Rigger, Baron);
 	AI_RiggerMoral_AddFear(Rigger, 5); // chapter 1: arrival path, required 
 	AI_Wait(Rigger, 2);
-	AI_Output(Rigger, NULL, "DIA_BARON_ARRIVAL_FIREWARANS_01_05"); //Черт! Я-то не буду, но они сами подойдут!
+	AI_Output(Rigger, NULL, "DIA_BARON_ARRIVAL_FIREWARANS_01_05"); //Cholera! Ja do nich nie podejdк, ale one do mnie tak!
 	AI_ContinueRoutine(Baron);
 	AI_ContinueRoutine(Rigger);
 };
@@ -227,14 +227,14 @@ func void TRIGGER_DEAD_FISH()
 
 	Wld_SendTrigger("CAM_DEAD_FISH");
 	AI_Wait(hero, 1);
-	AI_Output(hero, NULL, "DIA_RIGGER_ARRIVAL_DEAD_FISH_00_15"); //Дохлые рыбы...
+	AI_Output(hero, NULL, "DIA_RIGGER_ARRIVAL_DEAD_FISH_00_15"); //Zdechіe ryby...
 
 	if (Npc_GetDistToNpc(Rigger, hero) < 1500)
 	{
 		Npc_ClearAIQueue(Rigger);
 		AI_GotoWP(Rigger, "ARRIVAL_RIGGER_OBSERVE_DEAD_FISH");
 		AI_WaitTillEnd(Rigger, Hero);
-		AI_Output(Rigger, NULL, "DIA_RIGGER_ARRIVAL_DEAD_FISH_01_05"); //Даже не верится. Вот это волна тут была!
+		AI_Output(Rigger, NULL, "DIA_RIGGER_ARRIVAL_DEAD_FISH_01_05"); //Aї trudno uwierzyж. Ale tu musiaіa przejњж fala!
 		AI_ContinueRoutine(Rigger);
 	};
 };
@@ -249,13 +249,13 @@ func void TRIGGER_DEAD_SHARK_OBSERVE()
 	Arrival_DeadSharkObserved = TRUE;
 
 	Wld_SendTrigger("CAM_DEAD_SHARK");
-	AI_Output(hero, NULL, "DIA_RIGGER_ARRIVAL_DEAD_SHARK_00_15"); //Ого! Вот это гадина морская!
+	AI_Output(hero, NULL, "DIA_RIGGER_ARRIVAL_DEAD_SHARK_00_15"); //O rany! Ale morska bestia!
 
 	if (Npc_GetDistToNpc(Rigger, hero) < 1500)
 	{
 		Npc_ClearAIQueue(Rigger);
 		AI_WaitTillEnd(Rigger, Hero);
-		AI_Output(Rigger, NULL, "DIA_RIGGER_ARRIVAL_DEAD_SHARK_01_05"); //Акула?
+		AI_Output(Rigger, NULL, "DIA_RIGGER_ARRIVAL_DEAD_SHARK_01_05"); //Rekin?
 		AI_ContinueRoutine(Rigger);
 	};
 };

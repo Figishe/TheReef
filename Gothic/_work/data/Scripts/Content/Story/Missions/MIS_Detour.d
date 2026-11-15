@@ -25,7 +25,7 @@ func int DIA_Baron_AboveTheAbyssStatus_Condition()
 
 func void DIA_Baron_AboveTheAbyssStatus_Info()
 {
-	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Каков план?
+	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Jaki jest plan?
 	if (Npc_KnowsInfo(hero, DIA_Baron_RoadRockslideObserve)) {
 		AI_Output(self, hero, "DIA_RIGGER_ABOVE_THE_ABYSS_STATUS_DETOUR_00_10"); //Ищите обходной путь. Я пока отдохну тут.
 	} else {
@@ -52,7 +52,7 @@ func int DIA_Rigger_AboveTheAbyssStatus_Condition()
 
 func void DIA_Rigger_AboveTheAbyssStatus_Info()
 {
-	AI_Output(hero, self, "DIA_HERO_ASK_RIGGER_STATUS_00_15"); //Ну что?
+	AI_Output(hero, self, "DIA_HERO_ASK_RIGGER_STATUS_00_15"); //No i co?
 	if (!Npc_KnowsInfo(hero, DIA_Baron_RoadRockslideObserve))
 	{
 		AI_Output(self, hero, "DIA_BARON_ABOVE_THE_ABYSS_STATUS_ROAD_01_05"); //Идем вверх по дороге.
