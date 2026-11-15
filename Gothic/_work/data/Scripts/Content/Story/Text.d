@@ -3,49 +3,49 @@
 // *****************************************************************************************
 
 CONST STRING MOBNAME_BACKPACK_1		= "";
-CONST STRING MOBNAME_CRATE			= "Коробка";
-CONST STRING MOBNAME_CHEST			= "Сундук";
-CONST STRING MOBNAME_BED			= "Кровать";
-CONST STRING MOBNAME_DOOR			= "Дверь";
+CONST STRING MOBNAME_CRATE			= "Skrzynia";
+CONST STRING MOBNAME_CHEST			= "Skrzynia";
+CONST STRING MOBNAME_BED			= "Јуїko";
+CONST STRING MOBNAME_DOOR			= "Drzwi";
 CONST STRING MOBNAME_CAMP			= "";
 CONST STRING MOBNAME_TORCH			= "";
 CONST STRING MOBNAME_TORCHHOLDER	= "";
 CONST STRING MOBNAME_BARBQ_SCAV		= "";
 CONST STRING MOBNAME_BARRELO_OC		= "";
 CONST STRING MOBNAME_BENCH			= "";
-CONST STRING MOBNAME_ANVIL			= "Наковальня";
-CONST STRING MOBNAME_BUCKET			= "Ведро";
-CONST STRING MOBNAME_FORGE			= "Горнило";
-CONST STRING MOBNAME_GRINDSTONE		= "Точило";
-CONST STRING MOBNAME_WHEEL			= "Лебедка";
+CONST STRING MOBNAME_ANVIL			= "Kowadіo";
+CONST STRING MOBNAME_BUCKET			= "Wiadro wody";
+CONST STRING MOBNAME_FORGE			= "Palenisko";
+CONST STRING MOBNAME_GRINDSTONE		= "Kamieс szlifierski";
+CONST STRING MOBNAME_WHEEL			= "Koіowrуt";
 CONST STRING MOBNAME_LAB			= "";
 CONST STRING MOBNAME_BOOK			= "";
 CONST STRING MOBNAME_CHAIR			= "";
-CONST STRING MOBNAME_CAULDRON		= "Котел";
+CONST STRING MOBNAME_CAULDRON		= "Kocioі";
 CONST STRING MOBNAME_THRONE			= "";
-CONST STRING MOBNAME_PAN			= "Сковорода";
+CONST STRING MOBNAME_PAN			= "Patelnia";
 CONST STRING MOBNAME_REPAIR			= "";
-CONST STRING MOBNAME_WATERPIPE		= "Труба";
-CONST STRING MOBNAME_LADDER			= "Лестница";
-CONST STRING MOBNAME_SWITCH			= "Переключатель";
+CONST STRING MOBNAME_WATERPIPE		= "Fajka wodna";
+CONST STRING MOBNAME_LADDER			= "Drabina";
+CONST STRING MOBNAME_SWITCH			= "Przeі№cznik";
 CONST STRING MOBNAME_BARONSTHRONE	= "";
-CONST STRING MOBNAME_ORE			= "Руда";
+CONST STRING MOBNAME_ORE			= "Bryіka rudy";
 CONST STRING MOBNAME_ROPEWAY		= "";
 CONST STRING MOBNAME_STOMPER		= "";
-CONST STRING MOBNAME_BELLOW			= "Мехи";
+CONST STRING MOBNAME_BELLOW			= "Miech";
 CONST STRING MOBNAME_STONEMILL		= "";
-CONST STRING MOBNAME_ORC_MUMMY		= "Мумия";
-CONST STRING MOBNAME_PILLAR			= "Колонна";
+CONST STRING MOBNAME_ORC_MUMMY		= "Mumia";
+CONST STRING MOBNAME_PILLAR			= "Kolumna";
 CONST STRING MOBNAME_BASKET_RICE	= "";
 CONST STRING MOBNAME_DRUM			= "";
-CONST STRING MOBNAME_GROUND_SLOT	= "нет";
-CONST STRING MOBNAME_HERB_PSI		= "Пресс";
-CONST STRING MOBNAME_IDOL			= "Статуэтка";
+CONST STRING MOBNAME_GROUND_SLOT	= "n/a";
+CONST STRING MOBNAME_HERB_PSI		= "Rozdrabniacz";
+CONST STRING MOBNAME_IDOL			= "Figurka";
 CONST STRING MOBNAME_LEAN_WALL		= "";
 CONST STRING MOBNAME_ORCDRUM		= "";
-CONST STRING MOBNAME_TARGETSTONE	= "Цель";
-CONST STRING MOBNAME_SHRINE			= "Святилище орков";
-CONST STRING MOBNAME_SWORDSTONE		= "Странное святилище";
+CONST STRING MOBNAME_TARGETSTONE	= "Cel";
+CONST STRING MOBNAME_SHRINE			= "Kaplica Serc";
+CONST STRING MOBNAME_SWORDSTONE		= "Tajemnicza kapliczka";
 
 
 // *****************************************************************************************
@@ -55,48 +55,48 @@ CONST STRING MOBNAME_SWORDSTONE		= "Странное святилище";
 CONST STRING TXT_GUILDS	[GIL_MAX] =	{
 // - Charakterblatt (Text der Spielergilde)
 // - Debuganzeige (Taste "G")
-	"(нет)",
-	"Барон",
-	"Стражник",
-	"Призрак",
-	"Маг Огня",
-	"Рудокоп",
-	"Маг Воды",
-	"Наемник",
-	"Вор",
-	"Крестьянин",
-	"Скребок",			// 10
-	"Гуру",
-	"Послушник",
-	"Страж",
-	"Некромант",
-	"Девица",
+	"(brak)",
+	"Magnat",
+	"Straїnik",
+	"Cieс",
+	"Mag Ognia",
+	"Kopacz",
+	"Mag Wody",
+	"Najemnik",
+	"Szkodnik",
+	"Zbieracz",
+	"Kret",			// 10
+	"Guru",
+	"Nowicjusz",
+	"Straїnik Њwi№tynny",
+	"Nekromanta",
+	"Babka",
 	"",
-	"Ящерица",			// 17
-	"Спящий",
-	"Гоблин",
-	"Тролль",
-	"Глорх",
-	"Ползун",
-	"Мясной жук",
-	"Падальщик",
-	"Демон",
-	"Волк",
-	"Мракорис",
-	"Шершень",
-	"Болотожор",			// 30
-	"Зомби",
-	"Орк-зомби",
-	"Скелетон",
-	"Орочья гончая",
-	"Кротокрыс",
-	"Голем",
-	"Шныг",
+	"Jaszczur",			// 17
+	"Њni№cy",
+	"Goblin",
+	"Troll",
+	"Zкbacz",
+	"Peіzacz",
+	"Chrz№szcz",
+	"Њcierwojad",
+	"Demon",
+	"Wilk",
+	"Cieniostwуr",
+	"Krwiopijca",
+	"W№ї bіotny",			// 30
+	"Zombi",
+	"Ork-Zombi",
+	"Szkielet",
+	"Orkowy pies",
+	"Kretoszczur",
+	"Golem",
+	"Topielec",
 	"",				// 38
-	"Шаман орков",
-	"Воин орков",
-	"Разведчик орков",
-	"Орк-раб"
+	"Ork-Szaman",
+	"Ork-Wojownik",
+	"Ork-Zwiadowca",
+	"Ork-Niewolnik"
 };
 
 
@@ -133,65 +133,65 @@ fehlerfreies (Test-)parsen benцtigt	wird.
 // *****************************************************************************************
 
 CONST STRING TXT_SPELLS	[MAX_SPELL]	= {
-	"Свет",					// SPL_LIGHT		=	0;
-	"Огненный шар",				// SPL_FIREBALL		=	1;
-	"нет",						// SPL_TRANSFORM	=	2;
-	"Страх",					// SPL_FEAR			=	3;
-	"Исцеление",					// SPL_HEAL			=	4;
-	"нет",						// SPL_LIGHTNING	=	5;
-	"Создать демона",			// SPL_SUMMONDEMON	=	6;
-	"Создать скелетонов",		// SPL_SUMMONSKELETON=	7;
-	"нет",						// SPL_FORGET		=	8;
-	"Кулак ветра",				// SPL_WINDFIST		=	9;
-	"Телекинез",				// SPL_TELEKINESIS	=	10;
-	"Чары",					// SPL_CHARM		=	11;
-	"Сон",					// SPL_SLEEP		=	12;
-	"Пирокинез",				// SPL_PYROKINESIS	=	13;
-	"Кольцо смерти",				// SPL_MASSDEATH	=	14;
-	"Контроль",				// SPL_CONTROL		=	15;
-	"Смерть нежити",		// SPL_DESTROYUNDEAD=	16;
-	"Огненная стрела",				// SPL_FIREBOLT		=	17;
-	"Огненный шторм",				// SPL_FIRESTORM	=	18;
-	"Огненный дождь",				// SPL_FIRERAIN		=	19;
-	"нет",						// SPL_SPEED		=	20;
-	"Портал к Магам Огня",		// SPL_TELEPORT1	=	21;
-	"Портал к Магам Воды",	// SPL_TELEPORT2	=	22;
-	"Портал к Некроманту",	// SPL_TELEPORT3	=	23;
-	"Портал к оркам",		// SPL_TELEPORT4	=	24;
-	"Портал в Болотный Лагерь",		// SPL_TELEPORT5	=	25;
-	"Трансформация в шершня",	// SPL_TRF_BLOODFLY	=	26;
-	"нет",						// SPL_TRF_BLOODHOUND=	27;
-	"Трансформация в ползуна",	// SPL_TRF_CRAWLER	=	28;
-	"Трансформация в шныгу",		// SPL_TRF_LURKER	=	29;
-	"Трансформация в мясного жука",	// SPL_TRF_MEATBUG	=	30;
-	"Трансформация в кротокрыса",		// SPL_TRF_MOLERAT	=	31;
-	"Трансформация в орочью гончую",		// SPL_TRF_ORCDOG	=	32;
-	"нет",						// SPL_TRF_RAZOR	=	33;
-	"Трансформация в падальщика",	// SPL_TRF_SCAVENGER=	34;
+	"Њwiatіo",					// SPL_LIGHT		=	0;
+	"Kula ognia",				// SPL_FIREBALL		=	1;
+	"n/a",						// SPL_TRANSFORM	=	2;
+	"Strach",					// SPL_FEAR			=	3;
+	"Uzdrowienie",					// SPL_HEAL			=	4;
+	"n/a",						// SPL_LIGHTNING	=	5;
+	"Przyzwanie demona",			// SPL_SUMMONDEMON	=	6;
+	"Przyzwanie szkieletуw",		// SPL_SUMMONSKELETON=	7;
+	"n/a",						// SPL_FORGET		=	8;
+	"Uderzenie wiatru",				// SPL_WINDFIST		=	9;
+	"Telekineza",				// SPL_TELEKINESIS	=	10;
+	"Urok",					// SPL_CHARM		=	11;
+	"Sen",					// SPL_SLEEP		=	12;
+	"Pirokineza",				// SPL_PYROKINESIS	=	13;
+	"Pierњcieс њmierci",				// SPL_MASSDEATH	=	14;
+	"Kontrola",				// SPL_CONTROL		=	15;
+	"Њmierж oїywieсcom",		// SPL_DESTROYUNDEAD=	16;
+	"Ognisty pocisk",				// SPL_FIREBOLT		=	17;
+	"Ognista burza",				// SPL_FIRESTORM	=	18;
+	"Deszcz ognia",				// SPL_FIRERAIN		=	19;
+	"n/a",						// SPL_SPEED		=	20;
+	"Teleport, Magowie Ognia",		// SPL_TELEPORT1	=	21;
+	"Teleport, Magowie Wody",	// SPL_TELEPORT2	=	22;
+	"Teleport, Nekromanta",	// SPL_TELEPORT3	=	23;
+	"Teleport, Orkowie",		// SPL_TELEPORT4	=	24;
+	"Teleport, Bractwo",		// SPL_TELEPORT5	=	25;
+	"Przemiana w krwiopijcк",	// SPL_TRF_BLOODFLY	=	26;
+	"n/a",						// SPL_TRF_BLOODHOUND=	27;
+	"Przemiana w peіzacza",	// SPL_TRF_CRAWLER	=	28;
+	"Przemiana w topielca",		// SPL_TRF_LURKER	=	29;
+	"Przemiana w chrz№szcza",	// SPL_TRF_MEATBUG	=	30;
+	"Przemiana w kretoszczura",		// SPL_TRF_MOLERAT	=	31;
+	"Przemiana w orkowego psa",		// SPL_TRF_ORCDOG	=	32;
+	"n/a",						// SPL_TRF_RAZOR	=	33;
+	"Przemiana w њcierwojada",	// SPL_TRF_SCAVENGER=	34;
 	"n/a",						// SPL_TRF_SCAVENGER2=	35;
-	"Трансформация в мракориса",	// SPL_TRF_SHADOWBEAST=	36;
-	"Трансформация в глорха",		// SPL_TRF_SNAPPER	=	37;
-	"Трансформация в ящерицу",		// SPL_TRF_WARAN	=	38;
-	"Трансформация в волка",			// SPL_TRF_WOLF		=	39;
-	"Молния",					// SPL_CHAINLIGHTNING=	40;
-	"Ледяная стрела",					// SPL_THUNDERBOLT	=	41;
-	"Шаровая молния",				// SPL_THUNDERBALL	=	42;
-	"Ледяная глыба",					// SPL_ICECUBE		=	43;
-	"Ледяная волна",					// SPL_ICEWAVE		=	44;
-	"Создать голема",			// SPL_SUMMONGOLEM	=	45;
-	"Аримия тьмы",		// SPL_ARMYOFDARKNESS=	46;
-	"Кулак шторма",				// SPL_STORMFIST	=	47;
-	"нет",						// SPL_TELEKINESIS2	=	48;
-	"Дыхание смерти",				// SPL_BREATHOFDEATH=	49;
-	"Исчезновение монстра",				// SPL_SHRINK		=	50;
-	"нет",						// SPL_UNDRESS		=	51;
-	"нет",						// SPL_DANCE		=	52;
-	"Берсеркер",					// SPL_BERZERK		=	53;
-	"Гнем Уризеля",			// SPL_NEW1			=	17;
-	"Новый2",						// SPL_NEW2			=	18;
-	"Новый3",						// SPL_NEW3			=	19;
-	"Новый4",						// SPL_NEW4			=	20;
-	"Новый5"						// SPL_NEW5			=	21;
+	"Przemiana w cieniostwora",	// SPL_TRF_SHADOWBEAST=	36;
+	"Przemiana w zкbacza",		// SPL_TRF_SNAPPER	=	37;
+	"Przemiana w jaszczura",		// SPL_TRF_WARAN	=	38;
+	"Przemiana w wilka",			// SPL_TRF_WOLF		=	39;
+	"Grom",					// SPL_CHAINLIGHTNING=	40;
+	"Sopel lodu",					// SPL_THUNDERBOLT	=	41;
+	"Piorun kulisty",				// SPL_THUNDERBALL	=	42;
+	"Bryіa lodu",					// SPL_ICECUBE		=	43;
+	"Lodowa fala",					// SPL_ICEWAVE		=	44;
+	"Przyzwanie golema",			// SPL_SUMMONGOLEM	=	45;
+	"Armia Ciemnoњci",		// SPL_ARMYOFDARKNESS=	46;
+	"Uderzenie burzy",				// SPL_STORMFIST	=	47;
+	"n/a",						// SPL_TELEKINESIS2	=	48;
+	"Tchnienie Њmierci",				// SPL_BREATHOFDEATH=	49;
+	"Zmniejszenie potwora",				// SPL_SHRINK		=	50;
+	"n/a",						// SPL_UNDRESS		=	51;
+	"n/a",						// SPL_DANCE		=	52;
+	"Szaі",					// SPL_BERZERK		=	53;
+	"Gniew Uriziela",			// SPL_NEW1			=	17;
+	"New2",						// SPL_NEW2			=	18;
+	"New3",						// SPL_NEW3			=	19;
+	"New4",						// SPL_NEW4			=	20;
+	"New5"						// SPL_NEW5			=	21;
  };
 
 /* SN: wird laut Bert nicht mehr benцtigt. Ich kommentier es erst mal eine Version lang aus
@@ -267,17 +267,17 @@ CONST STRING TXT_SPELLS_DESC [MAX_SPELL] = {
 CONST STRING TXT_TALENTS [NPC_TALENT_MAX] =	
 {
 	"",	
-	"Одноручный меч",
-	"Двуручный меч",
-	"Лук",
-	"Арбалет",
-	"Вскрытие замков",
-	"Кража",
-	"Магия",
-	"Подкрадывание",
-	"Восстановление",
-	"Мастер огня",
-	"Акробатика"
+	"Broс jednorкczna",
+	"Broс dwurкczna",
+	"Јuk",
+	"Kusza",
+	"Otwieranie zamkуw",
+	"Kradzieї",
+	"Magia",
+	"Skradanie siк",
+	"Regeneracja",
+	"Mistrz ognia",
+	"Akrobatyka"
 };
 
 /* SN: wird laut Bert nicht mehr benцtigt. Ich kommentier es erst mal eine Version lang aus
@@ -302,17 +302,17 @@ CONST STRING TXT_TALENTS_DESC [NPC_TALENT_MAX] =
 CONST STRING TXT_TALENTS_SKILLS [NPC_TALENT_MAX] = 
 {
 	"",	
-	"не обучен|обучен|мастер",						//NPC_TALENT_1H          
-	"не обучен|обучен|мастер",                       //NPC_TALENT_2H           
-	"не обучен|обучен|мастер",                       //NPC_TALENT_BOW         
-	"не обучен|обучен|мастер",                       //NPC_TALENT_CROSSBOW    
-	"не обучен|обучен|мастер",                       //NPC_TALENT_PICKLOCK   
-	"не обучен|обучен|мастер",                       //NPC_TALENT_PICKPOCKET
-	"не обучен|Круг 1|Круг 2|Круг 3|Круг 4|Круг 5|Круг 6", //NPC_TALENT_MAGE         
-	"не обучен|обучен",                                              //NPC_TALENT_SNEAK       
+	"brak|adept|mistrz",						//NPC_TALENT_1H
+	"brak|adept|mistrz",                       //NPC_TALENT_2H
+	"brak|adept|mistrz",                       //NPC_TALENT_BOW
+	"brak|adept|mistrz",                       //NPC_TALENT_CROSSBOW
+	"brak|adept|mistrz",                       //NPC_TALENT_PICKLOCK
+	"brak|adept|mistrz",                       //NPC_TALENT_PICKPOCKET
+	"brak|Kr№g 1|Kr№g 2|Kr№g 3|Kr№g 4|Kr№g 5|Kr№g 6", //NPC_TALENT_MAGE
+	"Nie|Tak",                                              //NPC_TALENT_SNEAK
 	"|",                                      		        //NPC_TALENT_REGENERATE 
 	"|",                                          		    //NPC_TALENT_FIREMASTER   
-	"не обучен|обучен"                                               //NPC_TALENT_ACROBAT      
+	"Nie|Tak"                                               //NPC_TALENT_ACROBAT
 };
 
 // *****************************************************************************************
@@ -321,14 +321,14 @@ CONST STRING TXT_TALENTS_SKILLS [NPC_TALENT_MAX] =
 
 CONST STRING TXT_INV_CAT [INV_CAT_MAX] = {
 	"",
-	"Оружие",
-	"Доспехи",
-	"Магия",
-	"Артефакты",
-	"Еда",
-	"Эликсиры",
-	"Документы",
-	"Разное"
+	"Broс",
+	"Pancerz",
+	"Magia",
+	"Artefakty",
+	"Їywnoњж",
+	"Napoje",
+	"Pisma",
+	"Pozostaіe"
 };
 
 
@@ -336,108 +336,108 @@ CONST STRING TXT_INV_CAT [INV_CAT_MAX] = {
 // Fokusnamen der Ambient-NSCs
 // ***************************************************************************************
 
-CONST STRING NAME_Buddler		= "Рудокоп";
-CONST STRING NAME_Schatten		= "Призрак";
-CONST STRING NAME_ConvoiTraeger	= "Носильщик";
-CONST STRING NAME_ConvoiWache	= "Охранник";
-CONST STRING NAME_Torwache		= "Стражник у ворот";
-CONST STRING NAME_Brueckenwache	= "Стражник у моста";
-CONST STRING NAME_Gardist		= "Стражник";
-CONST STRING NAME_Bauer			= "Крестьянин";
-CONST STRING NAME_Schlaeger		= "Головорез";
-CONST STRING NAME_Schuerfer		= "Скребок";
-CONST STRING NAME_Organisator	= "Вор";
-CONST STRING NAME_Soeldner		= "Наемник";
-CONST STRING NAME_Novize		= "Послушник";
-CONST STRING NAME_Templer		= "Страж";
-CONST STRING NAME_Raeuber		= "Головорез";
-CONST STRING NAME_Tuersteher	= "Громила";
+CONST STRING NAME_Buddler		= "Kopacz";
+CONST STRING NAME_Schatten		= "Cieс";
+CONST STRING NAME_ConvoiTraeger	= "Tragarz";
+CONST STRING NAME_ConvoiWache	= "Straїnik";
+CONST STRING NAME_Torwache		= "Straїnik bramy";
+CONST STRING NAME_Brueckenwache	= "Straїnik mostu";
+CONST STRING NAME_Gardist		= "Straїnik";
+CONST STRING NAME_Bauer			= "Zbieracz";
+CONST STRING NAME_Schlaeger		= "Bandzior";
+CONST STRING NAME_Schuerfer		= "Kret";
+CONST STRING NAME_Organisator	= "Szkodnik";
+CONST STRING NAME_Soeldner		= "Najemnik";
+CONST STRING NAME_Novize		= "Nowicjusz";
+CONST STRING NAME_Templer		= "Straїnik Њwi№tynny";
+CONST STRING NAME_Raeuber		= "Bandzior";
+CONST STRING NAME_Tuersteher	= "Wykidajіo";
 
-const string NAME_MadNovice		=	"Фанатичный послушник";
-const string NAME_MadTemplar	=	"Фанатичный страж";
-const string NAME_MadTemplar2	=	"Апокалипсический страж";
+const string NAME_MadNovice		=	"Opкtany Nowicjusz";
+const string NAME_MadTemplar	=	"Fanatyczny Straїnik";
+const string NAME_MadTemplar2	=	"Apokaliptyczny Straїnik";
 
 
 // *************************************************************
 // DIALOG OPTIONEN
 // *************************************************************
 
-CONST STRING DIALOG_ENDE		= "ЗАКОНЧИТЬ";
-CONST STRING DIALOG_BACK		= "НАЗАД";
-const string DIALOG_TRADE		= "(Торговать)";
+CONST STRING DIALOG_ENDE		= "KONIEC";
+CONST STRING DIALOG_BACK		= "WSTECZ";
+const string DIALOG_TRADE		= "HANDEL";
 
 // *************************************************************
 // FOKUSNAMEN DER ITEMS
 // *************************************************************
 
-const string NAME_Ring			= "Кольцо";
-const string NAME_Amulett		= "Амулет";
-const string NAME_Trank			= "Эликсир";
-const string NAME_Rune			= "Руна";
-const string NAME_Spruchrolle	= "Свиток";
+const string NAME_Ring			= "Pierњcieс";
+const string NAME_Amulett		= "Amulet";
+const string NAME_Trank			= "Napуj";
+const string NAME_Rune			= "Runa";
+const string NAME_Spruchrolle	= "Zwуj";
 
 
 // *************************************************************
 // TEXTE FЬR ITEM-BESCHREIBUNGEN IM INV.
 // *************************************************************
 
-const string NAME_Value			= "Ценность:";
+const string NAME_Value			= "Wartoњж:";
 
-const string NAME_Mag_Circle	= "Круг:";
-const string NAME_Manakosten	= "Стоит маны:";
-const string NAME_ManakostenMax	= "Стоит маны (макс.):";
-const string NAME_ManaPerSec	= "Маны в сек.";
-const string NAME_Duration		= "Длительность (мин.)";
+const string NAME_Mag_Circle	= "Kr№g:";
+const string NAME_Manakosten	= "Koszt mana: ";
+const string NAME_ManakostenMax	= "Koszt mana (maks.):";
+const string NAME_ManaPerSec	= "Mana/sek.";
+const string NAME_Duration		= "Czas trwania (min.):";
 
-const string NAME_Mana_needed	= "Требуется маны:";
-const string NAME_Str_needed	= "Требуется силы:";
-const string NAME_Dex_needed	= "Требуется ловкости:";
+const string NAME_Mana_needed	= "Wymagana mana:";
+const string NAME_Str_needed	= "Wymagana siіa:";
+const string NAME_Dex_needed	= "Wymagana zrкcznoњж:";
 
-const string NAME_Spell_Load	= "Заклинание заряда";
-const string NAME_Spell_Invest	= "Заклининие покрова";
+const string NAME_Spell_Load	= "Zaklкcie odnawialne";
+const string NAME_Spell_Invest	= "Zaklкcie inwestycyjne";
 
-const string NAME_Dam_Edge		= "Урон от оружия";
-const string NAME_Dam_Point		= "Урон от стрелы";
-const string NAME_Dam_Fire		= "Урон от огня";
-const string NAME_Dam_Magic		= "Урон от магии";
-const string NAME_Dam_Fly		= "Урон от электричества";
+const string NAME_Dam_Edge		= "Obr. Broс";
+const string NAME_Dam_Point		= "Obr. Pociski";
+const string NAME_Dam_Fire		= "Obr. Ogieс";
+const string NAME_Dam_Magic		= "Obr. Magia";
+const string NAME_Dam_Fly		= "Obr. Burza";
 
-const string NAME_Damage		= "Урон:";
-const string NAME_PerMana		= " (за единицу маны)";
-const string NAME_DamagePerSec	= "Урон в секунду";
+const string NAME_Damage		= "Obraїenia:";
+const string NAME_PerMana		= "/mana:";
+const string NAME_DamagePerSec	= "Obraїenia/sek.:";
 
-const string NAME_Prot_Edge		= "Защита от оружия:";
-const string NAME_Prot_Point	= "Защита от стрел:";
-const string NAME_Prot_Fire		= "Защита от огня:";
-const string NAME_Prot_Magic	= "Защита от магии:";
+const string NAME_Prot_Edge		= "Ochrona przed broni№:";
+const string NAME_Prot_Point	= "Ochrona przed pociskami:";
+const string NAME_Prot_Fire		= "Ochrona przed ogniem:";
+const string NAME_Prot_Magic	= "Ochrona przed magi№:";
 
-const string NAME_Bonus_HP		= "Бонус к жизни:";
-const string NAME_Bonus_Mana	= "Бонус к мане:";
+const string NAME_Bonus_HP		= "Bonus PЇ:";
+const string NAME_Bonus_Mana	= "Bonus mana:";
 
-const string NAME_Bonus_HpMax	= "Бонус за максимальную жизнь:";
-const string NAME_Bonus_ManaMax	= "Бонус за максимальную ману:";
+const string NAME_Bonus_HpMax	= "Bonus do maks. PЇ:";
+const string NAME_Bonus_ManaMax	= "Bonus do maks. mana:";
 
-const string NAME_Bonus_Dex		= "Бонус к ловкости:";
-const string NAME_Bonus_Str		= "Бонус к силе:";
+const string NAME_Bonus_Dex		= "Bonus do zrкcznoњci:";
+const string NAME_Bonus_Str		= "Bonus do siіy:";
 
-const string NAME_OneHanded		= "Одноручное оружие";
-const string NAME_TwoHanded		= "Двуручное оружие";
+const string NAME_OneHanded		= "Broс jednorкczna";
+const string NAME_TwoHanded		= "Broс dwurкczna";
 
 //----------------- MH: zusдtzlich wegen FlexTranslate ---------------------
 
-const string NAME_HealingPerMana = "Исцеление за ед. маны"; 
+const string NAME_HealingPerMana = "Uzdrowienie/mana:";
 
-const string NAME_BuyAttributeSTR = "Сила +";
-const string NAME_BuyAttributeDEX = "Ловкость +";
-const string NAME_BuyAttributeMAN = "Мана +";
+const string NAME_BuyAttributeSTR = "Siіa +";
+const string NAME_BuyAttributeDEX = "Zrкcznoњж +";
+const string NAME_BuyAttributeMAN = "Mana +";
 
 // ***************************************************************************************
 // sonstige Bildschirmausgaben
 // ***************************************************************************************
-const string NAME_XPGained			= "опыт +";			// bei jedem Erfahrungsgewinn
-const string NAME_LevelUp			= "Достигнут новый уровень!";				// beim Stufenaufstieg
+const string NAME_XPGained			= "Doњwiadczenie +";			// bei jedem Erfahrungsgewinn
+const string NAME_LevelUp			= "Kolejny poziom!";				// beim Stufenaufstieg
 
-const string NAME_NewLogEntry		= "Новая запись в дневнике";
+const string NAME_NewLogEntry		= "Nowy zapis w dzienniku";
 
 
 
@@ -445,54 +445,54 @@ const string NAME_NewLogEntry		= "Новая запись в дневнике";
 //***************************************************************************************
 // Stringkonstanten aus den G_FUNCTIONS
 //***************************************************************************************
-const string _STR_INVALID					= "(неизвестно)-"								;
+const string _STR_INVALID					= "(Nieznane)-"								;
 
-const string _STR_ATTRIBUTE_HITPOINTS		= "жизни"									;
-const string _STR_ATTRIBUTE_HITPOINTS_MAX	= "максимальной жизни"							;
-const string _STR_ATTRIBUTE_MANA			= "маны"									;
-const string _STR_ATTRIBUTE_MANA_MAX		= "максимальной маны"							;
-const string _STR_ATTRIBUTE_STRENGTH		= "силы"								;
-const string _STR_ATTRIBUTE_DEXTERITY		= "ловкости"								;
-const string _STR_ATTRIBUTE_MAGIC_CIRCLE	= "Для использования этого предмета необходимо знание "								;
+const string _STR_ATTRIBUTE_HITPOINTS		= "PЇ"									;
+const string _STR_ATTRIBUTE_HITPOINTS_MAX	= "Maks. PЇ"							;
+const string _STR_ATTRIBUTE_MANA			= "pkt. Many"									;
+const string _STR_ATTRIBUTE_MANA_MAX		= "pkt. Maks. Many"							;
+const string _STR_ATTRIBUTE_STRENGTH		= "pkt. Siіy"								;
+const string _STR_ATTRIBUTE_DEXTERITY		= "pkt. Zrкcznoњci"								;
+const string _STR_ATTRIBUTE_MAGIC_CIRCLE	= "krкgu"								;
 
 // Bildschirmausgabe, falls der Spieler eine Waffe anlegen will, fьr die ihm Attributspunkte fehlen
-const string _STR_CANNOTUSE_PRE_PLAYER		= "Для использования этого предмета вам не хватает "						;
-const string _STR_CANNOTUSE_POINTS			= "ед. "									;
-const string _STR_CANNOTUSE_LEVELS		    = " Круга Магии!"									;
-const string _STR_CANNOTUSE_POST			= "!"						;
+const string _STR_CANNOTUSE_PRE_PLAYER		= "Brakuje ci "						;
+const string _STR_CANNOTUSE_POINTS			= " "									;
+const string _STR_CANNOTUSE_LEVELS		    = " magii"									;
+const string _STR_CANNOTUSE_POST			= " by uїyж tego przedmiotu."						;
 
 // Bildschirmausgabe, falls ein NSC zu wenig Attributspunkte, fьr das Anlegen von Waffen hat (nur Debugzwecke!)
 const string _STR_CANNOTUSE_PRE_NPC			= " ("												;
-const string _STR_CANNOTUSE_POST_NPC		= ")  не хватает"									;
+const string _STR_CANNOTUSE_POST_NPC		= ") brakuje "									;
 
 // Bidschrimausgabe zum Thema SchloЯ цffnen/knacken
-const string _STR_MESSAGE_INTERACT_NO_KEY	= "Нет отмычки или ключа.";
-const string _STR_MESSAGE_PICKLOCK_SUCCESS	= "звучит хорошо.";
-const string _STR_MESSAGE_PICKLOCK_UNLOCK	= "Замок открыт.";
-const string _STR_MESSAGE_PICKLOCK_FAILURE	= "Черт... все сначала.";
-const string _STR_MESSAGE_PICKLOCK_BROKEN	= "Отмычка сломалась.";
+const string _STR_MESSAGE_INTERACT_NO_KEY	= "Brak klucza lub wytrycha.";
+const string _STR_MESSAGE_PICKLOCK_SUCCESS	= "Brzmi nieџle.";
+const string _STR_MESSAGE_PICKLOCK_UNLOCK	= "Zamek zostaі otwarty.";
+const string _STR_MESSAGE_PICKLOCK_FAILURE	= "Cholera... Trzeba zacz№ж od pocz№tku.";
+const string _STR_MESSAGE_PICKLOCK_BROKEN	= "Wytrych pкkі.";
 
 // Bidschrimausgabe zum Thema Hebel/Winden
-const string _STR_MESSAGE_OCLEVER_STUCKS	= "Рычаг не двигается."			;
-const string _STR_MESSAGE_OCLEVER_MOVES		= "Статуэтка двигает рычаг."			;
-const string _STR_MESSAGE_WHEEL_STUCKS		= "Лебедка заела."					;
+const string _STR_MESSAGE_OCLEVER_STUCKS	= "Dџwignia ani drgnie!"			;
+const string _STR_MESSAGE_OCLEVER_MOVES		= "Statuetka przesuwa dџwigniк."			;
+const string _STR_MESSAGE_WHEEL_STUCKS		= "Koіowrуt siк zaci№і!"					;
 
 // Bidschrimausgabe beim storybedingten Transfer von Items
-const string _STR_MESSAGE_ITEM_GIVEN		= "Отдан 1 предмет"							;	//SPACE davor wichtig, weil Trennzeichen
-const string _STR_MESSAGE_ITEM_TAKEN		= "Получен 1 предмет"							;
-const string _STR_MESSAGE_ITEMS_GIVEN		= "Отдано предметов: "							;
-const string _STR_MESSAGE_ITEMS_TAKEN		= "Получено предметов: "						;
-const string _STR_MESSAGE_ORE_GIVEN			= "Отдано руды: "								;
-const string _STR_MESSAGE_ORE_TAKEN			= "Получено руды: "							;
+const string _STR_MESSAGE_ITEM_GIVEN		= " przedmiot oddany!"							;	//SPACE davor wichtig, weil Trennzeichen
+const string _STR_MESSAGE_ITEM_TAKEN		= " przedmiot otrzymany!"							;
+const string _STR_MESSAGE_ITEMS_GIVEN		= "Przedmioty oddane: "							;
+const string _STR_MESSAGE_ITEMS_TAKEN		= "Przedmioty otrzymane: "						;
+const string _STR_MESSAGE_ORE_GIVEN			= "Bryіki oddane: "								;
+const string _STR_MESSAGE_ORE_TAKEN			= "Bryіki otrzymane: "							;
 
 // Bidschrimausgabe fьrs Tausch-Fenster
-const string _STR_MESSAGE_TRADE_FAILURE		= "Стоимость товаров недостаточно высока."	;
+const string _STR_MESSAGE_TRADE_FAILURE		= "Twoje dobra nie s№ tyle warte."	;
 
 // GILDENAUFNAHMEBEDINGUNG (fьr die Funktion "B_PrintGuildCondition()" )
-const string _STR_MESSAGE_Joincamp			=	"Условие принятия: Уровень "; 
+const string _STR_MESSAGE_Joincamp			=	"Warunek przyjкcia: Poziom ";
 
 // nicht beklaubare NSCs
-const string _STR_MESSAGE_CANNOTSTEAL		=	"Кража невозможна.";
+const string _STR_MESSAGE_CANNOTSTEAL		=	"nie moїe zostaж okradziony.";
 
 // ***************************************************************************************
 // Relative Y-Koordinaten fьr die Bildschirmausgabe (in % der aktuellen Bildhцhe)
@@ -528,74 +528,74 @@ const int	_TIME_MESSAGE_CANNOTSTEAL		=	2;
 // Zusammenbauen von Info_AddChoice()-Strings beim Kaufen/Lernen
 // ***************************************************************************************
 const string NAME_BuyArmorPrefix	=	" (";	
-const string NAME_BuyArmorPostfix	=	" руды)";	
+const string NAME_BuyArmorPostfix	=	" bryіek rudy)";
 const string NAME_LearnPrefix		=	" (";	
-const string NAME_LearnMidfix		=	" руды, ";
-const string NAME_LearnPostfixS		=	"оч. обучения)";	
-const string NAME_LearnPostfixP		=	"оч. обучения)";	
+const string NAME_LearnMidfix		=	" bryіek rudy, ";
+const string NAME_LearnPostfixS		=	" pkt. umiejкtnoњci)";
+const string NAME_LearnPostfixP		=	" pkt. umiejкtnoњci)";
 
-const string NAME_LearnStrength_1	=	"Сила +1";
-const string NAME_LearnStrength_5	=	"Сила +5";
-const string NAME_LearnStrength_10	=	"Сила +10";
-const string NAME_LearnStrength_20	=	"Сила +20";
+const string NAME_LearnStrength_1	=	"Siіa +1";
+const string NAME_LearnStrength_5	=	"Siіa +5";
+const string NAME_LearnStrength_10	=	"Siіa +10";
+const string NAME_LearnStrength_20	=	"Siіa +20";
 
-const string NAME_LearnDexterity_1	=	"Ловкость +1";
-const string NAME_LearnDexterity_5	=	"Ловкость +5";
-const string NAME_LearnDexterity_10	=	"Ловкость +10";
-const string NAME_LearnDexterity_20	=	"Ловкость +20";
+const string NAME_LearnDexterity_1	=	"Zrкcznoњж +1";
+const string NAME_LearnDexterity_5	=	"Zrкcznoњж +5";
+const string NAME_LearnDexterity_10	=	"Zrкcznoњж +10";
+const string NAME_LearnDexterity_20	=	"Zrкcznoњж +20";
 
-const string NAME_LearnMana_1		=	"Мана +1";
-const string NAME_LearnMana_5		=	"Мана +5";
-const string NAME_LearnMana_10		=	"Мана +10";
-const string NAME_LearnMana_20		=	"Мана +20";
+const string NAME_LearnMana_1		=	"Mana +1";
+const string NAME_LearnMana_5		=	"Mana +5";
+const string NAME_LearnMana_10		=	"Mana +10";
+const string NAME_LearnMana_20		=	"Mana +20";
 
-const string NAME_Learn1h_1			=	"Одноручный меч, уровень 1";
-const string NAME_Learn1h_2			=	"Одноручный меч, уровень 2";
-const string NAME_Learn2h_1			=	"Двуручный меч, уровень 1";
-const string NAME_Learn2h_2			=	"Двуручный меч, уровень 1";
+const string NAME_Learn1h_1			=	"Broс jednorкczna, poziom 1";
+const string NAME_Learn1h_2			=	"Broс jednorкczna, poziom 2";
+const string NAME_Learn2h_1			=	"Broс dwurкczna, poziom 1";
+const string NAME_Learn2h_2			=	"Broс dwurкczna, poziom 2";
 
-const string NAME_LearnBow_1		=	"Лук, уровень 1";
-const string NAME_LearnBow_2		=	"Лук, уровень 2";
-const string NAME_LearnCrossbow_1	=	"Арбалет, уровень 1";
-const string NAME_LearnCrossbow_2	=	"Арбалет, уровень 2";
+const string NAME_LearnBow_1		=	"Јuk, poziom 1";
+const string NAME_LearnBow_2		=	"Јuk, poziom 2";
+const string NAME_LearnCrossbow_1	=	"Kusza, poziom 1";
+const string NAME_LearnCrossbow_2	=	"Kusza, poziom 2";
 
-const string NAME_LearnMage_1		=	"Первый круг магии";
-const string NAME_LearnMage_2		=	"Второй круг магии";
-const string NAME_LearnMage_3		=	"Третий круг магии";
-const string NAME_LearnMage_4		=	"Четвертый круг магии";
-const string NAME_LearnMage_5		=	"Пятый круг магии";
-const string NAME_LearnMage_6		=	"Шестой круг магии";
+const string NAME_LearnMage_1		=	"Pierwszy kr№g magii";
+const string NAME_LearnMage_2		=	"Drugi kr№g magii";
+const string NAME_LearnMage_3		=	"Trzeci kr№g magii";
+const string NAME_LearnMage_4		=	"Czwarty kr№g magii";
+const string NAME_LearnMage_5		=	"Pi№ty kr№g magii";
+const string NAME_LearnMage_6		=	"Szуsty kr№g magii";
 
-const string NAME_LearnPickpocket_1	=	"Кража, уровень 1";
-const string NAME_LearnPickpocket_2	=	"Кража, уровень 2";
-const string NAME_LearnPicklock_1	=	"Вскрывание замков, уровень 1";
-const string NAME_LearnPicklock_2	=	"Вскрывание замков, уровень 2";
+const string NAME_LearnPickpocket_1	=	"Kradzieї, poziom 1";
+const string NAME_LearnPickpocket_2	=	"Kradzieї, poziom 2";
+const string NAME_LearnPicklock_1	=	"Otwieranie zamkуw, poziom 1";
+const string NAME_LearnPicklock_2	=	"Otwieranie zamkуw, poziom 2";
 
-const string NAME_LearnAcrobat		=	"Акробатика";
-const string NAME_LearnSneak		=	"Подкрадывание";
+const string NAME_LearnAcrobat		=	"Akrobatyka";
+const string NAME_LearnSneak		=	"Skradanie siк";
 
-const string NAME_RaiseStrength		=	"Сила +";
-const string NAME_RaiseDexterity	=	"Ловкость +";
-const string NAME_RaiseStrDex		=	"Сила и ловкость +";
-const string NAME_RaiseManaMax		=	"Максимальная мана +";
-const string NAME_RaiseHealthMax	=	"Максимальная жизнь +";
+const string NAME_RaiseStrength		=	"Siіa +";
+const string NAME_RaiseDexterity	=	"Zrкcznoњж +";
+const string NAME_RaiseStrDex		=	"Siіa i Zrкcznoњж +";
+const string NAME_RaiseManaMax		=	"Maksymalna mana +";
+const string NAME_RaiseHealthMax	=	"Maksymalne PЇ +";
 
 //---------------- MH: fьr B_BuildBuyArmorString ----------------------------
 
-const string NAME_CorristoHighRobe	= 	"Господин мой, я хочу носить облачение высших магов Огня.";
-const string NAME_SaturasHighRobe	= 	"Облачение высших магов";
-const string NAME_DiegoHeavyShadows	=	"Тяжелый доспех призраков. Защита: от оружия 40, от стрел 5, от огня 20";
-const string NAME_StoneHeavyGuards	= 	"Тяжелый доспех стражника. Защита: от оружия 70, от стрел 10, от огня 35";
-const string NAME_StoneGuards		= 	"Доспех стражника. Защита: от оружия 55, от стрел 10, от огня 25";
-const string NAME_WolfBandits		= 	"Доспех вора. Защита: от оружия 35, от стрел 5, от огня 15"; 
-const string NAME_WolfHeavyBandits	= 	"Тяжелый доспех вора. Защита: от оружия 40, от стрел 5, от огня 20";
-const string NAME_LeeMercs			= 	"Доспех наемника. Защита: от оружия 55, от стрел 10, от огня 25";
-const string NAME_LeeHeavyMercs		= 	"Тяжелый доспех наемника. Защита: от оружия 70, от стрел 10, от огня 35";
-const string NAME_FiskLightDiggers	= 	"Простые штаны рудокопа. Защита: от оружия 10, от огня 5";
-const string NAME_FiskDiggers		= 	"Штаны рудокопа. Защита: от оружия 15, от огня 5";
-const string NAME_GorNaTothHeavyTpl = 	"Тяжелый доспех стража. Защита: от оружия 70, от стрел 10, от огня 35";
-const string NAME_GorNaTothTpl 		=	"Доспех стража. Защита: от оружия 55, от стрел 10, от огня 25";
-const string NAME_TorwachenPsiRock	=	"Набедренная повязка. Защита: от оружия 15, от огня 10";
+const string NAME_CorristoHighRobe	= 	"Mistrzu, chciaіbym nosiж szatк Arcymaga Ognia.";
+const string NAME_SaturasHighRobe	= 	"Szata Arcymaga";
+const string NAME_DiegoHeavyShadows	=	"Ciкїka Zbroja Cienia. Broс 40, Pociski 5, Ogieс 20";
+const string NAME_StoneHeavyGuards	= 	"Ciкїka Zbroja Straїnika. Broс 70, Pociski 10, Ogieс 35";
+const string NAME_StoneGuards		= 	"Zbroja Straїnika. Broс 55, Pociski 10, Ogieс 25";
+const string NAME_WolfBandits		= 	"Pancerz Szkodnika. Broс 35, Pociski 5, Ogieс 15";
+const string NAME_WolfHeavyBandits	= 	"Ciкїki Pancerz Szkodnika. Broс 40, Pociski 5, Ogieс 20";
+const string NAME_LeeMercs			= 	"Pancerz Najemnika. Broс 55, Pociski 10, Ogieс 25";
+const string NAME_LeeHeavyMercs		= 	"Ciкїki Pancerz Najemnika. Broс 70, Pociski 10, Ogieс 35";
+const string NAME_FiskLightDiggers	= 	"Lekkie Spodnie Kopacza. Broс 10, Ogieс 5";
+const string NAME_FiskDiggers		= 	"Spodnie Kopacza. Broс 15, Ogieс 5";
+const string NAME_GorNaTothHeavyTpl = 	"Ciкїka Zbroja Њwi№tynna. Broс 70, Pociski 10, Ogieс 35";
+const string NAME_GorNaTothTpl 		=	"Zbroja Њwi№tynna. Broс 55, Pociski 10, Ogieс 25";
+const string NAME_TorwachenPsiRock	=	"Przepaska. Broс 15, Ogieс 10";
 
 
 
@@ -609,14 +609,14 @@ const string MENU_TEXT_NEEDS_APPLY		= "";
 
 // Text, der erscheint, wenn ein Restart des Spiels notwendig ist (Grafikkartebauswahl).
 // Maximal ca. 60 Zeichen, da nur eine Zeile Platz!
-const string MENU_TEXT_NEEDS_RESTART	= "Некоторые настройки вступят в силу только после перезагрузки.";
+const string MENU_TEXT_NEEDS_RESTART	= "Czкњж zmian wejdzie w їycie po zrestartowaniu komputera.";
 
 //
 //	TRADE MANAGER
 //
-const string STR_INFO_TRADE_ACCEPT						= "Принять"				;
-const string STR_INFO_TRADE_RESET						= "Отказаться"			;
-const string STR_INFO_TRADE_EXIT						= "Назад"				;
+const string STR_INFO_TRADE_ACCEPT						= "Przyjmij"			;
+const string STR_INFO_TRADE_RESET						= "Odrzuж"			;
+const string STR_INFO_TRADE_EXIT						= "WSTECZ"			;
 
 const string STR_BADENIXE = "Badenixe";
 
@@ -624,15 +624,15 @@ const string STR_BADENIXE = "Badenixe";
 // B_Kapitelwechsel
 // ****************
 
-const string KapWechsel_1			= "Глава 1"						;
-const string KapWechsel_1_Text		= "Добро пожаловать!"			;
-const string KapWechsel_2			= "Глава 2"						;
-const string KapWechsel_2_Text		= "Пещеры ползунов"				;
-const string KapWechsel_3			= "Глава 3"						;
-const string KapWechsel_3_Text		= "Артефакты древних сил"		;
-const string KapWechsel_4			= "Глава 4"						;
-const string KapWechsel_4_Text		= "Ксардас"						;
-const string KapWechsel_5			= "Глава 5"						;
-const string KapWechsel_5_Text		= "Хранители портала"			;
-const string KapWechsel_6			= "Глава 6"						;
-const string KapWechsel_6_Text		= "Логово Спящего"				;
+const string KapWechsel_1			= "Rozdziaі 1"					;
+const string KapWechsel_1_Text		= "Witamy w Kolonii!"			;
+const string KapWechsel_2			= "Rozdziaі 2"					;
+const string KapWechsel_2_Text		= "Gniazdo peіzaczy"			;
+const string KapWechsel_3			= "Rozdziaі 3"					;
+const string KapWechsel_3_Text		= "Staroїytna magia"			;
+const string KapWechsel_4			= "Rozdziaі 4"					;
+const string KapWechsel_4_Text		= "Xardas"						;
+const string KapWechsel_5			= "Rozdziaі 5"					;
+const string KapWechsel_5_Text		= "Straїnicy portalu" 			;
+const string KapWechsel_6			= "Rozdziaі 6"					;
+const string KapWechsel_6_Text		= "Leїe Њni№cego"				;
