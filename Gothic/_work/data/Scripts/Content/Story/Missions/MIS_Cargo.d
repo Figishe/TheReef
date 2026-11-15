@@ -76,11 +76,11 @@ func void DIA_Baron_AscentLevel2HarpiesCrossbow_Info()
 	TRIA_Wait();
 	AI_StopLookAt(self);
 	AI_TurnToNpc(self, Baron); // TRIA magic: look at Rigger really
-	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_CROSSBOW_00_10"); //Гарпии - не помеха.
-	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_CROSSBOW_01_10"); //Пара болтов - и они будут бултыхаться в море.
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_CROSSBOW_00_10"); //Harpie nas nie zatrzymaj№.
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_CROSSBOW_01_10"); //Parк beіtуw i bкd№ siк pluskaж w morzu.
 	AI_StopLookAt(self);
 	AI_TurnToNpc(self, hero);
-	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_CROSSBOW_02_10"); //Вперед! Держитесь за мной!
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_CROSSBOW_02_10"); //Naprzуd! Trzymajcie siк za mn№!
 
 	TRIA_Finish();
 	AI_Function(hero, DIA_AscentLevel2Harpies_StartBaronFirstMovement);
@@ -90,11 +90,11 @@ func void DIA_Baron_AscentLevel2HarpiesAttackHeroFirst_Info()
 {
 	Info_ClearChoices(DIA_Rigger_AscentLevel2HarpiesReport);
 	AI_TurnToNpc(other, self);
-	AI_Output(other, self, "DIA_BARON_ASCENT_LEVEL2_HARPIES_ATTACK_HERO_1ST_00_15"); //Я пойду впереди.
+	AI_Output(other, self, "DIA_BARON_ASCENT_LEVEL2_HARPIES_ATTACK_HERO_1ST_00_15"); //Pуjdк przodem.
 	AI_WaitTillEnd(self, hero);
 	AI_TurnToNpc(self, Rigger);
-	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_ATTACK_HERO_1ST_01_10"); //Вот видите? Даже не пришлось тянуть жребий.
-	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_ATTACK_HERO_1ST_02_10"); //Мы пойдем следом.
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_ATTACK_HERO_1ST_01_10"); //Widzicie? Nawet nie trzeba byіo ci№gn№ж losуw.
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_ATTACK_HERO_1ST_02_10"); //Pуjdziemy za tob№.
 
 	TRIA_Finish();
 	AI_Function(hero, DIA_AscentLevel2Harpies_StartHeroFirstMovement);
@@ -104,15 +104,15 @@ func void DIA_Baron_AscentLevel2HarpiesAttackBaronFirst_Info()
 {
 	Info_ClearChoices(DIA_Rigger_AscentLevel2HarpiesReport);
 	AI_TurnToNpc(other, self);
-	AI_Output(other, self, "DIA_BARON_ASCENT_LEVEL2_HARPIES_ATTACK_BARON_1ST_00_15"); //Я тоже первым не хочу.
+	AI_Output(other, self, "DIA_BARON_ASCENT_LEVEL2_HARPIES_ATTACK_BARON_1ST_00_15"); //Ja teї nie chcк iњж pierwszy.
 
 	TRIA_Next(Rigger);
 	TRIA_Wait();
 	AI_TurnToNpc(self, Baron);
 
 	TRIA_Next(Baron);
-	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_ATTACK_BARON_1ST_01_10"); //Вы же не решили отказаться от миссии в последний момент?
-	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_ATTACK_BARON_1ST_02_10"); //Ладно, я пойду впереди. Не отставайте!
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_ATTACK_BARON_1ST_01_10"); //Chyba nie zamierzacie siк wycofaж w ostatniej chwili?
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_ATTACK_BARON_1ST_02_10"); //Dobrze, pуjdк przodem. Nie zostawajcie w tyle!
 
 	TRIA_Finish();
 	AI_Function(hero, DIA_AscentLevel2Harpies_StartBaronFirstMovement);
@@ -123,21 +123,21 @@ func void DIA_Baron_AscentLevel2HarpiesNoCrossbow_Info()
 	TRIA_Next(Baron);
 	TRIA_Wait();
 	AI_TurnToNpc(self, Baron); // TRIA swap magic - look at Rigger
-	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_NO_CROSSBOW_00_10"); //Придется пробиваться. Других вариантов нет.
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_NO_CROSSBOW_00_10"); //Przebijemy siк. Nie mamy innego wyjњcia.
 	AI_TurnToNpc(self, hero);
-	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_NO_CROSSBOW_01_10"); //Главное - не давайте им себя окружить.
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_NO_CROSSBOW_01_10"); //Tylko nie dajcie siк otoczyж.
 
 	TRIA_Next(Rigger);
-	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_LETS_ATTACK_00_05"); //Я первым не полезу туда. А вы уж между собой решайте.
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_LETS_ATTACK_00_05"); //Ja tam pierwszy nie wіaїк. Sami siк dogadajcie.
 
 	TRIA_Next(Baron);
 	TRIA_Wait();	
 	AI_StopLookAt(self);
 	AI_TurnToNpc(self, Baron); // TRIA swap magic - look at Rigger
-	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_LETS_ATTACK_01_10"); //Ладно, не лезь, никто тебя палками и не гонит.
-	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_LETS_ATTACK_02_10"); //Ты, главное, веревки береги.
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_LETS_ATTACK_01_10"); //Dobrze, zostaс. Nikt ciк tam kijem nie pкdzi.
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_LETS_ATTACK_02_10"); //Ty przede wszystkim pilnuj lin.
 	AI_TurnToNpc(self, hero);
-	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_LETS_ATTACK_03_10"); //Ну что?
+	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_HARPIES_LETS_ATTACK_03_10"); //No i co?
 	
 	TRIA_Next(Rigger);
 	TRIA_Wait();
@@ -146,8 +146,8 @@ func void DIA_Baron_AscentLevel2HarpiesNoCrossbow_Info()
 	TRIA_Next(Baron);
 	TRIA_Wait();
 
-	Info_AddChoice(DIA_Rigger_AscentLevel2HarpiesReport, "Я пойду впереди.", DIA_Baron_AscentLevel2HarpiesAttackHeroFirst_Info);
-	Info_AddChoice(DIA_Rigger_AscentLevel2HarpiesReport, "Я тоже первым не хочу.", DIA_Baron_AscentLevel2HarpiesAttackBaronFirst_Info);
+	Info_AddChoice(DIA_Rigger_AscentLevel2HarpiesReport, "Pуjdк przodem.", DIA_Baron_AscentLevel2HarpiesAttackHeroFirst_Info);
+	Info_AddChoice(DIA_Rigger_AscentLevel2HarpiesReport, "Ja teї nie chcк iњж pierwszy.", DIA_Baron_AscentLevel2HarpiesAttackBaronFirst_Info);
 };
 
 instance DIA_Rigger_AscentLevel2HarpiesReport (C_INFO)
@@ -189,13 +189,13 @@ func void DIA_Rigger_AscentLevel2HarpiesReport_Info()
 
 	TRIA_Next(Rigger);
 	TRIA_Wait();
-	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_HARPIES_REPORT_00_05"); //Дальше я вперед вас не полезу. Там гарпии.
+	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_HARPIES_REPORT_00_05"); //Dalej przed wami nie pуjdк. Tam s№ harpie.
 	AI_TurnToNpc(self, other);
 	AI_RiggerMoral_AddFear(self, 5); // Chapter 3: harpie fear
-	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_HARPIES_REPORT_01_05"); //Они меня одного раздерут.
+	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_HARPIES_REPORT_01_05"); //Samego rozszarpi№ mnie na strzкpy.
 	Log_CreateTopic(TOPIC_CARGO, LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_CARGO, LOG_RUNNING);
-	AI_LogToDiary(TOPIC_CARGO, "Мы добрались до корабля, но гарпии захватили его раньше нас. Нужно расчистить путь, а потом искать груз.");
+	AI_LogToDiary(TOPIC_CARGO, "Dotarliњmy do statku, ale harpie zajкіy go przed nami. Trzeba oczyњciж drogк, a potem poszukaж іadunku.");
 	AI_TurnToNpc(self, Baron);
 
 	if (Npc_HasItems(Baron, ItRw_Crossbow_Baron) > 0)
@@ -236,16 +236,16 @@ func void DIA_Baron_ShipHarpiesDefeated_Info()
 	AI_TurnToNpc(Rigger, Baron);
 	TRIA_Invite(Rigger);
 	TRIA_Start();
-	AI_Output(self, other, "DIA_BARON_SHIP_HARPIES_DEFEATED_00_10"); //Остальные твари решили не высовываться. Тем лучше для них.
-	AI_Output(self, other, "DIA_BARON_SHIP_HARPIES_DEFEATED_01_10"); //Идем, нам нужно выбраться на корму.
+	AI_Output(self, other, "DIA_BARON_SHIP_HARPIES_DEFEATED_00_10"); //Reszta paskud postanowiіa siк nie wychylaж. Tym lepiej dla nich.
+	AI_Output(self, other, "DIA_BARON_SHIP_HARPIES_DEFEATED_01_10"); //Idziemy. Musimy dostaж siк na rufк.
 	TRIA_Next(Rigger);
-	AI_Output(self, other, "DIA_BARON_SHIP_HARPIES_DEFEATED_02_05"); //На корму? А груз не в трюме?
+	AI_Output(self, other, "DIA_BARON_SHIP_HARPIES_DEFEATED_02_05"); //Na rufк? A іadunek nie jest w іadowni?
 	TRIA_Next(Baron);
 	TRIA_Wait();
 	AI_TurnToNpc(self, Rigger);
-	AI_Output(self, other, "DIA_BARON_SHIP_HARPIES_DEFEATED_03_10"); //Вы все увидите.
-	Log_AddEntry(TOPIC_GLOBAL, "Барон даже не взглянул на груз в трюме. Ведет нас на корму. Похоже, он с самого начала знал, где искать.");
-	AI_LogToDiary(TOPIC_CARGO, "С гарпиями разобрались. Барон ведет нас на корму. Похоже, он с самого начала знал, где искать.");
+	AI_Output(self, other, "DIA_BARON_SHIP_HARPIES_DEFEATED_03_10"); //Zaraz sami zobaczycie.
+	Log_AddEntry(TOPIC_GLOBAL, "Baron nawet nie spojrzaі na іadunek w іadowni. Prowadzi nas na rufк. Wygl№da na to, їe od pocz№tku wiedziaі, gdzie szukaж.");
+	AI_LogToDiary(TOPIC_CARGO, "Rozprawiliњmy siк z harpiami. Baron prowadzi nas na rufк. Wygl№da na to, їe od pocz№tku wiedziaі, gdzie szukaж.");
 	TRIA_Finish();
 	AI_StopProcessInfos(self);
 };
@@ -263,7 +263,7 @@ func int CARGO_SHIP_DOOR_USE_CONDITION()
 		return true;
 	};
 
-	AI_Output(hero, NULL, "DIA_BARON_SHIP_DOOR_USE_COMMENT_00_15"); //Не поддается.
+	AI_Output(hero, NULL, "DIA_BARON_SHIP_DOOR_USE_COMMENT_00_15"); //Ani drgnie.
 
 	if !Cargo_ShipDoorTried
 	{
@@ -310,7 +310,7 @@ func void Cargo_RiggerClimbOutDone()
 
 func void ZS_Cargo_RiggerClimbOutAfterTeleport()
 {
-	AI_Output(Rigger, null, "DIA_RIGGER_SHIP_DOOR_UNBLOCKED_00_05"); //Балкой привалило.
+	AI_Output(Rigger, null, "DIA_RIGGER_SHIP_DOOR_UNBLOCKED_00_05"); //Belka je przygniotіa.
 	AI_Function_NS(Rigger, Snd_Play3D, Rigger, "PILLAR_CRASH");
 	AI_Wait(Rigger, 1);
 	AI_AlignToWP(Rigger);
@@ -320,7 +320,7 @@ func void ZS_Cargo_RiggerClimbOutAfterTeleport()
 	AI_WaitTillEnd(Baron, Rigger);
 	AI_TurnToNpc(Baron, Rigger);
 	AI_Wait(Baron, 2);
-	AI_Output(Baron, null, "DIA_RIGGER_SHIP_DOOR_UNBLOCKED_01_10"); //Вперед, на корму.
+	AI_Output(Baron, null, "DIA_RIGGER_SHIP_DOOR_UNBLOCKED_01_10"); //Naprzуd, na rufк!
 	AI_Function(Baron, Cargo_RiggerClimbOutDone);
 };
 
@@ -381,15 +381,15 @@ func void DIA_Baron_ShipDoorBlocked_Info()
 	TRIA_Invite(Rigger);
 	TRIA_Start();
 
-	AI_Output(self, other, "DIA_RIGGER_SHIP_DOOR_BLOCKED_00_10"); //Нам нужно выбраться на палубу!
-	AI_Output(other, self, "DIA_RIGGER_SHIP_DOOR_BLOCKED_01_15"); //Дверь заклинило.
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DOOR_BLOCKED_00_10"); //Musimy wydostaж siк na pokіad!
+	AI_Output(other, self, "DIA_RIGGER_SHIP_DOOR_BLOCKED_01_15"); //Drzwi siк zaciкіy.
 
 	TRIA_Next(Rigger);
 	TRIA_Wait();
 	AI_TurnToNpc(self, Rigger); // TRIA magic swap
-	AI_Output(self, other, "DIA_RIGGER_SHIP_DOOR_BLOCKED_02_05"); //Я попробую залезть через пролом в потолке.
-	AI_Output(self, other, "DIA_RIGGER_SHIP_DOOR_BLOCKED_03_05"); //Подождите пока. Я быстро.
-	AI_LogToDiary(TOPIC_CARGO, "Дверь на палубу заклинило. Канат попробует пролезть через пролом в потолке и открыть ее с другой стороны.");
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DOOR_BLOCKED_02_05"); //Sprуbujк siк przecisn№ж przez wyіom w suficie.
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DOOR_BLOCKED_03_05"); //Zaczekajcie tu. Zaraz wracam.
+	AI_LogToDiary(TOPIC_CARGO, "Drzwi na pokіad siк zaciкіy. Wкzeі sprуbuje przecisn№ж siк przez wyіom w suficie i otworzyж je z drugiej strony.");
 	AI_StopLookAt(self);
 
 	TRIA_Finish();
@@ -415,10 +415,10 @@ func int DIA_Baron_ShipDoorWait_Condition()
 
 func void DIA_Baron_ShipDoorWait_Info()
 {
-	AI_Output(self, other, "DIA_BARON_SHIP_DOOR_WAIT_00_10"); //Если не выйдет у него - будем выбивать дверь.
-	AI_Output(self, other, "DIA_BARON_SHIP_DOOR_WAIT_01_10"); //Досюда добрались - дело за малым.
-	AI_Output(self, other, "DIA_BARON_SHIP_DOOR_WAIT_02_10"); //А там и твои навыки могут пригодиться. С лебедкой совладаешь?
-	AI_Output(hero, self, "DIA_BARON_SHIP_DOOR_WAIT_03_15"); //Совладаю.
+	AI_Output(self, other, "DIA_BARON_SHIP_DOOR_WAIT_00_10"); //Jeњli mu siк nie uda, wywaїymy drzwi.
+	AI_Output(self, other, "DIA_BARON_SHIP_DOOR_WAIT_01_10"); //Zaszliњmy aї tutaj. Zostaі drobiazg.
+	AI_Output(self, other, "DIA_BARON_SHIP_DOOR_WAIT_02_10"); //Tam mog№ siк przydaж twoje umiejкtnoњci. Poradzisz sobie z wci№gark№?
+	AI_Output(hero, self, "DIA_BARON_SHIP_DOOR_WAIT_03_15"); //Poradzк sobie.
 	AI_StopProcessInfos(self);
 	Npc_ExchangeRoutine(Baron, "cargo_blocked_door_wait");
 };
@@ -489,10 +489,10 @@ func void DIA_Baron_ChainFirstLook_Info()
 	AI_WaitTillEnd(hero, self);
 	AI_TurnToNpc(hero, self);
 	AI_Wait(self, 1);
-	AI_Output(self, other, "DIA_BARON_CHAIN_FIRST_LOOK_00_10"); //Боцман! Проверь лебедку. Это по твоей части.
-	AI_Output(self, other, "DIA_BARON_CHAIN_FIRST_LOOK_01_10"); //Есть ход цепи? Груз на ней закреплен?
-	AI_LogToDiary(TOPIC_CARGO, "С кормы свисает цепь. Барон велел проверить лебедку и посмотреть, держится ли на цепи груз.");
-	AI_Output(other, self, "DIA_BARON_CHAIN_FIRST_LOOK_02_15"); //Посмотрю, выйдет ли.
+	AI_Output(self, other, "DIA_BARON_CHAIN_FIRST_LOOK_00_10"); //Bosmanie! Sprawdџ wci№garkк. To twoja dziaіka.
+	AI_Output(self, other, "DIA_BARON_CHAIN_FIRST_LOOK_01_10"); //Јaсcuch siк przesuwa? Јadunek jest do niego przymocowany?
+	AI_LogToDiary(TOPIC_CARGO, "Z rufy zwisa іaсcuch. Baron kazaі mi sprawdziж wci№garkк i zobaczyж, czy іadunek wci№ї trzyma siк іaсcucha.");
+	AI_Output(other, self, "DIA_BARON_CHAIN_FIRST_LOOK_02_15"); //Sprawdzк, czy da siк ruszyж.
 	AI_StopProcessInfos(self);
 };	
 
@@ -515,86 +515,86 @@ func void MIS_Cargo_StartChainDescent()
 func void MIS_Cargo_PlayChainNeedDescent(var int winchTried)
 {
 	TRIA_Next(Baron);
-	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_00_10"); //На удачу тут полагаться не стоит.
+	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_00_10"); //Nie ma co liczyж na szczкњcie.
 
 	TRIA_Next(Rigger);
 	TRIA_Wait();
 	AI_LookAtNpc(self, Rigger);
-	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_00_05"); //Так а что там на цепи?
+	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_00_05"); //No wiкc co jest na tym іaсcuchu?
 
 	TRIA_Next(Baron);
 	TRIA_Wait();
 	AI_LookAtNpc(self, Rigger);
-	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_01_10"); //Там — тот груз, ради которого мы здесь.
-	AI_LogToDiary(TOPIC_GLOBAL, "Барон признал, что груз, ради которого мы здесь - закреплен на цепи. И сейчас он висит на этой цепи под кораблем, если вообще не сорвался. Придется спуститься под корабль, чтобы осмотреть конец цепи.");
+	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_01_10"); //Јadunek, po ktуry tu przyszliњmy.
+	AI_LogToDiary(TOPIC_GLOBAL, "Baron przyznaі, їe іadunek, po ktуry tu przyszliњmy, byі przymocowany do іaсcucha. Teraz wisi pod statkiem, o ile siк nie urwaі. Trzeba zejњж pod statek i obejrzeж koniec іaсcucha.");
 
 	if (RiggerFoliantTheory == RIGGER_FOLIANT_THEORY_BEAST)
 	{
 		TRIA_Next(Rigger);
 		TRIA_Wait();
 		AI_LookAtNpc(self, Rigger);
-		AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_FEAR_00_05"); //Груз на цепи? Что это за груз такой? Бестия морская?
+		AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_FEAR_00_05"); //Јadunek na іaсcuchu? Co to za іadunek? Morska bestia?
 
 		TRIA_Next(Baron);
 		TRIA_Wait();
 		AI_LookAtNpc(self, Rigger);
-		AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_FEAR_01_10"); //Даже не знаю, как тебе такое в голову пришло.
+		AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_FEAR_01_10"); //Nawet nie wiem, sk№d ci to przyszіo do gіowy.
 
 		TRIA_Next(Rigger);
 		TRIA_Wait();
 		AI_LookAtNpc(self, Rigger);
-		AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_FEAR_02_05"); //Когда видишь корабль, нанизанный на скалу - и не такое подумаешь.
+		AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_FEAR_02_05"); //Jak widzisz statek nabity na skaік, jeszcze dziwniejsze rzeczy przychodz№ ci do gіowy.
 	}
 	else
 	{
 		TRIA_Next(Rigger);
 		TRIA_Wait();
 		AI_LookAtNpc(self, Rigger);
-		AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_GREED_00_05"); //Груз на цепи? Что это за груз такой? Золотой якорь?
+		AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_GREED_00_05"); //Јadunek na іaсcuchu? Co to za іadunek? Zіota kotwica?
 
 		TRIA_Next(Baron);
 		TRIA_Wait();
 		AI_LookAtNpc(self, Rigger);
-		AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_GREED_01_10"); //Даже не знаю, что на это отвечать.
+		AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_GREED_01_10"); //Nawet nie wiem, co ci na to odpowiedzieж.
 	};
 
 	TRIA_Next(Rigger);
 	TRIA_Wait();
 	AI_LookAtNpc(self, Rigger);
-	AI_Output(self, other, "DIA_RIGGER_CHAIN_CARGO_NOW_BELOW_00_05"); //Если на цепи что-то и было, то это что-то теперь болтается под кораблем.
-	AI_Output(self, other, "DIA_RIGGER_CHAIN_CARGO_NOW_BELOW_01_05"); //Если вообще не сорвалось в море.
+	AI_Output(self, other, "DIA_RIGGER_CHAIN_CARGO_NOW_BELOW_00_05"); //Jeњli coњ byіo na іaсcuchu, to teraz dynda pod statkiem.
+	AI_Output(self, other, "DIA_RIGGER_CHAIN_CARGO_NOW_BELOW_01_05"); //O ile w ogуle nie wpadіo do morza.
 
 	if winchTried
 	{
-		AI_Output(other, self, "DIA_BARON_CHAIN_NEED_DESCENT_01_15"); //Если ее заклинило, а мы надавим — цепь может оборваться.
+		AI_Output(other, self, "DIA_BARON_CHAIN_NEED_DESCENT_01_15"); //Jeњli wci№garka siк zaciкіa, a my uїyjemy siіy, іaсcuch moїe siк zerwaж.
 	}
 	else
 	{
-		AI_Output(other, self, "DIA_BARON_CHAIN_NEED_DESCENT_02_15"); //Нам не видно, как идет цепь. Если будем поднимать вслепую - груз может сорваться.
+		AI_Output(other, self, "DIA_BARON_CHAIN_NEED_DESCENT_02_15"); //Nie widzimy, ktуrкdy biegnie іaсcuch. Jeњli zaczniemy ci№gn№ж na њlepo, іadunek moїe spaњж.
 	};
 
-	AI_Output(other, self, "DIA_BARON_CHAIN_NEED_DESCENT_03_15"); //Тут нужно больше времени, чтобы разобраться.
+	AI_Output(other, self, "DIA_BARON_CHAIN_NEED_DESCENT_03_15"); //Potrzebujк wiкcej czasu, їeby siк w tym rozeznaж.
 
 	TRIA_Next(Rigger);
 	TRIA_Wait();
 	AI_LookAtNpc(self, other);
-	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_04_05"); //Тебе виднее, конечно.
+	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_04_05"); //Ty siк na tym znasz.
 
 	TRIA_Next(Baron);
 	TRIA_Wait();
 	AI_LookAtNpc(self, other);
-	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_05_10"); //Нужно спускаться под корабль и смотреть на состояние цепи.
-	AI_LogToDiary(TOPIC_CARGO, "Барон признал, что нужный ему груз висит на цепи. С палубы его не видно. Надо спуститься под корабль и посмотреть, уцелел ли он.");
+	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_05_10"); //Musimy zejњж pod statek i sprawdziж stan іaсcucha.
+	AI_LogToDiary(TOPIC_CARGO, "Baron przyznaі, їe іadunek, ktуrego szuka, wisi na іaсcuchu. Z pokіadu go nie widaж. Trzeba zejњж pod statek i sprawdziж, czy іadunek ocalaі.");
 
 	TRIA_Next(Rigger);
 	TRIA_Wait();
 	AI_LookAtNpc(self, Rigger);
-	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_06_05"); //Похоже, это единственный вариант узнать, что же там такое.
+	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_06_05"); //Chyba tylko tak siк dowiemy, co tam wіaњciwie jest.
 
 	TRIA_Next(Baron);
 	TRIA_Wait();
 	AI_LookAtNpc(self, Rigger);
-	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_07_10"); //Без болтовни! Время идет. За дело.
+	AI_Output(self, other, "DIA_BARON_CHAIN_NEED_DESCENT_07_10"); //Doњж gadania! Czas ucieka. Do roboty.
 	AI_StopLookAt(self);
 };
 
@@ -627,12 +627,12 @@ func void DIA_Baron_ChainStuckReport_Info()
 	TRIA_Next(Rigger);
 	TRIA_Wait();
 	AI_TurnToNpc(self, hero);
-	AI_Output(self, other, "DIA_RIGGER_CHAIN_STUCK_REPORT_01_05"); //Давай крутанем сильнее! Может, цепь проскочит.
+	AI_Output(self, other, "DIA_RIGGER_CHAIN_STUCK_REPORT_01_05"); //Zakrкжmy mocniej! Moїe іaсcuch przeskoczy.
 
 	TRIA_Next(Baron);
 	TRIA_Wait();
 	AI_TurnToNpc(self, Rigger);
-	AI_Output(self, other, "DIA_RIGGER_CHAIN_STUCK_REPORT_02_10"); //Нет! Лебедку не трогать!
+	AI_Output(self, other, "DIA_RIGGER_CHAIN_STUCK_REPORT_02_10"); //Nie! Nie ruszaж wci№garki!
 
 	MIS_Cargo_PlayChainNeedDescent(true);
 
@@ -660,7 +660,7 @@ func void TRIGGER_SHIP_DESCENT()
 
 	LogOnscreen("TRIGGER_SHIP_DESCENT: set Cargo_ChainTryIgnored");
 	Cargo_ChainTryIgnored = true;
-	AI_Output(hero, NULL, "DIA_BARON_CHAIN_BETTER_GO_DOWN_00_15"); //Лучше посмотрю, что там снизу!
+	AI_Output(hero, NULL, "DIA_BARON_CHAIN_BETTER_GO_DOWN_00_15"); //Lepiej sprawdzк, co jest na dole!
 	MIS_Cargo_StartChainDescent();
 };
 
@@ -690,10 +690,10 @@ func void DIA_Baron_ChainOrderIgnored_Info()
 	TRIA_Invite(Rigger);
 	TRIA_Start();
 
-	AI_Output(self, other, "DIA_BARON_CHAIN_ORDER_IGNORED_00_10"); //Ты решил меня проигнорировать?
-	AI_Output(other, self, "DIA_BARON_CHAIN_ORDER_IGNORED_01_15"); //Поднимать груз вслепую небезопасно.
-	AI_Output(self, other, "DIA_BARON_CHAIN_ORDER_IGNORED_02_10"); //Впрочем, решение и правда было поспешным.
-	AI_Output(self, other, "DIA_BARON_CHAIN_ORDER_IGNORED_03_10"); //Пожалуй, я соглашусь.
+	AI_Output(self, other, "DIA_BARON_CHAIN_ORDER_IGNORED_00_10"); //Postanowiіeњ zignorowaж mуj rozkaz?
+	AI_Output(other, self, "DIA_BARON_CHAIN_ORDER_IGNORED_01_15"); //Podnoszenie іadunku na њlepo jest niebezpieczne.
+	AI_Output(self, other, "DIA_BARON_CHAIN_ORDER_IGNORED_02_10"); //W sumie rzeczywiњcie siк pospieszyіem.
+	AI_Output(self, other, "DIA_BARON_CHAIN_ORDER_IGNORED_03_10"); //Chyba przyznam ci racjк.
 
 	MIS_Cargo_PlayChainNeedDescent(false);
 
@@ -737,8 +737,8 @@ func void TRIGGER_SHIP_DESCENT_CAVE_CLIFF()
 	LogOnscreen("TRIGGER_SHIP_DESCENT_CAVE_CLIFF: Passed!");
 	MIS_Cargo_HeroesAdvancedToTheGrotto();
 
-	AI_Output(hero, null, "DIA_RIGGER_SHIP_DESCENT_CAVE_SLOPE_00_15"); //Подняться тут назад будет непросто.
-	AI_LogToDiary(TOPIC_CARGO, "Я съехал вниз по мокрым пещерным камням. Обратно так просто не взобраться. Надеюсь, пещера и правда выведет меня с другой стороны.");
+	AI_Output(hero, null, "DIA_RIGGER_SHIP_DESCENT_CAVE_SLOPE_00_15"); //Ciкїko bкdzie siк tкdy wdrapaж z powrotem.
+	AI_LogToDiary(TOPIC_CARGO, "Zsun№іem siк po mokrych skaіach w jaskini. Nieіatwo bкdzie siк wdrapaж z powrotem. Mam nadziejк, їe jaskinia rzeczywiњcie ma drugie wyjњcie.");
 };
 
 
@@ -774,7 +774,7 @@ func void DIA_Rigger_ShipDescent_Info()
 	AI_PointAt(self, "SHIP_DESCENT_CAVE_ENTRANCE");
 	AI_Wait(self, 2);
 
-	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_00_05"); //Пещера, кажется, ведет вниз...
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_00_05"); //Wygl№da na to, їe jaskinia prowadzi w dуі...
 	AI_StopPointAt(self);
 
 	TRIA_Next(Baron);
@@ -784,23 +784,23 @@ func void DIA_Rigger_ShipDescent_Info()
 	AI_TurnToNpc(hero, self);
 	AI_Wait(self, 0.5);
 	AI_TurnToNpc(self, Baron); // TRIA swap magic
-	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_01_10"); //Оттуда веет холодом. Значит, воздух проходит и там где-то есть второй выход.
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_01_10"); //Ci№gnie stamt№d chіodem. Jest przewiew, wiкc gdzieњ musi byж drugie wyjњcie.
 
 	TRIA_Next(Rigger);
 	TRIA_Wait();
 	AI_TurnToNpc(self, Baron);
-	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_02_05"); //Я через пещеру ни за что не полезу первым!
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_02_05"); //Za nic nie pуjdк pierwszy przez tк jaskiniк!
 
 	TRIA_Next(Baron);
 	TRIA_Wait();
 	AI_TurnToNpc(self, Baron); // TRIA swap magic
-	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_03_10"); //Давай, готовь тогда веревки. Здесь по скале спуститься можно?
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_03_10"); //To szykuj liny. Da siк tкdy zejњж po skale?
 
 	TRIA_Next(Rigger);
-	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_04_05"); //Спуститься можно. Но нужно время.
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_04_05"); //Da siк. Ale potrzeba czasu.
 
 	TRIA_Next(Baron);
-	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_05_10"); //Время, время... Времени мало. Скоро и солнце зайдет.
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_05_10"); //Czas, czas... Mamy go maіo. Sіoсce zaraz zajdzie.
 	AI_TurnToNpc(self, hero);
 
 	TRIA_Next(Rigger);
@@ -809,8 +809,8 @@ func void DIA_Rigger_ShipDescent_Info()
 	AI_WaitTillEnd(other, self);
 	AI_StopLookAt(self);
 	AI_TurnToNpc(other, self);
-	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_06_05"); //Что скажешь? Проверишь пока, может, есть путь через пещеру?
-	AI_Output(other, self, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_07_15"); //Ну, меня пещеры не пугают.
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_06_05"); //Co ty na to? Sprawdzisz w tym czasie, czy da siк przejњж jaskini№?
+	AI_Output(other, self, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_07_15"); //Mnie jaskinie nie przeraїaj№.
 
 	TRIA_Next(Baron);
 	TRIA_Wait();
@@ -818,26 +818,26 @@ func void DIA_Rigger_ShipDescent_Info()
 	AI_WaitTillEnd(other, self);
 	AI_TurnToNpc(self, other);
 	AI_TurnToNpc(other, self);
-	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_08_10"); //Тогда проверь, есть ли там спуск. Вдруг это будет проще.
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_08_10"); //Sprawdџ wiкc, czy da siк tamtкdy zejњж. Moїe tak bкdzie proњciej.
 	AI_TurnToNpc(self, Baron); // TRIA swap magic
 
 	TRIA_Next(Rigger);
 	TRIA_Wait();
 	AI_TurnToNpc(self, Baron);
 	AI_TurnToNpc(Baron, self);
-	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_RIGGER_PLAN_00_05"); //А я тогда корабельные ванты использую для спуска. Думаю, получится сделать из них лестницу.
-	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_RIGGER_PLAN_01_05"); //В общем, я назад на корабль - и обратно.
-	AI_LogToDiary(TOPIC_CARGO, "Канат попробует соорудить лестницу из корабельных вант, а я проверю путь через пещеру. Из нее тянет холодом, значит, где-то внизу может быть выход.");
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_RIGGER_PLAN_00_05"); //To ja wezmк wanty ze statku. Chyba da siк z nich zrobiж drabinк.
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_RIGGER_PLAN_01_05"); //Skoczк na statek i zaraz wrуcк.
+	AI_LogToDiary(TOPIC_CARGO, "Wкzeі sprуbuje zrobiж drabinк z want, a ja sprawdzк drogк przez jaskiniк. Ci№gnie z niej chіodem, wiкc gdzieњ na dole moїe byж wyjњcie.");
 
 	TRIA_Next(Baron);
 	TRIA_Wait();
 	AI_TurnToNpc(self, Baron); // TRIA swap magic
-	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_RIGGER_PLAN_02_10"); //Поторопись! Клянусь Инносом, если ты будешь шариться там, чтобы прикарманить что-то...
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_RIGGER_PLAN_02_10"); //Pospiesz siк! Na Innosa, jeњli bкdziesz siк tam szwendaі, їeby coњ sobie przywіaszczyж...
 
 	TRIA_Next(Rigger);
 	TRIA_Wait();
 	AI_TurnToNpc(self, Baron);
-	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_RIGGER_PLAN_03_05"); //Да понял я, понял! Я ни о чем таком и не думал.
+	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_RIGGER_PLAN_03_05"); //Dobra, rozumiem! Nawet mi to przez myњl nie przeszіo.
 
 	AI_StopLookAt(self);
 	TRIA_Finish();
@@ -859,7 +859,7 @@ instance DIA_Baron_CargoStatus (C_INFO)
 	information	= DIA_Baron_CargoStatus_Info;
 	permanent	= true;
 	important	= false;
-	description = "Каков план?";
+	description = "Jaki jest plan?";
 
 };
 
@@ -877,17 +877,17 @@ func void DIA_Baron_CargoStatus_Info()
 		// TODO:
 	} else if (Npc_KnowsInfo(hero, DIA_Rigger_ShipDescent))
 	{
-		AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_STATUS_ROPES_01_10"); //Пока он возится с веревками, проверь эту пещеру!
+		AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_STATUS_ROPES_01_10"); //Pуki on siк uwija z linami, sprawdџ tк jaskiniк!
 	} else if (Npc_KnowsInfo(hero, DIA_Baron_ChainOrderIgnored) || Npc_KnowsInfo(hero, DIA_Baron_ChainStuckReport)) {
-		AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_STATUS_START_01_10"); //Ищем путь вниз, к цепи!
+		AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_STATUS_START_01_10"); //Szukamy drogi na dуі, do іaсcucha!
 	} else if Npc_KnowsInfo(hero, DIA_Baron_ChainFirstLook) {
-		AI_Output(self, other, "DIA_BARON_CHAIN_STATUS_B_00_10"); //Проверь лебедку.
+		AI_Output(self, other, "DIA_BARON_CHAIN_STATUS_B_00_10"); //Sprawdџ wci№garkк.
 	} else if Cargo_ShipDoorUnblocked {
-		AI_Output(self, other, "DIA_BARON_SHIP_STATUS_B_02_10"); //На корму!
+		AI_Output(self, other, "DIA_BARON_SHIP_STATUS_B_02_10"); //Na rufк!
 	} else if Npc_KnowsInfo(hero, DIA_Baron_ShipHarpiesDefeated) {
-		AI_Output(self, other, "DIA_BARON_SHIP_STATUS_B_01_10"); //Нужно выбраться на палубу!
+		AI_Output(self, other, "DIA_BARON_SHIP_STATUS_B_01_10"); //Musimy wydostaж siк na pokіad!
 	} else {
-		AI_Output(self, other, "DIA_BARON_SHIP_STATUS_B_00_10"); //Нужно перебить гарпий и попасть на корабль.
+		AI_Output(self, other, "DIA_BARON_SHIP_STATUS_B_00_10"); //Musimy wybiж harpie i dostaж siк na statek.
 	};
 };
 
@@ -900,7 +900,7 @@ instance DIA_Rigger_CargoStatus (C_INFO)
 	information	= DIA_Rigger_CargoStatus_Info;
 	permanent	= true;
 	important	= false;
-	description = "Ну что?";
+	description = "No i co?";
 };
 
 func int DIA_Rigger_CargoStatus_Condition()
@@ -917,17 +917,17 @@ func void DIA_Rigger_CargoStatus_Info()
 		// TODO:
 	} else if (Npc_KnowsInfo(hero, DIA_Rigger_ShipDescent))
 	{
-		AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_STATUS_ROPES_00_05"); //Я займусь веревками, а ты попробуй через пещеру.
+		AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_STATUS_ROPES_00_05"); //Ja zajmк siк linami, a ty sprуbuj przejњж przez jaskiniк.
 	} else if (Npc_KnowsInfo(hero, DIA_Baron_ChainOrderIgnored) || Npc_KnowsInfo(hero, DIA_Baron_ChainStuckReport)) {
-		AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_STATUS_START_00_05"); //Надо понять, как можно спуститься под корабль.
+		AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_STATUS_START_00_05"); //Trzeba wymyњliж, jak zejњж pod statek.
 	} else if Npc_KnowsInfo(hero, DIA_Baron_ChainFirstLook) {
-		AI_Output(self, other, "DIA_RIGGER_CHAIN_STATUS_R_00_05"); //Крутани лебедку.
+		AI_Output(self, other, "DIA_RIGGER_CHAIN_STATUS_R_00_05"); //Zakrкж wci№gark№.
 	} else if Cargo_ShipDoorUnblocked {
-		AI_Output(self, other, "DIA_RIGGER_SHIP_STATUS_R_02_05"); //Похоже, Барон знает, где именно тот груз.
+		AI_Output(self, other, "DIA_RIGGER_SHIP_STATUS_R_02_05"); //Wygl№da na to, їe Baron wie dokіadnie, gdzie jest ten іadunek.
 	} else if Npc_KnowsInfo(hero, DIA_Baron_ShipHarpiesDefeated) {
-		AI_Output(self, other, "DIA_RIGGER_SHIP_STATUS_R_01_05"); //Жив остался. Уже неплохо. Лезем дальше.
+		AI_Output(self, other, "DIA_RIGGER_SHIP_STATUS_R_01_05"); //Їyjк. Juї coњ. Wіaџmy dalej.
 	} else {
-		AI_Output(self, other, "DIA_RIGGER_SHIP_STATUS_R_00_05"); //Не хочется мне лезть к гарпиям. Но придется.
+		AI_Output(self, other, "DIA_RIGGER_SHIP_STATUS_R_00_05"); //Nie uњmiecha mi siк pchaж do tych harpii. Ale trzeba.
 	};
 
 };
