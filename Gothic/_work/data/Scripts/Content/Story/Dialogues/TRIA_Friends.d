@@ -40,9 +40,9 @@ func void DIA_Diego_FriendsIntro_Info()
     DiaCAM_Disable();
     Wld_SendTrigger("CAM_TRIA_FRIENDS");
 
-    CreateInvItems(hero, ItMiJoint_1, 5);
-    CreateInvItems(Diego, ItMiJoint_1, 5);
-    CreateInvItems(Lester, ItMiJoint_1, 5);
+    CreateInvItems(hero, ItMiJoint_1, 1);
+    CreateInvItems(Diego, ItMiJoint_1, 1);
+    CreateInvItems(Lester, ItMiJoint_1, 1);
 
     AI_TurnToNpc(Diego, Lester);
     AI_TurnToNpc(Lester, Diego);

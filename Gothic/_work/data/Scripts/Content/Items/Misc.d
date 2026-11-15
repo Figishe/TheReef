@@ -402,12 +402,6 @@ INSTANCE ItMiJoint_1(C_Item)
 };
 func void UseItMiJoint_1()
 {
-	if (Firstjoint == FALSE)
-	&& Npc_IsPlayer (self)
-	{
-		B_GiveXP (5);
-		Firstjoint = TRUE;
-	};
 };
 /******************************************************************************************/
 INSTANCE ItMiJoint_2(C_Item)
