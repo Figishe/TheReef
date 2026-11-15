@@ -1,4 +1,4 @@
-from model.dialogue_model import DialogueModel
+from model.dialogue_model import DialogueModel, normalize_output_comment
 from model.dialogue_schema import NPC_INSTANCES
 
 '''
@@ -30,10 +30,6 @@ func void DIA_Baron_MoleratHoleOutside_Info()
 
 def snake_to_camel(snake_str):
     return ''.join(word.capitalize() for word in snake_str.split('_'))
-
-
-def normalize_output_comment(text: str) -> str:
-    return text.replace("ё", "е").replace("—", "-").replace("…", "...")
 
 
 def escape_daedalus_string(text: str) -> str:
