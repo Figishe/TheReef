@@ -56,7 +56,7 @@ const int	Value_Alcohol			=	18;
 //	Dietrich
 INSTANCE ItKeLockpick (C_Item)
 {
-	name 				=	"Отмычка";
+	name 				=	"Wytrych";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -76,7 +76,7 @@ INSTANCE ItKeLockpick (C_Item)
 // FIXME: aussagekrдftigere Schlьsselnamen?
 INSTANCE ItKeKey1(C_Item)
 {
-	name 				=	"Ключ";
+	name 				=	"Klucz";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	0;
@@ -93,7 +93,7 @@ INSTANCE ItKeKey1(C_Item)
 /******************************************************************************************/
 INSTANCE ItKeKey2(C_Item)
 {
-	name 				=	"Ключ";
+	name 				=	"Klucz";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	0;
@@ -110,7 +110,7 @@ INSTANCE ItKeKey2(C_Item)
 /******************************************************************************************/
 INSTANCE ItKeKey3(C_Item)
 {
-	name 				=	"Ключ";
+	name 				=	"Klucz";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	0;
@@ -127,7 +127,7 @@ INSTANCE ItKeKey3(C_Item)
 /******************************************************************************************/
 INSTANCE ItKeKey4(C_Item)
 {
-	name 				=	"Ключ";
+	name 				=	"Klucz";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	0;
@@ -147,7 +147,7 @@ INSTANCE ItKeKey4(C_Item)
 // Krautstampfen
 INSTANCE ItMiStomper (C_Item)
 {
-	name 				=	"Пресс";
+	name 				=	"Rozdrabniacz";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags				=	ITEM_MULTI;
@@ -165,7 +165,7 @@ INSTANCE ItMiStomper (C_Item)
 // Reparieren
 INSTANCE ItMiHammer (C_Item)
 {
-	name 				=	"Молот";
+	name 				=	"Mіotek";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -183,7 +183,7 @@ INSTANCE ItMiHammer (C_Item)
 // im Topf rьhren
 INSTANCE ItMiScoop (C_Item)
 {
-	name 				=	"Деревянная ложка";
+	name 				=	"Drewniana іyїka";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -202,7 +202,7 @@ INSTANCE ItMiScoop (C_Item)
 // Fixme: wird dabei ein anderes Item generiert?
 INSTANCE ItMiFlask(C_Item)
 {
-	name 				=	"Лабораторный флакон";
+	name 				=	"Kolba";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -222,7 +222,7 @@ INSTANCE ItMiFlask(C_Item)
 
 INSTANCE ItMiSwordraw (C_Item)
 {
-	name 				=	"Необработанная сталь";
+	name 				=	"Stal";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -239,7 +239,7 @@ INSTANCE ItMiSwordraw (C_Item)
 /******************************************************************************************/
 INSTANCE ItMiSwordrawhot (C_Item)
 {
-	name 				=	"Раскаленная сталь";
+	name 				=	"Rozgrzana stal";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -256,7 +256,7 @@ INSTANCE ItMiSwordrawhot (C_Item)
 /******************************************************************************************/
 INSTANCE ItMiSwordbladehot (C_Item)
 {
-	name 				=	"Раскаленный клинок";
+	name 				=	"Rozgrzane ostrze";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -273,7 +273,7 @@ INSTANCE ItMiSwordbladehot (C_Item)
 /******************************************************************************************/
 INSTANCE ItMiSwordblade	(C_Item)
 {
-	name 				=	"Клинок";
+	name 				=	"Ostrze";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -297,7 +297,7 @@ INSTANCE ItMiSwordblade	(C_Item)
 // fьr Feuerspucker
 INSTANCE ItLsTorchFirespit(C_Item)
 {
-	name 				=	"Факел";
+	name 				=	"Pochodnia";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_BURN|ITEM_TORCH;
@@ -318,7 +318,7 @@ INSTANCE ItLsTorchFirespit(C_Item)
 // zum Rumklimpern
 INSTANCE ItMiLute (C_Item)
 {
-	name 				=	"Лютня";
+	name 				=	"Lutnia";
 
 	mainflag 			=	ITEM_KAT_NONE;
 
@@ -347,7 +347,7 @@ func void UseLute()
 // Fьr Babe-Luftzufдcheln
 INSTANCE ItMiWedel(C_Item)
 {
-	name 				=	"Пальмовый лист";
+	name 				=	"Liњж palmowy";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -366,7 +366,7 @@ INSTANCE ItMiWedel(C_Item)
 // Fьr Babe-Putzen
 INSTANCE ItMiBrush(C_Item)
 {
-	name 				=	"Кисть";
+	name 				=	"Szczotka";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -385,7 +385,7 @@ INSTANCE ItMiBrush(C_Item)
 /******************************************************************************************/
 INSTANCE ItMiJoint_1(C_Item)
 {
-	name 				=	"Зеленый новичок";
+	name 				=	"Zielony Nowicjusz";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -412,7 +412,7 @@ func void UseItMiJoint_1()
 /******************************************************************************************/
 INSTANCE ItMiJoint_2(C_Item)
 {
-	name 				=	"Северный темный";
+	name 				=	"Mrok Pуіnocy";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -439,7 +439,7 @@ func void UseItMiJoint_2()
 /******************************************************************************************/
 INSTANCE ItMiJoint_3(C_Item)
 {
-	name 				=	"Зов сна";
+	name 				=	"Zew nocy";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -460,7 +460,7 @@ func void UseItMiJoint_3()
 	&& Npc_IsPlayer (self)
 	{
 		Npc_ChangeAttribute(self,ATR_MANA_MAX,2);
-		PrintScreen	("Мана +2", -1,-1,"FONT_OLD_20_WHITE.TGA",3);
+		PrintScreen	("Mana +2", -1,-1,"FONT_OLD_20_WHITE.TGA",3);
 		Thirdjoint = TRUE;
 	};
 };
@@ -468,7 +468,7 @@ func void UseItMiJoint_3()
 /******************************************************************************************/
 INSTANCE ItMiNugget(C_Item)
 {
-	name 				=	"Руда";
+	name 				=	"Bryіka rudy";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -490,7 +490,7 @@ INSTANCE ItMiNugget(C_Item)
 
 INSTANCE ItLsTorch(C_Item)
 {
-	name 				=	"Факел";
+	name 				=	"Pochodnia";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_BURN|ITEM_TORCH|ITEM_MULTI;
@@ -508,7 +508,7 @@ INSTANCE ItLsTorch(C_Item)
 /******************************************************************************************/
 INSTANCE ItLsTorchburning(C_Item)
 {
-	name 				=	"Горящий факел";
+	name 				=	"Pіon№ca pochodnia";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_BURN|ITEM_TORCH;
@@ -525,7 +525,7 @@ INSTANCE ItLsTorchburning(C_Item)
 /******************************************************************************************/
 INSTANCE ItLsTorchburned(C_Item)
 {
-	name 				=	"Факел";
+	name 				=	"Pochodnia";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_BURN|ITEM_TORCH|ITEM_MULTI;
@@ -549,7 +549,7 @@ INSTANCE ItLsTorchburned(C_Item)
 // Sumpfkraut (fьr Joints)
 INSTANCE ItMi_Plants_Swampherb_01(C_Item)
 {
-	name 				=	"Болотник";
+	name 				=	"Bagienne ziele";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -566,7 +566,7 @@ INSTANCE ItMi_Plants_Swampherb_01(C_Item)
 /******************************************************************************************/
 INSTANCE ItMi_Stuff_Pipe_01 (C_Item)
 {
-	name 				=	"Труба";
+	name 				=	"Fajka";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -583,7 +583,7 @@ INSTANCE ItMi_Stuff_Pipe_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItMi_Stuff_Barbknife_01 (C_Item)
 {
-	name 				=	"Остер";
+	name 				=	"Brzytwa";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -600,7 +600,7 @@ INSTANCE ItMi_Stuff_Barbknife_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItMi_Stuff_OldCoin_01 (C_Item)
 {
-	name 				=	"Монета";
+	name 				=	"Moneta";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -617,7 +617,7 @@ INSTANCE ItMi_Stuff_OldCoin_01 (C_Item)
 //	Mьnze mit Mission Flag um tote liegenzulassen
 INSTANCE ItMi_Stuff_OldCoin_02 (C_Item)
 {
-	name 				=	"Монета";
+	name 				=	"Moneta";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI|ITEM_MISSION;
@@ -634,7 +634,7 @@ INSTANCE ItMi_Stuff_OldCoin_02 (C_Item)
 /******************************************************************************************/
 INSTANCE ItMi_Stuff_Plate_01 (C_Item)
 {
-	name 				=	"Блюдо";
+	name 				=	"Talerz";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -651,7 +651,7 @@ INSTANCE ItMi_Stuff_Plate_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItMi_Stuff_Candel_01 (C_Item)
 {
-	name 				=	"Подсвечник";
+	name 				=	"Њwiecznik";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -668,7 +668,7 @@ INSTANCE ItMi_Stuff_Candel_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItMi_Stuff_Cup_01 (C_Item)
 {
-	name 				=	"Бокал";
+	name 				=	"Kubek";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -685,7 +685,7 @@ INSTANCE ItMi_Stuff_Cup_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItMi_Stuff_Cup_02 (C_Item)
 {
-	name 				=	"Кубок";
+	name 				=	"Puchar";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -702,7 +702,7 @@ INSTANCE ItMi_Stuff_Cup_02 (C_Item)
 /******************************************************************************************/
 INSTANCE ItMi_Stuff_Silverware_01 (C_Item)
 {
-	name 				=	"Лезвие";
+	name 				=	"Sztuжce";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -719,7 +719,7 @@ INSTANCE ItMi_Stuff_Silverware_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItMi_Stuff_Pan_01 (C_Item)
 {
-	name 				=	"Сковорода";
+	name 				=	"Patelnia";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -736,7 +736,7 @@ INSTANCE ItMi_Stuff_Pan_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItMi_Stuff_Mug_01 (C_Item)
 {
-	name 				=	"Кружка";
+	name 				=	"Dzban";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -753,7 +753,7 @@ INSTANCE ItMi_Stuff_Mug_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItMi_Stuff_Amphore_01 (C_Item)
 {
-	name 				=	"Амфора";
+	name 				=	"Amfora";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -770,7 +770,7 @@ INSTANCE ItMi_Stuff_Amphore_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItMi_Stuff_Idol_Ogront_01 (C_Item)
 {
-	name 				=	"Статуя";
+	name 				=	"Pos№їek";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -790,7 +790,7 @@ INSTANCE ItMi_Stuff_Idol_Ogront_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItMi_Alchemy_Sulphur_01 (C_Item)
 {
-	name 				=	"Сера";
+	name 				=	"Siarka";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -807,7 +807,7 @@ INSTANCE ItMi_Alchemy_Sulphur_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItMi_Alchemy_Quicksilver_01 (C_Item)
 {
-	name 				=	"Ртуть";
+	name 				=	"Rtкж";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -824,7 +824,7 @@ INSTANCE ItMi_Alchemy_Quicksilver_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItMi_Alchemy_Salt_01 (C_Item)
 {
-	name 				=	"Соль";
+	name 				=	"Sуl";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -841,7 +841,7 @@ INSTANCE ItMi_Alchemy_Salt_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItMi_Alchemy_Syrianoil_01 (C_Item)
 {
-	name 				=	"Масло";
+	name 				=	"Olej syrianiczny";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -858,7 +858,7 @@ INSTANCE ItMi_Alchemy_Syrianoil_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItMi_Alchemy_Moleratlubric_01 (C_Item)
 {
-	name 				=	"Жир кротокрыса";
+	name 				=	"Sadіo kretoszczura";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -875,7 +875,7 @@ INSTANCE ItMi_Alchemy_Moleratlubric_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItMi_Alchemy_Alcohol_01 (C_Item)
 {
-	name 				=	"Чистый спирт";
+	name 				=	"Czysty alkohol";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -900,7 +900,7 @@ INSTANCE ItMi_Alchemy_Alcohol_01 (C_Item)
 /*
 INSTANCE ItMiLuteIE (C_Item)
 {
-	name 				=	"Laute";
+	name 				=	"Lutnia";
 
 	mainflag 			=	ITEM_KAT_NONE;
 
@@ -915,7 +915,7 @@ INSTANCE ItMiLuteIE (C_Item)
 
 INSTANCE ItMiBluepipe(C_Item)
 {
-	name 				=	"Dudelsack";
+	name 				=	"Dudy";
 
 	mainflag 			=	ITEM_KAT_NONE;
 
@@ -930,7 +930,7 @@ INSTANCE ItMiBluepipe(C_Item)
 
 INSTANCE ItMiYellowpipe (C_Item)
 {
-	name 				=	"Dudelsack";
+	name 				=	"Dudy";
 
 	mainflag 			=	ITEM_KAT_NONE;
 
@@ -945,7 +945,7 @@ INSTANCE ItMiYellowpipe (C_Item)
 
 INSTANCE ItMiDrumscheit (C_Item)
 {
-	name 				=	"Drumscheit";
+	name 				=	"Tromba marina";
 
 	mainflag 			=	ITEM_KAT_NONE;
 
@@ -960,7 +960,7 @@ INSTANCE ItMiDrumscheit (C_Item)
 
 INSTANCE ItMiDrumstick (C_Item)
 {
-	name 				=	"Trommelstцcke";
+	name 				=	"Paіeczki do bкbna";
 
 	mainflag 			=	ITEM_KAT_NONE;
 
@@ -975,7 +975,7 @@ INSTANCE ItMiDrumstick (C_Item)
 
 INSTANCE ItMiCello (C_Item)
 {
-	name 				=	"Cello";
+	name 				=	"Wiolonczela";
 
 	mainflag 			=	ITEM_KAT_NONE;
 
@@ -990,7 +990,7 @@ INSTANCE ItMiCello (C_Item)
 
 INSTANCE ItMiCellobow (C_Item)
 {
-	name 				=	"Cello Bogen";
+	name 				=	"Smyczek do wiolonczeli";
 
 	mainflag 			=	ITEM_KAT_NONE;
 
@@ -1005,7 +1005,7 @@ INSTANCE ItMiCellobow (C_Item)
 
 INSTANCE ItMiHarp (C_Item)
 {
-	name 				=	"Harfe";
+	name 				=	"Harfa";
 
 	mainflag 			=	ITEM_KAT_NONE;
 

@@ -48,7 +48,7 @@ const int VALUE_SFB_ARMOR_L = 250;
 
 INSTANCE VLK_ARMOR_L(C_Item)
 {
-	name 					=	"Простые штаны для рудокопа";
+	name 					=	"Lekkie spodnie Kopacza";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -80,7 +80,7 @@ INSTANCE VLK_ARMOR_L(C_Item)
 /******************************************************************************************/
 INSTANCE VLK_ARMOR_M(C_Item)
 {
-	name 					=	"Штаны для рудокопа";
+	name 					=	"Spodnie Kopacza";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -114,7 +114,7 @@ INSTANCE VLK_ARMOR_M(C_Item)
 
 INSTANCE STT_ARMOR_M(C_Item)
 {
-	name 					=	"Одеяние Призрака";
+	name 					=	"Strуj Cienia";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -146,7 +146,7 @@ INSTANCE STT_ARMOR_M(C_Item)
 /******************************************************************************************/
 INSTANCE STT_ARMOR_H(C_Item)
 {
-	name 					=	"Доспехи Призрака";
+	name 					=	"Zbroja Cienia";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -180,7 +180,7 @@ INSTANCE STT_ARMOR_H(C_Item)
 
 INSTANCE GRD_ARMOR_L(C_Item)
 {
-	name 					=	"Легкие доспехи стражника";
+	name 					=	"Lekka zbroja Straїnika";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -212,7 +212,7 @@ INSTANCE GRD_ARMOR_L(C_Item)
 /******************************************************************************************/
 INSTANCE GRD_ARMOR_M(C_Item)
 {
-	name 					=	"Доспехи стражника";
+	name 					=	"Zbroja Straїnika";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -244,7 +244,7 @@ INSTANCE GRD_ARMOR_M(C_Item)
 /******************************************************************************************/
 INSTANCE GRD_ARMOR_H(C_Item)
 {
-	name 					=	"Тяжелые доспехи стражника";
+	name 					=	"Ciкїka zbroja Straїnika";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -278,7 +278,7 @@ INSTANCE GRD_ARMOR_H(C_Item)
 
 INSTANCE EBR_ARMOR_M(C_Item)
 {
-	name 					=	"Роскошная мантия";
+	name 					=	"Ozdobna szata";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -312,7 +312,7 @@ INSTANCE EBR_ARMOR_M(C_Item)
 /******************************************************************************************/
 INSTANCE EBR_ARMOR_H(C_Item)
 {
-	name 					=	"Доспехи Гомеза";
+	name 					=	"Pancerz Gomeza";
 
 
 	mainflag 				=	ITEM_KAT_ARMOR;
@@ -346,7 +346,7 @@ INSTANCE EBR_ARMOR_H(C_Item)
 /******************************************************************************************/
 INSTANCE EBR_ARMOR_H2(C_Item)
 {
-	name 					=	"Тяжелые доспехи Барона";
+	name 					=	"Ciкїki pancerz Magnata";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -386,7 +386,7 @@ INSTANCE EBR_ARMOR_H2(C_Item)
 
 instance SFB_ARMOR_L(C_Item)
 {
-	name 					=	"Одеяние рудокопа";
+	name 					=	"Strуj Kopacza";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -420,7 +420,7 @@ instance SFB_ARMOR_L(C_Item)
 
 INSTANCE ORG_ARMOR_L(C_Item)
 {
-	name 					=	"Легкое одеяние вора";
+	name 					=	"Lekki strуj Szkodnika";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -452,7 +452,7 @@ INSTANCE ORG_ARMOR_L(C_Item)
 /******************************************************************************************/
 INSTANCE ORG_ARMOR_M(C_Item)
 {
-	name 					=	"Одеяние вора";
+	name 					=	"Strуj Szkodnika";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -484,7 +484,7 @@ INSTANCE ORG_ARMOR_M(C_Item)
 /******************************************************************************************/
 INSTANCE ORG_ARMOR_H(C_Item)
 {
-	name 					=	"Тяжелое одеяние вора";
+	name 					=	"Ciкїki strуj Szkodnika";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -516,7 +516,7 @@ INSTANCE ORG_ARMOR_H(C_Item)
 /******************************************************************************************/
 INSTANCE SLD_ARMOR_L(C_Item)
 {
-	name 					=	"Легкие доспехи наемника";
+	name 					=	"Lekka zbroja Najemnika";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -548,7 +548,7 @@ INSTANCE SLD_ARMOR_L(C_Item)
 /******************************************************************************************/
 instance SLD_ARMOR_M(C_Item)
 {
-	name 					=	"Доспехи наемника";
+	name 					=	"Zbroja Najemnika";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -580,7 +580,7 @@ instance SLD_ARMOR_M(C_Item)
 /******************************************************************************************/
 INSTANCE SLD_ARMOR_H(C_Item)
 {
-	name 					=	"Тяжелые доспехи наемника";
+	name 					=	"Ciкїka zbroja Najemnika";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -619,7 +619,7 @@ INSTANCE SLD_ARMOR_H(C_Item)
 
 INSTANCE NOV_ARMOR_L(C_Item)
 {
-	name 					=	"Набедренная повязка послушника";
+	name 					=	"Przepaska Nowicjusza";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -651,7 +651,7 @@ INSTANCE NOV_ARMOR_L(C_Item)
 /******************************************************************************************/
 INSTANCE NOV_ARMOR_M(C_Item)
 {
-	name 					=	"Легкие доспехи послушника";
+	name 					=	"Lekka zbroja Nowicjusza";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -683,7 +683,7 @@ INSTANCE NOV_ARMOR_M(C_Item)
 /******************************************************************************************/
 INSTANCE NOV_ARMOR_H(C_Item)
 {
-	name 					=	"Доспехи послушника";
+	name 					=	"Zbroja Nowicjusza";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -717,7 +717,7 @@ INSTANCE NOV_ARMOR_H(C_Item)
 
 INSTANCE TPL_ARMOR_L(C_Item)
 {
-	name 					=	"Легкие доспехи Стража";
+	name 					=	"Lekka zbroja Њwi№tynna";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -749,7 +749,7 @@ INSTANCE TPL_ARMOR_L(C_Item)
 /******************************************************************************************/
 INSTANCE TPL_ARMOR_M(C_Item)
 {
-	name 					=	"Доспехи Стража";
+	name 					=	"Zbroja Њwi№tynna";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -781,7 +781,7 @@ INSTANCE TPL_ARMOR_M(C_Item)
 /******************************************************************************************/
 INSTANCE TPL_ARMOR_H(C_Item)
 {
-	name 					=	"Тяжелые доспехи Стража";
+	name 					=	"Ciкїka zbroja Њwi№tynna";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -815,7 +815,7 @@ INSTANCE TPL_ARMOR_H(C_Item)
 
 INSTANCE GUR_ARMOR_M(C_Item)
 {
-	name 					=	"Облачение Гуру";
+	name 					=	"Szata Guru";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -848,7 +848,7 @@ INSTANCE GUR_ARMOR_M(C_Item)
 /******************************************************************************************/
 INSTANCE GUR_ARMOR_H(C_Item)
 {
-	name 					=	"Облачение высших Гуру";
+	name 					=	"Zdobiona szata Guru";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -887,7 +887,7 @@ INSTANCE GUR_ARMOR_H(C_Item)
 
 INSTANCE KDF_ARMOR_L(C_Item)
 {
-	name 					=	"Облачение магов огня";
+	name 					=	"Szata Ognia";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -918,7 +918,7 @@ INSTANCE KDF_ARMOR_L(C_Item)
 /******************************************************************************************/
 INSTANCE KDF_ARMOR_H(C_Item)
 {
-	name 					=	"Облачение высших магов огня";
+	name 					=	"Zdobiona szata Ognia";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -951,7 +951,7 @@ INSTANCE KDF_ARMOR_H(C_Item)
 
 INSTANCE KDW_ARMOR_L(C_Item)
 {
-	name 					=	"Облачение магов воды";
+	name 					=	"Szata Wody";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -983,7 +983,7 @@ INSTANCE KDW_ARMOR_L(C_Item)
 /******************************************************************************************/
 INSTANCE KDW_ARMOR_H(C_Item)
 {
-	name 					=	"Облачение высших магов воды";
+	name 					=	"Zdobiona szata Wody";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -1016,7 +1016,7 @@ INSTANCE KDW_ARMOR_H(C_Item)
 
 INSTANCE DMB_ARMOR_M(C_Item)
 {
-	name 					=	"Облачение темных искусств";
+	name 					=	"Szata Mrocznych Sztuk";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -1058,7 +1058,7 @@ INSTANCE DMB_ARMOR_M(C_Item)
 // Crawler-Plattenrьstung
 INSTANCE CRW_ARMOR_H(C_Item)
 {
-	name 					=	"Доспехи из пластин ползунов";
+	name 					=	"Zbroja z pancerzy peіzaczy";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -1092,7 +1092,7 @@ INSTANCE CRW_ARMOR_H(C_Item)
 // Erz-Rьstungen
 INSTANCE ORE_ARMOR_M(C_Item)
 {
-	name 					=	"Древние доспехи из руды";
+	name 					=	"Staroїytna zbroja magiczna";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -1113,7 +1113,7 @@ INSTANCE ORE_ARMOR_M(C_Item)
 	material 				=	MAT_WOOD;
 
 	description				=	name;
-	TEXT[0]					=	"Эти древние доспехи сделаны из магической руды.";
+	TEXT[0]					=	"Tк staroїytn№ zbrojк wykonano z magicznej rudy.";
 	TEXT[1]					=	NAME_Prot_Edge;			COUNT[1]	= protection	[PROT_EDGE];
 	TEXT[2]					=	NAME_Prot_Point;		COUNT[2]	= protection	[PROT_POINT];
 	TEXT[3] 				=	NAME_Prot_Fire;			COUNT[3]	= protection	[PROT_FIRE];
@@ -1123,7 +1123,7 @@ INSTANCE ORE_ARMOR_M(C_Item)
 
 INSTANCE ORE_ARMOR_H(C_Item)
 {
-	name 					=	"Улучшенные доспехи из руды";
+	name 					=	"Wzmocniona zbroja magiczna";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -1144,7 +1144,7 @@ INSTANCE ORE_ARMOR_H(C_Item)
 	material 				=	MAT_WOOD;
 
 	description				=	name;
-	TEXT[0]					=	"Стоун, кузнец, сумел улучшить их!";
+	TEXT[0]					=	"Kowal Stone jeszcze j№ ulepszyі!";
 	TEXT[1]					=	NAME_Prot_Edge;			COUNT[1]	= protection	[PROT_EDGE];
 	TEXT[2]					=	NAME_Prot_Point;		COUNT[2]	= protection	[PROT_POINT];
 	TEXT[3] 				=	NAME_Prot_Fire;			COUNT[3]	= protection	[PROT_FIRE];
@@ -1160,7 +1160,7 @@ INSTANCE ORE_ARMOR_H(C_Item)
 *******************************************************************************************/
 INSTANCE LAW_ARMOR (C_Item)
 {
-	name 					=	"Облачение судьи";
+	name 					=	"Szata sкdziego";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -1200,7 +1200,7 @@ INSTANCE LAW_ARMOR (C_Item)
 *******************************************************************************************/
 INSTANCE GRD_ARMOR_I(C_Item)
 {
-	name 					=	"Доспехи королевского стражника";
+	name 					=	"Pancerz Straїy Krуlewskiej";
 
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
@@ -1237,7 +1237,7 @@ INSTANCE GRD_ARMOR_I(C_Item)
 *******************************************************************************************/
 INSTANCE BAB_ARMOR_NUDE (C_Item)
 {
-	name 					=	"Обнаженная девица";
+	name 					=	"Goіa babka";
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
 	value 					=	1;
@@ -1259,7 +1259,7 @@ INSTANCE BAB_ARMOR_NUDE (C_Item)
 /******************************************************************************************/
 INSTANCE BAB_ARMOR_BIKINI (C_Item)
 {
-	name 					=	"Девица в бикини";
+	name 					=	"Babka w bikini";
 	mainflag 				=	ITEM_KAT_ARMOR;
 	flags 					=	0;
 	value 					=	1;

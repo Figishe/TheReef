@@ -7,7 +7,7 @@
 //------------------------------------------------------------------
 INSTANCE Thorus_Schwert (C_Item)
 {
-	name 				=	"Меч Торуса";
+	name 				=	"Miecz Thorusa";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_SWD;
@@ -37,7 +37,7 @@ INSTANCE Thorus_Schwert (C_Item)
 //-----------------------------------------------------------
 INSTANCE Innos_Zorn (C_Item)
 {
-	name 				=	"Гнев Инноса";
+	name 				=	"Gniew Innosa";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_SWD;
@@ -67,7 +67,7 @@ INSTANCE Innos_Zorn (C_Item)
 //-----------------------------------------------------------
 INSTANCE Scars_Schwert (C_Item)
 {
-	name 				=	"Меч Скара";
+	name 				=	"Miecz Blizny";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;
@@ -98,7 +98,7 @@ INSTANCE Scars_Schwert (C_Item)
 //-----------------------------------------------------------
 INSTANCE Artos_Schwert (C_Item)
 {
-	name 				=	"Меч Арто";
+	name 				=	"Miecz Arto";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;
@@ -128,7 +128,7 @@ INSTANCE Artos_Schwert (C_Item)
 //-----------------------------------------------------------
 INSTANCE Rabenrecht (C_Item)
 {
-	name 				=	"Суд Равена";
+	name 				=	"Prawo Kruka";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;
@@ -158,7 +158,7 @@ INSTANCE Rabenrecht (C_Item)
 //-----------------------------------------------------------
 INSTANCE Prankenhieb (C_Item)
 {
-	name 				=	"Удар лапы";
+	name 				=	"Cios іap№";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;
@@ -188,7 +188,7 @@ INSTANCE Prankenhieb (C_Item)
 //-----------------------------------------------------------
 INSTANCE Diegos_Bogen (C_Item)
 {
-	name 				= "Лук Диего";
+	name 				= "Јuk Diego";
 
 	mainflag 			= ITEM_KAT_FF;
 	flags 				= ITEM_BOW;
@@ -217,7 +217,7 @@ INSTANCE Diegos_Bogen (C_Item)
 //-----------------------------------------------------------
 INSTANCE Whistlers_Schwert (C_Item)
 {
-	name 				=	"Меч Уистлера";
+	name 				=	"Miecz Њwistaka";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;
@@ -250,7 +250,7 @@ INSTANCE Whistlers_Schwert (C_Item)
 //-----------------------------------------------------------
 INSTANCE Stab_des_Lichts (C_Item)
 {
-	name 				=	"Посох света";
+	name 				=	"Kostur Њwiatіa";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;
@@ -280,7 +280,7 @@ INSTANCE Stab_des_Lichts (C_Item)
 //-----------------------------------------------------------
 INSTANCE Kaloms_Schwert (C_Item)
 {
-	name 				=	"Меч Галома";
+	name 				=	"Miecz Kaloma";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;
@@ -310,7 +310,7 @@ INSTANCE Kaloms_Schwert (C_Item)
 //-----------------------------------------------------------
 INSTANCE Streitschlichter (C_Item)
 {
-	name 				=	"Уравниватель Лестера";
+	name 				=	"Negocjator Lestera";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;
@@ -340,7 +340,7 @@ INSTANCE Streitschlichter (C_Item)
 //-----------------------------------------------------------
 INSTANCE Roter_Wind (C_Item)
 {
-	name 				=	"Красный ветер";
+	name 				=	"Czerwony Wiatr";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_SWD;
@@ -370,7 +370,7 @@ INSTANCE Roter_Wind (C_Item)
 //-----------------------------------------------------------
 INSTANCE Namibs_Keule (C_Item)
 {
-	name 				=	"Дубина Намиба";
+	name 				=	"Paіka Namiba";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;
@@ -400,7 +400,7 @@ INSTANCE Namibs_Keule (C_Item)
 //-----------------------------------------------------------
 INSTANCE Oruns_Keule (C_Item)
 {
-	name 				=	"Дубина Орана";
+	name 				=	"Paіka Oruna";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;
@@ -430,7 +430,7 @@ INSTANCE Oruns_Keule (C_Item)
 //-----------------------------------------------------------
 INSTANCE Fortunos_Keule (C_Item)
 {
-	name 				=	"Дубина Фортуно";
+	name 				=	"Paіka Fortuno";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;
@@ -463,7 +463,7 @@ INSTANCE Fortunos_Keule (C_Item)
 //-----------------------------------------------------------
 INSTANCE Lees_Axt (C_Item)
 {
-	name 				=	"Топор Ли";
+	name 				=	"Topуr Lee";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;
@@ -493,7 +493,7 @@ INSTANCE Lees_Axt (C_Item)
 //-----------------------------------------------------------
 INSTANCE Oriks_Axt (C_Item)
 {
-	name 				=	"Топор Орика";
+	name 				=	"Topуr Orika";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;
@@ -523,7 +523,7 @@ INSTANCE Oriks_Axt (C_Item)
 //-----------------------------------------------------------
 INSTANCE Torlofs_Axt (C_Item)
 {
-	name 				=	"Топор Торлофа";
+	name 				=	"Topуr Torlofa";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;
@@ -553,7 +553,7 @@ INSTANCE Torlofs_Axt (C_Item)
 //-----------------------------------------------------------
 INSTANCE Cords_Spalter (C_Item)
 {
-	name 				=	"Раскалыватель Корда";
+	name 				=	"Siekacz Corda";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;
@@ -583,7 +583,7 @@ INSTANCE Cords_Spalter (C_Item)
 //-----------------------------------------------------------
 INSTANCE Gorns_Rache (C_Item)
 {
-	name 				=	"Месть Горна";
+	name 				=	"Zemsta Gorna";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;
@@ -613,7 +613,7 @@ INSTANCE Gorns_Rache (C_Item)
 //-----------------------------------------------------------
 INSTANCE Lares_Axt (C_Item)
 {
-	name 				=	"Топор Ларса";
+	name 				=	"Topуr Laresa";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;
@@ -643,7 +643,7 @@ INSTANCE Lares_Axt (C_Item)
 //-----------------------------------------------------------
 INSTANCE Wolfs_Bogen (C_Item)
 {
-	name 				=	"Лук Волка";
+	name 				=	"Јuk Wilka";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_BOW;
@@ -672,7 +672,7 @@ INSTANCE Wolfs_Bogen (C_Item)
 //-----------------------------------------------------------
 INSTANCE Silas_Axt (C_Item)
 {
-	name 				=	"Топор Силаса";
+	name 				=	"Topуr Silasa";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;
@@ -702,7 +702,7 @@ INSTANCE Silas_Axt (C_Item)
 //-----------------------------------------------------------
 INSTANCE Heerscherstab (C_Item)
 {
-	name 				=	"Скипетр";
+	name 				=	"Berіo";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;

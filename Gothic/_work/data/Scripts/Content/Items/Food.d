@@ -58,7 +58,7 @@ const int	Value_Drachenwurzel	=	23;		const int	Mana_Drachenwurzel	=	30;
 
 INSTANCE ItAt_Meatbug_01 (C_Item)
 {	
-	name 				=	"Мясо жука";
+	name 				=	"Miкso chrz№szcza";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -84,7 +84,7 @@ INSTANCE ItAt_Meatbug_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItFoApple(C_Item)
 {	
-	name 				=	"Яблоко";
+	name 				=	"Jabіko";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;
@@ -109,7 +109,7 @@ INSTANCE ItFoApple(C_Item)
 /******************************************************************************************/
 INSTANCE ItFo_wineberrys_01(C_Item)
 {	
-	name 				=	"Винограa";
+	name 				=	"Winogrona";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -133,7 +133,7 @@ INSTANCE ItFo_wineberrys_01(C_Item)
 /******************************************************************************************/
 INSTANCE ItFoLoaf(C_Item)
 {	
-	name 				=	"Хлеб";
+	name 				=	"Chleb";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;
@@ -158,7 +158,7 @@ INSTANCE ItFoLoaf(C_Item)
 /******************************************************************************************/
 INSTANCE ItFoMutton (C_Item)
 {	
-	name 				=	"Жареное мясо";
+	name 				=	"Smaїone miкso";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -182,7 +182,7 @@ INSTANCE ItFoMutton (C_Item)
 /******************************************************************************************/
 INSTANCE ItFoMuttonRaw (C_Item)
 {	
-	name 				=	"Сырое мясо";
+	name 				=	"Surowe miкso";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -206,7 +206,7 @@ INSTANCE ItFoMuttonRaw (C_Item)
 /******************************************************************************************/
 INSTANCE ItFo_mutton_01 (C_Item)
 {	
-	name 				=	"Окорок";
+	name 				=	"Szynka";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -231,7 +231,7 @@ INSTANCE ItFo_mutton_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItFoCheese(C_Item)
 {	
-	name 				=	"Сыр";
+	name 				=	"Ser";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -255,7 +255,7 @@ INSTANCE ItFoCheese(C_Item)
 /******************************************************************************************/
 INSTANCE ItFoRice(C_Item)
 {	
-	name 				=	"Рис";
+	name 				=	"Ryї";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -279,7 +279,7 @@ INSTANCE ItFoRice(C_Item)
 /******************************************************************************************/
 INSTANCE ItFoSoup(C_Item)
 {	
-	name 				=	"Суп из корней";
+	name 				=	"Zupa korzenna";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;
@@ -303,7 +303,7 @@ INSTANCE ItFoSoup(C_Item)
 /******************************************************************************************/
 INSTANCE ItFoMeatbugragout(C_Item)
 {	
-	name 				=	"Рагу из мяса жуков";
+	name 				=	"Potrawka z chrz№szcza";
 	
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;
@@ -328,7 +328,7 @@ INSTANCE ItFoMeatbugragout(C_Item)
 /******************************************************************************************/
 INSTANCE ItFoCrawlersoup(C_Item)                                          
 {	                                                                
-	name 				=	"Суп из ползуна";
+	name 				=	"Zupa z peіzacza";
 	                                                            
 	mainflag 			=	ITEM_KAT_FOOD;  
 	flags 				=	ITEM_MULTI;
@@ -358,7 +358,7 @@ INSTANCE ItFoCrawlersoup(C_Item)
 /******************************************************************************************/
 INSTANCE ItFo_Potion_Water_01(C_Item)
 {
-	name 			=	"Воaа";
+	name 			=	"Woda";
 
 	mainflag 		=	ITEM_KAT_FOOD;
 	flags 			=	ITEM_MULTI;
@@ -384,7 +384,7 @@ INSTANCE ItFo_Potion_Water_01(C_Item)
 // FIXME: zs_Drunk fьr SC oder nicht? 
 INSTANCE ItFoBeer(C_Item)
 {
-	name 				=	"Пиво";
+	name 				=	"Piwo";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;
@@ -410,7 +410,7 @@ INSTANCE ItFoBeer(C_Item)
 
 INSTANCE ItFoWine(C_Item)
 {	
-	name 				=	"Вино";
+	name 				=	"Wino";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;
@@ -436,7 +436,7 @@ INSTANCE ItFoWine(C_Item)
 
 INSTANCE ItFoBooze(C_Item)
 {	
-	name 				=	"Рисовый шнапс";
+	name 				=	"Ryїуwka";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;
@@ -465,7 +465,7 @@ INSTANCE ItFoBooze(C_Item)
 /******************************************************************************************/ 
 INSTANCE ItFo_Plants_Berrys_01(C_Item)
 {	
-	name 				=	"Голубика";
+	name 				=	"Jagody";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -491,7 +491,7 @@ INSTANCE ItFo_Plants_Berrys_01(C_Item)
 /******************************************************************************************/
 INSTANCE ItFo_Plants_Flameberry_01(C_Item)
 {	
-	name 				=	"Огневая колючка";
+	name 				=	"Ogniocierс";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -517,7 +517,7 @@ INSTANCE ItFo_Plants_Flameberry_01(C_Item)
 /******************************************************************************************/
 INSTANCE ItFo_Plants_Seraphis_01(C_Item)
 {	
-	name 				=	"Серафис";
+	name 				=	"Serafis";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -545,7 +545,7 @@ INSTANCE ItFo_Plants_Seraphis_01(C_Item)
 
 INSTANCE ItFo_Plants_Velayis_01(C_Item)
 {	
-	name 				=	"Веллайис";
+	name 				=	"Velais";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -571,7 +571,7 @@ INSTANCE ItFo_Plants_Velayis_01(C_Item)
 /******************************************************************************************/
 INSTANCE ItFo_Plants_mountainmoos_01(C_Item)
 {	
-	name 				=	"Горный мох";
+	name 				=	"Gуrski mech";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -597,7 +597,7 @@ INSTANCE ItFo_Plants_mountainmoos_01(C_Item)
 /******************************************************************************************/
 INSTANCE ItFo_Plants_mountainmoos_02(C_Item)
 {	
-	name 				=	"Могильных мох";
+	name 				=	"Mech nagrobny";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -624,7 +624,7 @@ INSTANCE ItFo_Plants_mountainmoos_02(C_Item)
 /******************************************************************************************/
 INSTANCE ItFo_Plants_Nightshadow_01(C_Item)
 {	
-	name 				=	"Солнечник";
+	name 				=	"Psianka";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -650,7 +650,7 @@ INSTANCE ItFo_Plants_Nightshadow_01(C_Item)
 /******************************************************************************************/
 INSTANCE ItFo_Plants_Nightshadow_02(C_Item)
 {	
-	name 				=	"Лунник";
+	name 				=	"Kocianka";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -676,7 +676,7 @@ INSTANCE ItFo_Plants_Nightshadow_02(C_Item)
 /******************************************************************************************/
 INSTANCE ItFo_Plants_OrcHerb_01(C_Item)
 {	
-	name 				=	"Орочий лист";
+	name 				=	"Orkowe ziele";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -702,7 +702,7 @@ INSTANCE ItFo_Plants_OrcHerb_01(C_Item)
 /******************************************************************************************/
 INSTANCE ItFo_Plants_OrcHerb_02(C_Item)
 {	
-	name 				=	"aубовый лист";
+	name 				=	"Liњж dкbu";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -730,7 +730,7 @@ INSTANCE ItFo_Plants_OrcHerb_02(C_Item)
 /*****************************************************************************************/
 INSTANCE ItFo_Plants_mushroom_01(C_Item)
 {	
-	name 				=	"Адский гриб";
+	name 				=	"Piekielnik";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -758,7 +758,7 @@ INSTANCE ItFo_Plants_mushroom_01(C_Item)
 /*****************************************************************************************/
 INSTANCE ItFo_Plants_mushroom_02(C_Item)
 {	
-	name 				=	"Рабский хлеб";
+	name 				=	"Gorzki chleb";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -787,7 +787,7 @@ INSTANCE ItFo_Plants_mushroom_02(C_Item)
 /*****************************************************************************************/
 INSTANCE ItFo_Plants_Herb_01(C_Item)
 {	
-	name 				=	"Целительные травы";
+	name 				=	"Zioіa uzdrawiaj№ce";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -813,7 +813,7 @@ INSTANCE ItFo_Plants_Herb_01(C_Item)
 /******************************************************************************************/
 INSTANCE ItFo_Plants_Herb_02(C_Item)
 {	
-	name 				=	"Целительные травы";
+	name 				=	"Zioіa uzdrawiaj№ce";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -839,7 +839,7 @@ INSTANCE ItFo_Plants_Herb_02(C_Item)
 /******************************************************************************************/
 INSTANCE ItFo_Plants_Herb_03(C_Item)
 {	
-	name 				=	"Целительные травы";
+	name 				=	"Zioіa uzdrawiaj№ce";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -867,7 +867,7 @@ INSTANCE ItFo_Plants_Herb_03(C_Item)
 /*****************************************************************************************/
 instance ItFo_Plants_Bloodwood_01 (C_ITEM)
 {	
-	name 					=	"Семя бука";
+	name 					=	"Nasienie czerwonego buka";
 
 	mainflag 				=	ITEM_KAT_FOOD;
 	flags 					=	ITEM_MULTI;	
@@ -893,7 +893,7 @@ instance ItFo_Plants_Bloodwood_01 (C_ITEM)
 /******************************************************************************************/
 instance ItFo_Plants_Towerwood_01 (C_ITEM)
 {	
-	name 					=	"Семя aуба";
+	name 					=	"Nasienie wysokiego dкbu";
 
 	mainflag 				=	ITEM_KAT_FOOD;
 	flags 					=	ITEM_MULTI;	
@@ -919,7 +919,7 @@ instance ItFo_Plants_Towerwood_01 (C_ITEM)
 /******************************************************************************************/
 INSTANCE ItFo_Plants_RavenHerb_01(C_Item)
 {	
-	name 				=	"Вороньи травы";
+	name 				=	"Krucze ziele";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -945,7 +945,7 @@ INSTANCE ItFo_Plants_RavenHerb_01(C_Item)
 /******************************************************************************************/
 INSTANCE ItFo_Plants_RavenHerb_02(C_Item)
 {	
-	name 				=	"Темные травы";
+	name 				=	"Czarne ziele";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -971,7 +971,7 @@ INSTANCE ItFo_Plants_RavenHerb_02(C_Item)
 /******************************************************************************************/ 
 INSTANCE ItFo_Plants_Stoneroot_01(C_Item)
 {	
-	name 				=	"Каменный корень";
+	name 				=	"Twardzieс";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -997,7 +997,7 @@ INSTANCE ItFo_Plants_Stoneroot_01(C_Item)
 /******************************************************************************************/  
 INSTANCE ItFo_Plants_Stoneroot_02(C_Item)
 {	
-	name 				=	"Драконий корень";
+	name 				=	"Dragrot";
 
 	mainflag 			=	ITEM_KAT_FOOD;
 	flags 				=	ITEM_MULTI;	
@@ -1025,7 +1025,7 @@ INSTANCE ItFo_Plants_Stoneroot_02(C_Item)
 /******************************************************************************************/
 INSTANCE ItFo_Plants_Trollberrys_01(C_Item)
 {	
-	name 					=	"Тень тролля";
+	name 					=	"Trolest";
 
 	mainflag 				=	ITEM_KAT_FOOD;
 	flags 					=	ITEM_MULTI;	

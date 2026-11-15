@@ -1,7 +1,7 @@
 
 INSTANCE Fakescroll(C_Item)
 {	
-	name 					=	"Письмо";
+	name 					=	"List";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	ITEM_MISSION;	
@@ -24,7 +24,7 @@ INSTANCE Fakescroll(C_Item)
 /******************************************************************************************/
 INSTANCE ItWr_Book_Circle_01(C_Item)
 {	
-	name 					=	"Первый круг";
+	name 					=	"Pierwszy Kr№g";
 	
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -35,7 +35,7 @@ INSTANCE ItWr_Book_Circle_01(C_Item)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";	
-	description			= "Первый круг магии";
+	description			= "Pierwszy Kr№g Magii";
 	
 	TEXT[5]				= NAME_Value;
 	COUNT[5]			= value;
@@ -61,30 +61,30 @@ INSTANCE ItWr_Book_Circle_01(C_Item)
   					
   					Doc_SetFont 	( nDocID, -1, "font_15_book.tga"	   			); 	// -1 -> all pages 
   					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1   		);  //  0 -> margins are in pixels
-					Doc_PrintLine	( nDocID,  0,"Первый круг");
+					Doc_PrintLine	( nDocID,  0,"Pierwszy Kr№g");
 					Doc_PrintLine	( nDocID,  0,"---------------");
 					Doc_SetFont 	( nDocID, -1, "font_10_book.TGA"	   			); 	// -1 -> all pages 
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLines	( nDocID,  0,"Когда боги решили даровать человечеству магию, они заодно научили их и мастерству изготовления рун. Слуги божьи взяли на себя обязанности по созданию этих могущественных артефактов и их использованию. Каждый из кругов магов определяет для себя, какую магию он может постичь и какой будет пользоваться.");
+					Doc_PrintLines	( nDocID,  0,"Gdy bogowie obdarzyli ludzkoњж magicznymi mocami, nauczyli ich rуwnieї sporz№dzaж runy. Wierni wyznawcy przejкli zatem od swych panуw zaszczytne zadanie wytwarzania tych њwiкtych artefaktуw i zaczкli je wykorzystywaж. Kr№g, do ktуrego naleїy mag, okreњla, jak zaawansowanymi zaklкciami moїe siк on posіugiwaж.");
 					
 				
 
 					//2.Seite
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1   		);  //  0 -> margins are in pixels (Position des Textes von den Rдnder des TGAs aus, links,oben,rechts,unten)
 					Doc_PrintLine	( nDocID,  1, "");
-					Doc_PrintLine	( nDocID,  1,"Свет");
+					Doc_PrintLine	( nDocID,  1,"Њwiatіo");
 					Doc_PrintLine	( nDocID,  1,"---------------");
-					Doc_PrintLines	( nDocID,  1,"Первый дар Инноса роду человеческому. Сияющий шар света появляется над головой мага.");
+					Doc_PrintLines	( nDocID,  1,"Pierwszy dar Innosa dla ludzkoњci. Lњni№ca kula rozњwietla bezpoњrednie otoczenie maga.");
 					Doc_PrintLine	( nDocID,  1,  Text);
 					Doc_PrintLine	( nDocID,  1,  "" );
-					Doc_PrintLine	( nDocID,  1,"Ледяная стрела");
+					Doc_PrintLine	( nDocID,  1,"Sopel lodu");
 					Doc_PrintLine	( nDocID,  1,"---------------");
-					Doc_PrintLines	( nDocID,  1,"Стрела магической энергии.");
+					Doc_PrintLines	( nDocID,  1,"Pocisk magicznej energii.");
 					Doc_PrintLine	( nDocID,  1,  Text_1);
 					Doc_PrintLine	( nDocID,  1, "");
-					Doc_PrintLine	( nDocID,  1,"Огненная стрела");
+					Doc_PrintLine	( nDocID,  1,"Ognisty pocisk");
 					Doc_PrintLine	( nDocID,  1,"---------------");
-					Doc_PrintLines	( nDocID,  1,"Стрела магического огня.");
+					Doc_PrintLines	( nDocID,  1,"Pocisk magicznego Ognia.");
 					Doc_PrintLine	( nDocID,  1,  Text_2);
 					Doc_Show		( nDocID );
 	};
@@ -93,7 +93,7 @@ INSTANCE ItWr_Book_Circle_01(C_Item)
 
 INSTANCE ItWr_Book_Circle_02(C_Item)
 {	
-	name 					=	"Второй круг";
+	name 					=	"Drugi Kr№g";
 	
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -104,7 +104,7 @@ INSTANCE ItWr_Book_Circle_02(C_Item)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";	
-	description			= "Второй круг магии";
+	description			= "Drugi Kr№g Magii";
 	
 	TEXT[5]				= NAME_Value;
 	COUNT[5]			= value;
@@ -129,15 +129,15 @@ INSTANCE ItWr_Book_Circle_02(C_Item)
   					
   					Doc_SetFont 	( nDocID, -1, "font_15_book.tga"	   			); 	// -1 -> all pages 
   					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1   		);  //  0 -> margins are in pixels
-					Doc_PrintLine	( nDocID,  0,"Второй круг");
+					Doc_PrintLine	( nDocID,  0,"Drugi Kr№g");
 					Doc_PrintLine	( nDocID,  0,"---------------");
 					Doc_SetFont 	( nDocID, -1, "font_10_book.TGA"	   			); 	// -1 -> all pages 
 					Doc_PrintLine	( nDocID,  0, "");
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLines	( nDocID,  0,"Всякая магия имеет своим началом силу, заключенную в человеке. Человек, имеющий такие силы, называется магом.");
+					Doc_PrintLines	( nDocID,  0,"Wszelka magia czerpie z magicznych zdolnoњci jej uїytkownika, zwanego odpowiednio MAGIEM.");
 					Doc_PrintLine	( nDocID,  0, "");
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLines	( nDocID,  0,"Каждое заклинание отнимает у мага часть его сил. Эти силы именуются маной.");
+					Doc_PrintLines	( nDocID,  0,"Kaїde wykorzystanie magicznego zaklкcia kosztuje maga czкњж jego mocy. Ich zapas nazywany bywa czasem iloњci№ mana.");
 					Doc_PrintLine	( nDocID,  0, "");
 					Doc_PrintLine	( nDocID,  0, "");
 					
@@ -145,13 +145,13 @@ INSTANCE ItWr_Book_Circle_02(C_Item)
 					//2.Seite
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1   		);  //  0 -> margins are in pixels (Position des Textes von den Rдnder des TGAs aus, links,oben,rechts,unten)
 					Doc_PrintLine	( nDocID,  1, "");
-					Doc_PrintLine	( nDocID,  1,"Исцеление");
+					Doc_PrintLine	( nDocID,  1,"Uzdrowienie");
 					Doc_PrintLine	( nDocID,  1,"---------------");
-					Doc_PrintLines	( nDocID,  1,"Увидел Аданос, что люди гибнут и что это так по воле Бельджара. И сказал он тогда: я не стану противиться Бельджару, но дам человеку силу исцелять себя."); 
+					Doc_PrintLines	( nDocID,  1,"Adanos ujrzaі, їe ludzie s№ њmiertelni i wiedziaі, їe jest to wol№ Beliara. I rzekі: Nie sprzeciwiк siк woli Beliara, ale dam za to ludziom dar uzdrawiania."); 
 					Doc_PrintLine	( nDocID,  1, "");
 					Doc_PrintLine	( nDocID,  1, "");
-					Doc_PrintLines	( nDocID,  1,"Заклинание исцеляет мага.");
-					Doc_PrintLine	( nDocID,  1,"Заклинания покрова");
+					Doc_PrintLines	( nDocID,  1,"To zaklкcie uzdrawia maga.");
+					Doc_PrintLine	( nDocID,  1,"Zaklкcia czerpi№ce");
 					Doc_PrintLine	( nDocID,  1,  Text_1);
 					Doc_PrintLine	( nDocID,  1, "");
 					Doc_PrintLine	( nDocID,  1, "");
@@ -162,7 +162,7 @@ INSTANCE ItWr_Book_Circle_02(C_Item)
 /******************************************************************************************/
 INSTANCE ItWr_Book_Circle_03 (C_Item)
 {	
-	name 					=	"Третий круг";
+	name 					=	"Trzeci Kr№g";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -173,7 +173,7 @@ INSTANCE ItWr_Book_Circle_03 (C_Item)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";
-	description			= "Третий круг магии";
+	description			= "Trzeci Kr№g Magii";
 	
 	TEXT[5]				= NAME_Value;
 	COUNT[5]			= value;
@@ -201,34 +201,34 @@ INSTANCE ItWr_Book_Circle_03 (C_Item)
   					
   					Doc_SetFont 	( nDocID, -1, "font_15_book.tga"	   			); 	// -1 -> all pages 
   					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1   		);  //  0 -> margins are in pixels
-					Doc_PrintLine	( nDocID,  0,"Третий круг");
+					Doc_PrintLine	( nDocID,  0,"Trzeci Kr№g");
 					Doc_PrintLine	( nDocID,  0,"---------------");
 					Doc_SetFont 	( nDocID, -1, "font_10_book.TGA"	   			); 	// -1 -> all pages 
 					Doc_PrintLine	( nDocID,  0, "");
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLines	( nDocID,  0,"Некоторые заклинания поглощают определенную часть магической силы. Такие заклинания называют заклинаниями заряда.");
+					Doc_PrintLines	( nDocID,  0,"Niektуre zaklкcia moїna naіadowaж pewn№ dawk№ energii magicznej. Nazywamy je zaklкciami odnawialnymi.");
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLines	( nDocID,  0,"Другие заклинания продолжают действовать до тех пор, пока маг позволяет им черпать свою энергию. Такие заклинания принято называть заклинаниями покрова.");
+					Doc_PrintLines	( nDocID,  0,"Inne zaklкcia dziaіaj№ tak dіugo, jak mag udziela im swojej energii mana. Te z kolei nazywane s№ zaklкciami inwestycyjnymi.");
 
 
 					//2.Seite
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1   		);  //  0 -> margins are in pixels (Position des Textes von den Rдnder des TGAs aus, links,oben,rechts,unten)
 					Doc_PrintLine	( nDocID,  1, "");
-					Doc_PrintLine	( nDocID,  1,"Огненный шар");
+					Doc_PrintLine	( nDocID,  1,"Kula ognia");
 					Doc_PrintLine	( nDocID,  1,"---------------");
-					Doc_PrintLines	( nDocID,  1,"Второй дар Инноса детям огня. Огненный шар испепеляет жертву.");
-					Doc_PrintLine	( nDocID,  1,"Заклинания заряда");
+					Doc_PrintLines	( nDocID,  1,"Drugi dar Innosa dla dzieci Ognia. Potкїny, magiczny pocisk, spopielaj№cy ofiary.");
+					Doc_PrintLine	( nDocID,  1,"Zaklкcie odnawialne");
 					Doc_PrintLine	( nDocID,  1, Text);
 					Doc_PrintLine	( nDocID,  1, "");
-					Doc_PrintLine	( nDocID,  1,"Ледяная глыба");
+					Doc_PrintLine	( nDocID,  1,"Bryіa lodu");
 					Doc_PrintLine	( nDocID,  1,"---------------");
-					Doc_PrintLines	( nDocID,  1,"Жертва заключается в глыбу льда. Заклинание относится к храму магов воды.");
+					Doc_PrintLines	( nDocID,  1,"Ofiara otoczona zostaje bryі№ lodu. Zaklкcie pochodzi z Krкgu Magуw Wody.");
 					Doc_PrintLine	( nDocID,  1, "");
 					Doc_PrintLine	( nDocID,  1, Text_1);
 					Doc_PrintLine	( nDocID,  1, "");
-					Doc_PrintLine	( nDocID,  1,"Шаровая молния");
+					Doc_PrintLine	( nDocID,  1,"Piorun kulisty");
 					Doc_PrintLine	( nDocID,  1,"---------------");
-					Doc_PrintLines	( nDocID,  1,"Шар магической энергии.");
+					Doc_PrintLines	( nDocID,  1,"Potкїny pocisk magiczny.");
 					Doc_PrintLine	( nDocID,  1,  Text_2);
 					Doc_Show		( nDocID );
 	};
@@ -238,7 +238,7 @@ INSTANCE ItWr_Book_Circle_03 (C_Item)
 /******************************************************************************************/
 INSTANCE ItWr_Book_Circle_04 (C_Item)
 {	
-	name 					=	"Четвертый круг";
+	name 					=	"Czwarty Kr№g";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -249,7 +249,7 @@ INSTANCE ItWr_Book_Circle_04 (C_Item)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";
-	description			= "Четвертый круг магии";
+	description			= "Czwarty Kr№g Magii";
 	
 	TEXT[5]				= NAME_Value;
 	COUNT[5]			= value;
@@ -276,36 +276,36 @@ INSTANCE ItWr_Book_Circle_04 (C_Item)
   					
   					Doc_SetFont 	( nDocID, -1, "font_15_book.tga"	   			); 	// -1 -> all pages 
   					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1   		);  //  0 -> margins are in pixels
-					Doc_PrintLine	( nDocID,  0,"Четвертый круг");
+					Doc_PrintLine	( nDocID,  0,"Czwarty Kr№g");
 					Doc_PrintLine	( nDocID,  0,"---------------");
 					Doc_SetFont 	( nDocID, -1, "font_10_book.TGA"	   			); 	// -1 -> all pages 
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLine	( nDocID,  0,"Магия");
-					Doc_PrintLine	( nDocID,  0,"телепортации");
+					Doc_PrintLine	( nDocID,  0,"Magia");
+					Doc_PrintLine	( nDocID,  0,"Teleportacji");
 					Doc_PrintLine	( nDocID,  0,"---------------");
 					Doc_PrintLine	( nDocID,  0, "");
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLines	( nDocID,  0,"Особенностью данных магических формул является то, что хотя они также заключены в рунах, использовать их может любой человек, обладающий магическими силами. Формула может быть активирована мгновенно. Никаких ограничений для магии телепортации нет.");
+					Doc_PrintLines	( nDocID,  0,"Szczegуlna natura tych zaklкж leїy w tym, iї choж zawarte s№ w runach, korzystaж z nich moїe kaїda osoba obdarzona moc№ magiczn№. Magiczne formuіy zostaj№ wyzwolone w sposуb natychmiastowy, zaњ samo zaklкcie teleportacji nie jest w їaden sposуb ograniczone.");
 					
 
 					//2.Seite
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1   		);  //  0 -> margins are in pixels (Position des Textes von den Rдnder des TGAs aus, links,oben,rechts,unten)
 					
 					
-					Doc_PrintLine	( nDocID,  1,"Огненный шторм");
+					Doc_PrintLine	( nDocID,  1,"Ognista burza");
 					Doc_PrintLine	( nDocID,  1,"---------------");
-					Doc_PrintLines	( nDocID,  1,"Это заклинание сходно с огненным шаром, но, попав в одну жертву, шторм может перекинуться и на другую.");
-					Doc_PrintLine	( nDocID,  1,"Заклинание заряда");
+					Doc_PrintLines	( nDocID,  1,"Podobnie jak w Kuli ognia, energia tego zaklкcia kierowana jest przeciwko kolejnym ofiarom.");
+					Doc_PrintLine	( nDocID,  1,"Zaklкcie odnawialne");
 					Doc_PrintLine	( nDocID,  1, "");
 					Doc_PrintLine	( nDocID,  1, Text);
-					Doc_PrintLine	( nDocID,  1,"Молния");
+					Doc_PrintLine	( nDocID,  1,"Grom");
 					Doc_PrintLine	( nDocID,  1,"---------------");
-					Doc_PrintLines	( nDocID,  1,"Чем дольше заклинание работает, тем больше целей может поразить молния. Силу и направление молнии контролировать сложно.");
+					Doc_PrintLines	( nDocID,  1,"Magiczna energia przeskakuje od jednej ofiary do drugiej. Zdarza siк, їe nawet mag moїe paњж ofiar№ tego zaklкcia!");
 					Doc_PrintLine	( nDocID,  1,  Text_1);
 					Doc_PrintLine	( nDocID,  1, "");	
-					Doc_PrintLine	( nDocID,  1,"Смерть нежити");
+					Doc_PrintLine	( nDocID,  1,"Њmierж oїywieсcom");
 					Doc_PrintLine	( nDocID,  1,"---------------");
-					Doc_PrintLines	( nDocID,  1,"Это заклинание навеки умерщвляет восставших мертвецов, порождений тьмы.");	
+					Doc_PrintLines	( nDocID,  1,"To zaklкcie przeznaczone jest do walki z piekielnymi zastкpami oїywieсcуw.");	
 					Doc_PrintLine	( nDocID,  1, Text_2);
 					
 					Doc_Show		( nDocID );
@@ -314,7 +314,7 @@ INSTANCE ItWr_Book_Circle_04 (C_Item)
 /******************************************************************************************/
 INSTANCE  ItWr_Book_Circle_05(C_Item)
 {	
-	name 					=	"Пятый круг";
+	name 					=	"Pi№ty Kr№g";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -325,7 +325,7 @@ INSTANCE  ItWr_Book_Circle_05(C_Item)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";
-	description				= "Пятый круг магии";
+	description				= "Pi№ty Kr№g Magii";
 	
 	TEXT[5]				= NAME_Value;
 	COUNT[5]			= value;
@@ -350,31 +350,31 @@ INSTANCE  ItWr_Book_Circle_05(C_Item)
   					
   					Doc_SetFont 	( nDocID, -1, "font_15_book.tga"	   			); 	// -1 -> all pages 
   					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1   		);  //  0 -> margins are in pixels
-					Doc_PrintLine	( nDocID,  0,"Пятый круг");
+					Doc_PrintLine	( nDocID,  0,"Pi№ty Kr№g");
 					Doc_PrintLine	( nDocID,  0,"---------------");
 					Doc_SetFont 	( nDocID, -1, "font_10_book.TGA"	   			); 	// -1 -> all pages 
 					Doc_PrintLine	( nDocID,  0, "");
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLine	( nDocID,  0,"Огненный дождь");
+					Doc_PrintLine	( nDocID,  0,"Deszcz ognia");
 					Doc_PrintLine	( nDocID,  0,"---------------");
-					Doc_PrintLines	( nDocID,  0,"Силы божественного огня поражают все создания вблизи мага.");
+					Doc_PrintLines	( nDocID,  0,"Њwiкty Ogieс niesie zagіadк wszystkim istotom znajduj№cym siк w pobliїu maga.");
 					Doc_PrintLine	( nDocID,  0, Text_1);					
 					
 					
 					//2.Seite
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1   		);  //  0 -> margins are in pixels (Position des Textes von den Rдnder des TGAs aus, links,oben,rechts,unten)
 					Doc_PrintLine	( nDocID,  1, "");
-					Doc_PrintLine	( nDocID,  1,"Ледяная волна");
+					Doc_PrintLine	( nDocID,  1,"Lodowa fala");
 					Doc_PrintLine	( nDocID,  1,"---------------");
-					Doc_PrintLines	( nDocID,  1,"Ледяная волна поражает нескольких противников, парализует и наносит ощутимый ущерб их здоровью.");
-					Doc_PrintLines	( nDocID,  1,"Заклинание относится к храму магов воды.");
+					Doc_PrintLines	( nDocID,  1,"Magiczna fala lodu zamraїa grupк nieprzyjaciуі na krуtki okres czasu, uniemoїliwiaj№c im ruch i zadaj№c obraїenia.");
+					Doc_PrintLines	( nDocID,  1,"Zaklкcie z Krкgu Magуw Wody.");
 					Doc_PrintLine	( nDocID,  1, Text_2);
 					Doc_Show		( nDocID );
 };
 
 INSTANCE  ItWr_Book_Circle_06(C_Item)
 {	
-	name 					=	"Шестой круг";
+	name 					=	"Szуsty Kr№g";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -385,7 +385,7 @@ INSTANCE  ItWr_Book_Circle_06(C_Item)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";
-	description			= "Шестой круг магии";
+	description			= "Szуsty Kr№g Magii";
 	
 	TEXT[5]				= NAME_Value;
 	COUNT[5]			= value;
@@ -410,15 +410,15 @@ INSTANCE  ItWr_Book_Circle_06(C_Item)
   					
   					Doc_SetFont 	( nDocID, -1, "font_15_book.tga"	   			); 	// -1 -> all pages 
   					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1   		);  //  0 -> margins are in pixels
-					Doc_PrintLine	( nDocID,  0,"Шестой круг");
+					Doc_PrintLine	( nDocID,  0,"Szуsty Kr№g");
 					Doc_PrintLine	( nDocID,  0,"---------------");
 					Doc_SetFont 	( nDocID, -1, "font_10_book.TGA"	   			); 	// -1 -> all pages 
 					Doc_PrintLine	( nDocID,  0, "");
 					Doc_PrintLine	( nDocID,  0, "");
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLine	( nDocID,  0,"Дыхание смерти");
+					Doc_PrintLine	( nDocID,  0,"Tchnienie њmierci");
 					Doc_PrintLine	( nDocID,  0,"---------------");
-					Doc_PrintLines	( nDocID,  0,"Дыхание Бельджара. Облако смертельного воздуха, способное мгновенно убить любое создание.");
+					Doc_PrintLines	( nDocID,  0,"Oddech Beliara. Zaklкcie to potrafi natychmiast powaliж nawet najpotкїniejsze istoty.");
 					Doc_PrintLine	( nDocID,  0, "");
 					Doc_PrintLine	( nDocID,  0, Text);					
 					
@@ -427,10 +427,10 @@ INSTANCE  ItWr_Book_Circle_06(C_Item)
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1   		);  //  0 -> margins are in pixels (Position des Textes von den Rдnder des TGAs aus, links,oben,rechts,unten)
 					Doc_PrintLine	( nDocID,  1, "");
 					Doc_PrintLine	( nDocID,  1, "");
-					Doc_PrintLine	( nDocID,  1,"Кольцо смерти");
+					Doc_PrintLine	( nDocID,  1,"Pierњcieс њmierci");
 					Doc_PrintLine	( nDocID,  1,"---------------");
-					Doc_PrintLines	( nDocID,  1,"Вряд ли сохранились хоть какие-то записи о руне, несущей силы УРИЗЕЛЯ");	
-					Doc_PrintLines	( nDocID,  1,"Известно только, что силы эти даны Бельджаром.");
+					Doc_PrintLines	( nDocID,  1,"Nie zachowaіy siк prawie їadne zapiski o runie zawieraj№cej magiczn№ moc URIZIELA.");	
+					Doc_PrintLines	( nDocID,  1,"Wiadomo tylko, їe pochodzi ona wprost od Beliara.");
 					Doc_PrintLine	( nDocID,  1, "");
 				
 					
@@ -442,7 +442,7 @@ INSTANCE  ItWr_Book_Circle_06(C_Item)
 
 INSTANCE Goettergabe(C_Item)
 {	
-	name 					=	"Дар Богов";
+	name 					=	"Dar od bogуw";
 	
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -453,7 +453,7 @@ INSTANCE Goettergabe(C_Item)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";	
-	description			= "Дар Богов";
+	description			= "Dar od bogуw";
 	//TEXT[0]				= "Dritter Kreis";
 	////COUNT[0]			= ;
 	//TEXT[1]				= "";
@@ -482,14 +482,14 @@ INSTANCE Goettergabe(C_Item)
 					//1.Seite
   					
   					Doc_SetFont 	( nDocID, -1, "font_15_book.tga"	   			); 	// -1 -> all pages 
-  					Doc_PrintLine	( nDocID,  0,"Магия");
+  					Doc_PrintLine	( nDocID,  0,"Magia");
   					Doc_PrintLine	( nDocID,  0, "");
 					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1   		);  //  0 -> margins are in pixels
 					Doc_PrintLine	( nDocID,  0," ");
 					Doc_SetFont 	( nDocID, -1, "font_10_book.TGA"	   			); 	// -1 -> all pages 
-					Doc_PrintLine	( nDocID,  0,"Дар Богов");
+					Doc_PrintLine	( nDocID,  0,"Dar od bogуw");
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLines	( nDocID,  0,"Человек на протяжении многих веков пытается понять природу и истоки магии. Но где же начинать поиски? Как вообще описать, что такое магия? Это самая противоречивая сущность во вселенной. Она может убивать и исцелять, создавать и уничтожать.");
+					Doc_PrintLines	( nDocID,  0,"Z dawien dawna czіek prуbowaі zgікbiж naturк i genezк sztuk magicznych. Jeno gdzie rozpocz№ж takie poszukiwania? Czy magiк moїna w ogуle opisaж? Prуїno szukaж rуwnie niespуjnego zjawiska we њwiecie: wszak magia jednako leczy i zabija, tworzy i niszczy.");
 					
 
 					//2.Seite
@@ -498,16 +498,16 @@ INSTANCE Goettergabe(C_Item)
 					Doc_PrintLine	( nDocID,  1, "");
 					Doc_PrintLine	( nDocID,  1, "");
 					Doc_PrintLine	( nDocID,  1, "");
-					Doc_PrintLines	( nDocID,  1,"Как она выглядит? Где человек может отыскать ее, невидимую, но удивительно могущественную? Магия - это магия. Это самый удивительный дар богов тем, кто может его использовать. Целительная сила, которую могут контролировать лишь единицы.");	
+					Doc_PrintLines	( nDocID,  1,"Gdzie zatem szukaж tej nieopisanej potкgi? Magia jest tym, czym jest - najpotкїniejszym i najwspanialszym darem, jaki czіowiek otrzymaі od bogуw. Baczcie jeno, by dar уw rychіo nie staі siк przekleсstwem, gdyї nieliczni bкd№ w stanie zrozumieж magiк i wykorzystaж j№ do wіasnych celуw. Inni sami zostan№ wykorzystani.");	
 					Doc_PrintLine	( nDocID,  1, "");
-					Doc_PrintLine	( nDocID,  1,"Бартос Ларанский");
+					Doc_PrintLine	( nDocID,  1,"Barthos z Laran");
 					Doc_Show		( nDocID );
 	};
 /******************************************************************************************/
 
 INSTANCE Geheimnisse_der_Zauberei(C_Item)
 {	
-	name 					=	"Секреты магии";
+	name 					=	"Tajniki Magii";
 	
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -518,7 +518,7 @@ INSTANCE Geheimnisse_der_Zauberei(C_Item)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";	
-	description			= "Секреты магии";
+	description			= "Tajniki Magii";
 	//TEXT[0]				= "Dritter Kreis";
 	////COUNT[0]			= ;
 	//TEXT[1]				= "";
@@ -550,10 +550,10 @@ INSTANCE Geheimnisse_der_Zauberei(C_Item)
 					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1);  //  0 -> margins are in pixels
 					Doc_PrintLine	( nDocID,  0, "");
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLine	( nDocID,  0,"Секреты магии");
+					Doc_PrintLine	( nDocID,  0,"Tajniki Magii");
 					
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLines	( nDocID,  0,"Магия не сокрыта в самом маге, он просто обладает умением работать с ней. Он умеет влиять на магию и направлять ее. Практикующий это искусство должен быть способен использовать свой дух, как инструмент.");
+					Doc_PrintLines	( nDocID,  0,"Magia nie zamieszkuje w ciele samego magusa. Jest on raczej jako zmyњlny rzemieњlnik, a ona jako narzкdzie jego. Takoї pocz№tkuj№cy magus uczy siк jak on№ moc okieіznaж i kierowaж ni№ wedle swojej woli.");
 					
 					//2.Seite
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1);  //  0 -> margins are in pixels (Position des Textes von den Rдnder des TGAs aus, links,oben,rechts,unten)
@@ -561,17 +561,17 @@ INSTANCE Geheimnisse_der_Zauberei(C_Item)
 					Doc_PrintLine	( nDocID,  1, "");
 					Doc_PrintLine	( nDocID,  1, "");
 					Doc_PrintLine	( nDocID,  1, "");
-					Doc_PrintLines	( nDocID,  1,"Дух его служит вместилищем для мечущихся во всех направлениях магических сил. Он собирает их, фокусирует и отправляет в том мир, который мы знаем. В такие моменты дух мага воспаряет и видит тот, другой мир, обиталище силы. Помните, маг только приносит ее и придает ей форму.");
+					Doc_PrintLines	( nDocID,  1,"Jego duch nadaje owej mocy poї№dany ksztaіt, ogniskuje j№ i wreszcie uwalnia. W takich chwilach dusza magusa wznosi siк ponad nasz њwiat i spoziera na Drug№ Stronк, gdzie stoi paіac potкgi, ktуr№ on ksztaіtuje i przekazuje.");
 					Doc_PrintLine	( nDocID,  1, "");
 					Doc_PrintLine	( nDocID,  1, "");
-					Doc_PrintLine	( nDocID,  1,"Бартос Ларанский");
+					Doc_PrintLine	( nDocID,  1,"Barthos z Laran");
 					Doc_Show		( nDocID );
 	};
 
 /******************************************************************************************/
 INSTANCE Machtvolle_Kunst (C_Item)
 {	
-	name 					=	"Могущественное искусство";
+	name 					=	"Wszechpotкїna Sztuka";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -582,7 +582,7 @@ INSTANCE Machtvolle_Kunst (C_Item)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";
-	description			= "Могущественное искусство";
+	description			= "Wszechpotкїna Sztuka";
 	//TEXT[0]				= "Dritter Kreis";
 	////COUNT[0]			= ;
 	//TEXT[1]				= "";
@@ -614,14 +614,14 @@ INSTANCE Machtvolle_Kunst (C_Item)
   					Doc_SetFont 	( nDocID, -1, "font_15_book.tga"); 	// -1 -> all pages 
 					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1);  //  0 -> margins are in pixels
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLine	( nDocID,  0,"Могущественное искусство");
-					Doc_PrintLine	( nDocID,  0, "");
+					Doc_PrintLine	( nDocID,  0,"Wszechpotкїna");
+					Doc_PrintLine	( nDocID,  0, "Sztuka");
 					Doc_SetFont 	( nDocID, -1, "font_10_book.tga");
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLines	( nDocID,  0,"Работа мага");
+					Doc_PrintLines	( nDocID,  0,"Ksiкga dla tych, co w sztukach magicznych uczeni s№.");
 					Doc_PrintLine	( nDocID,  0, "");
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLines	( nDocID,  0,"Способность мага контролировать божественную энергию способна развиваться. Сначала она появляется, как росток из зерна. Необходимо лелеять его, иначе он погибнет. Но как только побег окрепнет, появятся и первые плоды.");
+					Doc_PrintLines	( nDocID,  0,"Umiejкtnoњci magusa wzrastaj№ z czasem. Najpierw jest jako ziarno zboїa, ktуre trzeba chroniж, by nie zmarniaіo. Lecz wkrуtce ziarno wypuszcza kieіki, staj№c siк piкkn№ roњlin№.");
 					
 					
 					//2.Seite
@@ -630,14 +630,14 @@ INSTANCE Machtvolle_Kunst (C_Item)
 					Doc_PrintLine	( nDocID,  1, "");
 					Doc_PrintLine	( nDocID,  1, "");
 					Doc_PrintLine	( nDocID,  1, "");
-					Doc_PrintLines	( nDocID,  1,"С каждым днем эта способность будет расти все быстрее и быстрее. Вначале сила может быть малой, но дайте ей время, и она вырастет до пределов, которые трудно предсказать. Направлять и оттачивать эту способность и эту силу до того момента, как она достигнет совершенства - вот святая обязанность мага. Потому как брошенное богами семя смертному принять и вырастить должно.");
+					Doc_PrintLines	( nDocID,  1,"Z kaїdym nowym dniem roњlina staje siк wiкksza i silniejsza. Tak samo jest z magusem. Na pocz№tku nauki jego siіy s№ w№tіe, lecz z czasem okrzepnie, staj№c siк potкїniejszym. Ci№gіe d№їenie do absolutnej perfekcji powinno byж nadrzкdnym celem kaїdego adepta magii. Ziarno potкgi dane im przez bogуw jest bowiem najcenniejszym darem, jakie њmiertelnik moїe otrzymaж.");
 					Doc_Show		( nDocID );
 	};
 
 /******************************************************************************************/
 INSTANCE Elementare_Arcanei (C_Item)
 {	
-	name 					=	"Основы Магии";
+	name 					=	"Arcanum Їywioіуw";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -648,7 +648,7 @@ INSTANCE Elementare_Arcanei (C_Item)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";
-	description			= "Основы Магии";
+	description			= "Arcanum Їywioіуw";
 	//TEXT[0]				= "Vierter Kreis";
 	////COUNT[0]			= ;
 	//TEXT[1]				= "";
@@ -681,14 +681,14 @@ INSTANCE Elementare_Arcanei (C_Item)
 					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1);  //  0 -> margins are in pixels
 					Doc_PrintLine	( nDocID,  0, "");
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLine	( nDocID,  0,"Основы Магии");
+					Doc_PrintLine	( nDocID,  0,"Arcanum Їywioіуw");
 					Doc_PrintLine	( nDocID,  0, "");
 					Doc_SetFont 	( nDocID, -1, "font_10_book.tga");
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLines	( nDocID,  0,"Место магии в миропорядке");
+					Doc_PrintLines	( nDocID,  0,"Miejsce Magii w ziemskim porz№dku");
 					Doc_PrintLine	( nDocID,  0, "");
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLines	( nDocID,  0,"Чтобы выяснить место магии и ее связь с основными элементами, было проведено много исследований. Все они сходятся в одном: магия стоит выше всех элементов. Она может трансформировать их, изменять форму, то есть повелевать ими.");
+					Doc_PrintLines	( nDocID,  0,"Wiele badaс przeprowadzono, gіowi№c siк nad zaleїnoњci№ magii od wszelakich їywioіуw. W rezultacie przyjкto, iї jest ona - magia - ostatecznym, najpotкїniejszym їywioіem ze wszystkich. Wszak to dziкki niej magus moїe ksztaіtowaж pozostaіe siіy natury wedle wіasnego upodobania.");
 					
 					
 					//2.Seite
@@ -698,14 +698,14 @@ INSTANCE Elementare_Arcanei (C_Item)
 					Doc_PrintLine	( nDocID,  1, "");
 					Doc_PrintLine	( nDocID,  1, "");
 					Doc_PrintLine	( nDocID,  1, "");
-					Doc_PrintLines	( nDocID,  1,"Каждый элемент, если рассматривать его в первородной форме, имеет связь с магией. Подобные связи можно проследить лишь в некоторых местах, и эти места разыскивают многие. Способность мага создавать или призывать элементы, казалось бы, из пустоты, еще раз доказывает, что магия является самой могущественной силой во вселенной.");
+					Doc_PrintLines	( nDocID,  1,"Kaїdy їywioі, w swej najczystszej formie, ujawnia powi№zania z magi№. Oczywiњcie, naturalne manifestacje takich powi№zaс naleї№ do rzadkoњci i s№ skrzкtnie poszukiwane. Zdolnoњж magusa do kontrolowania potкgi їywioіуw stanowi ostateczny dowуd, iї magia jest najczystszym i najwspanialszym dobrem obecnym w naszej egzystencji.");
 					Doc_Show		( nDocID );
 	};
 
 /******************************************************************************************/
 INSTANCE  Wahre_Macht(C_Item)
 {	
-	name 					=	"Настоящая сила";
+	name 					=	"Prawdziwa Moc";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -716,7 +716,7 @@ INSTANCE  Wahre_Macht(C_Item)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";
-	description			= "Настоящая сила";
+	description			= "Prawdziwa Moc";
 	//TEXT[0]				= "Fьnfter Kreis";
 	////COUNT[0]			= ;
 	//TEXT[1]				= "";
@@ -748,15 +748,15 @@ INSTANCE  Wahre_Macht(C_Item)
   					Doc_SetFont 	( nDocID, -1, "font_15_book.tga"); 	// -1 -> all pages 
 					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1);  //  0 -> margins are in pixels
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLine	( nDocID,  0,"Настоящая сила");
+					Doc_PrintLine	( nDocID,  0,"Prawdziwa Moc");
 					Doc_PrintLine	( nDocID,  0, "");
 					Doc_SetFont 	( nDocID, -1, "font_10_book.tga");
 					Doc_PrintLine	( nDocID,  0, "");
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLines	( nDocID,  0,"Святая обязанность");
+					Doc_PrintLines	( nDocID,  0,"Њwiкta powinnoњж Mкdrca");
 					Doc_PrintLine	( nDocID,  0, "");
 					Doc_PrintLine	( nDocID,  0, "");
-					Doc_PrintLines	( nDocID,  0,"Маг не похож на обычных людей. Он обладает способностью влиять на божественную силу, а посему и неподвластен законам природы, которым подчиняется каждый смертный.");
+					Doc_PrintLines	( nDocID,  0,"To potкga odrуїnia magusa od zwykіego њmiertelnika. Wіadny wykorzystywaж bosk№ moc, magus wyjкty jest spod tych wszystkich praw natury, ktуre dotycz№ ludzi prostych i krуlуw jednako.");
 					
 					
 					//2.Seite
@@ -767,7 +767,7 @@ INSTANCE  Wahre_Macht(C_Item)
 					Doc_PrintLine	( nDocID,  1, "");
 					Doc_PrintLine	( nDocID,  1, "");
 					Doc_PrintLine	( nDocID,  1, "");
-					Doc_PrintLines	( nDocID,  1,"Когда маг достигает того уровня, позволяющего ему подняться над рамками обычного существования, он может войти в другой мир,  неведомый простым смертным. Маг может прорваться через границы времени и пространства, и даже смерть, основа всего сущего, не сумеет остановить его.");
+					Doc_PrintLines	( nDocID,  1,"Gdy magus osi№gnie poziom, ktуry pozwoli mu wykroczyж poza granice ludzkiej egzystencji, wstкpuje do њwiata niedostкpnego zwykіym њmiertelnikom. Moїe przeіamywaж bariery czasu i przestrzeni, i nawet Њmierж - ostateczna bariera - nie jest mu straszna.");
 					Doc_Show		( nDocID );
 };
 
@@ -776,7 +776,7 @@ INSTANCE  Wahre_Macht(C_Item)
 
 INSTANCE  Das_magische_Erz(C_Item)
 {	
-	name 					=	"Магическая руда";
+	name 					=	"Magiczna ruda";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -787,7 +787,7 @@ INSTANCE  Das_magische_Erz(C_Item)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";
-	description			= "Магическая руда";
+	description			= "Magiczna ruda";
 	//TEXT[0]				= "";
 	////COUNT[0]			= ;
 	//TEXT[1]				= "";
@@ -818,18 +818,18 @@ INSTANCE  Das_magische_Erz(C_Item)
   					
   					Doc_SetFont 	( nDocID, -1, "font_15_book.tga"); 	// -1 -> all pages 
 					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1);  //  0 -> margins are in pixels
-					Doc_PrintLine	( nDocID,  0,"Магическая руда");
+					Doc_PrintLine	( nDocID,  0,"Magiczna ruda");
 					Doc_PrintLine	( nDocID,  0,"");
 					Doc_SetFont 	( nDocID, -1, "font_10_book.tga");
 					Doc_PrintLine	( nDocID,  0,"");
-					Doc_PrintLines	( nDocID,  0,"Лучшее оружие делают из руды Хориниса. Она поразительно чиста и пропитана магией. Прочность ее удивительна, сколь удивительна и мягкость при обработке. Для любого меча, пусть сделанного и из самой прочной стали, встреча со своим собратом, выкованным из магической руды, становится хорошим испытанием. Необходимо упомянуть и о высокой стоимости этой руды, добываемой с огромным трудом на большой глубине.");
+					Doc_PrintLines	( nDocID,  0,"Najlepsz№ rudк do wyrobu wszelkiego rodzaju orкїa znaleџж moїna w kopalniach w dolinie Khorinis. Wykut№ z niej broс cechuje niebywaіa wytrzymaіoњж. Pokіady rudy wystкpuj№ zwykle gікboko pod ziemi№, lecz gіupcem ten, kto nie podejmie trudu wydobycia jej na њwiatіo dzienne. Niewiele jest takich skarbуw na њwiecie...");
 					
 					
 					//2.Seite
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1);  //  0 -> margins are in pixels (Position des Textes von den Rдnder des TGAs aus, links,oben,rechts,unten)
 					Doc_PrintLine	( nDocID,  1,"");
 					Doc_PrintLine	( nDocID,  1,"");	
-					Doc_PrintLines	( nDocID,  1,"Такое оружие пробивает любой щит и любые доспехи. Короли и герои используют такое оружие и платят за него немалые суммы по всей Миртане. Но это справедливая цена. Чтобы добыть руду из камня, требуется приложить много усилий. Иногда кажется, что сама руда сражается с человеком, не желая покидать земные недра.");
+					Doc_PrintLines	( nDocID,  1,"Magiczna broс przebije kaїdy pancerz i pogruchocze kaїd№ tarczк. Zaiste, krуlewski to orкї i krуlewsk№ cenк trzeba zapіaciж za choжby sztylet wykuty z tego szlachetnego kruszcu. Takoї surow№ cenк pіac№ gуrnicy pracuj№cy w kopalniach. Rudк nieіatwo oddzieliж od skalnych pokіadуw, tak jakby z caіych siі walczyіa, by pozostaж w іonie matki Ziemi.");
 					Doc_Show		( nDocID );
 	};
 
@@ -841,7 +841,7 @@ INSTANCE  Das_magische_Erz(C_Item)
 /******************************************************************************************/
 INSTANCE Schlacht_um_Varant1(C_Item)
 {	
-	name 					=	"Война с Варантом";
+	name 					=	"Bitwa o Varrant";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -852,8 +852,8 @@ INSTANCE Schlacht_um_Varant1(C_Item)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";
-	description			= "Война с Варантом";
-	TEXT[0]				= "Том первый";
+	description			= "Bitwa o Varrant";
+	TEXT[0]				= "Tom 1";
 	////COUNT[0]			= ;
 	//TEXT[1]				= "";
 	////COUNT[1]			= ;
@@ -883,15 +883,15 @@ INSTANCE Schlacht_um_Varant1(C_Item)
 					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1   		);  //  0 -> margins are in pixels
 					Doc_SetFont 	( nDocID, -1, "font_10_book.tga"	   			); 	// -1 -> all pages 
 					Doc_PrintLine	( nDocID,  0,""); 					
-					Doc_PrintLines	( nDocID,  0,"… но Робар, стратег, выбрал атаку. Он собрал оставшееся войско и напал на правый, самый слабый фланг врага. Не ввязываясь в мелкие стычки, он прошел через построения противника словно нож сквозь масло. Снова и снова вел Робар солдат на границы Варанта. Он знал, что победа в этом сражении не позволит Геллону и Луккору");
+					Doc_PrintLines	( nDocID,  0,"...ale sprytny Rhobar postanowiі zaatakowaж. Zebraі swoje siіy i kazaі im nкkaж sіabsz№, praw№ flankк nieprzyjaciela. Nie trac№c chwili, krуl pchn№і najlepsze swe oddziaіy na wroga, i przebiі siк przezeс niczym miecz przecinaj№cy mкїa. Wojska krуlewskie parіy zatem bez wytchnienia w stronк Varant. Rhobar wiedziaі wszak, їe jedyna szansa ocalenia leїy w rozbiciu armii nieprzyjaciela i niedopuszczeniu do poі№czenia siі Gellona i Lukkora.");
 					
 					//2.Seite
 
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1   		);  //  0 -> margins are in pixels (Position des Textes von den Rдnder des TGAs aus, links,oben,rechts,unten)
 					Doc_PrintLine	( nDocID,  1,"");					
-					Doc_PrintLines	( nDocID,  1,"объединиться и нанести ответный удар. Ему предстояло перерезать линии снабжения, чтобы одержать победу…");
+					Doc_PrintLines	( nDocID,  1,"Najpierw jednak postanowiі przeci№ж ich linie zaopatrzenia...");
 					Doc_PrintLine	( nDocID,  1,"");
-					Doc_PrintLines	( nDocID,  1,"… Геллон был мертв, его армия разбита, а потерявшие лидера солдаты бежали. Но Робар не дал противнику шанса вновь собрать свои силы. Он приказал преследовать и добивать разрозненные отряды. Однако в этот момент Луккор перешел в наступление и нанес сокрушительный удар по измотанным долгими боями воинам короля Робара.");
+					Doc_PrintLines	( nDocID,  1,"...Gellon polegі a jego armia poszіa w rozsypkк. Ale Rhobar nie zamierzaі daж przeciwnikowi chwili wytchnienia i rzuciі swe siіy na pozostaіe oddziaіy wroga. Tu jednak Lukkor rzuciі siк na krуlewskich znienacka i zadaі straszliwy cios wyczerpanym wojskom Rhobara...");
 					
 					Doc_Show		( nDocID );
 	};
@@ -899,7 +899,7 @@ INSTANCE Schlacht_um_Varant1(C_Item)
 /******************************************************************************************/
 INSTANCE Schlacht_um_Varant2(C_Item)
 {	
-	name 					=	"Война с Варантом";
+	name 					=	"Bitwa o Varrant";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -910,8 +910,8 @@ INSTANCE Schlacht_um_Varant2(C_Item)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";
-	description			= "Война с Варантом";
-	TEXT[0]				= "Том второй";
+	description			= "Bitwa o Varrant";
+	TEXT[0]				= "Tom 2";
 	////COUNT[0]			= ;
 	//TEXT[1]				= "";
 	////COUNT[1]			= ;
@@ -941,13 +941,13 @@ INSTANCE Schlacht_um_Varant2(C_Item)
 					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1   		);  //  0 -> margins are in pixels
 					Doc_SetFont 	( nDocID, -1, "font_10_book.tga"	   			); 	// -1 -> all pages 
 					Doc_PrintLine	( nDocID,  0,""); 					
-					Doc_PrintLines	( nDocID,  0,"Исход войны был предрешен. Варант потерял свои морские порты, служившие основным источником снабжения для армии. Король Робар не стал засиживаться на полях сражений, но позволил своим генералам преследовать солдат противника. Единственной способной к сопротивлению силой оставалась армия Луккора, самого способного из генералов Варанта, который и прежде не раз превращал казалось бы неизбежное поражение в неожиданную победу.");
+					Doc_PrintLines	( nDocID,  0,"Wojna byіa skoсczona. Varant straciіo swe morskie porty, tak potrzebne dla zaopatrywania armii. Krуl Rhobar nie traciі wiкcej czasu na polu bitwy, lecz zostawiі swych generaіуw, by ci rozprawili siк z niedobitkami nieprzyjaciela. Varrantczycy posiadali juї tylko jedno ognisko oporu, zgromadzone wokуі Lukkora, najpotкїniejszego generaіa caіego narodu, ktуry umiejкtnie zamieniі poraїkк w zwyciкstwo.");
 					
 					//2.Seite
 
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1   		);  //  0 -> margins are in pixels (Position des Textes von den Rдnder des TGAs aus, links,oben,rechts,unten)
 					Doc_PrintLine	( nDocID,  1,"");					
-					Doc_PrintLines	( nDocID,  1,"Но на этот раз его армия была в ловушке. Несмотря на то, что численностью они даже превосходили противника, ситуация оказалась безнадежной. Ли, герой из Миртаны, заманил его в эту ловушку. Тяжелая кавалерия оказалась бесполезной на топкой болотистой почве долины. Солдаты Ли расположились на холмах вокруг и неожиданно напали, неся панику и смерть. Героизм и самоотверженность воинов Луккора захлебнулись в потоках крови. Это был разгром.");
+					Doc_PrintLines	( nDocID,  1,"Ale teraz jego armia znalazіa siк w potrzasku. Sytuacja zdaіa siк byж beznadziejna, choж jego wojska przewyїszaіy siіy krуlewskie liczb№ i wyposaїeniem. Oto jeden z Myrtaсskich bohaterуw, mкїny generaі imieniem Lee, zwabiі przeciwnika w puіapkк. Na podmokіej, bagnistej ziemi ciкїka kawaleria Lukkora nie miaіa szans w starciu ze zwinnymi їoіnierzami Lee. Zdziesi№tkowane oddziaіy Varantu wkrуtce musiaіy uznaж wyїszoњж przeciwnika. Lukkor zostaі pokonany.");
 					
 					Doc_Show		( nDocID );
 	};
@@ -955,7 +955,7 @@ INSTANCE Schlacht_um_Varant2(C_Item)
 /******************************************************************************************/
 INSTANCE Myrtanas_Lyrik(C_Item)
 {	
-	name 					=	"Поэзия Миртаны";
+	name 					=	"Poezja Myrtaсska";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -966,7 +966,7 @@ INSTANCE Myrtanas_Lyrik(C_Item)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";
-	description			= "Поэзия Миртаны";
+	description			= "Poezja Myrtaсska";
 
 	TEXT[5]				= NAME_Value;
 	COUNT[5]			= value;
@@ -991,9 +991,9 @@ INSTANCE Myrtanas_Lyrik(C_Item)
 					Doc_PrintLine	( nDocID,  0,"");
 					Doc_PrintLine	( nDocID,  0,"");
 					Doc_PrintLine	( nDocID,  0,"");
-					Doc_PrintLine	( nDocID,  0,"    Песня");
+					Doc_PrintLine	( nDocID,  0,"    Pieњс");
 					Doc_PrintLine	( nDocID,  0,"");
-					Doc_PrintLine	( nDocID,  0,"          покаяния");
+					Doc_PrintLine	( nDocID,  0,"        Skruchy");
 					Doc_PrintLine	( nDocID,  0,"");
 					Doc_PrintLine	( nDocID,  0,"");
 					Doc_PrintLine	( nDocID,  0,"");
@@ -1010,28 +1010,28 @@ INSTANCE Myrtanas_Lyrik(C_Item)
 
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1   		);  //  0 -> margins are in pixels (Position des Textes von den Rдnder des TGAs aus, links,oben,rechts,unten)
 					Doc_PrintLine	( nDocID,  1,"");					
-					Doc_PrintLines	( nDocID,  1,"Казалось, наша сила будет вечной,");				
+					Doc_PrintLines	( nDocID,  1,"Na pocz№tku byіa moc, jak jasny њnieg biaіa,");				
 					Doc_PrintLine	( nDocID,  1,"");				
-					Doc_PrintLines	( nDocID,  1,"Но ночь сегодня слышит лишь слова о ней.");				
+					Doc_PrintLines	( nDocID,  1,"Dziњ niewielka cz№stka dawnej chwaіy pozostaіa.");				
 					Doc_PrintLine	( nDocID,  1,"");				
-					Doc_PrintLines	( nDocID,  1,"Слова о днях давно минувших,");				
+					Doc_PrintLines	( nDocID,  1,"Przypomina o jednoњci z dawnych lat,");				
 					Doc_PrintLine	( nDocID,  1,"");				
-					Doc_PrintLines	( nDocID,  1,"Что живы в мечтах и желаниях наших.");				
+					Doc_PrintLines	( nDocID,  1,"jakїe rуїnej od chciwoњci, ktуr№ њwiat");				
 					Doc_PrintLine	( nDocID,  1,"");				
-					Doc_PrintLines	( nDocID,  1,"Единство расколото было тогда");				
+					Doc_PrintLines	( nDocID,  1,"nasz zdeptaі i odrzuciі po wsze czasy.");				
 					Doc_PrintLine	( nDocID,  1,"");				
-					Doc_PrintLines	( nDocID,  1,"И проклят навеки дух братства.");				
+					Doc_PrintLines	( nDocID,  1,"Nasz duch nie zdzierїyі ostatecznej prуby,");				
 					Doc_PrintLine	( nDocID,  1,"");				
-					Doc_PrintLines	( nDocID,  1,"Слышит ночь слова о несбыточном,");				
+					Doc_PrintLines	( nDocID,  1,"a poї№danie bкdzie џrуdіem naszej zguby.");				
 					Doc_PrintLine	( nDocID,  1,"");				
-					Doc_PrintLines	( nDocID,  1,"О том, что ушло и чего не вернуть.");				
+					Doc_PrintLines	( nDocID,  1,"Bo nie masz juї jednoњci na tym њwiecie.");				
 					Doc_PrintLines	( nDocID,  1,"");
 					Doc_Show		( nDocID );
 	};
 /******************************************************************************************/
 INSTANCE Lehren_der_Goetter1 (C_ITEM)
 {	
-	name 					=	"Слова Богов Том первый";
+	name 					=	"M№droњж Bogуw, tom 1";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -1042,8 +1042,8 @@ INSTANCE Lehren_der_Goetter1 (C_ITEM)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";
-	description			= "Слова Богов";
-	TEXT[0]				= "Том первый";
+	description			= "M№droњж Bogуw";
+	TEXT[0]				= "Tom 1";
 	TEXT[5]				= NAME_Value;
 	COUNT[5]			= value;
 	on_state[0]				=	UseLehren_der_Goetter1;
@@ -1064,25 +1064,25 @@ INSTANCE Lehren_der_Goetter1 (C_ITEM)
  					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1   		);  //  0 -> margins are in pixels 					
 					Doc_SetFont 	( nDocID, -1, "font_10_book.tga"	   			); 	// -1 -> all pages 
  					Doc_PrintLine	( nDocID,  0,"");										
-					Doc_PrintLines	( nDocID,  0,"Услышь же слова Богов, ибо в этом есть Их воля. Прими учение Богов, ибо в этом есть Их воля. Почитай служителей Божьих, ибо избраны они Ими.");
+					Doc_PrintLines	( nDocID,  0,"Wysіuchajcie sіуw boїych, bo pragn№ oni, byњcie ich wysіuchali. Przestrzegajcie praw boїych, bo chc№ oni, byњcie ich przestrzegali. Czcijcie kapіanуw boїych, bo oni s№ wybraсcami іaski...");
 					Doc_PrintLine	( nDocID,  0,"");
 					//Absatz
-					Doc_PrintLines	( nDocID,  0,"Иннос сказал: И если случится так, что не поймете вы слова служителей, не сомневайтесь, потому что они правильны и мудры. Я есть солнце, свет и жизнь. И все, что против солнца - есть против меня, и должно оно быть повергнуто в царство теней на веки вечные.");
+					Doc_PrintLines	( nDocID,  0,"Sіowa Innosa: A gdybyњcie nie mogli ich poj№ж, nie odrzucajcie sіуw kapіanуw, bo gіosz№ oni moj№ m№droњж. Gdyї ja jestem Sіoсcem na niebie, њwiatіem i їyciem na Ziemi. A wszystko, co wrogiem jest Sіoсca, jest i moim wrogiem, i zostanie wygnane do krainy wiecznej ciemnoњci.");
 
 					//2.Seite
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1   		);  //  0 -> margins are in pixels (Position des Textes von den Rдnder des TGAs aus, links,oben,rechts,unten)
 					Doc_PrintLine	( nDocID,  1,"");
-					Doc_PrintLines	( nDocID,  1,"Аданос сказал: Работайте и живите, ибо создан день, чтобы человек мог работать. Ищите знание, чтобы передавать его детям, ибо для этого были созданы вы. А те, кто праздности и лени предаются, должны быть повергнуты в царство теней на веки вечные.");
+					Doc_PrintLines	( nDocID,  1,"Sіowa Adanosa: Їyjcie i pracujcie, bo dzieс stworzono po to, by m№ї mуgі їyж i pracowaж. Szukajcie wiedzy, byњcie mogli przekazaж j№ synom swoim, gdyї taka jest wola moja. Ale strzeїcie siк, bo czіek gіupi i leniwy zostanie wygnany do krainy wiecznej ciemnoњci.");
 					Doc_PrintLine	( nDocID,  1,"");
 					//Absatz
-					Doc_PrintLines	( nDocID,  1,"Бельджар сказал: Кто будет делать не так и вершить дела свои против воли богов, тот будет мной наказан. Я наполню тело его болезнью, страданием и смертью, а дух его присоединится ко мне в царстве теней на веки вечные.");
+					Doc_PrintLines	( nDocID,  1,"Sіowa Beliara: A ktokolwiek wyst№pi przeciw woli boїej, ze mn№ bкdzie miaі do czynienia. Na jego ciaіo bуl zeњlк okrutny, a jego duch pуjdzie ze mn№ do krainy wiecznej ciemnoњci.");
 					Doc_Show		( nDocID );
 	};
 
 /******************************************************************************************/
 INSTANCE Lehren_der_Goetter2 (C_ITEM)
 {	
-	name 					=	"Слова Богов Том второй";
+	name 					=	"M№droњж Bogуw, tom 2";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -1093,8 +1093,8 @@ INSTANCE Lehren_der_Goetter2 (C_ITEM)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";
-	description			= "Слова Богов";
-	TEXT[0]				= "Том второй";
+	description			= "M№droњж Bogуw";
+	TEXT[0]				= "Tom 2";
 	TEXT[5]				= NAME_Value;
 	COUNT[5]			= value;
 	on_state[0]				=	UseLehren_der_Goetter2;
@@ -1115,20 +1115,20 @@ INSTANCE Lehren_der_Goetter2 (C_ITEM)
 					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1   		);  //  0 -> margins are in pixels
 					Doc_SetFont 	( nDocID, -1, "font_10_book.tga"	   			); 	// -1 -> all pages 
 					Doc_PrintLine	( nDocID,  0,""); 					
-					Doc_PrintLines	( nDocID,  0,"О начале времен: Не было ни дня, ни ночи, и не было ни одной твари живой. Потом пришел Иннос, дал жизнь этому миру и принес с собой свет. Но слишком ярок был свет Инноса, а потому породил он Солнце. Однако и это было непереносимо для живых тварей, и тогда Иннос разделил себя и породил Бельджара. Бельджар породил ночь. Теперь человек мог жить. Тогда Иннос разделил себя вновь и породил Аданоса. Аданос наделил человека подвижностью, жаждой знания, любопытством и смелостью. И посмотрел Иннос на дело рук своих и решил, что это хорошо.");
+					Doc_PrintLines	( nDocID,  0,"O zaraniu dziejуw: Na pocz№tku nie byіo dnia ani nocy, i їadne їywe stworzenie nie przemierzaіo њwiata. Wtedy pojawiі siк Innos, a jego blask padaі na Ziemiк. Innos obdarzyі њwiat darem їycia. Ale їadne stworzenie nie њmiaіo spojrzeж w twarz Innosa, wiкc dobry bуg stworzyі Sіoсce. Lecz mimo to, jasnoњж byіa zbyt wielka, toteї Innos podzieliі siк na dwoje i tak powstaі Beliar. Beliar stworzyі noc. Teraz czіowiek mуgі wreszcie їyж, lecz nie wiedziaі jak. Dlatego Innos podzieliі siк po raz wtуry i tak powstaі Adanos. Adanos przyniуsі ludziom pomysіowoњж i m№droњж, ktуrej tak bardzo potrzebowali.");
 					
 					//2.Seite
 
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1   		);  //  0 -> margins are in pixels (Position des Textes von den Rдnder des TGAs aus, links,oben,rechts,unten)
 					Doc_PrintLine	( nDocID,  1,"");					
-					Doc_PrintLines	( nDocID,  1,"После Иннос отдыхал, а Аданос следил за людьми. Люди не поклонялись Бельджару, потому что ночью они спали. В гневе и ярости Бельджар породил одного человека, чтобы хотя бы он поклонялся ему. Но это был все равно человек, а потому ночью он тоже спал. Бельджар убил его и сказал: если они не поклоняются мне, так пусть хотя бы боятся. И породил он смерть, и стали люди умирать.");
+					Doc_PrintLines	( nDocID,  1,"Dlatego Innos postanowiі zostawiж ludzkoњж pod opiek№ Adanosa i udaі siк na spoczynek. Lecz Beliar pіon№і z zazdroњci, gdyї ludzie bali siк go i nie oddawali mu czci. Tedy postanowiі Beliar stworzyж czіowieka, ktуry modliіby siк tylko do niego. Ale czіowiek уw byі jako wszyscy inni, i baі siк Beliara i nie oddawaі mu czci. Bуg nocy rozzіoњciі siк i zabiі czіowieka krzycz№c: Dobrze! Bуjcie siк mnie zatem, ale czeњж oddacie mi, choжby po њmierci. Tymi sіowy ustanowiі Beliar Њmierж - kres їywota ludzkiego.");
 					Doc_Show		( nDocID );
 	};
 
 /******************************************************************************************/
 INSTANCE Lehren_der_Goetter3 (C_ITEM)
 {	
-	name 					=	"Слова Богов Том третий";
+	name 					=	"M№droњж Bogуw, tom 3";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -1139,8 +1139,8 @@ INSTANCE Lehren_der_Goetter3 (C_ITEM)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";
-	description			= "Слова Богов";
-	TEXT[0]				= "Том третий";
+	description			= "M№droњж Bogуw";
+	TEXT[0]				= "Tom 3";
 
 	TEXT[5]				= NAME_Value;
 	COUNT[5]			= value;
@@ -1162,18 +1162,18 @@ INSTANCE Lehren_der_Goetter3 (C_ITEM)
 					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1   		);  //  0 -> margins are in pixels
    					Doc_SetFont 	( nDocID, -1, "font_10_book.tga"	   			); 	// -1 -> all pages 
    					Doc_PrintLine	( nDocID,  0,"");			
-					Doc_PrintLines	( nDocID,  0,"Захотел Иннос, чтобы люди могли слышать его и говорить с ним. И стали они слышать и говорить. Тогда подарил он им способность творить чудеса и назвал это магией. С ее помощью смогли люди сами создавать миры, а Иннос не стал мешать им. Так люди получили в свои руки часть божественной силы. Однако люди оказались разными, а потому некоторые не могли творить великие чудеса и начали роптать. Иннос забрал силу у недовольных и наградил тех, кто поклонялся ему и чтил его.");
+					Doc_PrintLines	( nDocID,  0,"Innos pozwoliі, by ludzie mogli go usіyszeж i przemawiaж do niego. Pozwoliі im rуwnieї czyniж cuda i nazwaі je magi№. Dziкki magii, ludzie zaczкli zmieniaж њwiat wedle swego upodobania, jedni m№drze, inni gіupio. Widz№c to, Innos zabraі dar magii ludziom gіupim i pozostawiі go w rкkach ludzi њwiatіych. Obdarzyі ich rуwnieї innymi іaskami, czyni№c swoimi kapіanami i nadaj№c im miano magуw.");
 					
 					//2.Seite
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1   		);  //  0 -> margins are in pixels (Position des Textes von den Rдnder des TGAs aus, links,oben,rechts,unten)
  					Doc_PrintLine	( nDocID,  1,"");					
-					Doc_PrintLines	( nDocID,  1,"Вскоре люди стали бояться и гнать этих немногих, которых назвали священниками. Но и среди священников появились недовольные. Стали они говорить с Аданосом и забыли истоки. Так разделились священники. Начались войны, и вера в единого бога была утеряна. Пошедшие за Аданосом назвали себя магами круга воды, а священники Инноса назвали себя магами круга огня.");
+					Doc_PrintLines	( nDocID,  1,"Ludzie czcili kapіanуw Innosa i oddawali im czeњж, ale wielu magуw odwrуciіo siк od Innosa i uciekіo siк pod opiekк jego boskiego brata - Adanosa. Kasta magуw ulegіa rozbiciu. Ci, ktуrzy pod№їali za bogiem m№droњci nazwali siebie magami Krкgu Wody. Wyznawcy Innosa nazywani zaњ byli Magami Ognia.");
 					Doc_Show		( nDocID );
 	};
 /******************************************************************************************/
 INSTANCE Jagd_und_Beute (C_ITEM)
 {	
-	name 					=	"Охотник и жертва";
+	name 					=	"Јowy i zwierzyna";
 	mainflag 				=	ITEM_KAT_DOCS;			
 									
 	flags 					=	0;
@@ -1184,7 +1184,7 @@ INSTANCE Jagd_und_Beute (C_ITEM)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";
-	description			= "Охотник и жертва";
+	description			= "Јowy i zwierzyna";
 	//TEXT[0]				= "";
 	////COUNT[0]			= ;
 	//TEXT[1]				= "";
@@ -1215,19 +1215,19 @@ INSTANCE Jagd_und_Beute (C_ITEM)
 					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1   		);  //  0 -> margins are in pixels
 					Doc_SetFont 	( nDocID, -1, "font_10_book.tga"	   			); 	// -1 -> all pages 
 					Doc_PrintLine	( nDocID,  0,""); 					
-					Doc_PrintLines	( nDocID,  0,"Его записи пережили многие годы, и его советы стали считаться лучшей книгой об искусстве охоты. После сражений на севере каждый обитатель тех краев и так знает, как положить стрелу на тетиву. Но если кто-то стремится узнать больше, то стоит изучить несколько правил обращения с этим, казалось бы, нехитрым оружием.");
+					Doc_PrintLines	( nDocID,  0,"Jego zapiski przetrwaіy caіe wieki i po dziњ dzieс uznawane s№ za najznakomitsze kompendium wiedzy o polowaniu. Po dіugich latach starж na pуіnocnym pograniczu, niemal kaїdy obywatel potrafi posіugiwaж siк іukiem. Jednak sztuka polowania daleko wykracza poza podstawowe zasady strzelania z іuku! Zwierzyna jest wszak pіocha i nieprzewidywalna!");
 					
 					//2.Seite
 
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1   		);  //  0 -> margins are in pixels (Position des Textes von den Rдnder des TGAs aus, links,oben,rechts,unten)
 					Doc_PrintLine	( nDocID,  1,"");					
-					Doc_PrintLines	( nDocID,  1,"Искусство охоты при помощи лука является одним из самых древних среди прочих видов охоты. Проходили века, а техника стрельбы мало менялась. И вряд ли сильно изменится в будущем. Какие же принципы отличают успешную охоту от неуспешной? Знать и уметь применять эти принципы - вот в чем заключается истинное искусство лучника!");
+					Doc_PrintLines	( nDocID,  1,"Polowanie z іukiem ma swe pocz№tki w czasach staroїytnych. W ci№gu caіych tysi№cleci nie zaszіy w technikach іowieckich wiкksze zmiany i tak juї najprawdopodobniej pozostanie. Jakie czynniki wpіywaj№ tak naprawdк na skutecznoњж posіugiwania siк іukiem? To wіaњnie rozpoznanie tych czynnikуw czyni prawdziwego mistrza іucznictwa.");
 					Doc_Show		( nDocID );
 	};
 /******************************************************************************************/
 INSTANCE Kampfkunst (C_ITEM)
 {	
-	name 					=	"Искусство боя";
+	name 					=	"Sztuka walki";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -1238,7 +1238,7 @@ INSTANCE Kampfkunst (C_ITEM)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";
-	description			= "Искусство боя";
+	description			= "Sztuka walki";
 	//TEXT[0]				= "";                                                                                                                                                                                          
 	////COUNT[0]			= ;
 	//TEXT[1]				= "";
@@ -1271,27 +1271,27 @@ INSTANCE Kampfkunst (C_ITEM)
   					Doc_PrintLine	( nDocID,  0,"");					
   					Doc_PrintLine	( nDocID,  0,"");					
   					Doc_PrintLine	( nDocID,  0,"");					
-					Doc_PrintLines	( nDocID,  0,"На протяжении двух тысяч лет учение этого мастера определяло направление развития искусство боя.");
+					Doc_PrintLines	( nDocID,  0,"Od 2000 lat nauki mistrzуw ksztaіtuj№ rozwуj sztuki walki.");
   					Doc_PrintLine	( nDocID,  0,"");					
   					Doc_PrintLine	( nDocID,  0,"");					
-   					Doc_PrintLines	( nDocID,  0,"Ловкость, хладнокровие, скорость, наблюдательность и быстрота реакции являются теми качествами, которые надо тренировать. Если боец желает достичь вершин мастерства, движения его должны стать хорошо скоординированными и четко выверенными.");			
+   					Doc_PrintLines	( nDocID,  0,"Zrкcznoњж, opanowanie, szybkoњж, zdolnoњж obserwacji i bіyskawicznego podejmowania decyzji - wszystkie te umiejкtnoњci naleїy bezustannie doskonaliж. Jedynie doskonaіa koordynacja ruchуw i zachowanie wіaњciwej postawy pozwol№ na prawidіowy rozwуj twych umiejкtnoњci.");			
 					
 					//2.Seite
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1   		);  //  0 -> margins are in pixels (Position des Textes von den Rдnder des TGAs aus, links,oben,rechts,unten)
   					Doc_PrintLine	( nDocID,  1,"");					
   					Doc_PrintLine	( nDocID,  1,"");					
   					Doc_PrintLine	( nDocID,  1,"");					
-					Doc_PrintLines	( nDocID,  1,"Суть учения мастера о единении духа и тела прошла через века.");
+					Doc_PrintLines	( nDocID,  1,"Przesіanie duchowych i cielesnych nauk Mistrza przetrwaіo wiele lat.");
   					Doc_PrintLine	( nDocID,  1,"");					
   					Doc_PrintLine	( nDocID,  1,"");					
- 					Doc_PrintLines	( nDocID,  1,"Достигнутое им совершенство оставило неизгладимый след. Сменялись эпохи и менялся мир, но учение о гармонии внутренних сил и движений тела по-прежнему живо.");					
+ 					Doc_PrintLines	( nDocID,  1,"Jego niepospolity sukces byі natchnieniem dla kolejnych pokoleс. Њwiat zmieniaі siк bez przerwy, ale idealna harmonia siі duchowych i sprawnoњci ciaіa pozostaіa niezmienn№.");					
 					Doc_Show		( nDocID );
 	};
 
 /******************************************************************************************/
 INSTANCE Die_Gruft (C_ITEM)
 {	
-	name 				=	"Склеп";
+	name 				=	"Krypta";
 
 	mainflag 			=	ITEM_KAT_DOCS;
 	flags 				=	0;
@@ -1302,7 +1302,7 @@ INSTANCE Die_Gruft (C_ITEM)
 	material 			=	MAT_LEATHER;
 
 	scemeName			=	"MAP";
-	description			= "Склеп";
+	description			= "Krypta";
 	TEXT[5]				= NAME_Value;
 	COUNT[5]			= value;
 };
@@ -1313,7 +1313,7 @@ INSTANCE Die_Gruft (C_ITEM)
 /******************************************************************************************/
 INSTANCE Astronomie (C_ITEM)
 {	
-	name 					=	"Астрономия";
+	name 					=	"Astronomia";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -1324,7 +1324,7 @@ INSTANCE Astronomie (C_ITEM)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";
-	description			= "Астрономия";
+	description			= "Astronomia";
 	//TEXT[0]				= "";
 	////COUNT[0]			= ;
 	//TEXT[1]				= "";
@@ -1355,18 +1355,18 @@ INSTANCE Astronomie (C_ITEM)
  					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1   		);  //  0 -> margins are in pixels 					
 					Doc_SetFont 	( nDocID, -1, "font_10_book.tga"	   			); 	// -1 -> all pages 
  					Doc_PrintLine	( nDocID,  0,"");										
-					Doc_PrintLines	( nDocID,  0,"В центре расположен Мордраг, содержащий четыре элемента: землю, воду, огонь и воздух. Это место, где время бежит стремительно в самом сердце непередаваемой тьмы, коей является Бельджар.  Надо всем этим возвышается небесная сфера. ");
+					Doc_PrintLines	( nDocID,  0,"W centrum wszechњwiata znajduje siк Morgrad, co zawiera cztery їywioіy - ziemiк, wodк, ogieс i wiatr. Morgrad, co jest wiecznie niespokojnym sercem Beliara. A nad nim rozci№ga siк sfera niebios.");
 					Doc_PrintLine	( nDocID,  0,"");
 					//Absatz
-					Doc_PrintLines	( nDocID,  0,"Относительно вселенной человек является принимающим. Его душа способна стать частью высшего круга бытия, божественного духа. Но тело человека есть суть Мордрага. Оно состоит из той же субстанции и является его отражением.");
+					Doc_PrintLines	( nDocID,  0,"W odwiecznej hierarchii kosmosu czіowiek stoi poњrodku. Jego dusza pozwala mu doњwiadczaж іask niebiaсskich, ale jego ciaіo stworzone jest z substancji Morgradu. Jest wiкc czіowiek odzwierciedleniem caіego њwiata.");
 
 					//2.Seite
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1   		);  //  0 -> margins are in pixels (Position des Textes von den Rдnder des TGAs aus, links,oben,rechts,unten)
 					Doc_PrintLine	( nDocID,  1,"");
-					Doc_PrintLines	( nDocID,  1,"Синодические орбиты планет, то есть тот путь, который они проделывают между двумя равноудаленными точками относительно Мордрага и нашего мира, меняются всего на несколько градусов в течение века. Однако мы полагаем, что все мы постоянно движемся вместе со всей остальной вселенной.");
+					Doc_PrintLines	( nDocID,  1,"Orbity wszystkich planet, czyli drogi, jakie pokonuj№ okr№їaj№c Morgrad, zmieniaj№ siк nieznacznie z upіywem lat. Pewnym jest zatem, iї caіy wszechњwiat zmierza powoli do jakiegoњ celu.");
 					Doc_PrintLine	( nDocID,  1,"");
 					//Absatz
-					Doc_PrintLines	( nDocID,  1,"Когда создавался первый календарь, то, чтобы определить продолжительность солнечного года, мы наблюдали за фазами Луны.");
+					Doc_PrintLines	( nDocID,  1,"Obserwuj№c ruch ksiкїyca na nocnym niebie ustaliliњmy dіugoњж roku i stworzyliњmy pierwszy kalendarz.");
 					Doc_Show		( nDocID );
 	};
 /******************************************************************************************/
@@ -1374,7 +1374,7 @@ INSTANCE Astronomie (C_ITEM)
 /******************************************************************************************/
 INSTANCE Rezepturen (C_ITEM)
 {	
-	name 					=	"Рецепты";
+	name 					=	"Przepisy";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -1385,8 +1385,8 @@ INSTANCE Rezepturen (C_ITEM)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";
-	description			= "Рецепты";
-	TEXT[0]				= "Том первый";
+	description			= "Przepisy";
+	TEXT[0]				= "Tom 1";
 	////COUNT[0]			= ;
 	//TEXT[1]				= "";
 	////COUNT[1]			= ;
@@ -1416,10 +1416,10 @@ INSTANCE Rezepturen (C_ITEM)
  					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1   		);  //  0 -> margins are in pixels 					
 					Doc_SetFont 	( nDocID, -1, "font_10_book.tga"	   			); 	// -1 -> all pages 
  					Doc_PrintLine	( nDocID,  0,"");										
-					Doc_PrintLines	( nDocID,  0,"Бальзам прозрения");
+					Doc_PrintLines	( nDocID,  0,"Balsam widzenia:");
 					Doc_PrintLine	( nDocID,  0,"----------------");
 					Doc_PrintLine	( nDocID,  0,"");		
-					Doc_PrintLines	( nDocID,  0,"Положи на глаза пациента желчь. Эта секреция источает горечь. Наложение горечи на глаза заставляет пациента обратить на нее внимание, задуматься, что делает его мудрее. Он учится видеть! Горечь и знание абсолютно несовместимы. Они являются полными противоположностями!");
+					Doc_PrintLines	( nDocID,  0,"Polejcie oczy pacjenta їr№c№ їуіci№. Їуіж zada mu bуl okrutny, przez ktуry caіkiem zm№drzeje i nauczy siк widzieж to czego wczeњniej nie widziaі i cieszyж z tego, co miaі do tej pory!");
 
 					//2.Seite
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1   		);  //  0 -> margins are in pixels (Position des Textes von den Rдnder des TGAs aus, links,oben,rechts,unten)
@@ -1427,13 +1427,13 @@ INSTANCE Rezepturen (C_ITEM)
 					Doc_PrintLines	( nDocID,  1,"");
 					Doc_PrintLine	( nDocID,  1,"");
 					//Absatz
-					Doc_PrintLines	( nDocID,  1,"Слезы, страдание и разочарование горьки, но знание и мудрость всегда способны утешить любую боль. Горечь и знание альтернативны. Где есть горечь, там нет знания, а где есть знания, там не может быть горечи.");
+					Doc_PrintLines	( nDocID,  1,"Їуіж i wiedza nie id№ w parze i s№ jako ogieс i woda. Dlatego mкdrzec potrafi nad їуіci№ panowaж, by nie prowadziіa go do awanturnictwa i inszych ekscesуw. Tylko ten, co w peіni doceni boski dar їycia, w peіni to їycie wykorzysta.");
 					Doc_Show		( nDocID );
 	};
 /******************************************************************************************/
 INSTANCE Rezepturen2 (C_ITEM)
 {	
-	name 					=	"Рецепты";
+	name 					=	"Przepisy";
 
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -1444,8 +1444,8 @@ INSTANCE Rezepturen2 (C_ITEM)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";
-	description			= "Рецепты";
-	TEXT[0]				= "Том второй";
+	description			= "Przepisy";
+	TEXT[0]				= "Tom 2";
 	////COUNT[0]			= ;
 	//TEXT[1]				= "";
 	////COUNT[1]			= ;
@@ -1475,10 +1475,10 @@ INSTANCE Rezepturen2 (C_ITEM)
  					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1   		);  //  0 -> margins are in pixels 					
 					Doc_SetFont 	( nDocID, -1, "font_10_book.tga"	   			); 	// -1 -> all pages 
  					Doc_PrintLine	( nDocID,  0,"");										
-					Doc_PrintLines	( nDocID,  0,"Вино забвения");
+					Doc_PrintLines	( nDocID,  0,"Wino zapomnienia");
 					Doc_PrintLine	( nDocID,  0,"--------------------");
 						Doc_PrintLine	( nDocID,  0,"");			
-					Doc_PrintLines	( nDocID,  0,"Лучший виноград для такого вина произрастает на склонах Архолоса. Мастерство выращивания его состоит в том, чтобы дать ему вызреть, не раздражая никаким движением. Виноград смешивается с обычными травами, растущими у погребов.");
+					Doc_PrintLines	( nDocID,  0,"Najzacniejsze winogrona najdziecie na wysokich zboczach Archolos. Sztuka dojrzewania winnych kiњci leїy w niezakіуcaniu ich spokoju. Teraz dodaж jeno wіaњciwych ziуі i czekaж na efekty.");
 
 					//2.Seite
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1   		);  //  0 -> margins are in pixels (Position des Textes von den Rдnder des TGAs aus, links,oben,rechts,unten)
@@ -1487,7 +1487,7 @@ INSTANCE Rezepturen2 (C_ITEM)
 					Doc_PrintLine	( nDocID,  1,"");
 					Doc_PrintLine	( nDocID,  1,"");
 					//Absatz
-					Doc_PrintLines	( nDocID,  1,"Наблюдай и дивись тому, как мастер превращает воду колодезную в вино. Люди восторгаются им и воздают ему должное. Мастер наказывает своих ленивых учеников и запирает в бутылки. Огонь разгорается, и поднимают головы змеи черные.");
+					Doc_PrintLines	( nDocID,  1,"Tak oto prawdziwy mistrz zamienia wodк ze studni w zacne wino. Ludzie raduj№ siк, chwal№ jego dzieіo. A mistrz dalej dziaіa w zgodzie z Natur№, czerpi№c z tego, co ona mu hojn№ rкk№ udziela.");
 					Doc_Show		( nDocID );
 	};
 /******************************************************************************************/
@@ -1495,7 +1495,7 @@ INSTANCE Rezepturen2 (C_ITEM)
 
 INSTANCE TagebuchOT (C_Item)
 {	
-	name 					=	"Дневник";
+	name 					=	"Dziennik";
 
 	mainflag 					=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -1506,10 +1506,10 @@ INSTANCE TagebuchOT (C_Item)
 	material 					=	MAT_LEATHER;
 
 	scemeName				=	"MAP";
-	description			= "Дневник";
-	TEXT[0]				= "Старая истертая книга";
+	description			= "Dziennik";
+	TEXT[0]				= "Stara, zniszczona ksiкga.";
 	////COUNT[0]			= ;
-	TEXT[1]				= "Многие страницы утеряны.";
+	TEXT[1]				= "Brakuje kilku kartek.";
 	////COUNT[1]			= ;
 	//TEXT[2]				= "";
 	//COUNT[2]			= ;
@@ -1536,41 +1536,41 @@ INSTANCE TagebuchOT (C_Item)
 					//1.Seite	
   					Doc_SetFont 		( nDocID, -1, "font_15_book.tga"); 	// -1 -> all pages 
 					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1);  //  0 -> margins are in pixels
-					Doc_PrintLine		( nDocID,  0,"День 23");
+					Doc_PrintLine		( nDocID,  0,"Dzieс 23");
 					Doc_SetFont 		( nDocID, -1, "font_10_book.tga");
-					Doc_PrintLines	( nDocID,  0,"Я потерял счет времени.");
-					Doc_PrintLines	( nDocID,  0,"По моим расчетам, прошло около двадцати трех дней, с тех пор как орки поймали нас и заставили работать.");
-					Doc_PrintLines	( nDocID,  0,"Работаем до седьмого пота, а эти ублюдки не знают жалости. Проявишь слабость - умрешь.");
-					Doc_PrintLines	( nDocID,  0,"Я должен выбраться отсюда!!!");
+					Doc_PrintLines	( nDocID,  0,"Zatraciіem juї poczucie czasu.");
+					Doc_PrintLines	( nDocID,  0,"Zdaje siк, їe minкіy co najmniej 23 dni od chwili, gdy zostaliњmy schwytani przez orkуw i zmuszeni do pracy.");
+					Doc_PrintLines	( nDocID,  0,"Te podіe istoty nie znaj№ litoњci! Sіabsi z nas po prostu padaj№ na ziemiк i juї siк nie podnosz№!");
+					Doc_PrintLines	( nDocID,  0,"Ucieknк st№d, niewaїne jak!");
 					Doc_PrintLine		( nDocID,  0,"");
 					Doc_SetFont 		( nDocID, -1, "font_15_book.tga"); 	// -1 -> all pages 
 					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1);  //  0 -> margins are in pixels
-					Doc_PrintLine		( nDocID,  0,"День 28");
+					Doc_PrintLine		( nDocID,  0,"Dzieс 28");
 					Doc_SetFont 		( nDocID, -1, "font_10_book.tga");
-					Doc_PrintLines	( nDocID,  0,"Нас заставляют рыть туннель дальше, все глубже в горы.");
-					Doc_PrintLines	( nDocID,  0,"Туннель и так уже огромен. Знать бы, для чего все это.");
+					Doc_PrintLines	( nDocID,  0,"Kazali nam kopaж jeszcze dalej, w gі№b gуry.");
+					Doc_PrintLines	( nDocID,  0,"Przednia czкњж jest juї gigantyczna. Ciekawe, czemu to wszystko ma sіuїyж?");
 
 					//1.Seite	
   					Doc_SetFont 		( nDocID, -1, "font_15_book.tga"); 	// -1 -> all pages 
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1); //  0 -> margins are in pixels
-					Doc_PrintLine		( nDocID,  1,"День 67");
+					Doc_PrintLine		( nDocID,  1,"Dzieс 67");
 					Doc_SetFont 		( nDocID, -1, "font_10_book.tga");
-					Doc_PrintLines	( nDocID,  1,"Я слышал, что у орочьих шаманов нет сердец. Но если это так, как же они могут жить?");
-					Doc_PrintLines	( nDocID,  1,"Видел я и меч, которого так страшатся шаманы. Попадись он мне в руки, я бы покрошил их на куски.");
+					Doc_PrintLines	( nDocID,  1,"Podobno ci orkowi kapіani nie maj№ serc. Jeњli to prawda, jakim cudem nadal siк poruszaj№?");
+					Doc_PrintLines	( nDocID,  1,"Widziaіem miecz, ktуrego tak bardzo siк boj№. Gdyby udaіo mi siк go zdobyж, juї ja bym im pokazaі...");
 					Doc_PrintLine		( nDocID,  1,"");
 					Doc_SetFont 		( nDocID, -1, "font_15_book.tga"); 	// -1 -> all pages 
 					Doc_SetMargins	( nDocID, -1, 30, 20, 275, 20, 1);   //  0 -> margins are in pixels
-					Doc_PrintLine		( nDocID,  1,"День 78");
+					Doc_PrintLine		( nDocID,  1,"Dzieс 78");
 					Doc_SetFont 		( nDocID, -1, "font_10_book.tga");
-					Doc_PrintLines	( nDocID,  1,"Меч лежит в комнате в передней части храма, но его охраняет шаман.");
-					Doc_PrintLines	( nDocID,  1,"Я собираюсь сбежать, но дневник свой оставлю здесь. Кто знает, может, однажды он пригодится кому-нибудь.");
+					Doc_PrintLines	( nDocID,  1,"Miecz spoczywa w przedniej komorze њwi№tyni, ale bezustannie strzeїe go jeden z kapіanуw.");
+					Doc_PrintLines	( nDocID,  1,"Zamierzam st№d uciec. Zostawiк tu mуj pamiкtnik, moїe komuњ siк jeszcze przyda.");
 					Doc_Show		( nDocID );
 };
 
 
 INSTANCE ItWr_Bloodfly_01(C_Item)
 {	
-	name 					=	"Шершни";
+	name 					=	"Krwiopijcy";
 	
 	mainflag 				=	ITEM_KAT_DOCS;
 	flags 					=	0;
@@ -1581,7 +1581,7 @@ INSTANCE ItWr_Bloodfly_01(C_Item)
 	material 				=	MAT_LEATHER;
 
 	scemeName				=	"MAP";	
-	description			= "Шершни";
+	description			= "Krwiopijcy";
 	
 	TEXT[5]				= NAME_Value;
 	COUNT[5]			= value;
@@ -1602,13 +1602,13 @@ INSTANCE ItWr_Bloodfly_01(C_Item)
   					
   					Doc_SetFont 	( nDocID, -1, "font_15_book.tga"	   			); 	// -1 -> all pages 
  					Doc_SetMargins	( nDocID,  0,  275, 20, 30, 20, 1   		);  //  0 -> margins are in pixels
- 					Doc_PrintLine	( nDocID,  0,"Шершни");
+ 					Doc_PrintLine	( nDocID,  0,"Krwiopijcy");
   					Doc_PrintLine	( nDocID,  0,"");
 					Doc_PrintLine	( nDocID,  0," ");
 					Doc_SetFont 	( nDocID, -1, "font_10_book.TGA"	   			); 	// -1 -> all pages 
-					Doc_PrintLine	( nDocID,  0,"Немного о шершнях");
+					Doc_PrintLine	( nDocID,  0,"O krwiopijcach");
 					Doc_PrintLine	( nDocID,  0,"");
-					Doc_PrintLines	( nDocID,  0,"Но в этом месте, где почва пропитана влагой и воздух влажен, собираются шершни, привлекаемые запахом пота других созданий. Они жалят своих жертв и высасывают из них кровь.");
+					Doc_PrintLines	( nDocID,  0,"Ale w miejscu, gdzie grunt jest podmokіy a powietrze wilgotne, krwiopijcy zbieraj№ siк stadami, zwabione zapachem potu їywych istot. Swoimi ї№dіami uњmiercaj№ ofiary i ucztuj№ na ich krwi.");
 					Doc_PrintLine	( nDocID,  0,"");
 					
 
@@ -1618,7 +1618,7 @@ INSTANCE ItWr_Bloodfly_01(C_Item)
 					Doc_PrintLine	( nDocID,  1,"");
 					Doc_PrintLine	( nDocID,  1,"");
 					Doc_PrintLine	( nDocID,  1,"");
-					Doc_PrintLines	( nDocID,  1,"Многие охотники, промышляющие на болотах, живут тем, что собирают жала шершней. Для этого надо сделать разрез в брюшке, затем прочертить клинком зигзаг вокруг жала и аккуратно удалить его с прилегающими тканями. Дайте крови стечь и соскоблите мясо - оно несъедобно.");	
+					Doc_PrintLines	( nDocID,  1,"Myњliwi z bagien nauczyli siк pozyskiwaж ї№dіa tych drapieїcуw. W tym celu nacinaj№ wnкtrznoњci krwiopijcуw i usuwaj№ ostroїnie ї№dіo wraz z otaczaj№c№ je tkank№. Nastкpnie zeskrobuj№ niejadalne miкso...");	
 					Doc_PrintLine	( nDocID,  1,"");
 					Doc_PrintLine	( nDocID,  1,"");
 					Doc_Show		( nDocID );
@@ -1627,7 +1627,7 @@ INSTANCE ItWr_Bloodfly_01(C_Item)
 					{
 					Knows_GetBFSting = TRUE;
 					Log_CreateTopic (GE_AnimalTrophies,LOG_NOTE);
-					B_LogEntry (GE_AnimalTrophies,"Как удалять жала - шершни");	
-					PrintScreen	("Обучен удалению жала", -1,-1,"FONT_OLD_20_WHITE.TGA",2);
+					B_LogEntry (GE_AnimalTrophies,"Usuwanie ї№deі krwiopijcуw");	
+					PrintScreen	("Nowa umiejкtnoњж: Usuwanie ї№deі krwiopijcуw", -1,-1,"FONT_OLD_20_WHITE.TGA",2);
 					};
 	};
