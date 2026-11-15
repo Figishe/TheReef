@@ -119,6 +119,7 @@ Audit options:
 - `--base <ref>` compares against another commit, branch, or tag instead of
   `HEAD`; use the pre-edit ref when `HEAD` already contains the dialogue change;
 - `--scripts-root <path>` scans another `.d` file or directory recursively;
+- `--script-encoding <name>` sets the Daedalus encoding (default `cp1251`, use `cp1250` for Polish);
 - `--speech-dir <path>` scans another speech directory recursively;
 - `--output <path>` also saves the filtered findings to a file;
 - `--output-format text|csv` selects a human-readable text report (the default)

@@ -1,0 +1,4 @@
+interface:
+  display_name: "TheReef Workshop Upload"
+  short_description: "Publish or update TheReef on Steam Workshop"
+  default_prompt: "Use $thereef-upload-to-workshop to update the existing Workshop item from the staged package."

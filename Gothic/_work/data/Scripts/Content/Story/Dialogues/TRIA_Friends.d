@@ -35,14 +35,21 @@ func void DIA_Diego_HeroStoryStart_Info()
     FF_ApplyOnceExt(MIS_Intro_TransitionToReefIntro, 100, -1);
 };
 
+func void TRIA_Friends_SmokeJoint(var C_NPC actor)
+{
+    AI_UseItemToState(actor, ItMiJoint_1, 0);
+    AI_PlayAni(actor, "T_JOINT_RANDOM_1");
+    AI_UseItemToState(actor, ItMiJoint_1, -1);
+};
+
 func void DIA_Diego_FriendsIntro_Info()
 {
     DiaCAM_Disable();
     Wld_SendTrigger("CAM_TRIA_FRIENDS");
 
-    CreateInvItems(hero, ItMiJoint_1, 5);
-    CreateInvItems(Diego, ItMiJoint_1, 5);
-    CreateInvItems(Lester, ItMiJoint_1, 5);
+    CreateInvItems(hero, ItMiJoint_1, 1);
+    // Diego and Lester both use the dialogue owner's inventory through self.
+    CreateInvItems(self, ItMiJoint_1, 2);
 
     AI_TurnToNpc(Diego, Lester);
     AI_TurnToNpc(Lester, Diego);
@@ -63,16 +70,19 @@ func void DIA_Diego_FriendsIntro_Info()
     TRIA_Wait();
     AI_TurnToNpc(Diego, Lester);
 	AI_Output(self, other, "DIA_DIEGO_FRIENDS_INTRO_03_11"); //I ty siê jeszcze pytasz!
-    AI_UseItem	( Diego, ItMiJoint_1);
-	AI_Output(hero, null, "DIA_DIEGO_FRIENDS_INTRO_04_15"); //Jeszcze siê trzymamy na nogach.
-    AI_UseItem	( hero, ItMiJoint_1);
-    AI_UseItem	( Lester, ItMiJoint_1);
+    TRIA_Friends_SmokeJoint(self);
+    AI_Output(hero, null, "DIA_DIEGO_FRIENDS_INTRO_04_15"); //Jeszcze siê trzymamy na nogach.
+    TRIA_Friends_SmokeJoint(hero);
+
+    TRIA_Next(Diego);
+	
     AI_WaitTillEnd(Diego, hero);
     AI_Function_NN(Diego, AI_LookAtNpc, Diego, Hero);
-    AI_TurnToNpc(hero, Diego);
     AI_Wait(hero, 1);
     AI_Function_NN(hero, AI_LookAtNpc, hero, Diego);
 	AI_Output(self, null, "DIA_DIEGO_FRIENDS_INTRO_05_11"); //No, teraz ty opowiadaj! Za co ciê tu wrzucili?
+    TRIA_Wait();
+    TRIA_Friends_SmokeJoint(Lester);
     AI_WaitTillEnd(hero, self);
     DIA_Diego_HeroStoryStart_Info();
     TRIA_Finish();

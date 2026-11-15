@@ -73,10 +73,8 @@ func void INIT_REEFINTRO ()
 
 func void STARTUP_REEFCOAST ()	
 {
-	if Npc_KnowsInfo(hero, DIA_Baron_Criminal) {
+	if (DepartedForReef && !ArrivedToReefCoast) {
 		PlayVideo("arrival.bik");
-	} else {
-		// Test INI can start directly on the coast, skipping the intro
 	};
 	ArrivedToReefCoast = TRUE;
 

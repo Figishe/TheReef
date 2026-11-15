@@ -15,6 +15,7 @@ OUTPUT_RE = re.compile(
     r'"(?P<vo_name>DIA_[^"]+)"\s*\)\s*;\s*//(?P<comment>[^\r\n]*)',
     re.IGNORECASE | re.MULTILINE,
 )
+DEFAULT_SCRIPT_ENCODING = "cp1251"
 SVM_OUTPUT_RE = re.compile(
     r'^[ \t]*[A-Za-z_]\w*\s*=\s*"(?P<vo_name>DIA_[^"]+)"\s*;\s*'
     r'//(?P<comment>[^\r\n]*)',
@@ -115,10 +116,12 @@ def _strip_block_comments(text: str) -> str:
     )
 
 
-def _index_script_outputs(script_roots: Iterable[str | Path]) -> dict[str, list[_ScriptOutput]]:
+def _index_script_outputs(
+    script_roots: Iterable[str | Path], script_encoding: str
+) -> dict[str, list[_ScriptOutput]]:
     outputs: dict[str, list[_ScriptOutput]] = defaultdict(list)
     for path in _script_paths(script_roots):
-        text = path.read_text(encoding="cp1251")
+        text = path.read_text(encoding=script_encoding)
         code = _strip_block_comments(text)
         for match in OUTPUT_RE.finditer(code):
             output = _ScriptOutput(
@@ -146,8 +149,10 @@ def add_script_location_details(
     findings: Iterable[Finding],
     script_roots: Iterable[str | Path],
     repository_root: str | Path,
+    *,
+    script_encoding: str = DEFAULT_SCRIPT_ENCODING,
 ) -> tuple[Finding, ...]:
-    indexed = _index_script_outputs(script_roots)
+    indexed = _index_script_outputs(script_roots, script_encoding)
     root = Path(repository_root).resolve()
     enriched: list[Finding] = []
     for finding in findings:
@@ -212,10 +217,15 @@ def add_wav_location_details(
     return tuple(enriched)
 
 
-def audit_scripts(df: pd.DataFrame, script_roots: Iterable[str | Path]) -> tuple[Finding, ...]:
+def audit_scripts(
+    df: pd.DataFrame,
+    script_roots: Iterable[str | Path],
+    *,
+    script_encoding: str = DEFAULT_SCRIPT_ENCODING,
+) -> tuple[Finding, ...]:
     _validate_frame(df)
     df = exclude_video_sections(df)
-    indexed = _index_script_outputs(script_roots)
+    indexed = _index_script_outputs(script_roots, script_encoding)
     expected_names = {str(vo_name).casefold() for vo_name in df["vo_name"]}
     findings: list[Finding] = []
 
@@ -309,6 +319,7 @@ def audit_wavs(
     *,
     script_roots: Iterable[str | Path] = (),
     repository_root: str | Path | None = None,
+    script_encoding: str = DEFAULT_SCRIPT_ENCODING,
 ) -> tuple[Finding, ...]:
     _validate_frame(df)
     df = exclude_video_sections(df)
@@ -334,7 +345,7 @@ def audit_wavs(
     wavs: dict[str, Path] = {}
     for path in wav_paths:
         wavs.setdefault(path.stem.casefold(), path)
-    script_outputs = _index_script_outputs(script_roots)
+    script_outputs = _index_script_outputs(script_roots, script_encoding)
     root_path = Path(repository_root).resolve() if repository_root is not None else None
     expected_names = {str(vo_name).casefold() for vo_name in df["vo_name"]}
     findings: list[Finding] = []

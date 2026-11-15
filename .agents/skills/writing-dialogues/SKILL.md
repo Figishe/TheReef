@@ -1,6 +1,6 @@
 ---
 name: writing-dialogues
-description: Write or revise TheReef dialogue lines in Obsidian while preserving established character voices. Use whenever Codex is asked to invent, rewrite, extend, polish, or approve dialogue, banter, monologues, barks, or player reply options, including dialogue needed for a new or changed quest. Requires character-note and existing-dialogue research before drafting, and explicit user approval before writing proposed lines into files or passing them to scripting or TTS workflows.
+description: Write or revise TheReef dialogue lines in Obsidian while preserving established character voices. Use whenever Codex is asked to invent, rewrite, extend, polish, or approve dialogue, banter, monologues, barks, or player reply options. Requires character-note and existing-dialogue research before drafting, and explicit user approval before writing proposed lines into files or passing them to scripting or TTS workflows. For translation prefer "localization" skill.
 ---
 
 Treat Markdown under `Obsidian/Story/Dialogues/` as the source of truth for dialogue text, order, speakers, moods, and approval state. Read `Obsidian/Tech/Формат диалогов.md` completely before editing dialogue sources.

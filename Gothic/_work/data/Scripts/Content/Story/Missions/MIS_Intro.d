@@ -165,6 +165,7 @@ func void MIS_Intro_TransitionToCoast()
     if (hero.aivar[AIV_IMPORTANT]) { return; };
 
     FF_Remove(MIS_Intro_TransitionToCoast);
+    DepartedForReef = true;
     AI_Teleport(hero, "TO_REEFCOAST");
 };
 
@@ -240,11 +241,13 @@ func void MIS_Debug_Clear_Intro()
     MIS_Debug_SetKnowsInfo(DIA_Baron_Criminal, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_Hello, FALSE);
 
+    DepartedForReef = false;
     ArrivedToReefCoast = FALSE;
 };
 
 func void MIS_Debug_Finish_Intro()
 {
+    DepartedForReef = true;
     ArrivedToReefCoast = TRUE;
     MIS_Debug_SetKnowsInfo(DIA_Baron_Criminal, TRUE);
     MIS_Debug_SetKnowsInfo(DIA_Rigger_Hello, TRUE);

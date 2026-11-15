@@ -130,10 +130,17 @@ Archive names in `vdf` are separated by two spaces.
 vdf=TheReef_Common.mod  TheReef_scripts_pl.mod  TheReef_Speech_ru.mod
 ```
 
+Workshop packages and standalone installers fill `BuildCommit` and `BuildTimestamp`
+under `[THEREEF_DEBUG]` in every generated INI. The commit is the full hash of
+local `main` and the timestamp is UTC in `YYYY-MM-DDTHH:MM:SSZ` format. Both
+describe the packaging run, including when the standalone installer reuses archives.
+When a world initializes, zSpy logs both values on an info line starting with
+`[TheReef] Build commit=`.
+
 - `TheReef_Common.mod` contains worlds, meshes, textures, animations, presets and videos.
 - `TheReef_Speech_ru.mod` contains `SPEECH_THEREEF` WAV files.
-- Each language archive contains `REEF.DAT`, `OUINFO.INF` and `OU.CSL`.
-  The current OU build writes `OU.CSL`; the packager omits `OU.BIN`.
+- Each language archive contains `REEF.DAT`, `OU.BIN`, and `OU.CSL`. The packager includes
+  `OUINFO.INF` when the language's build tree provides it.
 
 Each language defaults to the compiled files from `-GothicRoot`. Use
 `-LanguageGothicRoots` on either PowerShell wrapper to override individual roots.
@@ -148,7 +155,7 @@ Python commands `prepare`, `build-mods` and `deploy` accept a repeatable
 `--language-gothic-root LANGUAGE=PATH` option. Common resources and Russian
 speech always use `-GothicRoot`.
 
-Actual builds require the three language artifacts and a DAT newer than the `.d`
+Actual builds require `REEF.DAT`, `OU.BIN`, and `OU.CSL`, with a DAT newer than the `.d`
 sources present in each input tree. OutputUnits must also be rebuilt for the same
 source revision. `-DryRun` prepares manifests and prints commands without rebuilding
 or validating freshness of compiled files.
@@ -169,3 +176,35 @@ Compile RU and PL DAT/OU into separate output trees, then package from the prima
 checkout using the two explicit input paths. A branch checkout does not create
 ignored compiled files or redirect existing Gothic junctions. The packager reads
 artifacts and never switches branches. Record both source revisions for a release.
+
+## Standalone Windows installer
+
+Install Inno Setup on the build PC. From the repository root, with compiled DAT
+and OU in both worktrees, run:
+
+```powershell
+Tools\DaedalusMock\.venv\Scripts\python.exe -m Tools.Build.build_installer --version 0.1.0
+```
+
+The script uses `Gothic` and `.worktrees/main-pl/Gothic` for RU and PL. Override them
+with `--ru-root` and `--pl-root` if the compiled files are elsewhere. The Steam
+Gothic tree supplies GothicVDFS, compiled common assets, speech and videos.
+Override it with `--gothic-root`. Use `--iscc` to specify a compiler path.
+
+For installer-only changes, add `--reuse-archives` to use the latest locally
+saved set in `Tools/Build/out/standalone/archives`. You can also give it a path
+to a `ModVDF` directory containing the common, speech, RU and PL archives. A
+successful full build or import saves its archive set for future reuse.
+
+The build writes `Gothic-TheReef-Setup.exe` and its SHA-256 file to
+`Tools/Build/out/standalone`. `--version` sets the version inside the installer.
+Attach both files to the corresponding GitHub release.
+
+The installer asks for the Gothic 1 root and warns if `System\GothicStarter.exe`
+is missing. Choose the game text language and either Russian voice acting or no
+voice acting on the last page before installation. The text defaults to Polish
+for the Polish wizard and Russian for the Russian or English wizard.
+Start The Reef through GothicStarter. Reinstall in the same directory to change
+the text or voice selection. The launcher entry references the selected script
+archive and includes the speech archive only when voice acting is selected.
+The uninstaller preserves saves.

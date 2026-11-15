@@ -113,7 +113,7 @@ def test_prepare_workshop_package_writes_language_inis_mapping_and_vm():
         assert "_work\\Data\\Video\\Credits.bik" not in vm_text
         scripts_text = (staging / "vm" / "TheReef_scripts_ru.vm").read_text(encoding="utf-8")
         assert "_work\\Data\\Scripts\\_compiled\\REEF.DAT" in scripts_text
-        assert "OU.BIN" not in scripts_text
+        assert "_work\\DATA\\Scripts\\Content\\Cutscene\\OU.BIN" in scripts_text
         assert "_work\\DATA\\Scripts\\Content\\Cutscene\\OU.CSL" in scripts_text
         speech_text = (staging / "vm" / "TheReef_Speech_ru.vm").read_text(encoding="utf-8")
         assert "_work\\Data\\Sound\\SPEECH_THEREEF\\*.WAV -r" in speech_text
