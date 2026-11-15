@@ -1,4 +1,5 @@
 import argparse
+import codecs
 from collections.abc import Sequence
 import csv
 from io import StringIO
@@ -9,6 +10,7 @@ from typing import TextIO
 from uuid import uuid4
 
 from model.dialogue_audit import (
+    DEFAULT_SCRIPT_ENCODING,
     add_script_location_details,
     add_wav_location_details,
     audit_scripts,
@@ -208,6 +210,11 @@ def _parser() -> argparse.ArgumentParser:
         command.add_argument("--speech-dir", type=Path)
         command.add_argument("--scripts-root", type=Path)
         command.add_argument(
+            "--script-encoding",
+            default=DEFAULT_SCRIPT_ENCODING,
+            help=f"Daedalus script encoding (default: {DEFAULT_SCRIPT_ENCODING})",
+        )
+        command.add_argument(
             "--output",
             type=Path,
             help="also write the filtered findings to a file",
@@ -240,6 +247,10 @@ def main(
     args = parser.parse_args(argv)
     if args.output_format != "text" and args.output is None:
         parser.error("--output-format requires --output")
+    try:
+        script_encoding = codecs.lookup(args.script_encoding).name
+    except LookupError:
+        parser.error(f"unknown script encoding: {args.script_encoding}")
     root = Path(repository_root).resolve() if repository_root else _repository_root()
     vault = root / "Obsidian"
     dialogue_root = vault / "Story" / "Dialogues"
@@ -272,13 +283,14 @@ def main(
         changes = compare_dialogues(baseline.df, current.df)
         findings.extend(changes.findings)
 
-    findings.extend(audit_scripts(current.df, [scripts_root]))
+    findings.extend(audit_scripts(current.df, [scripts_root], script_encoding=script_encoding))
     findings.extend(
         audit_wavs(
             current.df,
             speech_dir,
             script_roots=[scripts_root],
             repository_root=root,
+            script_encoding=script_encoding,
         )
     )
 
@@ -300,7 +312,9 @@ def main(
         else:
             print("DRY_RUN use --apply to modify Markdown and WAV files", file=report)
 
-    findings = list(add_script_location_details(findings, [scripts_root], root))
+    findings = list(
+        add_script_location_details(findings, [scripts_root], root, script_encoding=script_encoding)
+    )
     findings = list(add_wav_location_details(findings, speech_dir))
     ordered = sorted(findings, key=_finding_key)
     selected_types = {value.upper() for value in args.error_type or ()}

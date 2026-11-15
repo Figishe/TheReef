@@ -38,10 +38,10 @@ For dialogues, use `Obsidian/Story/Dialogues` Markdown as the source of truth an
 6. Run the read-only TTS Audit from the language worktree root after synchronizing Markdown and Daedalus. The command below selects script findings.
 
    ```powershell
-   Tools\TTS\.venv\Scripts\python.exe -X utf8 Tools\TTS\dialogue_sync.py audit --error-type MISSING_SCRIPT_OUTPUT --error-type UNEXPECTED_SCRIPT_OUTPUT --error-type SCRIPT_TEXT_MISMATCH --error-type SCRIPT_SPEAKER_MISMATCH
+   Tools\TTS\.venv\Scripts\python.exe -X utf8 Tools\TTS\dialogue_sync.py audit --script-encoding cp1250 --error-type MISSING_SCRIPT_OUTPUT --error-type UNEXPECTED_SCRIPT_OUTPUT --error-type SCRIPT_TEXT_MISMATCH --error-type SCRIPT_SPEAKER_MISMATCH
    ```
 
-   If the language worktree has no TTS virtual environment, use the Python executable from the main worktree's TTS virtual environment and keep the path to `dialogue_sync.py` in the language worktree. The audit reads Daedalus as CP1251, so it can report false text mismatches for Polish. For CP1250 files, verify reported text differences by comparing the Obsidian line and the script comment decoded as CP1250.
+   If the language worktree has no TTS virtual environment, use the Python executable from the main worktree's TTS virtual environment and keep the path to `dialogue_sync.py` in the language worktree. Set `--script-encoding` to the code page used by the scripts in the language worktree. The example uses CP1250 for Polish.
 
 ## Misc script text translations
 
