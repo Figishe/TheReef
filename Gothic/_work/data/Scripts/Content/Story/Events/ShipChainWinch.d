@@ -34,18 +34,18 @@ func int CARGO_SHIP_WINCH_USE_CONDITION()
         {
             AI_GotoFP(hero, "FP_SHIP_WINCH_USE");
             AI_AlignToFP(hero);
-            AI_Output(hero, null, "DIA_HERO_WINCH_NEEDS_REPAIR_00_15"); //Заклинило. Понадобится смазка.
+            AI_Output(hero, null, "DIA_HERO_WINCH_NEEDS_REPAIR_00_15"); //Zaciкіa siк. Przyda siк smar.
             
             if Npc_HasItems(hero, ItMi_Alchemy_Moleratlubric_01) {
                 AI_Function_I(hero, CARGO_SHIP_WINCH_USE_REPAIR_SOUND_DELAYED, 950);
                 AI_PlayAni	( self, "T_BORINGKICK");
                 AI_Wait(hero, 0.5);
-                AI_LogToDiary(TOPIC_GLOBAL, "Корабельная лебедка снова в рабочем состоянии. Барон хочет, чтобы я спустил артефакт ровно до погружения в воду, чтобы его потом можно было отцепить и прикрепить к лодке.");
+                AI_LogToDiary(TOPIC_GLOBAL, "Wci№garka okrкtowa znуw dziaіa. Baron chce, їebym opuњciі artefakt tak, by caіy znalazі siк tuї pod wod№. Potem bкdzie moїna odczepiж go od іaсcucha i przymocowaж do іodzi.");
                 AI_Function(hero, MIS_Final_SetChainWinchRepaired);
             }
             else
             {
-                AI_LogToDiary(TOPIC_GLOBAL, "Чтобы спустить артефакт, нужно использовать корабельную лебедку. Но ее заклинило, понадобится смазка для ремонта. На корабле такая точно должна быть - надо осмотреться, поискать.");
+                AI_LogToDiary(TOPIC_GLOBAL, "Їeby opuњciж artefakt, muszк uїyж wci№garki okrкtowej. Zaciкіa siк i bez smaru jej nie naprawiк. Na statku na pewno jakiњ jest. Muszк siк rozejrzeж.");
             };
             
             return false;
@@ -59,8 +59,8 @@ func int CARGO_SHIP_WINCH_USE_CONDITION()
 
 	if !Cargo_ChainWinchTried
 	{
-		AI_Output(hero, NULL, "DIA_RIGGER_CHAIN_STUCK_REPORT_00_15"); //Заклинило.
-        AI_LogToDiary(TOPIC_CARGO, "Лебедку заклинило, понадобится смазка для ремонта. Пока что лучше ее не трогать просто так. Скажу Барону.");
+		AI_Output(hero, NULL, "DIA_RIGGER_CHAIN_STUCK_REPORT_00_15"); //Zaciкіa siк.
+        AI_LogToDiary(TOPIC_CARGO, "Wci№garka siк zaciкіa. Potrzebujк smaru, їeby j№ naprawiж. Na razie lepiej zostawiж j№ w spokoju. Powiem o tym Baronowi.");
 		AI_Wait(hero, 0.5);
 		AI_Function(hero, MIS_Cargo_SetChainWinchTried);
         return false;
@@ -107,29 +107,29 @@ func void MIS_Final_PrepareSpeakerForWinchScene()
 func void MIS_Final_QueueBaronWinchDirections()
 {
     AI_Wait(hero, 3);
-    AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_03_10"); //Спускай!
+    AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_03_10"); //Opuszczaj!
     AI_Wait(hero, 1);
-    AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_01_10"); //Еще!
+    AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_01_10"); //Jeszcze!
     AI_Wait(hero, 1);
-    AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_02_10"); //Давай еще ниже!
+    AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_02_10"); //Jeszcze niїej!
     AI_Wait(hero, 3);
-    AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_04_10"); //Стоп!
+    AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_04_10"); //Stop!
     AI_Wait(hero, 1);
-    AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_00_10"); //Отлично! Спускайся!
+    AI_Output(hero, null, "DIA_BARON_WINCH_LOWERED_REACTION_00_10"); //Њwietnie! Schodџ!
 };
 
 func void MIS_Final_QueueRiggerWinchDirections()
 {
     AI_Wait(hero, 3);
-    AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_00_05"); //Еще!
+    AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_00_05"); //Jeszcze!
     AI_Wait(hero, 1);
-    AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_01_05"); //Давай еще ниже!
+    AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_01_05"); //Jeszcze niїej!
     AI_Wait(hero, 1);
-    AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_02_05"); //Спускай!
+    AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_02_05"); //Opuszczaj!
     AI_Wait(hero, 3);
-    AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_03_05"); //Стоп!
+    AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_03_05"); //Stop!
     AI_Wait(hero, 1);
-    AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_04_05"); //Отлично!
+    AI_Output(hero, null, "DIA_RIGGER_WINCH_LOWERED_REACTION_R_04_05"); //Њwietnie!
 };
 
 func void MIS_Final_StartChainLoweredTimeline()
@@ -161,7 +161,7 @@ func void MIS_Final_StartChainDroppedTimeline()
     AI_Wait(hero, 0.5);
     if !Npc_IsDead(Baron)
     {
-        AI_Output(hero, null, "DIA_BARON_WINCH_DROPPED_REACTION_00_10"); //Ты что наделал? Идиот!
+        AI_Output(hero, null, "DIA_BARON_WINCH_DROPPED_REACTION_00_10"); //Coњ ty narobiі? Idioto!
     };
     AI_Wait(hero, 2);
     AI_Function(hero, MIS_Final_TransitionToOutro);
@@ -205,7 +205,7 @@ INSTANCE DIA_CHAIN_Lower (C_INFO)
     condition   = DIA_CHAIN_Choice_Condition;
     information = DIA_CHAIN_Lower_Info;
     permanent   = FALSE;
-    description = "Аккуратно опустить цепь";
+    description = "Ostroїnie opuњж іaсcuch";
 };
 
 INSTANCE DIA_CHAIN_Drop (C_INFO)
@@ -215,5 +215,5 @@ INSTANCE DIA_CHAIN_Drop (C_INFO)
     condition   = DIA_CHAIN_Choice_Condition;
     information = DIA_CHAIN_Drop_Info;
     permanent   = FALSE;
-    description = "Сбросить все вниз";
+    description = "Zrzuж wszystko na dуі";
 };

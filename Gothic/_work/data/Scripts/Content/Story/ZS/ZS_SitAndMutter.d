@@ -91,7 +91,7 @@ func void WindCatcher_OnMutterHeard(var C_NPC speaker)
     MIS_WindCatcher_status = MIS_ACTIVE;
     Log_CreateTopic(TOPIC_WINGS, LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_WINGS, LOG_RUNNING);
-    Log_AddEntry(TOPIC_WINGS, "ќтшельник бормочет о каких-то крыль€х. —овсем выжил из ума. „то он хочет сказать?");
+    Log_AddEntry(TOPIC_WINGS, "Pustelnik mamrocze coЬ o jakichЬ skrzyd≥ach. Zupe≥nie postrada≥ rozum. Co on chce powiedzieж?");
 };
 
 func void ZS_SitAndMutter()

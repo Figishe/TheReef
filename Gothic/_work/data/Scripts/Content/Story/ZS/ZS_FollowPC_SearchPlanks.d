@@ -120,23 +120,23 @@ func void B_FollowPC_SearchPlanks_AssessSC()
 
 			if (waitPhraseVariant == 0)
 			{
-				AI_Output (self, NULL, "DIA_RIGGER_PLANKS_TOO_FAR_ALERT_00_05"); //Подожди!
+				AI_Output (self, NULL, "DIA_RIGGER_PLANKS_TOO_FAR_ALERT_00_05"); //Zaczekaj!
 			}
 			else if (waitPhraseVariant == 1)
 			{
-				AI_Output (self, NULL, "DIA_RIGGER_PLANKS_TOO_FAR_ALERT_01_05"); //Подожди!
+				AI_Output (self, NULL, "DIA_RIGGER_PLANKS_TOO_FAR_ALERT_01_05"); //Zaczekaj!
 			}
 			else if (waitPhraseVariant == 2)
 			{
-				AI_Output (self, NULL, "DIA_RIGGER_PLANKS_TOO_FAR_ALERT_02_05"); //Подожди!
+				AI_Output (self, NULL, "DIA_RIGGER_PLANKS_TOO_FAR_ALERT_02_05"); //Zaczekaj!
 			}
 			else if (waitPhraseVariant == 3)
 			{
-				AI_Output (self, NULL, "DIA_RIGGER_PLANKS_TOO_FAR_ALERT_03_05"); //Подожди!
+				AI_Output (self, NULL, "DIA_RIGGER_PLANKS_TOO_FAR_ALERT_03_05"); //Zaczekaj!
 			}
 			else if (waitPhraseVariant == 4)
 			{
-				AI_Output (self, NULL, "DIA_RIGGER_PLANKS_TOO_FAR_ALERT_04_05"); //Подожди!
+				AI_Output (self, NULL, "DIA_RIGGER_PLANKS_TOO_FAR_ALERT_04_05"); //Zaczekaj!
 			};
 			
 			return;

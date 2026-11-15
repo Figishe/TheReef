@@ -25,23 +25,23 @@ func void B_GuidePC_Baron_SayHurryUp()
 
 	if (hurryPhraseVariant == 0)
 	{
-		AI_Output (self, NULL, "DIA_BARON_BARON_HURRY_UP_00_10"); //ƒавай сюда!
+		AI_Output (self, NULL, "DIA_BARON_BARON_HURRY_UP_00_10"); //ChodЯ tu!
 	}
 	else if (hurryPhraseVariant == 1)
 	{
-		AI_Output (self, NULL, "DIA_BARON_BARON_HURRY_UP_01_10"); //Ѕыстрее!
+		AI_Output (self, NULL, "DIA_BARON_BARON_HURRY_UP_01_10"); //Szybciej!
 	}
 	else if (hurryPhraseVariant == 2)
 	{
-		AI_Output (self, NULL, "DIA_BARON_BARON_HURRY_UP_02_10"); //√де ты там?
+		AI_Output (self, NULL, "DIA_BARON_BARON_HURRY_UP_02_10"); //Gdzie siк podziewasz?
 	}
 	else if (hurryPhraseVariant == 3)
 	{
-		AI_Output (self, NULL, "DIA_BARON_BARON_HURRY_UP_03_10"); //¬перед!
+		AI_Output (self, NULL, "DIA_BARON_BARON_HURRY_UP_03_10"); //Naprzуd!
 	}
 	else if (hurryPhraseVariant == 4)
 	{
-		AI_Output (self, NULL, "DIA_BARON_BARON_HURRY_UP_04_10"); //я жду!
+		AI_Output (self, NULL, "DIA_BARON_BARON_HURRY_UP_04_10"); //Czekam!
 	};
 };
 

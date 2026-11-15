@@ -10,23 +10,23 @@ func void B_RiggerWaitBelow_SayHurryUp()
 
 	if (hurryPhraseVariant == 0)
 	{
-		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_RIGGER_WAIT_BELOW_00_05"); //ƒавай! —мелее!
+		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_RIGGER_WAIT_BELOW_00_05"); //No dalej! Мmia≥o!
 	}
 	else if (hurryPhraseVariant == 1)
 	{
-		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_RIGGER_WAIT_BELOW_01_05"); //—пускайс€!
+		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_RIGGER_WAIT_BELOW_01_05"); //SchodЯ!
 	}
 	else if (hurryPhraseVariant == 2)
 	{
-		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_RIGGER_WAIT_BELOW_02_05"); //ƒавай сюда!
+		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_RIGGER_WAIT_BELOW_02_05"); //ChodЯ tutaj!
 	}
 	else if (hurryPhraseVariant == 3)
 	{
-		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_RIGGER_WAIT_BELOW_03_05"); //—мелее!
+		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_RIGGER_WAIT_BELOW_03_05"); //Мmia≥o!
 	}
 	else if (hurryPhraseVariant == 4)
 	{
-		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_RIGGER_WAIT_BELOW_04_05"); //“ут безопасно!
+		AI_Output(Rigger, NULL, "DIA_RIGGER_SLOPE_RIGGER_WAIT_BELOW_04_05"); //Tu jest bezpiecznie!
 	};
 };
 
