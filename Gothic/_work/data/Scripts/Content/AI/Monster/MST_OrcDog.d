@@ -4,7 +4,7 @@
 
 PROTOTYPE Mst_Default_OrcDog(C_Npc)			
 {
-	name							=	"Орочья гончая";
+	name							=	"Orkowy pies";
 	guild							=	GIL_ORCDOG;
 	aivar[AIV_MM_REAL_ID]			= 	ID_BLACKWOLF;
 	level							=	12;		//SN 11.01.01.: geдndert, da zu schwach

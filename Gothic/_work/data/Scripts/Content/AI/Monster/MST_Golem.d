@@ -4,7 +4,7 @@
 
 PROTOTYPE Mst_Default_Golem(C_Npc)			
 {
-	name							=	"Голем";
+	name							=	"Golem";
 	guild							=	GIL_GOLEM;
 	// REAL_ID in Instanzen !!!
 	level							=	100;
@@ -82,7 +82,7 @@ func void Set_IceGolem_Visuals()
 
 INSTANCE StoneGolem	(Mst_Default_Golem)
 {
-	name	=	"Каменный голем";
+	name	=	"Kamienny Golem";
 	aivar[AIV_MM_REAL_ID]			= 	ID_STONEGOLEM;
 	protection	[PROT_BLUNT]		=	75;
 //--------------------------------------------
@@ -99,7 +99,7 @@ INSTANCE StoneGolem	(Mst_Default_Golem)
 INSTANCE SummonedByPC_StoneGolem (Mst_Default_Golem)
 {
 	//-------- general --------
-	name	=	"Голем";
+	name	=	"Golem";
 	aivar[AIV_MM_REAL_ID]			= 	ID_STONEGOLEM;
 
 	//-------- visual --------
@@ -121,7 +121,7 @@ INSTANCE SummonedByPC_StoneGolem (Mst_Default_Golem)
 INSTANCE SummonedByNPC_StoneGolem (Mst_Default_Golem)
 {
 	//-------- general --------
-	name	=	"Каменный голем";
+	name	=	"Kamienny Golem";
 	aivar[AIV_MM_REAL_ID]			= 	ID_STONEGOLEM;
 
 	//-------- visual --------
@@ -142,7 +142,7 @@ INSTANCE SummonedByNPC_StoneGolem (Mst_Default_Golem)
 INSTANCE FireGolem	(Mst_Default_Golem)
 {
 	//-------- general --------
-	name	=	"Огненный голем";
+	name	=	"Ognisty Golem";
 	aivar		[AIV_MM_REAL_ID]	= 	ID_FIREGOLEM;
 
 	//-------- visual --------
@@ -169,7 +169,7 @@ INSTANCE FireGolem	(Mst_Default_Golem)
 INSTANCE IceGolem	(Mst_Default_Golem)
 {
 	//-------- general --------
-	name	=	"Ледяной голем";
+	name	=	"Lodowy Golem";
 	aivar[AIV_MM_REAL_ID]			= 	ID_ICEGOLEM;
 
 	//-------- visual --------
@@ -200,7 +200,7 @@ INSTANCE IceGolem	(Mst_Default_Golem)
 INSTANCE BridgeGolem	(Mst_Default_Golem)
 {
 	//-------- general --------
-	name	=	"Мостовой голем";
+	name	=	"Golem mostowy";
 	level	=	50;
 
 	//-------- visuals --------

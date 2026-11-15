@@ -137,15 +137,15 @@ const int STAT_TAL_Y  = 1000;
 
 
 const int STAT_A_X1 =  500;
-const int STAT_A_X2 = 1530;
-const int STAT_A_X3 = 2620;
+const int STAT_A_X2 = 1300;
+const int STAT_A_X3 = 2300;
 const int STAT_B_X1 = 3500;
 const int STAT_B_X2 = 5700;
 const int STAT_B_X3 = 7200;
 
 instance MENU_ITEM_PLAYERGUILD_TITLE(C_MENU_ITEM_DEF)
 {
-	text[0]	 = "√ËÎ¸‰Ëˇ:";
+	text[0]	 = "Gildia:";
 	posx	 = STAT_A_X1;	posy = STAT_PLY_Y+STAT_DY*0;	
 	fontName	=	STAT_FONT_DEFAULT;
 	flags		=	flags & ~IT_SELECTABLE;
@@ -190,7 +190,7 @@ INSTANCE MENU_ITEM_PLAYERNAME(C_MENU_ITEM_DEF)
 INSTANCE MENU_ITEM_LEVEL_TITLE(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;	posy = STAT_PLY_Y + 1*STAT_DY;
-	text[0]	= "”Ó‚ÂÌ¸";	
+	text[0]	= "Poziom";	
 	fontName= STAT_FONT_DEFAULT;		
 	flags	= flags & ~IT_SELECTABLE;
 };
@@ -198,7 +198,7 @@ INSTANCE MENU_ITEM_LEVEL_TITLE(C_MENU_ITEM_DEF)
 INSTANCE MENU_ITEM_EXP_TITLE(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;	posy = STAT_PLY_Y + 2*STAT_DY;	
-	text[0]	= "ŒÔ˚Ú"; 
+	text[0]	= "Doúwiadczenie"; 
 	fontName = STAT_FONT_DEFAULT;	
 	flags	= flags & ~IT_SELECTABLE;
 };
@@ -206,7 +206,7 @@ INSTANCE MENU_ITEM_EXP_TITLE(C_MENU_ITEM_DEF)
 INSTANCE MENU_ITEM_LEVEL_NEXT_TITLE(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;	posy = STAT_PLY_Y + 3*STAT_DY;	
-	text[0]	= "—ÎÂ‰. ÛÓ‚ÂÌ¸";
+	text[0]	= "Nast. Poziom";
 	fontName = STAT_FONT_DEFAULT;
 	flags	= flags & ~IT_SELECTABLE;
 };
@@ -214,7 +214,7 @@ INSTANCE MENU_ITEM_LEVEL_NEXT_TITLE(C_MENU_ITEM_DEF)
 INSTANCE MENU_ITEM_LEARN_TITLE(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;	posy = STAT_PLY_Y + 4*STAT_DY;	
-	text[0]	= "Œ˜ÍË Ó·Û˜ÂÌËˇ";	
+	text[0]	= "Punkty umiej.";	
 	fontName = STAT_FONT_DEFAULT;
 	flags	= flags & ~IT_SELECTABLE;
 };
@@ -258,7 +258,7 @@ INSTANCE MENU_ITEM_LEARN(C_MENU_ITEM_DEF)
 INSTANCE MENU_ITEM_ATTRIBUTE_HEADING(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;	posy = STAT_ATR_Y + 0*STAT_DY;
-	text[0]		=  "’¿–¿ “≈–»—“» »";	
+	text[0]		=  "ATRYBUTY";	
 	fontName	=	STAT_FONT_TITLE;
 	flags		= flags & ~IT_SELECTABLE;
 };
@@ -267,28 +267,28 @@ INSTANCE MENU_ITEM_ATTRIBUTE_HEADING(C_MENU_ITEM_DEF)
 INSTANCE MENU_ITEM_ATTRIBUTE_1_TITLE(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;	posy = STAT_ATR_Y + 1*STAT_DY;
-	text[0]		= 	"—ËÎ‡";
+	text[0]		= 	"Si≥a";
 	fontName	= 	STAT_FONT_DEFAULT;
 	flags		= 	flags & ~IT_SELECTABLE;
 };
 INSTANCE MENU_ITEM_ATTRIBUTE_2_TITLE(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;	posy = STAT_ATR_Y + 2*STAT_DY;
-	text[0]		=	"ÀÓ‚ÍÓÒÚ¸";
+	text[0]		=	"ZrÍcznoúÊ";
 	fontName	=	STAT_FONT_DEFAULT;
 	flags		=	flags & ~IT_SELECTABLE;
 };
 INSTANCE MENU_ITEM_ATTRIBUTE_3_TITLE(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;	posy = STAT_ATR_Y + 3*STAT_DY;
-	text[0]		=	"Ã‡Ì‡";
+	text[0]		=	"Mana";
 	fontName	=	STAT_FONT_DEFAULT;
 	flags		=	flags & ~IT_SELECTABLE;
 };
 INSTANCE MENU_ITEM_ATTRIBUTE_4_TITLE(C_MENU_ITEM_DEF)
 {
 	posx = STAT_A_X1;	posy = STAT_ATR_Y + 4*STAT_DY;
-	text[0]		=	"∆ËÁÌ¸";
+	text[0]		=	"PØ";
 	fontName	=	STAT_FONT_DEFAULT;
 	flags		=	flags & ~IT_SELECTABLE;
 };
@@ -326,7 +326,7 @@ INSTANCE MENU_ITEM_ATTRIBUTE_4(C_MENU_ITEM_DEF)
 
 INSTANCE MENU_ITEM_ARMOR_HEADING(C_MENU_ITEM_DEF)
 {
-	text[0]	= "«¿Ÿ»“¿";
+	text[0]	= "OCHRONA";
 	fontName	=	STAT_FONT_TITLE;
 	posx =  STAT_A_X1; posy = STAT_ARM_Y + 0*STAT_DY;
 	flags = flags & ~IT_SELECTABLE;
@@ -334,21 +334,21 @@ INSTANCE MENU_ITEM_ARMOR_HEADING(C_MENU_ITEM_DEF)
 
 INSTANCE MENU_ITEM_ARMOR_1_TITLE(C_MENU_ITEM_DEF)
 {
-	text[0]	= "ÓÚ ÓÛÊËˇ";
+	text[0]	= "przed broniπ";
 	posx =  STAT_A_X1; posy = STAT_ARM_Y + 1*STAT_DY;	fontName = STAT_FONT_DEFAULT;
 	flags = flags & ~IT_SELECTABLE;
 };
 
 INSTANCE MENU_ITEM_ARMOR_2_TITLE(C_MENU_ITEM_DEF)
 {
-	text[0]	= "ÓÚ ÒÚÂÎ";
+	text[0]	= "przed pociskami";
 	posx =  STAT_A_X1; posy = STAT_ARM_Y + 2*STAT_DY;	fontName = STAT_FONT_DEFAULT;
 	flags = flags & ~IT_SELECTABLE;
 };
 
 INSTANCE MENU_ITEM_ARMOR_3_TITLE(C_MENU_ITEM_DEF)
 {
-	text[0]	= "ÓÚ Ó„Ìˇ";
+	text[0]	= "przed ogniem";
 	posx =  STAT_A_X1; posy = STAT_ARM_Y + 3*STAT_DY;	fontName = STAT_FONT_DEFAULT;
 	flags = flags & ~IT_SELECTABLE;
 };
@@ -356,7 +356,7 @@ INSTANCE MENU_ITEM_ARMOR_3_TITLE(C_MENU_ITEM_DEF)
 
 INSTANCE MENU_ITEM_ARMOR_4_TITLE(C_MENU_ITEM_DEF)
 {
-	text[0]	= "ÓÚ Ï‡„ËË";
+	text[0]	= "przed magiπ";
 	posx =  STAT_A_X1; posy = STAT_ARM_Y + 4*STAT_DY;	fontName = STAT_FONT_DEFAULT;
 	flags = flags & ~IT_SELECTABLE;
 };
@@ -395,7 +395,7 @@ INSTANCE MENU_ITEM_ARMOR_4(C_MENU_ITEM_DEF)
 // Headings
 INSTANCE MENU_ITEM_TALENTS_WEAPON_HEADING(C_MENU_ITEM_DEF)
 {
-	text[0]	= "¡Œ≈¬€≈ ”Ã≈Õ»ﬂ /  –»“. œŒœ¿ƒ¿Õ»≈";
+	text[0]	= "WALKA / TRAFIENIE KRYTYCZNE";
 	posx	= STAT_B_X1; posy = STAT_TAL_Y + STAT_DY*0;
 	fontName	=	STAT_FONT_TITLE;	
 	flags		=	flags & ~IT_SELECTABLE;
@@ -403,7 +403,7 @@ INSTANCE MENU_ITEM_TALENTS_WEAPON_HEADING(C_MENU_ITEM_DEF)
 
 INSTANCE MENU_ITEM_TALENTS_THIEF_HEADING(C_MENU_ITEM_DEF)
 {
-	text[0]	= "¬Œ–Œ¬— »≈ ”Ã≈Õ»ﬂ / ÿ¿Õ— œ–Œ¬¿À¿";
+	text[0]	= "KRADZIEØ / SZANSE PORAØKI";
 	posx	= STAT_B_X1; posy = STAT_TAL_Y + STAT_DY*6;
 	fontName	=	STAT_FONT_TITLE;	
 	flags		=	flags & ~IT_SELECTABLE;
@@ -411,7 +411,7 @@ INSTANCE MENU_ITEM_TALENTS_THIEF_HEADING(C_MENU_ITEM_DEF)
 
 INSTANCE MENU_ITEM_TALENTS_SPECIAL_HEADING(C_MENU_ITEM_DEF)
 {
-	text[0]	= "—œ≈÷»¿À‹Õ€≈ ”Ã≈Õ»ﬂ";
+	text[0]	= "SPECJALNE";
 	posx	= STAT_B_X1; posy = STAT_TAL_Y + STAT_DY*14;
 	fontName	=	STAT_FONT_TITLE;
 	flags		=	flags & ~IT_SELECTABLE;

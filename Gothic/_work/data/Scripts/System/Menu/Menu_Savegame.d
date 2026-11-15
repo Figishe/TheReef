@@ -97,7 +97,7 @@ const int SAVEGAME_DX2= 1000;
 
 instance MENUITEM_LOAD_HEADLINE(C_MENU_ITEM_DEF)  
 {	
-	text[0]		=	"«ј√–”«»“№ »√–”";   
+	text[0]		=	"WCZYTAJ GR ";   
 	type		=	MENU_ITEM_TEXT;
 	posx		=	SAVEGAME_X1;
 	posy		=	1000;	
@@ -108,9 +108,9 @@ instance MENUITEM_LOAD_HEADLINE(C_MENU_ITEM_DEF)
 
 INSTANCE MENUITEM_SAVE_HEADLINE(C_MENU_ITEM_DEF)  
 {
-	text[0]		=	"—ќ’–јЌ»“№ »√–”";   
+	text[0]		=	"ZAPISZ GR ";   
 	type		=	MENU_ITEM_TEXT;
-	posx		=	900;
+	posx		=	SAVEGAME_X1;
 	posy		=	1000;	
 	flags		=	flags | IT_CHROMAKEYED | IT_TRANSPARENT;
 	flags		=   flags & ~IT_SELECTABLE;
@@ -137,8 +137,8 @@ instance MENUITEM_LOADSAVE_THUMBPIC(C_MENU_ITEM_DEF)
 instance MENUITEM_LOADSAVE_LEVELNAME(C_MENU_ITEM_DEF)	
 {
 	type		= MENU_ITEM_TEXT;
-	text[0]		= "ћир:";	
-	posx		= -4000;
+	text[0]		= "Obszar:";	
+	posx		= SAVEGAME_X2;
 	posy		= 3960;
 	fontName	= MENU_FONT_SMALL;
 	flags		= flags  & ~IT_SELECTABLE;
@@ -148,7 +148,7 @@ instance MENUITEM_LOADSAVE_LEVELNAME_VALUE(C_MENU_ITEM_DEF)
 {
 	type		= MENU_ITEM_TEXT;
 	text[0]		= "";	
-	posx		= -4000;
+	posx		= SAVEGAME_X2;
 	posy		= 3960 + 320;
 	dimx		= 8192 - posx;
 	dimy		= 350;	
@@ -163,7 +163,7 @@ instance MENUITEM_LOADSAVE_LEVELNAME_VALUE(C_MENU_ITEM_DEF)
 instance MENUITEM_LOADSAVE_DATETIME(C_MENU_ITEM_DEF)	
 {	
 	type		= MENU_ITEM_TEXT;
-	text[0]		= "ƒата сохранени€:";	
+	text[0]		= "zapisane:";	
 	posx		= SAVEGAME_X2;
 	posy		= 4900;
 	fontName	= MENU_FONT_SMALL;
@@ -192,7 +192,7 @@ instance MENUITEM_LOADSAVE_DATETIME_VALUE(C_MENU_ITEM_DEF)
 instance MENUITEM_LOADSAVE_GAMETIME(C_MENU_ITEM_DEF)	
 {	
 	type		= MENU_ITEM_TEXT;
-	text[0]		= "»гровое врем€:";	
+	text[0]		= "Czas gry:";	
 	posx		= SAVEGAME_X2;
 	posy		= 6200;
 	fontName	= MENU_FONT_SMALL;
@@ -235,8 +235,8 @@ instance MENUITEM_LOADSAVE_PLAYTIME_VALUE(C_MENU_ITEM_DEF)
 
 instance MENUITEM_SAVE_BACK(C_MENU_ITEM_DEF) 
 {
-	text[0]		=	"Ќазад";
-	text[1]		=	"Ќазад";
+	text[0]		=	"Wstecz";
+	text[1]		=	"Wstecz";
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 16*SAVEGAME_DY;	
 };
@@ -251,7 +251,7 @@ instance MENUITEM_SAVE_BACK(C_MENU_ITEM_DEF)
 
 INSTANCE MENUITEM_LOAD_BACK(C_MENU_ITEM_DEF) 
 {
-	text[0]		=	"Ќазад";	
+	text[0]		=	"Wstecz";	
 	posx		=	SAVEGAME_X1;	
 	posy		=	SAVEGAME_Y + 16*SAVEGAME_DY;				
 };
@@ -278,8 +278,8 @@ INSTANCE MENUITEM_SAVE_SLOT1(C_MENU_ITEM_DEF)
 {
 	backPic		=   MENU_INPUT_BACK_PIC;
 	type		=	MENU_ITEM_INPUT;
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 1 - нажмите ENTER, чтобы сохранить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 1 - naciЬnij ENTER, by zapisaж tu grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 0 * SAVEGAME_DY;
@@ -295,8 +295,8 @@ INSTANCE MENUITEM_SAVE_SLOT2(C_MENU_ITEM_DEF)
 {
 	backPic		=   MENU_INPUT_BACK_PIC;
 	type		=	MENU_ITEM_INPUT;
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 2 - нажмите ENTER, чтобы сохранить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 2 - naciЬnij ENTER, by zapisaж tu grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 1 * SAVEGAME_DY;
@@ -312,8 +312,8 @@ INSTANCE MENUITEM_SAVE_SLOT3(C_MENU_ITEM_DEF)
 {
 	backPic		=   MENU_INPUT_BACK_PIC;
 	type		=	MENU_ITEM_INPUT;
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 3 - нажмите ENTER, чтобы сохранить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 3 - naciЬnij ENTER, by zapisaж tu grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 2 * SAVEGAME_DY;
@@ -330,8 +330,8 @@ INSTANCE MENUITEM_SAVE_SLOT4(C_MENU_ITEM_DEF)
 {
 	backPic		=   MENU_INPUT_BACK_PIC;
 	type		=	MENU_ITEM_INPUT;
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 4 - нажмите ENTER, чтобы сохранить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 4 - naciЬnij ENTER, by zapisaж tu grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 3 * SAVEGAME_DY;
@@ -348,8 +348,8 @@ INSTANCE MENUITEM_SAVE_SLOT5(C_MENU_ITEM_DEF)
 {
 	backPic		=   MENU_INPUT_BACK_PIC;
 	type		=	MENU_ITEM_INPUT;
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 5 - нажмите ENTER, чтобы сохранить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 5 - naciЬnij ENTER, by zapisaж tu grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 4 * SAVEGAME_DY;
@@ -365,8 +365,8 @@ INSTANCE MENUITEM_SAVE_SLOT6(C_MENU_ITEM_DEF)
 {
 	backPic		=   MENU_INPUT_BACK_PIC;
 	type		=	MENU_ITEM_INPUT;
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 6 - нажмите ENTER, чтобы сохранить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 6 - naciЬnij ENTER, by zapisaж tu grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 5 * SAVEGAME_DY;
@@ -382,8 +382,8 @@ INSTANCE MENUITEM_SAVE_SLOT7(C_MENU_ITEM_DEF)
 {
 	backPic		=   MENU_INPUT_BACK_PIC;
 	type		=	MENU_ITEM_INPUT;
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 7 - нажмите ENTER, чтобы сохранить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 7 - naciЬnij ENTER, by zapisaж tu grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 6 * SAVEGAME_DY;
@@ -399,8 +399,8 @@ INSTANCE MENUITEM_SAVE_SLOT8(C_MENU_ITEM_DEF)
 {
 	backPic		=   MENU_INPUT_BACK_PIC;
 	type		=	MENU_ITEM_INPUT;
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 8 - нажмите ENTER, чтобы сохранить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 8 - naciЬnij ENTER, by zapisaж tu grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 7 * SAVEGAME_DY;
@@ -415,8 +415,8 @@ INSTANCE MENUITEM_SAVE_SLOT8(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_SAVE_SLOT9(C_MENU_ITEM_DEF) 
 {
 	type		=	MENU_ITEM_INPUT;
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 9 - нажмите ENTER, чтобы сохранить игру."; // Kommentar
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 9 - naciЬnij ENTER, by zapisaж tu grк."; // Kommentar
 		
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 8 * SAVEGAME_DY;
@@ -432,8 +432,8 @@ INSTANCE MENUITEM_SAVE_SLOT10(C_MENU_ITEM_DEF)
 {
 	backPic		=   MENU_INPUT_BACK_PIC;
 	type		=	MENU_ITEM_INPUT;
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 10 - нажмите ENTER, чтобы сохранить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 10 - naciЬnij ENTER, by zapisaж tu grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 9 * SAVEGAME_DY;
@@ -450,8 +450,8 @@ INSTANCE MENUITEM_SAVE_SLOT11(C_MENU_ITEM_DEF)
 {
 	backPic		=   MENU_INPUT_BACK_PIC;
 	type		=	MENU_ITEM_INPUT;
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 11 - нажмите ENTER, чтобы сохранить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 11 - naciЬnij ENTER, by zapisaж tu grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 10 * SAVEGAME_DY;
@@ -467,8 +467,8 @@ INSTANCE MENUITEM_SAVE_SLOT12(C_MENU_ITEM_DEF)
 {
 	backPic		=   MENU_INPUT_BACK_PIC;
 	type		=	MENU_ITEM_INPUT;
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 12 - нажмите ENTER, чтобы сохранить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 12 - naciЬnij ENTER, by zapisaж tu grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 11 * SAVEGAME_DY;
@@ -484,8 +484,8 @@ INSTANCE MENUITEM_SAVE_SLOT13(C_MENU_ITEM_DEF)
 {
 	backPic		=   MENU_INPUT_BACK_PIC;
 	type		=	MENU_ITEM_INPUT;
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 13 - нажмите ENTER, чтобы сохранить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 13 - naciЬnij ENTER, by zapisaж tu grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 12 * SAVEGAME_DY;
@@ -501,8 +501,8 @@ INSTANCE MENUITEM_SAVE_SLOT14(C_MENU_ITEM_DEF)
 {
 	backPic		=   MENU_INPUT_BACK_PIC;
 	type		=	MENU_ITEM_INPUT;
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 14 - нажмите ENTER, чтобы сохранить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 14 - naciЬnij ENTER, by zapisaж tu grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 13 * SAVEGAME_DY;
@@ -518,8 +518,8 @@ INSTANCE MENUITEM_SAVE_SLOT15(C_MENU_ITEM_DEF)
 {
 	backPic		=   MENU_INPUT_BACK_PIC;
 	type		=	MENU_ITEM_INPUT;
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 15 - нажмите ENTER, чтобы сохранить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 15 - naciЬnij ENTER, by zapisaж tu grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 14 * SAVEGAME_DY;
@@ -540,8 +540,8 @@ INSTANCE MENUITEM_SAVE_SLOT15(C_MENU_ITEM_DEF)
 
 INSTANCE MENUITEM_LOAD_SLOT1(C_MENU_ITEM_DEF) 
 {
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 1 - нажмите ENTER, чтобы загрузить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 1 - naciЬnij ENTER, by otworzyж tк grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 0 * SAVEGAME_DY;
@@ -553,8 +553,8 @@ INSTANCE MENUITEM_LOAD_SLOT1(C_MENU_ITEM_DEF)
 };
 INSTANCE MENUITEM_LOAD_SLOT2(C_MENU_ITEM_DEF) 
 {
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 2 - нажмите ENTER, чтобы загрузить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 2 - naciЬnij ENTER, by otworzyж tк grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 1 * SAVEGAME_DY;
@@ -566,8 +566,8 @@ INSTANCE MENUITEM_LOAD_SLOT2(C_MENU_ITEM_DEF)
 };
 INSTANCE MENUITEM_LOAD_SLOT3(C_MENU_ITEM_DEF) 
 {
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 3 - нажмите ENTER, чтобы загрузить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 3 - naciЬnij ENTER, by otworzyж tк grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 2 * SAVEGAME_DY;
@@ -579,8 +579,8 @@ INSTANCE MENUITEM_LOAD_SLOT3(C_MENU_ITEM_DEF)
 };
 INSTANCE MENUITEM_LOAD_SLOT4(C_MENU_ITEM_DEF) 
 {
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 4 - нажмите ENTER, чтобы загрузить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 4 - naciЬnij ENTER, by otworzyж tк grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 3 * SAVEGAME_DY;
@@ -592,8 +592,8 @@ INSTANCE MENUITEM_LOAD_SLOT4(C_MENU_ITEM_DEF)
 };
 INSTANCE MENUITEM_LOAD_SLOT5(C_MENU_ITEM_DEF) 
 {
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 5 - нажмите ENTER, чтобы загрузить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 5 - naciЬnij ENTER, by otworzyж tк grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 4 * SAVEGAME_DY;
@@ -605,8 +605,8 @@ INSTANCE MENUITEM_LOAD_SLOT5(C_MENU_ITEM_DEF)
 };
 INSTANCE MENUITEM_LOAD_SLOT6(C_MENU_ITEM_DEF) 
 {
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 6 - нажмите ENTER, чтобы загрузить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 6 - naciЬnij ENTER, by otworzyж tк grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 5 * SAVEGAME_DY;
@@ -618,8 +618,8 @@ INSTANCE MENUITEM_LOAD_SLOT6(C_MENU_ITEM_DEF)
 };
 INSTANCE MENUITEM_LOAD_SLOT7(C_MENU_ITEM_DEF) 
 {
-	text[0]		=   "неизвестно";
-	text[1]		=   "ячейка 7 - нажмите ENTER, чтобы загрузить игру."; // Kommentar	
+	text[0]		=   "---";
+	text[1]		=   "Pozycja 7 - naciЬnij ENTER, by otworzyж tк grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 6 * SAVEGAME_DY;
@@ -632,7 +632,7 @@ INSTANCE MENUITEM_LOAD_SLOT7(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_LOAD_SLOT8(C_MENU_ITEM_DEF) 
 {
 	text[0]		=   "---";	
-	text[1]		=   "ячейка 8 - нажмите ENTER, чтобы загрузить игру."; // Kommentar	
+	text[1]		=   "Pozycja 8 - naciЬnij ENTER, by otworzyж tк grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 7 * SAVEGAME_DY;
@@ -645,7 +645,7 @@ INSTANCE MENUITEM_LOAD_SLOT8(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_LOAD_SLOT9(C_MENU_ITEM_DEF) 
 {
 	text[0]		=   "---";
-	text[1]		=   "ячейка 9 - нажмите ENTER, чтобы загрузить игру."; // Kommentar	
+	text[1]		=   "Pozycja 9 - naciЬnij ENTER, by otworzyж tк grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 8 * SAVEGAME_DY;
@@ -658,7 +658,7 @@ INSTANCE MENUITEM_LOAD_SLOT9(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_LOAD_SLOT10(C_MENU_ITEM_DEF) 
 {
 	text[0]		=   "---";
-	text[1]		=   "ячейка 10 - нажмите ENTER, чтобы загрузить игру."; // Kommentar	
+	text[1]		=   "Pozycja 10 - naciЬnij ENTER, by otworzyж tк grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 9 * SAVEGAME_DY;
@@ -674,7 +674,7 @@ INSTANCE MENUITEM_LOAD_SLOT10(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_LOAD_SLOT11(C_MENU_ITEM_DEF) 
 {
 	text[0]		=   "---";
-	text[1]		=   "ячейка 11 - нажмите ENTER, чтобы загрузить игру."; // Kommentar	
+	text[1]		=   "Pozycja 11 - naciЬnij ENTER, by otworzyж tк grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 10 * SAVEGAME_DY;
@@ -687,7 +687,7 @@ INSTANCE MENUITEM_LOAD_SLOT11(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_LOAD_SLOT12(C_MENU_ITEM_DEF) 
 {
 	text[0]		=   "---";
-	text[1]		=   "ячейка 12 - нажмите ENTER, чтобы загрузить игру."; // Kommentar	
+	text[1]		=   "Pozycja 12 - naciЬnij ENTER, by otworzyж tк grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 11 * SAVEGAME_DY;
@@ -700,7 +700,7 @@ INSTANCE MENUITEM_LOAD_SLOT12(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_LOAD_SLOT13(C_MENU_ITEM_DEF) 
 {
 	text[0]		=   "---";
-	text[1]		=   "ячейка 13 - нажмите ENTER, чтобы загрузить игру."; // Kommentar	
+	text[1]		=   "Pozycja 13 - naciЬnij ENTER, by otworzyж tк grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 12 * SAVEGAME_DY;
@@ -713,7 +713,7 @@ INSTANCE MENUITEM_LOAD_SLOT13(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_LOAD_SLOT14(C_MENU_ITEM_DEF) 
 {
 	text[0]		=   "---";
-	text[1]		=   "ячейка 14 - нажмите ENTER, чтобы загрузить игру."; // Kommentar	
+	text[1]		=   "Pozycja 14 - naciЬnij ENTER, by otworzyж tк grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 13 * SAVEGAME_DY;
@@ -726,7 +726,7 @@ INSTANCE MENUITEM_LOAD_SLOT14(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_LOAD_SLOT15(C_MENU_ITEM_DEF) 
 {
 	text[0]		=   "---";
-	text[1]		=   "ячейка 15 - нажмите ENTER, чтобы загрузить игру."; // Kommentar	
+	text[1]		=   "Pozycja 15 - naciЬnij ENTER, by otworzyж tк grк."; // Kommentar	
 	
 	posx		=	SAVEGAME_X1;
 	posy		=	SAVEGAME_Y + 14 * SAVEGAME_DY;

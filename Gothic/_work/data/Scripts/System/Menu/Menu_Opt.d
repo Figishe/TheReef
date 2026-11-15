@@ -31,7 +31,7 @@ const int MENU_OPT_START_Y	= 2200;
 
 INSTANCE MENUITEM_OPT_HEADING(C_MENU_ITEM_DEF) 
 {
-	text[0]		=	"НАСТРОЙКИ";
+	text[0]		=	"USTAWIENIA";
 	type		=	MENU_ITEM_TEXT;
 	// Position und Dimension	
 	posx		=	0;		posy		=	MENU_TITLE_Y;
@@ -44,8 +44,8 @@ INSTANCE MENUITEM_OPT_HEADING(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_OPT_GAME(C_MENU_ITEM_DEF)
 {
 	backpic		= MENU_ITEM_BACK_PIC;
-	text[0]		= "Игра";
-	text[1]		= "Настройки игры.";  // Kommentar
+	text[0]		= "Gra";
+	text[1]		= "Rуїne ustawienia dotycz№ce gry.";  // Kommentar
 	
 	// Position und Dimension	
 	posx		= 0;		posy		= MENU_OPT_START_Y + MENU_OPT_DY*0;
@@ -61,8 +61,8 @@ INSTANCE MENUITEM_OPT_GAME(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_OPT_GRAPHICS(C_MENU_ITEM_DEF)
 {
 	backpic		= MENU_ITEM_BACK_PIC;
-	text[0]		= "Графика";
-	text[1]		= "Видимость, детализация и эффекты.";  // Kommentar
+	text[0]		= "Grafika";
+	text[1]		= "Szczegуіowoњж obrazu i efekty specjalne.";  // Kommentar
 	
 	// Position und Dimension	
 	posx		= 0;		posy		= MENU_OPT_START_Y + MENU_OPT_DY*1;
@@ -78,8 +78,8 @@ INSTANCE MENUITEM_OPT_GRAPHICS(C_MENU_ITEM_DEF)
 instance MENUITEM_OPT_VIDEO(C_MENU_ITEM_DEF)
 {
 	backpic		= MENU_ITEM_BACK_PIC;
-	text[0]		=	"Видео";
-	text[1]		=	"Видеокарта, разрешение и яркость.";  // Kommentar
+	text[0]		=	"Obraz";
+	text[1]		=	"Karta graficzna, rozdzielczoњж i jasnoњж.";  // Kommentar
 	
 	// Position und Dimension	
 	posx		= 0;		posy		= MENU_OPT_START_Y + MENU_OPT_DY*2;
@@ -95,8 +95,8 @@ instance MENUITEM_OPT_VIDEO(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_OPT_AUDIO(C_MENU_ITEM_DEF)
 {
 	backpic		= MENU_ITEM_BACK_PIC;
-	text[0]		= "Звук";
-	text[1]		= "Музыка, язык и звуковые эффекты.";  // Kommentar
+	text[0]		= "Dџwiкk";
+	text[1]		= "Muzyka, mowa i efekty dџwiкkowe.";  // Kommentar
 	
 	// Position und Dimension
 	posx		= 0;		posy		= MENU_OPT_START_Y + MENU_OPT_DY*3;
@@ -113,8 +113,8 @@ INSTANCE MENUITEM_OPT_AUDIO(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_OPT_CONTROLS(C_MENU_ITEM_DEF)
 {
 	backpic		= MENU_ITEM_BACK_PIC;
-	text[0]		= "Управление";
-	text[1]		= "Настройки управления.";  // Kommentar
+	text[0]		= "Klawiatura";
+	text[1]		= "Ustawienia klawiatury.";  // Kommentar
 	
 	// Position und Dimension	
 	posx		= 0;		posy		= MENU_OPT_START_Y + MENU_OPT_DY*4;
@@ -132,8 +132,8 @@ INSTANCE MENUITEM_OPT_CONTROLS(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_PERF(C_MENU_ITEM_DEF)
 {
 	backpic		= MENU_ITEM_BACK_PIC;
-	text[0]		= "Качество/быстродействие";
-	text[1]		= "Настройки качества и производительности.";  // Kommentar
+	text[0]		= "Wydajnoњж/Jakoњж";
+	text[1]		= "Dostosowanie wydajnoњci i jakoњci obrazu.";  // Kommentar
 	
 	// Position und Dimension	
 	posx		= 0;		posy		= MENU_OPT_START_Y + MENU_OPT_DY*5;
@@ -149,11 +149,11 @@ INSTANCE MENUITEM_PERF(C_MENU_ITEM_DEF)
 instance MENUITEM_PERF_CHOICE(C_MENU_ITEM_DEF)
 {
 	backpic		= MENU_CHOICE_BACK_PIC;
-	text[0]		= "по умолчанию#высокое быстродействие|среднее качество|высокое качество";	// # trennt die UnDef-Option von der auswaehlbaren Optionen
+	text[0]		= "opcje uїytkownika#wydajnoњж|њrednia jakoњж|wysoka jakoњж";	// # trennt die UnDef-Option von der auswaehlbaren Optionen
 	type		= MENU_ITEM_CHOICEBOX;
 	fontName	= MENU_FONT_SMALL;
 	// Position und Dimension	
-	posx		= 4100-2000;		posy		= MENU_OPT_START_Y + MENU_OPT_DY*5+650+150;
+	posx		= 4100-2000;		posy		= MENU_OPT_START_Y + MENU_OPT_DY*5+650;
 	dimx		= 4000;
 	dimy		= 350;
 	// Actions
@@ -167,7 +167,7 @@ instance MENUITEM_PERF_CHOICE(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_OPT_BACK(C_MENU_ITEM_DEF)
 {
 	backpic		=	MENU_ITEM_BACK_PIC;
-	text[0]		=	"Назад";
+	text[0]		=	"Wstecz";
 	// Position und Dimension	
 	posx		=	1000;			posy		=	MENU_BACK_Y;
 	dimx		=	6192;		dimy		=	MENU_OPT_DY;

@@ -34,7 +34,7 @@ INSTANCE MENU_OPT_GAME(C_MENU_DEF)
 
 INSTANCE MENUITEM_GAME_HEADLINE(C_MENU_ITEM_DEF) 
 {
-	text[0]		=	"НАСТРОЙКИ ИГРЫ";
+	text[0]		=	"USTAWIENIA GRY";
 	type		=	MENU_ITEM_TEXT;
 	// Position und Dimension	
 	posx		=	0;		posy		=	MENU_TITLE_Y;
@@ -52,10 +52,10 @@ INSTANCE MENUITEM_GAME_HEADLINE(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_GAME_SUB_TITLES(C_MENU_ITEM_DEF)
 {
 	backpic		=	MENU_ITEM_BACK_PIC;
-	text[0]		=	"Субтитры";
-	text[1]		= 	"Визуализация диалогов."; // Kommentar
+	text[0]		=	"Podpisy";
+	text[1]		= 	"Wyњwietlanie tekstуw dialogуw."; // Kommentar
 	// Position und Dimension	
-	posx		=	500;	posy		=	MENU_START_Y + MENU_DY*0;
+	posx		=	1000;	posy		=	MENU_START_Y + MENU_DY*0;
 	dimx		=	4000;	dimy		=	750;
 	// Aktionen
 	onSelAction[0]	= SEL_ACTION_UNDEF;
@@ -67,10 +67,10 @@ instance MENUITEM_GAME_SUB_TITLES_CHOICE(C_MENU_ITEM_DEF)
 {
 	backPic		=	MENU_CHOICE_BACK_PIC;
 	type		=	MENU_ITEM_CHOICEBOX;		
-	text[0]		= 	"нет|да";
+	text[0]		= 	"nie|tak";
 	fontName	=   MENU_FONT_SMALL;
 	// Position und Dimension	
-	posx		= 5650;		posy		=	MENU_START_Y + MENU_DY*0 + MENU_CHOICE_YPLUS;
+	posx		= 5000;		posy		=	MENU_START_Y + MENU_DY*0 + MENU_CHOICE_YPLUS;
 	dimx = MENU_SLIDER_DX;	dimy 		= 	MENU_CHOICE_DY;
 	// Aktionen
 	onChgSetOption													= "subTitles";
@@ -88,10 +88,10 @@ instance MENUITEM_GAME_SUB_TITLES_CHOICE(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_GAME_ANIMATE_WINDOWS(C_MENU_ITEM_DEF)
 {
 	backpic		=	MENU_ITEM_BACK_PIC;
-	text[0]		=	"Анимация окон";
-	text[1]		= 	"Анимированные окна диалогов."; // Kommentar
+	text[0]		=	"Animowane okna";
+	text[1]		= 	"Animowane okna dialogowe."; // Kommentar
 	// Position und Dimension	
-	posx		=	500;	posy		=	MENU_START_Y + MENU_DY*1;
+	posx		=	1000;	posy		=	MENU_START_Y + MENU_DY*1;
 	dimx		=	4000;	dimy		=	750;
 	// Aktionen
 	onSelAction[0]	= SEL_ACTION_UNDEF;
@@ -103,10 +103,10 @@ instance MENUITEM_GAME_ANIMATE_WINDOWS_CHOICE(C_MENU_ITEM_DEF)
 {
 	backPic		=	MENU_CHOICE_BACK_PIC;
 	type		=	MENU_ITEM_CHOICEBOX;	
-	text[0]		= 	"нет|да";
+	text[0]		= 	"nie|tak";
 	fontName	=   MENU_FONT_SMALL;
 	// Position und Dimension	
-	posx		= 5650;		posy		= MENU_START_Y + MENU_DY*1 + MENU_CHOICE_YPLUS;
+	posx		= 5000;		posy		= MENU_START_Y + MENU_DY*1 + MENU_CHOICE_YPLUS;
 	dimx 		= 2000;		dimy 		= MENU_CHOICE_DY;
 	// Aktionen
 	onChgSetOption													= "animatedWindows";
@@ -125,10 +125,10 @@ instance MENUITEM_GAME_ANIMATE_WINDOWS_CHOICE(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_GAME_LOOKAROUND_INVERSE(C_MENU_ITEM_DEF)
 {
 	backpic		=	MENU_ITEM_BACK_PIC;
-	text[0]		=	"Обратное упр.";
-	text[1]		= 	"Обратное управление камерой."; // Kommentar
+	text[0]		=	"Odwrуcona kamera";
+	text[1]		= 	"Odwrуcone sterowanie kamer№."; // Kommentar
 	// Position und Dimension	
-	posx		=	500;	posy		=	MENU_START_Y + MENU_DY*2;
+	posx		=	1000;	posy		=	MENU_START_Y + MENU_DY*2;
 	dimx		=	4000;	dimy		=	750;
 	// Aktionen
 	onSelAction[0]	= SEL_ACTION_UNDEF;
@@ -140,10 +140,10 @@ instance MENUITEM_GAME_LOOKAROUND_INVERSE_CHOICE(C_MENU_ITEM_DEF)
 {
 	backPic		=	MENU_CHOICE_BACK_PIC;
 	type		=	MENU_ITEM_CHOICEBOX;		
-	text[0]		= 	"нет|да";
+	text[0]		= 	"nie|tak";
 	fontName	=   MENU_FONT_SMALL;
 	// Position und Dimension	
-	posx		= 5650;		posy		=	MENU_START_Y + MENU_DY*2 + MENU_CHOICE_YPLUS;
+	posx		= 5000;		posy		=	MENU_START_Y + MENU_DY*2 + MENU_CHOICE_YPLUS;
 	dimx = MENU_SLIDER_DX;	dimy 		= 	MENU_CHOICE_DY;
 	// Aktionen
 	onChgSetOption													= "camLookaroundInverse";
@@ -161,10 +161,10 @@ instance MENUITEM_GAME_LOOKAROUND_INVERSE_CHOICE(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_M(C_MENU_ITEM_DEF)
 {
 	backpic		=	MENU_ITEM_BACK_PIC;
-	text[0]		=	"Мышь";
-	text[1]		= 	"Управление при помощи мыши."; // Kommentar
+	text[0]		=	"Mysz";
+	text[1]		= 	"Przeі№cza sterowanie kamer№ za pomoc№ myszy."; // Kommentar
 	// Position und Dimension	
-	posx		=	500;	posy		=	MENU_START_Y + MENU_DY*3;
+	posx		=	1000;	posy		=	MENU_START_Y + MENU_DY*3;
 	dimx		=	4000;	dimy		=	750;
 	// Aktionen
 	onSelAction[0]	= SEL_ACTION_UNDEF;
@@ -176,10 +176,10 @@ instance MENUITEM_M_CHOICE(C_MENU_ITEM_DEF)
 {
 	backPic		=	MENU_CHOICE_BACK_PIC;
 	type		=	MENU_ITEM_CHOICEBOX;	
-	text[0]		= 	"выкл|вкл";
+	text[0]		= 	"wyі.|wі.";
 	fontName	=   MENU_FONT_SMALL;
 	// Position und Dimension	
-	posx		= 5650;		posy		= MENU_START_Y + MENU_DY*3 + MENU_CHOICE_YPLUS;
+	posx		= 5000;		posy		= MENU_START_Y + MENU_DY*3 + MENU_CHOICE_YPLUS;
 	dimx 		= 2000;		dimy 		= MENU_CHOICE_DY;
 	// Aktionen
 	onChgSetOption													= "enableMouse";
@@ -197,11 +197,11 @@ instance MENUITEM_M_CHOICE(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_MSENSITIVITY(C_MENU_ITEM_DEF)
 {
 	backpic		=	MENU_ITEM_BACK_PIC;
-	text[0]		=	"Чувствительность";
+	text[0]		=	"Czuіoњж myszy";
 	text[1]		= 	""; // Kommentar
 	// Position und Dimension	
-	posx		=	500;	posy		=	MENU_START_Y + MENU_DY*4;
-	dimx		=	5000;	dimy		=	750;
+	posx		=	1000;	posy		=	MENU_START_Y + MENU_DY*4;
+	dimx		=	4000;	dimy		=	750;
 	// Aktionen
 	onSelAction[0]	= SEL_ACTION_UNDEF;
 	// Weitere Eigenschaften
@@ -215,7 +215,7 @@ instance MENUITEM_MSENSITIVITY_SLIDER(C_MENU_ITEM_DEF)
 	text[0]		= 	"";
 	fontName	=   MENU_FONT_SMALL;
 	// Position und Dimension	
-	posx		= 5650;		posy		= MENU_START_Y + MENU_DY*4 + MENU_SLIDER_YPLUS;
+	posx		= 5000;		posy		= MENU_START_Y + MENU_DY*4 + MENU_SLIDER_YPLUS;
 	dimx 		= 2000;		dimy 		= MENU_SLIDER_DY;
 	// Aktionen
 	onChgSetOption													= "mouseSensitivity";
@@ -236,10 +236,10 @@ instance MENUITEM_MSENSITIVITY_SLIDER(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_GAME_BLOOD(C_MENU_ITEM_DEF)
 {
 	backpic		=	MENU_ITEM_BACK_PIC;
-	text[0]		=	"Жестокость";
-	text[1]		= 	"Визуализация эффектов крови."; // Kommentar
+	text[0]		=	"Krew";
+	text[1]		= 	"Krew w trakcie gry."; // Kommentar
 	// Position und Dimension	
-	posx		=	500;	posy		=	MENU_START_Y + MENU_DY*5;
+	posx		=	1000;	posy		=	MENU_START_Y + MENU_DY*5;
 	dimx		=	4000;	dimy		=	750;
 	// Aktionen
 	onSelAction[0]	= SEL_ACTION_UNDEF;
@@ -251,10 +251,10 @@ instance MENUITEM_GAME_BLOOD_CHOICE(C_MENU_ITEM_DEF)
 {
 	backPic		=	MENU_CHOICE_BACK_PIC;
 	type		=	MENU_ITEM_CHOICEBOX;	
-	text[0]		= 	"нет|мало|средне|много";
+	text[0]		= 	"brak|maіo|wiкcej|duїo";
 	fontName	=   MENU_FONT_SMALL;
 	// Position und Dimension	
-	posx		= 5650;		posy		= MENU_START_Y + MENU_DY*5 + MENU_CHOICE_YPLUS;
+	posx		= 5000;		posy		= MENU_START_Y + MENU_DY*5 + MENU_CHOICE_YPLUS;
 	dimx 		= 2000;		dimy 		= MENU_CHOICE_DY;
 	// Aktionen
 	onChgSetOption													= "bloodDetail";
@@ -269,9 +269,9 @@ instance MENUITEM_GAME_BLOOD_CHOICE(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_GAME_BACK(C_MENU_ITEM_DEF)
 {
 	backpic		=	MENU_ITEM_BACK_PIC;
-	text[0]		=	"Назад";
+	text[0]		=	"Wstecz";
 	// Position und Dimension	
-	posx		=	0;		posy		=	MENU_BACK_Y;
+	posx		=	1000;		posy		=	MENU_BACK_Y;
 	dimx		=	6192;		dimy		=	MENU_DY;
 	// Aktionen
 	onSelAction[0]	= 	SEL_ACTION_BACK;	

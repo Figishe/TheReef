@@ -1,7 +1,7 @@
 prototype TestBabe (C_NPC)
 {
 	
-	name 	= "Девица";
+	name 	= "Babe";
 	guild 	= GIL_NONE;
 	level	= 1;
 	

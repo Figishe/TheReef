@@ -20,7 +20,7 @@ INSTANCE MENU_LEAVE_GAME(C_MENU_DEF)
 
 INSTANCE MENUITEM_LEAVE_GAME_HEADLINE(C_MENU_ITEM_DEF) 
 {
-	text[0]		= "Вы уверены?";   		
+	text[0]		= "Wyjњж z gry?";   		
 	type		= MENU_ITEM_TEXT;
 	// Position und Dimension	
 	posx		=    0;		posy		= 3400;
@@ -33,8 +33,8 @@ INSTANCE MENUITEM_LEAVE_GAME_HEADLINE(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_LEAVE_GAME_YES(C_MENU_ITEM_DEF)
 {
 	backpic		= MENU_ITEM_BACK_PIC;
-	text[0]		= "Да";
-	text[1]		= "Да, я хочу выйти из Готики."; // Kommentar
+	text[0]		= "Tak";
+	text[1]		= "Tak, chcк zakoсczyж grк."; // Kommentar
 	
 	// Position und Dimension	
 	posx		=    0;		posy		= 4400;	
@@ -49,8 +49,8 @@ INSTANCE MENUITEM_LEAVE_GAME_YES(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_LEAVE_GAME_NO(C_MENU_ITEM_DEF)
 {
 	backpic		= MENU_ITEM_BACK_PIC;
-	text[0]		= "Нет";
-	text[1]		= "Нет, я хочу продолжить игру."; // Kommentar
+	text[0]		= "Nie";
+	text[1]		= "Nie, chcк graж dalej."; // Kommentar
 	
 	// Position und Dimension	
 	posx		=    0;		posy		= 5000;	

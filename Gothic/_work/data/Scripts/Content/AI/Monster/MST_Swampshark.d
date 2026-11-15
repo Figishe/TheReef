@@ -4,7 +4,7 @@
 
 PROTOTYPE Mst_Default_Swampshark(C_Npc)			
 {
-	name							=	"Болотожор";
+	name							=	"W№ї bіotny";
 	guild							=	GIL_SWAMPSHARK;
 	aivar[AIV_MM_REAL_ID]			= 	ID_SWAMPSHARK;
 	level							=	40;
@@ -77,7 +77,7 @@ INSTANCE Swampshark	(Mst_Default_Swampshark)
 
 INSTANCE HurtSwampshark(Mst_Default_Swampshark)
 {
-	name							=	"Раненный болотожор";
+	name							=	"Ranny w№ї bіotny";
 	attribute	[ATR_HITPOINTS]		=	20;
 
 	Set_Swampshark_Visuals();

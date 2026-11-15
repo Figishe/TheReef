@@ -31,15 +31,15 @@ func void ZS_Preach_YBerion_Loop ()
 	preachtime = Hlp_Random (100);
 	if (preachtime <= 3)
 	{
-		AI_Output(self, NULL,"ZS_Preach_YBerion01");	//**UNKNOWN**
+		AI_Output(self, NULL,"ZS_Preach_YBerion01");	//*MISSING TEXT*
 	} 
 	else if (preachtime >= 98)
 	{
-		AI_Output(self, NULL,"ZS_Preach_YBerion02");	//**UNKNOWN**
+		AI_Output(self, NULL,"ZS_Preach_YBerion02");	//*MISSING TEXT*
 	}
 	else if (preachtime >= 95)
 	{
-		AI_Output(self, NULL,"ZS_Preach_YBerion03");	//**UNKNOWN**
+		AI_Output(self, NULL,"ZS_Preach_YBerion03");	//*MISSING TEXT*
 	};
 	AI_Wait(self,1);
 };

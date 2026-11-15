@@ -93,7 +93,7 @@ ItAt_Troll_02 		//Troll				Hauer				OK
 /******************************************************************************************/
 INSTANCE ItAt_Teeth_01 (C_Item)
 {
-	name 				=	"Клык";
+	name 				=	"Kіy";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -110,7 +110,7 @@ INSTANCE ItAt_Teeth_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItAt_Wolf_01 (C_Item)
 {
-	name 				=	"Волчья шкура";
+	name 				=	"Skуra wilka";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -126,7 +126,7 @@ INSTANCE ItAt_Wolf_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItAt_Wolf_02 (C_Item)
 {
-	name 				=	"Шкура орочей гончей";
+	name 				=	"Skуra orkowego psa";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -142,7 +142,7 @@ INSTANCE ItAt_Wolf_02 (C_Item)
 /******************************************************************************************/
 INSTANCE ItAt_Waran_01 (C_Item)
 {
-	name 				=	"Язык огня";
+	name 				=	"Jкzyk Ognia";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -158,7 +158,7 @@ INSTANCE ItAt_Waran_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItAt_Claws_01 (C_Item)
 {
-	name 				=	"Когти";
+	name 				=	"Pazury";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -174,7 +174,7 @@ INSTANCE ItAt_Claws_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItAt_Crawler_02 (C_Item)
 {
-	name 				=	"Пластина панциря";
+	name 				=	"Pіytka z pancerza";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI|ITEM_MISSION;
@@ -184,14 +184,14 @@ INSTANCE ItAt_Crawler_02 (C_Item)
 	visual 				=	"ItAt_Crawler_02.3DS";
 	material 			=	MAT_WOOD;
 
-	description			= "Пластина панциря ползуна-воина";
+	description			= "Fragment pancerza peіzacza.";
 	TEXT[4]				= NAME_Value;					COUNT[4]	= Value_Panzerplatte;
 };
 
 /******************************************************************************************/
 INSTANCE ItAt_Crawler_01 (C_Item)
 {
-	name 				=	"Челюсти ползуна";
+	name 				=	"Wnкtrznoњci peіzacza";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -208,7 +208,7 @@ INSTANCE ItAt_Crawler_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItAt_Shadow_01 (C_Item)
 {
-	name 				=	"Шкура";
+	name 				=	"Skуra";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -218,14 +218,14 @@ INSTANCE ItAt_Shadow_01 (C_Item)
 	visual 				=	"ItAt_Shadowbeast_01.3DS";
 	material 			=	MAT_LEATHER;
 
-	description			= "Шкура мракориса";
+	description			= "Skуra cieniostwora";
 	TEXT[4]				= NAME_Value;					COUNT[4]	= Value_Shadowbeastfell;
 };
 
 /******************************************************************************************/
 INSTANCE ItAt_Shadow_02 (C_Item)
 {
-	name 				=	"Рог";
+	name 				=	"Rуg";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -235,14 +235,14 @@ INSTANCE ItAt_Shadow_02 (C_Item)
 	visual 				=	"ItAt_Shadowbeast_02.3DS";
 	material 			=	MAT_LEATHER;
 
-	description			= "Рог мракориса";
+	description			= "Rуg cieniostwora";
 	TEXT[4]				= NAME_Value;					COUNT[4]	= Value_Shadowbeasthorn;
 };
 
 /******************************************************************************************/
 INSTANCE ItAt_Lurker_01 (C_Item)
 {
-	name 				=	"Когти шныги";
+	name 				=	"Pazury topielca";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -259,7 +259,7 @@ INSTANCE ItAt_Lurker_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItAt_Lurker_02 (C_Item)
 {
-	name 				=	"Шкура шныги";
+	name 				=	"Skуra topielca";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -276,7 +276,7 @@ INSTANCE ItAt_Lurker_02 (C_Item)
 /******************************************************************************************/
 INSTANCE ItAt_Troll_02 (C_Item)
 {
-	name 				=	"Клык тролля";
+	name 				=	"Kieі trolla";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -293,7 +293,7 @@ INSTANCE ItAt_Troll_02 (C_Item)
 /******************************************************************************************/
 INSTANCE ItAt_Troll_01 (C_Item)
 {
-	name 				=	"Шкура тролля";
+	name 				=	"Skуra trolla";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -309,7 +309,7 @@ INSTANCE ItAt_Troll_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItAt_Swampshark_01 (C_Item)
 {
-	name 				=	"Шкура болотожора";
+	name 				=	"Skуra bіotnego wкїa";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -325,7 +325,7 @@ INSTANCE ItAt_Swampshark_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItAt_Swampshark_02 (C_Item)
 {
-	name 				=	"Зуб болотожора";
+	name 				=	"Kіy bіotnego wкїa";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -341,7 +341,7 @@ INSTANCE ItAt_Swampshark_02 (C_Item)
 /******************************************************************************************/
 INSTANCE ItAt_Bloodfly_01 (C_Item)
 {
-	name 				=	"Крылья";
+	name 				=	"Skrzydіa";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -357,7 +357,7 @@ INSTANCE ItAt_Bloodfly_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItAt_Bloodfly_02 (C_Item)
 {
-	name 				=	"Жало шершня";
+	name 				=	"Ї№dіo krwiopijcy";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MULTI;
@@ -376,7 +376,7 @@ INSTANCE ItAt_Bloodfly_02 (C_Item)
 /******************************************************************************************/
 INSTANCE ItAt_StoneGolem_01 (C_Item)
 {
-	name 				=	"Сердце каменного голема";
+	name 				=	"Serce Kamiennego Golema";
 
 	mainflag 			=	ITEM_KAT_RUNE;
 	flags 				=	ITEM_MISSION;
@@ -388,17 +388,17 @@ INSTANCE ItAt_StoneGolem_01 (C_Item)
 	material 			=	MAT_STONE;
 
 	description			= name;
-	TEXT[0]				= "Это сердце побежденного в бою";
-	TEXT[1]				= "голема. Оно обладает";
-	TEXT[2]				= "силой швырять противника"; 
-	TEXT[3]				= "через воздух.";
+	TEXT[0]				= "To serce pochodzi ze szcz№tkуw";
+	TEXT[1]				= "pokonanego kamiennego Golema.";
+	TEXT[2]				= "Jego magiczna moc pozwala"; 
+	TEXT[3]				= "wyrzuciж przeciwnika w powietrze.";
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Steinherz;
 };
 
 /******************************************************************************************/
 INSTANCE ItAt_FireGolem_01 (C_Item)
 {
-	name 				=	"Сердце огненного голема";
+	name 				=	"Serce Ognistego Golema";
 
 	mainflag 			=	ITEM_KAT_RUNE;
 	flags 				=	ITEM_MISSION;
@@ -410,17 +410,17 @@ INSTANCE ItAt_FireGolem_01 (C_Item)
 	material 			=	MAT_STONE;
 
 	description			= name;
-	TEXT[0]				= "Это сердце побежденного в бою";
-	TEXT[1]				= "голема. Оно обладает";
-	TEXT[2]				= "силой поджигать ";
-	TEXT[3]				= "противника.";
+	TEXT[0]				= "To serce pochodzi ze szcz№tkуw";
+	TEXT[1]				= "pokonanego ognistego Golema.";
+	TEXT[2]				= "Jego magiczna moc pozwala";
+	TEXT[3]				= "podpaliж przeciwnika.";
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Feuerherz;
 };
 
 /******************************************************************************************/
 INSTANCE ItAt_IceGolem_01 (C_Item)
 {
-	name 				=	"Сердце ледяного голема";
+	name 				=	"Serce Lodowego Golema";
 
 	mainflag 			=	ITEM_KAT_RUNE;
 	flags 				=	ITEM_MISSION;
@@ -432,17 +432,17 @@ INSTANCE ItAt_IceGolem_01 (C_Item)
 	material 			=	MAT_STONE;
 
 	description			= name;
-	TEXT[0]				= "Это сердце побежденного в бою";
-	TEXT[1]				= "голема. Оно обладает";
-	TEXT[2]				= "силой замораживать противника.";
-	//TEXT[3]				= "zu Eis erstarren zu lassen.";
+	TEXT[0]				= "To serce pochodzi ze szcz№tkуw";
+	TEXT[1]				= "pokonanego lodowego Golema.";
+	TEXT[2]				= "Jego magiczna moc pozwala";
+	TEXT[3]				= "zamroziж przeciwnika.";
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Eisherz;
 };
 
 /******************************************************************************************/
 INSTANCE ItAt_IceGolem_02 (C_Item)
 {
-	name 				=	"Частица ледяного голема";
+	name 				=	"Fragment Lodowego Golema";
 
 	mainflag 			=	ITEM_KAT_RUNE;
 	flags 				=	0;
@@ -456,7 +456,7 @@ INSTANCE ItAt_IceGolem_02 (C_Item)
 	material 			=	MAT_STONE;
 
 	description			= name;
-	TEXT[0]				= "Это частица побежденного";
-	TEXT[1]				= "ледяного голема.";
+	TEXT[0]				= "Ten fragment pochodzi ze szcz№tkуw";
+	TEXT[1]				= "pokonanego lodowego Golema.";
 	TEXT[4]				= NAME_Value;					COUNT[4]	= Value_Eistueck;
 };

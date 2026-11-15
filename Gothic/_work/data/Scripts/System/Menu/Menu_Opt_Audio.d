@@ -40,7 +40,7 @@ const int MENU_SOUND_DY = 550;
 INSTANCE MENUITEM_AUDIO_HEADLINE(C_MENU_ITEM_DEF) 
 {
 	backpic		= MENU_ITEM_BACK_PIC;
-	text[0]		= "Ќј—“–ќ… » «¬” ј";
+	text[0]		= "USTAWIENIA DПWI KU";
 	type		= MENU_ITEM_TEXT;
 	// Position und Dimension	
 	posx		= 0;		posy		= MENU_TITLE_Y;
@@ -58,11 +58,11 @@ INSTANCE MENUITEM_AUDIO_HEADLINE(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_AUDIO_SFXVOL(C_MENU_ITEM_DEF)
 {
 	backpic		= MENU_ITEM_BACK_PIC;
-	text[0]		= "√ромк. речи";
-	text[1]		= "”ровень громкости эффектов и речи"; // Kommentar
+	text[0]		= "Efekty i mowa";
+	text[1]		= "G≥oЬnoЬж efektуw dЯwiкkowych i mowy."; // Kommentar
 	
 	// Position und Dimension	
-	posx		= 500;		posy		= MENU_START_Y + MENU_SOUND_DY*0;
+	posx		= 1000;		posy		= MENU_START_Y + MENU_SOUND_DY*0;
 	dimx		= 3400;		dimy		= 750;
 	// Aktionen
 	onSelAction[0]  = SEL_ACTION_UNDEF;
@@ -76,7 +76,7 @@ INSTANCE MENUITEM_AUDIO_SFXVOL_SLIDER(C_MENU_ITEM_DEF)
 	backPic		= MENU_SLIDER_BACK_PIC;
 	type		= MENU_ITEM_SLIDER;
 	// Position und Dimension	
-	posx		= 4500;		posy		= MENU_START_Y + MENU_SOUND_DY*0;
+	posx		= 4300;		posy		= MENU_START_Y + MENU_SOUND_DY*0;
 	dimx = MENU_SLIDER_DX; dimy	= MENU_SLIDER_DY;	
 	// Aktionen
 	onChgSetOption													= "soundVolume";
@@ -94,12 +94,12 @@ INSTANCE MENUITEM_AUDIO_SFXVOL_SLIDER(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_AUDIO_MUSICVOL(C_MENU_ITEM_DEF)
 {
 	backpic		= MENU_ITEM_BACK_PIC;
-	text[0]		= "√ромк. музыки";
-	text[1]		= "”ровень громкости музыкального сопровождени€."; // Kommentar
+	text[0]		= "G≥oЬnoЬж muzyki";
+	text[1]		= "G≥oЬnoЬж muzyki w tle."; // Kommentar
 	
 	// Position und Dimension	
-	posx		= 500;		posy		=	MENU_START_Y + MENU_SOUND_DY*1;
-	dimx		= 3800;		dimy		=	750;
+	posx		= 1000;		posy		=	MENU_START_Y + MENU_SOUND_DY*1;
+	dimx		= 3400;		dimy		=	750;
 	// Aktionen
 	onSelAction[0]  =	SEL_ACTION_UNDEF;
 	// Weitere Eigenschaften
@@ -111,7 +111,7 @@ INSTANCE MENUITEM_AUDIO_MUSICVOL_SLIDER(C_MENU_ITEM_DEF)
 	backPic		= MENU_SLIDER_BACK_PIC;
 	type		= MENU_ITEM_SLIDER;
 	// Position und Dimension	
-	posx		= 4500;		posy		= 	MENU_START_Y + MENU_SOUND_DY*1;
+	posx		= 4300;		posy		= 	MENU_START_Y + MENU_SOUND_DY*1;
 	dimx = MENU_SLIDER_DX; dimy	= MENU_SLIDER_DY;	
 	// Aktionen
 	onChgSetOption													= "musicVolume";
@@ -130,12 +130,12 @@ INSTANCE MENUITEM_AUDIO_MUSICVOL_SLIDER(C_MENU_ITEM_DEF)
 instance MENUITEM_AUDIO_MUSIC(C_MENU_ITEM_DEF)
 {
 	backpic		= MENU_ITEM_BACK_PIC;
-	text[0]		= "ћузыка";
-	text[1]		= "¬ключить или выключить музыку."; // Kommentar
+	text[0]		= "Muzyka";
+	text[1]		= "W≥єcza/wy≥єcza muzykк w tle."; // Kommentar
 	
 	// Position und Dimension	
-	posx		=	500;	posy		=	MENU_START_Y + MENU_SOUND_DY*2;
-	dimx		=	3800;	dimy		=	750;
+	posx		=	1000;	posy		=	MENU_START_Y + MENU_SOUND_DY*2;
+	dimx		=	3000;	dimy		=	750;
 	// Aktionen
 	onSelAction[0]  = SEL_ACTION_UNDEF;	
 	// Weitere Einstellungen
@@ -147,10 +147,10 @@ INSTANCE MENUITEM_AUDIO_MUSIC_CHOICE(C_MENU_ITEM_DEF)
 {
 	backPic		=	MENU_CHOICE_BACK_PIC;
 	type		=	MENU_ITEM_CHOICEBOX;	
-	text[0]		=   "выкл|вкл";
+	text[0]		=   "wy≥.|w≥.";
 	fontName	= 	MENU_FONT_SMALL;
 	// Position und Dimension	
-	posx		= 4500;		posy		=	MENU_START_Y + MENU_SOUND_DY*2 + MENU_CHOICE_YPLUS;
+	posx		= 4300;		posy		=	MENU_START_Y + MENU_SOUND_DY*2 + MENU_CHOICE_YPLUS;
 	dimx = MENU_SLIDER_DX;dimy = MENU_CHOICE_DY;
 	// Aktionen	
 	onChgSetOption													= "musicEnabled";	
@@ -173,11 +173,11 @@ INSTANCE MENUITEM_AUDIO_MUSIC_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_AUDIO_PROVIDER(C_MENU_ITEM_DEF)
 {
 	backpic		= MENU_ITEM_BACK_PIC;
-	text[0]		= "«вук. драйвер";
-	text[1]		= "ѕерезапустите игру, чтобы использовать новые настройки."; // Kommentar
+	text[0]		= "Пrуd≥o dЯwiкku";
+	text[1]		= "Zmiany uaktywniє siк po ponownym uruchomieniu!"; // Kommentar
 	
 	// Position und Dimension	
-	posx		=	500;	posy		=	MENU_START_Y + MENU_SOUND_DY*3;
+	posx		=	1000;	posy		=	MENU_START_Y + MENU_SOUND_DY*3;
 	dimx		=	3000;	dimy		=	750;
 	// Aktionen
 	onSelAction[0]  = SEL_ACTION_UNDEF;	
@@ -192,7 +192,7 @@ instance MENUITEM_AUDIO_PROVIDER_CHOICE(C_MENU_ITEM_DEF)
 	text[0]		=   "1|2|3|4|5";
 	fontName	= 	MENU_FONT_SMALL;
 	// Position und Dimension	
-	posx		= 4500;		posy		=	MENU_START_Y + MENU_SOUND_DY*3 + MENU_CHOICE_YPLUS;
+	posx		= 4300;		posy		=	MENU_START_Y + MENU_SOUND_DY*3 + MENU_CHOICE_YPLUS;
 	dimx 		= 3000;		dimy = MENU_CHOICE_DY;
 	// Aktionen	
 	onChgSetOption													= "soundProviderIndex";	
@@ -206,11 +206,11 @@ instance MENUITEM_AUDIO_PROVIDER_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_AUDIO_SPEEKER(C_MENU_ITEM_DEF)
 {
 	backpic		= MENU_ITEM_BACK_PIC;
-	text[0]		= "“ип звучани€";
+	text[0]		= "G≥oЬniki";
 	text[1]		= ""; // Kommentar
 	
 	// Position und Dimension	
-	posx		=	500;	posy		=	MENU_START_Y + MENU_SOUND_DY*4;
+	posx		=	1000;	posy		=	MENU_START_Y + MENU_SOUND_DY*4;
 	dimx		=	3000;	dimy		=	750;
 	// Aktionen
 	onSelAction[0]  = SEL_ACTION_UNDEF;	
@@ -222,10 +222,10 @@ instance MENUITEM_AUDIO_SPEEKER_CHOICE(C_MENU_ITEM_DEF)
 {
 	backPic		=	MENU_CHOICE_BACK_PIC;
 	type		=	MENU_ITEM_CHOICEBOX;	
-	text[0]		=   "2 колонки|Ќаушники|ќбъемное звучание|4 колонки";
+	text[0]		=   "2 g≥oЬniki|S≥uchawki|Surround|4 g≥oЬniki";
 	fontName	= 	MENU_FONT_SMALL;
 	// Position und Dimension	
-	posx		= 4500;		posy		=	MENU_START_Y + MENU_SOUND_DY*4 + MENU_CHOICE_YPLUS;
+	posx		= 4300;		posy		=	MENU_START_Y + MENU_SOUND_DY*4 + MENU_CHOICE_YPLUS;
 	dimx 		= 3000;		dimy = MENU_CHOICE_DY;
 	// Aktionen	
 	onChgSetOption													= "soundSpeakerIndex";
@@ -238,11 +238,11 @@ instance MENUITEM_AUDIO_SPEEKER_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_AUDIO_REVERB(C_MENU_ITEM_DEF)
 {
 	backpic		= MENU_ITEM_BACK_PIC;
-	text[0]		= "»скажение";
-	text[1]		= "¬ключает искажение звуков в пещерах (необходим перезапуск)."; // Kommentar
+	text[0]		= "Pog≥os";
+	text[1]		= "W≥єcza pog≥os w jaskiniach (wymaga ponownego uruchomienia)."; // Kommentar
 	
 	// Position und Dimension	
-	posx		=	500;	posy		=	MENU_START_Y + MENU_SOUND_DY*5;
+	posx		=	1000;	posy		=	MENU_START_Y + MENU_SOUND_DY*5;
 	dimx		=	3000;	dimy		=	750;
 	// Aktionen
 	onSelAction[0]  = SEL_ACTION_UNDEF;	
@@ -254,10 +254,10 @@ instance MENUITEM_AUDIO_REVERB_CHOICE(C_MENU_ITEM_DEF)
 {
 	backPic		=	MENU_CHOICE_BACK_PIC;
 	type		=	MENU_ITEM_CHOICEBOX;	
-	text[0]		=   "выкл|вкл";
+	text[0]		=   "w≥.|wy≥.";
 	fontName	= 	MENU_FONT_SMALL;
 	// Position und Dimension	
-	posx		= 4500;		posy		=	MENU_START_Y + MENU_SOUND_DY*5 + MENU_CHOICE_YPLUS;
+	posx		= 4300;		posy		=	MENU_START_Y + MENU_SOUND_DY*5 + MENU_CHOICE_YPLUS;
 	dimx = MENU_CHOICE_DX;dimy = MENU_CHOICE_DY;
 	// Aktionen	
 	onChgSetOption												= "soundUseReverb";	
@@ -270,11 +270,11 @@ instance MENUITEM_AUDIO_REVERB_CHOICE(C_MENU_ITEM_DEF)
 instance MENUITEM_AUDIO_SAMPLERATE(C_MENU_ITEM_DEF)
 {
 	backpic		= MENU_ITEM_BACK_PIC;
-	text[0]		= "„астота";
-	text[1]		= "ѕерезапустите игру, чтобы использовать новые настройки."; // Kommentar
+	text[0]		= "Prуbkowanie";
+	text[1]		= "Zmiany uaktywniє siк po ponownym uruchomieniu!"; // Kommentar
 	
 	// Position und Dimension	
-	posx		=	500;	posy		=	MENU_START_Y + MENU_SOUND_DY*6;
+	posx		=	1000;	posy		=	MENU_START_Y + MENU_SOUND_DY*6;
 	dimx		=	3000;	dimy		=	750;
 	// Aktionen
 	onSelAction[0]  = SEL_ACTION_UNDEF;	
@@ -286,10 +286,10 @@ instance MENUITEM_AUDIO_SAMPLERATE_CHOICE(C_MENU_ITEM_DEF)
 {
 	backPic		=	MENU_CHOICE_BACK_PIC;
 	type		=	MENU_ITEM_CHOICEBOX;	
-	text[0]		=   "22 кгц|44 кгц";
+	text[0]		=   "22 kHz|44 kHz";
 	fontName	= 	MENU_FONT_SMALL;
 	// Position und Dimension	
-	posx		= 4500;		posy		=	MENU_START_Y + MENU_SOUND_DY*6 + MENU_CHOICE_YPLUS;
+	posx		= 4300;		posy		=	MENU_START_Y + MENU_SOUND_DY*6 + MENU_CHOICE_YPLUS;
 	dimx = MENU_CHOICE_DX;dimy = MENU_CHOICE_DY;
 	// Aktionen	
 	onChgSetOption													= "soundSampleRateIndex";	
@@ -302,9 +302,9 @@ instance MENUITEM_AUDIO_SAMPLERATE_CHOICE(C_MENU_ITEM_DEF)
 INSTANCE MENUITEM_AUDIO_BACK(C_MENU_ITEM_DEF)
 {
 	backpic		=	MENU_ITEM_BACK_PIC;
-	text[0]		=	"Ќазад";
+	text[0]		=	"Wstecz";
 	// Position und Dimension	
-	posx		=	0;		posy		=	MENU_BACK_Y;
+	posx		=	1000;		posy		=	MENU_BACK_Y;
 	dimx		=	6192;		dimy		=	MENU_SOUND_DY;
 	// Aktionen
 	onSelAction[0]	= 	SEL_ACTION_BACK;		

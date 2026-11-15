@@ -4,7 +4,7 @@
 
 PROTOTYPE Mst_Default_OrcShaman(C_Npc)			
 {
-	name							=	"Шаман орков";
+	name							=	"Ork-szaman";
 	guild							=	GIL_ORCSHAMAN;
 	npctype							=	NPCTYPE_GUARD;
 	level							=	50;

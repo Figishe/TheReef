@@ -37,13 +37,13 @@ func void B_BuyAttributePoints (var C_NPC typ, var int ATR, var int AtrPlus)
 		}
 		else
 		{
-			PrintScreen	("Повышение выше 100 невозможно!", -1,-1,"FONT_OLD_20_WHITE.TGA",1);
+			PrintScreen	("100 punktуw to wartoњж maksymalna!", -1,-1,"FONT_OLD_20_WHITE.TGA",1);
 			B_Say (self, other, "$NOLEARNOVERMAX");
 		};
 	}
 	else 
 	{
-		PrintScreen	("Недостаточно очков обучения!", -1,-1,"FONT_OLD_20_WHITE.TGA",1);
+		PrintScreen	("Za maіo punktуw umiejкtnoњci!", -1,-1,"FONT_OLD_20_WHITE.TGA",1);
 		B_Say (self, other, "$NOLEARNNOPOINTS");
 	};
 };

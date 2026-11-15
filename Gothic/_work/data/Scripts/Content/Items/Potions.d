@@ -64,7 +64,7 @@ INSTANCE ItFo_Potion_Mana_01(C_Item)
 	on_state[0]		=	UseManaPotion;
 	scemeName		=	"POTIONFAST";
 
-	description			= "Эссенция магической энергии";
+	description			= "Esencja magicznej energii";
 	TEXT[1]				= NAME_Bonus_Mana;				COUNT[1]	= Mana_Essenz;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_ManaEssenz;
 };
@@ -90,7 +90,7 @@ INSTANCE ItFo_Potion_Mana_02(C_Item)
 	on_state[0]		=	UseMana2Potion;
 	scemeName		=	"POTIONFAST";
 
-	description			= "Вытяжка магической энергии";
+	description			= "Wyci№g magicznej energii";
 	TEXT[1]				= NAME_Bonus_Mana;				COUNT[1]	= Mana_Extrakt;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_ManaExtrakt;
 };
@@ -116,7 +116,7 @@ INSTANCE ItFo_Potion_Mana_03(C_Item)
 	on_state[0]		=	UseMana3Potion;
 	scemeName		=	"POTIONFAST";
 
-	description			= "Эликсир магической энергии";
+	description			= "Eliksir magicznej energii";
 	TEXT[1]				= NAME_Bonus_Mana;				COUNT[1]	= Mana_Elixier;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_ManaElixier;
 };
@@ -145,7 +145,7 @@ INSTANCE ItFo_Potion_Elixier(C_Item)
 	on_state[0]		=	UseElixier;
 	scemeName		=	"POTIONFAST";
 
-	description			= "Эликсир";
+	description			= "Eliksir";
 	TEXT[1]				= NAME_Bonus_Mana;				COUNT[1]	= Mana_Elixier1;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_Elixier1;
 };
@@ -175,7 +175,7 @@ INSTANCE ItFo_Potion_Health_01(C_Item)
 	on_state[0]		=	UseHealthPotion;
 	scemeName		=	"POTIONFAST";
 
-	description			= "Эссенция исцеления";
+	description			= "Esencja uzdrawiaj№ca";
 	TEXT[1]				= NAME_Bonus_HP;				COUNT[1]	= HP_Essenz;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_HpEssenz;
 };
@@ -201,7 +201,7 @@ INSTANCE ItFo_Potion_Health_02(C_Item)
 	on_state[0]		=	UseHealth2Potion;
 	scemeName		=	"POTIONFAST";
 
-	description			= "Вытяжка исцеления";
+	description			= "Wyci№g uzdrawiaj№cy";
 	TEXT[1]				= NAME_Bonus_HP;				COUNT[1]	= HP_Extrakt;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_HpExtrakt;
 };
@@ -227,7 +227,7 @@ INSTANCE ItFo_Potion_Health_03(C_Item)
 	on_state[0]		=	UseHealth3Potion;
 	scemeName		=	"POTIONFAST";
 
-	description			= "Целебный эликсир";
+	description			= "Eliksir uzdrawiaj№cy";
 	TEXT[1]				= NAME_Bonus_HP;				COUNT[1]	= HP_Elixier;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_HpElixier;
 };
@@ -259,8 +259,8 @@ INSTANCE ItFo_Potion_Elixier_Egg(C_Item)
 	on_state[0]		=	UseEggElixier;
 	scemeName		=	"POTIONFAST";
 
-	description			= "Эликсир ползуна";
-	TEXT[0]				= "Позволяет вступить в контакт со Спящим.";
+	description			= "Napуj z peіzaczy";
+	TEXT[0]				= "Pozwala nawi№zaж kontakt ze Њni№cym.";
 	TEXT[1]				= NAME_Bonus_ManaMax;			COUNT[1]	= ManaMax_ElixierEgg;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_ElixierEgg;
 };
@@ -288,7 +288,7 @@ INSTANCE ItFo_Potion_Strength_01(C_Item)
 	on_state[0]		=	UseStrengthPotion;
 	scemeName		=	"POTIONFAST";
 
-	description			= "Эссенция силы";
+	description			= "Esencja siіy";
 	TEXT[1]				= NAME_Bonus_Str;				COUNT[1]	= STR_Essenz;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_StrEssenz;
 };
@@ -313,7 +313,7 @@ INSTANCE ItFo_Potion_Strength_02(C_Item)
 	on_state[0]		=	UseStrength2Potion;
 	scemeName		=	"POTIONFAST";
 
-	description			= "Вытяжка силы";
+	description			= "Wyci№g siіy";
 	TEXT[1]				= NAME_Bonus_Str;				COUNT[1]	= STR_Extrakt;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_StrExtrakt;
 };
@@ -338,7 +338,7 @@ INSTANCE ItFo_Potion_Strength_03(C_Item)
 	on_state[0]		=	UseStrength3Potion;
 	scemeName		=	"POTIONFAST";
 
-	description			= "Эликсир силы";
+	description			= "Eliksir siіy";
 	TEXT[1]				= NAME_Bonus_Str;				COUNT[1]	= STR_Elixier;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_StrElixier;
 };
@@ -368,7 +368,7 @@ INSTANCE ItFo_Potion_Dex_01(C_Item)
 	on_state[0]		=	UseDexPotion;
 	scemeName		=	"POTIONFAST";
 
-	description			= "Эссенция ловкости";
+	description			= "Esencja zwinnoњci";
 	TEXT[1]				= NAME_Bonus_Dex;				COUNT[1]	= DEX_Essenz;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_DexEssenz;
 };
@@ -393,7 +393,7 @@ INSTANCE ItFo_Potion_Dex_02(C_Item)
 	on_state[0]		=	UseDex2Potion;
 	scemeName		=	"POTIONFAST";
 
-	description			= "Вытяжка ловкости";
+	description			= "Wyci№g zwinnoњci";
 	TEXT[1]				= NAME_Bonus_Dex;				COUNT[1]	= DEX_Extrakt;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_DexExtrakt;
 };
@@ -418,7 +418,7 @@ INSTANCE ItFo_Potion_Dex_03(C_Item)
 	on_state[0]		=	UseDex3Potion;
 	scemeName		=	"POTIONFAST";
 
-	description			= "Эликсир ловкости";
+	description			= "Eliksir zwinnoњci";
 	TEXT[1]				= NAME_Bonus_Dex;				COUNT[1]	= DEX_Elixier;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_DexElixier;
 };
@@ -446,7 +446,7 @@ INSTANCE ItFo_Potion_Master_01(C_Item)
 	on_state[0]		=	UseMasterPotion;
 	scemeName		=	"POTIONFAST";
 
-	description			= "Эликсир могущества";
+	description			= "Napуj potкgi";
 	TEXT[1]				= NAME_Bonus_Dex;				COUNT[1]	= StrDex_Macht;
 	TEXT[2]				= NAME_Bonus_Str;				COUNT[2]	= StrDex_Macht;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_StrDex_Macht;
@@ -477,7 +477,7 @@ INSTANCE ItFo_Potion_Master_02(C_Item)
 	on_state[0]		=	UseMaster2Potion;
 	scemeName		=	"POTIONFAST";
 
-	description			= "Эликсир превосходства";
+	description			= "Napуj wіadzy";
 	TEXT[1]				= NAME_Bonus_Dex;				COUNT[1]	= StrDex_Herrschaft;
 	TEXT[2]				= NAME_Bonus_Str;				COUNT[2]	= StrDex_Herrschaft;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_StrDex_Herrschaft;
@@ -511,7 +511,7 @@ INSTANCE ItFo_Potion_Health_Perma_01(C_Item)
 	on_state[0]		=	UseLifePotion;
 	scemeName		=	"POTIONFAST";
 
-	description			= "Эссенция жизни";
+	description			= "Esencja їycia";
 	TEXT[1]				= NAME_Bonus_HpMax;				COUNT[1]	= HPMax_Essenz;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_HpMaxEssenz;
 };
@@ -536,7 +536,7 @@ INSTANCE ItFo_Potion_Health_Perma_02(C_Item)
 	on_state[0]		=	UseLife2Potion;
 	scemeName		=	"POTIONFAST";
 
-	description		= "Вытяжка жизни";
+	description		= "Wyci№g їycia";
 	TEXT[1]				= NAME_Bonus_HpMax;				COUNT[1]	= HPMax_Extrakt;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_HpMaxExtrakt;
 };
@@ -561,7 +561,7 @@ INSTANCE ItFo_Potion_Health_Perma_03(C_Item)
 	on_state[0]		=	UseLife3Potion;
 	scemeName		=	"POTIONFAST";
 
-	description		= "Эликсир жизни";
+	description		= "Eliksir їycia";
 	TEXT[1]				= NAME_Bonus_HpMax;				COUNT[1]	= HPMax_Elixier;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_HpMaxElixier;
 };
@@ -589,7 +589,7 @@ INSTANCE ItFo_Potion_Mana_Perma_01(C_Item)
 	on_state[0]		=	UseNectarPotion;
 	scemeName		=	"POTIONFAST";
 
-	description			= "Эссенция духа";
+	description			= "Esencja ducha";
 	TEXT[1]				= NAME_Bonus_ManaMax;			COUNT[1]	= ManaMax_Essenz;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_ManaMaxEssenz;
 };
@@ -615,7 +615,7 @@ INSTANCE ItFo_Potion_Mana_Perma_02(C_Item)
 	on_state[0]		=	UseNectar2Potion;
 	scemeName		=	"POTIONFAST";
 
-	description			= "Вытяжка духа";
+	description			= "Wyci№g ducha";
 	TEXT[1]				= NAME_Bonus_ManaMax;			COUNT[1]	= ManaMax_Extrakt;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_ManaMaxExtrakt;
 };
@@ -641,7 +641,7 @@ INSTANCE ItFo_Potion_Mana_Perma_03(C_Item)
 	on_state[0]		=	UseNectar3Potion;
 	scemeName		=	"POTIONFAST";
 
-	description			= "Эликсир духа";
+	description			= "Eliksir ducha";
 	TEXT[1]				= NAME_Bonus_ManaMax;			COUNT[1]	= ManaMax_Elixier;
 	TEXT[5]				= NAME_Value;					COUNT[5]	= Value_ManaMaxElixier;
 };
@@ -671,8 +671,8 @@ INSTANCE ItFo_Potion_Haste_01(C_Item)
 	on_state[0]		=	UseHastePotion;
 	scemeName		=	"POTIONFAST";
 
-	description		= "Эликсир проворства";
-	TEXT[1]			= "Позволяет бежать быстро, но не долго.";
+	description		= "Napуj lekkoњci";
+	TEXT[1]			= "Pozwala na krуtkotrwaіy sprint.";
 	TEXT[3]			= NAME_Duration;				COUNT[3]	= Time_Haste1/60000;
 	TEXT[5]			= NAME_Value;					COUNT[5]	= value;
 };
@@ -698,8 +698,8 @@ INSTANCE ItFo_Potion_Haste_02(C_Item)
 	on_state[0]		=	UseHastePotion2;
 	scemeName		=	"POTIONFAST";
 
-	description		= "Эликсир быстроты";
-	TEXT[1]			= "Позволяет бежать быстро.";
+	description		= "Napуj szybkoњci";
+	TEXT[1]			= "Pozwala graczowi szybciej biegaж.";
 	TEXT[3]			= NAME_Duration;				COUNT[3]	= Time_Haste2/60000;
 	TEXT[5]			= NAME_Value;					COUNT[5]	= value;
 };
@@ -725,8 +725,8 @@ INSTANCE ItFo_Potion_Haste_03(C_Item)
 	on_state[0]		=	UseHastePotion3;
 	scemeName		=	"POTIONFAST";
 
-	description		= "Эликсир скорости";
-	TEXT[1]			= "Позволяет бежать быстро и долго.";
+	description		= "Napуj przyspieszenia";
+	TEXT[1]			= "Pozwala graczowi na dіuїsze sprinty.";
 	TEXT[3]			= NAME_Duration;				COUNT[3]	= Time_Haste3/60000;
 	TEXT[5]			= NAME_Value;					COUNT[5]	= value;
 };

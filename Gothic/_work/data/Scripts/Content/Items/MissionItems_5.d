@@ -12,7 +12,7 @@
 
 INSTANCE ItWrTemplemap(C_Item)
 {
-	name 				=	"Карта";
+	name 				=	"Mapa";
 
 	mainflag 			=	ITEM_KAT_DOCS;
 	flags 				=	ITEM_MISSION;
@@ -25,7 +25,7 @@ INSTANCE ItWrTemplemap(C_Item)
 	scemeName			=	"MAP";
 	on_state[0]			=	UseTemplemap;
 
-	description			= "Набросок храма";
+	description			= "Szkic њwi№tyni";
 	TEXT[4]				= NAME_Value;					COUNT[4]	= value;
 };
 
@@ -46,7 +46,7 @@ INSTANCE ItWrTemplemap(C_Item)
 //---------------------------------------------------------------------
 INSTANCE ItMiAlarmhorn (C_Item)
 {
-	name 				=	"Рог";
+	name 				=	"Rуg";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags				=	ITEM_MISSION;
@@ -78,7 +78,7 @@ INSTANCE ItMiAlarmhorn (C_Item)
 //---------------------------------------------------------------------
 INSTANCE ItMi_Stuff_Idol_Sleeper_01 (C_Item)
 {
-	name 				=	"Статуэтка";
+	name 				=	"Pos№їek";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MISSION;
@@ -89,9 +89,9 @@ INSTANCE ItMi_Stuff_Idol_Sleeper_01 (C_Item)
 	material 			=	MAT_CLAY;
 
 	description			=	name;
-	TEXT[0]				= "Статуэтка представляет некое создание";
-	TEXT[1]				= "в маске.";
-	TEXT[2]				= "Маска окружена шестью большими жалами.";
+	TEXT[0]				= "Pos№їek przedstawia znieksztaіcon№";
+	TEXT[1]				= "postaж w masce.";
+	TEXT[2]				= "Maskк otacza szeњж ї№deі.";
 };
 
 //---------------------------------------------------------------------
@@ -99,7 +99,7 @@ INSTANCE ItMi_Stuff_Idol_Sleeper_01 (C_Item)
 //---------------------------------------------------------------------
 INSTANCE Weltenspalter (C_Item) 
 {	
-	name 				=	"Раскалывающий миры";
+	name 				=	"Rozcinacz њwiatуw";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_2HD_SWD|ITEM_MISSION;
@@ -114,12 +114,12 @@ INSTANCE Weltenspalter (C_Item)
 	cond_value[2]  		= 	30;
 	visual 				=	"ItMi_SleeperKey_01.3DS";
 	description			= 	name;
-	TEXT[0]				=	"Этот меч принадлежал бессмертному высшему";
-	TEXT[1]				=	"священнику Варраг-Хашору.";
-	TEXT[2]				=	"Очевидно, что как оружие этот меч явно";
-	TEXT[3]				=	"бесполезен.";
-	TEXT[4]				=	"Возможно, его можно использовать для";
-	TEXT[5]				=	"других целей.";
+	TEXT[0]				=	"Ten miecz naleїaі do zamienionego w oїywieсca";
+	TEXT[1]				=	"kapіana orkуw, Varrag-Hashora.";
+	TEXT[2]				=	"Niestety, po tych wszystkich latach";
+	TEXT[3]				=	"nie nadaje siк juї do uїytku!";
+	TEXT[4]				=	"Moїe da siк go wykorzystaж";
+	TEXT[5]				=	"w inny sposуb.";
 };
 
 //---------------------------------------------------------------------
@@ -127,7 +127,7 @@ INSTANCE Weltenspalter (C_Item)
 //---------------------------------------------------------------------
 INSTANCE Lichtbringer (C_Item) 
 {	
-	name 				=	"Клинок света";
+	name 				=	"Ostrze Њwiatіa";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_2HD_SWD|ITEM_MISSION;	
@@ -142,12 +142,12 @@ INSTANCE Lichtbringer (C_Item)
 	cond_value[2]  		= 	30;
 	visual 				=	"ItMi_SleeperKey_01.3DS";
 	description			= 	name;
-	TEXT[0]				=	"Этот меч принадлежал бессмертному высшему";
-	TEXT[1]				=	"священнику Варраг-Касоргу.";
-	TEXT[2]				=	"Очевидно, что как оружие этот меч явно";
-	TEXT[3]				=	"бесполезен.";
-	TEXT[4]				=	"Возможно, его можно использовать для";
-	TEXT[5]				=	"других целей.";
+	TEXT[0]				=	"Ten miecz naleїaі do zamienionego w oїywieсca";
+	TEXT[1]				=	"kapіana orkуw, Varrag-Kasorga.";
+	TEXT[2]				=	"Niestety, po tych wszystkich latach";
+	TEXT[3]				=	"nie nadaje siк juї do uїytku!";
+	TEXT[4]				=	"Moїe da siк go wykorzystaж";
+	TEXT[5]				=	"w inny sposуb.";
 };
 
 //---------------------------------------------------------------------
@@ -155,7 +155,7 @@ INSTANCE Lichtbringer (C_Item)
 //---------------------------------------------------------------------
 INSTANCE Zeitenklinge (C_Item) 
 {	
-	name 				=	"Клинок времен";
+	name 				=	"Ostrze Czasu";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_2HD_SWD|ITEM_MISSION;	
@@ -170,12 +170,12 @@ INSTANCE Zeitenklinge (C_Item)
 	cond_value[2]  		= 	30;
 	visual 				=	"ItMi_SleeperKey_01.3DS";
 	description			= 	name;
-	TEXT[0]				=	"Этот меч принадлежал бессмертному высшему";
-	TEXT[1]				=	"священнику Варраг-Унхилькту.";
-	TEXT[2]				=	"Очевидно, что как оружие этот меч явно";
-	TEXT[3]				=	"бесполезен.";
-	TEXT[4]				=	"Возможно, его можно использовать для";
-	TEXT[5]				=	"других целей.";
+	TEXT[0]				=	"Ten miecz naleїaі do zamienionego w oїywieсca";
+	TEXT[1]				=	"kapіana orkуw, Varrag-Unhilqta.";
+	TEXT[2]				=	"Niestety, po tych wszystkich latach";
+	TEXT[3]				=	"nie nadaje siк juї do uїytku!";
+	TEXT[4]				=	"Moїe da siк go wykorzystaж";
+	TEXT[5]				=	"w inny sposуb.";
 };
 
 //---------------------------------------------------------------------
@@ -183,7 +183,7 @@ INSTANCE Zeitenklinge (C_Item)
 //---------------------------------------------------------------------
 INSTANCE Daemonenstreich (C_Item) 
 {	
-	name 				=	"Удар демона";
+	name 				=	"Gniew Demonуw";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_2HD_SWD|ITEM_MISSION;	
@@ -198,12 +198,12 @@ INSTANCE Daemonenstreich (C_Item)
 	cond_value[2]  		= 	30;
 	visual 				=	"ItMi_SleeperKey_01.3DS";
 	description			= 	name;
-	TEXT[0]				=	"Этот меч принадлежал бессмертному высшему";
-	TEXT[1]				=	"священнику Варраг-Руушку.";
-	TEXT[2]				=	"Очевидно, что как оружие этот меч явно";
-	TEXT[3]				=	"бесполезен.";
-	TEXT[4]				=	"Возможно, его можно использовать для";
-	TEXT[5]				=	"других целей.";
+	TEXT[0]				=	"Ten miecz naleїaі do zamienionego w oїywieсca";
+	TEXT[1]				=	"kapіana orkуw, Varrag-Ruuushka.";
+	TEXT[2]				=	"Niestety, po tych wszystkich latach";
+	TEXT[3]				=	"nie nadaje siк juї do uїytku!";
+	TEXT[4]				=	"Moїe da siк go wykorzystaж";
+	TEXT[5]				=	"w inny sposуb.";
 };
 
 //---------------------------------------------------------------------
@@ -211,7 +211,7 @@ INSTANCE Daemonenstreich (C_Item)
 //---------------------------------------------------------------------
 INSTANCE Bannklinge (C_Item) 
 {	
-	name 				=	"Клинок наказания";
+	name 				=	"Wygnaniec";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_2HD_SWD|ITEM_MISSION;	
@@ -226,12 +226,12 @@ INSTANCE Bannklinge (C_Item)
 	cond_value[2]  		= 	30;
 	visual 				=	"ItMi_SleeperKey_01.3DS";
 	description			= 	name;
-	TEXT[0]				=	"Этот меч принадлежал бессмертному высшему";
-	TEXT[1]				=	"священнику орков Граш-Варраг-Арушату.";
-	TEXT[2]				=	"Очевидно, что как оружие этот меч явно";
-	TEXT[3]				=	"бесполезен.";
-	TEXT[4]				=	"Возможно, его можно использовать для";
-	TEXT[5]				=	"других целей.";
+	TEXT[0]				=	"Ten miecz naleїaі do zamienionego w oїywieсca";
+	TEXT[1]				=	"kapіana orkуw, Grash-Varrag-Arushata.";
+	TEXT[2]				=	"Niestety, po tych wszystkich latach";
+	TEXT[3]				=	"nie nadaje siк juї do uїytku!";
+	TEXT[4]				=	"Moїe da siк go wykorzystaж";
+	TEXT[5]				=	"w inny sposуb.";
 };
 
 //---------------------------------------------------------------------
@@ -239,7 +239,7 @@ INSTANCE Bannklinge (C_Item)
 //---------------------------------------------------------------------
 INSTANCE Mythrilklinge (C_Item) 
 {	
-	name 				=	"Странный меч";
+	name 				=	"Przedziwny miecz";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_2HD_SWD|ITEM_MISSION;	
@@ -254,11 +254,11 @@ INSTANCE Mythrilklinge (C_Item)
 	cond_value[2]  		= 	30;
 	visual 				=	"ItMw_2H_Sword_Sleeper_01.3DS";
 	description			= 	name;
-	TEXT[0]				=	"Меч восхитительного качества.";
-	TEXT[1]				=	"Клинок покрыт древними рунами.";
-	TEXT[2]				=	"Может быть, Ксардас и сможет их прочитать.";
-	TEXT[3]				=	"В любом случае до той поры мне не стоит";
-	TEXT[4]				=	"его использовать.";
+	TEXT[0]				=	"Przepiкkny miecz.";
+	TEXT[1]				=	"Ostrze zdobi№ prastare runy.";
+	TEXT[2]				=	"Moїe Xardasowi uda siк je odczytaж!";
+	TEXT[3]				=	"Pуki co, lepiej go nie uїywaж.";
+	TEXT[4]				=	" ";
 };
 
 //---------------------------------------------------------------------
@@ -266,7 +266,7 @@ INSTANCE Mythrilklinge (C_Item)
 //---------------------------------------------------------------------
 instance Mythrilklinge01 (C_Item) 
 {	
-	name 				=	"УРИЗЕЛЬ";
+	name 				=	"URIZIEL";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_SWD|ITEM_MISSION;	
@@ -282,9 +282,9 @@ instance Mythrilklinge01 (C_Item)
 	visual 				=	"ItMw_2H_Sword_Sleeper_01.3DS";
 
 	description			= 	name;
-	TEXT[0]				=	"Ксардас сказал, что меч носит имя УРИЗЕЛЬ и";
-	TEXT[1]				=	"он очень древний. Много лет назад он обладал";
-	TEXT[2]				=	"огромной силой, но магия ушла.";
+	TEXT[0]				=	"Xardas twierdzi, їe miecz nazywa siк URIZIEL.";
+	TEXT[1]				=	"Jest ponoж bardzo stary i dysponowaі niegdyњ";
+	TEXT[2]				=	"potкїn№ moc№ magiczn№, ale j№ utraciі.";
 
 	TEXT[3]				=	NAME_Damage;				COUNT[3] =	damageTotal;
 	TEXT[4] 			=	NAME_Str_needed;			COUNT[4] =	cond_value[2];
@@ -296,7 +296,7 @@ instance Mythrilklinge01 (C_Item)
 //---------------------------------------------------------------------
 instance Mythrilklinge02 (C_Item) 
 {	
-	name 				=	"УРИЗЕЛЬ";
+	name 				=	"URIZIEL";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_SWD|ITEM_MISSION;	
@@ -317,8 +317,8 @@ instance Mythrilklinge02 (C_Item)
 	cond_value[2]  		= 	30;
 	visual 				=	"ItMw_2H_Sword_Sleeper_02.3DS";
 	description			= 	name;
-	TEXT[0]				=	"Это меч Уризель.";
-	TEXT[1]				= 	"В нем заключена магическая сила.";
+	TEXT[0]				=	"To staroїytny miecz Uriziel.";
+	TEXT[1]				= 	"Uriziel zostaі magicznie naіadowany.";
 	TEXT[2]				=	NAME_Dam_Magic;			COUNT[2]	=	damage[DAM_INDEX_MAGIC];
 	TEXT[3]				=	NAME_Dam_Fire;			COUNT[3]	=	damage[DAM_INDEX_FIRE];
 	TEXT[4] 			=	NAME_Str_needed;		COUNT[4]	=	cond_value[2];
@@ -330,7 +330,7 @@ instance Mythrilklinge02 (C_Item)
 //---------------------------------------------------------------------
 instance Mythrilklinge03 (C_Item) 
 {	
-	name 				=	"УРИЗЕЛЬ";
+	name 				=	"URIZIEL";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_SWD|ITEM_MISSION;	
@@ -346,9 +346,9 @@ instance Mythrilklinge03 (C_Item)
 	visual 				=	"ItMw_2H_Sword_Sleeper_01.3DS";
 
 	description			= 	name;
-	TEXT[0]				=	"Магический камень был удален из него. Это не";
-	TEXT[1]				=	"мешает Уризелю оставаться отличным оружием,";
-	TEXT[2]				=	"но магия его ушла.";
+	TEXT[0]				=	"Magiczny krysztaі zostaі usuniкty z miecza.";
+	TEXT[1]				=	"Jest to wci№ї bardzo potкїna broс, choж";
+	TEXT[2]				=	"pozbawiona mocy magicznych.";
 	TEXT[3]				=	NAME_Damage;				COUNT[3] =	damageTotal;
 	TEXT[4] 			=	NAME_Str_needed;			COUNT[4] =	cond_value[2];
 	TEXT[5]				=	NAME_Value;					COUNT[5] =	value;
@@ -359,7 +359,7 @@ instance Mythrilklinge03 (C_Item)
 //---------------------------------------------------------------------
 INSTANCE Scroll4Milten (C_Item)
 {	
-	name 				=	"Передача силы";
+	name 				=	"Przekaz energii";
 
 	mainflag 			=	ITEM_KAT_DOCS;
 	flags 				=	ITEM_MISSION;
@@ -371,9 +371,9 @@ INSTANCE Scroll4Milten (C_Item)
 
 //	scemeName			=	"MAP";
 	description			= name;
-	TEXT[0]				= "Заклинание для передачи";
-	TEXT[1]				= "силы в Уризель.";
- 	TEXT[2]				= "Я не могу использовать его.";
+	TEXT[0]				= "Zaklкcie, ktуre pozwoli naіadowaж";
+	TEXT[1]				= "Uriziela magiczn№ energi№.";
+ 	TEXT[2]				= "Nie mogк go wykorzystaж.";
 };
 
 //---------------------------------------------------------------------
@@ -381,7 +381,7 @@ INSTANCE Scroll4Milten (C_Item)
 //---------------------------------------------------------------------
 INSTANCE ItKe_SunkenTower(C_Item)
 {
-	name 				=	"Ключ";
+	name 				=	"Klucz";
 
 	mainflag 			=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MISSION;
@@ -392,8 +392,8 @@ INSTANCE ItKe_SunkenTower(C_Item)
 	material 			=	MAT_METAL;
 
 	description			=	name;
-	TEXT[0]				=	"Открывает двери в затопленной";
-	TEXT[1]				=	"башне.";
+	TEXT[0]				=	"Otwiera drzwi w";
+	TEXT[1]				=	"zatopionej wieїy.";
 };
 
 //---------------------------------------------------------------------
@@ -401,7 +401,7 @@ INSTANCE ItKe_SunkenTower(C_Item)
 //---------------------------------------------------------------------
 INSTANCE DungeonKey(C_Item)
 {
-	name 				=	"Ключ к подземелью";
+	name 				=	"Klucz do lochуw";
 
 	mainflag 				=	ITEM_KAT_NONE;
 	flags 				=	ITEM_MISSION;
@@ -412,8 +412,8 @@ INSTANCE DungeonKey(C_Item)
 	material 				=	MAT_METAL;
 
 	description			= name;
-	TEXT[0]				= "Открывает подземелья";
-	TEXT[0]				= "в Старом Лагере.";
+	TEXT[0]				= "Otwiera drzwi w lochach";
+	TEXT[0]				= "Starego Obozu.";
 };
 
 
@@ -422,7 +422,7 @@ INSTANCE DungeonKey(C_Item)
 //---------------------------------------------------------------------
 INSTANCE UrizielRune (C_Item)
 {
-	name 				=	"Волна Смерти УРИЗЕЛЯ";
+	name 				=	"Fala њmierci Uriziela";
 
 	mainflag 			=	ITEM_KAT_RUNE;
 	flags 				=	ITEM_MISSION;
@@ -436,8 +436,8 @@ INSTANCE UrizielRune (C_Item)
 	mag_circle 			=	6;
 
 	description			=	name;
-	TEXT	[0]			=	"This powerful magic rune contains";
-	TEXT	[1]			=	"the ancient powers of the sword URIZIEL.";
+	TEXT	[0]			=	"Ta potкїna runa magiczna zawiera";
+	TEXT	[1]			=	"staroїytn№ moc miecza Uriziela.";
 	TEXT	[2]			=	NAME_Mag_Circle;			COUNT	[2]		=	mag_circle;
 	TEXT	[3]			=	NAME_Manakosten;			COUNT	[3]		=	SPL_SENDCAST_MASSDEATH;
 	TEXT	[4]			=	NAME_Dam_Magic;				COUNT	[4]		=	SPL_DAMAGE_MASSDEATH;

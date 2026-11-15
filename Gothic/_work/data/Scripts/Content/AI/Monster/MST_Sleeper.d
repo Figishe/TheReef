@@ -4,7 +4,7 @@
 
 PROTOTYPE Mst_Default_Sleeper(C_Npc)			
 {
-	name							=	"Ñïÿùèé";
+	name							=	"Œni¹cy";
 	guild							=	GIL_SLF;
 	aivar[AIV_MM_REAL_ID]			= 	ID_SLEEPER;
 	level							=	2000;

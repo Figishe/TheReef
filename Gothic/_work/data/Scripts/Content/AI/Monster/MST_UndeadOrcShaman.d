@@ -4,7 +4,7 @@
 
 PROTOTYPE Mst_Default_UndeadOrcShaman (C_Npc)			
 {
-	name							=	"Высший священник";
+	name							=	"Arcykapіan";
 	guild							=	GIL_UNDEADORC;
 	aivar[AIV_MM_REAL_ID]			= 	ID_UNDEADORCSHAMAN;
 	level							=	30;

@@ -9,106 +9,106 @@
 //#############################################################################################
 
 
-const string  	Baloros_Waffe 			= 	"Оружие Балоро";
-const string  	theriddle_log 			= 	"Незнакомец";
+const string  	Baloros_Waffe 			= 	"Broс Baloro";
+const string  	theriddle_log 			= 	"Nieznajomy";
 //---------------------------------------------------------------------
 //	Gildenaufnahme/Wechsel
 //---------------------------------------------------------------------
-const string	GE_BecomeShadow			=	"Назначение Призраком";
-const string	GE_BecomeTemplar		=	"Назначение Стражем";
-const string	GE_BecomeGuard			=	"Назначение Стражником";
-const string	GE_BecomeFiremage		=	"Круг магов огня";
-const string	GE_BecomeMercenary		=	"Назначение Наемником";
+const string	GE_BecomeShadow			=	"Przyjкcie w poczet Cieni";
+const string	GE_BecomeTemplar		=	"Awans na Straїnika Њwi№tynnego";
+const string	GE_BecomeGuard			=	"Awans na Straїnika";
+const string	GE_BecomeFiremage		=	"Kr№g Magуw Ognia";
+const string	GE_BecomeMercenary		=	"Awans na Najemnika";
 
 //---------------------------------------------------------------------
 //	Hдndler und Lehrer
 //---------------------------------------------------------------------
-const string	GE_TraderOC				=	"Торговцы в Старом Лагере";
-const string	GE_TraderNC				=	"Торговцы в Новом Лагере";
-const string	GE_TraderPSI			=	"Торговцы в Болотном Лагере";
-const string	GE_TraderOW				=	"Торговцы вне Лагерей";
+const string	GE_TraderOC				=	"Kupiec w Starym Obozie";
+const string	GE_TraderNC				=	"Kupiec w Nowym Obozie";
+const string	GE_TraderPSI			=	"Kupiec w Obozie Bractwa";
+const string	GE_TraderOW				=	"Niezaleїny kupiec";
 
-const string	GE_TeacherOC			=	"Учителя в Старом Лагере";
-const string	GE_TeacherNC			=	"Учителя в Новом Лагере";
-const string	GE_TeacherPSI			=	"Учителя в Болотном Лагере";
-const string	GE_TeacherOW			=	"Учителя вне Лагерей";
+const string	GE_TeacherOC			=	"Nauczyciel w Starym Obozie";
+const string	GE_TeacherNC			=	"Nauczyciel w Nowym Obozie";
+const string	GE_TeacherPSI			=	"Nauczyciel w Obozie Bractwa";
+const string	GE_TeacherOW			=	"Niezaleїny nauczyciel";
 
-const string	GE_AnimalTrophies		=	"Охота за добычей";
+const string	GE_AnimalTrophies		=	"Oprawianie zwierzyny";
 
 //---------------------------------------------------------------------
 //	KAPITEL 1
 //---------------------------------------------------------------------
 // Aufnahme Altes Lager
-const string	CH1_MordragKO			=	"Задание Торуса";
-const string	CH1_JoinOC			    =	"Вступление в Старый Лагерь";
-const string	CH1_SnafsRecipe			=	"Рецепт Снафа";
-const string	CH1_LostNek 			=	"Пропавший стражник";
-const string	CH1_FiskNewDealer		=	"Крыша для Фиска";
-const string	CH1_KalomsRecipe		=	"Рецепт сектантов";
-const string	CH1_BringList     		=	"Испытание веры";
-const string	CH1_GoToPsi     		=	"Большие планы Братства";
+const string	CH1_MordragKO			=	"Zadanie od Thorusa";
+const string	CH1_JoinOC			    =	"Przyjкcie do Starego Obozu";
+const string	CH1_SnafsRecipe			=	"Przepis Snafa";
+const string	CH1_LostNek 			=	"Zaginiony Straїnik";
+const string	CH1_FiskNewDealer		=	"Nowy paser dla Fiska";
+const string	CH1_KalomsRecipe		=	"Receptura Bractwa";
+const string	CH1_BringList     		=	"Test zaufania";
+const string	CH1_GoToPsi     		=	"Co siк dzieje na bagnach";
 //Aufnahme Neues Lager
-const string	CH1_JoinNC             	=   "Вступление в Новый Лагерь";    
-const string	CH1_CarryWater			=	"Водонос для Лефти";
-const string	CH1_DamLurker           =   "Шныг и плотина";
-const string	CH1_SpreadJoints        =   "Поиск клиентов"; 
-const string	CH1_DealerJob           =   "Торговец болотником";
-const string	CH1_ShrikesHut			=	"Хижина Шрайка";
-const string	CH1_HoratiosTeachings	=	"Крестьянин Горацио";
-const string	CH1_GotoPsiCamp			=	"Большие планы Братства";
+const string	CH1_JoinNC             	=   "Przyjкcie do Nowego Obozu";    
+const string	CH1_CarryWater			=	"Nosiwoda w sіuїbie Lewusa";
+const string	CH1_DamLurker           =   "Topielec pod tam№";
+const string	CH1_SpreadJoints        =   "Pozyskiwanie klientуw"; 
+const string	CH1_DealerJob           =   "Handlarz zielem";
+const string	CH1_ShrikesHut			=	"Chata Krzykacza";
+const string	CH1_HoratiosTeachings	=	"Zbieracz Horacy";
+const string	CH1_GotoPsiCamp			=	"Co siк dzieje na bagnach";
 
 // Aufnahme Sumpflager
-const string	CH1_JoinPsi				=	"Вступление в Болотный Лагерь";
-const string	CH1_GhorimsRelief		=	"Смена для Горима";
-const string	CH1_DeliverWeed			=	"Сбор болотника";
-const string	CH1_RecruitDusty		=	"Новые рекруты для Братства";
-const string	CH1_KrautBote			=	"Болотник для Гомеза";
-const string	CH1_DrugMonopol			=	"Монополия на болотник";
+const string	CH1_JoinPsi				=	"Przyjкcie do obozu Bractwa";
+const string	CH1_GhorimsRelief		=	"Zastкpstwo dla Ghorima";
+const string	CH1_DeliverWeed			=	"Zbiory bagiennego ziela";
+const string	CH1_RecruitDusty		=	"Nowi wyznawcy dla Bractwa";
+const string	CH1_KrautBote			=	"Dostawa ziela dla Gomeza";
+const string	CH1_DrugMonopol			=	"Wytwуrnia ziela";
 
 //---------------------------------------------------------------------
 //	KAPITEL 2
 //---------------------------------------------------------------------
-const string	CH2_Focus				=	"Юнитор для Гуру";
-const string	CH2_MCEggs				=	"Слюна ползунов";
-const string	CH2_Book				=	"Альманах";
-const string	CH2_SnipesDeal			=	"Сундук Арона";
-const string	CH2_StorageShed			=	"Склад Ульберта";
+const string	CH2_Focus				=	"Kamieс ogniskuj№cy dla Guru";
+const string	CH2_MCEggs				=	"Wydzielina peіzaczy";
+const string	CH2_Book				=	"Almanach";
+const string	CH2_SnipesDeal			=	"Skrzynia Aarona";
+const string	CH2_StorageShed			=	"Szopa Ulberta";
 
 
 //---------------------------------------------------------------------
 //	KAPITEL 3
 //---------------------------------------------------------------------
-const string	CH3_OrcGraveyard		=	"Кладбище орков";
-const string	CH3_FindHerbs			=	"Травы для Ю'Бериона";
-const string	CH3_EscapePlanNC		=	"План побега Нового Лагеря";
-const string	CH3_BringFoci			=	"Поиск юниторов";
-const string	CH3_Stonehenge			=	"Юнитор под кольцом камней";
-const string	CH3_Fortress			=	"Юнитор в форте";
-const string	CH3_MonasteryRuin		=	"Юнитор в развалинах монастыря";
-const string	CH3_TrollCanyon			=	"Юнитор в каньоне тролля";
+const string	CH3_OrcGraveyard		=	"Cmentarzysko orkуw";
+const string	CH3_FindHerbs			=	"Lecznicze zioіa dla Y'Beriona";
+const string	CH3_EscapePlanNC		=	"Plan ucieczki Nowego Obozu";
+const string	CH3_BringFoci			=	"Poszukiwania kamieni ogniskuj№cych";
+const string	CH3_Stonehenge			=	"Kamieс pod krкgiem";
+const string	CH3_Fortress			=	"Kamieс z gуrskiej fortecy";
+const string	CH3_MonasteryRuin		=	"Kamieс ze starego klasztoru";
+const string	CH3_TrollCanyon			=	"Kamieс z kanionu trolli";
 
 
 //---------------------------------------------------------------------
 //	KAPITEL 4
 //---------------------------------------------------------------------
-const string	CH4_Firemages			=	"Помощь магов огня";
-const string	CH4_4Friends			=	"Встреча";
-const string	CH4_BannedFromOC		=	"Изгнание из Старого Лагеря";
-const string	CH4_FindXardas			=	"Некромант Ксардас";
-const string	CH4_FindOrcShaman		=	"Изгнанный шаман";
-const string	CH4_MCPlateArmor		=	"Доспехи из ползунов";
-const string	CH4_UluMulu				=	"Поиск Улу-Мулу";
-const string	CH4_EnterTemple			=	"Путь в храм Спящего";
-const string	CH4_SldToKdW			= 	"Вступление в круг магов воды";
+const string	CH4_Firemages			=	"Pomoc Magуw Ognia";
+const string	CH4_4Friends			=	"Spotkanie";
+const string	CH4_BannedFromOC		=	"Wygnanie ze Starego Obozu";
+const string	CH4_FindXardas			=	"Xardas Nekromanta";
+const string	CH4_FindOrcShaman		=	"Wypкdzony szaman orkуw";
+const string	CH4_MCPlateArmor		=	"Zbroja z pancerzy peіzaczy";
+const string	CH4_UluMulu				=	"Poszukiwania ULU-MULU";
+const string	CH4_EnterTemple			=	"Droga do њwi№tyni Њni№cego";
+const string	CH4_SldToKdW			= 	"Przyjкcie w poczet Magуw Wody";
 
 //---------------------------------------------------------------------
 //	KAPITEL 5
 //---------------------------------------------------------------------
-const string	CH5_Uriziel				=	"Магический меч Уризель";
+const string	CH5_Uriziel				=	"Magiczny miecz URIZIEL";
 
 
 
 //---------------------------------------------------------------------
 //	KAPITEL 6
 //---------------------------------------------------------------------
-const string	CH6_Sleeper				=	"Пробуждение Спящего";
+const string	CH6_Sleeper				=	"Przebudzenie Њni№cego";

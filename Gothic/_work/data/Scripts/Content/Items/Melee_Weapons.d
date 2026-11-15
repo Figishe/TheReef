@@ -9,7 +9,7 @@ const int	Value_1H_Sword_01	=	100;		//SN: WICHTIG, da diese Instanz das Produkt 
 // VLK
 INSTANCE ItMw_1H_Club_01 (C_Item)
 {	
-	name 				=	"Дубина";  
+	name 				=	"Paіka";  
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -36,7 +36,7 @@ INSTANCE ItMw_1H_Club_01 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Poker_01 (C_Item)
 {	
-	name 				=	"Кочерга";
+	name 				=	"Pogrzebacz";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -63,7 +63,7 @@ INSTANCE ItMw_1H_Poker_01 (C_Item)
 // BAU
 INSTANCE ItMw_1H_Sickle_01 (C_Item)	
 {	
-	name 				=	"Серп"; 
+	name 				=	"Sierp"; 
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -91,7 +91,7 @@ INSTANCE ItMw_1H_Sickle_01 (C_Item)
 // VLK, SFB
 INSTANCE ItMwPickaxe (C_Item)
 {
-	name 				=	"Кирка";
+	name 				=	"Kilof";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;
@@ -118,7 +118,7 @@ INSTANCE ItMwPickaxe (C_Item)
 // Auch fьr Mobsi-Benutzung (Schmieden)
 INSTANCE ItMw_1H_Sledgehammer_01 (C_Item)
 {	
-	name 				=	"Кузнечный молот";
+	name 				=	"Mіot kowalski";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -145,7 +145,7 @@ INSTANCE ItMw_1H_Sledgehammer_01 (C_Item)
 // VLK_573_Graham, VLK_581_Snaf
 INSTANCE ItMw_1H_Mace_Light_01 (C_Item)
 {	
-	name 				=	"Дубина";
+	name 				=	"Paіka";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -172,7 +172,7 @@ INSTANCE ItMw_1H_Mace_Light_01 (C_Item)
 // NOV
 instance ItMw_1H_Hatchet_01 (C_Item) 
 {	
-	name 				=	"Топор";
+	name 				=	"Siekiera";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -199,7 +199,7 @@ instance ItMw_1H_Hatchet_01 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Sword_Old_01 (C_Item)
 {	
-	name 				=	"Ржавый меч";
+	name 				=	"Zardzewiaіy miecz";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -226,7 +226,7 @@ INSTANCE ItMw_1H_Sword_Old_01 (C_Item)
 // VLK, SFB
 INSTANCE ItMw_1H_Nailmace_01 (C_Item)
 {	
-	name 				=	"Дубина с гвоздями"; 
+	name 				=	"Kij z gwoџdziem"; 
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -255,7 +255,7 @@ INSTANCE ItMw_1H_Nailmace_01 (C_Item)
 // SFB
 INSTANCE ItMw_1H_Sword_Short_01 (C_Item)
 {	
-	name 				=	"Короткий меч";
+	name 				=	"Krуtki miecz";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -282,7 +282,7 @@ INSTANCE ItMw_1H_Sword_Short_01 (C_Item)
 // STT
 INSTANCE ItMw_1H_Sword_Short_02 (C_Item)
 {	
-	name 				=	"Защита землепашца";
+	name 				=	"Chіopski miecz";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -310,7 +310,7 @@ INSTANCE ItMw_1H_Sword_Short_02 (C_Item)
 // STT
 INSTANCE ItMw_1H_Sword_Short_03 (C_Item)
 {	
-	name 				=	"Укус шныги";
+	name 				=	"Jкzyk topielca";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -337,7 +337,7 @@ INSTANCE ItMw_1H_Sword_Short_03 (C_Item)
 // STT
 INSTANCE ItMw_1H_Sword_Short_04 (C_Item)
 {	
-	name 				=	"Ранящий шип";
+	name 				=	"Kіuj№cy cierс";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -364,7 +364,7 @@ INSTANCE ItMw_1H_Sword_Short_04 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Sword_Short_05 (C_Item)
 {	
-	name 				=	"Наказанье рудокопа";
+	name 				=	"Z№b Kopacza";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -393,7 +393,7 @@ INSTANCE ItMw_1H_Sword_Short_05 (C_Item)
 // NOV
 instance ItMw_1H_Axe_Old_01 (C_Item)
 {	
-	name 				=	"Малый топор";   
+	name 				=	"Wyszczerbiony topуr";   
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -421,7 +421,7 @@ instance ItMw_1H_Axe_Old_01 (C_Item)
 // FIXME: zu stark?
 INSTANCE ItMw_1H_Scythe_01 (C_Item)	
 {	
-	name 				=	"Катэр";
+	name 				=	"Siekacz";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -448,7 +448,7 @@ INSTANCE ItMw_1H_Scythe_01 (C_Item)
 // keine NPCs 
 INSTANCE ItMw_2H_Staff_01 (C_Item)
 {	
-	name 				=	"Боевой посох";  
+	name 				=	"Kostur";  
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;	
@@ -475,7 +475,7 @@ INSTANCE ItMw_2H_Staff_01 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Staff_02 (C_Item)
 {	
-	name 				=	"Посох судьи";  
+	name 				=	"Laska sкdziowska";  
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;	
@@ -501,7 +501,7 @@ INSTANCE ItMw_2H_Staff_02 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Staff_03 (C_Item)
 {	
-	name 				=	"Посох священника";  
+	name 				=	"Laska kapіaсska";  
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;	
@@ -530,7 +530,7 @@ INSTANCE ItMw_2H_Staff_03 (C_Item)
 
 INSTANCE ItMw_1H_LightGuardsSword_03 (C_Item)
 {	
-	name 				=	"Легкий меч стражника";
+	name 				=	"Lekki miecz Straїnika";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -559,7 +559,7 @@ INSTANCE ItMw_1H_LightGuardsSword_03 (C_Item)
 // NOV + ORG
 INSTANCE ItMw_1H_Mace_01 (C_Item)
 {	
-	name 				=	"Булава";
+	name 				=	"Maczuga";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -586,7 +586,7 @@ INSTANCE ItMw_1H_Mace_01 (C_Item)
 // ORG
 INSTANCE ItMw_1H_Mace_02 (C_Item)
 {	
-	name 				=	"Жалящая булава";
+	name 				=	"Жwiekowana maczuga";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -613,7 +613,7 @@ INSTANCE ItMw_1H_Mace_02 (C_Item)
 // ORG
 INSTANCE ItMw_1H_Mace_03 (C_Item)
 {	
-	name 				=	"Жало шершня";
+	name 				=	"Ї№dіo krwiopijcy";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -640,7 +640,7 @@ INSTANCE ItMw_1H_Mace_03 (C_Item)
 // NOV_1303_NYRAS , NOV_1330_BAALPARVEZ
 INSTANCE ItMw_1H_Mace_04 (C_Item)
 {	
-	name 				=	"Стальной язык";
+	name 				=	"Stalowy jкzyk";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -669,7 +669,7 @@ INSTANCE ItMw_1H_Mace_04 (C_Item)
 // GRD
 INSTANCE ItMw_1H_Sword_01 (C_Item)
 {	
-	name 				=	"Простой меч";
+	name 				=	"Niewykoсczony miecz";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -696,7 +696,7 @@ INSTANCE ItMw_1H_Sword_01 (C_Item)
 // GRD
 INSTANCE ItMw_1H_Sword_02 (C_Item)
 {	
-	name 				=	"Меч судьи";
+	name 				=	"Miecz sкdziego";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -723,7 +723,7 @@ INSTANCE ItMw_1H_Sword_02 (C_Item)
 // GRD
 INSTANCE ItMw_1H_Sword_03 (C_Item)
 {	
-	name 				=	"Меч стражника";
+	name 				=	"Miecz Straїnika";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -750,7 +750,7 @@ INSTANCE ItMw_1H_Sword_03 (C_Item)
 // GRD, STT (einer)
 INSTANCE ItMw_1H_Sword_04 (C_Item)
 {	
-	name 				=	"Меч воина";
+	name 				=	"Miecz bojowy";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -777,7 +777,7 @@ INSTANCE ItMw_1H_Sword_04 (C_Item)
 // keine NPC
 INSTANCE ItMw_1H_Sword_05 (C_Item)
 {	
-	name 				=	"Боевой меч";
+	name 				=	"Miecz wojenny";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -807,7 +807,7 @@ INSTANCE ItMw_1H_Sword_05 (C_Item)
 
 INSTANCE ItMw_1H_Mace_War_01 (C_Item)
 {	
-	name 				=	"Цеп";
+	name 				=	"Morgensztern";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -834,7 +834,7 @@ INSTANCE ItMw_1H_Mace_War_01 (C_Item)
 // ORG, SLD
 INSTANCE ItMw_1H_Mace_War_02 (C_Item)
 {	
-	name 				=	"Стальная булава";
+	name 				=	"Їelazna maczuga";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -861,7 +861,7 @@ INSTANCE ItMw_1H_Mace_War_02 (C_Item)
 // SLD
 INSTANCE ItMw_1H_Mace_War_03 (C_Item)
 {	
-	name 				=	"Крушитель";
+	name 				=	"Јomotacz";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -888,7 +888,7 @@ INSTANCE ItMw_1H_Mace_War_03 (C_Item)
 // GUR_1211_BaalLukor
 INSTANCE ItMw_1H_Mace_War_04 (C_Item)
 {	
-	name 				=	"Разбивающий сердце";
+	name 				=	"Јamacz serc";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -917,7 +917,7 @@ INSTANCE ItMw_1H_Mace_War_04 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Sword_Long_01 (C_Item)
 {	
-	name 				=	"Длинный меч";
+	name 				=	"Dіugi miecz";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -944,7 +944,7 @@ INSTANCE ItMw_1H_Sword_Long_01 (C_Item)
 // GRD_203_BULLIT
 INSTANCE ItMw_1H_Sword_Long_02 (C_Item)
 {	
-	name 				=	"Меч страха";
+	name 				=	"Miecz Strachu";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -971,7 +971,7 @@ INSTANCE ItMw_1H_Sword_Long_02 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Sword_Long_03 (C_Item)
 {	
-	name 				=	"Меч ненависти";
+	name 				=	"Miecz Nienawiњci";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -998,7 +998,7 @@ INSTANCE ItMw_1H_Sword_Long_03 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Sword_Long_04 (C_Item)
 {	
-	name 				=	"Меч победы";
+	name 				=	"Miecz Zwyciкstwa";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -1025,7 +1025,7 @@ INSTANCE ItMw_1H_Sword_Long_04 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Sword_Long_05 (C_Item)
 {	
-	name 				=	"Меч смерти";
+	name 				=	"Miecz Њmierci";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -1052,7 +1052,7 @@ INSTANCE ItMw_1H_Sword_Long_05 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Warhammer_01 (C_Item)
 {	
-	name 				=	"Орочий молот";
+	name 				=	"Mіot Orkуw";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -1079,7 +1079,7 @@ INSTANCE ItMw_1H_Warhammer_01 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Warhammer_02 (C_Item)
 {	
-	name 				=	"Боевой молот";
+	name 				=	"Mіot wojenny";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -1106,7 +1106,7 @@ INSTANCE ItMw_1H_Warhammer_02 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Warhammer_03 (C_Item)
 {	
-	name 				=	"Молот богов";
+	name 				=	"Boski mіot";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -1136,7 +1136,7 @@ INSTANCE ItMw_1H_Warhammer_03 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Axe_01 (C_Item)
 {	
-	name 				=	"Топор"; 
+	name 				=	"Topуr"; 
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -1163,7 +1163,7 @@ INSTANCE ItMw_1H_Axe_01 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Axe_02 (C_Item)
 {	
-	name 				=	"Сокрушающий черепа"; 
+	name 				=	"Gruchotacz"; 
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -1190,7 +1190,7 @@ INSTANCE ItMw_1H_Axe_02 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Axe_03 (C_Item)
 {	
-	name 				=	"Костолом"; 
+	name 				=	"Јamacz koњci"; 
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_AXE;	
@@ -1219,7 +1219,7 @@ INSTANCE ItMw_1H_Axe_03 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Sword_Broad_01 (C_Item) 
 {	
-	name 				=	"Палаш";
+	name 				=	"Miecz szeroki";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -1246,7 +1246,7 @@ INSTANCE ItMw_1H_Sword_Broad_01 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Sword_Broad_02 (C_Item) 
 {	
-	name 				=	"Приговор воина";
+	name 				=	"Wyrok wojownika";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -1273,7 +1273,7 @@ INSTANCE ItMw_1H_Sword_Broad_02 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Sword_Broad_03 (C_Item) 
 {	
-	name 				=	"Шепот бури";
+	name 				=	"Szept burzy";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -1300,7 +1300,7 @@ INSTANCE ItMw_1H_Sword_Broad_03 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Sword_Broad_04 (C_Item) 
 {	
-	name 				=	"Длань стражника";
+	name 				=	"Rкka Straїnika";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -1329,7 +1329,7 @@ INSTANCE ItMw_1H_Sword_Broad_04 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Sword_Old_01 (C_Item) 
 {	
-	name 				=	"Ржавый двуручник";
+	name 				=	"Zardzewiaіy miecz oburкczny";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_SWD;	
@@ -1358,7 +1358,7 @@ INSTANCE ItMw_2H_Sword_Old_01 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Sword_Bastard_01 (C_Item) 
 {	
-	name 				=	"Ржавый большой меч";
+	name 				=	"Zardzewiaіy miecz pуіtorarкczny";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -1385,7 +1385,7 @@ INSTANCE ItMw_1H_Sword_Bastard_01 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Sword_Bastard_02 (C_Item) 
 {	
-	name 				=	"Мясник";
+	name 				=	"Rzeџnik";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -1412,7 +1412,7 @@ INSTANCE ItMw_1H_Sword_Bastard_02 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Sword_Bastard_03 (C_Item) 
 {	
-	name 				=	"Палач";
+	name 				=	"Kat";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -1439,7 +1439,7 @@ INSTANCE ItMw_1H_Sword_Bastard_03 (C_Item)
 // keine NPCs
 INSTANCE ItMw_1H_Sword_Bastard_04 (C_Item) 
 {	
-	name 				=	"Слово берсеркера";
+	name 				=	"Wrzask Berserkera";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_SWD;	
@@ -1468,7 +1468,7 @@ INSTANCE ItMw_1H_Sword_Bastard_04 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Axe_Old_01 (C_Item)
 {	
-	name 				=	"Старый боевой топор";  
+	name 				=	"Stary topуr bojowy";  
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;	
@@ -1495,7 +1495,7 @@ INSTANCE ItMw_2H_Axe_Old_01 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Axe_Old_02 (C_Item)
 {	
-	name 				=	"Кровавая жатва";  
+	name 				=	"Krwawy їniwiarz";  
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;	
@@ -1522,7 +1522,7 @@ INSTANCE ItMw_2H_Axe_Old_02 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Axe_Old_03 (C_Item)
 {	
-	name 				=	"Старый судья";  
+	name 				=	"Stary sкdzia";  
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;	
@@ -1551,7 +1551,7 @@ INSTANCE ItMw_2H_Axe_Old_03 (C_Item)
 // TPL
 INSTANCE ItMw_2H_Sword_Light_01 (C_Item) 
 {	
-	name 				=	"Легкий двуручник";
+	name 				=	"Lekki miecz dwurкczny";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_SWD;	
@@ -1578,7 +1578,7 @@ INSTANCE ItMw_2H_Sword_Light_01 (C_Item)
 // TPL
 INSTANCE ItMw_2H_Sword_Light_02 (C_Item) 
 {	
-	name 				=	"Клинок хранителя";
+	name 				=	"Miecz nadzorcy";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_SWD;	
@@ -1605,7 +1605,7 @@ INSTANCE ItMw_2H_Sword_Light_02 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Sword_Light_03 (C_Item) 
 {	
-	name 				=	"Клинок наемника";
+	name 				=	"Ostrze Najemnika";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_SWD;	
@@ -1632,7 +1632,7 @@ INSTANCE ItMw_2H_Sword_Light_03 (C_Item)
 // TPL_1402_GorNaToth, TPL_1439_GorNaDrak
 INSTANCE ItMw_2H_Sword_Light_04 (C_Item) 
 {	
-	name 				=	"Клинок короля";
+	name 				=	"Miecz krуlewski";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_SWD;	
@@ -1659,7 +1659,7 @@ INSTANCE ItMw_2H_Sword_Light_04 (C_Item)
 // keine NPCS
 INSTANCE ItMw_2H_Sword_Light_05 (C_Item) 
 {	
-	name 				=	"Клинок демона";
+	name 				=	"Miecz demonуw";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_SWD;	
@@ -1688,7 +1688,7 @@ INSTANCE ItMw_2H_Sword_Light_05 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Axe_light_01 (C_Item)
 {	
-	name 				=	"Легкий боевой топор";  
+	name 				=	"Lekki topуr bojowy";  
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;	
@@ -1715,7 +1715,7 @@ INSTANCE ItMw_2H_Axe_light_01 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Axe_light_02 (C_Item)
 {	
-	name 				=	"Удар грома";  
+	name 				=	"Grzmot";  
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;	
@@ -1742,7 +1742,7 @@ INSTANCE ItMw_2H_Axe_light_02 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Axe_light_03 (C_Item)
 {	
-	name 				=	"Грохот";  
+	name 				=	"Chrzкst";  
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;	
@@ -1771,7 +1771,7 @@ INSTANCE ItMw_2H_Axe_light_03 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Sword_01 (C_Item) 
 {	
-	name 				=	"Двуручник";
+	name 				=	"Dwurкczniak";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_SWD;	
@@ -1798,7 +1798,7 @@ INSTANCE ItMw_2H_Sword_01 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Sword_02 (C_Item) 
 {	
-	name 				=	"Клинок героя";
+	name 				=	"Ostrze bohatera";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_SWD;	
@@ -1825,7 +1825,7 @@ INSTANCE ItMw_2H_Sword_02 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Sword_03 (C_Item) 
 {	
-	name 				=	"Клинок крови";
+	name 				=	"Krwawe ostrze";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_SWD;	
@@ -1854,7 +1854,7 @@ INSTANCE ItMw_2H_Sword_03 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Sword_Heavy_01 (C_Item) 
 {	
-	name 				=	"Тяжелый двуручник";
+	name 				=	"Ciкїki dwurкczniak";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_SWD;	
@@ -1881,7 +1881,7 @@ INSTANCE ItMw_2H_Sword_Heavy_01 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Sword_Heavy_02 (C_Item) 
 {	
-	name 				=	"Яростная сталь";
+	name 				=	"Gniewna stal";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_SWD;	
@@ -1907,7 +1907,7 @@ INSTANCE ItMw_2H_Sword_Heavy_02 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Sword_Heavy_03 (C_Item) 
 {	
-	name 				=	"Судьбоносная сталь";
+	name 				=	"Wњciekіa stal";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_SWD;	
@@ -1934,7 +1934,7 @@ INSTANCE ItMw_2H_Sword_Heavy_03 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Sword_Heavy_04 (C_Item) 
 {	
-	name 				=	"Мстительная сталь";
+	name 				=	"Mњciwa stal";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_SWD;	
@@ -1963,7 +1963,7 @@ INSTANCE ItMw_2H_Sword_Heavy_04 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Axe_Heavy_01 (C_Item)
 {	
-	name 				=	"Боевой топор";  
+	name 				=	"Topуr wojenny";  
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;	
@@ -1990,7 +1990,7 @@ INSTANCE ItMw_2H_Axe_Heavy_01 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Axe_Heavy_02 (C_Item)
 {	
-	name 				=	"Глас воина";  
+	name 				=	"Krzyk wojownika";  
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;	
@@ -2017,7 +2017,7 @@ INSTANCE ItMw_2H_Axe_Heavy_02 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Axe_Heavy_03 (C_Item)
 {	
-	name 				=	"Кулак варвара";  
+	name 				=	"Piкњж barbarzyсcy";  
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;	
@@ -2044,7 +2044,7 @@ INSTANCE ItMw_2H_Axe_Heavy_03 (C_Item)
 // keine NPCs
 INSTANCE ItMw_2H_Axe_Heavy_04 (C_Item)
 {	
-	name 				=	"Кулак тролля";  
+	name 				=	"Piкњж trolla";  
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;	
@@ -2073,7 +2073,7 @@ INSTANCE ItMw_2H_Axe_Heavy_04 (C_Item)
 // Orc-Scout (ab Ende Kap 3!)
 INSTANCE ItMw2hOrcSword01 (C_Item)
 {	
-	name 				=	"Краш Варрок"; 
+	name 				=	"Krush Varrok"; 
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_SWD;	
@@ -2100,7 +2100,7 @@ INSTANCE ItMw2hOrcSword01 (C_Item)
 // Orc-Warrior (Mitte Kap 4!)
 INSTANCE ItMw2hOrcAxe01 (C_Item)
 {	
-	name 				=	"Краш Панч";
+	name 				=	"Krush Pach";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;	
@@ -2127,7 +2127,7 @@ INSTANCE ItMw2hOrcAxe01 (C_Item)
 // Orc-Warrior (Mitte Kap 4!)
 INSTANCE ItMw2hOrcAxe02 (C_Item)
 {	
-	name 				=	"Краш Уррок";
+	name 				=	"Krush UrRok";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;	
@@ -2154,7 +2154,7 @@ INSTANCE ItMw2hOrcAxe02 (C_Item)
 // Orc-Warrior (Mitte Kap 4!)
 INSTANCE ItMw2hOrcAxe03 (C_Item)
 {	
-	name 				=	"Краш Агаш";
+	name 				=	"Krush Agash";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;	
@@ -2181,7 +2181,7 @@ INSTANCE ItMw2hOrcAxe03 (C_Item)
 // Orc-Warrior (Mitte Kap 4!)
 INSTANCE ItMw2hOrcAxe04 (C_Item)
 {	
-	name 				=	"Краш Брокдар";
+	name 				=	"Krush BrokDar";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;	
@@ -2208,7 +2208,7 @@ INSTANCE ItMw2hOrcAxe04 (C_Item)
 // Undead Orc-Warrior (Kap. 5)
 INSTANCE ItMw2hOrcMace01 (C_Item)
 {	
-	name 				=	"Краш Каррок";
+	name 				=	"Krush Karrok";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;	
@@ -2235,7 +2235,7 @@ INSTANCE ItMw2hOrcMace01 (C_Item)
 // Orc-Schamane (wird im Magiemodus zur Visulaisierung benutzt)
 INSTANCE ItRwOrcstaff (C_Item)
 {
-	name 				=	"Грахтнакк";
+	name 				=	"Grachtnakk";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;
@@ -2261,7 +2261,7 @@ INSTANCE ItRwOrcstaff (C_Item)
 // Untoter Orc-Priester (wird im Magiemodus zur Visulaisierung benutzt)
 INSTANCE ItRwUdOrcstaff (C_Item)
 {
-	name 				=	"Шабанакк";
+	name 				=	"ShaBaNakk";
 
 	mainflag 			=	ITEM_KAT_NF;
 	flags 				=	ITEM_2HD_AXE;

@@ -15,7 +15,7 @@
 	on_equip				=	Equip_Schutzring_Feuer1;
 	on_unequip				=	UnEquip_Schutzring_Feuer1;
 
-	description		= "Кольцо защиты от огня";
+	description		= "Pierњcieс ochrony przed ogniem";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -56,7 +56,7 @@
 	on_equip				=	Equip_Schutzring_Feuer2;
 	on_unequip				=	UnEquip_Schutzring_Feuer2;
 
-	description		= "Защита от огня";
+	description		= "Ochrona przed ogniem";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -97,7 +97,7 @@
 	on_equip				=	Equip_Schutzring_Geschosse1;
 	on_unequip				=	UnEquip_Schutzring_Geschosse1;
 
-	description		= "Кольцо деревянной кожи";
+	description		= "Pierњcieс drewnianej skуry";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -138,7 +138,7 @@
 	on_equip				=	Equip_Schutzring_Geschosse2;
 	on_unequip				=	UnEquip_Schutzring_Geschosse2;
 
-	description		= "Кольцо каменной кожи";
+	description		= "Pierњcieс kamiennej skуry";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -179,7 +179,7 @@
 	on_equip				=	Equip_Schutzring_Waffen1;
 	on_unequip				=	UnEquip_Schutzring_Waffen1;
 
-	description		= "Кольцо железной кожи";
+	description		= "Pierњcieс їelaznej skуry";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -222,7 +222,7 @@
 	on_equip				=	Equip_Schutzring_Waffen2;
 	on_unequip				=	UnEquip_Schutzring_Waffen2;
 
-	description		= "Кольцо рудной кожи";
+	description		= "Pierњcieс magicznego pancerza";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -251,7 +251,7 @@
 /******************************************************************************************/
 	INSTANCE Schutzring_Magie1(C_ITEM)
 {
-	name 					=	"Кольцо";
+	name 					=	"Pierњcieс ";
 
 	mainflag 				=	ITEM_KAT_MAGIC;
 	flags 					=	ITEM_RING;
@@ -265,7 +265,7 @@
 	on_equip				=	Equip_Schutzring_Magie1;
 	on_unequip				=	UnEquip_Schutzring_Magie1;
 
-	description		= "Кольцо духовной силы";
+	description		= "Pierњcieс siіy duchowej";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -307,7 +307,7 @@
 	on_equip				=	Equip_Schutzring_Magie2;
 	on_unequip				=	UnEquip_Schutzring_Magie2;
 
-	description		= "Кольцо защиты";
+	description		= "Pierњcieс obrony";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -350,7 +350,7 @@
 	on_equip				=	Equip_Schutzring_Magie1_Fire1;
 	on_unequip				=	UnEquip_Schutzring_Magie1_Fire1;
 
-	description		= "Кольцо очищения";
+	description		= "Pierњcieс oczyszczenia";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -393,7 +393,7 @@
 	on_equip				=	Equip_Schutzring_Magie2_Fire2;
 	on_unequip				=	UnEquip_Schutzring_Magie2_Fire2;
 
-	description		= "Кольцо невидимости";
+	description		= "Pierњcieс niezwyciкїonoњci";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -436,7 +436,7 @@
 	on_equip				=  	Equip_Schutzring_Geschosse1_Waffen1;
 	on_unequip				= 	UnEquip_Schutzring_Geschosse1_Waffen1;
 
-	description		= "Кольцо стойкости";
+	description		= "Pierњcieс wytrwaіoњci";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -481,7 +481,7 @@
 	on_equip				=  	Equip_Schutzring_Geschosse2_Waffen2;
 	on_unequip				= 	UnEquip_Schutzring_Geschosse2_Waffen2;
 
-	description		= "Кольцо сомнения";
+	description		= "Pierњcieс niewzruszonoњci";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -526,7 +526,7 @@
 	on_equip				=  	Equip_Schutzring_Total1;
 	on_unequip				= 	UnEquip_Schutzring_Total1;
 
-	description		= "Кольцо малой невидимости";
+	description		= "Pomniejszy pierњcieс niezwyciкїonoњci";
 	//TEXT[0]			= "";
 	TEXT[1]			= NAME_Prot_Magic;
 	COUNT[1]		= 1;
@@ -575,7 +575,7 @@
 	on_equip				=  	Equip_Schutzring_Total2;
 	on_unequip				= 	UnEquip_Schutzring_Total2;
 
-	description		= "Кольцо великой невидимости";
+	description		= "Wiкkszy pierњcieс niezwyciкїonoњci";
 	//TEXT[0]			= "";
 	TEXT[1]			= NAME_Prot_Magic;
 	COUNT[1]		= 3;
@@ -624,7 +624,7 @@
 	on_equip				=	Equip_Ring_des_Geschicks;
 	on_unequip				=	UnEquip_Ring_des_Geschicks;
 
-	description		= "Кольцо малой ловкости";
+	description		= "Pomniejszy pierњcieс zwinnoњci";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -666,7 +666,7 @@
 	on_equip				=	Equip_Ring_des_Geschicks2;
 	on_unequip				=	UnEquip_Ring_des_Geschicks2;
 
-	description		= "Кольцо великой ловкости";
+	description		= "Wiкkszy pierњcieс zwinnoњci";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -708,7 +708,7 @@
 	on_equip				=	Equip_Ring_des_Lebens;
 	on_unequip				=	UnEquip_Ring_des_Lebens;
 
-	description		= "Кольцо жизни";
+	description		= "Pierњcieс їycia";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -757,7 +757,7 @@
 	material 				=	MAT_METAL;
 	on_equip				=	Equip_Ring_des_Lebens2;
 	on_unequip				=	UnEquip_Ring_des_Lebens2;
-	description		= "Кольцо великой жизни";
+	description		= "Wiкkszy pierњcieс їycia";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -808,7 +808,7 @@
 	on_equip				=	Equip_Staerkering;
 	on_unequip				=	UnEquip_Staerkering;
 
-	description		= "Кольцо могущества";
+	description		= "Pierњcieс mocy";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -850,7 +850,7 @@
 	on_equip				=	Equip_Staerkering2;
 	on_unequip				=	UnEquip_Staerkering2;
 
-	description		= "Кольцо силы";
+	description		= "Pierњcieс siіy";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -891,7 +891,7 @@
 	on_equip				=	Equip_Ring_der_Magie;
 	on_unequip				=	UnEquip_Ring_der_Magie;
 
-	description		= "Кольцо магии";
+	description		= "Pierњcieс magii";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -935,7 +935,7 @@
 	on_equip				=	Equip_Ring_der_Erleuchtung;
 	on_unequip				=	UnEquip_Ring_der_Erleuchtung;
 
-	description		= "Кольцо озарения";
+	description		= "Pierњcieс oњwiecenia";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -993,7 +993,7 @@
 	on_equip				=	Equip_Machtring;
 	on_unequip				=	UnEquip_Machtring;
 
-	description		= "Кольцо воинского могущества";
+	description		= "Pierњcieс siіy wojownika";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;

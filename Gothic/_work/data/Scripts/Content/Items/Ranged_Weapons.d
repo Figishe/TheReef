@@ -1,7 +1,7 @@
 //KURZBOGEN//
 INSTANCE ItRw_Bow_Small_01 (C_Item)
 {
-	name 				=	"Короткий лук";
+	name 				=	"Krуtki іuk";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_BOW;
@@ -26,7 +26,7 @@ INSTANCE ItRw_Bow_Small_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Bow_Small_02 (C_Item)
 {
-	name 				=	"Лук для конника";
+	name 				=	"Јuk kawaleryjski";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_BOW;
@@ -50,7 +50,7 @@ INSTANCE ItRw_Bow_Small_02 (C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Bow_Small_03 (C_Item)
 {
-	name 				=	"Полевой лук";
+	name 				=	"Јuk polowy";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_BOW;
@@ -74,7 +74,7 @@ INSTANCE ItRw_Bow_Small_03 (C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Bow_Small_04 (C_Item)
 {
-	name 				=	"Охотничий лук";
+	name 				=	"Јuk myњliwski";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_BOW;
@@ -98,7 +98,7 @@ INSTANCE ItRw_Bow_Small_04 (C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Bow_Small_05 (C_Item)
 {
-	name 				=	"Костяной лук";
+	name 				=	"Koњciany іuk";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_BOW;
@@ -125,7 +125,7 @@ INSTANCE ItRw_Bow_Small_05 (C_Item)
 // Org & SLD
 INSTANCE ItRw_Bow_Long_01 (C_Item)
 {
-	name 				=	"Большой лук";
+	name 				=	"Dіugi іuk";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_BOW;
@@ -149,7 +149,7 @@ INSTANCE ItRw_Bow_Long_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Bow_Long_02 (C_Item)
 {
-	name 				=	"Осиновый лук";
+	name 				=	"Јuk kolczasty";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_BOW;
@@ -173,7 +173,7 @@ INSTANCE ItRw_Bow_Long_02 (C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Bow_Long_03 (C_Item)
 {
-	name 				=	"Ивовый лук";
+	name 				=	"Јuk wierzbowy";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_BOW;
@@ -197,7 +197,7 @@ INSTANCE ItRw_Bow_Long_03 (C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Bow_Long_04 (C_Item)
 {
-	name 				=	"Дубовый лук";
+	name 				=	"Јuk dкbowy";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_BOW;
@@ -221,7 +221,7 @@ INSTANCE ItRw_Bow_Long_04 (C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Bow_Long_05 (C_Item)
 {
-	name 				=	"Убийца волков";
+	name 				=	"Wilcze kіy";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_BOW;
@@ -245,7 +245,7 @@ INSTANCE ItRw_Bow_Long_05 (C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Bow_Long_06 (C_Item)
 {
-	name 				=	"Обгоняющий ветер";
+	name 				=	"Podmuch wiatru";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_BOW;
@@ -268,7 +268,7 @@ INSTANCE ItRw_Bow_Long_06 (C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Bow_Long_07 (C_Item)
 {
-	name 				=	"Армейский лук";
+	name 				=	"Јuk їoіnierski";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_BOW;
@@ -292,7 +292,7 @@ INSTANCE ItRw_Bow_Long_07 (C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Bow_Long_08 (C_Item)
 {
-	name 				=	"Роговой лук";
+	name 				=	"Јuk z poroїa";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_BOW;
@@ -316,7 +316,7 @@ INSTANCE ItRw_Bow_Long_08 (C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Bow_Long_09 (C_Item)
 {
-	name 				=	"Лук Нимрода";
+	name 				=	"Јuk Nimroda";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_BOW;
@@ -342,7 +342,7 @@ INSTANCE ItRw_Bow_Long_09 (C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Bow_War_01 (C_Item)
 {
-	name 				=	"Боевой лук";
+	name 				=	"Јuk wojenny";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_BOW;
@@ -366,7 +366,7 @@ INSTANCE ItRw_Bow_War_01 (C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Bow_War_02 (C_Item)
 {
-	name 				=	"Убийца орков";
+	name 				=	"Pogromca orkуw";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_BOW;
@@ -390,7 +390,7 @@ INSTANCE ItRw_Bow_War_02 (C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Bow_War_03 (C_Item)
 {
-	name 				=	"Лук шторма";
+	name 				=	"Gromowіadny";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_BOW;
@@ -414,7 +414,7 @@ INSTANCE ItRw_Bow_War_03 (C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Bow_War_04 (C_Item)
 {
-	name 				=	"Демонический лук";
+	name 				=	"Piekielny іuk";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_BOW;
@@ -438,7 +438,7 @@ INSTANCE ItRw_Bow_War_04 (C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Bow_War_05 (C_Item)
 {
-	name 				=	"Лук смерти";
+	name 				=	"Јuk њmierci";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_BOW;
@@ -464,7 +464,7 @@ INSTANCE ItRw_Bow_War_05 (C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Crossbow_01(C_Item)
 {
-	name 				=	"Легкий арбалет";
+	name 				=	"Lekka kusza";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_CROSSBOW;
@@ -488,7 +488,7 @@ INSTANCE ItRw_Crossbow_01(C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Crossbow_02(C_Item)
 {
-	name 				=	"Арбалет";
+	name 				=	"Kusza";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_CROSSBOW;
@@ -513,7 +513,7 @@ INSTANCE ItRw_Crossbow_02(C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Crossbow_03(C_Item)
 {
-	name 				=	"Тяжелый арбалет";
+	name 				=	"Ciкїka kusza";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_CROSSBOW;
@@ -537,7 +537,7 @@ INSTANCE ItRw_Crossbow_03(C_Item)
 /******************************************************************************************/
 INSTANCE ItRw_Crossbow_04(C_Item)
 {
-	name 				=	"Боевой арбалет";
+	name 				=	"Kusza wojenna";
 
 	mainflag 			=	ITEM_KAT_FF;
 	flags 				=	ITEM_CROSSBOW;
@@ -564,7 +564,7 @@ INSTANCE ItRw_Crossbow_04(C_Item)
 /******************************************************************************************/
 INSTANCE ItAmArrow(C_Item)
 {
-	name 				=	"Стрела";
+	name 				=	"Strzaіa";
 
 	mainflag 			=	ITEM_KAT_MUN;
 	flags 				=	ITEM_BOW|ITEM_MULTI;
@@ -586,7 +586,7 @@ INSTANCE ItAmArrow(C_Item)
 /******************************************************************************************/
 INSTANCE ItAmBolt(C_Item)
 {
-	name 				=	"Арбалетная стрела";
+	name 				=	"Beіt";
 
 	mainflag 			=	ITEM_KAT_MUN;
 	flags 				=	ITEM_CROSSBOW|ITEM_MULTI;

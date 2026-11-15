@@ -14,7 +14,7 @@ INSTANCE ItMi_Amulet_Psi_01(C_Item)
 	visual_skin 	=	0;
 	material 		=	MAT_METAL;
 
-	description		= "«нак Ѕратства";
+	description		= "Znak Bractwa";
 	//TEXT[0]			= "";
 	//TEXT[2]			= "";
 	////COUNT[2]		= ;
@@ -41,7 +41,7 @@ INSTANCE  Schutzamulett_Feuer(C_Item)
 	on_equip		=	Equip_Schutzamulett_Feuer;
 	on_unequip		=	UnEquip_Schutzamulett_Feuer;
 
-	description		= "јмулет пламени";
+	description		= "Amulet P≥omieni";
 	//TEXT[0]			= "";
 	TEXT[2]			= NAME_Prot_Fire;
 	COUNT[2]		= 10;
@@ -79,7 +79,7 @@ INSTANCE  Schutzamulett_Feuer(C_Item)
 	on_equip		=	Equip_Schutzamulett_Waffen;
 	on_unequip		=	UnEquip_Schutzamulett_Waffen;
 
-	description		= "јмулет брони";
+	description		= "Amulet Ochronny";
 	//TEXT[0]			= "";
 	TEXT[2]			= NAME_Prot_Edge;
 	COUNT[2]		= 15;
@@ -119,7 +119,7 @@ INSTANCE  Schutzamulett_Feuer(C_Item)
 	on_equip		=	Equip_Schutzamulett_Geschosse;
 	on_unequip		=	UnEquip_Schutzamulett_Geschosse;
 
-	description		= "јмулет древесной кожи";
+	description		= "Amulet Dкbowej Skуry";
 	//TEXT[0]			= "";
 	TEXT[2]			= NAME_Prot_Point;
 	COUNT[2]		= 15;
@@ -157,7 +157,7 @@ INSTANCE  Schutzamulett_Feuer(C_Item)
 	on_equip		=	Equip_Schutzamulett_Magie;
 	on_unequip		=	UnEquip_Schutzamulett_Magie;
 
-	description		= "јмулет духовной силы";
+	description		= "Amulet Duchowej Si≥y";
 	//TEXT[0]			= "";
 	TEXT[2]			= NAME_Prot_Magic;
 	COUNT[2]		= 8;
@@ -194,7 +194,7 @@ INSTANCE  Schutzamulett_Feuer(C_Item)
 	on_equip		=	Equip_Schutzamulett_Magie_Feuer;
 	on_unequip		=	UnEquip_Schutzamulett_Magie_Feuer;
 
-	description		= "јмулет очищени€";
+	description		= "Amulet Oczyszczenia";
 	//TEXT[0]			= "";
 	TEXT[2]			= NAME_Prot_Fire;
 	COUNT[2]		= 10;
@@ -235,7 +235,7 @@ INSTANCE  Schutzamulett_Feuer(C_Item)
 	on_equip		=	Equip_Schutzamulett_Waffen_Geschosse;
 	on_unequip		=	UnEquip_Schutzamulett_Waffen_Geschosse;
 
-	description		= "јмулет каменной кожи";
+	description		= "Amulet Kamiennej Skуry";
 	//TEXT[0]			= "";
 	TEXT[2]			= NAME_Prot_Edge;
 	COUNT[2]		= 15;
@@ -276,7 +276,7 @@ INSTANCE  Schutzamulett_Feuer(C_Item)
 	on_equip		=	Equip_Schutzamulett_Total;
 	on_unequip		=	UnEquip_Schutzamulett_Total;
 
-	description		= "јмулет железной кожи";
+	description		= "Amulet Magicznego Pancerza";
 	//TEXT[0]			= "";
 	TEXT[1]			= NAME_Prot_Fire;
 	COUNT[1]		= 10;
@@ -326,7 +326,7 @@ INSTANCE  Schutzamulett_Feuer(C_Item)
 	on_equip		=	Equip_Gewandtheitsamulett;
 	on_unequip		=	UnEquip_Gewandtheitsamulett;
 
-	description		= "јмулет проворства";
+	description		= "Amulet ZwinnoЬci";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -368,7 +368,7 @@ INSTANCE  Schutzamulett_Feuer(C_Item)
 	on_equip		=	Equip_Gewandtheitsamulett2;
 	on_unequip		=	UnEquip_Gewandtheitsamulett2;
 
-	description		= "јмулет ловкости";
+	description		= "Amulet ZrкcznoЬci";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -409,7 +409,7 @@ INSTANCE  Schutzamulett_Feuer(C_Item)
 	on_equip		=	Equip_Staerkeamulett;
 	on_unequip		=	UnEquip_Staerkeamulett;
 
-	description		= "јмулет могущества";
+	description		= "Amulet Mocy";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -450,7 +450,7 @@ INSTANCE  Schutzamulett_Feuer(C_Item)
 	on_equip		=	Equip_Staerkeamulett2;
 	on_unequip		=	UnEquip_Staerkeamulett2;
 
-	description		= "јмулет силы";
+	description		= "Amulet Si≥y";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -492,7 +492,7 @@ INSTANCE  Schutzamulett_Feuer(C_Item)
 	on_equip		=	Equip_Lebensamulett;
 	on_unequip		=	UnEquip_Lebensamulett;
 
-	description		= "јмулет жизненной силы";
+	description		= "Amulet WitalnoЬci";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -544,7 +544,7 @@ INSTANCE  Schutzamulett_Feuer(C_Item)
 	on_equip		=	Equip_Amulett_der_Magie;
 	on_unequip		=	UnEquip_Amulett_der_Magie;
 
-	description		= "јмулет магии";
+	description		= "Amulet Magii";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -573,7 +573,7 @@ INSTANCE  Schutzamulett_Feuer(C_Item)
 /******************************************************************************************/
 	INSTANCE  Amulett_der_Macht(C_Item)
 {
-	name 			=	"јмулет мощи";
+	name 			=	"Amulet Potкgi";
 
 	mainflag 		=	ITEM_KAT_MAGIC;
 	flags 			=	ITEM_AMULET;
@@ -587,7 +587,7 @@ INSTANCE  Schutzamulett_Feuer(C_Item)
 	on_equip		=	Equip_Amulett_der_Macht;
 	on_unequip		=	UnEquip_Amulett_der_Macht;
 
-	description		= "јмулет мощи";
+	description		= "Amulet Potкgi";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
@@ -617,7 +617,7 @@ INSTANCE  Schutzamulett_Feuer(C_Item)
 /******************************************************************************************/
 	INSTANCE  Amulett_der_Erleuchtung(C_Item)
 {
-	name 			=	"јмулет озарени€";
+	name 			=	"Amulet OЬwiecenia";
 
 	mainflag 		=	ITEM_KAT_MAGIC;
 	flags 			=	ITEM_AMULET;
@@ -631,7 +631,7 @@ INSTANCE  Schutzamulett_Feuer(C_Item)
 	on_equip		=	Equip_Amulett_der_Erleuchtung;
 	on_unequip		=	UnEquip_Amulett_der_Erleuchtung;
 
-	description		= "јмулет озарени€";
+	description		= "Amulet OЬwiecenia";
 	//TEXT[0]			= "";
 	//TEXT[1]			= "";
 	////COUNT[1]		= ;
