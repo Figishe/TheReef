@@ -44,11 +44,11 @@ func int DIA_Hermit_HermitIntro_Condition()
 
 func void DIA_Hermit_HermitIntro_Info()
 {
-	AI_Output(self, other, "DIA_HERMIT_HERMIT_INTRO_00_04"); //Гости тут нечасто у меня.
-	AI_Output(self, other, "DIA_HERMIT_HERMIT_INTRO_01_04"); //Слышал? Слышал, как волна бьет?
-	AI_Output(hero, self, "DIA_HERMIT_HERMIT_INTRO_02_15"); //Слышал, сильно бьет. Шторм был.
-	AI_Output(self, other, "DIA_HERMIT_HERMIT_INTRO_03_04"); //Был, был! Тут много чего было!
-	AI_Output(self, other, "DIA_HERMIT_HERMIT_INTRO_04_04"); //А ты - зачем пришел? Надо что?
+	AI_Output(self, other, "DIA_HERMIT_HERMIT_INTRO_00_04"); //Rzadko mam tu goњci.
+	AI_Output(self, other, "DIA_HERMIT_HERMIT_INTRO_01_04"); //Sіyszaіeњ? Sіyszaіeњ, jak fala bije?
+	AI_Output(hero, self, "DIA_HERMIT_HERMIT_INTRO_02_15"); //Sіyszaіem, mocno bije. Byі sztorm.
+	AI_Output(self, other, "DIA_HERMIT_HERMIT_INTRO_03_04"); //Byі, byі! Co tu siк nie dziaіo!
+	AI_Output(self, other, "DIA_HERMIT_HERMIT_INTRO_04_04"); //A ty po co przyszedіeњ? Czegoњ ci trzeba?
 };
 
 instance DIA_Hermit_LiveAlone (C_INFO)
@@ -59,7 +59,7 @@ instance DIA_Hermit_LiveAlone (C_INFO)
 	information	= DIA_Hermit_LiveAlone_Info;
 	permanent	= false;
 	important	= false;
-	description = "Ты живешь тут один?";
+	description = "Mieszkasz tu sam?";
 };
 
 func int DIA_Hermit_LiveAlone_Condition()
@@ -69,10 +69,10 @@ func int DIA_Hermit_LiveAlone_Condition()
 
 func void DIA_Hermit_LiveAlone_Info()
 {
-	AI_Output(hero, self, "DIA_HERMIT_LIVE_ALONE_00_15"); //Ты живешь тут один?
-	AI_Output(self, other, "DIA_HERMIT_LIVE_ALONE_01_04"); //Один, давно один. А ты вот не один пришел!
-	AI_Output(hero, self, "DIA_HERMIT_LIVE_ALONE_02_15"); //Откуда ты знаешь?
-	AI_Output(self, other, "DIA_HERMIT_LIVE_ALONE_03_04"); //Смотреть надо на все, да издалека!
+	AI_Output(hero, self, "DIA_HERMIT_LIVE_ALONE_00_15"); //Mieszkasz tu sam?
+	AI_Output(self, other, "DIA_HERMIT_LIVE_ALONE_01_04"); //Sam, od dawna sam. A tyњ nie przyszedі sam!
+	AI_Output(hero, self, "DIA_HERMIT_LIVE_ALONE_02_15"); //Sk№d wiesz?
+	AI_Output(self, other, "DIA_HERMIT_LIVE_ALONE_03_04"); //Trzeba siк wszystkiemu przygl№daж. Z daleka!
 };
 
 
@@ -84,7 +84,7 @@ instance DIA_Hermit_SeenShipwreck (C_INFO)
 	information	= DIA_Hermit_SeenShipwreck_Info;
 	permanent	= false;
 	important	= false;
-	description = "Ты видел крушение?";
+	description = "Widziaіeњ, jak statek siк rozbiі?";
 };
 
 func int DIA_Hermit_SeenShipwreck_Condition()
@@ -94,14 +94,14 @@ func int DIA_Hermit_SeenShipwreck_Condition()
 
 func void DIA_Hermit_SeenShipwreck_Info()
 {
-	AI_Output(hero, self, "DIA_HERMIT_SEEN_SHIPWRECK_00_15"); //Ты видел крушение?
-	AI_Output(self, other, "DIA_HERMIT_SEEN_SHIPWRECK_01_04"); //Я много чего видел! А что тебе мои глаза?
-	AI_Output(hero, self, "DIA_HERMIT_SEEN_SHIPWRECK_02_15"); //Просто хочу узнать, что тут произошло.
-	AI_Output(self, other, "DIA_HERMIT_SEEN_SHIPWRECK_03_04"); //А как узнаешь, если тебя тут не было?
-	AI_Output(hero, self, "DIA_HERMIT_SEEN_SHIPWRECK_04_15"); //Поэтому я и спрашиваю тебя.
-	AI_Output(self, other, "DIA_HERMIT_SEEN_SHIPWRECK_05_04"); //А я тут был. Не там, не на корабле.
-	AI_Output(self, other, "DIA_HERMIT_SEEN_SHIPWRECK_06_04"); //О корабле мертвецов теперь спрашивай!
-	AI_LogToDiary(TOPIC_GLOBAL, "Я встретил отшельника, живущего неподалеку. Похоже, что он видел крушение, но не стремится пересказывать события. Предлагает о корабле спрашивать мертвецов.");
+	AI_Output(hero, self, "DIA_HERMIT_SEEN_SHIPWRECK_00_15"); //Widziaіeњ, jak statek siк rozbiі?
+	AI_Output(self, other, "DIA_HERMIT_SEEN_SHIPWRECK_01_04"); //Wiele widziaіem! A co ci po moich oczach?
+	AI_Output(hero, self, "DIA_HERMIT_SEEN_SHIPWRECK_02_15"); //Chcк tylko wiedzieж, co siк tu staіo.
+	AI_Output(self, other, "DIA_HERMIT_SEEN_SHIPWRECK_03_04"); //A sk№d masz wiedzieж, skoro ciк tu nie byіo?
+	AI_Output(hero, self, "DIA_HERMIT_SEEN_SHIPWRECK_04_15"); //Dlatego ciк pytam.
+	AI_Output(self, other, "DIA_HERMIT_SEEN_SHIPWRECK_05_04"); //A ja tu byіem. Nie tam, nie na statku.
+	AI_Output(self, other, "DIA_HERMIT_SEEN_SHIPWRECK_06_04"); //O statek to teraz wypytuj umarіych!
+	AI_LogToDiary(TOPIC_GLOBAL, "Spotkaіem pustelnika, ktуry mieszka niedaleko. Chyba widziaі, jak statek siк rozbiі, ale nie kwapi siк, by o tym mуwiж. Radzi pytaж o statek umarіych.");
 	HermitMutterTheme = MUTTER_SHIPWRECK;
 };
 
@@ -114,7 +114,7 @@ instance DIA_Hermit_AsceticStory (C_INFO)
 	information	= DIA_Hermit_AsceticStory_Info;
 	permanent	= false;
 	important	= false;
-	description = "Расскажи, как ты живешь здесь.";
+	description = "Opowiedz, jak ci siк tu їyje.";
 };
 
 func int DIA_Hermit_AsceticStory_Condition()
@@ -124,28 +124,28 @@ func int DIA_Hermit_AsceticStory_Condition()
 
 func void DIA_Hermit_AsceticStory_Info()
 {
-	AI_Output(hero, self, "DIA_HERMIT_ASCETIC_STORY_00_15"); //Расскажи, как ты живешь здесь.
-	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_01_04"); //Как живу, как живу. Потихоньку.
-	AI_Output(hero, self, "DIA_HERMIT_ASCETIC_STORY_02_15"); //Ты всегда тут жил?
-	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_03_04"); //Не всегда. И в городе жил. Магию там изучал.
-	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_04_04"); //Да вот люди-то жадные до магии!
-	AI_Output(hero, self, "DIA_HERMIT_ASCETIC_STORY_05_15"); //Жадные до магии?
-	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_06_04"); //Только о корысти и думают. Им знание - лишь инструмент.
-	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_07_04"); //Любой маг ведь королю подчиняется.
-	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_08_04"); //Кому-то и нормально. Решать не своей головой. А платить своей.
-	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_09_04"); //А у меня голова своя, мне своей достаточно. С ней бы совладать.
-	AI_Output(hero, self, "DIA_HERMIT_ASCETIC_STORY_10_15"); //Так ты ушел из города?
-	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_11_04"); //Ушел я, ушел, ушел. Давно ушел. Отстроил тут хозяйство.
-	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_12_04"); //Тогда еще по дороге тут караваны ходили. Торговали.
-	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_13_04"); //Потом землю трясло, трясло. Камни, волны.
-	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_14_04"); //И все. Перестали по ней ходить.
-	AI_Output(hero, self, "DIA_HERMIT_ASCETIC_STORY_15_15"); //И ты тут живешь совсем один?
-	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_16_04"); //А мне и так хорошо.
+	AI_Output(hero, self, "DIA_HERMIT_ASCETIC_STORY_00_15"); //Opowiedz, jak ci siк tu їyje.
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_01_04"); //Jak mi siк їyje, jak mi siк їyje. Pomaіu.
+	AI_Output(hero, self, "DIA_HERMIT_ASCETIC_STORY_02_15"); //Zawsze tu mieszkaіeњ?
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_03_04"); //Nie zawsze. Mieszkaіem teї w mieњcie. Zgікbiaіem tam magiк.
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_04_04"); //Tylko їe ludzie s№ іasi na magiк!
+	AI_Output(hero, self, "DIA_HERMIT_ASCETIC_STORY_05_15"); //Јasi na magiк?
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_06_04"); //Myњl№ tylko o zysku. Wiedza to dla nich tylko narzкdzie.
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_07_04"); //Kaїdy mag przecieї podlega krуlowi.
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_08_04"); //Niektуrym to pasuje. Ktoњ za nich decyduje, a pіac№ wіasn№ gіow№.
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_09_04"); //A ja mam swoj№ gіowк i starczy mi tej jednej. Byle nad ni№ zapanowaж.
+	AI_Output(hero, self, "DIA_HERMIT_ASCETIC_STORY_10_15"); //Wiкc odszedіeњ z miasta?
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_11_04"); //Odszedіem, odszedіem, odszedіem. Dawno temu. Urz№dziіem siк tutaj.
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_12_04"); //Jeszcze wtedy t№ drog№ jeџdziіy karawany. Handlowaіy.
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_13_04"); //Potem ziemia siк trzкsіa i trzкsіa. Kamienie, fale.
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_14_04"); //I tyle. Przestali tкdy jeџdziж.
+	AI_Output(hero, self, "DIA_HERMIT_ASCETIC_STORY_15_15"); //I mieszkasz tu zupeіnie sam?
+	AI_Output(self, other, "DIA_HERMIT_ASCETIC_STORY_16_04"); //A mnie tak dobrze.
 };
 
 // Alchemy: each recipe consumes one batch and produces one extract.
-const string ALCHEMY_STR_RECIPE = "Зелье силы +5 (3x Горный мох, 3x Семя бука)";
-const string ALCHEMY_DEX_RECIPE = "Зелье ловкости +5 (3x Огневая колючка, 3x Семя бука)";
+const string ALCHEMY_STR_RECIPE = "Mikstura siіy +5 (3x Gуrski mech, 3x Nasienie czerwonego buka)";
+const string ALCHEMY_DEX_RECIPE = "Mikstura zrкcznoњci +5 (3x Ogniocierс, 3x Nasienie czerwonego buka)";
 const string ALCHEMY_UNAVAILABLE = "(X) ";
 
 instance DIA_Hermit_AlchemyAsk (C_INFO)
@@ -156,7 +156,7 @@ instance DIA_Hermit_AlchemyAsk (C_INFO)
 	information = DIA_Hermit_AlchemyAsk_Info;
 	permanent = false;
 	important = false;
-	description = "Ты разбираешься в алхимии?";
+	description = "Znasz siк na alchemii?";
 };
 
 func int DIA_Hermit_AlchemyAsk_Condition()
@@ -166,11 +166,11 @@ func int DIA_Hermit_AlchemyAsk_Condition()
 
 func void DIA_Hermit_AlchemyAsk_Info()
 {
-	AI_Output(hero, self, "DIA_HERMIT_ALCHEMY_ASK_00_15"); //Ты разбираешься в алхимии?
-	AI_Output(self, other, "DIA_HERMIT_ALCHEMY_ASK_01_04"); //Ну а как иначе?
-	AI_Output(self, other, "DIA_HERMIT_ALCHEMY_ASK_02_04"); //Земля меня кормит и лечит, и сил дает. И тебе могу настойку сварить.
-	AI_Output(self, other, "DIA_HERMIT_ALCHEMY_ASK_03_04"); //Ты семена бука пройдись, поищи. Они любой экстракт усилят!
-	AI_Output(self, other, "DIA_HERMIT_ALCHEMY_ASK_04_04"); //Можно, конечно, и сырой мох жевать - если нравится.
+	AI_Output(hero, self, "DIA_HERMIT_ALCHEMY_ASK_00_15"); //Znasz siк na alchemii?
+	AI_Output(self, other, "DIA_HERMIT_ALCHEMY_ASK_01_04"); //A jakїe by inaczej?
+	AI_Output(self, other, "DIA_HERMIT_ALCHEMY_ASK_02_04"); //Ziemia mnie їywi, leczy i daje mi siік. Tobie teї mogк uwarzyж miksturк.
+	AI_Output(self, other, "DIA_HERMIT_ALCHEMY_ASK_03_04"); //Rozejrzyj siк za nasionami czerwonego buka. Wzmocni№ kaїdy wyci№g!
+	AI_Output(self, other, "DIA_HERMIT_ALCHEMY_ASK_04_04"); //Moїna teї їuж surowy mech, jak kto lubi.
 };
 
 instance DIA_Hermit_Alchemy (C_INFO)
@@ -180,7 +180,7 @@ instance DIA_Hermit_Alchemy (C_INFO)
     condition = DIA_Hermit_Alchemy_Condition;
     information = DIA_Hermit_Alchemy_Info;
     permanent = true;
-    description = "Свари мне...";
+    description = "Uwarz mi...";
 };
 
 func int DIA_Hermit_Alchemy_Condition()
@@ -248,7 +248,7 @@ func void DIA_Hermit_Alchemy_AddOptions()
 
 func void DIA_Hermit_Alchemy_Info()
 {
-    AI_Output(hero, self, "DIA_HERMIT_ALCHEMY_COOK_ME_00_15"); //Свари мне...
+    AI_Output(hero, self, "DIA_HERMIT_ALCHEMY_COOK_ME_00_15"); //Uwarz mi...
 	DIA_Hermit_Alchemy_AddOptions();
 };
 
@@ -260,7 +260,7 @@ func void DIA_Hermit_Alchemy_Back()
 func void DIA_Hermit_Alchemy_CookStr()
 {
     var int missingIngredient;
-    AI_Output(hero, self, "DIA_HERMIT_ALCHEMY_COOK_STR_00_15"); //Зелье силы
+    AI_Output(hero, self, "DIA_HERMIT_ALCHEMY_COOK_STR_00_15"); //Miksturк siіy
 
     missingIngredient = DIA_Hermit_Alchemy_GetMissingStr();
     if (missingIngredient == ALCHEMY_MISSING_NONE)
@@ -272,15 +272,15 @@ func void DIA_Hermit_Alchemy_CookStr()
     }
     else
     {
-        AI_Output(self, other, "DIA_HERMIT_ALCHEMY_NOT_ENOUGH_INGREDIENTS_00_04"); //Тут не хватает ингредиентов!
+        AI_Output(self, other, "DIA_HERMIT_ALCHEMY_NOT_ENOUGH_INGREDIENTS_00_04"); //Brakuje skіadnikуw!
 
         if (missingIngredient == ALCHEMY_MISSING_BASE)
         {
-            AI_Output(self, other, "DIA_HERMIT_ALCHEMY_SEEK_MOSS_00_04"); //Мха еще набери!
+            AI_Output(self, other, "DIA_HERMIT_ALCHEMY_SEEK_MOSS_00_04"); //Nazbieraj jeszcze mchu!
         }
         else
         {
-            AI_Output(self, other, "DIA_HERMIT_ALCHEMY_SEEK_SEEDS_00_04"); //Семена бука нужны.
+            AI_Output(self, other, "DIA_HERMIT_ALCHEMY_SEEK_SEEDS_00_04"); //Potrzeba nasion czerwonego buka.
         };
     };
 
@@ -290,7 +290,7 @@ func void DIA_Hermit_Alchemy_CookStr()
 func void DIA_Hermit_Alchemy_CookDex()
 {
     var int missingIngredient;
-    AI_Output(hero, self, "DIA_HERMIT_ALCHEMY_COOK_DEX_00_15"); //Зелье ловкости
+    AI_Output(hero, self, "DIA_HERMIT_ALCHEMY_COOK_DEX_00_15"); //Miksturк zrкcznoњci
 
     missingIngredient = DIA_Hermit_Alchemy_GetMissingDex();
     if (missingIngredient == ALCHEMY_MISSING_NONE)
@@ -302,15 +302,15 @@ func void DIA_Hermit_Alchemy_CookDex()
     }
     else
     {
-        AI_Output(self, other, "DIA_HERMIT_ALCHEMY_NOT_ENOUGH_INGREDIENTS_00_04"); //Тут не хватает ингредиентов!
+        AI_Output(self, other, "DIA_HERMIT_ALCHEMY_NOT_ENOUGH_INGREDIENTS_00_04"); //Brakuje skіadnikуw!
 
         if (missingIngredient == ALCHEMY_MISSING_BASE)
         {
-            AI_Output(self, other, "DIA_HERMIT_ALCHEMY_SEEK_BERRY_00_04"); //Ягод надо больше набрать!
+            AI_Output(self, other, "DIA_HERMIT_ALCHEMY_SEEK_BERRY_00_04"); //Trzeba wiкcej jagуd!
         }
         else
         {
-            AI_Output(self, other, "DIA_HERMIT_ALCHEMY_SEEK_SEEDS_00_04"); //Семена бука нужны.
+            AI_Output(self, other, "DIA_HERMIT_ALCHEMY_SEEK_SEEDS_00_04"); //Potrzeba nasion czerwonego buka.
         };
     };
 

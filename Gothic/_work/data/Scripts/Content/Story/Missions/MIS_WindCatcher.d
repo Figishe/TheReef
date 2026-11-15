@@ -10,7 +10,7 @@ instance DIA_Hermit_WindcatcherWhatWings (C_INFO)
 	information	= DIA_Hermit_WindcatcherWhatWings_Info;
 	permanent	= false;
 	important 	= false;
-	description	= "О каких крыльях ты говоришь?";
+	description	= "O jakich skrzydіach mуwisz?";
 };
 
 func int DIA_Hermit_WindcatcherWhatWings_Condition()
@@ -23,27 +23,27 @@ func void LearnHowToGetBFWings()
 	Wld_InsertNpc(Bloodfly, "WINDCATCHER_BLOODFLY_01");
 	Wld_InsertNpc(Bloodfly, "WINDCATCHER_BLOODFLY_02");
 	Wld_InsertNpc(Bloodfly, "WINDCATCHER_BLOODFLY_03");
-	PrintScreen	("Обучен удалению крыльев", -1,-1,"FONT_OLD_20_WHITE.TGA",2);	
+	PrintScreen	("Umiesz juї pozyskiwaж skrzydіa krwiopijcуw", -1,-1,"FONT_OLD_20_WHITE.TGA",2);
 };
 
 func void DIA_Hermit_WindcatcherWhatWings_Info()
 {
 	MIS_WindCatcher_LogHerbsAndWingsRelation();
 
-	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_00_15"); //О каких крыльях ты говоришь?
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_01_04"); //Ловец ветра! Он из крыльев.
-	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_02_15"); //Ловец ветра?
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_03_04"); //Да, да, показывает ветер! Но нужны крылья.
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_04_04"); //Старый истрепался. Никуда не годится.
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_05_04"); //А шершни опасные! Яд сильный!
-	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_06_15"); //Ты делаешь эти штуки из крыльев шершней?
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_07_04"); //Да, из них! Берешь да вырываешь крылья! Они тонкие, прочные.
-	AI_LogToDiary(TOPIC_WINGS, "Он делает ловцы ветра из крыльев шершней. Хочет сделать новый - на это ему и нужны крылья.");
-	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_08_15"); //Никогда бы не подумал, что их крылья кому-то полезны.
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_09_04"); //Все полезно, что в рот полезло.
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_10_04"); //У озера шершней полно. Прям вот рой!
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_11_04"); //Но там паскудный ящер поселился. Проходу не дает. Изжарит до костей.
-	AI_LogToDiary(TOPIC_WINGS, "Шершни водятся у озера. Сам отшельник не может подойти к озеру из-за огненного ящера.");
+	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_00_15"); //O jakich skrzydіach mуwisz?
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_01_04"); //Јapacz wiatru! Ze skrzydeі siк go robi.
+	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_02_15"); //Јapacz wiatru?
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_03_04"); //Tak, tak, pokazuje, sk№d wieje! Ale trzeba skrzydeі.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_04_04"); //Stary siк postrzкpiі. Do niczego siк nie nadaje.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_05_04"); //A krwiopijce s№ groџne! Maj№ silny jad!
+	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_06_15"); //Robisz to ze skrzydeі krwiopijcуw?
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_07_04"); //Tak, z nich! Bierzesz i wyrywasz skrzydіa! Cienkie s№, ale mocne.
+	AI_LogToDiary(TOPIC_WINGS, "Pustelnik robi іapacze wiatru ze skrzydeі krwiopijcуw. Potrzebuje skrzydeі, bo chce zrobiж nowy.");
+	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_08_15"); //Nie pomyњlaіbym, їe komuњ siк przydadz№ ich skrzydіa.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_09_04"); //Wszystko siк zda, co siк do gкby da.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_10_04"); //Nad jeziorem aї roi siк od krwiopijcуw! Caіy rуj!
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WHAT_WINGS_11_04"); //Tylko їe paskudny jaszczur siк tam zadomowiі. Nie daje przejњж. Spali ciк na wкgiel.
+	AI_LogToDiary(TOPIC_WINGS, "Krwiopijce їyj№ nad jeziorem. Pustelnik nie moїe siк tam dostaж przez ognistego jaszczura.");
 
 	HermitMutterTheme = MUTTER_WINGS;
 	Knows_GetBFWings = TRUE;
@@ -52,20 +52,20 @@ func void DIA_Hermit_WindcatcherWhatWings_Info()
 
 func void DIA_Hermit_RewardTelekinesis()
 {
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_00_04"); //А я вот свиток написал. Телекинез. Держи, твоим будет.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_00_04"); //A ja tu spisaіem zwуj. Telekineza. Masz, niech bкdzie twуj.
 	B_GiveInvItems(self, other, ItArScrollTelekinesis, 1);
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_01_04"); //Если что силой не возьмется - так хитростью достанется!
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_02_04"); //Думал шершня так тянуть - а тот рыпается, вырывается.
-	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_03_15"); //Благодарю. Может и пригодится мне.
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_04_04"); //Только не надо вот с ним носиться как безумец!
-	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_05_15"); //Да я и подумать не мог...
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_01_04"); //Czego siі№ nie weџmiesz, to sprytem zdobкdziesz!
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_02_04"); //Myњlaіem, їe tak przyci№gnк krwiopijcк, a on siк szarpie i wyrywa.
+	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_03_15"); //Dziкki. Moїe mi siк przyda.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_04_04"); //Tylko nie lataj z nim jak jakiњ obі№kany!
+	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_WINGS_REWARD_SCROLL_05_15"); //Nawet mi to do gіowy nie przyszіo...
 };
 
 func void DIA_Hermit_RewardPermHealthPotion()
 {
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_05_04"); //Вот, держи, поправь здоровье.
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_06_04"); //Пей, пей, я плохого не предлагаю!
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_07_04"); //Из местных трав отвар.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_05_04"); //Masz, podreperuj sobie zdrowie.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_06_04"); //Pij, pij, nic zіego ci nie dajк!
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_07_04"); //Wywar z tutejszych ziуі.
 	B_GiveInvItems(self, other, ItFo_Potion_Health_Perma_02, 1);
 };
 
@@ -77,7 +77,7 @@ instance DIA_Hermit_WindcatcherFirewaranDead (C_INFO)
 	information	= DIA_Hermit_WindcatcherFirewaranDead_Info;
 	permanent	= false;
 	important	= false;
-	description	= "Ящер больше тебя не побеспокоит.";
+	description	= "Jaszczur juї ci nie bкdzie przeszkadzaі.";
 };
 
 func int DIA_Hermit_WindcatcherFirewaranDead_Condition()
@@ -88,20 +88,20 @@ func int DIA_Hermit_WindcatcherFirewaranDead_Condition()
 
 func void DIA_Hermit_WindcatcherFirewaranDead_Info()
 {
-	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_00_15"); //Ящер больше тебя не побеспокоит.
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_01_04"); //А ты что, забил его? Забил?
-	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_02_15"); //Забил.
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_03_04"); //А я бы не посмел. Опасные же твари.
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_04_04"); //Выручил меня. К озеру ведь подход нужен. Благодарен я тебе.
+	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_00_15"); //Jaszczur juї ci nie bкdzie przeszkadzaі.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_01_04"); //A co, zabiіeњ go? Zabiіeњ?
+	AI_Output(hero, self, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_02_15"); //Zabiіem.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_03_04"); //Ja bym siк nie odwaїyі. Groџne to bestie.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_FIREWARAN_DEAD_04_04"); //Pomogіeњ mi. Muszк mieж jak dojњж nad jezioro. Jestem ci wdziкczny.
 	if !Npc_KnowsInfo(hero, DIA_Hermit_WindcatcherDeliverWings)
 	{
-		AI_LogToDiary(TOPIC_WINGS, "Огненного ящера больше нет. Осталось принести отшельнику крылья шершня.");
+		AI_LogToDiary(TOPIC_WINGS, "Ognisty jaszczur nie їyje. Zostaіo mi przynieњж pustelnikowi skrzydіa krwiopijcy.");
 	}
 	else
 	{
 		Log_SetTopicStatus(TOPIC_WINGS, LOG_SUCCESS);
 		MIS_WindCatcher_status = MIS_COMPLETED;
-		AI_LogToDiary(TOPIC_WINGS, "Огненный ящер убит. Теперь отшельник может спокойно ходить к озеру.");
+		AI_LogToDiary(TOPIC_WINGS, "Ognisty jaszczur nie їyje. Pustelnik moїe teraz spokojnie chodziж nad jezioro.");
 	};
 
 	DIA_Hermit_RewardTelekinesis();
@@ -116,7 +116,7 @@ instance DIA_Hermit_WindcatcherDeliverWings (C_INFO)
 	information	= DIA_Hermit_WindcatcherDeliverWings_Info;
 	permanent	= false;
 	important	= false;
-	description = "Я принес тебе крылья шершней.";
+	description = "Przyniosіem ci skrzydіa krwiopijcуw.";
 };
 
 func int DIA_Hermit_WindcatcherDeliverWings_Condition()
@@ -127,24 +127,24 @@ func int DIA_Hermit_WindcatcherDeliverWings_Condition()
 func void DIA_Hermit_WindcatcherDeliverWings_Info()
 {
 	B_GiveInvItems(other, self, ItAt_Bloodfly_01, 2);
-	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_DELIVER_WINGS_00_15"); //Я принес тебе крылья шершней.
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_DELIVER_WINGS_01_04"); //Крылья? Да, да, крылья! Давай сюда!
-	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_DELIVER_WINGS_02_04"); //Будет новый ловец. Старый-то истрепался.
+	AI_Output(other, self, "DIA_HERMIT_WINDCATCHER_DELIVER_WINGS_00_15"); //Przyniosіem ci skrzydіa krwiopijcуw.
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_DELIVER_WINGS_01_04"); //Skrzydіa? Tak, tak, skrzydіa! Dawaj tu!
+	AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_DELIVER_WINGS_02_04"); //Bкdzie nowy іapacz. Bo stary siк postrzкpiі.
 
 	if !Npc_KnowsInfo(hero, DIA_Hermit_WindcatcherFirewaranDead)
 	{
-		AI_LogToDiary(TOPIC_WINGS, "Крылья у отшельника. Теперь осталось разобраться с ящером у озера.");
+		AI_LogToDiary(TOPIC_WINGS, "Pustelnik ma juї skrzydіa. Teraz trzeba siк rozprawiж z jaszczurem nad jeziorem.");
 	}
 	else
 	{
 		Log_SetTopicStatus(TOPIC_WINGS, LOG_SUCCESS);
 		MIS_WindCatcher_status = MIS_COMPLETED;
-		AI_LogToDiary(TOPIC_WINGS, "Я отдал отшельнику два крыла шершня. Он говорит, из них получится новый ловец ветра.");
+		AI_LogToDiary(TOPIC_WINGS, "Daіem pustelnikowi dwa skrzydіa krwiopijcy. Mуwi, їe zrobi z nich nowy іapacz wiatru.");
 	};
 
 	if Npc_KnowsInfo(other, DIA_Hermit_HerbsStolen)
 	{
-		AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_HERBS_TOLERATED_00_04"); //Там взял, тут принес. Равновесие, благодать.
+		AI_Output(self, other, "DIA_HERMIT_WINDCATCHER_HERBS_TOLERATED_00_04"); //Tam wzi№іeњ, tu przyniosіeњ. Rуwnowaga, bіogoњж.
 	};
 
 	DIA_Hermit_RewardPermHealthPotion();
