@@ -121,7 +121,7 @@ func void DIA_Rigger_AscentStatusRigger_Info()
 	}
 	else if Npc_KnowsInfo(hero, DIA_Rigger_AscentFoliantFound)
 	{
-		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_FOOL_02_05"); //Понимаешь, эта книга очень меня беспокоит...
+		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_FOOL_02_05"); //Wiesz, ten tom bardzo mnie niepokoi...
 		AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_GIVE_06_05"); //Можешь сходить, узнать у Барона, что это значит?
 	}
 	else 
@@ -695,10 +695,10 @@ func void DIA_Baron_AscentLevel2LetsGo_Info()
 	AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_LETS_GO_02_10"); //Тогда что же мы медлим? Вперед!
 	if (MIS_Crossbow_status == MIS_ACTIVE)
 	{
-		AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_LETS_GO_03_10"); //Жаль, конечно, что арбалета я лишился. Но что уж теперь об этом.
+		AI_Output(self, other, "DIA_BARON_ASCENT_LEVEL2_LETS_GO_03_10"); //Szkoda tej kuszy. Ale trudno, po sprawie.
 		MIS_Crossbow_status = MIS_FAILED;
 		Log_SetTopicStatus(TOPIC_CROSSBOW, LOG_FAILED);
-		AI_LogToDiary(TOPIC_CROSSBOW, "Мы лезем наверх, к кораблю. Барону придется обойтись без своего арбалета.");
+		AI_LogToDiary(TOPIC_CROSSBOW, "Ruszamy na statek. Baron zostaje bez kuszy.");
 	};
 	
 	AI_Wait(self, 0.3);

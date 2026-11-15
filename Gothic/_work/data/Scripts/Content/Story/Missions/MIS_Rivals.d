@@ -161,7 +161,7 @@ func void MIS_Rivals_Monitor()
 			MIS_Rivals_Status = MIS_ACTIVE;
 			Log_CreateTopic(TOPIC_RIVALS, LOG_MISSION);
 			Log_SetTopicStatus(TOPIC_RIVALS, LOG_RUNNING);
-			AI_LogToDiary(TOPIC_RIVALS, "У корабля объявились двое чужаков. Такие понимают только грубую силу - переговоры бессмысленны. Надо предупредить Барона.");
+			AI_LogToDiary(TOPIC_RIVALS, "Przy statku pojawiіo siк dwуch obcych. Tacy rozumiej№ tylko siік, wiкc nie ma sensu z nimi rozmawiaж. Muszк ostrzec Barona.");
 		};
 		MIS_Rivals_SetPermanentHostile();
 	};
@@ -283,9 +283,9 @@ func int DIA_VagrantLeader_RivalsFirstMeet_Condition()
 func void DIA_VagrantLeader_RivalsFirstMeet_AddChoices()
 {
 	Info_ClearChoices(DIA_VagrantLeader_RivalsFirstMeet);
-	Info_AddChoice(DIA_VagrantLeader_RivalsFirstMeet, "Я не с корабля. Но как раз вот хочу добраться до него.", DIA_VagrantLeader_RivalsHeroLegendReach);
-	Info_AddChoice(DIA_VagrantLeader_RivalsFirstMeet, "Я не с корабля. Так, случайно здесь оказался.", DIA_VagrantLeader_RivalsHeroLegendNaive);
-	Info_AddChoice(DIA_VagrantLeader_RivalsFirstMeet, "Да, мне удалось уцелеть при крушении.", DIA_VagrantLeader_RivalsHeroLegendSurvived);
+	Info_AddChoice(DIA_VagrantLeader_RivalsFirstMeet, "Nie jestem z tego statku. Ale wіaњnie prуbujк siк na niego dostaж.", DIA_VagrantLeader_RivalsHeroLegendReach);
+	Info_AddChoice(DIA_VagrantLeader_RivalsFirstMeet, "Nie jestem z tego statku. Trafiіem tu przypadkiem.", DIA_VagrantLeader_RivalsHeroLegendNaive);
+	Info_AddChoice(DIA_VagrantLeader_RivalsFirstMeet, "Tak, udaіo mi siк przeїyж katastrofк.", DIA_VagrantLeader_RivalsHeroLegendSurvived);
 };
 
 func void DIA_VagrantLeader_RivalsFirstMeet_Info()
@@ -298,19 +298,19 @@ func void DIA_VagrantLeader_RivalsFirstMeet_Info()
 	TRIA_Start();
 
 	TRIA_Next(VagrantLeader);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_FIRST_MEET_00_07"); //Постой-ка! Вот это да, а я думал тут никого и нет.
-	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_FIRST_MEET_01_15"); //Честно говоря, я тоже так думал.
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_FIRST_MEET_02_07"); //А мы...
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_FIRST_MEET_00_07"); //Stуj no! A to dopiero. Myњlaіem, їe nikogo tu nie ma.
+	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_FIRST_MEET_01_15"); //Szczerze mуwi№c, teї tak myњlaіem.
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_FIRST_MEET_02_07"); //A my...
 
 	TRIA_Next(VagrantArcher);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_FIRST_MEET_03_12"); //А мы охотимся тут! Места тут дикие, зверья много непуганного.
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_FIRST_MEET_03_12"); //A my tu polujemy! Dzika okolica, zwierzyny peіno, a ludzi siк jeszcze nie boi.
 
 	TRIA_Next(VagrantLeader);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_FIRST_MEET_04_07"); //Мы-то когда сюда двинули - видим, корабль на скале!
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_FIRST_MEET_05_07"); //А ты, что ли, выживший с корабля?
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_FIRST_MEET_04_07"); //Jak tu szliњmy, patrzymy, a tu statek na skale!
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_FIRST_MEET_05_07"); //A ty co, ocalaіeњ z tego statku?
 	Log_CreateTopic(TOPIC_RIVALS, LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_RIVALS, LOG_RUNNING);
-	AI_LogToDiary(TOPIC_RIVALS, "На мысу встретил двоих. Говорят, что охотятся. Xотели вызнать, не с корабля ли я. Надо предупредить Барона.");
+	AI_LogToDiary(TOPIC_RIVALS, "Na cyplu spotkaіem dwуch ludzi. Mуwi№, їe poluj№. Prуbowali siк dowiedzieж, czy jestem ze statku. Muszк ostrzec Barona.");
 
 	DIA_VagrantLeader_RivalsFirstMeet_AddChoices();
 };
@@ -318,11 +318,11 @@ func void DIA_VagrantLeader_RivalsFirstMeet_Info()
 func void DIA_VagrantLeader_RivalsHeroLegendReach()
 {
 	Info_ClearChoices(DIA_VagrantLeader_RivalsFirstMeet);
-	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_REACH_00_15"); //Я не с корабля. Но как раз вот хочу добраться до него.
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_REACH_01_07"); //До корабля? Думаешь разграбить его, так?
+	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_REACH_00_15"); //Nie jestem z tego statku. Ale wіaњnie prуbujк siк na niego dostaж.
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_REACH_01_07"); //Na statek? Chcesz go ograbiж, co?
 
-	Info_AddChoice(DIA_VagrantLeader_RivalsFirstMeet, "Мы тут с миссией.", DIA_VagrantLeader_RivalsHeroLegendTruth);
-	Info_AddChoice(DIA_VagrantLeader_RivalsFirstMeet, "Почему бы и нет.", DIA_VagrantLeader_RivalsHeroLegendLooting);
+	Info_AddChoice(DIA_VagrantLeader_RivalsFirstMeet, "Mamy tu zadanie.", DIA_VagrantLeader_RivalsHeroLegendTruth);
+	Info_AddChoice(DIA_VagrantLeader_RivalsFirstMeet, "Czemu nie.", DIA_VagrantLeader_RivalsHeroLegendLooting);
 };
 
 func void DIA_VagrantLeader_RivalsHeroLegendTruth()
@@ -331,17 +331,17 @@ func void DIA_VagrantLeader_RivalsHeroLegendTruth()
 	Info_ClearChoices(DIA_VagrantLeader_RivalsFirstMeet);
 	RivalsLegend = RIVALS_LEGEND_TRUTH;
 
-	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_TRUTH_00_15"); //Мы тут с миссией. Нам нужно попасть на корабль и вернуть с него важный груз.
+	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_TRUTH_00_15"); //Mamy tu zadanie. Musimy dostaж siк na statek i odzyskaж waїny іadunek.
 	TRIA_Next(VagrantArcher);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_TRUTH_01_12"); //Мы?
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_TRUTH_01_12"); //My?
 	TRIA_Next(VagrantLeader);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_TRUTH_02_07"); //С миссией, говоришь? И что за груз такой?
-	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_TRUTH_03_15"); //Да я и сам не знаю деталей, если честно.
-	AI_LogToDiary(TOPIC_RIVALS, "Я сказал им правду - что я тут не один и что у нас тайная миссия. И что я и сам не знаю всех деталей. Как ни странно, их устроил такой ответ.");
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_TRUTH_04_07"); //Ну ты даешь!
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_TRUTH_05_07"); //Ладно, не хочешь рассказывать - не надо.
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_TRUTH_02_07"); //Zadanie, powiadasz? A co to za іadunek?
+	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_TRUTH_03_15"); //Szczerze mуwi№c, sam nie znam szczegуіуw.
+	AI_LogToDiary(TOPIC_RIVALS, "Powiedziaіem im prawdк, їe nie jestem tu sam i їe mamy tajne zadanie. Sam zreszt№ nie znam wszystkich szczegуіуw. O dziwo, ta odpowiedџ im wystarczyіa.");
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_TRUTH_04_07"); //No, piкknie!
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_TRUTH_05_07"); //Dobra, nie chcesz mуwiж, to nie mуw.
 	TRIA_Next(VagrantArcher);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_TRUTH_06_12"); //Хватит болтать. Нужно идти на зверя.
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_TRUTH_06_12"); //Dosyж gadania. Czas ruszyж na zwierzynк.
 
 	TRIA_Next(VagrantLeader);
 	TRIA_Finish();
@@ -354,17 +354,17 @@ func void DIA_VagrantLeader_RivalsHeroLegendLooting()
 	Info_ClearChoices(DIA_VagrantLeader_RivalsFirstMeet);
 	RivalsLegend = RIVALS_LEGEND_LOOTING;
 
-	AI_Output(other, self, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_LOOTING_00_15"); //На корабле нетронутый груз. Почему бы и нет.
+	AI_Output(other, self, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_LOOTING_00_15"); //Јadunek na statku jest nietkniкty. Czemu nie.
 	TRIA_Next(VagrantArcher);
-	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_LOOTING_01_12"); //И как же ты доберешься до него? Он же на скалах.
-	AI_Output(other, self, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_LOOTING_02_15"); //С нами канатчик. Он уж проложит путь.
+	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_LOOTING_01_12"); //I jak siк do niego dostaniesz? Przecieї statek tkwi na skaіach.
+	AI_Output(other, self, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_LOOTING_02_15"); //Jest z nami powroџnik. On znajdzie sposуb, їeby siк tam dostaж.
 	TRIA_Next(VagrantLeader);
-	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_LOOTING_03_07"); //Так ты не один?
+	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_LOOTING_03_07"); //To nie jesteњ sam?
 	TRIA_Next(VagrantArcher);
-	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_LOOTING_04_12"); //Вы мародеры? У груза ведь есть владелец.
-	AI_Output(other, self, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_LOOTING_05_15"); //Владелец уже на дне морском кормит рыб.
-	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_LOOTING_06_12"); //Ну ты даешь!
-	AI_LogToDiary(TOPIC_RIVALS, "Я прикинулся мародером. Лучше так, чем рассказывать про тайную миссию, о которой я и сам знаю не сильно больше.");
+	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_LOOTING_04_12"); //Jesteњcie szabrownikami? Przecieї ten іadunek ma wіaњciciela.
+	AI_Output(other, self, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_LOOTING_05_15"); //Wіaњciciel juї karmi ryby na dnie morza.
+	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_LOOTING_06_12"); //No, piкknie!
+	AI_LogToDiary(TOPIC_RIVALS, "Podaіem siк za szabrownika. Lepsze to niї opowiadanie o tajnym zadaniu, o ktуrym sam niewiele wiкcej wiem.");
 
 	TRIA_Next(VagrantLeader);
 	TRIA_Finish();
@@ -375,10 +375,10 @@ func void DIA_VagrantLeader_RivalsAttackHeroInCamp()
 {
 
 	TRIA_Next(VagrantLeader);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_ATTACK_HERO_IN_CAMP_00_07"); //Вот так, значит?
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_ATTACK_HERO_IN_CAMP_01_07"); //Ну что?
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_ATTACK_HERO_IN_CAMP_00_07"); //A wiкc tak?
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_ATTACK_HERO_IN_CAMP_01_07"); //No i co?
 	TRIA_Next(VagrantArcher);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_ATTACK_HERO_IN_CAMP_02_12"); //Пора кончать с этим.
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_ATTACK_HERO_IN_CAMP_02_12"); //Czas z tym skoсczyж.
 	TRIA_Finish();
 	AI_StopProcessInfos(self);
 	AI_Function(hero, MIS_Rivals_StartInitialFightDelayed);
@@ -390,15 +390,15 @@ func void DIA_VagrantLeader_RivalsHeroLegendNaive()
 	Info_ClearChoices(DIA_VagrantLeader_RivalsFirstMeet);
 	RivalsLegend = RIVALS_LEGEND_NAIVE;
 
-	AI_Output(other, self, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_NAIVE_00_15"); //Я не с корабля. Так, случайно здесь оказался.
+	AI_Output(other, self, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_NAIVE_00_15"); //Nie jestem z tego statku. Trafiіem tu przypadkiem.
 	TRIA_Next(VagrantArcher);
-	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_NAIVE_01_12"); //Случайно? Здесь?
+	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_NAIVE_01_12"); //Przypadkiem? Tutaj?
 	TRIA_Next(VagrantLeader);
-	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_NAIVE_02_07"); //Сюда случайно не забредают.
-	AI_Output(other, self, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_NAIVE_03_15"); //Значит, мне особенно повезло.
+	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_NAIVE_02_07"); //Tutaj nikt nie trafia przypadkiem.
+	AI_Output(other, self, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_NAIVE_03_15"); //To musiaіem mieж wyj№tkowe szczкњcie.
 	TRIA_Next(VagrantArcher);
-	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_NAIVE_04_12"); //Это как посмотреть.
-	AI_LogToDiary(TOPIC_RIVALS, "Я прикинулся дурачком. Сказал, что просто мимо проходил. А они, похоже, готовы напасть на первого встречного.");
+	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_HERO_LEGEND_NAIVE_04_12"); //Jak na to spojrzeж.
+	AI_LogToDiary(TOPIC_RIVALS, "Udaіem gіupka. Powiedziaіem, їe tylko tкdy przechodziіem. Wygl№da na to, їe zaatakowaliby pierwszego lepszego przechodnia.");
 
 	DIA_VagrantLeader_RivalsAttackHeroInCamp();
 };
@@ -407,17 +407,17 @@ func void DIA_VagrantLeader_RivalsHeroLegendSurvived()
 {
 
 	Info_ClearChoices(DIA_VagrantLeader_RivalsFirstMeet);
-	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_SURVIVED_00_15"); //Да, мне удалось уцелеть при крушении.
+	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_SURVIVED_00_15"); //Tak, udaіo mi siк przeїyж katastrofк.
 	TRIA_Next(VagrantLeader);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_SURVIVED_01_07"); //И ни царапины! Вот это удача!
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_SURVIVED_01_07"); //I ani zadrapania! Ale masz szczкњcie!
 	TRIA_Next(VagrantArcher);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_SURVIVED_02_12"); //А что случилось-то с кораблем?
-	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_SURVIVED_03_15"); //Так вон шторм какой был! Нас и забросило на рифы.
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_SURVIVED_02_12"); //A co siк wіaњciwie staіo ze statkiem?
+	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_SURVIVED_03_15"); //Taki sztorm byі! Rzuciіo nas na rafк.
 	TRIA_Next(VagrantLeader);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_SURVIVED_04_07"); //И сколько ваших еще выжило?
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_SURVIVED_04_07"); //A ilu was jeszcze przeїyіo?
 
-	Info_AddChoice(DIA_VagrantLeader_RivalsFirstMeet, "Выживших много.", DIA_VagrantLeader_RivalsHeroLegendWreckMoreSurvivors);
-	Info_AddChoice(DIA_VagrantLeader_RivalsFirstMeet, "А выжил я один.", DIA_VagrantLeader_RivalsHeroLegendWreckOnlySurvivor);
+	Info_AddChoice(DIA_VagrantLeader_RivalsFirstMeet, "Wielu przeїyіo.", DIA_VagrantLeader_RivalsHeroLegendWreckMoreSurvivors);
+	Info_AddChoice(DIA_VagrantLeader_RivalsFirstMeet, "Tylko ja przeїyіem.", DIA_VagrantLeader_RivalsHeroLegendWreckOnlySurvivor);
 };
 
 func void DIA_VagrantLeader_RivalsHeroLegendWreckMoreSurvivors()
@@ -425,12 +425,12 @@ func void DIA_VagrantLeader_RivalsHeroLegendWreckMoreSurvivors()
 	Info_ClearChoices(DIA_VagrantLeader_RivalsFirstMeet);
 	RivalsLegend = RIVALS_LEGEND_SURVIVORS;
 
-	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_MORE_SURVIVORS_00_15"); //Выживших много. Повезло, что корабль не развалился прямо в воде.
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_MORE_SURVIVORS_01_07"); //И где же остальные?
-	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_MORE_SURVIVORS_02_15"); //Остались в лагере. Я пошел вперед осмотреться.
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_MORE_SURVIVORS_03_12"); //Помощь нужна?
-	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_MORE_SURVIVORS_04_15"); //Мы сами справимся. Все не так плохо.
-	AI_LogToDiary(TOPIC_RIVALS, "Я прикинулся одним из выживших с корабля. Пусть лучше думают, что они не одни тут.");
+	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_MORE_SURVIVORS_00_15"); //Wielu przeїyіo. Caіe szczкњcie, їe statek siк nie rozpadі, pуki byі na wodzie.
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_MORE_SURVIVORS_01_07"); //A gdzie reszta?
+	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_MORE_SURVIVORS_02_15"); //Zostali w obozie. Poszedіem przodem siк rozejrzeж.
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_MORE_SURVIVORS_03_12"); //Potrzebujecie pomocy?
+	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_MORE_SURVIVORS_04_15"); //Sami sobie poradzimy. Nie jest tak џle.
+	AI_LogToDiary(TOPIC_RIVALS, "Podaіem siк za jednego z rozbitkуw. Niech myњl№, їe jest nas tu wiкcej.");
 
 	TRIA_Finish();
 	AI_StopProcessInfos(self);
@@ -442,15 +442,15 @@ func void DIA_VagrantLeader_RivalsHeroLegendWreckOnlySurvivor()
 	Info_ClearChoices(DIA_VagrantLeader_RivalsFirstMeet);
 	RivalsLegend = RIVALS_LEGEND_ALONE;
 
-	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_ONLY_SURVIVOR_00_15"); //А выжил я один. Повезло мне.
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_ONLY_SURVIVOR_01_07"); //Один-одинешенек?
-	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_ONLY_SURVIVOR_02_15"); //Как видишь.
+	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_ONLY_SURVIVOR_00_15"); //Tylko ja przeїyіem. Miaіem szczкњcie.
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_ONLY_SURVIVOR_01_07"); //Caіkiem sam?
+	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_ONLY_SURVIVOR_02_15"); //Jak widzisz.
 	TRIA_Next(VagrantArcher);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_ONLY_SURVIVOR_03_12"); //Да ты само везение!
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_ONLY_SURVIVOR_03_12"); //Ale z ciebie szczкњciarz!
 	TRIA_Next(VagrantLeader);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_ONLY_SURVIVOR_04_07"); //И никто не знает, что ты здесь?
-	AI_LogToDiary(TOPIC_RIVALS, "Я прикинулся единственным выжившим с корабля. Похоже, зря.");
-	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_ONLY_SURVIVOR_05_15"); //А тебе какая разница?
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_ONLY_SURVIVOR_04_07"); //I nikt nie wie, їe tu jesteњ?
+	AI_LogToDiary(TOPIC_RIVALS, "Podaіem siк za jedynego ocalaіego ze statku. Chyba niepotrzebnie.");
+	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_HERO_LEGEND_WRECK_ONLY_SURVIVOR_05_15"); //A co ciк to obchodzi?
 
 	DIA_VagrantLeader_RivalsAttackHeroInCamp();
 };
@@ -468,7 +468,7 @@ instance DIA_Hermit_RivalsHermitComment (C_INFO)
 	information = DIA_Hermit_RivalsHermitComment_Info;
 	permanent = false;
 	important = false;
-	description = "Недалеко на мысу встали охотники.";
+	description = "Niedaleko, na cyplu, rozbili siк myњliwi.";
 };
 
 func int DIA_Hermit_RivalsHermitComment_Condition()
@@ -480,12 +480,12 @@ func int DIA_Hermit_RivalsHermitComment_Condition()
 
 func void DIA_Hermit_RivalsHermitComment_Info()
 {
-	AI_Output(hero, self, "DIA_HERMIT_RIVALS_HERMIT_COMMENT_00_15"); //Недалеко на мысу встали охотники.
-	AI_Output(self, other, "DIA_HERMIT_RIVALS_HERMIT_COMMENT_01_04"); //Охотников тут не бывает.
-	AI_Output(hero, self, "DIA_HERMIT_RIVALS_HERMIT_COMMENT_02_15"); //Говорят, пришли, потому что местность дикая и зверья много.
-	AI_Output(self, other, "DIA_HERMIT_RIVALS_HERMIT_COMMENT_03_04"); //Люди всякое говорят. А ты слушай больше!
-	AI_Output(self, other, "DIA_HERMIT_RIVALS_HERMIT_COMMENT_04_04"); //Как знал - сбегутся на корабль этот. Как знал ведь!
-	AI_LogToDiary(TOPIC_RIVALS, "Отшельник говорит, что охотников в этих краях не бывает. Считает, что сбежались на корабль за добычей.");
+	AI_Output(hero, self, "DIA_HERMIT_RIVALS_HERMIT_COMMENT_00_15"); //Niedaleko, na cyplu, rozbili siк myњliwi.
+	AI_Output(self, other, "DIA_HERMIT_RIVALS_HERMIT_COMMENT_01_04"); //Myњliwych tu nie bywa.
+	AI_Output(hero, self, "DIA_HERMIT_RIVALS_HERMIT_COMMENT_02_15"); //Mуwi№, їe przyszli, bo okolica dzika i zwierzyny duїo.
+	AI_Output(self, other, "DIA_HERMIT_RIVALS_HERMIT_COMMENT_03_04"); //Ludzie rуїne rzeczy mуwi№. A ty іykasz wszystko, co ci powiedz№!
+	AI_Output(self, other, "DIA_HERMIT_RIVALS_HERMIT_COMMENT_04_04"); //Wiedziaіem, їe siк zlec№ do tego statku. Wiedziaіem!
+	AI_LogToDiary(TOPIC_RIVALS, "Pustelnik mуwi, їe w tych stronach nie bywa myњliwych. Uwaїa, їe przyszli po іup ze statku.");
 };
 
 func int MIS_Rivals_BaronInitialReportTold()
@@ -502,7 +502,7 @@ instance DIA_Baron_RivalsInitialPeaceful (C_INFO)
 	information = DIA_Baron_RivalsNotifyPeaceful;
 	permanent = false;
 	important = false;
-	description = "Я встретил двух охотников.";
+	description = "Spotkaіem dwуch myњliwych.";
 };
 
 func int DIA_Baron_RivalsInitialPeaceful_Condition()
@@ -522,7 +522,7 @@ instance DIA_Baron_RivalsInitialAggressive (C_INFO)
 	information = DIA_Baron_RivalsNotifyAggressive;
 	permanent = false;
 	important = false;
-	description = "Я встретил двух бродяг.";
+	description = "Spotkaіem dwуch wіуczкgуw.";
 };
 
 func int DIA_Baron_RivalsInitialAggressive_Condition()
@@ -542,7 +542,7 @@ instance DIA_Baron_RivalsComments (C_INFO)
 	information = DIA_Baron_RivalsComments_Info;
 	permanent = true;
 	important = false;
-	description = "Насчет бродяг...";
+	description = "Co do wіуczкgуw...";
 };
 
 func int DIA_Baron_RivalsComments_CheckChoices(var int addChoices)
@@ -562,7 +562,7 @@ func int DIA_Baron_RivalsComments_CheckChoices(var int addChoices)
 		hasChoices = true;
 		if addChoices
 		{
-			Info_AddChoice(DIA_Baron_RivalsComments, "Они нас не побеспокоят.", DIA_Baron_RivalsNotifyAggressiveDefeated);
+			Info_AddChoice(DIA_Baron_RivalsComments, "Nie bкd№ nam przeszkadzaж.", DIA_Baron_RivalsNotifyAggressiveDefeated);
 		};
 	};
 
@@ -573,7 +573,7 @@ func int DIA_Baron_RivalsComments_CheckChoices(var int addChoices)
 		hasChoices = true;
 		if addChoices
 		{
-			Info_AddChoice(DIA_Baron_RivalsComments, "Они наблюдают за нами.", DIA_Baron_RivalsNotifySpy);
+			Info_AddChoice(DIA_Baron_RivalsComments, "Obserwuj№ nas.", DIA_Baron_RivalsNotifySpy);
 		};
 	};
 
@@ -588,7 +588,7 @@ func int DIA_Baron_RivalsComments_Condition()
 
 func void DIA_Baron_RivalsComments_Info()
 {
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_COMMENT_MORE_00_15"); //Насчет бродяг...
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_COMMENT_MORE_00_15"); //Co do wіуczкgуw...
 	DIA_Baron_RivalsComments_CheckChoices(true);
 };
 
@@ -600,25 +600,25 @@ func void DIA_Baron_RivalsComments_Back()
 func void DIA_Baron_RivalsNotifyPeaceful()
 {
 	Info_ClearChoices(DIA_Baron_RivalsComments);
-	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_PEACEFUL_00_15"); //Я встретил двух охотников.
-	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_PEACEFUL_01_10"); //Охотников? Откуда здесь охотники?
-	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_PEACEFUL_02_15"); //Не знаю, с запада пришли?
-	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_PEACEFUL_03_10"); //Нам тут лишние глаза не нужны. Оставь этих бродяг в покое.
-	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_PEACEFUL_04_10"); //Если попробуют сунуться к кораблю - придется объяснить им, что их тут не ждут.
-	AI_LogToDiary(TOPIC_RIVALS, "Я рассказал Барону об охотниках. Он велел оставить их в покое, по крайней мере до момента, пока они сами не сунутся к кораблю.");
+	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_PEACEFUL_00_15"); //Spotkaіem dwуch myњliwych.
+	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_PEACEFUL_01_10"); //Myњliwych? Sk№d tu siк wziкli?
+	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_PEACEFUL_02_15"); //Nie wiem, moїe przyszli z zachodu?
+	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_PEACEFUL_03_10"); //Nie potrzebujemy tu wњcibskich oczu. Zostaw tych wіуczкgуw w spokoju.
+	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_PEACEFUL_04_10"); //Jeњli sprуbuj№ siк dobraж do statku, trzeba im bкdzie wyjaњniж, їe nikt tu na nich nie czeka.
+	AI_LogToDiary(TOPIC_RIVALS, "Opowiedziaіem Baronowi o myњliwych. Kazaі zostawiж ich w spokoju, przynajmniej dopуki sami nie sprуbuj№ siк dostaж na statek.");
 
 };
 
 func void DIA_Baron_RivalsNotifySpy()
 {
 	Info_ClearChoices(DIA_Baron_RivalsComments);
-	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_SPY_00_15"); //Они наблюдают за нами.
-	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_SPY_01_10"); //Какого хрена им нужно?
-	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_SPY_02_15"); //Говорят, идут по следу глорха.
-	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_SPY_03_15"); //Но между делом и посматривают, как Канат лезет.
-	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_SPY_04_10"); //Ничего хорошего для нас. Как минимум - лишние глаза. А может и сами они мародеры.
-	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_SPY_05_10"); //Я вот больше во второе верю. Будь начеку.
-	AI_LogToDiary(TOPIC_RIVALS, "Барон тоже думает, что эти двое - мародеры, пришедшие разграбить корабль. Теперь они знают, где Канат прокладывает путь. Стоит смотреть в оба.");
+	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_SPY_00_15"); //Obserwuj№ nas.
+	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_SPY_01_10"); //Czego oni, do cholery, chc№?
+	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_SPY_02_15"); //Mуwi№, їe tropi№ zкbacza.
+	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_SPY_03_15"); //Ale przy okazji patrz№, jak Wкzeі siк wspina.
+	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_SPY_04_10"); //Nic dobrego dla nas. W najlepszym razie wњcibscy gapie. A moїe sami s№ szabrownikami.
+	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_SPY_05_10"); //Stawiam na to drugie. Miej siк na bacznoњci.
+	AI_LogToDiary(TOPIC_RIVALS, "Baron teї s№dzi, їe ci dwaj to szabrownicy, ktуrzy przyszli ograbiж statek. Wiedz№ juї, ktуrкdy Wкzeі wytycza drogк. Trzeba mieж oczy szeroko otwarte.");
 
 	RivalsBaronSpyCommentDone = true;
 };
@@ -626,13 +626,13 @@ func void DIA_Baron_RivalsNotifySpy()
 func void DIA_Baron_RivalsNotifyAggressiveDefeated()
 {
 	Info_ClearChoices(DIA_Baron_RivalsComments);
-	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_DEFEATED_00_15"); //Они нас не побеспокоят. Я позаботился об этом.
-	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_DEFEATED_01_10"); //Ты? В одиночку одолел двоих?
-	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_DEFEATED_02_15"); //Это было непросто, но тут уж либо они, либо я.
-	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_DEFEATED_03_10"); //Надеюсь, ты не морочишь мне голову выдумками.
-	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_DEFEATED_04_10"); //Но если все и правда так - это вызывает уважение.
+	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_DEFEATED_00_15"); //Nie bкd№ nam przeszkadzaж. Zadbaіem o to.
+	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_DEFEATED_01_10"); //Ty? Sam pokonaіeњ dwуch?
+	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_DEFEATED_02_15"); //Јatwo nie byіo, ale w grк wchodziіo moje їycie.
+	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_DEFEATED_03_10"); //Mam nadziejк, їe nie karmisz mnie bajkami.
+	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_DEFEATED_04_10"); //Ale jeњli naprawdк tak byіo, to zasіugujesz na szacunek.
 	Log_SetTopicStatus(TOPIC_RIVALS, LOG_SUCCESS);
-	AI_LogToDiary(TOPIC_RIVALS, "Я справился с бродягами сам и доложил об этом Барону. Одной заботой меньше.");
+	AI_LogToDiary(TOPIC_RIVALS, "Sam rozprawiіem siк z wіуczкgami i zdaіem z tego sprawк Baronowi. O jeden kіopot mniej.");
 
 	RivalsBaronEarlyDefeatCommentDone = true;
 	MIS_Rivals_Status = MIS_COMPLETED;
@@ -641,25 +641,25 @@ func void DIA_Baron_RivalsNotifyAggressiveDefeated()
 func void DIA_Baron_RivalsNotifyAggressive()
 {
 	Info_ClearChoices(DIA_Baron_RivalsComments);
-	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_00_15"); //Я встретил двух бродяг.
+	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_00_15"); //Spotkaіem dwуch wіуczкgуw.
 	if Npc_KnowsInfo(hero, DIA_VagrantLeader_RivalsFirstMeet) || Npc_KnowsInfo(hero, DIA_VagrantLeader_RivalsSpyFirstMeet)
 	{
-		AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_01_15"); //Они пытались вызнать о корабле, а потом напали на меня.
+		AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_01_15"); //Prуbowali mnie wypytaж o statek, a potem mnie zaatakowali.
 	};
-	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_02_15"); //В общем, я с ними не поладил. Завязалась драка.
-	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_03_10"); //Кто бы мог подумать? Мародеры уже здесь.
+	AI_Output(hero, self, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_02_15"); //Krуtko mуwi№c, nie dogadaliњmy siк. Doszіo do bуjki.
+	AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_03_10"); //Kto by pomyњlaі? Szabrownicy juї tu s№.
 	if (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT_BY_PC)
 	{
 		DIA_Baron_RivalsNotifyAggressiveDefeated();
 	}
 	else
 	{
-		AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_RUNAWAY_00_10"); //И ты сбежал?
-		AI_Output(other, self, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_RUNAWAY_01_15"); //Их было двое.
-		AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_RUNAWAY_02_10"); //Надеюсь, ты теперь понимаешь, что разгуливать тут одному не стоит.
-		AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_RUNAWAY_03_10"); //А если они сунутся ближе - придется их встретить с оружием наготове.
-		AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_RUNAWAY_04_10"); //Дорога просматривается хорошо. Тут они не проскочат незаметно.
-		AI_LogToDiary(TOPIC_RIVALS, "Я предупредил Барона о драке. Он присмотрит за дорогой к лагерю. Если бродяги сунутся к кораблю - встретим с оружием.");
+		AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_RUNAWAY_00_10"); //I uciekіeњ?
+		AI_Output(other, self, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_RUNAWAY_01_15"); //Byіo ich dwуch.
+		AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_RUNAWAY_02_10"); //Mam nadziejк, їe teraz rozumiesz, czemu lepiej nie wіуczyж siк tu samemu.
+		AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_RUNAWAY_03_10"); //A jeњli siк tu zbliї№, powitamy ich z broni№ w rкku.
+		AI_Output(self, other, "DIA_BARON_RIVALS_NOTIFY_BARON_AGGRESSIVE_RUNAWAY_04_10"); //Drogк st№d dobrze widaж. Nie przemkn№ niezauwaїeni.
+		AI_LogToDiary(TOPIC_RIVALS, "Ostrzegіem Barona i opowiedziaіem mu o bуjce. Bкdzie miaі oko na drogк do obozu. Jeњli wіуczкdzy sprуbuj№ siк dostaж na statek, przywitamy ich z broni№ w rкku.");
 	};
 
 };
@@ -678,7 +678,7 @@ instance DIA_Rigger_RivalsInitialPeaceful (C_INFO)
 	information = DIA_Rigger_RivalsNotifyPeaceful;
 	permanent = false;
 	important = false;
-	description = "Я встретил двух охотников.";
+	description = "Spotkaіem dwуch myњliwych.";
 };
 
 func int DIA_Rigger_RivalsInitialPeaceful_Condition()
@@ -697,7 +697,7 @@ instance DIA_Rigger_RivalsInitialAggressive (C_INFO)
 	information = DIA_Rigger_RivalsNotifyAggressive;
 	permanent = false;
 	important = false;
-	description = "Я встретил двух бродяг.";
+	description = "Spotkaіem dwуch wіуczкgуw.";
 };
 
 func int DIA_Rigger_RivalsInitialAggressive_Condition()
@@ -716,7 +716,7 @@ instance DIA_Rigger_RivalsCommentMore (C_INFO)
 	information = DIA_Rigger_RivalsCommentMore_Info;
 	permanent = true;
 	important = false;
-	description = "Насчет бродяг...";
+	description = "Co do wіуczкgуw...";
 };
 
 func int DIA_Rigger_RivalsCommentMore_CheckChoices(var int addChoices)
@@ -736,7 +736,7 @@ func int DIA_Rigger_RivalsCommentMore_CheckChoices(var int addChoices)
 		hasChoices = true;
 		if addChoices
 		{
-			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Они больше нас не потревожат.", DIA_Rigger_RivalsNotifyAggressiveDefeated);
+			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Juї nam nie bкd№ przeszkadzaж.", DIA_Rigger_RivalsNotifyAggressiveDefeated);
 		};
 	};
 
@@ -746,7 +746,7 @@ func int DIA_Rigger_RivalsCommentMore_CheckChoices(var int addChoices)
 		hasChoices = true;
 		if addChoices
 		{
-			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Я прикинулся выжившим с корабля.", DIA_Rigger_RivalsCommentSurvivors);
+			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Podaіem siк za rozbitka.", DIA_Rigger_RivalsCommentSurvivors);
 		};
 	};
 
@@ -756,7 +756,7 @@ func int DIA_Rigger_RivalsCommentMore_CheckChoices(var int addChoices)
 		hasChoices = true;
 		if addChoices
 		{
-			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Спрашивали, сколько людей со мной.", DIA_Rigger_RivalsCommentTruth);
+			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Pytali, ilu ludzi jest ze mn№.", DIA_Rigger_RivalsCommentTruth);
 		};
 	};
 
@@ -768,7 +768,7 @@ func int DIA_Rigger_RivalsCommentMore_CheckChoices(var int addChoices)
 		hasChoices = true;
 		if addChoices
 		{
-			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Барон велел оставить их в покое.", DIA_Rigger_RivalsCommentBaron);
+			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Baron kazaі zostawiж ich w spokoju.", DIA_Rigger_RivalsCommentBaron);
 		};
 	};
 
@@ -777,7 +777,7 @@ func int DIA_Rigger_RivalsCommentMore_CheckChoices(var int addChoices)
 		hasChoices = true;
 		if addChoices
 		{
-			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Барон застрелил их.", DIA_Rigger_RivalsCrossbowComment);
+			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Baron ich zastrzeliі.", DIA_Rigger_RivalsCrossbowComment);
 		};
 	};
 
@@ -786,7 +786,7 @@ func int DIA_Rigger_RivalsCommentMore_CheckChoices(var int addChoices)
 		hasChoices = true;
 		if addChoices
 		{
-			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Мы прикончили их.", DIA_Rigger_RivalsKilledCampComment);
+			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Wykoсczyliњmy ich.", DIA_Rigger_RivalsKilledCampComment);
 		};
 	};
 
@@ -795,7 +795,7 @@ func int DIA_Rigger_RivalsCommentMore_CheckChoices(var int addChoices)
 		hasChoices = true;
 		if addChoices
 		{
-			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Они предпочли убраться подальше.", DIA_Rigger_RivalsRetiredComment);
+			Info_AddChoice(DIA_Rigger_RivalsCommentMore, "Woleli siк st№d wynieњж.", DIA_Rigger_RivalsRetiredComment);
 		};
 	};
 
@@ -811,7 +811,7 @@ func int DIA_Rigger_RivalsCommentMore_Condition()
 
 func void DIA_Rigger_RivalsCommentMore_Info()
 {
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_COMMENT_MORE_00_15"); //Насчет бродяг...
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_COMMENT_MORE_00_15"); //Co do wіуczкgуw...
 	DIA_Rigger_RivalsCommentMore_CheckChoices(true);
 };
 
@@ -823,19 +823,19 @@ func void DIA_Rigger_RivalsCommentMore_Back()
 func void DIA_Rigger_RivalsNotifyPeaceful()
 {
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_PEACEFUL_00_15"); //Я встретил двух охотников.
-	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_PEACEFUL_01_05"); //И на кого они охотятся? На корабельные сундуки?
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_PEACEFUL_02_15"); //Думаешь, они просто бродяги и тоже на корабль пришли лезть?
-	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_PEACEFUL_03_05"); //А ты сам подумай, что дороже - пара волчьих шкур или золото из трюма?
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_PEACEFUL_00_15"); //Spotkaіem dwуch myњliwych.
+	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_PEACEFUL_01_05"); //A na co poluj№? Na skrzynie ze statku?
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_PEACEFUL_02_15"); //Myњlisz, їe to zwykli wіуczкdzy i teї chc№ siк dostaж na statek?
+	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_PEACEFUL_03_05"); //Sam pomyњl, co jest wiкcej warte: parк wilczych skуr czy zіoto z іadowni?
 
 };
 
 func void DIA_Rigger_RivalsNotifyAggressiveDefeated()
 {
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_00_15"); //Они больше нас не потревожат.
-	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_01_05"); //Ты что, убил их?
-	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_02_05"); //Ладно, не хочу знать.
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_00_15"); //Juї nam nie bкd№ przeszkadzaж.
+	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_01_05"); //Co, zabiіeњ ich?
+	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_02_05"); //Dobra, wolк nie wiedzieж.
 
 	RivalsRiggerEarlyDefeatCommentDone = true;
 	DIA_Rigger_RivalsCommentMore_CheckChoices(true);
@@ -845,31 +845,31 @@ func void DIA_Rigger_RivalsNotifyAggressive()
 {
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
 
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_00_15"); //Я встретил двух бродяг.
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_00_15"); //Spotkaіem dwуch wіуczкgуw.
 	if Npc_KnowsInfo(hero, DIA_VagrantLeader_RivalsFirstMeet) || Npc_KnowsInfo(hero, DIA_VagrantLeader_RivalsSpyFirstMeet)
 	{
-		AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_01_15"); //Хотели разузнать больше о крушении, а потом напали на меня!
+		AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_01_15"); //Chcieli siк czegoњ dowiedzieж o katastrofie, a potem mnie zaatakowali!
 	};
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_02_15"); //В общем, я с ними не поладил. Завязалась драка.
-	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_03_05"); //Ясно! Тоже пришли за добычей с корабля.
-	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_04_05"); //И что? Ты сбежал?
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_02_15"); //Krуtko mуwi№c, nie dogadaliњmy siк. Doszіo do bуjki.
+	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_03_05"); //Jasne! Teї przyszli po іup ze statku.
+	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_04_05"); //I co? Uciekіeњ?
 
 	if (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT_BY_PC)
 	{
-		AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_05_15"); //Почему сбежал? Не сбежал.
-		AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_00_15"); //Они больше нас не потревожат.
-		AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_01_05"); //Ты что, убил их?
-		AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_02_05"); //Ладно, не хочу знать.
+		AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_05_15"); //Sk№d ci to przyszіo do gіowy? Nie uciekіem.
+		AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_00_15"); //Juї nam nie bкd№ przeszkadzaж.
+		AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_01_05"); //Co, zabiіeњ ich?
+		AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_02_05"); //Dobra, wolк nie wiedzieж.
 		RivalsRiggerEarlyDefeatCommentDone = true;
 	}
 	else
 	{
-		AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_RUNAWAY_00_15"); //Их было двое. А ты бы не сбежал?
-		AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_RUNAWAY_01_05"); //Сбежал бы тоже.
-		AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_RUNAWAY_02_05"); //Но вот что теперь с этим делать? Ходить да оглядываться?
+		AI_Output(hero, self, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_RUNAWAY_00_15"); //Byіo ich dwуch. Ty byњ nie uciekі?
+		AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_RUNAWAY_01_05"); //Teї bym uciekі.
+		AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_RUNAWAY_02_05"); //Tylko co teraz? Mamy siк wiecznie ogl№daж za siebie?
 		AI_PlayAni(self, "R_SCRATCHHEAD");
-		AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_RUNAWAY_03_05"); //Я знаю, что теперь! У нас же барон любит командовать.
-		AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_RUNAWAY_04_05"); //Вот пусть он теперь и решает этот вопрос.
+		AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_RUNAWAY_03_05"); //Juї wiem! Przecieї nasz Baron tak lubi rozkazywaж.
+		AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_RUNAWAY_04_05"); //To niech on siк tym zajmie.
 	};
 
 };
@@ -877,12 +877,12 @@ func void DIA_Rigger_RivalsNotifyAggressive()
 func void DIA_Rigger_RivalsCommentSurvivors()
 {
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_SURVIVORS_00_15"); //Я прикинулся выжившим с корабля.
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_SURVIVORS_01_15"); //Поверили. Спрашивали, сколько людей выжило.
-	AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_SURVIVORS_02_05"); //Значит, прикидывают, сколько голов стоит между ними и кораблем.
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_SURVIVORS_03_15"); //Я сказал, что выживших много.
-	AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_SURVIVORS_04_05"); //Разумно. Может, побоятся соваться ближе.
-	AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_SURVIVORS_05_05"); //Еще тут их не хватало.
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_SURVIVORS_00_15"); //Podaіem siк za rozbitka.
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_SURVIVORS_01_15"); //Uwierzyli. Pytali, ilu ludzi przeїyіo.
+	AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_SURVIVORS_02_05"); //Czyli licz№, ile gіуw stoi miкdzy nimi a statkiem.
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_SURVIVORS_03_15"); //Powiedziaіem, їe wielu przeїyіo.
+	AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_SURVIVORS_04_05"); //Sіusznie. Moїe teraz strach ich obleci i nie podejd№ bliїej.
+	AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_SURVIVORS_05_05"); //Tylko ich tu brakowaіo.
 
 	RivalsRiggerLegendCommentDone = true;
 	DIA_Rigger_RivalsCommentMore_CheckChoices(true);
@@ -891,10 +891,10 @@ func void DIA_Rigger_RivalsCommentSurvivors()
 func void DIA_Rigger_RivalsCommentTruth()
 {
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_TRUTH_00_15"); //Спрашивали, сколько людей со мной.
-	AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_TRUTH_01_05"); //Значит, прикидывают, сколько голов стоит между ними и кораблем.
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_TRUTH_02_15"); //Я сказал, что я не один.
-	AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_TRUTH_03_05"); //Может, это немного поумерит их пыл.
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_TRUTH_00_15"); //Pytali, ilu ludzi jest ze mn№.
+	AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_TRUTH_01_05"); //Czyli licz№, ile gіуw stoi miкdzy nimi a statkiem.
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_TRUTH_02_15"); //Powiedziaіem, їe nie jestem sam.
+	AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_TRUTH_03_05"); //Moїe to trochк ostudzi ich zapaі.
 
 	RivalsRiggerLegendCommentDone = true;
 	DIA_Rigger_RivalsCommentMore_CheckChoices(true);
@@ -903,19 +903,19 @@ func void DIA_Rigger_RivalsCommentTruth()
 func void DIA_Rigger_RivalsCommentBaron()
 {
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_BARON_00_15"); //Барон велел оставить их в покое.
-	AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_BARON_01_05"); //Не хочет наживать еще одну проблему. Его можно понять.
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_BARON_02_15"); //А ты что думаешь?
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_BARON_00_15"); //Baron kazaі zostawiж ich w spokoju.
+	AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_BARON_01_05"); //Nie chce sobie dokіadaж kіopotуw. Moїna go zrozumieж.
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_RIGGER_COMMENT_BARON_02_15"); //A ty co myњlisz?
 
 	if HarpiesAttackedCamp
 	{
-		AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_OPINION_GO_FIRST_00_05"); //Думаю, становится жарковато. Теперь еще ходить да оглядываться.
-		AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_OPINION_GO_FIRST_01_05"); //То гарпии, то эти, "охотники". Что дальше?
+		AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_OPINION_GO_FIRST_00_05"); //Myњlк, їe robi siк gor№co. Teraz jeszcze trzeba siк ogl№daж za siebie.
+		AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_OPINION_GO_FIRST_01_05"); //Najpierw harpie, teraz ci „myњliwi”. Co dalej?
 	}
 	else
 	{
-		AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_OPINION_BARON_GUARDS_00_05"); //Не знаю. Барон там сидит в лагере и ничего полезного не делает.
-		AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_OPINION_BARON_GUARDS_01_05"); //Вот пусть он лучше арбалет держит наготове!
+		AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_OPINION_BARON_GUARDS_00_05"); //Nie wiem. Baron siedzi w obozie i na nic siк nie przydaje.
+		AI_Output(self, other, "DIA_RIGGER_RIVALS_RIGGER_OPINION_BARON_GUARDS_01_05"); //Niech chociaї trzyma kuszк w pogotowiu!
 	};
 
 	RivalsRiggerBaronCommentDone = true;
@@ -925,9 +925,9 @@ func void DIA_Rigger_RivalsCommentBaron()
 func void DIA_Rigger_RivalsCrossbowComment()
 {
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_DEFEATED_CROSSBOW_COMMENT_00_15"); //Барон застрелил их.
-	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_CROSSBOW_COMMENT_01_05"); //Вот же жуть. Не знаю, кого мне больше стоило опасаться.
-	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_CROSSBOW_COMMENT_02_05"); //Двух незнакомцев или одного "хорошего знакомого" с арбалетом.
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_DEFEATED_CROSSBOW_COMMENT_00_15"); //Baron ich zastrzeliі.
+	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_CROSSBOW_COMMENT_01_05"); //Aї ciarki przechodz№. Sam nie wiem, kogo bardziej powinienem siк baж.
+	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_CROSSBOW_COMMENT_02_05"); //Dwуch obcych czy jednego „dobrego znajomego” z kusz№.
 
 	RivalsRiggerFinalCommentDone = true;
 	DIA_Rigger_RivalsCommentMore_CheckChoices(true);
@@ -936,11 +936,11 @@ func void DIA_Rigger_RivalsCrossbowComment()
 func void DIA_Rigger_RivalsKilledCampComment()
 {
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_DEFEATED_KILLED_CAMP_COMMENT_00_15"); //Мы прикончили их.
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_DEFEATED_KILLED_CAMP_COMMENT_01_15"); //Они решили прийти к нам в лагерь и требовать свою долю.
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_DEFEATED_KILLED_CAMP_COMMENT_02_15"); //Переговоры прошли... весьма эмоционально.
-	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_KILLED_CAMP_COMMENT_03_05"); //Честно скажу, не думал, что в эту глушь хоть кто-то доберется кроме нас.
-	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_KILLED_CAMP_COMMENT_04_05"); //День еще не закончился, а тут уже два трупа. Жуть.
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_DEFEATED_KILLED_CAMP_COMMENT_00_15"); //Wykoсczyliњmy ich.
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_DEFEATED_KILLED_CAMP_COMMENT_01_15"); //Przyszli do naszego obozu i zaї№dali czкњci іupu.
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_DEFEATED_KILLED_CAMP_COMMENT_02_15"); //Negocjacje byіy... doњж burzliwe.
+	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_KILLED_CAMP_COMMENT_03_05"); //Szczerze mуwi№c, nie s№dziіem, їe ktokolwiek poza nami dotrze w tak№ gіuszк.
+	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_KILLED_CAMP_COMMENT_04_05"); //Dzieс siк jeszcze nie skoсczyі, a tu juї dwa trupy. Okropnoњж.
 
 	RivalsRiggerFinalCommentDone = true;
 	DIA_Rigger_RivalsCommentMore_CheckChoices(true);
@@ -949,11 +949,11 @@ func void DIA_Rigger_RivalsKilledCampComment()
 func void DIA_Rigger_RivalsRetiredComment()
 {
 	Info_ClearChoices(DIA_Rigger_RivalsCommentMore);
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_DEFEATED_RETIRED_COMMENT_00_15"); //Они предпочли убраться подальше.
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_DEFEATED_RETIRED_COMMENT_01_15"); //Сначала пришли в лагерь, чтобы требовать свою долю. Только потом осознали, что перевес сил не в их пользу.
-	AI_Output(hero, self, "DIA_RIGGER_RIVALS_DEFEATED_RETIRED_COMMENT_02_15"); //Барон вынудил их сложить оружие и убраться подальше.
-	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_RETIRED_COMMENT_03_05"); //Да уж. Но хотя бы без кровопролития.
-	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_RETIRED_COMMENT_04_05"); //Надеюсь, они не устроят нам засаду на пути назад.
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_DEFEATED_RETIRED_COMMENT_00_15"); //Woleli siк st№d wynieњж.
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_DEFEATED_RETIRED_COMMENT_01_15"); //Najpierw przyszli do obozu po swoj№ czкњж іupu. Dopiero potem zrozumieli, їe przewaga jest po naszej stronie.
+	AI_Output(hero, self, "DIA_RIGGER_RIVALS_DEFEATED_RETIRED_COMMENT_02_15"); //Baron zmusiі ich do zіoїenia broni i przepкdziі.
+	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_RETIRED_COMMENT_03_05"); //No tak. Przynajmniej obyіo siк bez rozlewu krwi.
+	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_RETIRED_COMMENT_04_05"); //Oby tylko nie urz№dzili na nas zasadzki w drodze powrotnej.
 
 	RivalsRiggerFinalCommentDone = true;
 	DIA_Rigger_RivalsCommentMore_CheckChoices(true);
@@ -1008,53 +1008,53 @@ func void DIA_VagrantLeader_RivalsSpyFirstMeet_Info()
 {
 	MIS_Rivals_Status = MIS_ACTIVE;
 
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_00_07"); //Ты что тут делаешь?
-	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_01_15"); //Я бы спросил то же самое.
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_02_07"); //Мы тут охотимся.
-	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_03_15"); //Так далеко?
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_04_07"); //Место тут хорошее, зверья много. Трофеи хорошо брать.
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_05_07"); //А ты, видно, из мародеров. На корабль лезете?
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_00_07"); //Co tu robisz?
+	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_01_15"); //Mуgіbym zapytaж o to samo.
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_02_07"); //Polujemy tu.
+	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_03_15"); //Tak daleko?
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_04_07"); //Dobre miejsce, zwierzyny peіno. Jest po co zapolowaж.
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_05_07"); //A tyњ pewnie jeden z szabrownikуw. Wspinacie siк na statek?
 	Log_CreateTopic(TOPIC_RIVALS, LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_RIVALS, LOG_RUNNING);
-	AI_LogToDiary(TOPIC_RIVALS, "Встретил двух охотников. Они уже заметили, что мы лезем к кораблю. Пришли сюда за той же добычей?");
+	AI_LogToDiary(TOPIC_RIVALS, "Spotkaіem dwуch myњliwych. Zauwaїyli juї, їe prуbujemy dostaж siк na statek. Czy przyszli po ten sam іup?");
 
 	Info_ClearChoices(DIA_VagrantLeader_RivalsSpyFirstMeet);
-	Info_AddChoice(DIA_VagrantLeader_RivalsSpyFirstMeet, "Да, лезем.", DIA_VagrantLeader_RivalsSpyFirstMeetHonest);
-	Info_AddChoice(DIA_VagrantLeader_RivalsSpyFirstMeet, "Не твое дело.", DIA_VagrantLeader_RivalsSpyFirstMeetBrave);
+	Info_AddChoice(DIA_VagrantLeader_RivalsSpyFirstMeet, "Tak, wspinamy siк.", DIA_VagrantLeader_RivalsSpyFirstMeetHonest);
+	Info_AddChoice(DIA_VagrantLeader_RivalsSpyFirstMeet, "Nie twуj interes.", DIA_VagrantLeader_RivalsSpyFirstMeetBrave);
 };
 
 func void DIA_VagrantLeader_RivalsSpyLegendSnappers()
 {
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_LEGEND_SNAPPERS_00_07"); //Шел бы ты мимо. Спугнешь нам всю дичь.
-	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_LEGEND_SNAPPERS_01_15"); //А на кого вы тут охотитесь?
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_LEGEND_SNAPPERS_02_07"); //На глорхов. Я бы на твоем месте держался подальше.
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_LEGEND_SNAPPERS_00_07"); //Idџ dalej. Spіoszysz nam caі№ zwierzynк.
+	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_LEGEND_SNAPPERS_01_15"); //A na co tu polujecie?
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_LEGEND_SNAPPERS_02_07"); //Na zкbacze. Na twoim miejscu trzymaіbym siк z daleka.
 	AI_StopProcessInfos(self);
 };
 
 func void DIA_VagrantLeader_RivalsSpyFirstMeetHonest()
 {
 	Info_ClearChoices(DIA_VagrantLeader_RivalsSpyFirstMeet);
-	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_HONEST_00_15"); //Да, лезем.
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_HONEST_01_07"); //Вот так, значит, наживаетесь на чужой трагедии?
-	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_HONEST_02_15"); //Тебе ли судить?
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_HONEST_03_07"); //Да мне и правда плевать.
+	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_HONEST_00_15"); //Tak, wspinamy siк.
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_HONEST_01_07"); //Czyli dorabiacie siк na cudzym nieszczкњciu?
+	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_HONEST_02_15"); //A tobie co do tego?
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_HONEST_03_07"); //A tak naprawdк to mnie to gуwno obchodzi.
 	DIA_VagrantLeader_RivalsSpyLegendSnappers();
 };
 
 func void DIA_VagrantLeader_RivalsSpyFirstMeetBrave()
 {
 	Info_ClearChoices(DIA_VagrantLeader_RivalsSpyFirstMeet);
-	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_BRAVE_00_15"); //Не твое дело.
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_BRAVE_01_07"); //Как грубо! Тебе язык подкоротить?
+	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_BRAVE_00_15"); //Nie twуj interes.
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_BRAVE_01_07"); //Co za maniery! Skrуciж ci jкzyk?
 
-	Info_AddChoice(DIA_VagrantLeader_RivalsSpyFirstMeet, "Попробуй, если смелый.", DIA_VagrantLeader_RivalsSpyFirstMeetBraveFight);
-	Info_AddChoice(DIA_VagrantLeader_RivalsSpyFirstMeet, "Не надо.", DIA_VagrantLeader_RivalsSpyFirstMeetBraveIgnore);
+	Info_AddChoice(DIA_VagrantLeader_RivalsSpyFirstMeet, "Sprуbuj, jeњli masz odwagк.", DIA_VagrantLeader_RivalsSpyFirstMeetBraveFight);
+	Info_AddChoice(DIA_VagrantLeader_RivalsSpyFirstMeet, "Daj spokуj.", DIA_VagrantLeader_RivalsSpyFirstMeetBraveIgnore);
 };
 
 func void DIA_VagrantLeader_RivalsSpyFirstMeetBraveFight()
 {
 	Info_ClearChoices(DIA_VagrantLeader_RivalsSpyFirstMeet);
-	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_BRAVE_FIGHT_00_15"); //Попробуй, если смелый.
+	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_BRAVE_FIGHT_00_15"); //Sprуbuj, jeњli masz odwagк.
 	AI_DrawWeapon(hero);
 	AI_StopProcessInfos(self);
 	AI_Function(hero, MIS_Rivals_StartInitialFightDelayed);
@@ -1063,10 +1063,10 @@ func void DIA_VagrantLeader_RivalsSpyFirstMeetBraveFight()
 func void DIA_VagrantLeader_RivalsSpyFirstMeetBraveIgnore()
 {
 	Info_ClearChoices(DIA_VagrantLeader_RivalsSpyFirstMeet);
-	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_BRAVE_IGNORE_00_15"); //Не надо.
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_BRAVE_IGNORE_01_07"); //Чего тогда быкуешь? Я же сам вижу, что вы на корабль лезете.
-	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_BRAVE_IGNORE_02_15"); //И?
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_BRAVE_IGNORE_03_07"); //И ничего.
+	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_BRAVE_IGNORE_00_15"); //Daj spokуj.
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_BRAVE_IGNORE_01_07"); //To po co siк stawiasz? Przecieї sam widzк, їe wspinacie siк na statek.
+	AI_Output(hero, self, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_BRAVE_IGNORE_02_15"); //I?
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_1ST_MEET_BRAVE_IGNORE_03_07"); //I nic.
 	DIA_VagrantLeader_RivalsSpyLegendSnappers();
 };
 
@@ -1091,8 +1091,8 @@ func int DIA_VagrantLeader_RivalsSpySecondMeet_Condition()
 
 func void DIA_VagrantLeader_RivalsSpySecondMeet_Info()
 {
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_2ND_MEET_00_07"); //Снова ты? Чего высматриваешь?
-	AI_LogToDiary(TOPIC_RIVALS, "Эти двое теперь встали совсем близко к лагерю. Говорят, что охотятся на глорхов.");
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_SPY_2ND_MEET_00_07"); //Znowu ty? Czego wypatrujesz?
+	AI_LogToDiary(TOPIC_RIVALS, "Ci dwaj rozbili siк teraz tuї przy obozie. Twierdz№, їe poluj№ na zкbacze.");
 	DIA_VagrantLeader_RivalsSpyLegendSnappers();
 };
 
@@ -1104,7 +1104,7 @@ instance DIA_VagrantArcher_RivalsSpyWatchAscent (C_INFO)
 	information = DIA_VagrantArcher_RivalsSpyWatchAscent_Info;
 	permanent = false;
 	important = false;
-	description = "Что видно?";
+	description = "Co widaж?";
 };
 
 func int DIA_VagrantArcher_RivalsSpyWatchAscent_Condition()
@@ -1117,18 +1117,18 @@ func int DIA_VagrantArcher_RivalsSpyWatchAscent_Condition()
 
 func void DIA_VagrantArcher_RivalsSpyWatchAscent_Info()
 {
-	AI_Output(hero, self, "DIA_VAGRANT2_RIVALS_SPY_WATCH_ASCENT_00_15"); //Что видно?
-	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_SPY_WATCH_ASCENT_01_12"); //Видно, как один умник лезет к кораблю по веревкам.
+	AI_Output(hero, self, "DIA_VAGRANT2_RIVALS_SPY_WATCH_ASCENT_00_15"); //Co widaж?
+	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_SPY_WATCH_ASCENT_01_12"); //Jak jeden spryciarz wspina siк po linach do statku.
 
 	if (RivalsLegend == RIVALS_LEGEND_SURVIVORS)
 	{
-		AI_Output(self, other, "DIA_VAGRANT2_RIVALS_SPY_WATCH_ASCENT_02_12"); //Выходит, ты никакой не выживший с корабля.
-		AI_Output(self, other, "DIA_VAGRANT2_RIVALS_SPY_WATCH_ASCENT_03_12"); //А корабль вы задумали разграбить.
+		AI_Output(self, other, "DIA_VAGRANT2_RIVALS_SPY_WATCH_ASCENT_02_12"); //Czyli їaden z ciebie rozbitek.
+		AI_Output(self, other, "DIA_VAGRANT2_RIVALS_SPY_WATCH_ASCENT_03_12"); //A statek zamierzacie ograbiж.
 	}
 	else if ((RivalsLegend == RIVALS_LEGEND_TRUTH)
 	      || (RivalsLegend == RIVALS_LEGEND_LOOTING))
 	{
-		AI_Output(self, other, "DIA_VAGRANT2_RIVALS_SPY_WATCH_ASCENT_04_12"); //Выходит, вы неплохо подготовились.
+		AI_Output(self, other, "DIA_VAGRANT2_RIVALS_SPY_WATCH_ASCENT_04_12"); //Widzк, їe nieџle siк przygotowaliњcie.
 	};
 
 	AI_StopProcessInfos(self);
@@ -1233,11 +1233,11 @@ func void MIS_Rivals_FinishRetreat()
 		AI_ReadyRangedWeapon(Baron);
 	};
 	
-	AI_Output(Baron, null, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_02_10"); //Еще раз здесь появитесь - и вы покойники!
+	AI_Output(Baron, null, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_02_10"); //Jeszcze raz siк tu pokaїecie, a bкdziecie trupami!
 	Log_SetTopicStatus(TOPIC_RIVALS, LOG_SUCCESS);
-	AI_LogToDiary(TOPIC_RIVALS, "Барон выставил бродяг из лагеря под прицелом арбалета. Надеюсь, у них хватит ума не возвращаться.");
+	AI_LogToDiary(TOPIC_RIVALS, "Baron przepкdziі wіуczкgуw z obozu, mierz№c do nich z kuszy. Oby mieli doњж rozumu, їeby nie wracaж.");
 	AI_Wait(Baron, 5);
-	AI_Output(Baron, null, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_03_10"); //Пусть только посмеют...
+	AI_Output(Baron, null, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_03_10"); //Niech no tylko sprуbuj№...
 	AI_RemoveWeapon(Baron);
 	AI_Function(Baron, MIS_Rivals_CancelTemporaryNeutral);
 };
@@ -1275,11 +1275,11 @@ func void DIA_Baron_RivalsNegotiateCrossbow()
 	AI_TurnToNpc(VagrantArcher, self);
 	AI_Function(self, DiaCAM_Update);
 	AI_ReadyRangedWeapon(self);
-	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_00_10"); //Может, болт в горле научит тебя хорошим манерам?
+	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_00_10"); //Moїe beіt w gardle nauczy ciк dobrych manier?
 	AI_WaitTillEnd(VagrantLeader, self);
-	AI_Output(VagrantLeader, self, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_01_07"); //Спокойно, спокойно...
+	AI_Output(VagrantLeader, self, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_01_07"); //Spokojnie, spokojnie...
 	AI_WaitTillEnd(self, VagrantLeader);
-	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_01_10"); //Я долго ждать не буду. Проваливайте!
+	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_CROSSBOW_01_10"); //Nie bкdк dіugo czekaі. Wynocha!
 	TRIA_Finish();
 	AI_StopProcessInfos(self);
 
@@ -1294,10 +1294,10 @@ func void DIA_Baron_RivalsNegotiateMelee()
 	AI_TurnToNpc(self, VagrantLeader);
 	AI_TurnToNpc(VagrantLeader, self);
 	TRIA_Next(VagrantLeader);
-	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_MELEE_01_07"); //Мы не хотим крови. Но твоя важная рожа просто нарывается!
+	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_MELEE_01_07"); //Nie chcemy rozlewu krwi. Ale ta twoja nadкta gкba aї siк prosi o guza!
 	MIS_Rivals_TRIA_NextBaron();
 	AI_DrawWeapon(self);
-	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_MELEE_00_10"); //Я долго ждать не буду. Проваливайте!
+	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_MELEE_00_10"); //Nie bкdк dіugo czekaі. Wynocha!
 	TRIA_Finish();
 	AI_StopProcessInfos(self);
 	AI_Function(hero, MIS_Rivals_BaronStartsCampFight);
@@ -1309,14 +1309,14 @@ func void DIA_Baron_RivalsNegotiateBaronNo()
 	MIS_Rivals_TRIA_NextBaron();
 	AI_TurnToNpc(self, VagrantLeader);
 	AI_TurnToNpc(VagrantLeader, self);
-	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_BARON_NO_00_10"); //Ни о каких долях речи быть не может.
+	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_BARON_NO_00_10"); //O їadnym podziale nie ma mowy.
 	TRIA_Next(VagrantLeader);
-	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_BARON_NO_01_07"); //Я что, неясно выразился?
+	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_BARON_NO_01_07"); //Nie wyraziіem siк jasno?
 	MIS_Rivals_TRIA_NextBaron();
 	AI_Function(self, DiaCAM_Update);
-	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_BARON_NO_02_10"); //Ты хоть понимаешь, с кем говоришь, щенок?
+	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_BARON_NO_02_10"); //Ty wiesz, z kim rozmawiasz, szczeniaku?
 	TRIA_Next(VagrantArcher);
-	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_BARON_NO_03_12"); //Спокойно, мы не хотим крови!
+	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_BARON_NO_03_12"); //Spokojnie, nie chcemy rozlewu krwi!
 
 	if MIS_Rivals_BaronHasCrossbow()
 	{
@@ -1334,10 +1334,10 @@ func void DIA_Baron_RivalsNegotiateHeroGuiltyPayment()
 	MIS_Rivals_TRIA_NextBaron();
 	AI_TurnToNpc(self, VagrantLeader);
 	AI_TurnToNpc(VagrantLeader, self);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_PAYMENT_00_10"); //Так и что вам нужно?
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_PAYMENT_00_10"); //Wiкc czego chcecie?
 	TRIA_Next(VagrantLeader);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_PAYMENT_01_07"); //Вы лезете на корабль. И уже почти добрались до него.
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_PAYMENT_02_07"); //Скажем так: вы нам - скромную долю, а мы забываем о той досадной неприятности.
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_PAYMENT_01_07"); //Wspinacie siк na statek. I juї prawie tam jesteњcie.
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_PAYMENT_02_07"); //Powiedzmy tak: dacie nam skromn№ czкњж іupu, a my zapomnimy o tym niemiіym zdarzeniu.
 	DIA_Baron_RivalsNegotiateBaronNo();
 };
 
@@ -1347,21 +1347,21 @@ func void DIA_Baron_RivalsNegotiateLootShare()
 	TRIA_Wait();
 	AI_TurnToNpc(self, VagrantArcher); // tria swap magic (turn to Baron)
 	AI_TurnToNpc(VagrantArcher, self); // tria swap magic (Baron turns to VagrantArcher)
-	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_01_12"); //Мы просто шли проверять свои ловушки.
-	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_02_12"); //А у вас тут прямо восхождение на этот корабль.
+	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_01_12"); //Szliњmy tylko sprawdziж nasze sidіa.
+	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_02_12"); //A tu proszк, wspinacie siк na statek.
 	MIS_Rivals_TRIA_NextBaron();
 	AI_TurnToNpc(self, VagrantLeader);
 	AI_TurnToNpc(VagrantLeader, self);
-	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_00_10"); //Так и что вы хотите?
+	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_00_10"); //Wiкc czego chcecie?
 	TRIA_Next(VagrantLeader);
 	TRIA_Wait();
 	AI_TurnToNpc(self, VagrantLeader); // tria swap magic (turn to Baron)
-	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_03_07"); //Мы пришли договориться. Тут все-таки наши угодья.
-	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_04_07"); //Вы на корабль-то заберетесь. Но ведь все равно не сможете утащить все ценное сами.
-	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_05_07"); //Отдайте нам скромную долю, и мы пойдем своей дорогой.
+	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_03_07"); //Przyszliњmy siк dogadaж. To w koсcu nasze іowisko.
+	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_04_07"); //Na statek siк dostaniecie. Ale sami i tak nie wyniesiecie wszystkiego, co ma jak№њ wartoњж.
+	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_05_07"); //Dajcie nam skromn№ czкњж іupu, a pуjdziemy swoj№ drog№.
 	TRIA_Next(VagrantArcher);
-	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_06_12"); //Да, и вы нас больше не увидите.
-	AI_LogToDiary(TOPIC_RIVALS, "Охотники явились в лагерь требовать долю с корабля. Так вот за какой дичью они сюда пришли!");
+	AI_Output(self, other, "DIA_VAGRANT2_RIVALS_NEGOTIATE_LOOT_SHARE_06_12"); //Tak, i wiкcej nas nie zobaczycie.
+	AI_LogToDiary(TOPIC_RIVALS, "Myњliwi przyszli do obozu ї№daж czкњci іupu ze statku. A wiкc na tak№ zwierzynк polowali!");
 	DIA_Baron_RivalsNegotiateBaronNo();
 };
 
@@ -1377,10 +1377,10 @@ func void DIA_Baron_RivalsNegotiateHeroGuiltyRage()
 	AI_TurnToNpc(VagrantArcher, hero);
 	AI_TurnToNpc(Baron, hero);
 	AI_DrawWeapon(hero);
-	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_RAGE_00_15"); //Скоро ты будешь просить о пощаде.
-	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_RAGE_01_15"); //Посмотрим, чего ты стоишь в честном бою, трус.
-	AI_LogToDiary(TOPIC_RIVALS, "Похоже, они не поняли с первого раза. Значит, будут молить о пощаде. В честном бою у них нет шансов.");
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_RAGE_02_07"); //Наглая тварь! Что ты о себе возомнил?
+	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_RAGE_00_15"); //Zaraz bкdziesz bіagaі o litoњж.
+	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_RAGE_01_15"); //Zobaczymy, ile jesteњ wart w uczciwej walce, tchуrzu.
+	AI_LogToDiary(TOPIC_RIVALS, "Chyba za pierwszym razem nie zrozumieli. Bкd№ bіagaж o litoњж. W uczciwej walce nie maj№ szans.");
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_RAGE_02_07"); //Ty bezczelna њwinio! Za kogo siк masz?
 
 	TRIA_Finish();
 	AI_StopProcessInfos(self);
@@ -1393,12 +1393,12 @@ func void DIA_Baron_RivalsNegotiateHeroGuiltyAgree()
 	Info_ClearChoices(DIA_Baron_RivalsNegotiate);
 	AI_TurnToNpc(hero, self);
 	AI_TurnToNpc(self, hero);
-	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_AGREE_00_15"); //Это правда. И раз они сами явились - могу повторить.
+	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_AGREE_00_15"); //To prawda. A skoro sami przyszli, mogк to powtуrzyж.
 	TRIA_Next(VagrantLeader);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_AGREE_01_07"); //Повторить? А что же ты в первый раз сбежал?
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_AGREE_01_07"); //Powtуrzyж? A czemu za pierwszym razem uciekіeњ?
 	MIS_Rivals_TRIA_NextBaron();
 	AI_TurnToNpc(self, hero);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_AGREE_02_10"); //Твое умение найти лишних неприятностей меня поражает.
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_AGREE_02_10"); //Zadziwia mnie twуj talent do pakowania siк w kіopoty.
 	DIA_Baron_RivalsNegotiateHeroGuiltyRage();
 };
 
@@ -1406,30 +1406,30 @@ func void DIA_Baron_RivalsNegotiateHeroGuiltyDisagree()
 {
 	Info_ClearChoices(DIA_Baron_RivalsNegotiate);
 	AI_TurnToNpc(hero, self);
-	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_DISAGREE_00_15"); //Зачем бы я мог лезть в неравный бой? Все было иначе.
+	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_DISAGREE_00_15"); //Po co miaіbym siк pchaж do nierуwnej walki? Byіo inaczej.
 	AI_TurnToNpc(hero, Baron);
-	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_DISAGREE_01_15"); //Это они напали на меня. Решили, что я один и свидетелей не будет.
+	AI_Output(other, self, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_DISAGREE_01_15"); //To oni mnie zaatakowali. Uznali, їe jestem sam i nie bкdzie њwiadkуw.
 	TRIA_Next(VagrantLeader);
-	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_DISAGREE_02_07"); //Брехня!
+	AI_Output(self, other, "DIA_VAGRANT1_RIVALS_NEGOTIATE_HERO_GUILTY_DISAGREE_02_07"); //Bzdura!
 	DIA_Baron_RivalsNegotiateHeroGuiltyPayment();
 };
 
 func void DIA_Baron_RivalsNegotiateHeroGuilty()
 {
 	AI_TurnToNpc(self, hero);
-	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_00_10"); //Они говорят, ты напал на них. Это правда?
+	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_00_10"); //Mуwi№, їe ich zaatakowaіeњ. To prawda?
 	TRIA_Next(VagrantArcher);
 	AI_TurnToNpc(self, hero);
 	AI_PointAtNpc(self, hero);
-	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_01_12"); //Да, это был он!
+	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_01_12"); //Tak, to byі on!
 	AI_StopPointAt(self);
 	TRIA_Next(VagrantLeader);
-	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_02_07"); //Пришел к нам в лагерь и набросился на нас.
-	AI_LogToDiary(TOPIC_RIVALS, "Они заявились к нам в лагерь и теперь рассказывают Барону, что я напал на них первым.");
+	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_02_07"); //Przyszedі do naszego obozu i rzuciі siк na nas.
+	AI_LogToDiary(TOPIC_RIVALS, "Zjawili siк w naszym obozie i opowiadaj№ teraz Baronowi, їe to ja ich pierwszy zaatakowaіem.");
 
 	Info_ClearChoices(DIA_Baron_RivalsNegotiate);
-	Info_AddChoice(DIA_Baron_RivalsNegotiate, "Это правда. И раз они сами явились - могу повторить.", DIA_Baron_RivalsNegotiateHeroGuiltyAgree);
-	Info_AddChoice(DIA_Baron_RivalsNegotiate, "Зачем бы я мог лезть в неравный бой? Все было иначе.", DIA_Baron_RivalsNegotiateHeroGuiltyDisagree);
+	Info_AddChoice(DIA_Baron_RivalsNegotiate, "To prawda. A skoro sami przyszli, mogк to powtуrzyж.", DIA_Baron_RivalsNegotiateHeroGuiltyAgree);
+	Info_AddChoice(DIA_Baron_RivalsNegotiate, "Po co miaіbym siк pchaж do nierуwnej walki? Byіo inaczej.", DIA_Baron_RivalsNegotiateHeroGuiltyDisagree);
 };
 
 func void DIA_Baron_RivalsNegotiate_Info()
@@ -1439,7 +1439,7 @@ func void DIA_Baron_RivalsNegotiate_Info()
 		MIS_Rivals_Status = MIS_ACTIVE;
 		Log_CreateTopic(TOPIC_RIVALS, LOG_MISSION);
 		Log_SetTopicStatus(TOPIC_RIVALS, LOG_RUNNING);
-		AI_LogToDiary(TOPIC_RIVALS, "Когда я подошел к лагерю - там Барон говорил с двумя незнакомцами. Какие-то бродяги.");
+		AI_LogToDiary(TOPIC_RIVALS, "Kiedy dotarіem do obozu, Baron rozmawiaі z dwoma nieznajomymi. Jacyњ wіуczкdzy.");
 	};
 	
 	AI_EquipBestMeleeWeapon(Baron);
@@ -1480,8 +1480,8 @@ func int DIA_Baron_RivalsDefeatedEnding_Condition()
 func void DIA_Baron_RivalsDefeatedEnding_Conclusion()
 {
 	// TODO: what if initial report was never told to Baron?
-	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_ENDING_00_10"); //Да, они точно тут не охотились. Очевидно, пришли за грузом с корабля.
-	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_ENDING_01_10"); //Я надеюсь, что теперь уж никто не пойдет по нашим следам.
+	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_ENDING_00_10"); //Tak, na pewno nie polowali. Przyszli po іadunek ze statku, to jasne.
+	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_ENDING_01_10"); //Mam nadziejк, їe teraz juї nikt nie pуjdzie naszym њladem.
 	Log_SetTopicStatus(TOPIC_RIVALS, LOG_SUCCESS);
 	MIS_Rivals_Status = MIS_COMPLETED;
 };
@@ -1490,16 +1490,16 @@ func void DIA_Baron_RivalsDefeatedEnding_Info()
 {
 	if RivalsHeroStartedCampFight || (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT_BY_BARON)
 	{
-		AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_HERO_RAGE_00_10"); //На этот раз повезло! Но какого черта ты их спровоцировал?
-		AI_Output(hero, self, "DIA_BARON_RIVALS_DEFEATED_HERO_RAGE_01_15"); //Если драки не избежать, то...
-		AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_HERO_RAGE_02_10"); //Знаю я, знаю! Можешь не продолжать.
-		AI_LogToDiary(TOPIC_RIVALS, "С бродягами покончено. Драки было не избежать.");
+		AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_HERO_RAGE_00_10"); //Tym razem siк udaіo! Ale po jak№ cholerк ich sprowokowaіeњ?
+		AI_Output(hero, self, "DIA_BARON_RIVALS_DEFEATED_HERO_RAGE_01_15"); //Jeњli nie da siк unikn№ж walki, to...
+		AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_HERO_RAGE_02_10"); //Wiem, wiem! Daruj sobie resztк.
+		AI_LogToDiary(TOPIC_RIVALS, "Z wіуczкgami skoсczone. Bуjki nie daіo siк unikn№ж.");
 	}
 	else
 	{
-		AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_BARON_RAGE_00_10"); //Сраные мародеры! На что они только надеялись?
-		AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_BARON_RAGE_01_10"); //Отдать им долю? Их доля - висеть на петле. Жаль, что я этого не увижу.
-		AI_LogToDiary(TOPIC_RIVALS, "С бродягами покончено. Барон явно не был настроен вести переговоры.");
+		AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_BARON_RAGE_00_10"); //Pieprzeni szabrownicy! Na co oni liczyli?
+		AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_BARON_RAGE_01_10"); //Podzieliж siк z nimi? Im siк naleїy stryczek. Szkoda, їe tego nie zobaczк.
+		AI_LogToDiary(TOPIC_RIVALS, "Z wіуczкgami skoсczone. Baron najwyraџniej nie miaі ochoty na negocjacje.");
 	};
 
 	DIA_Baron_RivalsDefeatedEnding_Conclusion();
@@ -1523,11 +1523,11 @@ func int DIA_Baron_RivalsDefeatedCrossbow_Condition()
 
 func void DIA_Baron_RivalsDefeatedCrossbow_Info()
 {
-	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_CROSSBOW_00_10"); //Эти проходимцы пытались обойти меня.
-	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_CROSSBOW_01_10"); //Как бы не так!
-	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_CROSSBOW_02_10"); //Пришлось выпустить пару болтов.
-	AI_Output(hero, self, "DIA_BARON_RIVALS_DEFEATED_CROSSBOW_03_15"); //Жуть какая.
-	AI_LogToDiary(TOPIC_RIVALS, "С бродягами покончено. Барон застрелил их из арбалета на подходе к лагерю.");
+	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_CROSSBOW_00_10"); //Te іajdaki prуbowaіy mnie obejњж.
+	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_CROSSBOW_01_10"); //Niedoczekanie ich!
+	AI_Output(self, other, "DIA_BARON_RIVALS_DEFEATED_CROSSBOW_02_10"); //Trzeba byіo posіaж parк beіtуw.
+	AI_Output(hero, self, "DIA_BARON_RIVALS_DEFEATED_CROSSBOW_03_15"); //Okropnoњж.
+	AI_LogToDiary(TOPIC_RIVALS, "Z wіуczкgami skoсczone. Baron zastrzeliі ich z kuszy, gdy podchodzili do obozu.");
 	DIA_Baron_RivalsDefeatedEnding_Conclusion();
 };
 

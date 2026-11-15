@@ -102,19 +102,19 @@ func void DIA_Rigger_AscentToMiddle_Info()
 {
     MIS_Ascent_Level = 1;
     TRIA_Next(Rigger);
-	AI_Output(self, other, "DIA_RIGGER_ASCENT_TO_MIDDLE_00_05"); //А я только закончил с лестницей, слышу - шум у лагеря.
-	AI_Output(self, other, "DIA_RIGGER_ASCENT_TO_MIDDLE_01_05"); //Ну я и рванул сюда!
-	AI_Output(self, other, "DIA_RIGGER_ASCENT_TO_MIDDLE_02_05"); //Ладно, я пойду прокладывать путь выше.
-	AI_Output(self, other, "DIA_RIGGER_ASCENT_TO_MIDDLE_03_05"); //Там уже придется цеплять веревки за сам риф.
+	AI_Output(self, other, "DIA_RIGGER_ASCENT_TO_MIDDLE_00_05"); //Ledwo skoсczyіem z drabin№, sіyszк haіas przy obozie.
+	AI_Output(self, other, "DIA_RIGGER_ASCENT_TO_MIDDLE_01_05"); //No to tu pognaіem!
+	AI_Output(self, other, "DIA_RIGGER_ASCENT_TO_MIDDLE_02_05"); //Dobra, pуjdк wytyczyж drogк wyїej.
+	AI_Output(self, other, "DIA_RIGGER_ASCENT_TO_MIDDLE_03_05"); //Tam juї trzeba bкdzie zaczepiж liny o sam№ rafк.
 
     TRIA_Next(Baron);
     AI_TurnToNpc(self, Rigger);
-    AI_Output(self, other, "DIA_RIGGER_ASCENT_TO_MIDDLE_04_10"); //Вперед. Нам нужно закончить до заката.
+    AI_Output(self, other, "DIA_RIGGER_ASCENT_TO_MIDDLE_04_10"); //Ruszaj. Musimy skoсczyж przed zachodem sіoсca.
 
     TRIA_Next(Rigger);
     AI_TurnToNpc(self, hero);
-    AI_Output(self, other, "DIA_RIGGER_ASCENT_TO_MIDDLE_05_05"); //Боцман, пойдем вместе, там помощь нужна.
-    AI_LogToDiary(TOPIC_ASCENT, "Канат закрепил первую лестницу. Выше придется цеплять веревки за сам риф. Просит моей помощи.");
+    AI_Output(self, other, "DIA_RIGGER_ASCENT_TO_MIDDLE_05_05"); //Bosmanie, chodџ ze mn№, przyda siк pomoc.
+    AI_LogToDiary(TOPIC_ASCENT, "Wкzeі zamocowaі pierwsz№ drabinк. Wyїej bкdzie trzeba zaczepiж liny o sam№ rafк. Prosi mnie o pomoc.");
     Wld_SendTrigger("LADDER_L0_L1_MOVER");
     Npc_ExchangeRoutine(Rigger, "reef_level1_show_foliant");
 
@@ -124,10 +124,10 @@ func void DIA_Rigger_AscentToMiddle_Info()
 
 func void DIA_Baron_CrossbowHeadache_Info()
 {
-	AI_Output(self, other, "DIA_BARON_CROSSBOW_HEADACHE_00_10"); //И без того голова раскалывается, а тут еще эти твари!
-	AI_Output(self, other, "DIA_BARON_CROSSBOW_HEADACHE_01_10"); //Ты нашел мне что-нибудь от головы?
-	AI_Output(hero, self, "DIA_BARON_HERBS_DELIVERED_00_15"); //Я принес тебе целебных трав.
-	AI_Output(self, other, "DIA_BARON_HERBS_DELIVERED_01_10"); //Ну наконец! Давай сюда.
+	AI_Output(self, other, "DIA_BARON_CROSSBOW_HEADACHE_00_10"); //I tak mi gіowa pкka, a tu jeszcze te paskudy!
+	AI_Output(self, other, "DIA_BARON_CROSSBOW_HEADACHE_01_10"); //Znalazіeњ coњ na bуl gіowy?
+	AI_Output(hero, self, "DIA_BARON_HERBS_DELIVERED_00_15"); //Przyniosіem ci zioіa uzdrawiaj№ce.
+	AI_Output(self, other, "DIA_BARON_HERBS_DELIVERED_01_10"); //Nareszcie! Dawaj je tutaj.
 	DIA_Baron_ReceiveHeadacheHerbs();
 };
 
@@ -155,19 +155,19 @@ func void DIA_Baron_CrossbowStolen_Info()
     TRIA_Start();
     TRIA_Next(Baron);
     AI_GotoWP(Rigger, "CAMP_REACHED_RIGGER");
-	AI_Output(self, other, "DIA_BARON_CROSSBOW_STOLEN_00_10"); //Вот же твари!
-	AI_Output(self, other, "DIA_BARON_CROSSBOW_STOLEN_01_10"); //Мой арбалет! Я не успел среагировать, а эта паскуда схватила его и полетела!
+	AI_Output(self, other, "DIA_BARON_CROSSBOW_STOLEN_00_10"); //Co za bestie!
+	AI_Output(self, other, "DIA_BARON_CROSSBOW_STOLEN_01_10"); //Moja kusza! Nim zd№їyіem zareagowaж, ta paskuda j№ porwaіa i odleciaіa!
 
     TRIA_Next(Rigger);
     AI_TurnToNpc(self, other);
-	AI_Output(self, other, "DIA_BARON_CROSSBOW_STOLEN_02_05"); //Я видел! Когда услышал шум, побежал сюда и видел, как гарпия унесла его куда-то наверх!
+	AI_Output(self, other, "DIA_BARON_CROSSBOW_STOLEN_02_05"); //Widziaіem! Usіyszaіem haіas, przybiegіem i zobaczyіem, jak harpia leci z ni№ gdzieњ na gуrк!
     
     TRIA_Next(Baron);
-	AI_Output(self, other, "DIA_BARON_CROSSBOW_STOLEN_03_10"); //Сверху на скалах - развалины старого форта. Думаю, они гнездятся там.
-	AI_Output(self, other, "DIA_BARON_CROSSBOW_STOLEN_04_10"); //Наверняка и утащили туда!
+	AI_Output(self, other, "DIA_BARON_CROSSBOW_STOLEN_03_10"); //Tam, na skaіach, s№ ruiny starego fortu. Chyba siк tam gnieїdї№.
+	AI_Output(self, other, "DIA_BARON_CROSSBOW_STOLEN_04_10"); //Na pewno tam j№ zaniosіy!
 	Log_CreateTopic(TOPIC_CROSSBOW, LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_CROSSBOW, LOG_RUNNING);
-	AI_LogToDiary(TOPIC_CROSSBOW, "Гарпия утащила арбалет Барона. Он думает, что они гнездятся в развалинах старого форта над лагерем.");
+	AI_LogToDiary(TOPIC_CROSSBOW, "Harpia porwaіa kuszк Barona. Jego zdaniem harpie gnieїdї№ siк w ruinach starego fortu nad obozem.");
 
     DIA_Baron_CrossbowHeadache_Info();
     DIA_Rigger_AscentToMiddle_Info();
@@ -175,8 +175,8 @@ func void DIA_Baron_CrossbowStolen_Info()
 
 func void DIA_Baron_CrossbowStatus_Info()
 {
-	AI_Output(self, other, "DIA_BARON_CROSSBOW_STATUS_00_10"); //А если тебе нечем заняться - попробуй вернуть мой арбалет.
-	AI_Output(self, other, "DIA_BARON_CROSSBOW_STATUS_01_10"); //Я сам пока не в состоянии. Хотя чувствую себя уже лучше.
+	AI_Output(self, other, "DIA_BARON_CROSSBOW_STATUS_00_10"); //A jeњli nie masz nic do roboty, sprуbuj odzyskaж moj№ kuszк.
+	AI_Output(self, other, "DIA_BARON_CROSSBOW_STATUS_01_10"); //Sam jeszcze nie dam rady. Chociaї juї mi lepiej.
 };
 
 
@@ -202,24 +202,24 @@ func void DIA_Baron_CrossbowLucky_Info()
     TRIA_Invite(Rigger);
     TRIA_Start();
     
-	AI_Output(self, other, "DIA_BARON_CROSSBOW_LUCKY_00_10"); //Вот же твари! Чуть не унесли мой арбалет!
+	AI_Output(self, other, "DIA_BARON_CROSSBOW_LUCKY_00_10"); //Co za bestie! O maіo nie porwaіy mojej kuszy!
 
     TRIA_Next(Rigger);
     AI_TurnToNpc(self, Baron);
-	AI_Output(self, other, "DIA_BARON_CROSSBOW_LUCKY_01_05"); //Наверняка слетелись после крушения. Гарпии такое любят.
+	AI_Output(self, other, "DIA_BARON_CROSSBOW_LUCKY_01_05"); //Pewnie zleciaіy siк po katastrofie. Harpie lubi№ takie rzeczy.
 
     TRIA_Next(Baron);
     AI_TurnToNpc(self, hero);
-	AI_Output(self, other, "DIA_BARON_CROSSBOW_LUCKY_02_10"); //Сохраняйте бдительность! Мы не знаем, сколько их еще тут.
+	AI_Output(self, other, "DIA_BARON_CROSSBOW_LUCKY_02_10"); //Miejcie siк na bacznoњci! Nie wiemy, ile ich tu jeszcze jest.
 
     if (HeroDefeatedHarpiesInFortEarlier)
     {
-        AI_Output(hero, self, "DIA_BARON_CROSSBOW_LUCKY_03_15"); //Я тоже уже видел нескольких. Удалось прикончить.
+        AI_Output(hero, self, "DIA_BARON_CROSSBOW_LUCKY_03_15"); //Teї juї parк widziaіem. Udaіo mi siк je wykoсczyж.
         TRIA_Next(Baron);
-        AI_Output(self, other, "DIA_BARON_CROSSBOW_LUCKY_04_10"); //Так вошел во вкус на охоте?
+        AI_Output(self, other, "DIA_BARON_CROSSBOW_LUCKY_04_10"); //Tak ci siк spodobaіo polowanie?
         TRIA_Next(Rigger);
         AI_TurnToNpc(self, hero);
-        AI_Output(self, other, "DIA_BARON_CROSSBOW_LUCKY_05_05"); //Вы охотьтесь на кого хотите, но гарпий я есть точно не буду!
+        AI_Output(self, other, "DIA_BARON_CROSSBOW_LUCKY_05_05"); //Polujcie sobie, na co chcecie, ale ja harpii na pewno jeњж nie bкdк!
     };
 
     TRIA_Next(Baron);
@@ -245,16 +245,16 @@ func int DIA_Baron_CrossbowReturn_Condition()
 
 func void DIA_Baron_CrossbowReturn_Info()
 {
-	AI_Output(self, other, "DIA_BARON_CROSSBOW_RETURN_00_10"); //Мой арбалет! Ты нашел его!
-	AI_Output(hero, self, "DIA_BARON_CROSSBOW_RETURN_01_15"); //Да, гарпии унесли его в старый форт. У них там гнездо.
-	AI_Output(self, other, "DIA_BARON_CROSSBOW_RETURN_02_10"); //А ты смелый парень. Гарпии - серьезные противники.
-	AI_Output(hero, self, "DIA_BARON_CROSSBOW_RETURN_03_15"); //Ну, я всякое в жизни повидал. Есть вещи и пострашнее гарпий.
-	AI_Output(self, other, "DIA_BARON_CROSSBOW_RETURN_04_10"); //Спасибо тебе. Без арбалета в таких местах опасно.
+	AI_Output(self, other, "DIA_BARON_CROSSBOW_RETURN_00_10"); //Moja kusza! Znalazіeњ j№!
+	AI_Output(hero, self, "DIA_BARON_CROSSBOW_RETURN_01_15"); //Tak, harpie zaniosіy j№ do starego fortu. Maj№ tam gniazdo.
+	AI_Output(self, other, "DIA_BARON_CROSSBOW_RETURN_02_10"); //Odwaїny z ciebie chіopak. Harpie to powaїni przeciwnicy.
+	AI_Output(hero, self, "DIA_BARON_CROSSBOW_RETURN_03_15"); //Trochк juї w їyciu widziaіem. S№ gorsze rzeczy niї harpie.
+	AI_Output(self, other, "DIA_BARON_CROSSBOW_RETURN_04_10"); //Dziкkujк. Bez kuszy w takich miejscach іatwo o kіopoty.
     B_GiveInvItems(other, self, ItRw_Crossbow_Baron, 1);
 	Baron.fight_tactic	=	FAI_HUMAN_RANGED;
     MIS_Crossbow_status = MIS_COMPLETED;
     Log_SetTopicStatus(TOPIC_CROSSBOW, LOG_SUCCESS);
-    AI_LogToDiary(TOPIC_CROSSBOW, "Я нашел арбалет в гнезде гарпий. Барон теперь снова вооружен. Второй раз гарпии не застанут нас врасплох!");
+    AI_LogToDiary(TOPIC_CROSSBOW, "Znalazіem kuszк w gnieџdzie harpii. Baron jest znуw uzbrojony. Drugi raz harpie nas nie zaskocz№!");
     AI_EquipBestRangedWeapon(self);
     AI_StopProcessInfos(self);
 };
@@ -277,14 +277,14 @@ func int DIA_Baron_DutyProposal_Condition()
 
 func void DIA_Baron_DutyProposal_Info()
 {
-	AI_Output(self, other, "DIA_BARON_DUTY_PROPOSAL_00_10"); //Слушай, а ты не хочешь пойти на службу в мой замок?
-	AI_Output(self, other, "DIA_BARON_DUTY_PROPOSAL_01_10"); //Я бы помог тебе устроиться. И жалованьем бы не обделил.
-	AI_Output(hero, self, "DIA_BARON_DUTY_PROPOSAL_02_15"); //Я подумаю над этим предложением.
-	AI_Output(self, other, "DIA_BARON_DUTY_PROPOSAL_03_10"); //Подумай, у тебя есть время.
-	AI_Output(self, other, "DIA_BARON_DUTY_PROPOSAL_04_10"); //Но я тебе так скажу - заканчивай промышлять в порту непонятно чем.
-	AI_Output(self, other, "DIA_BARON_DUTY_PROPOSAL_05_10"); //Ты толковый парень, а губишь свою жизнь. Ты же понимаешь, что тебя могли отправить в рудниковую долину?
-	AI_Output(hero, self, "DIA_BARON_DUTY_PROPOSAL_06_15"); //Я все понимаю.
-	AI_Output(self, other, "DIA_BARON_DUTY_PROPOSAL_07_10"); //Хорошо, иди. Узнай, как там прогресс у Каната.
+	AI_Output(self, other, "DIA_BARON_DUTY_PROPOSAL_00_10"); //Sіuchaj, moїe chciaіbyњ zaci№gn№ж siк na sіuїbк w moim zamku?
+	AI_Output(self, other, "DIA_BARON_DUTY_PROPOSAL_01_10"); //Znalazіbym ci zajкcie. I їoіdu bym ci nie posk№piі.
+	AI_Output(hero, self, "DIA_BARON_DUTY_PROPOSAL_02_15"); //Zastanowiк siк nad t№ propozycj№.
+	AI_Output(self, other, "DIA_BARON_DUTY_PROPOSAL_03_10"); //Zastanуw siк, masz czas.
+	AI_Output(self, other, "DIA_BARON_DUTY_PROPOSAL_04_10"); //Ale powiem ci jedno: skoсcz z tymi podejrzanymi interesami w porcie.
+	AI_Output(self, other, "DIA_BARON_DUTY_PROPOSAL_05_10"); //Rozgarniкty z ciebie chіopak, a marnujesz sobie їycie. Wiesz, їe mogli ciк posіaж do Gуrniczej Doliny?
+	AI_Output(hero, self, "DIA_BARON_DUTY_PROPOSAL_06_15"); //Wiem.
+	AI_Output(self, other, "DIA_BARON_DUTY_PROPOSAL_07_10"); //Dobrze, idџ. Sprawdџ, jak idzie Wкzіowi.
 	AI_StopProcessInfos(self);
 };
 
@@ -296,7 +296,7 @@ instance DIA_Rigger_BaronUnarmedFact (C_INFO)
 	information	= DIA_Rigger_BaronUnarmedFact_Info;
 	permanent	= false;
 	important	= false;
-	description = "Барон остался без своего арбалета.";
+	description = "Baron zostaі bez kuszy.";
 };
 
 func int DIA_Rigger_BaronUnarmedFact_Condition()
@@ -310,41 +310,41 @@ func int DIA_Rigger_BaronUnarmedFact_Condition()
 
 func void DIA_Rigger_BaronUnarmedFact_Info()
 {
-	AI_Output(hero, self, "DIA_RIGGER_BARON_UNARMED_FACT_00_15"); //Барон остался без своего арбалета.
-	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_FACT_01_05"); //Я заметил. И что ты думаешь на этот счет?
+	AI_Output(hero, self, "DIA_RIGGER_BARON_UNARMED_FACT_00_15"); //Baron zostaі bez kuszy.
+	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_FACT_01_05"); //Zauwaїyіem. I co o tym myњlisz?
 
 	Info_ClearChoices(DIA_Rigger_BaronUnarmedFact);
 
-	Info_AddChoice(DIA_Rigger_BaronUnarmedFact, "Теперь, если гарпии нападут снова - нам всем придется тяжело.", DIA_Rigger_BaronUnarmedDangerous_Info);
+	Info_AddChoice(DIA_Rigger_BaronUnarmedFact, "Jeњli harpie znowu zaatakuj№, wszystkim nam bкdzie ciкїko.", DIA_Rigger_BaronUnarmedDangerous_Info);
 
 	if RiggerFoolBaronPlayerAgreed
 	{
-		Info_AddChoice(DIA_Rigger_BaronUnarmedFact, "Теперь, когда он ослаб, мы можем навязать свои правила!", DIA_Rigger_BaronUnarmedFool_Info);
+		Info_AddChoice(DIA_Rigger_BaronUnarmedFact, "Teraz, kiedy osіabі, moїemy narzuciж mu swoje warunki!", DIA_Rigger_BaronUnarmedFool_Info);
 	};
 };
 
 func void DIA_Rigger_BaronUnarmedSearchCrossbow_Info()
 {
-	AI_Output(hero, self, "DIA_RIGGER_BARON_UNARMED_SEARCH_CROSSBOW_00_15"); //Думаешь, стоит поискать его арбалет?
+	AI_Output(hero, self, "DIA_RIGGER_BARON_UNARMED_SEARCH_CROSSBOW_00_15"); //Myњlisz, їe warto poszukaж jego kuszy?
 
 	if RiggerMoral_IsScared()
 	{
-		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_FEAR_00_05"); //Барон с арбалетом за спиной мне не нравится. Но стая гарпий нравится еще меньше.
-		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_FEAR_01_05"); //На корабле черт его знает, что нас ждет. Лучше туда лезть вооруженными.
-		AI_LogToDiary(TOPIC_CROSSBOW, "Канат считает, что лучше не лезть на корабль безоружными. Тогда стоит поискать арбалет перед восхождением.");
+		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_FEAR_00_05"); //Nie podoba mi siк Baron z kusz№ za plecami. Ale stado harpii podoba mi siк jeszcze mniej.
+		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_FEAR_01_05"); //Cholera wie, co nas czeka na statku. Lepiej wejњж tam z broni№ w rкku.
+		AI_LogToDiary(TOPIC_CROSSBOW, "Wкzeі uwaїa, їe lepiej wejњж na statek z broni№ w rкku. W takim razie warto poszukaж kuszy przed wspinaczk№.");
 	}
 	else if (RiggerMoral_IsGreedy() && RiggerFoolBaronPlayerAgreed)
 	{
-		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_GREED_00_05"); //Барон с арбалетом за спиной мне не нравится. Барон без арбалета - не нравится чуть меньше.
+		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_GREED_00_05"); //Nie podoba mi siк Baron z kusz№ za plecami. Bez kuszy trochк mniej mi przeszkadza.
 		AI_RiggerMoral_AddGreed(self, 5); // chapter 2: increase greed on fool baron line
-		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_GREED_01_05"); //С гарпиями как-нибудь справимся. А дальше - сам подумай - слабость Барона только нам на пользу!
-		AI_LogToDiary(TOPIC_CROSSBOW, "Канат считает, что разоружение Барона - только нам на пользу. Это и правда увеличивает наши шансы, если мы решим встать против него.");
+		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_GREED_01_05"); //Z harpiami jakoњ sobie poradzimy. A potem sam pomyњl, sіaboњж Barona moїe nam tylko wyjњж na dobre!
+		AI_LogToDiary(TOPIC_CROSSBOW, "Wкzeі uwaїa, їe rozbrojenie Barona jest nam na rкkк. Rzeczywiњcie, mamy wiкksze szanse, jeњli postanowimy siк mu przeciwstawiж.");
 	}
 	else
 	{
-		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_NEUTRAL_00_05"); //Не знаю, сложно сказать, что хуже - опасные гарпии или Барон с арбалетом у тебя за спиной.
-		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_NEUTRAL_01_05"); //Еще этот чертов фолиант...
-		AI_LogToDiary(TOPIC_CROSSBOW, "Я спросил Каната, стоит ли мне искать арбалет - но он сейчас похоже озабочен только найденным магическим фолиантом.");
+		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_NEUTRAL_00_05"); //Nie wiem. Trudno powiedzieж, co gorsze: groџne harpie czy Baron z kusz№ za plecami.
+		AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_OPINION_NEUTRAL_01_05"); //I jeszcze ten cholerny foliaі...
+		AI_LogToDiary(TOPIC_CROSSBOW, "Zapytaіem Wкzіa, czy powinienem szukaж kuszy, ale wygl№da na to, їe na razie myњli tylko o znalezionym magicznym foliale.");
 	};
 
 	AI_StopProcessInfos(self);
@@ -354,20 +354,20 @@ func void DIA_Rigger_BaronUnarmedSearchCrossbow_Info()
 func void DIA_Rigger_BaronUnarmedFool_Info()
 {
 	Info_ClearChoices(DIA_Rigger_BaronUnarmedFact);
-	AI_Output(hero, self, "DIA_RIGGER_BARON_UNARMED_FOOL_00_15"); //Теперь, когда он ослаб, мы можем навязать свои правила!
-	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_FOOL_01_05"); //Верно. Но я бы повременил с этим.
-	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_FOOL_02_05"); //Понимаешь, эта книга очень меня беспокоит...
+	AI_Output(hero, self, "DIA_RIGGER_BARON_UNARMED_FOOL_00_15"); //Teraz, kiedy osіabі, moїemy narzuciж mu swoje warunki!
+	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_FOOL_01_05"); //Racja. Ale ja bym z tym zaczekaі.
+	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_FOOL_02_05"); //Wiesz, ten tom bardzo mnie niepokoi...
 	DIA_Rigger_BaronUnarmedSearchCrossbow_Info();
 };
 
 func void DIA_Rigger_BaronUnarmedDangerous_Info()
 {
 	Info_ClearChoices(DIA_Rigger_BaronUnarmedFact);
-	AI_Output(hero, self, "DIA_RIGGER_BARON_UNARMED_DANGEROUS_00_15"); //Теперь, если гарпии нападут снова - нам всем придется тяжело.
-	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_DANGEROUS_01_05"); //Верно. Черт его знает, что там на корабле.
+	AI_Output(hero, self, "DIA_RIGGER_BARON_UNARMED_DANGEROUS_00_15"); //Jeњli harpie znowu zaatakuj№, wszystkim nam bкdzie ciкїko.
+	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_DANGEROUS_01_05"); //Racja. Cholera wie, co jest na statku.
 	AI_RiggerMoral_AddFear(self, 5); // Chapter 2, Crossbow: optional fear bite
-	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_DANGEROUS_02_05"); //Я уверен, что гарпии уже облюбовали его. И разорвут любого, кто приблизится.
-	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_DANGEROUS_03_05"); //В ближний бой ох как не хочется лезть!
+	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_DANGEROUS_02_05"); //Harpie na pewno siк juї tam zadomowiіy. Rozszarpi№ kaїdego, kto siк zbliїy.
+	AI_Output(self, other, "DIA_RIGGER_BARON_UNARMED_DANGEROUS_03_05"); //Jak pomyњlк, їe miaіbym siк z nimi biж wrкcz...
 	DIA_Rigger_BaronUnarmedSearchCrossbow_Info();
 };
 
