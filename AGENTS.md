@@ -12,6 +12,7 @@ This file is a working guide for AI/code agents in this repository.
 ## Important Paths
 
 - `README.md` - setup notes and external tool list.
+- Read `README.local.md` if present when looking for local tools or reference sources.
 - `.vscode/tasks.json` - local VSCode tasks for linking data, copying config, and
   running Gothic/GMBT flows.
 - `Obsidian/Story/` - design notes
