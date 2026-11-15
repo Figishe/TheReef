@@ -51,8 +51,10 @@ $pending = foreach ($link in $links) {
     $link
 }
 
-# A fresh worktree does not contain the ignored directory ZenGin writes DAT files into.
-[System.IO.Directory]::CreateDirectory((Join-Path $projectData 'Scripts\_compiled')) | Out-Null
+# Prepare the directories for generated DAT and OutputUnits files in a fresh worktree.
+foreach ($relativePath in @('Scripts\_compiled', 'Scripts\Content\Cutscene')) {
+    [System.IO.Directory]::CreateDirectory((Join-Path $projectData $relativePath)) | Out-Null
+}
 
 foreach ($link in $pending) {
     $parent = Split-Path -LiteralPath $link.Path
