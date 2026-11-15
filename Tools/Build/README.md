@@ -189,8 +189,9 @@ saved set in `Tools/Build/out/standalone/archives`. You can also give it a path
 to a `ModVDF` directory containing the common, speech, RU and PL archives. A
 successful full build or import saves its archive set for future reuse.
 
-The build writes `TheReef-<version>-Setup.exe` and its SHA-256 file to
-`Tools/Build/out/standalone`. Attach both to the corresponding GitHub release.
+The build writes `Gothic-TheReef-Setup.exe` and its SHA-256 file to
+`Tools/Build/out/standalone`. `--version` sets the version inside the installer.
+Attach both files to the corresponding GitHub release.
 
 The installer asks for the Gothic 1 root and warns if `System\GothicStarter.exe`
 is missing. Choose the game text language and either Russian voice acting or no

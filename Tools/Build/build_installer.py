@@ -83,7 +83,7 @@ def compile_installer(
     shutil.copytree(REPOSITORY_ROOT / "LICENSES", content / "LICENSES", dirs_exist_ok=True)
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    stem = f"TheReef-{version}-Setup"
+    stem = "Gothic-TheReef-Setup"
     subprocess.run([
         str(iscc), f"/DReleaseVersion={version}", f"/DPayloadDir={content.resolve()}",
         f"/O{output_dir.resolve()}", f"/F{stem}", str(BUILD_DIR / "TheReef.iss"),
