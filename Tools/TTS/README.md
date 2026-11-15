@@ -60,6 +60,22 @@ run separately on files with the same known input encoding. Use
 `--source-encoding cp1250` for files already converted to CP1250. Use
 `--dry-run` to preview changes and encoding errors.
 
+### Finding remaining Russian text
+
+From the Polish worktree root, scan all `.d` and `.src` files:
+
+```powershell
+Tools\TTS\.venv\Scripts\python.exe Tools\TTS\find_russian.py
+```
+
+Pass a file or directory to narrow the scan or point it at another worktree.
+The scan prints `path:line` and text for review, including comments and string
+literals. It checks for Russian letters in UTF-8 and likely CP1251 words in
+legacy files, including mixed CP1250 and CP1251 lines. The legacy check looks
+for runs of at least two letters and skips runs that also read as valid Polish
+letters. Ambiguous bytes and single-letter CP1251 words can go undetected.
+The exit code is `1` when it finds candidates and `2` on an input error.
+
 ## Dialogue and voice audit
 
 Run the read-only audit after editing dialogue Markdown, Daedalus dialogue
