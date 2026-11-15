@@ -25,6 +25,8 @@ from Tools.Build.build_workshop import (
 
 BUILD_DIR = Path(__file__).resolve().parent
 REPOSITORY_ROOT = BUILD_DIR.parent.parent
+ARCHIVE_NAMES = (COMMON_MOD, SPEECH_MOD, *(v.script_archive for v in DEFAULT_LANGUAGE_VARIANTS))
+MODVDF_DIR = Path("Data") / "ModVDF"
 
 
 def find_iscc() -> Path:
@@ -48,22 +50,28 @@ def compile_installer(
 ) -> Path:
     source_ini = REPOSITORY_ROOT / "Gothic" / "system" / "TheReef.ini"
     system_dir = content / "System"
-    archives = content / "Data" / "ModVDF"
+    archives = content / MODVDF_DIR
+    system_dir.mkdir(parents=True, exist_ok=True)
+    for name in ARCHIVE_NAMES:
+        if (archives / name).stat().st_size == 0:
+            raise ValueError(f"Empty mod archive: {archives / name}")
+
     common_name = f"TheReef_Standalone_{COMMON_MOD.removeprefix('TheReef_')}"
     speech_name = f"TheReef_Standalone_{SPEECH_MOD.removeprefix('TheReef_')}"
     # The installer uses a separate set of names in Gothic's shared directories.
     for variant in DEFAULT_LANGUAGE_VARIANTS:
         script_name = f"TheReef_Standalone_{variant.script_archive.removeprefix('TheReef_')}"
-        ini = render_language_ini(source_ini, "  ".join((common_name, script_name, speech_name)), variant.title)
-        (system_dir / variant.ini_name).write_text(
-            ini.replace("Icon=TheReef.ico\n", "Icon=TheReef_Standalone.ico\n"),
-            encoding="cp1251", newline="\r\n",
-        )
+        no_speech_ini = f"{Path(variant.ini_name).stem}_no_speech.ini"
+        for ini_name, mods in (
+            (variant.ini_name, (common_name, script_name, speech_name)),
+            (no_speech_ini, (common_name, script_name)),
+        ):
+            ini = render_language_ini(source_ini, "  ".join(mods), variant.title)
+            (system_dir / ini_name).write_text(
+                ini.replace("Icon=TheReef.ico\n", "Icon=TheReef_Standalone.ico\n"),
+                encoding="cp1251", newline="\r\n",
+            )
     shutil.copyfile(source_ini.with_name("TheReef.ico"), system_dir / "TheReef_Standalone.ico")
-    for name in (COMMON_MOD, SPEECH_MOD, *(v.script_archive for v in DEFAULT_LANGUAGE_VARIANTS)):
-        if (archives / name).stat().st_size == 0:
-            raise ValueError(f"Empty mod archive: {archives / name}")
-
     for reference in find_mod_videos(REPOSITORY_ROOT):
         relative = Path(*PureWindowsPath(reference).parts)
         source = gothic_root / "_work" / "Data" / "Video" / relative
@@ -95,22 +103,48 @@ def main() -> None:
     parser.add_argument("--pl-root", type=Path, default=REPOSITORY_ROOT / ".worktrees/main-pl/Gothic")
     parser.add_argument("--iscc", type=Path)
     parser.add_argument("--output-dir", type=Path, default=BUILD_DIR / "out" / "standalone")
+    parser.add_argument(
+        "--reuse-archives", nargs="?", type=Path, const=True, metavar="MODVDF_DIR",
+        help="Use the most recently saved archive set, or import a set from MODVDF_DIR.",
+    )
     args = parser.parse_args()
     if not re.fullmatch(r"[0-9][0-9A-Za-z.-]*", args.version):
         parser.error("--version must start with a digit and contain only letters, digits, dots or hyphens")
 
     iscc = args.iscc.resolve() if args.iscc else find_iscc()
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    cache_dir = args.output_dir / "archives"
+    reuse_latest = args.reuse_archives is True
+    archive_source = args.reuse_archives
+    if reuse_latest:
+        snapshots = [path for path in cache_dir.glob("*") if path.is_dir()]
+        if not snapshots:
+            parser.error("No saved archives. Build once without --reuse-archives or pass a ModVDF directory.")
+        archive_source = max(snapshots, key=lambda path: path.stat().st_mtime_ns)
+
     with TemporaryDirectory(prefix="staging-", dir=args.output_dir) as staging_dir:
-        config = BuildConfig(
-            repository_root=REPOSITORY_ROOT,
-            gothic_root=args.gothic_root,
-            staging_root=Path(staging_dir),
-            language_gothic_roots={"russian": args.ru_root, "polish": args.pl_root},
-            loose_videos=True,
-        )
-        package = build_mod_archives(config)
-        print(compile_installer(iscc, args.version, package.content_root, args.gothic_root, args.output_dir))
+        staging = Path(staging_dir)
+        if archive_source is None:
+            config = BuildConfig(
+                repository_root=REPOSITORY_ROOT,
+                gothic_root=args.gothic_root,
+                staging_root=staging,
+                language_gothic_roots={"russian": args.ru_root, "polish": args.pl_root},
+                loose_videos=True,
+            )
+            content = build_mod_archives(config).content_root
+        else:
+            print(f"Reusing mod archives from {archive_source.resolve()}", flush=True)
+            content = staging / "Content"
+            (content / MODVDF_DIR).mkdir(parents=True)
+            for name in ARCHIVE_NAMES:
+                shutil.copyfile(archive_source / name, content / MODVDF_DIR / name)
+
+        setup = compile_installer(iscc, args.version, content, args.gothic_root, args.output_dir)
+        if not reuse_latest:
+            cache_dir.mkdir(exist_ok=True)
+            (content / MODVDF_DIR).rename(cache_dir / staging.name)
+        print(setup)
 
 
 if __name__ == "__main__":

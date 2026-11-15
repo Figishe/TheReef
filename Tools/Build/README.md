@@ -184,13 +184,19 @@ with `--ru-root` and `--pl-root` if the compiled files are elsewhere. The Steam
 Gothic tree supplies GothicVDFS, compiled common assets, speech and videos.
 Override it with `--gothic-root`. Use `--iscc` to specify a compiler path.
 
+For installer-only changes, add `--reuse-archives` to use the latest locally
+saved set in `Tools/Build/out/standalone/archives`. You can also give it a path
+to a `ModVDF` directory containing the common, speech, RU and PL archives. A
+successful full build or import saves its archive set for future reuse.
+
 The build writes `TheReef-<version>-Setup.exe` and its SHA-256 file to
 `Tools/Build/out/standalone`. Attach both to the corresponding GitHub release.
 
-The installer asks for the Gothic 1 root and requires `System\GothicStarter.exe`.
-The language of the wizard and the language of the game can be chosen separately.
-The installer copies shared assets, Russian speech, the selected scripts and OU,
-and Gothic 1 Bink videos. Start The Reef through GothicStarter. Reinstall in
-the same directory to change the game language. The same launcher entry is
-updated to reference the newly selected script archive. The uninstaller tracks
-both versions' installed files and preserves saves.
+The installer asks for the Gothic 1 root and warns if `System\GothicStarter.exe`
+is missing. Choose the game text language and either Russian voice acting or no
+voice acting on the last page before installation. The text defaults to Polish
+for the Polish wizard and Russian for the Russian or English wizard.
+Start The Reef through GothicStarter. Reinstall in the same directory to change
+the text or voice selection. The launcher entry references the selected script
+archive and includes the speech archive only when voice acting is selected.
+The uninstaller preserves saves.
