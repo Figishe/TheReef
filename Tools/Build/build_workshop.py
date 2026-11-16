@@ -28,10 +28,8 @@ SCRIPT_FILES = (
 )
 OPTIONAL_SCRIPT_FILE = r"_work\Data\Scripts\_compiled\OUINFO.INF"
 SPEECH_FILES = (r"_work\Data\Sound\SPEECH_THEREEF\*.WAV -r",)
-COMMON_SOUND_FILES = (
-    r"_work\Data\Scripts\_compiled\SFX.DAT",
-    r"_work\Data\Sound\SOUNDS_THEREEF\SFX\RF_COASTHEAVY.WAV",
-)
+COMPILED_SFX_FILE = r"_work\Data\Scripts\_compiled\SFX.DAT"
+COMMON_SOUND_DIR = r"_work\Data\Sound\SOUNDS_THEREEF"
 
 
 @dataclass(frozen=True)
@@ -310,21 +308,19 @@ def render_vm(
         r"_work\Data\Anims\_compiled\COAST_WAVE*.*",
         r"_work\Data\Anims\_compiled\KARAKA_*.*",
         r"_work\Data\Anims\_compiled\*RIGGER*.*",
-        *COMMON_SOUND_FILES,
+        COMPILED_SFX_FILE,
+        rf"{COMMON_SOUND_DIR}\*.WAV -r",
     ]
     files.extend(rf"_work\Data\Video\{video}" for video in videos)
-    excludes = ["*.lnk -r", "*.bak -r", "*.zip -r"]
     if layer == "scripts":
         files = list(SCRIPT_FILES)
         if (gothic_root / OPTIONAL_SCRIPT_FILE).is_file():
             files.append(OPTIONAL_SCRIPT_FILE)
     elif layer == "speech":
         files = list(SPEECH_FILES)
-        excludes.append("RF_COASTHEAVY.WAV -r")
     elif layer != "common":
         raise ValueError(f"Unknown archive layer: {layer}")
     body = "\n".join(files)
-    exclude_body = "\n".join(excludes)
     return (
         "[BEGINVDF]\n"
         "Comment=The Reef Steam Workshop dev build\n"
@@ -333,7 +329,9 @@ def render_vm(
         "[FILES]\n"
         f"{body}\n"
         "[EXCLUDE]\n"
-        f"{exclude_body}\n"
+        "*.lnk -r\n"
+        "*.bak -r\n"
+        "*.zip -r\n"
         "[INCLUDE]\n"
         "[ENDVDF]\n"
     )
@@ -385,10 +383,12 @@ def build_mod_archives(
         if variant.language != "russian" and variant.language not in config.language_gothic_roots:
             print(f"{variant.language}: using the default Gothic tree for compiled DAT/OU.")
     if not dry_run:
-        for relative_path in COMMON_SOUND_FILES:
-            artifact = config.gothic_root / Path(relative_path.replace("\\", "/"))
-            if not artifact.is_file():
-                raise FileNotFoundError(f"Common sound input missing: {artifact}")
+        sfx_dat = config.gothic_root / Path(COMPILED_SFX_FILE.replace("\\", "/"))
+        if not sfx_dat.is_file():
+            raise FileNotFoundError(f"Common sound input missing: {sfx_dat}")
+        sound_dir = config.gothic_root / Path(COMMON_SOUND_DIR.replace("\\", "/"))
+        if not sound_dir.is_dir():
+            raise FileNotFoundError(f"Common sound directory missing: {sound_dir}")
         for root in dict.fromkeys(config.gothic_root_for(variant) for variant in config.language_variants):
             for relative_path in SCRIPT_FILES:
                 artifact = root / Path(relative_path.replace("\\", "/"))
