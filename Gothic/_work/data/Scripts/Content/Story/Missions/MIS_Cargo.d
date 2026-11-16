@@ -480,7 +480,7 @@ func int DIA_Baron_ChainFirstLook_Condition()
 	if !Cargo_WinchFirstlookCameraDone { return false; };
 
 	return  (Npc_GetDistToWP(hero, "SHIP_WINCH_HERO_REACH") <= Dist_WaypointFar)
-		&& (Npc_GetDistToWP(Baron, "SHIP_WINCH_BARON") <= Dist_WaypointMid);
+		&& (Npc_GetDistToWP(Baron, "SHIP_WINCH_BARON") <= Dist_WaypointFar);
 };
 
 func void DIA_Baron_ChainFirstLook_Info()
