@@ -507,6 +507,7 @@ instance DIA_Baron_RivalsInitialPeaceful (C_INFO)
 
 func int DIA_Baron_RivalsInitialPeaceful_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	return MIS_Rivals_Status == MIS_ACTIVE
 	    && !MIS_Rivals_NegotiationStarted()
 		&& !MIS_Rivals_BaronInitialReportTold()
@@ -527,6 +528,7 @@ instance DIA_Baron_RivalsInitialAggressive (C_INFO)
 
 func int DIA_Baron_RivalsInitialAggressive_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	return MIS_Rivals_Status == MIS_ACTIVE
 	    && !MIS_Rivals_NegotiationStarted()
 		&& !MIS_Rivals_BaronInitialReportTold()
@@ -582,6 +584,7 @@ func int DIA_Baron_RivalsComments_CheckChoices(var int addChoices)
 
 func int DIA_Baron_RivalsComments_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	return MIS_Rivals_BaronInitialReportTold() && MIS_Rivals_Status == MIS_ACTIVE
 		&& DIA_Baron_RivalsComments_CheckChoices(false);
 };
@@ -721,10 +724,10 @@ instance DIA_Rigger_RivalsCommentMore (C_INFO)
 
 func int DIA_Rigger_RivalsCommentMore_CheckChoices(var int addChoices)
 {
+	if (RivalsRiggerEarlyDefeatCommentDone || RivalsRiggerFinalCommentDone) { return false; };
+
 	var int hasChoices;
 	hasChoices = false;
-
-	if (RivalsRiggerEarlyDefeatCommentDone || RivalsRiggerFinalCommentDone) { return false; };
 
 	if addChoices
 	{

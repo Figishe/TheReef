@@ -495,6 +495,7 @@ instance DIA_Baron_GreedNecklaceReturn (C_INFO)
 
 func int DIA_Baron_GreedNecklaceReturn_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	if Npc_KnowsInfo(other, DIA_Baron_GreedNecklaceStolen) { return false; };
 	if DIA_Baron_GreedNecklaceReturn_Answered { return false; }; 
 	return Npc_HasItems(other, Necklace);
@@ -562,6 +563,7 @@ instance DIA_Baron_GreedRingReturn (C_INFO)
 
 func int DIA_Baron_GreedRingReturn_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	if DIA_Baron_GreedRingReturn_Answered  { return false; };
 	return Npc_HasItems(other, Signet_Ring);
 };

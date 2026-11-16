@@ -70,6 +70,7 @@ instance DIA_Baron_ArrivalWreck (C_INFO)
 
 func int DIA_Baron_ArrivalWreck_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	return Npc_KnowsInfo(hero, DIA_Baron_ArrivalBoat);
 };
 

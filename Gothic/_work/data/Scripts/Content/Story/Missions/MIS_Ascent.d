@@ -322,6 +322,7 @@ instance DIA_Baron_FoliantBaronComment (C_INFO)
 
 func int DIA_Baron_FoliantBaronComment_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	if Final_GrottoTrialogueFinished { return false; };
 	return Npc_HasItems(other, ItWrMagicFoliant);
 };
