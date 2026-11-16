@@ -2,7 +2,8 @@
 param(
     [string]$GothicData = 'C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\data',
     [string]$SpeechSource = 'G:\My Drive\Gothic\TheReef\SPEECH_THEREEF',
-    [string]$SoundsSource = 'G:\My Drive\Gothic\TheReef\SOUNDS_THEREEF'
+    [string]$SoundsSource = 'G:\My Drive\Gothic\TheReef\SOUNDS_THEREEF',
+    [switch]$ScriptsOnly
 )
 
 Set-StrictMode -Version Latest
@@ -12,24 +13,32 @@ $repoRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $projectData = Join-Path $repoRoot 'Gothic\_work\data'
 $GothicData = (Get-Item -LiteralPath $GothicData).FullName
 
+$relativePaths = @('Scripts')
+if (-not $ScriptsOnly) {
+    $relativePaths += 'Meshes\TheReef', 'Textures\TheReef', 'Worlds\TheReef', 'Anims\TheReef'
+}
+
 $links = @(
-    foreach ($relativePath in @('Scripts', 'Meshes\TheReef', 'Textures\TheReef', 'Worlds\TheReef', 'Anims\TheReef')) {
+    foreach ($relativePath in $relativePaths) {
         @{
             Path = Join-Path $GothicData $relativePath
             Target = Join-Path $projectData $relativePath
             Type = 'Junction'
         }
     }
-    @{
-        Path = Join-Path $GothicData 'Sound\SPEECH_THEREEF'
-        Target = $SpeechSource
-        Type = 'SymbolicLink'
+    if (-not $ScriptsOnly) {
+        @{
+            Path = Join-Path $GothicData 'Sound\SPEECH_THEREEF'
+            Target = $SpeechSource
+            Type = 'SymbolicLink'
+        }
+        @{
+            Path = Join-Path $GothicData 'Sound\SOUNDS_THEREEF'
+            Target = $SoundsSource
+            Type = 'SymbolicLink'
+        }
     }
-    @{
-        Path = Join-Path $GothicData 'Sound\SOUNDS_THEREEF'
-        Target = $SoundsSource
-        Type = 'Junction'
-    }
+
 )
 
 # Validate all destinations before replacing any links.
