@@ -266,7 +266,7 @@ func void MIS_Hunt_TakeRemainingMeat(var C_NPC beast, var int meatInstance)
 	};
 };
 
-func void MIS_Hunt_FinishButchering()
+func void ZS_ButcherDone()
 {
 	B_LogEntry(TOPIC_HUNT, "Я разделал тушу. Теперь нужно нести мясо к мосту. Интересно, Канат уже справился с переправой?");
 
@@ -276,13 +276,20 @@ func void MIS_Hunt_FinishButchering()
 	B_TriggerBridgeRepairedByRigger();
 	Npc_ExchangeRoutine(Baron, "bridge_repaired");
 	Npc_ExchangeRoutine(Rigger, "bridge_repaired");
+	C_ZSInit();
+	AI_StopProcessInfos(self);
 };
 
-func void MIS_Hunt_FinishShadowbeastButchering()
+func void ZS_ShadowbeastButcherDone()
 {
 	var C_NPC beast; beast = Hlp_GetNpc(Shadowbeast_Hunt);
 	MIS_Hunt_TakeRemainingMeat(beast, ItFoShadowbeastMeatRaw);
-	MIS_Hunt_FinishButchering();
+	ZS_ButcherDone();
+};
+
+func void ZS_MoleratButcherDone()
+{
+	ZS_ButcherDone();
 };
 
 instance DIA_Hunt_Butcher_Molerat (C_INFO)
@@ -327,9 +334,7 @@ func void DIA_Hunt_Butcher_Molerat_TakeMoreMeat()
 	Info_ClearChoices(DIA_Hunt_Butcher_Molerat);
 	AI_PlayAni(other, "T_PLUNDER");
 	CreateInvItems(other, ItFoMoleratMeatRaw, HUNT_MOLERAT_MEAT_TOTAL);
-	AI_Function(self, MIS_Hunt_FinishButchering);
-	AI_StopLookAt(hero);
-	AI_StopProcessInfos(self);
+	AI_StartState(self, ZS_MoleratButcherDone, 1, "");
 };
 
 func void DIA_Hunt_Butcher_Molerat_TakeMeatAndFat()
@@ -338,9 +343,7 @@ func void DIA_Hunt_Butcher_Molerat_TakeMeatAndFat()
 	AI_PlayAni(other, "T_PLUNDER");
 	CreateInvItems(other, ItFoMoleratMeatRaw, HUNT_MOLERAT_MEAT_TOTAL - 1);
 	CreateInvItems(other, ItMi_Alchemy_Moleratlubric_01, 1);
-	AI_Function(self, MIS_Hunt_FinishButchering);
-	AI_StopLookAt(hero);
-	AI_StopProcessInfos(self);
+	AI_StartState(self, ZS_MoleratButcherDone, 1, "");
 };
 
 func void DIA_Hunt_Butcher_Molerat_Info()
@@ -419,9 +422,7 @@ func void DIA_Shadowbeast_HuntButcherShadowbeast_Info()
 	AI_PlayAni(hero, "T_PLUNDER");
 	AI_Output(self, other, "DIA_SHADOWBEAST_HUNT_BUTCHER_SHADOWBEAST_11_00"); //Удачи тебе, человек. В ваших землях она нужна куда больше, чем в наших.
 
-	AI_Function(self, MIS_Hunt_FinishShadowbeastButchering);
-	AI_StopLookAt(hero);
-	AI_StopProcessInfos(self);
+	AI_StartState(self, ZS_ShadowbeastButcherDone, 1, "");
 };
 
 
