@@ -101,3 +101,21 @@ Treat `Obsidian` as a separate Git repository:
 8. Report that the parent TheReef repository now has a modified `Obsidian` submodule pointer. Do not commit that pointer unless the user asks.
 
 Do not run dialogue validation, TTS, GMBT, or game builds for a report-only change.
+
+## When prompted to fix reported bugs (without clarifying which ones)
+
+Your goal is not to fix all the bugs by all costs. You are responsible of fixing what's easy to fix by an Agent. Routine stuff. Simple fixes.
+
+These categories are NOT easy to fix:
+- any game design issues
+- zen: ugly vob placement / stuffization (human re-check needed anyway)
+- textures: colors, style, redesign
+- sounds: bad sounding, incorrect voice acting, mismatched voiceovers (if not a scripting issue) 
+
+These categories are mostly OK to fix:
+- Toolset issues (build packaging configs, etc)
+- Balancing issues (with progression skill only)
+- Scripting issues (Daedalus bugs)
+
+Any non-technical art issues are not subjects to fix automatically. Better reply as out-of-scope for AI.
+Rule of thumb: if a fix would take more time to validate and re-check than to impement it - leave it for a meatbag!
