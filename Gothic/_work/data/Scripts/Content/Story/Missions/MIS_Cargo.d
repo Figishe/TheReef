@@ -780,8 +780,8 @@ func void DIA_Rigger_ShipDescent_Info()
 	TRIA_Next(Baron);
 	TRIA_Wait();
 	AI_GotoWP(self, "SHIP_DESCENT_CAVE_ENTRANCE");
-	AI_WaitTillEnd(hero, self);
-	AI_TurnToNpc(hero, self);
+	TRIA_Wait();
+	AI_LookAtNpc(other, self);
 	AI_Wait(self, 0.5);
 	AI_TurnToNpc(self, Baron); // TRIA swap magic
 	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_01_10"); //Оттуда веет холодом. Значит, воздух проходит и там где-то есть второй выход.
@@ -806,27 +806,23 @@ func void DIA_Rigger_ShipDescent_Info()
 	TRIA_Next(Rigger);
 	TRIA_Wait();
 	AI_TurnToNpc(self, other);
-	AI_WaitTillEnd(other, self);
-	AI_StopLookAt(self);
-	AI_TurnToNpc(other, self);
+	TRIA_Wait();
 	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_06_05"); //Что скажешь? Проверишь пока, может, есть путь через пещеру?
 	AI_Output(other, self, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_07_15"); //Ну, меня пещеры не пугают.
 
 	TRIA_Next(Baron);
 	TRIA_Wait();
-	AI_StopLookAt(self);
-	AI_WaitTillEnd(other, self);
-	AI_TurnToNpc(self, other);
-	AI_TurnToNpc(other, self);
+	AI_LookAtNpc(self, other);
 	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_08_10"); //Тогда проверь, есть ли там спуск. Вдруг это будет проще.
+	AI_StopLookAt(self);
 	AI_TurnToNpc(self, Baron); // TRIA swap magic
 
 	TRIA_Next(Rigger);
 	TRIA_Wait();
-	AI_TurnToNpc(self, Baron);
-	AI_TurnToNpc(Baron, self);
+	AI_LookAtNpc(self, Baron);
 	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_RIGGER_PLAN_00_05"); //А я тогда корабельные ванты использую для спуска. Думаю, получится сделать из них лестницу.
 	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_RIGGER_PLAN_01_05"); //В общем, я назад на корабль - и обратно.
+	AI_StopLookAt(self);
 	AI_LogToDiary(TOPIC_CARGO, "Канат попробует соорудить лестницу из корабельных вант, а я проверю путь через пещеру. Из нее тянет холодом, значит, где-то внизу может быть выход.");
 
 	TRIA_Next(Baron);
@@ -840,6 +836,7 @@ func void DIA_Rigger_ShipDescent_Info()
 	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_RIGGER_PLAN_03_05"); //Да понял я, понял! Я ни о чем таком и не думал.
 
 	AI_StopLookAt(self);
+	AI_StopLookAt(other);
 	TRIA_Finish();
 	AI_StopProcessInfos(self);
 
