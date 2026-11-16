@@ -1,7 +1,8 @@
 [CmdletBinding()]
 param(
     [string]$GothicData = 'C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\data',
-    [string]$SpeechSource = 'G:\My Drive\Gothic\TheReef\SPEECH_THEREEF'
+    [string]$SpeechSource = 'G:\My Drive\Gothic\TheReef\SPEECH_THEREEF',
+    [string]$SoundsSource = 'G:\My Drive\Gothic\TheReef\SOUNDS_THEREEF'
 )
 
 Set-StrictMode -Version Latest
@@ -23,6 +24,11 @@ $links = @(
         Path = Join-Path $GothicData 'Sound\SPEECH_THEREEF'
         Target = $SpeechSource
         Type = 'SymbolicLink'
+    }
+    @{
+        Path = Join-Path $GothicData 'Sound\SOUNDS_THEREEF'
+        Target = $SoundsSource
+        Type = 'Junction'
     }
 )
 
