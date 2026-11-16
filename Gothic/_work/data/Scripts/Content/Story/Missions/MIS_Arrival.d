@@ -24,17 +24,15 @@ func void DIA_Baron_ArrivalBoat_Info()
 	AI_Output(other, self, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Дальше морем не пройти - самоубийство.
 	TRIA_Next(Rigger);
 	TRIA_Wait();
-	AI_LookAtNpc(self, Rigger); // The Baron is in the displaced slot.
+	AI_TurnToNpc(self, Rigger); // Baron is in the displaced slot.
 	AI_Output(self, other, "DIA_BARON_ARRIVAL_GOAL_01_05"); //Так и что дальше? В чем наша цель?
-	AI_StopLookAt(self);
 
 	TRIA_Next(Baron);
 	TRIA_Wait();
-	AI_LookAtNpc(self, Rigger);
 	AI_Output(self, other, "DIA_BARON_ARRIVAL_GOAL_02_10"); //Я ищу корабль, который потерпел крушение. На нем перевозили ценный груз. Мне нужно вернуть его.
 	AI_LogToDiary(TOPIC_GLOBAL, "Только в бухте Барон сказал, зачем мы сюда поплыли в шторм. Ему нужен ценный груз с разбившегося корабля. Судя по всему, крушение случилось недавно - Барон обеспокоен тем, что мародеры доберутся до корабля раньше него.");
 	AI_RiggerMoral_AddGreed(self, 35); // Chapter 1 entry (moral tutorial / preview)
-	AI_StopLookAt(self);
+	AI_TurnToNpc(Baron, hero);
 	AI_Output(other, self, "DIA_BARON_ARRIVAL_GOAL_03_15"); //Корабль? А откуда ты знаешь, что он разбился здесь?
 	AI_Output(self, other, "DIA_BARON_ARRIVAL_GOAL_04_10"); //У меня есть свои источники. А вам эти детали ни к чему. Ваша задача - помочь мне добраться до корабля раньше, чем до него доберутся мародеры.
 
