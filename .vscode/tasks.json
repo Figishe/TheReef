@@ -32,6 +32,20 @@
     "problemMatcher": []
     },
     {
+      "label": "Link Gothic Scripts (PS)",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/Tools/Setup/link_gothic_data.ps1",
+        "-ScriptsOnly"
+      ],
+      "problemMatcher": []
+    },
+    {
       "label": "copy-ini",
       "type": "process",
       "command": "powershell.exe",
