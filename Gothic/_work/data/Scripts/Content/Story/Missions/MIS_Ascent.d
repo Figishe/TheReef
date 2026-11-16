@@ -303,7 +303,7 @@ func void MIS_Ascent_ShowLevel2Ropes()
 func void MIS_Ascent_HideLevel2Ropes()
 {
 	if !Ascent_Level2RopesShown { return; };
-	Wld_SendTrigger("MOVER_LEVEL2_ROPES");
+	Wld_SendTrigger("MOVER_ROPES_LEVEL2_HIDE");
 	Ascent_Level2RopesShown = false;
 };
 
@@ -322,6 +322,7 @@ instance DIA_Baron_FoliantBaronComment (C_INFO)
 
 func int DIA_Baron_FoliantBaronComment_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	if Final_GrottoTrialogueFinished { return false; };
 	return Npc_HasItems(other, ItWrMagicFoliant);
 };
@@ -389,8 +390,6 @@ func void DIA_Baron_FoliantMagicCargo_Info()
 
 func void DIA_Baron_FoliantBaronComment_Info()
 {
-	MIS_Ascent_ShowLevel2Ropes();
-
 	AI_Output(hero, self, "DIA_BARON_FOLIANT_BARON_COMMENT_00_15"); //Мы нашли эту книгу на скале.
 	if DIA_Baron_TryAbortIfHeadache() { return; };
 
@@ -454,8 +453,6 @@ func void DIA_Hermit_FoliantHermitComment_AddOptions()
 
 func void DIA_Hermit_FoliantHermitComment_Info()
 {
-	MIS_Ascent_ShowLevel2Ropes();
-
 	AI_Output(hero, self, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_00_15"); //Можешь прочитать, что написано в этой книге?
 	AI_Output(hero, self, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_01_15"); //Мы нашли ее в месте крушения.
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_02_04"); //Книги, книги, книги.
@@ -656,6 +653,7 @@ func int DIA_Rigger_AscentLevel2RopesReady_Condition()
 
 func void DIA_Rigger_AscentLevel2RopesReady_Info()
 {
+	MIS_Ascent_ShowLevel2Ropes();
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_ROPES_READY_00_05"); //У меня тут все готово, чтобы подниматься на риф.
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_LEVEL2_ROPES_READY_01_05"); //Только вот лестницу там закрепить не получится, будем подниматься на веревках. Придется вас подтянуть наверх.
 	AI_Output(hero, self, "DIA_RIGGER_ASCENT_LEVEL2_ROPES_READY_02_15"); //Подтянуть? Не самый удобный способ.

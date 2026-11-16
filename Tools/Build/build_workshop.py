@@ -300,6 +300,7 @@ def render_vm(
         r"_work\Data\Textures\_compiled\STARTSCREEN-C.TEX",
         r"_work\Data\Textures\_compiled\HUM_NOVS_ARMOR_V1-C.TEX",
         r"_work\Data\Textures\_compiled\HUM_BODY_RIGGER_V0_C0-C.TEX",
+        r"_work\Data\Textures\_compiled\HUM_RIGGER_PANTS_V0-C.TEX",
         r"_work\Data\Textures\_compiled\OWODWAMOUNTAINCLOSE06-C.TEX",
         r"_work\Data\Textures\_compiled\ITWRITTEN-C.TEX",
         r"_work\Data\Anims\_compiled\COAST_WAVE*.*",
@@ -340,6 +341,28 @@ def resolve_gothic_vdfs(gothic_root: Path) -> Path:
     return gothic_root / "tools" / tool
 
 
+def validate_output_unit_texts(csl: Path) -> None:
+    texts: dict[bytes, bytes] = {}
+    conflicts: set[bytes] = set()
+    unit_name = None
+    # Compare raw text so the same check works with Russian and Polish code pages.
+    for raw_line in csl.read_bytes().splitlines():
+        field, _, value = raw_line.lstrip().partition(b"=string:")
+        if field == b"blockName":
+            unit_name = value.upper()
+        elif field == b"text" and unit_name is not None:
+            if texts.setdefault(unit_name, value) != value:
+                conflicts.add(unit_name)
+            unit_name = None
+
+    if conflicts:
+        examples = b", ".join(sorted(conflicts)[:5]).decode("ascii", errors="replace")
+        raise RuntimeError(
+            f"OutputUnits contain {len(conflicts)} IDs with conflicting text: {csl} ({examples}). "
+            "Move the old OU.BIN and OU.CSL aside and rebuild OutputUnits before packaging."
+        )
+
+
 def build_mod_archives(
     config: BuildConfig, gothic_vdfs: Path | None = None, dry_run: bool = False,
     *, metadata: BuildMetadata | None = None,
@@ -368,6 +391,7 @@ def build_mod_archives(
                 newest = max(sources, key=lambda path: path.stat().st_mtime_ns)
                 if dat.stat().st_mtime_ns <= newest.stat().st_mtime_ns:
                     raise RuntimeError(f"REEF.DAT must be recompiled before packaging: {dat}; newest source: {newest}")
+            validate_output_unit_texts(scripts / "Content" / "Cutscene" / "OU.CSL")
     if not dry_run and metadata is None:
         metadata = BuildMetadata.capture(config.repository_root)
     result = prepare_workshop_package(config, metadata)
