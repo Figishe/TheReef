@@ -300,6 +300,7 @@ def render_vm(
         r"_work\Data\Textures\_compiled\STARTSCREEN-C.TEX",
         r"_work\Data\Textures\_compiled\HUM_NOVS_ARMOR_V1-C.TEX",
         r"_work\Data\Textures\_compiled\HUM_BODY_RIGGER_V0_C0-C.TEX",
+        r"_work\Data\Textures\_compiled\HUM_RIGGER_PANTS_V0-C.TEX",
         r"_work\Data\Textures\_compiled\OWODWAMOUNTAINCLOSE06-C.TEX",
         r"_work\Data\Textures\_compiled\ITWRITTEN-C.TEX",
         r"_work\Data\Anims\_compiled\COAST_WAVE*.*",
