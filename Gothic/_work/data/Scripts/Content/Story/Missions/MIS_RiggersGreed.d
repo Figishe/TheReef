@@ -504,8 +504,6 @@ func int DIA_Baron_GreedNecklaceReturn_Condition()
 func void DIA_Baron_GreedNecklaceReturn_Info()
 {
 	AI_Output(hero, self, "DIA_BARON_GREED_NECKLACE_RETURN_00_15"); //Я нашел это ожерелье среди грузов.
-	if DIA_Baron_TryAbortIfHeadache() { return; };
-
 	AI_Output(self, other, "DIA_BARON_GREED_NECKLACE_RETURN_01_10"); //И подумал, что именно его я ищу? Нет, не все так просто.
 	AI_Output(self, other, "DIA_BARON_GREED_NECKLACE_RETURN_02_10"); //Я бы не стал рисковать жизнью ради какой-то побрякушки.
 	AI_Output(self, other, "DIA_BARON_GREED_NECKLACE_RETURN_03_10"); //Можешь оставить его себе. Продать. Мне все равно.
@@ -571,8 +569,6 @@ func int DIA_Baron_GreedRingReturn_Condition()
 func void DIA_Baron_GreedRingReturn_Info()
 {
 	AI_Output(hero, self, "DIA_BARON_GREED_RING_RETURN_00_15"); //Я нашел этот перстень среди обломков.
-	if DIA_Baron_TryAbortIfHeadache() { return; };
-
 	AI_Output(self, other, "DIA_BARON_GREED_RING_RETURN_01_10"); //Ну-ка, покажи.
 	AI_Output(self, other, "DIA_BARON_GREED_RING_RETURN_02_10"); //Знакомая печать. Это перстень одного знатного купца.
 	DIA_Baron_GreedRingReturn_Answered = true;

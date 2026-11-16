@@ -386,8 +386,6 @@ func void DIA_Baron_FoliantBaronComment_Info()
 {
 	MIS_Ascent_ShowLevel2Ropes();
 	AI_Output(hero, self, "DIA_BARON_FOLIANT_BARON_COMMENT_00_15"); //ћы нашли эту книгу на скале.
-	if DIA_Baron_TryAbortIfHeadache() { return; };
-
 	B_GiveInvItems(other, self, ItWrMagicFoliant, 1);
 	AI_Output(self, other, "DIA_BARON_FOLIANT_BARON_COMMENT_01_10"); //ƒай сюда.
 	AI_Output(self, other, "DIA_BARON_FOLIANT_BARON_COMMENT_02_10"); //Ёта книга принадлежит магу и должна быть возвращена в замок.
