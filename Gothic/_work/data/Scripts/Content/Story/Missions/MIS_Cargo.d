@@ -432,6 +432,8 @@ func void MIS_Cargo_WinchFirstlookAiStart()
 	AI_GotoWP(hero, "SHIP_WINCH_HERO_REACH");
 	AI_GotoWP(Baron, "SHIP_WINCH_BARON");
 	AI_AlignToWP(Baron);
+	AI_GotoWP(Rigger, "SHIP_WINCH_RIGGER");
+	AI_AlignToWP(Rigger);
 };
 
 func void MIS_Cargo_WinchFirstlookCameraDone()
@@ -450,7 +452,8 @@ func void TRIGGER_WINCH_DECK()
 
 	Wld_SendTrigger("CAM_WINCH_FIRSTLOOK");
 	FF_ApplyOnceExtGT(MIS_Cargo_WinchFirstlookAiStart, 50, 1);
-	FF_ApplyOnceExtGT(MIS_Cargo_WinchFirstlookCameraDone, 3000, 1);
+	// CAM_WINCH_FIRSTLOOK holds its last keyframe for 2 seconds after the 3-second move.
+	FF_ApplyOnceExtGT(MIS_Cargo_WinchFirstlookCameraDone, 5000, 1);
 
 	Npc_ClearAIQueue(Baron);
 	Npc_ClearAIQueue(Rigger);
@@ -477,14 +480,11 @@ func int DIA_Baron_ChainFirstLook_Condition()
 	if !Cargo_WinchFirstlookCameraDone { return false; };
 
 	return  (Npc_GetDistToWP(hero, "SHIP_WINCH_HERO_REACH") <= Dist_WaypointFar)
-		&& (Npc_GetDistToWP(Baron, "SHIP_WINCH_BARON") <= Dist_WaypointMid)
-		&& (Npc_GetDistToWP(Rigger, "SHIP_WINCH_RIGGER") <= Dist_WaypointFar);
+		&& (Npc_GetDistToWP(Baron, "SHIP_WINCH_BARON") <= Dist_WaypointMid);
 };
 
 func void DIA_Baron_ChainFirstLook_Info()
 {
-	AI_GotoWP(Rigger, "SHIP_WINCH_RIGGER");
-	AI_AlignToWP(Rigger);
 	AI_TurnToNpc(self, hero);
 	AI_WaitTillEnd(hero, self);
 	AI_TurnToNpc(hero, self);
