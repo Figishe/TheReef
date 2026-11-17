@@ -46,6 +46,7 @@ func void DIA_Baron_ArrivalBoat_Info()
 
 	AI_LogToDiary(TOPIC_SEARCH_SHIP, "Дальше морем хода нет. Надо выйти на старую торговую дорогу и двигаться по ней. пока мародеры не добрались до корабля первыми.");
 	AI_StopProcessInfos(self);
+	RunWorldTimeUntilFrozen(TIME_PLANKS_H, TIME_PLANKS_M);
 };
 
 instance DIA_Baron_ArrivalWreck (C_INFO)
