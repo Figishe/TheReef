@@ -160,15 +160,19 @@ func void MIS_Final_SpawnOutroCharacters()
 	};
 };
 
-func void MIS_Final_SetupChainPosition()
+func void MIS_Final_SetupOutroChainPosition()
 {
 	if Final_EggDecision == EGG_LOWERED
 	{
 		Wld_SendTrigger("CHAIN_LOWER");
+		Wld_SendTrigger("CHAIN_START_SHOW");
+		Wld_SendTrigger("CHAIN_MIDDLE_SHOW");
 	}
 	else if Final_EggDecision == EGG_DROPPED
 	{
 		Wld_SendTrigger("CHAIN_DROP");
+		Wld_SendTrigger("CHAIN_START_HIDE");
+		Wld_SendTrigger("CHAIN_MIDDLE_HIDE");
 	};
 };
 
@@ -195,7 +199,7 @@ func void MIS_Final_StartupOutro()
 {
 	// one time per story
 	MIS_Final_SpawnOutroCharacters();
-	MIS_Final_SetupChainPosition();
+	MIS_Final_SetupOutroChainPosition();
 };
 
 func int MIS_Final_OutroRiggerDeathExplained()
