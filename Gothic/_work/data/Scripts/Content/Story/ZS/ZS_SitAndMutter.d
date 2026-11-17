@@ -10,7 +10,11 @@ func string ZS_Mutter_SelectPhrase(var int theme)
     var int rnd10;
     rnd10 = Hlp_Random(10);
 
-    if (theme == MUTTER_WINGS)
+    var int needsWings;
+    needsWings = (MIS_WindCatcher_status != MIS_COMPLETED)
+        && !Npc_KnowsInfo(hero, DIA_Hermit_WindcatcherDeliverWings);
+
+    if (needsWings && (theme == MUTTER_WINGS))
     {
         if      (rnd10 == 0) { return "$HermitMutterWings01"; }
         else if (rnd10 == 1) { return "$HermitMutterWings02"; }
@@ -24,7 +28,7 @@ func string ZS_Mutter_SelectPhrase(var int theme)
         else                 { return "$HermitMutterWings01"; };
     };
 
-    if (MIS_WindCatcher_status != MIS_COMPLETED)
+    if (needsWings)
     {
         if      (rnd10 == 5) { return "$HermitMutterWings01"; }
         else if (rnd10 == 6) { return "$HermitMutterWings02"; }

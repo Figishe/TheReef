@@ -18,24 +18,30 @@ func void DIA_Baron_ArrivalBoat_Info()
 	Log_CreateTopic(TOPIC_SEARCH_SHIP, LOG_MISSION);
 	Log_SetTopicStatus(TOPIC_SEARCH_SHIP, LOG_RUNNING);
 
-	AI_Output(hero, Baron, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Morzem dalej nie pop³yniemy. To samobójstwo.
-	AI_WaitTillEnd(Rigger, hero);
-	AI_TurnToNpc(Rigger, Baron);
-	AI_Output(Rigger, Baron, "DIA_BARON_ARRIVAL_GOAL_01_05"); //No i co dalej? Jaki mamy cel?
-	AI_WaitTillEnd(Baron, Rigger);
-	AI_TurnToNpc(Baron, Rigger);
-	AI_Output(Baron, hero, "DIA_BARON_ARRIVAL_GOAL_02_10"); //Szukam statku, który siê rozbi³. Wióz³ cenny ³adunek. Muszê go odzyskaæ.
+	TRIA_Invite(Rigger);
+	TRIA_Start();
+
+	AI_Output(other, self, "DIA_BARON_ARRIVAL_GOAL_00_15"); //Morzem dalej nie pop³yniemy. To samobójstwo.
+	TRIA_Next(Rigger);
+	TRIA_Wait();
+	AI_TurnToNpc(self, Rigger); // Baron is in the displaced slot.
+	AI_Output(self, other, "DIA_BARON_ARRIVAL_GOAL_01_05"); //No i co dalej? Jaki mamy cel?
+
+	TRIA_Next(Baron);
+	TRIA_Wait();
+	AI_Output(self, other, "DIA_BARON_ARRIVAL_GOAL_02_10"); //Szukam statku, który siê rozbi³. Wióz³ cenny ³adunek. Muszê go odzyskaæ.
 	AI_LogToDiary(TOPIC_GLOBAL, "Dopiero w zatoce Baron powiedzia³, po co p³ynêliœmy tu w sztorm. Chce odzyskaæ cenny ³adunek z rozbitego statku. Chyba rozbi³ siê niedawno, bo Baron obawia siê, ¿e szabrownicy dotr¹ do wraku przed nim.");
-	AI_WaitTillEnd(Rigger, Baron);
-	AI_RiggerMoral_AddGreed(Rigger, 35); // Chapter 1 entry (moral tutorial / preview)
+	AI_RiggerMoral_AddGreed(self, 35); // Chapter 1 entry (moral tutorial / preview)
 	AI_TurnToNpc(Baron, hero);
-	AI_Output(hero, Baron, "DIA_BARON_ARRIVAL_GOAL_03_15"); //Statku? A sk¹d wiesz, ¿e rozbi³ siê akurat tutaj?
-	AI_Output(Baron, hero, "DIA_BARON_ARRIVAL_GOAL_04_10"); //Mam swoje Ÿród³a. Wam te szczegó³y nie s¹ do niczego potrzebne. Macie mi pomóc dotrzeæ do statku, zanim zrobi¹ to szabrownicy.
-	AI_WaitTillEnd(Rigger, Baron);
-	AI_Output(Rigger, hero, "DIA_BARON_ARRIVAL_GOAL_05_05"); //Dalej nad morzem s¹ urwiska. Jeœli statek rozbi³ siê u ich stóp, trzeba bêdzie zejœæ po linach.
-	AI_WaitTillEnd(Baron, Rigger);
-	AI_Output(self, hero, "DIA_BARON_ARRIVAL_GOAL_06_10"); //St¹d pójdziemy l¹dem. Kiedyœ bieg³ têdy szlak handlowy. Potem trzêsienie ziemi wprowadzi³o... pewne poprawki.
-	AI_Output(self, hero, "DIA_BARON_ARRIVAL_GOAL_07_10"); //Przynajmniej czêœæ starej drogi powinna siê zachowaæ. Musimy na ni¹ wyjœæ i ruszyæ na zachód.
+	AI_Output(other, self, "DIA_BARON_ARRIVAL_GOAL_03_15"); //Statku? A sk¹d wiesz, ¿e rozbi³ siê akurat tutaj?
+	AI_Output(self, other, "DIA_BARON_ARRIVAL_GOAL_04_10"); //Mam swoje Ÿród³a. Wam te szczegó³y nie s¹ do niczego potrzebne. Macie mi pomóc dotrzeæ do statku, zanim zrobi¹ to szabrownicy.
+
+	TRIA_Next(Rigger);
+	AI_Output(self, other, "DIA_BARON_ARRIVAL_GOAL_05_05"); //Dalej nad morzem s¹ urwiska. Jeœli statek rozbi³ siê u ich stóp, trzeba bêdzie zejœæ po linach.
+
+	TRIA_Next(Baron);
+	AI_Output(self, other, "DIA_BARON_ARRIVAL_GOAL_06_10"); //St¹d pójdziemy l¹dem. Kiedyœ bieg³ têdy szlak handlowy. Potem trzêsienie ziemi wprowadzi³o... pewne poprawki.
+	AI_Output(self, other, "DIA_BARON_ARRIVAL_GOAL_07_10"); //Przynajmniej czêœæ starej drogi powinna siê zachowaæ. Musimy na ni¹ wyjœæ i ruszyæ na zachód.
 
 	// The test INI can start directly on the coast, skipping the intro.
 	if (!Npc_KnowsInfo(hero, DIA_Baron_Criminal))
@@ -45,6 +51,7 @@ func void DIA_Baron_ArrivalBoat_Info()
 	};
 
 	AI_LogToDiary(TOPIC_SEARCH_SHIP, "Morzem dalej siê nie da. Trzeba wyjœæ na stary szlak handlowy i ruszyæ nim dalej, zanim szabrownicy dopadn¹ statku.");
+	TRIA_Finish();
 	AI_StopProcessInfos(self);
 };
 
@@ -61,6 +68,7 @@ instance DIA_Baron_ArrivalWreck (C_INFO)
 
 func int DIA_Baron_ArrivalWreck_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	return Npc_KnowsInfo(hero, DIA_Baron_ArrivalBoat);
 };
 

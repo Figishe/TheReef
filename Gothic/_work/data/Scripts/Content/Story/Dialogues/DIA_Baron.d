@@ -81,6 +81,7 @@ instance DIA_Baron_CommentSecrecyOrder (C_INFO)
 
 func int DIA_Baron_CommentSecrecyOrder_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	if Final_GrottoTrialogueFinished { return false; };
 	return Read_SecrecyOrder;
 };
@@ -110,6 +111,7 @@ instance DIA_Baron_CommentWeatherReport (C_INFO)
 
 func int DIA_Baron_CommentWeatherReport_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	if Final_GrottoTrialogueFinished { return false; };
 	return Read_NavigatorWeatherLog;
 };

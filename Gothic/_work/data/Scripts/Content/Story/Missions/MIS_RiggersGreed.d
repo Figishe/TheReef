@@ -495,6 +495,7 @@ instance DIA_Baron_GreedNecklaceReturn (C_INFO)
 
 func int DIA_Baron_GreedNecklaceReturn_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	if Npc_KnowsInfo(other, DIA_Baron_GreedNecklaceStolen) { return false; };
 	if DIA_Baron_GreedNecklaceReturn_Answered { return false; }; 
 	return Npc_HasItems(other, Necklace);
@@ -503,8 +504,6 @@ func int DIA_Baron_GreedNecklaceReturn_Condition()
 func void DIA_Baron_GreedNecklaceReturn_Info()
 {
 	AI_Output(hero, self, "DIA_BARON_GREED_NECKLACE_RETURN_00_15"); //Znalaz³em ten naszyjnik wœród ³adunku.
-	if DIA_Baron_TryAbortIfHeadache() { return; };
-
 	AI_Output(self, other, "DIA_BARON_GREED_NECKLACE_RETURN_01_10"); //I pomyœla³eœ, ¿e w³aœnie tego szukam? Sprawa jest bardziej z³o¿ona.
 	AI_Output(self, other, "DIA_BARON_GREED_NECKLACE_RETURN_02_10"); //Nie ryzykowa³bym ¿ycia dla jakiejœ b³yskotki.
 	AI_Output(self, other, "DIA_BARON_GREED_NECKLACE_RETURN_03_10"); //Mo¿esz go zatrzymaæ. Sprzedaæ. Wszystko mi jedno.
@@ -562,6 +561,7 @@ instance DIA_Baron_GreedRingReturn (C_INFO)
 
 func int DIA_Baron_GreedRingReturn_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	if DIA_Baron_GreedRingReturn_Answered  { return false; };
 	return Npc_HasItems(other, Signet_Ring);
 };
@@ -569,8 +569,6 @@ func int DIA_Baron_GreedRingReturn_Condition()
 func void DIA_Baron_GreedRingReturn_Info()
 {
 	AI_Output(hero, self, "DIA_BARON_GREED_RING_RETURN_00_15"); //Znalaz³em ten sygnet wœród szcz¹tków.
-	if DIA_Baron_TryAbortIfHeadache() { return; };
-
 	AI_Output(self, other, "DIA_BARON_GREED_RING_RETURN_01_10"); //Poka¿ no.
 	AI_Output(self, other, "DIA_BARON_GREED_RING_RETURN_02_10"); //Znam tê pieczêæ. To sygnet pewnego znamienitego kupca.
 	DIA_Baron_GreedRingReturn_Answered = true;
