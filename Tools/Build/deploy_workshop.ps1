@@ -10,7 +10,8 @@ param(
     [string]$Tags = "Standalone",
     [string]$ChangeNote = "",
     [switch]$DryRun,
-    [switch]$Execute
+    [switch]$Execute,
+    [hashtable]$LanguageGothicRoots = @{}
 )
 
 $ErrorActionPreference = "Stop"
@@ -33,6 +34,10 @@ $argsList = @(
     "--tags", $Tags
 )
 
+foreach ($language in $LanguageGothicRoots.Keys) {
+    $argsList += @("--language-gothic-root", "$language=$($LanguageGothicRoots[$language])")
+}
+
 if ($WorkshopId) {
     $argsList += @("--workshop-id", $WorkshopId)
 }
@@ -50,3 +55,4 @@ if ($Execute) {
 }
 
 & $python @argsList
+if ($LASTEXITCODE -ne 0) { throw "Workshop deploy failed with exit code $LASTEXITCODE" }

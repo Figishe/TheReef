@@ -41,6 +41,20 @@ func void INIT_GLOBAL()
 	B_InitNpcGlobals();
 };	
 
+func void STARTUP_MINEVALLEY_FRIENDSSPOT ()	
+{
+	PrintDebug("STARTUP_MINEVALLEY_FRIENDSSPOT");
+	Wld_InsertNpc(PC_Thief,"TRIA_DIEGO");
+	Wld_InsertNpc(PC_Psionic,"TRIA_LESTER");
+};
+
+func void INIT_MINEVALLEY_FRIENDSSPOT ()	
+{
+	PrintDebug("INIT_MINEVALLEY_FRIENDSSPOT");
+	INIT_GLOBAL();
+	SetWorldTimeFrozen(TIME_PREDAWN_H, TIME_PREDAWN_M);
+};
+
 func void STARTUP_REEFINTRO ()	
 {
 	PrintDebug("STARTUP_REEFINTRO");
@@ -59,6 +73,9 @@ func void INIT_REEFINTRO ()
 
 func void STARTUP_REEFCOAST ()	
 {
+	if (DepartedForReef && !ArrivedToReefCoast) {
+		PlayVideo("arrival.bik");
+	};
 	ArrivedToReefCoast = TRUE;
 
 	Dist_ReactBridgeDestroyed = 350;
@@ -92,6 +109,8 @@ func void STARTUP_REEFCOAST ()
 func void INIT_REEFCOAST ()	
 {
 	INIT_GLOBAL();
+	// Keep the Arrival cave groups from aggroing each other on spawn.
+	Wld_SetGuildAttitude(GIL_MINECRAWLER, ATT_NEUTRAL, GIL_GOBBO);
 	FF_ApplyExt(StoryDebug_ApplyConfiguredCheckpoint, 0, 1);
 };
 
@@ -115,6 +134,7 @@ func void INIT_TESTREEFCOAST ()
 
 func void STARTUP_REEFOUTRO ()	
 {
+	PlayVideo("weather_calm_down.bik");
 	LoadedToReefOutro = true;
 	Wld_SetTime(TIME_CH2_END_H, TIME_CH2_END_M);
 	MIS_Final_StartupOutro();

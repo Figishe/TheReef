@@ -67,6 +67,8 @@ INSTANCE ItKeLockpick (C_Item)
 	material 			=	MAT_METAL;
 
 	description			= name;
+	TEXT[1]				= "Эта отмычка поразительно долго не ломается,";
+	TEXT[2]				= "С ней мне всегда везло.";
 	TEXT[4]				= NAME_Value;					COUNT[4]	= Value_Dietrich;
 };
 
@@ -402,12 +404,6 @@ INSTANCE ItMiJoint_1(C_Item)
 };
 func void UseItMiJoint_1()
 {
-	if (Firstjoint == FALSE)
-	&& Npc_IsPlayer (self)
-	{
-		B_GiveXP (5);
-		Firstjoint = TRUE;
-	};
 };
 /******************************************************************************************/
 INSTANCE ItMiJoint_2(C_Item)

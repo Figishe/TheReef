@@ -93,8 +93,8 @@ def test_prepare_workshop_package_writes_language_inis_mapping_and_vm():
         ).read_text(encoding="utf-8")
         assert "Title=The Reef (Russian)" in russian_ini
         assert "Title=The Reef (Polish)" in polish_ini
-        assert "vdf=TheReef_ru.mod" in russian_ini
-        assert "vdf=TheReef_ru.mod" in polish_ini
+        assert "vdf=TheReef_Common.mod  TheReef_scripts_ru.mod  TheReef_Speech_ru.mod" in russian_ini
+        assert "vdf=TheReef_Common.mod  TheReef_scripts_pl.mod  TheReef_Speech_ru.mod" in polish_ini
         assert "GothicGame.mod" not in russian_ini
         assert "GothicGame.mod" not in polish_ini
         assert result.ini_files == [
@@ -102,19 +102,21 @@ def test_prepare_workshop_package_writes_language_inis_mapping_and_vm():
             staging / "Content" / "System" / "TheReef_pl.ini",
         ]
 
-        vm_text = result.vm_files[0].read_text(encoding="utf-8")
+        vm_text = (staging / "vm" / "TheReef_Common.vm").read_text(encoding="utf-8")
         assert "BaseDir=" + str(gothic) in vm_text
-        assert "VDFName=" + str(staging / "Content" / "Data" / "ModVDF" / "TheReef_ru.mod") in vm_text
-        assert "_work\\Data\\Scripts\\_compiled\\REEF.DAT" in vm_text
+        assert "VDFName=" + str(staging / "Content" / "Data" / "ModVDF" / "TheReef_Common.mod") in vm_text
         assert "_work\\Data\\Worlds\\TheReef\\REEFINTRO.ZEN" in vm_text
         assert "_work\\Data\\Meshes\\_compiled\\RF_*.MRM" in vm_text
         assert "_work\\Data\\Meshes\\_compiled\\DOOR_WOODEN_STATIC.MRM" in vm_text
         assert "_work\\Data\\Textures\\_compiled\\RF*-C.TEX" in vm_text
-        assert "_work\\DATA\\Scripts\\Content\\Cutscene\\OU.BIN" in vm_text
-        assert "_work\\DATA\\Scripts\\Content\\Cutscene\\OU.CSL" in vm_text
-        assert "_work\\Data\\Sound\\SPEECH_THEREEF\\*.WAV -r" in vm_text
         assert "_work\\Data\\Video\\deliver_planks.bik" in vm_text
         assert "_work\\Data\\Video\\Credits.bik" not in vm_text
+        scripts_text = (staging / "vm" / "TheReef_scripts_ru.vm").read_text(encoding="utf-8")
+        assert "_work\\Data\\Scripts\\_compiled\\REEF.DAT" in scripts_text
+        assert "_work\\DATA\\Scripts\\Content\\Cutscene\\OU.BIN" in scripts_text
+        assert "_work\\DATA\\Scripts\\Content\\Cutscene\\OU.CSL" in scripts_text
+        speech_text = (staging / "vm" / "TheReef_Speech_ru.vm").read_text(encoding="utf-8")
+        assert "_work\\Data\\Sound\\SPEECH_THEREEF\\*.WAV -r" in speech_text
     finally:
         shutil.rmtree(tmp_path, ignore_errors=True)
 

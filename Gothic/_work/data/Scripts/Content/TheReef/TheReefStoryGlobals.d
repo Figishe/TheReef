@@ -20,6 +20,7 @@ const int TIME_RAIN_END_M = 30;
 const int TIME_CH2_END_H = 19; // 19:00 - chapter 2 ends.
 const int TIME_CH2_END_M = 0;
 
+var int DepartedForReef;
 var int ArrivedToReefCoast;
 var int LoadedToReefOutro;
 
@@ -30,6 +31,18 @@ var int DbgCrossbowReturned;
 
 func void InitTheReefDebugConfig()
 {
+	var string buildCommit;
+	buildCommit = MEM_GetModOpt("THEREEF_DEBUG", "BuildCommit");
+	if (!Hlp_StrCmp(buildCommit, ""))
+	{
+		var string buildTimestamp;
+		buildTimestamp = MEM_GetModOpt("THEREEF_DEBUG", "BuildTimestamp");
+		var string message;
+		message = ConcatStrings("Build commit=", buildCommit);
+		message = ConcatStrings(message, " timestamp=");
+		LogMessage(ConcatStrings(message, buildTimestamp));
+	};
+
 	DbgStorySkipStage = MEM_GetModOpt("THEREEF_DEBUG", "DbgStorySkipStage");
 	DbgRiggerMoral = STR_ToInt(MEM_GetModOpt("THEREEF_DEBUG", "DbgRiggerMoral"));
 	DbgCrossbowReturned = STR_ToInt(MEM_GetModOpt("THEREEF_DEBUG", "DbgCrossbowReturned")) != 0;

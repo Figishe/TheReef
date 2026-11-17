@@ -66,7 +66,7 @@ func void DIA_Baron_ReachDestroyedBridge_Info()
 
     Wld_SendTrigger("CAM_DESTROYED_BRIDGE");
 
-    AI_Wait(self, 2);
+    AI_Wait(self, 4);
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_00_10"); //Черт! Ни метра не пройти по этой дороге.
 
     AI_TurnToNpc(Rigger, Baron);

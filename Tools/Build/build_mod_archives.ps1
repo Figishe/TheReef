@@ -2,7 +2,8 @@ param(
     [string]$RepositoryRoot = (Resolve-Path "$PSScriptRoot\..\..").Path,
     [string]$GothicRoot = "C:\Program Files (x86)\Steam\steamapps\common\Gothic",
     [string]$StagingRoot = (Join-Path $PSScriptRoot "out\workshop"),
-    [switch]$DryRun
+    [switch]$DryRun,
+    [hashtable]$LanguageGothicRoots = @{}
 )
 
 $ErrorActionPreference = "Stop"
@@ -20,8 +21,13 @@ $argsList = @(
     "--staging-root", $StagingRoot
 )
 
+foreach ($language in $LanguageGothicRoots.Keys) {
+    $argsList += @("--language-gothic-root", "$language=$($LanguageGothicRoots[$language])")
+}
+
 if ($DryRun) {
     $argsList += "--dry-run"
 }
 
 & $python @argsList
+if ($LASTEXITCODE -ne 0) { throw "Archive build failed with exit code $LASTEXITCODE" }

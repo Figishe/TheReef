@@ -5,7 +5,8 @@ import json
 import re
 import subprocess
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
 
 
@@ -18,6 +19,17 @@ PLAY_VIDEO_PATTERN = re.compile(
     re.IGNORECASE,
 )
 VANILLA_VIDEOS = frozenset({"credits.bik"})
+COMMON_MOD = "TheReef_Common.mod"
+SPEECH_MOD = "TheReef_Speech_ru.mod"
+SCRIPT_FILES = (
+    r"_work\Data\Scripts\_compiled\REEF.DAT",
+    r"_work\DATA\Scripts\Content\Cutscene\OU.BIN",
+    r"_work\DATA\Scripts\Content\Cutscene\OU.CSL",
+)
+OPTIONAL_SCRIPT_FILE = r"_work\Data\Scripts\_compiled\OUINFO.INF"
+SPEECH_FILES = (r"_work\Data\Sound\SPEECH_THEREEF\*.WAV -r",)
+COMPILED_SFX_FILE = r"_work\Data\Scripts\_compiled\SFX.DAT"
+COMMON_SOUND_DIR = r"_work\Data\Sound\SOUNDS_THEREEF"
 
 
 @dataclass(frozen=True)
@@ -25,11 +37,12 @@ class LanguageVariant:
     language: str
     ini_name: str
     title: str
+    script_archive: str
 
 
 DEFAULT_LANGUAGE_VARIANTS = (
-    LanguageVariant("russian", "TheReef_ru.ini", "The Reef (Russian)"),
-    LanguageVariant("polish", "TheReef_pl.ini", "The Reef (Polish)"),
+    LanguageVariant("russian", "TheReef_ru.ini", "The Reef (Russian)", "TheReef_scripts_ru.mod"),
+    LanguageVariant("polish", "TheReef_pl.ini", "The Reef (Polish)", "TheReef_scripts_pl.mod"),
 )
 
 
@@ -38,9 +51,29 @@ class BuildConfig:
     repository_root: Path
     gothic_root: Path = DEFAULT_GOTHIC_ROOT
     staging_root: Path | None = None
-    mod_name: str = "TheReef_ru.mod"
     source_ini: Path | None = None
     language_variants: tuple[LanguageVariant, ...] = DEFAULT_LANGUAGE_VARIANTS
+    language_gothic_roots: dict[str, Path] = field(default_factory=dict)
+    loose_videos: bool = False
+
+    def gothic_root_for(self, variant: LanguageVariant) -> Path:
+        return self.language_gothic_roots.get(variant.language, self.gothic_root).resolve()
+
+
+@dataclass(frozen=True)
+class BuildMetadata:
+    commit: str
+    timestamp: str
+
+    @classmethod
+    def capture(cls, repository_root: Path) -> BuildMetadata:
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "--verify", "refs/heads/main^{commit}"],
+            cwd=repository_root,
+            text=True,
+        ).strip()
+        timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        return cls(commit, timestamp)
 
 
 @dataclass(frozen=True)
@@ -73,7 +106,7 @@ class LauncherBindingConfig:
     language: str = "russian"
 
 
-def prepare_workshop_package(config: BuildConfig) -> BuildResult:
+def prepare_workshop_package(config: BuildConfig, metadata: BuildMetadata | None = None) -> BuildResult:
     repository_root = config.repository_root.resolve()
     staging_root = (config.staging_root or repository_root / "Tools" / "Build" / "out" / "workshop").resolve()
     content_root = staging_root / "Content"
@@ -87,10 +120,16 @@ def prepare_workshop_package(config: BuildConfig) -> BuildResult:
 
     source_ini = config.source_ini or repository_root / "Gothic" / "system" / "TheReef.ini"
     ini_files: list[Path] = []
+    archives = [
+        (COMMON_MOD, config.gothic_root, "common"),
+        (SPEECH_MOD, config.gothic_root, "speech"),
+    ]
     for variant in config.language_variants:
+        mod_name = variant.script_archive
+        archives.append((mod_name, config.gothic_root_for(variant), "scripts"))
         generated_ini = system_dir / variant.ini_name
         generated_ini.write_text(
-            render_language_ini(source_ini, config.mod_name, variant.title),
+            render_language_ini(source_ini, "  ".join((COMMON_MOD, mod_name, SPEECH_MOD)), variant.title, metadata),
             encoding="cp1251",
             newline="\r\n",
         )
@@ -103,34 +142,41 @@ def prepare_workshop_package(config: BuildConfig) -> BuildResult:
         newline="\n",
     )
 
-    vm_path = vm_dir / f"{Path(config.mod_name).stem}.vm"
-    vm_path.write_text(
-        render_vm(
-            config.gothic_root.resolve(),
-            modvdf_dir / config.mod_name,
-            find_mod_videos(repository_root),
-        ),
-        encoding="utf-8",
-        newline="\r\n",
-    )
+    vm_files = []
+    videos = () if config.loose_videos else find_mod_videos(repository_root)
+    for mod_name, archive_root, layer in dict.fromkeys(archives):
+        vm_path = vm_dir / f"{Path(mod_name).stem}.vm"
+        vm_path.write_text(
+            render_vm(archive_root.resolve(), modvdf_dir / mod_name, videos, layer),
+            encoding="utf-8",
+            newline="\r\n",
+        )
+        vm_files.append(vm_path)
 
     return BuildResult(
         staging_root=staging_root,
         content_root=content_root,
         language_map=language_map,
         ini_files=ini_files,
-        vm_files=[vm_path],
+        vm_files=vm_files,
     )
 
 
-def render_language_ini(source_ini: Path, mod_name: str, title: str) -> str:
+def render_language_ini(
+    source_ini: Path, mod_name: str, title: str, metadata: BuildMetadata | None = None,
+) -> str:
     text = read_text_with_fallback(source_ini)
     lines = text.splitlines()
     rendered: list[str] = []
     in_info = False
     in_files = False
+    in_debug = False
     saw_title = False
     saw_vdf = False
+    saw_debug = False
+    build_fields = []
+    if metadata is not None:
+        build_fields = [f"BuildCommit={metadata.commit}", f"BuildTimestamp={metadata.timestamp}"]
 
     for line in lines:
         stripped = line.strip()
@@ -142,9 +188,13 @@ def render_language_ini(source_ini: Path, mod_name: str, title: str) -> str:
                 rendered.append(f"vdf={mod_name}")
             in_info = section == "[info]"
             in_files = section == "[files]"
+            in_debug = section == "[thereef_debug]"
             saw_title = False if in_info else saw_title
             saw_vdf = False if in_files else saw_vdf
             rendered.append(line)
+            if in_debug and not saw_debug:
+                rendered.extend(build_fields)
+                saw_debug = True
             continue
 
         if in_info and stripped.lower().startswith("title="):
@@ -155,6 +205,10 @@ def render_language_ini(source_ini: Path, mod_name: str, title: str) -> str:
             rendered.append(f"vdf={mod_name}")
             saw_vdf = True
             continue
+        if in_debug and build_fields and stripped.partition("=")[0].strip().lower() in (
+            "buildcommit", "buildtimestamp",
+        ):
+            continue
 
         rendered.append(line)
 
@@ -162,6 +216,8 @@ def render_language_ini(source_ini: Path, mod_name: str, title: str) -> str:
         rendered.append(f"Title={title}")
     if in_files and not saw_vdf:
         rendered.append(f"vdf={mod_name}")
+    if build_fields and not saw_debug:
+        rendered.extend(("", "[THEREEF_DEBUG]", *build_fields))
 
     return "\n".join(rendered).rstrip() + "\n"
 
@@ -225,11 +281,11 @@ def render_vm(
     gothic_root: Path,
     mod_path: Path,
     videos: tuple[str, ...] = (),
+    layer: str = "common",
 ) -> str:
     files = [
         r"_work\Data\Presets\LIGHTPRESETS.ZEN",
-        r"_work\Data\Scripts\_compiled\REEF.DAT",
-        r"_work\Data\Scripts\_compiled\OUINFO.INF",
+        r"_work\Data\Worlds\TheReef\MINEVALLEY_FRIENDSSPOT.ZEN",
         r"_work\Data\Worlds\TheReef\REEFINTRO.ZEN",
         r"_work\Data\Worlds\TheReef\REEFCOAST.ZEN",
         r"_work\Data\Worlds\TheReef\REEFOUTRO.ZEN",
@@ -246,16 +302,24 @@ def render_vm(
         r"_work\Data\Textures\_compiled\STARTSCREEN-C.TEX",
         r"_work\Data\Textures\_compiled\HUM_NOVS_ARMOR_V1-C.TEX",
         r"_work\Data\Textures\_compiled\HUM_BODY_RIGGER_V0_C0-C.TEX",
+        r"_work\Data\Textures\_compiled\HUM_RIGGER_PANTS_V0-C.TEX",
         r"_work\Data\Textures\_compiled\OWODWAMOUNTAINCLOSE06-C.TEX",
         r"_work\Data\Textures\_compiled\ITWRITTEN-C.TEX",
         r"_work\Data\Anims\_compiled\COAST_WAVE*.*",
         r"_work\Data\Anims\_compiled\KARAKA_*.*",
         r"_work\Data\Anims\_compiled\*RIGGER*.*",
-        r"_work\DATA\Scripts\Content\Cutscene\OU.BIN",
-        r"_work\DATA\Scripts\Content\Cutscene\OU.CSL",
-        r"_work\Data\Sound\SPEECH_THEREEF\*.WAV -r",
+        COMPILED_SFX_FILE,
+        rf"{COMMON_SOUND_DIR}\*.WAV -r",
     ]
     files.extend(rf"_work\Data\Video\{video}" for video in videos)
+    if layer == "scripts":
+        files = list(SCRIPT_FILES)
+        if (gothic_root / OPTIONAL_SCRIPT_FILE).is_file():
+            files.append(OPTIONAL_SCRIPT_FILE)
+    elif layer == "speech":
+        files = list(SPEECH_FILES)
+    elif layer != "common":
+        raise ValueError(f"Unknown archive layer: {layer}")
     body = "\n".join(files)
     return (
         "[BEGINVDF]\n"
@@ -281,7 +345,32 @@ def resolve_gothic_vdfs(gothic_root: Path) -> Path:
     return gothic_root / "tools" / tool
 
 
-def build_mod_archives(config: BuildConfig, gothic_vdfs: Path | None = None, dry_run: bool = False) -> BuildResult:
+def validate_output_unit_texts(csl: Path) -> None:
+    texts: dict[bytes, bytes] = {}
+    conflicts: set[bytes] = set()
+    unit_name = None
+    # Compare raw text so the same check works with Russian and Polish code pages.
+    for raw_line in csl.read_bytes().splitlines():
+        field, _, value = raw_line.lstrip().partition(b"=string:")
+        if field == b"blockName":
+            unit_name = value.upper()
+        elif field == b"text" and unit_name is not None:
+            if texts.setdefault(unit_name, value) != value:
+                conflicts.add(unit_name)
+            unit_name = None
+
+    if conflicts:
+        examples = b", ".join(sorted(conflicts)[:5]).decode("ascii", errors="replace")
+        raise RuntimeError(
+            f"OutputUnits contain {len(conflicts)} IDs with conflicting text: {csl} ({examples}). "
+            "Move the old OU.BIN and OU.CSL aside and rebuild OutputUnits before packaging."
+        )
+
+
+def build_mod_archives(
+    config: BuildConfig, gothic_vdfs: Path | None = None, dry_run: bool = False,
+    *, metadata: BuildMetadata | None = None,
+) -> BuildResult:
     gothic_vdfs = gothic_vdfs or resolve_gothic_vdfs(config.gothic_root)
     if not gothic_vdfs.is_file():
         message = f"GothicVDFS executable not found: {gothic_vdfs}"
@@ -290,13 +379,49 @@ def build_mod_archives(config: BuildConfig, gothic_vdfs: Path | None = None, dry
         print(f"Warning: {message}", file=sys.stderr)
 
     validate_referenced_videos(config)
-    result = prepare_workshop_package(config)
+    for variant in config.language_variants:
+        if variant.language != "russian" and variant.language not in config.language_gothic_roots:
+            print(f"{variant.language}: using the default Gothic tree for compiled DAT/OU.")
+    if not dry_run:
+        sfx_dat = config.gothic_root / Path(COMPILED_SFX_FILE.replace("\\", "/"))
+        if not sfx_dat.is_file():
+            raise FileNotFoundError(f"Common sound input missing: {sfx_dat}")
+        sound_dir = config.gothic_root / Path(COMMON_SOUND_DIR.replace("\\", "/"))
+        if not sound_dir.is_dir():
+            raise FileNotFoundError(f"Common sound directory missing: {sound_dir}")
+        for root in dict.fromkeys(config.gothic_root_for(variant) for variant in config.language_variants):
+            for relative_path in SCRIPT_FILES:
+                artifact = root / Path(relative_path.replace("\\", "/"))
+                if not artifact.is_file():
+                    raise FileNotFoundError(f"Compiled language artifact missing: {artifact}")
+            scripts = root / "_work" / "Data" / "Scripts"
+            dat = scripts / "_compiled" / "REEF.DAT"
+            sources = [path for path in scripts.rglob("*.d") if "_compiled" not in path.parts]
+            if sources:
+                newest = max(sources, key=lambda path: path.stat().st_mtime_ns)
+                if dat.stat().st_mtime_ns <= newest.stat().st_mtime_ns:
+                    raise RuntimeError(f"REEF.DAT must be recompiled before packaging: {dat}; newest source: {newest}")
+            validate_output_unit_texts(scripts / "Content" / "Cutscene" / "OU.CSL")
+    if not dry_run and metadata is None:
+        metadata = BuildMetadata.capture(config.repository_root)
+    result = prepare_workshop_package(config, metadata)
     for vm_file in result.vm_files:
         command = [str(gothic_vdfs), "-B", str(vm_file)]
         if dry_run:
             print(format_command(command))
         else:
+            archive = result.content_root / "Data" / "ModVDF" / vm_file.with_suffix(".mod").name
+            previous_mtime = archive.stat().st_mtime_ns if archive.is_file() else None
             subprocess.run(command, check=True)
+            if not archive.is_file():
+                raise RuntimeError(f"GothicVDFS did not create {archive}")
+            built = archive.stat()
+            if built.st_size == 0 or built.st_mtime_ns == previous_mtime:
+                raise RuntimeError(f"GothicVDFS did not write a fresh archive: {archive}")
+    if not dry_run:
+        modvdf_dir = result.content_root / "Data" / "ModVDF"
+        for legacy_name in ("TheReef_ru.mod", "TheReef_pl.mod"):
+            (modvdf_dir / legacy_name).unlink(missing_ok=True)
     return result
 
 
@@ -484,7 +609,19 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     deploy.add_argument("--dry-run", action="store_true")
     deploy.add_argument("--execute", action="store_true")
 
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if hasattr(args, "language_gothic_root"):
+        args.language_gothic_roots = {}
+        known_languages = {variant.language for variant in DEFAULT_LANGUAGE_VARIANTS}
+        for mapping in args.language_gothic_root:
+            language, separator, root = mapping.partition("=")
+            if not separator or not root.strip() or language not in known_languages:
+                parser.error(f"invalid --language-gothic-root {mapping!r}, expected LANGUAGE=PATH "
+                             f"with one of: {', '.join(sorted(known_languages))}")
+            if language in args.language_gothic_roots:
+                parser.error(f"duplicate --language-gothic-root for {language}")
+            args.language_gothic_roots[language] = Path(root)
+    return args
 
 
 def add_build_args(parser: argparse.ArgumentParser) -> None:
@@ -492,6 +629,10 @@ def add_build_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--gothic-root", type=Path, default=DEFAULT_GOTHIC_ROOT)
     parser.add_argument("--staging-root", type=Path, default=None)
     parser.add_argument("--source-ini", type=Path, default=None)
+    parser.add_argument(
+        "--language-gothic-root", action="append", default=[], metavar="LANGUAGE=PATH",
+        help="Gothic tree with compiled DAT/OU for a language. Repeat for multiple languages.",
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -503,7 +644,9 @@ def main(argv: list[str] | None = None) -> int:
                 gothic_root=args.gothic_root,
                 staging_root=args.staging_root,
                 source_ini=args.source_ini,
-            )
+                language_gothic_roots=args.language_gothic_roots,
+            ),
+            BuildMetadata.capture(args.repository_root),
         )
         print(result.staging_root)
         return 0
@@ -514,6 +657,7 @@ def main(argv: list[str] | None = None) -> int:
                 gothic_root=args.gothic_root,
                 staging_root=args.staging_root,
                 source_ini=args.source_ini,
+                language_gothic_roots=args.language_gothic_roots,
             ),
             gothic_vdfs=args.gothic_vdfs,
             dry_run=args.dry_run,
@@ -541,6 +685,7 @@ def main(argv: list[str] | None = None) -> int:
             gothic_root=args.gothic_root,
             staging_root=args.staging_root,
             source_ini=args.source_ini,
+            language_gothic_roots=args.language_gothic_roots,
         )
         staging_root = args.staging_root or args.repository_root / "Tools" / "Build" / "out" / "workshop"
         deploy_workshop(

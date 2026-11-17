@@ -17,6 +17,65 @@ Install the Python dependencies from `requirements.txt` into `Tools/TTS/.venv`
 before using the notebooks or command-line tools. The examples below assume the
 repository root as the working directory.
 
+Trailer speakers: `Ди` / `DIEGO` uses `PC_Thief` (voice 11), and
+`Ле` / `LESTER` uses `PC_Psionic` (voice 5). Both support the usual mood
+suffixes. For TTS, supply each character's reference audio and its UTF-8
+transcript in `samples/DIEGO/neutral.WAV` + `neutral.txt` and
+`samples/LESTER/neutral.WAV` + `neutral.txt`. Optional mood references use
+`question`, `rage`, or `sarcasm` in place of `neutral`.
+
+## Exporting subtitles for localization
+
+Translate the `Реплика` cells in the dialogue Markdown in the language worktree.
+Keep the dialogue and section IDs, speaker tokens, and row order so the model
+generates the same OU IDs. Then run this from that worktree's repository root:
+
+```powershell
+Tools\TTS\.venv\Scripts\python.exe Tools\TTS\export_ou.py --section-re '^hero_story_start$' --output ou-translations.txt
+```
+
+Omit `--section-re` to export every section. The export uses UTF-8 and has one
+`OU,text` pair per line with no header. Split each line at the first comma
+(`split(",", 1)`), so commas in subtitles stay intact. The text uses the same
+comment normalization as the Daedalus generator, including converting Markdown
+`<br>` line breaks to spaces.
+
+The same export is available in `notebooks/generate_d.ipynb` and through
+`DialogueModel.export_ou_text()`. Apply it to the Daedalus scripts in the
+language worktree:
+
+```powershell
+Tools\TTS\.venv\Scripts\python.exe Tools\TTS\apply_ou.py ou-translations.txt --scripts-root 'Gothic/_work/data/Scripts/Content/Story/Dialogues/TRIA_Friends.d'
+```
+
+`apply_ou.py` replaces the trailing `AI_Output` comments by OU ID and reports
+unmatched IDs. The default is CP1251 input and CP1250 output. Each file with a
+matching OU is encoded as a whole. If any file fails to decode or encode,
+the command reports the errors before writing scripts. Translate any remaining
+Russian strings or comments in the affected files before converting them.
+
+`--scripts-root` accepts a single `.d` file or a directory and defaults to
+`Gothic/_work/data/Scripts/Content/Story`. For a worktree with mixed encodings,
+run separately on files with the same known input encoding. Use
+`--source-encoding cp1250` for files already converted to CP1250. Use
+`--dry-run` to preview changes and encoding errors.
+
+### Finding remaining Russian text
+
+From the Polish worktree root, scan all `.d` and `.src` files:
+
+```powershell
+Tools\TTS\.venv\Scripts\python.exe Tools\TTS\find_russian.py
+```
+
+Pass a file or directory to narrow the scan or point it at another worktree.
+The scan prints `path:line` and text for review, including comments and string
+literals. It checks for Russian letters in UTF-8 and likely CP1251 words in
+legacy files, including mixed CP1250 and CP1251 lines. The legacy check looks
+for runs of at least two letters and skips runs that also read as valid Polish
+letters. Ambiguous bytes and single-letter CP1251 words can go undetected.
+The exit code is `1` when it finds candidates and `2` on an input error.
+
 ## Dialogue and voice audit
 
 Run the read-only audit after editing dialogue Markdown, Daedalus dialogue
@@ -60,6 +119,7 @@ Audit options:
 - `--base <ref>` compares against another commit, branch, or tag instead of
   `HEAD`; use the pre-edit ref when `HEAD` already contains the dialogue change;
 - `--scripts-root <path>` scans another `.d` file or directory recursively;
+- `--script-encoding <name>` sets the Daedalus encoding (default `cp1251`, use `cp1250` for Polish);
 - `--speech-dir <path>` scans another speech directory recursively;
 - `--output <path>` also saves the filtered findings to a file;
 - `--output-format text|csv` selects a human-readable text report (the default)

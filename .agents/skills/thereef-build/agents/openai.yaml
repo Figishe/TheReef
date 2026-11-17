@@ -1,0 +1,4 @@
+interface:
+  display_name: "TheReef Build"
+  short_description: "Build Workshop packages and standalone installers"
+  default_prompt: "Use $thereef-build to build and verify a standalone TheReef installer."

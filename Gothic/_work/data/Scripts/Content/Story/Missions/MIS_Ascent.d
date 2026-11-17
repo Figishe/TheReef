@@ -291,20 +291,14 @@ func void DIA_Rigger_AscentFoliantResearchAgree_Info()
 
 //   ---------------------- Rigger prepares ropes ---------------------------
 
-var int Ascent_Level2RopesShown;
-
 func void MIS_Ascent_ShowLevel2Ropes()
 {
-	if Ascent_Level2RopesShown { return; };
 	Wld_SendTrigger("MOVER_ROPES_LEVEL2_SHOW");
-	Ascent_Level2RopesShown = true;
 };
 
 func void MIS_Ascent_HideLevel2Ropes()
 {
-	if !Ascent_Level2RopesShown { return; };
-	Wld_SendTrigger("MOVER_LEVEL2_ROPES");
-	Ascent_Level2RopesShown = false;
+	Wld_SendTrigger("MOVER_ROPES_LEVEL2_HIDE");
 };
 
 //   ---------------------- Baron comments Foliant ---------------------------
@@ -322,6 +316,7 @@ instance DIA_Baron_FoliantBaronComment (C_INFO)
 
 func int DIA_Baron_FoliantBaronComment_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	if Final_GrottoTrialogueFinished { return false; };
 	return Npc_HasItems(other, ItWrMagicFoliant);
 };
@@ -390,10 +385,7 @@ func void DIA_Baron_FoliantMagicCargo_Info()
 func void DIA_Baron_FoliantBaronComment_Info()
 {
 	MIS_Ascent_ShowLevel2Ropes();
-
 	AI_Output(hero, self, "DIA_BARON_FOLIANT_BARON_COMMENT_00_15"); //ћы нашли эту книгу на скале.
-	if DIA_Baron_TryAbortIfHeadache() { return; };
-
 	B_GiveInvItems(other, self, ItWrMagicFoliant, 1);
 	AI_Output(self, other, "DIA_BARON_FOLIANT_BARON_COMMENT_01_10"); //ƒай сюда.
 	AI_Output(self, other, "DIA_BARON_FOLIANT_BARON_COMMENT_02_10"); //Ёта книга принадлежит магу и должна быть возвращена в замок.
@@ -455,7 +447,7 @@ func void DIA_Hermit_FoliantHermitComment_AddOptions()
 func void DIA_Hermit_FoliantHermitComment_Info()
 {
 	MIS_Ascent_ShowLevel2Ropes();
-
+	
 	AI_Output(hero, self, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_00_15"); //ћожешь прочитать, что написано в этой книге?
 	AI_Output(hero, self, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_01_15"); //ћы нашли ее в месте крушени€.
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_02_04"); // ниги, книги, книги.

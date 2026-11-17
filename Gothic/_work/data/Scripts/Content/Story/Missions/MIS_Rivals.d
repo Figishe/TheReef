@@ -507,6 +507,7 @@ instance DIA_Baron_RivalsInitialPeaceful (C_INFO)
 
 func int DIA_Baron_RivalsInitialPeaceful_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	return MIS_Rivals_Status == MIS_ACTIVE
 	    && !MIS_Rivals_NegotiationStarted()
 		&& !MIS_Rivals_BaronInitialReportTold()
@@ -527,6 +528,7 @@ instance DIA_Baron_RivalsInitialAggressive (C_INFO)
 
 func int DIA_Baron_RivalsInitialAggressive_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	return MIS_Rivals_Status == MIS_ACTIVE
 	    && !MIS_Rivals_NegotiationStarted()
 		&& !MIS_Rivals_BaronInitialReportTold()
@@ -582,6 +584,7 @@ func int DIA_Baron_RivalsComments_CheckChoices(var int addChoices)
 
 func int DIA_Baron_RivalsComments_Condition()
 {
+	if (MIS_Headache_status == MIS_ACTIVE) { return false; };
 	return MIS_Rivals_BaronInitialReportTold() && MIS_Rivals_Status == MIS_ACTIVE
 		&& DIA_Baron_RivalsComments_CheckChoices(false);
 };
@@ -721,6 +724,8 @@ instance DIA_Rigger_RivalsCommentMore (C_INFO)
 
 func int DIA_Rigger_RivalsCommentMore_CheckChoices(var int addChoices)
 {
+	if (RivalsRiggerEarlyDefeatCommentDone || RivalsRiggerFinalCommentDone) { return false; };
+
 	var int hasChoices;
 	hasChoices = false;
 
@@ -730,8 +735,7 @@ func int DIA_Rigger_RivalsCommentMore_CheckChoices(var int addChoices)
 		Info_AddChoice(DIA_Rigger_RivalsCommentMore, DIALOG_BACK, DIA_Rigger_RivalsCommentMore_Back);
 	};
 
-	if !RivalsRiggerEarlyDefeatCommentDone
-	&& (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT_BY_PC)
+	if (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT_BY_PC)
 	{
 		hasChoices = true;
 		if addChoices
@@ -772,7 +776,7 @@ func int DIA_Rigger_RivalsCommentMore_CheckChoices(var int addChoices)
 		};
 	};
 
-	if !RivalsRiggerFinalCommentDone && (RivalsResult == RIVALS_RESULT_SHOT_BY_BARON)
+	if (RivalsResult == RIVALS_RESULT_SHOT_BY_BARON)
 	{
 		hasChoices = true;
 		if addChoices
@@ -781,7 +785,7 @@ func int DIA_Rigger_RivalsCommentMore_CheckChoices(var int addChoices)
 		};
 	};
 
-	if !RivalsRiggerFinalCommentDone && (RivalsResult == RIVALS_RESULT_CAMP_DEFEAT)
+	if (RivalsResult == RIVALS_RESULT_CAMP_DEFEAT)
 	{
 		hasChoices = true;
 		if addChoices
@@ -790,7 +794,7 @@ func int DIA_Rigger_RivalsCommentMore_CheckChoices(var int addChoices)
 		};
 	};
 
-	if !RivalsRiggerFinalCommentDone && (RivalsResult == RIVALS_RESULT_RETREATED)
+	if (RivalsResult == RIVALS_RESULT_RETREATED)
 	{
 		hasChoices = true;
 		if addChoices
@@ -805,7 +809,7 @@ func int DIA_Rigger_RivalsCommentMore_CheckChoices(var int addChoices)
 func int DIA_Rigger_RivalsCommentMore_Condition()
 {
 	if Npc_KnowsInfo(hero, DIA_Rigger_Egg) { return false; }; // chapter 3 focus, too late
-	return MIS_Rivals_RiggerInitialReportTold() && !RivalsRiggerFinalCommentDone
+	return MIS_Rivals_RiggerInitialReportTold()
 		&& DIA_Rigger_RivalsCommentMore_CheckChoices(false);
 };
 
@@ -838,7 +842,6 @@ func void DIA_Rigger_RivalsNotifyAggressiveDefeated()
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_NOTIFY_RIGGER_AGGRESSIVE_DEFEATED_02_05"); //Ладно, не хочу знать.
 
 	RivalsRiggerEarlyDefeatCommentDone = true;
-	DIA_Rigger_RivalsCommentMore_CheckChoices(true);
 };
 
 func void DIA_Rigger_RivalsNotifyAggressive()
@@ -930,7 +933,6 @@ func void DIA_Rigger_RivalsCrossbowComment()
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_CROSSBOW_COMMENT_02_05"); //Двух незнакомцев или одного "хорошего знакомого" с арбалетом.
 
 	RivalsRiggerFinalCommentDone = true;
-	DIA_Rigger_RivalsCommentMore_CheckChoices(true);
 };
 
 func void DIA_Rigger_RivalsKilledCampComment()
@@ -943,7 +945,6 @@ func void DIA_Rigger_RivalsKilledCampComment()
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_KILLED_CAMP_COMMENT_04_05"); //День еще не закончился, а тут уже два трупа. Жуть.
 
 	RivalsRiggerFinalCommentDone = true;
-	DIA_Rigger_RivalsCommentMore_CheckChoices(true);
 };
 
 func void DIA_Rigger_RivalsRetiredComment()
@@ -956,7 +957,6 @@ func void DIA_Rigger_RivalsRetiredComment()
 	AI_Output(self, other, "DIA_RIGGER_RIVALS_DEFEATED_RETIRED_COMMENT_04_05"); //Надеюсь, они не устроят нам засаду на пути назад.
 
 	RivalsRiggerFinalCommentDone = true;
-	DIA_Rigger_RivalsCommentMore_CheckChoices(true);
 };
 
 
