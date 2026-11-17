@@ -20,3 +20,8 @@ The main repository records Git references to the dependencies listed in [`.gitm
 | LeGo | `Gothic/_work/data/Scripts/Content/LeGo` | [TheReef's configured fork](https://github.com/Figishe/LeGo) and [upstream documentation](https://lego.worldofplayers.de/). |
 | KrxImpExp | `Tools/Blender/scripts/addons/KrxImpExp` | [Blender port by Patrix](https://gitlab.com/Patrix9999/krximpexp), tracked as a development tool. |
 | GMBT | `Tools/GMBT` | [GMBT fork](https://github.com/Figishe/gmbt), licensed under the [MIT License](https://github.com/Figishe/gmbt/blob/ou-standalone/LICENSE). |
+
+## Sounds
+
+Seagulls: https://freesound.org/people/Snapper4298/sounds/166710/
+Stormy Sea: https://freesound.org/people/frodeims/sounds/616222/

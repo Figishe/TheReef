@@ -340,6 +340,8 @@ func void MIS_Final_SayAssassinationPassword()
 	Final_AssassinationPasswordUsed = true;
 	AI_TurnToNpc(other, self);
 	AI_Output(other, self, "DIA_RIGGER_ASSASSINATION_SAY_PASSWORD_00_15"); //Чайки орут.
+	AI_Function_NS(other, Snd_Play3D, hero, "RF_SEAGULLS_MASSIVE");
+	AI_Wait(self, 2.0);
 	AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SAY_PASSWORD_01_05"); //Орут, да.
 };
 
