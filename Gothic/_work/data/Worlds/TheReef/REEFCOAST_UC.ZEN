@@ -99248,7 +99248,7 @@ END
 		[% zCMover:zCTrigger:zCVob 39936 5225]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:26229.6699 -42.5128784 -29793.8262 26229.6699 -42.5128784 -29793.8262 
+			bbox3DWS=rawFloat:26229.6699 -42.5129395 -29793.8262 26229.6699 -42.5129395 -29793.8262 
 			trafoOSToWSRot=raw:0000803f0000008000000000000000000000803f0000000000000080000000000000803f
 			trafoOSToWSPos=vec3:26229.6699 -42.5126076 -29793.8262
 			vobName=string:CHAIN_LOWER
@@ -99291,10 +99291,41 @@ END
 			sfxUseLocked=string:
 		[]
 		childs4797=int:2
-		[% zCMover:zCTrigger:zCVob 39936 5226]
+		[% zCVobSound:zCVob 12289 5226]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:26232.9863 -110.115234 -29794.5859 26232.9863 -110.115234 -29794.5859 
+			bbox3DWS=rawFloat:24732.5176 -1618.75635 -31296.9824 27732.5176 1381.24365 -28296.9824 
+			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
+			trafoOSToWSPos=vec3:26232.5176 -118.756317 -29796.9824
+			vobName=string:AMBIENTSCREAM_1
+			visual=string:
+			showVisual=bool:1
+			visualCamAlign=enum:0
+			cdStatic=bool:0
+			cdDyn=bool:0
+			staticVob=bool:0
+			dynShadow=enum:0
+			[visual % 0 0]
+			[]
+			[ai % 0 0]
+			[]
+			sndVolume=float:100
+			sndMode=enum:1
+			sndRandDelay=float:30
+			sndRandDelayVar=float:15
+			sndStartOn=bool:1
+			sndAmbient3D=bool:1
+			sndObstruction=bool:0
+			sndConeAngle=float:0
+			sndVolType=enum:0
+			sndRadius=float:1500
+			sndName=string:AMBIENTSCREAM_1
+		[]
+		childs4798=int:0
+		[% zCMover:zCTrigger:zCVob 39936 5227]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:26232.9863 -110.115051 -29794.5859 26232.9863 -110.115051 -29794.5859 
 			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
 			trafoOSToWSPos=vec3:26232.9863 -110.114563 -29794.5859
 			vobName=string:CHAIN_DROP
@@ -99336,53 +99367,13 @@ END
 			sfxUnlock=string:
 			sfxUseLocked=string:
 		[]
-		childs4798=int:2
-		[% zCVob 12289 5227]
+		childs4799=int:2
+		[% zCVobLight:zCVob 46080 5228]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:26214.6465 -154.359436 -29812.6914 26246.8164 4775.61035 -29780.5215 
-			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
-			trafoOSToWSPos=vec3:26228 -154.359436 -29796.5352
-			vobName=string:
-			visual=string:RF_EGG_ARTIFACT_CHAIN.3DS
-			showVisual=bool:1
-			visualCamAlign=enum:0
-			cdStatic=bool:0
-			cdDyn=bool:0
-			staticVob=bool:0
-			dynShadow=enum:0
-			[visual zCProgMeshProto 0 5228]
-			[]
-			[ai % 0 0]
-			[]
-		[]
-		childs4799=int:1
-		[% zCVob 12289 5229]
-			pack=int:0
-			presetName=string:
-			bbox3DWS=rawFloat:26153.9531 -324.68988 -29874.123 26313.4355 -68.3615036 -29723.7344 
-			trafoOSToWSRot=raw:12cf7f3f7e351ebdb3dc61baa32f1e3d03ce7f3faf3abdbbc4148e3a6dffbb3be1fe7f3f
-			trafoOSToWSPos=vec3:26229.3223 -71.6785278 -29796.1016
-			vobName=string:EGG
-			visual=string:RF_CHAINED_EGG_ARTIFACT.3DS
-			showVisual=bool:1
-			visualCamAlign=enum:0
-			cdStatic=bool:0
-			cdDyn=bool:0
-			staticVob=bool:0
-			dynShadow=enum:0
-			[visual zCProgMeshProto 0 5230]
-			[]
-			[ai % 0 0]
-			[]
-		[]
-		childs4800=int:0
-		[% zCVobLight:zCVob 46080 5231]
-			pack=int:0
-			presetName=string:
-			bbox3DWS=rawFloat:24189.1523 -4445.20508 -31957.4316 28189.1523 -445.204834 -27957.4316 
+			bbox3DWS=rawFloat:24189.1523 -2082.78149 -31957.4316 28189.1523 1917.21851 -27957.4316 
 			trafoOSToWSRot=raw:3dfe7f3f00c021360000d2320000bb353efe7f3f80c6e23400a0983300062f35d4ff7f3f
-			trafoOSToWSPos=vec3:26189.1523 -2445.20483 -29957.4316
+			trafoOSToWSPos=vec3:26189.1523 -82.7815552 -29957.4316
 			vobName=string:EGG_LIGHT
 			visual=string:
 			showVisual=bool:1
@@ -99398,7 +99389,7 @@ END
 			lightPresetInUse=string:JUSTWHITE
 			lightType=enum:0
 			range=float:2000
-			color=color:255 255 255 255
+			color=color:255 255 241 255
 			spotConeAngle=float:0
 			lightStatic=bool:0
 			lightQuality=enum:2
@@ -99411,36 +99402,45 @@ END
 			colorAniFPS=float:4
 			colorAniSmooth=bool:1
 		[]
-		childs4801=int:0
-		[% zCVobSound:zCVob 12289 5232]
+		childs4800=int:0
+		[% zCVob 12289 5229]
 			pack=int:0
 			presetName=string:
-			bbox3DWS=rawFloat:24732.5176 -3981.18018 -31296.9824 27732.5176 -981.179932 -28296.9824 
+			bbox3DWS=rawFloat:26214.6465 -214.082169 -29812.6914 26246.8164 4715.8877 -29780.5215 
 			trafoOSToWSRot=raw:0000803f0000000000000000000000000000803f0000000000000000000000000000803f
-			trafoOSToWSPos=vec3:26232.5176 -2481.17993 -29796.9824
-			vobName=string:AMBIENTSCREAM_1
-			visual=string:
+			trafoOSToWSPos=vec3:26228 -214.082169 -29796.5352
+			vobName=string:
+			visual=string:RF_EGG_ARTIFACT_CHAIN.3DS
 			showVisual=bool:1
 			visualCamAlign=enum:0
 			cdStatic=bool:0
 			cdDyn=bool:0
 			staticVob=bool:0
 			dynShadow=enum:0
-			[visual % 0 0]
+			[visual zCProgMeshProto 0 5230]
 			[]
 			[ai % 0 0]
 			[]
-			sndVolume=float:100
-			sndMode=enum:1
-			sndRandDelay=float:30
-			sndRandDelayVar=float:15
-			sndStartOn=bool:1
-			sndAmbient3D=bool:1
-			sndObstruction=bool:0
-			sndConeAngle=float:0
-			sndVolType=enum:0
-			sndRadius=float:1500
-			sndName=string:AMBIENTSCREAM_1
+		[]
+		childs4801=int:1
+		[% zCVob 12289 5231]
+			pack=int:0
+			presetName=string:
+			bbox3DWS=rawFloat:26153.9531 -384.412567 -29874.123 26313.4355 -128.084183 -29723.7344 
+			trafoOSToWSRot=raw:12cf7f3f7e351ebdb3dc61baa32f1e3d03ce7f3faf3abdbbc4148e3a6dffbb3be1fe7f3f
+			trafoOSToWSPos=vec3:26229.3223 -131.401199 -29796.1016
+			vobName=string:EGG
+			visual=string:RF_CHAINED_EGG_ARTIFACT.3DS
+			showVisual=bool:1
+			visualCamAlign=enum:0
+			cdStatic=bool:0
+			cdDyn=bool:0
+			staticVob=bool:0
+			dynShadow=enum:0
+			[visual zCProgMeshProto 0 5232]
+			[]
+			[ai % 0 0]
+			[]
 		[]
 		childs4802=int:0
 		[% zCVob 12289 5233]
