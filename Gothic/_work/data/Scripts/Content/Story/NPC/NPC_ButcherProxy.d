@@ -1,6 +1,6 @@
 func void ZS_DialogueProxy()
 {
-    Npc_PercEnable(self, PERC_ASSESSTALK, B_AssessTalk);
+    Npc_PercDisable(self, PERC_ASSESSTALK);
 	Npc_PercEnable(self, 	PERC_ASSESSPLAYER,	B_DialogueProxy_AssessSC);
 };
 
