@@ -5,17 +5,39 @@
 ** their mechanical values can be balanced independently from vanilla scripts.
 ********************************************************************************/
 
-func void Equip_LightOneHanded()
+const int CritChance_UP_S = 5;
+const int CritChance_UP_M = 10;
+const int CritChance_UP_L = 15;
+
+func void Npc_AddTalentValue	(var C_NPC slf, var int talent,	var int bonus)
+{
+	var int curr; curr = Npc_GetTalentValue(slf, talent);
+	var int new; new = curr + bonus;
+	Npc_SetTalentValue(slf, talent, new);
+};
+
+func void Equip_LightOneHanded(var int bonus)
 {
     Npc_SetTalentSkill(self, NPC_TALENT_1H, 1);
+	Npc_AddTalentValue(self, NPC_TALENT_1H, bonus);
     Mdl_ApplyOverlayMds(self, "HUMANS_1HST1.MDS");
 };
 
-func void UnEquip_LightOneHanded()
+func void UnEquip_LightOneHanded(var int bonus)
 {
     Npc_SetTalentSkill(self, NPC_TALENT_1H, 0);
+	Npc_AddTalentValue(self, NPC_TALENT_1H, -bonus);
     Mdl_RemoveOverlayMDS(self, "HUMANS_1HST1.MDS");
 };
+
+func void Equip_LightOneHanded_BonusS() { Equip_LightOneHanded(CritChance_UP_S); };
+func void Equip_LightOneHanded_BonusM() { Equip_LightOneHanded(CritChance_UP_M); };
+func void Equip_LightOneHanded_BonusL() { Equip_LightOneHanded(CritChance_UP_L); };
+
+func void UnEquip_LightOneHanded_BonusS() { UnEquip_LightOneHanded(CritChance_UP_S); };
+func void UnEquip_LightOneHanded_BonusM() { UnEquip_LightOneHanded(CritChance_UP_M); };
+func void UnEquip_LightOneHanded_BonusL() { UnEquip_LightOneHanded(CritChance_UP_L); };
+
 
 INSTANCE ItMwRf_1H_Sword_Baron (C_Item)
 {
@@ -88,13 +110,14 @@ instance ItMwRf_1H_Sword_Short_01 (C_Item)
 	visual				= "ItMw_1H_Sword_Short_01.3DS";
 
 	description			= name;
-	TEXT[1]				= NAME_OneHandedLight;
-	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
-	TEXT[3]				= NAME_Dex_needed;	COUNT[3] = cond_value[1];
-	TEXT[4]				= NAME_Str_needed;	COUNT[4] = cond_value[2];
+	TEXT[0]				= NAME_OneHandedLight;
+	TEXT[1]				= NAME_Damage;		COUNT[1] = damageTotal;
+	TEXT[2]				= NAME_Bonus_Crit;	COUNT[2] = CritChance_UP_S;
+	TEXT[4]				= NAME_Dex_needed;	COUNT[4] = cond_value[1];
+	TEXT[5]				= NAME_Str_needed;	COUNT[5] = cond_value[2];
 
-	on_equip			= Equip_LightOneHanded;
-	on_unequip			= UnEquip_LightOneHanded;
+	on_equip			= Equip_LightOneHanded_BonusS;
+	on_unequip			= UnEquip_LightOneHanded_BonusS;
 };
 
 INSTANCE ItMwRf_1H_Sword_Short_04 (C_Item)
@@ -113,17 +136,18 @@ INSTANCE ItMwRf_1H_Sword_Short_04 (C_Item)
 	cond_atr[1]			= ATR_DEXTERITY;
 	cond_value[1]		= 12;
 	cond_atr[2]			= ATR_STRENGTH;
-	cond_value[2]			= 12;
+	cond_value[2]		= 12;
 	visual				= "ItMw_1H_Sword_Short_04.3DS";
 
 	description			= name;
-	TEXT[1]				= NAME_OneHandedLight;
-	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
-	TEXT[3]				= NAME_Dex_needed;	COUNT[3] = cond_value[1];
-	TEXT[4]				= NAME_Str_needed;	COUNT[4] = cond_value[2];
+	TEXT[0]				= NAME_OneHandedLight;
+	TEXT[1]				= NAME_Damage;		COUNT[1] = damageTotal;
+	TEXT[2]				= NAME_Bonus_Crit;	COUNT[2] = CritChance_UP_S;
+	TEXT[4]				= NAME_Dex_needed;	COUNT[4] = cond_value[1];
+	TEXT[5]				= NAME_Str_needed;	COUNT[5] = cond_value[2];
 
-	on_equip			= Equip_LightOneHanded;
-	on_unequip			= UnEquip_LightOneHanded;
+	on_equip			= Equip_LightOneHanded_BonusS;
+	on_unequip			= UnEquip_LightOneHanded_BonusS;
 };
 
 instance ItMwRf_1H_Sword_Short_03 (C_Item)
@@ -146,13 +170,14 @@ instance ItMwRf_1H_Sword_Short_03 (C_Item)
 	visual				= "ItMw_1H_Sword_Short_03.3DS";
 
 	description			= name;
-	TEXT[1]				= NAME_OneHandedLight;
-	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
-	TEXT[3]				= NAME_Dex_needed;	COUNT[3] = cond_value[1];
-	TEXT[4]				= NAME_Str_needed;	COUNT[4] = cond_value[2];
+	TEXT[0]				= NAME_OneHandedLight;
+	TEXT[1]				= NAME_Damage;		COUNT[1] = damageTotal;
+	TEXT[2]				= NAME_Bonus_Crit;	COUNT[2] = CritChance_UP_M;
+	TEXT[4]				= NAME_Dex_needed;	COUNT[4] = cond_value[1];
+	TEXT[5]				= NAME_Str_needed;	COUNT[5] = cond_value[2];
 
-	on_equip			= Equip_LightOneHanded;
-	on_unequip			= UnEquip_LightOneHanded;
+	on_equip			= Equip_LightOneHanded_BonusM;
+	on_unequip			= UnEquip_LightOneHanded_BonusM;
 };
 
 instance ItMwRf_1H_Sword_Short_05 (C_Item)
@@ -175,13 +200,14 @@ instance ItMwRf_1H_Sword_Short_05 (C_Item)
 	visual				= "ItMw_1H_Sword_Short_05.3DS";
 
 	description			= name;
-	TEXT[1]				= NAME_OneHandedLight;
-	TEXT[2]				= NAME_Damage;		COUNT[2] = damageTotal;
-	TEXT[3]				= NAME_Dex_needed;	COUNT[3] = cond_value[1];
-	TEXT[4]				= NAME_Str_needed;	COUNT[4] = cond_value[2];
+	TEXT[0]				= NAME_OneHandedLight;
+	TEXT[1]				= NAME_Damage;		COUNT[1] = damageTotal;
+	TEXT[2]				= NAME_Bonus_Crit;	COUNT[2] = CritChance_UP_M;
+	TEXT[4]				= NAME_Dex_needed;	COUNT[4] = cond_value[1];
+	TEXT[5]				= NAME_Str_needed;	COUNT[5] = cond_value[2];
 
-	on_equip			= Equip_LightOneHanded;
-	on_unequip			= UnEquip_LightOneHanded;
+	on_equip			= Equip_LightOneHanded_BonusM;
+	on_unequip			= UnEquip_LightOneHanded_BonusM;
 };
 
 INSTANCE ItMwRf_2H_Staff_03 (C_Item)

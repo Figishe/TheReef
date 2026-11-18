@@ -29,6 +29,7 @@ const string TOPIC_CARGO			= "Поиски груза"; // same as MIS_Cargo
 
 
 const string NAME_OneHandedLight		= "Легкое одноручное оружие";
+const string NAME_Bonus_Crit    		= "Бонус к шансу крита:";
 
 const string MOBNAME_CORPSE_SAILOR	= "Тело матроса";
 const string MOBNAME_CORPSE_RICH	= "Тело";
