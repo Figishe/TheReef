@@ -76,7 +76,7 @@ func void DIA_Baron_ReachDestroyedBridge_Info()
     TRIA_Next(Baron);
 	AI_TurnToNpc(self, Rigger);
     AI_Output(self, other, "DIA_BARON_BRIDGE_DESTROYED_02_10"); //А какая разница? Давайте думать, как быть дальше.
-
+	AI_LogToDiary(TOPIC_SEARCH_SHIP, "Дорога ведет через обрушенный мост. Придется искать варианты перебраться на ту сторону.");
 
     TRIA_Next(Rigger);
 	AI_TurnToNpc(self, hero);
