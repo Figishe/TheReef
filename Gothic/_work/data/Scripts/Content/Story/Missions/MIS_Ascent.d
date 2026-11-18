@@ -150,7 +150,7 @@ func int DIA_Baron_AscentStatusMiddleBaron_Condition()
 func void DIA_Baron_AscentStatusMiddleBaron_Info()
 {
 	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); // аков план?
-	AI_Output(self, other, "DIA_BARON_ASCENT_STATUS_MIDDLE_BARON_00_10"); //—проси у своего при€тел€ - он же там с веревками возитс€.
+	AI_Output(self, other, "DIA_BARON_ASCENT_STATUS_MIDDLE_BARON_00_10"); //—ходи, поторопи своего при€тел€. Ёто же он там с веревками возитс€.
     if (MIS_Crossbow_status == MIS_ACTIVE)
     {
         DIA_Baron_CrossbowStatus_Info();
@@ -180,7 +180,7 @@ func int DIA_Rigger_AscentFoliantFound_Condition()
 
 func void DIA_Rigger_AscentFoliantFound_Info()
 {
-	AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_FOUND_00_05"); //—лушай, веревки-то € сам прокину, не проблема. я просто с тобой поговорить хотел наедине.
+	AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_FOUND_00_05"); //—лушай, веревки € сам прокину, не проблема. я просто хотел с тобой поговорить наедине.
 	AI_Output(hero, self, "DIA_RIGGER_ASCENT_FOLIANT_FOUND_01_15"); //„то такое?
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_FOUND_02_05"); //¬идишь, тут тоже грузы с корабл€? я, когда залез сюда, осмотрел их.
 	AI_Output(self, other, "DIA_RIGGER_ASCENT_FOLIANT_FOUND_03_05"); //» нашел вот эту книгу!

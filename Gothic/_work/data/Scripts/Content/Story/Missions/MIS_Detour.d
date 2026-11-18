@@ -308,7 +308,7 @@ func void DIA_Rigger_WreckFirstImpression_Info()
 	AI_PointAt(Rigger, "SHIP_WINCH");
 	AI_GotoWP(hero, "DETOUR_SHIP_OBSERVE_HERO");
 	AI_WaitTillEnd(Rigger, hero);
-	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_00_05"); //Черт! Это он? 
+	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_00_05"); //Черт! Это он?
 	AI_StopPointAt(Rigger);
 	AI_Output(hero, Rigger, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_01_15"); //Такое ни с чем не спутаешь.
 	AI_Output(Rigger, hero, "DIA_RIGGER_WRECK_FIRST_IMPRESSION_02_05"); //Да тут пол сотни метров! Это невозможно!
@@ -682,7 +682,7 @@ func void DIA_Baron_CampReached_AllClear()
 	AI_TurnToNpc(self, other);
 	AI_TurnToNpc(other, self);
 	AI_Output(other, self, "DIA_BARON_CAMP_REACHED_ALL_CLEAR_00_15"); //Все ясно.
-	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_ALL_CLEAR_01_10"); //Тогда за дело! 
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_ALL_CLEAR_01_10"); //Тогда за дело!
 	DIA_Baron_CampReached_Finish();
 };
 
@@ -697,7 +697,7 @@ func void DIA_Baron_CampReached_Reef()
 	AI_TurnToNpc(Rigger, Baron);
 	AI_TurnToNpc(Baron, Rigger);
 	TRIA_Next(Rigger);
-	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_REEF_02_05"); //Слабо в это верится. Я много штормов повидал. 
+	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_REEF_02_05"); //Слабо в это верится. Я много штормов повидал.
 	AI_RiggerMoral_AddFear(self, 10); // Chapter 2, camp fear questions
 	AI_Output(self, other, "DIA_BARON_CAMP_REACHED_REEF_03_05"); //Мачты ломало, борта выворачивало, людей смывало. Но чтобы судно закинуло на скалу?
 

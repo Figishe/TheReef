@@ -80,7 +80,7 @@ func void DIA_Diego_FriendsIntro_Info()
     AI_Function_NN(Diego, AI_LookAtNpc, Diego, Hero);
     AI_Wait(hero, 1);
     AI_Function_NN(hero, AI_LookAtNpc, hero, Diego);
-	AI_Output(self, null, "DIA_DIEGO_FRIENDS_INTRO_05_11"); //Давай-ка, теперь ты рассказывай! Тебя-то за что сюда закинули?
+	AI_Output(self, null, "DIA_DIEGO_FRIENDS_INTRO_05_11"); //Давай-ка теперь ты рассказывай! Тебя-то за что сюда закинули?
     TRIA_Wait();
     TRIA_Friends_SmokeJoint(Lester);
     AI_WaitTillEnd(hero, self);

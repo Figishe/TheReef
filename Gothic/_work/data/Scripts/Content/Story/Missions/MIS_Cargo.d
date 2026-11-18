@@ -525,7 +525,7 @@ func void MIS_Cargo_PlayChainNeedDescent(var int winchTried)
 	TRIA_Next(Baron);
 	TRIA_Wait();
 	AI_LookAtNpc(self, Rigger);
-	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_01_10"); //“ам Ч тот груз, ради которого мы здесь.
+	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_01_10"); //“ам - тот груз, ради которого мы здесь.
 	AI_LogToDiary(TOPIC_GLOBAL, "Ѕарон признал, что груз, ради которого мы здесь - закреплен на цепи. » сейчас он висит на этой цепи под кораблем, если вообще не сорвалс€. ѕридетс€ спуститьс€ под корабль, чтобы осмотреть конец цепи.");
 
 	if (RiggerFoliantTheory == RIGGER_FOLIANT_THEORY_BEAST)
@@ -566,7 +566,7 @@ func void MIS_Cargo_PlayChainNeedDescent(var int winchTried)
 
 	if winchTried
 	{
-		AI_Output(other, self, "DIA_BARON_CHAIN_NEED_DESCENT_01_15"); //≈сли ее заклинило, а мы надавим Ч цепь может оборватьс€.
+		AI_Output(other, self, "DIA_BARON_CHAIN_NEED_DESCENT_01_15"); //≈сли ее заклинило, а мы надавим - цепь может оборватьс€.
 	}
 	else
 	{

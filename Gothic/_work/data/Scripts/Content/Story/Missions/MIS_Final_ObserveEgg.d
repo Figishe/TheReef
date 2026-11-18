@@ -241,8 +241,8 @@ func void DIA_Baron_EggQuestionTransport_Info()
 	TRIA_Invite(Rigger);
 	TRIA_Start();
 
-	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_TRANSPORT_00_15"); //Почему его перевозили под водой?
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_TRANSPORT_01_10"); //Только под водой артефакт остается стабильным.
+	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_TRANSPORT_00_15"); //Почему его перевозили за бортом?
+	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_TRANSPORT_01_10"); //Так его удерживали под водой. Только под водой артефакт остается стабильным.
 	TRIA_Next(Rigger);
 	TRIA_Wait();
 	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_TRANSPORT_02_05"); //Отлично, а мы стоим и болтаем у нестабильного!
