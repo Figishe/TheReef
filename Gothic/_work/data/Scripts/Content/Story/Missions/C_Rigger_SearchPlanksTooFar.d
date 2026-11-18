@@ -21,13 +21,13 @@ func int C_Rigger_SearchPlanksTooFar(var int tolerance)
 	{
 		return PLANKS_TOOFAR_BAY;
 	}
-    else if (Npc_GetDistToWP (hero, "BRIDGE") > (Dist_ReactGoSeekPlanksFarAway + tolerance))
+    else if (Npc_GetDistToWP (hero, "BRIDGE") > (Dist_ReactGoSeekPlanksFarAway - tolerance))
 	{
-		if (Npc_GetDistToWP (hero, "SEEK_PLANKS_CAPE_GROTTO") < (Dist_ReactGoSeekPlanksFarAway / 2 + tolerance))
+		if (Npc_GetDistToWP (hero, "SEEK_PLANKS_CAPE_GROTTO") < (Dist_ReactGoSeekPlanksFarAway / 2 - tolerance))
 		{
 			return PLANKS_NOT_TOOFAR;
 		};
-		if (Npc_GetDistToWP (hero, "SEEK_PLANKS_BARN") < (Dist_ReactGoSeekPlanksFarAway / 4 + tolerance))
+		if (Npc_GetDistToWP (hero, "SEEK_PLANKS_BARN") < (Dist_ReactGoSeekPlanksFarAway / 4 - tolerance))
 		{
 			return PLANKS_NOT_TOOFAR;
 		};
