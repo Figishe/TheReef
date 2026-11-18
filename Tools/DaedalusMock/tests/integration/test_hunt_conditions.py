@@ -118,6 +118,15 @@ def test_baron_meat_reward_depends_on_the_total_delivered_hunt_meat(
         if reward_instance == "ItFoShadowbeastMeatRoasted"
         else molerat_meat
     )
-    assert game.world.item_count("hero", reward_instance) == delivered_reward_meat
+    hunt_type = "SHADOWBEAST" if shadowbeast else "MOLERAT"
+    expected_meat = game.script.int(f"HUNT_{hunt_type}_MEAT_TOTAL")
+    reward_limit = (
+        game.script.int(f"HUNT_{hunt_type}_MEAT_REWARD")
+        if molerat_meat + shadowbeast_meat >= expected_meat
+        else 1
+    )
+    assert game.world.item_count("hero", reward_instance) == min(
+        delivered_reward_meat, reward_limit
+    )
     assert game.world.item_count("NPC_Baron", "ItFoMoleratMeatRoasted") == 0
     assert game.world.item_count("NPC_Baron", "ItFoShadowbeastMeatRoasted") == 0

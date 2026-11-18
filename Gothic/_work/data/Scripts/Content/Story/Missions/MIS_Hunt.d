@@ -6,7 +6,7 @@ HUNT MEAT BALANCE
 +-------------------------+------------------------+------------------------+------------------------+
 | Molerats, extra meat    | +2 STR, quest failed   | up to +3 STR           | +4 STR later           |
 | Molerats, meat + fat    | +1 STR, quest failed   | n/a                    | +2 STR later + fat     |
-| Molerats + shadowbeast  | +6 STR, quest failed   | up to +7 STR           | +8 STR later           |
+| Shadowbeast            | +4 STR, quest failed   | up to +5 STR           | +6 STR later           |
 +-------------------------+------------------------+------------------------+------------------------+
 
 The partial option shows the best case: eat all but one raw piece, then receive
@@ -14,6 +14,8 @@ one cooked portion from Baron. Choosing molerat fat leaves only one raw portion,
 so the later cooked reward is smaller. Raw cuts and cooked portions are gameplay
 units, not a 1:1 mass conversion.
 */
+
+const int HUNT_SHADOWBEAST_MEAT_TOTAL = 4;
 
 var int Hunt_Butcher_Active;
 var int Hunt_Butcher_Done;
@@ -37,7 +39,7 @@ instance Shadowbeast_Hunt	(Mst_Default_Shadowbeast)
     self.aivar[AIV_NO_CORPSE_DESPAWN] = true;
 	Set_Shadowbeast_Visuals();
 	Npc_SetToFistMode(self);
-	CreateInvItems (self,ItFoShadowbeastMeatRaw,4);
+	CreateInvItems (self,ItFoShadowbeastMeatRaw,HUNT_SHADOWBEAST_MEAT_TOTAL);
 };
 
 instance DIA_Baron_GoHunt (C_INFO)
@@ -489,9 +491,8 @@ func int DIA_Baron_HuntFinallyMeat_Condition()
 };
 
 const int HUNT_MOLERAT_MEAT_TOTAL = 2;
-const int HUNT_SHADOWBEAST_MEAT_TOTAL = 6;
 const int HUNT_MOLERAT_MEAT_REWARD = 2;
-const int HUNT_SHADOWBEAST_MEAT_REWARD = 4;
+const int HUNT_SHADOWBEAST_MEAT_REWARD = 3;
 
 func int MIS_Hunt_GetExpectedMeat()
 {
@@ -710,8 +711,7 @@ func void MIS_Debug_Finish_Hunt_Shadowbeast()
     Hunt_Butcher_Active = FALSE;
     Hunt_Butcher_Done = TRUE;
     shadowbeastKilledNearBaron = TRUE;
-	CreateInvItems(Baron, ItFoMoleratMeatRaw, HUNT_MOLERAT_MEAT_TOTAL);
-	CreateInvItems(Baron, ItFoShadowbeastMeatRaw, 4);
+	CreateInvItems(Baron, ItFoShadowbeastMeatRaw, HUNT_SHADOWBEAST_MEAT_TOTAL);
 
     MIS_Debug_SetKnowsInfo(DIA_Baron_MoleratHoleOutside, FALSE);
     MIS_Debug_SetKnowsInfo(DIA_Baron_MoleratsDead, FALSE);
