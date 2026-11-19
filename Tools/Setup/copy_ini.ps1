@@ -39,6 +39,11 @@ if ($stages.Count -eq 0) {
 New-Item -ItemType Directory -Path $Destination -Force | Out-Null
 Copy-Item -LiteralPath $sourceIni -Destination (Join-Path $Destination "TheReef.ini") -Force
 Copy-Item -LiteralPath $trailerIni -Destination (Join-Path $Destination "TheReef_Trailer.ini") -Force
+
+# Arrival is a fresh start in the template's world, with no story skip.
+$arrivalIni = $template.Replace('{CHECKPOINT}', '')
+[System.IO.File]::WriteAllBytes((Join-Path $Destination "TheReef_arrival.ini"), $encoding.GetBytes($arrivalIni))
+
 foreach ($stage in $stages) {
     $output = Join-Path $Destination ("TheReef_{0}.ini" -f $stage.ToLowerInvariant())
     $checkpointIni = $template.Replace('{CHECKPOINT}', $stage)
@@ -52,4 +57,4 @@ foreach ($stage in $stages) {
     }
     [System.IO.File]::WriteAllBytes($output, $encoding.GetBytes($checkpointIni))
 }
-Write-Host "Copied TheReef.ini and TheReef_Trailer.ini and generated $($stages.Count) checkpoint INIs in $Destination"
+Write-Host "Copied TheReef.ini and TheReef_Trailer.ini and generated $($stages.Count + 1) checkpoint INIs in $Destination"
