@@ -25,3 +25,15 @@ func void MIS_Debug_PrepareActors()
     Baron.aivar[AIV_PARTYMEMBER] = FALSE;
     Rigger.aivar[AIV_PARTYMEMBER] = FALSE;
 };
+
+func string Debug_GetDiaCAMStatus()
+{
+    var int instruction; instruction = MEM_ReadInt(zCAICamera__StartDialogCam);
+    if (instruction == zCAICamera__StartDialogCam_oldInstr) {
+        return "enabled";
+    };
+    if (instruction == 268436674) { // LeGo DiaCAM_Disable patch
+        return "disabled";
+    };
+    return "unknown";
+};
