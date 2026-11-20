@@ -454,24 +454,31 @@ def reassign_material(loser, winner, reporter, preview):
         reporter.add("merge", "{} -> {} (no assignments)".format(loser, winner))
         if not preview:
             cmds.delete(loser)
-        return
+        return True
 
-    winner_engine = None if preview else ensure_shading_engine(winner)
-    member_count = 0
-
+    members_to_move = []
     for engine in loser_engines:
-        members = cmds.sets(engine, query=True) or []
-        member_count += len(members)
-        if not preview and members:
-            cmds.sets(members, edit=True, forceElement=winner_engine)
+        members_to_move.extend(cmds.sets(engine, query=True) or [])
+
+    if not preview:
+        winner_engine = ensure_shading_engine(winner)
+        if members_to_move:
+            try:
+                cmds.sets(members_to_move, edit=True, forceElement=winner_engine)
+            except (ValueError, RuntimeError) as exc:
+                reporter.add(
+                    "warning",
+                    "Could not merge {} into {}: {}".format(loser, winner, exc),
+                )
+                return False
 
     reporter.add(
         "merge",
-        "{} -> {} ({} assignments)".format(loser, winner, member_count),
+        "{} -> {} ({} assignments)".format(loser, winner, len(members_to_move)),
     )
 
     if preview:
-        return
+        return True
 
     for engine in loser_engines:
         if not (cmds.sets(engine, query=True) or []):
@@ -481,6 +488,7 @@ def reassign_material(loser, winner, reporter, preview):
                 pass
     if cmds.objExists(loser):
         cmds.delete(loser)
+    return True
 
 
 def configure_file_node(file_node, texture_path, frames):
@@ -608,9 +616,11 @@ def normalize_group(records, texture_display_names, reporter, preview):
         )
         return
 
+    records_to_link = []
     for record in records:
-        if record["material"] != winner:
-            reassign_material(record["material"], winner, reporter, preview)
+        material = record["material"]
+        if material == winner or reassign_material(material, winner, reporter, preview):
+            records_to_link.append(record)
 
     if winner != canonical_name:
         reporter.add(
@@ -628,7 +638,7 @@ def normalize_group(records, texture_display_names, reporter, preview):
         winner_record["texture_key"],
         winner_record["texture_key"],
     )
-    file_node = choose_file_node(records, texture_name)
+    file_node = choose_file_node(records_to_link, texture_name)
     if not file_node:
         reporter.add(
             "relink",
@@ -666,10 +676,10 @@ def normalize_group(records, texture_display_names, reporter, preview):
 
     all_file_nodes = list(dict.fromkeys(
         node
-        for record in records
+        for record in records_to_link
         for node in record["file_nodes"]
     ))
-    for material_record in records:
+    for material_record in records_to_link:
         material = (
             winner
             if material_record["material"] == winner_record["material"]

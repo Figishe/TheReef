@@ -76,7 +76,7 @@ func void DIA_Baron_ReachDestroyedBridge_Info()
     TRIA_Next(Baron);
 	AI_TurnToNpc(self, Rigger);
     AI_Output(self, other, "DIA_BARON_BRIDGE_DESTROYED_02_10"); //Co za ró¿nica? Lepiej pomyœlmy, co teraz zrobiæ.
-
+	AI_LogToDiary(TOPIC_SEARCH_SHIP, "Droga prowadzi przez zawalony most. Trzeba znaleŸæ sposób, ¿eby dostaæ siê na drug¹ stronê.");
 
     TRIA_Next(Rigger);
 	AI_TurnToNpc(self, hero);

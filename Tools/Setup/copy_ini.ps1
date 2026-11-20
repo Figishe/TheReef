@@ -39,6 +39,14 @@ if ($stages.Count -eq 0) {
 New-Item -ItemType Directory -Path $Destination -Force | Out-Null
 Copy-Item -LiteralPath $sourceIni -Destination (Join-Path $Destination "TheReef.ini") -Force
 Copy-Item -LiteralPath $trailerIni -Destination (Join-Path $Destination "TheReef_Trailer.ini") -Force
+
+# Both fresh starts use the debug template with no story skip.
+$worldPattern = '(?im)^(world=TheReef\\)[^\r\n]+'
+$arrivalIni = $template.Replace('{CHECKPOINT}', '')
+[System.IO.File]::WriteAllBytes((Join-Path $Destination "TheReef_arrival.ini"), $encoding.GetBytes($arrivalIni))
+$criminalIni = [regex]::Replace($arrivalIni, $worldPattern, '${1}REEFINTRO.ZEN')
+[System.IO.File]::WriteAllBytes((Join-Path $Destination "TheReef_intro_criminal.ini"), $encoding.GetBytes($criminalIni))
+
 foreach ($stage in $stages) {
     $output = Join-Path $Destination ("TheReef_{0}.ini" -f $stage.ToLowerInvariant())
     $checkpointIni = $template.Replace('{CHECKPOINT}', $stage)
@@ -46,10 +54,10 @@ foreach ($stage in $stages) {
         $world = if ($stage.StartsWith('INTRO_')) { 'REEFINTRO.ZEN' } else { 'REEFOUTRO.ZEN' }
         $checkpointIni = [regex]::Replace(
             $checkpointIni,
-            '(?im)^(world=TheReef\\)[^\r\n]+',
+            $worldPattern,
             ('${1}' + $world)
         )
     }
     [System.IO.File]::WriteAllBytes($output, $encoding.GetBytes($checkpointIni))
 }
-Write-Host "Copied TheReef.ini and TheReef_Trailer.ini and generated $($stages.Count) checkpoint INIs in $Destination"
+Write-Host "Copied TheReef.ini and TheReef_Trailer.ini and generated $($stages.Count + 2) checkpoint INIs in $Destination"

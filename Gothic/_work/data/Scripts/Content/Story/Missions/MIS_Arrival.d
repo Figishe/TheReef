@@ -53,6 +53,7 @@ func void DIA_Baron_ArrivalBoat_Info()
 	AI_LogToDiary(TOPIC_SEARCH_SHIP, "Morzem dalej siê nie da. Trzeba wyjœæ na stary szlak handlowy i ruszyæ nim dalej, zanim szabrownicy dopadn¹ statku.");
 	TRIA_Finish();
 	AI_StopProcessInfos(self);
+	RunWorldTimeUntilFrozen(TIME_PLANKS_H, TIME_PLANKS_M);
 };
 
 instance DIA_Baron_ArrivalWreck (C_INFO)

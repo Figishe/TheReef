@@ -525,7 +525,7 @@ func void MIS_Cargo_PlayChainNeedDescent(var int winchTried)
 	TRIA_Next(Baron);
 	TRIA_Wait();
 	AI_LookAtNpc(self, Rigger);
-	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_01_10"); //£adunek, po który tu przyszliœmy.
+	AI_Output(self, other, "DIA_RIGGER_CHAIN_WHAT_IS_CARGO_01_10"); //Tam jest ³adunek, po który tu przyszliœmy.
 	AI_LogToDiary(TOPIC_GLOBAL, "Baron przyzna³, ¿e ³adunek, po który tu przyszliœmy, by³ przymocowany do ³añcucha. Teraz wisi pod statkiem, o ile siê nie urwa³. Trzeba zejœæ pod statek i obejrzeæ koniec ³añcucha.");
 
 	if (RiggerFoliantTheory == RIGGER_FOLIANT_THEORY_BEAST)

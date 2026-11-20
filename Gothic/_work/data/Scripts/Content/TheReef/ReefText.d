@@ -29,6 +29,7 @@ const string TOPIC_CARGO			= "Poszukiwania ³adunku"; // same as MIS_Cargo
 
 
 const string NAME_OneHandedLight		= "Lekka broñ jednorêczna";
+const string NAME_Bonus_Crit    		= "Premia do szansy na trafienie krytyczne:";
 
 const string MOBNAME_CORPSE_SAILOR	= "Cia³o marynarza";
 const string MOBNAME_CORPSE_RICH	= "Cia³o";

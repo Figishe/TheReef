@@ -228,7 +228,7 @@ instance DIA_Baron_EggQuestionTransport (C_INFO)
 	information	= DIA_Baron_EggQuestionTransport_Info;
 	permanent	= false;
 	important	= false;
-	description = "Dlaczego przewo¿ono go pod wod¹?";
+	description = "Dlaczego przewo¿ono go za burt¹?";
 };
 
 func int DIA_Baron_EggQuestionTransport_Condition()
@@ -241,8 +241,8 @@ func void DIA_Baron_EggQuestionTransport_Info()
 	TRIA_Invite(Rigger);
 	TRIA_Start();
 
-	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_TRANSPORT_00_15"); //Dlaczego przewo¿ono go pod wod¹?
-	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_TRANSPORT_01_10"); //Artefakt zachowuje siê stabilnie tylko pod wod¹.
+	AI_Output(other, self, "DIA_BARON_EGG_QUESTION_TRANSPORT_00_15"); //Dlaczego przewo¿ono go za burt¹?
+	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_TRANSPORT_01_10"); //¯eby trzymaæ go pod wod¹. Tylko tam artefakt zachowuje siê stabilnie.
 	TRIA_Next(Rigger);
 	TRIA_Wait();
 	AI_Output(self, other, "DIA_BARON_EGG_QUESTION_TRANSPORT_02_05"); //Œwietnie. A my stoimy tu i gadamy, kiedy wisi nad wod¹!
@@ -340,6 +340,8 @@ func void MIS_Final_SayAssassinationPassword()
 	Final_AssassinationPasswordUsed = true;
 	AI_TurnToNpc(other, self);
 	AI_Output(other, self, "DIA_RIGGER_ASSASSINATION_SAY_PASSWORD_00_15"); //Mewy siê dr¹.
+	AI_Function_NS(other, Snd_Play3D, hero, "RF_SEAGULLS_MASSIVE");
+	AI_Wait(self, 2.0);
 	AI_Output(self, other, "DIA_RIGGER_ASSASSINATION_SAY_PASSWORD_01_05"); //A dr¹ siê.
 };
 

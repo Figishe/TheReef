@@ -150,7 +150,7 @@ func int DIA_Baron_AscentStatusMiddleBaron_Condition()
 func void DIA_Baron_AscentStatusMiddleBaron_Info()
 {
 	AI_Output(hero, self, "DIA_HERO_ASK_BARON_STATUS_00_15"); //Jaki jest plan?
-	AI_Output(self, other, "DIA_BARON_ASCENT_STATUS_MIDDLE_BARON_00_10"); //Spytaj swojego kompana. To on siê tam uwija z linami.
+	AI_Output(self, other, "DIA_BARON_ASCENT_STATUS_MIDDLE_BARON_00_10"); //IdŸ, pospiesz swojego kompana. To on siê tam uwija z linami.
     if (MIS_Crossbow_status == MIS_ACTIVE)
     {
         DIA_Baron_CrossbowStatus_Info();
