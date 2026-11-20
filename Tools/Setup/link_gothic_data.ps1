@@ -12,6 +12,7 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $projectData = Join-Path $repoRoot 'Gothic\_work\data'
 $GothicData = (Get-Item -LiteralPath $GothicData).FullName
+$spacerSfxPath = Join-Path $projectData 'Scripts\Systen'
 
 $relativePaths = @('Scripts')
 if (-not $ScriptsOnly) {
@@ -19,6 +20,12 @@ if (-not $ScriptsOnly) {
 }
 
 $links = @(
+    # Gothic 1's editor host requests systen\sfx when reparsing sound scripts.
+    @{
+        Path = $spacerSfxPath
+        Target = Join-Path $projectData 'Scripts\System'
+        Type = 'Junction'
+    }
     foreach ($relativePath in $relativePaths) {
         @{
             Path = Join-Path $GothicData $relativePath
@@ -50,7 +57,10 @@ $pending = foreach ($link in $links) {
     }
 
     if ($existing) {
-        if (-not $existing.PSIsContainer -or $existing.LinkType -notin @('Junction', 'SymbolicLink')) {
+        if ($link.Path -eq $spacerSfxPath -and $existing.PSIsContainer -and
+            -not ($existing.Attributes -band [System.IO.FileAttributes]::ReparsePoint)) {
+            $link.BackupPath = "$spacerSfxPath.$([guid]::NewGuid()).bak"
+        } elseif (-not $existing.PSIsContainer -or $existing.LinkType -notin @('Junction', 'SymbolicLink')) {
             throw "Cannot replace '$($link.Path)' because it is a regular path or an unsupported reparse point."
         }
         if ($existing.LinkType -eq $link.Type -and [string]$existing.Target -eq $link.Target) {
@@ -86,12 +96,22 @@ foreach ($link in $pending) {
     }
     if ($link.Existing) {
         try {
-            # Non-recursive deletion removes the directory link itself on Windows.
-            [System.IO.Directory]::Delete($link.Path, $false)
+            if ($link.ContainsKey('BackupPath')) {
+                [System.IO.Directory]::Move($link.Path, $link.BackupPath)
+            } else {
+                # Non-recursive deletion removes the directory link itself on Windows.
+                [System.IO.Directory]::Delete($link.Path, $false)
+            }
             [System.IO.Directory]::Move($newPath, $link.Path)
         } catch {
+            if ($link.ContainsKey('BackupPath') -and [System.IO.Directory]::Exists($link.BackupPath)) {
+                [System.IO.Directory]::Move($link.BackupPath, $link.Path)
+            }
             [System.IO.Directory]::Delete($newPath, $false)
             throw
+        }
+        if ($link.ContainsKey('BackupPath')) {
+            Write-Host "Preserved previous directory: $($link.BackupPath)"
         }
     }
     Write-Host "Linked: $($link.Path) -> $($link.Target)"
