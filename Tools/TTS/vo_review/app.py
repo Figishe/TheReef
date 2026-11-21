@@ -79,11 +79,11 @@ class Pane(ttk.Frame):
         navigation = ttk.Frame(self)
         navigation.pack(fill="x", pady=(0, 6))
         ttk.Button(
-            navigation, text="↑ Папка",
+            navigation, text="↑ Parent Folder",
             command=lambda: on_directory(self, self.folder.parent) if self.folder != self.root else None,
         ).pack(side="left")
         ttk.Button(
-            navigation, text="Выбрать папку…", command=lambda: self.choose_folder(on_directory)
+            navigation, text="Choose Folder…", command=lambda: self.choose_folder(on_directory)
         ).pack(side="left", padx=(6, 0))
         table_frame = ttk.Frame(self)
         table_frame.pack(fill="both", expand=True)
@@ -93,7 +93,7 @@ class Pane(ttk.Frame):
         )
         for key, label, width in zip(
             columns,
-            ("Имя файла", "Длина", "Оценка", "TTS spoken text", "Status"),
+            ("Filename", "Duration", "Score", "TTS spoken text", "Status"),
             (270, 62, 62, 205, 95),
         ):
             self.table.heading(key, text=label)
@@ -113,7 +113,7 @@ class Pane(ttk.Frame):
 
     def choose_folder(self, on_directory):
         selected = filedialog.askdirectory(
-            parent=self.winfo_toplevel(), title="Выбрать папку",
+            parent=self.winfo_toplevel(),
             initialdir=str(self.folder), mustexist=True,
         )
         if selected:
@@ -139,7 +139,7 @@ class App:
         self.worker = None
         self.generating = False
         self.message = tk.StringVar()
-        self.line_label = tk.StringVar(value="Выберите дубль")
+        self.line_label = tk.StringVar(value="Select a take")
         window.title("TheReef · VO Review")
         window.geometry("1450x750")
         window.minsize(900, 500)
@@ -183,24 +183,24 @@ class App:
         commands = ttk.Frame(window, padding=8)
         commands.pack(fill="x")
         for label, action in (
-            ("Approve", self.approve), ("Вернуть", self.unapprove),
-            ("Ещё дубли", lambda: self.start_generation("normal")),
+            ("Approve", self.approve), ("Return to Staging", self.unapprove),
+            ("More Takes", lambda: self.start_generation("normal")),
             ("TTS override", lambda: self.open_editor("override")),
-            ("Новый текст", lambda: self.open_editor("new")),
-            ("Сгенерировать секцию", lambda: self.open_editor("section")),
+            ("New Subtitle", lambda: self.open_editor("new")),
+            ("Generate Section", lambda: self.open_editor("section")),
         ):
             button = ttk.Button(commands, text=label, command=lambda call=action: self.run(call))
             button.pack(side="left", padx=(0, 6))
             if action == self.approve:
                 self.approve_button = button
-        for label, default, width in (("Попытки", "4", 4), ("Пакет", "4", 4), ("Мин. VO", "3", 5)):
+        for label, default, width in (("Attempts", "4", 4), ("Batch Size", "4", 4), ("Min. VO Score", "3", 5)):
             ttk.Label(commands, text=label).pack(side="left", padx=(5, 2))
             value = ttk.Entry(commands, width=width)
             value.insert(0, default)
             value.pack(side="left")
-            if label == "Попытки":
+            if label == "Attempts":
                 self.attempts = value
-            elif label == "Пакет":
+            elif label == "Batch Size":
                 self.batch = value
             else:
                 self.threshold = value
@@ -243,7 +243,7 @@ class App:
         def go():
             resolved = folder.resolve()
             if not resolved.is_relative_to(pane.root):
-                raise ValueError(f"Выберите папку внутри {pane.root}")
+                raise ValueError(f"Choose a folder inside {pane.root}")
             pane.folder = resolved
             self.paint(pane)
             if pane is self.left:
@@ -295,14 +295,14 @@ class App:
                 status, tag = ("Good Score", "good") if good else ("Bad Score", "bad")
             else:
                 status = "Listened" if (path, fingerprint) in self.listened else "New"
-        return (path.name, f"{duration:.2f} с", score or "—",
+        return (path.name, f"{duration:.2f} s", score or "—",
                 metadata.get("tts_spoken_text") or "—", status), tag
 
     def wav_row(self, pane, path):
         try:
             return self.display_wav(pane, path)
         except (OSError, ValueError):
-            return (path.name, "—", "—", "—", "Ошибка WAV"), ""
+            return (path.name, "—", "—", "—", "WAV Error"), ""
 
     def paint(self, pane, preferred=None):
         selected = preferred or pane.selected()
@@ -398,7 +398,7 @@ class App:
     def describe(self, pane=None):
         path = (pane or self.left).selected()
         row = self.row_for(path)
-        details = [f"{row[schema.CHARACTER]} · {row[schema.LINE]}" if row else "Выберите реплику"]
+        details = [f"{row[schema.CHARACTER]} · {row[schema.LINE]}" if row else "Select a line"]
         if path:
             try:
                 metadata = self.review.audio(path)[2]
@@ -406,11 +406,11 @@ class App:
                 metadata = {}
             subtitle = metadata.get("subtitle")
             if subtitle and (not row or subtitle != row[schema.LINE]):
-                details.append(f"Субтитр дубля · {subtitle}")
+                details.append(f"Take subtitle · {subtitle}")
             if metadata.get("text_override"):
                 details.append(f"TTS override · {metadata['text_override']}")
             if metadata.get("mood_override"):
-                details.append(f"Интонация TTS · {metadata['mood_override']}")
+                details.append(f"TTS mood · {metadata['mood_override']}")
         self.line_label.set("\n".join(details))
 
     def double_click(self, event, pane):
@@ -428,7 +428,7 @@ class App:
             return
         if self.audio.is_playing(path):
             self.stop()
-            self.message.set("Воспроизведение остановлено")
+            self.message.set("Playback stopped")
             return
         self.stop()
         _, fingerprint, _ = self.review.audio(path)
@@ -457,7 +457,7 @@ class App:
             target = self.review.approve(path, self.right.folder)
             self.refresh(reload_staging=False)
             self.follow(self.right, target)
-            self.message.set(f"Утверждено · {target}")
+            self.message.set(f"Approved · {target}")
 
     def unapprove(self):
         path = self.right.selected()
@@ -468,7 +468,7 @@ class App:
             self.refresh(reload_staging=False)
             self.left.select(destination)
             self.left.table.focus_set()
-            self.message.set(f"Возвращено · {destination.name}")
+            self.message.set(f"Returned to staging · {destination.name}")
 
     def delete(self, pane):
         path = pane.selected()
@@ -486,7 +486,7 @@ class App:
         items = pane.table.get_children()
         if items:
             pane.select(pane.paths[items[min(index, len(items) - 1)]])
-        self.message.set(f"Удалено · {path.name}")
+        self.message.set(f"Deleted · {path.name}")
 
     def open_editor(self, mode):
         selection = self.left.selected()
@@ -494,11 +494,11 @@ class App:
             selection = self.active_pane.selected() or selection
         row = self.review.current_row(canonical_stem(selection)) if selection and mode != "section" else None
         if not row and mode != "section":
-            raise ValueError("Выберите дубль нужной реплики")
+            raise ValueError("Select a take for the line you want to generate")
         self.review.reload_dialogues()
         for widget in self.editor.winfo_children():
             widget.destroy()
-        label = {"section": "Секция", "override": "Текст для TTS", "new": "Новый субтитр"}[mode]
+        label = {"section": "Section", "override": "TTS Text", "new": "New Subtitle"}[mode]
         ttk.Label(self.editor, text=label).pack(side="left", padx=(0, 6))
         metadata = {}
         mood = None
@@ -522,9 +522,9 @@ class App:
             field.insert(0, default)
         field.pack(side="left", fill="x", expand=True)
         if mode == "override":
-            ttk.Label(self.editor, text="Интонация").pack(side="left", padx=6)
+            ttk.Label(self.editor, text="Mood").pack(side="left", padx=6)
             line_mood = row[schema.MOOD]
-            default_mood = f"Из реплики ({line_mood})"
+            default_mood = f"From line ({line_mood})"
             overrides = tuple(value for value in MOOD_OVERRIDES if value != line_mood)
             mood = ttk.Combobox(
                 self.editor, values=(default_mood, *overrides), state="readonly", width=23
@@ -540,38 +540,38 @@ class App:
         field.bind("<Return>", lambda _: submit())
         if mood is not None:
             mood.bind("<Return>", lambda _: submit())
-        ttk.Button(self.editor, text="Сгенерировать", command=submit).pack(side="left", padx=(6, 0))
+        ttk.Button(self.editor, text="Generate", command=submit).pack(side="left", padx=(6, 0))
         field.focus_set()
 
     def start_generation(self, mode, value=None, opened_row=None, mood_override=None):
         if self.generating:
-            raise ValueError("Генерация уже выполняется")
+            raise ValueError("Generation is already in progress")
         attempts, batch = int(self.attempts.get()), int(self.batch.get())
         threshold_text = self.threshold.get().strip()
         threshold = float(threshold_text.replace(",", ".")) if threshold_text else None
         if attempts < 1 or batch < 1 or (threshold is not None and not 1 <= threshold <= 5):
-            raise ValueError("Попытки и размер пакета должны быть положительными, мин. VO — 1–5")
+            raise ValueError("Attempts and batch size must be positive. Min. VO score must be between 1 and 5.")
         section = None
         if mode == "section":
             self.review.reload_dialogues()
             frame = self.review.frame
             section = value.strip()
             if section not in set(frame[schema.SECTION]):
-                raise ValueError("Выберите секцию из DialogueModel")
+                raise ValueError("Choose a section from the list")
         else:
             path = self.left.selected()
             if not opened_row and not path:
-                raise ValueError("Выберите дубль нужной реплики")
+                raise ValueError("Select a take for the line you want to generate")
             name = opened_row[schema.VO_NAME] if opened_row else canonical_stem(path)
             row = self.review.current_row(name)
             if opened_row and any(
                 opened_row[key] != row[key]
                 for key in (schema.LINE, schema.LINE_TTS, schema.MOOD, schema.CHARACTER, schema.SOURCE_PATH)
             ):
-                raise ValueError("Реплика изменилась после открытия поля")
+                raise ValueError("The dialogue line changed after you opened the editor")
             frame = self.review.frame.loc[self.review.frame[schema.VO_NAME] == row[schema.VO_NAME]].copy()
             if mode != "normal" and not value.strip():
-                raise ValueError("Введите текст")
+                raise ValueError("Enter text")
             if mode == "override":
                 frame[schema.LINE_TTS] = value
                 frame["text_override"] = value
@@ -591,7 +591,7 @@ class App:
             self.worker.start()
         self.requests.put((frame, section, attempts, batch, threshold))
         self.generating = True
-        self.message.set("Генерация WAV…")
+        self.message.set("Generating WAV files…")
         self.window.after(200, self.poll_generation)
 
     def poll_generation(self):
@@ -601,7 +601,7 @@ class App:
             if self.worker.is_alive():
                 self.window.after(200, self.poll_generation)
                 return
-            files, error = [], "Процесс генерации завершился"
+            files, error = [], "The generation process exited"
         self.generating = False
         if files:
             paths = [Path(file) for file in files]
@@ -612,9 +612,9 @@ class App:
         if error:
             self.message.set(error)
         elif files:
-            self.message.set(f"Сгенерировано WAV · {len(files)}")
+            self.message.set(f"WAV files generated · {len(files)}")
         else:
-            self.message.set("Генератор не сохранил WAV. Подробности в консоли.")
+            self.message.set("No WAV files were saved. See the console for details.")
 
     def close(self):
         self.run(self.audio.close)
@@ -638,7 +638,7 @@ def main():
         try:
             msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
         except OSError:
-            parser.exit(1, "Эта папка staging уже открыта в VO Review.\n")
+            parser.exit(1, "This staging folder is already open in VO Review.\n")
         window = tk.Tk()
         App(window, Review(args.staging, args.final, args.story))
         window.mainloop()

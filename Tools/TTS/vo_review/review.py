@@ -78,7 +78,7 @@ class Review:
     def reload_final(self):
         index = {}
         if not self.final.is_dir():
-            raise ValueError(f"Финальная папка недоступна: {self.final}")
+            raise ValueError(f"Approved folder is unavailable ({self.final})")
         for path in sorted(self.final.rglob("*.wav"), key=lambda item: str(item).casefold()):
             if path.is_file():
                 index.setdefault(path.stem.casefold(), []).append(path)
@@ -142,11 +142,11 @@ class Review:
             if current == item["after"]:
                 continue
             if current != item["before"]:
-                raise ValueError(f"Незавершённая операция: файл изменился извне: {path}")
+                raise ValueError(f"Cannot resume the pending operation because the file changed externally ({path})")
             pending.append((path, item))
         for path, item in pending:
             if encode(read_existing(path)) != item["before"]:
-                raise ValueError(f"Файл изменился во время операции: {path}")
+                raise ValueError(f"The file changed during the operation ({path})")
             if item["after"] is None:
                 path.unlink()
             else:
@@ -162,7 +162,7 @@ class Review:
         ]
         for path, before, _ in changes:
             if read_existing(path) != before:
-                raise ValueError(f"Файл изменился во время операции: {path}")
+                raise ValueError(f"The file changed during the operation ({path})")
         atomic_write(self.journal, json.dumps(payload).encode("utf-8"))
         self.recover()
 
@@ -173,9 +173,9 @@ class Review:
         current = self.rows.get(name.casefold())
         identity = (schema.LINE, schema.CHARACTER, schema.MOOD, schema.SOURCE_PATH)
         if not current:
-            raise ValueError("В DialogueModel нет соответствующей реплики")
+            raise ValueError("No matching line in DialogueModel")
         if previous and any(previous[key] != current[key] for key in identity):
-            raise ValueError("Реплика изменилась в Obsidian. Проверьте дубль и обновите список.")
+            raise ValueError("The line changed in Obsidian. Check the take and refresh the list.")
         return current
 
     def markdown_change(self, row, score: str, subtitle: str | None = None):
@@ -184,7 +184,7 @@ class Review:
         lines = before.decode("utf-8").splitlines(keepends=True)
         position = int(row[schema.SOURCE_LINE]) - 1
         if position >= len(lines):
-            raise ValueError("Строка Markdown переместилась")
+            raise ValueError("The Markdown row moved")
         cells = split_table_row(lines[position])
         if (
             len(cells) != 3
@@ -192,11 +192,11 @@ class Review:
             or cells[2] != approval(row)
             or schema.parse_actor_token(cells[0]) != (row[schema.CHARACTER], row[schema.MOOD])
         ):
-            raise ValueError("Строка Markdown изменилась во время операции")
+            raise ValueError("The Markdown row changed during the operation")
         updated = replace_table_vo_cell(lines[position], score)
         if subtitle is not None:
             if not subtitle.strip() or len(subtitle.splitlines()) != 1:
-                raise ValueError("Субтитр должен содержать одну непустую строку")
+                raise ValueError("The subtitle must be a single non-empty line")
             escaped = subtitle.replace("\\", "\\\\").replace("|", "\\|")
             updated = replace_table_cell(updated, 1, escaped)
         lines[position] = updated
@@ -208,20 +208,20 @@ class Review:
         _, _, metadata = inspect_wav(data)
         score = candidate_score(metadata)
         if score is None:
-            raise ValueError("Сначала поставьте дублю оценку 1–5")
+            raise ValueError("Rate the take from 1 to 5 before approving it")
         name = row[schema.VO_NAME]
         if metadata.get("vo_name", name).casefold() != name.casefold():
-            raise ValueError("Имя дубля расходится с DialogueModel")
+            raise ValueError("The take's VO name does not match DialogueModel")
         original = metadata.get("original_subtitle", metadata.get("subtitle"))
         subtitle = metadata.get("subtitle") if "original_subtitle" in metadata else None
         if original is not None and row[schema.LINE] not in (original, subtitle):
-            raise ValueError("Текст реплики изменился после генерации дубля")
+            raise ValueError("The dialogue line changed after this take was generated")
         self.reload_final()
         target = self.target(folder, name)
         before = read_existing(target)
         final_score = approval_score(row) if before is not None else None
         if final_score is not None and score < final_score:
-            raise ValueError(f"У дубля {score}, у финала {final_score:g}")
+            raise ValueError(f"The take scored {score} and the approved take scored {final_score:g}")
         self.commit([(target, before, data), self.markdown_change(row, str(score), subtitle)])
         return target
 
