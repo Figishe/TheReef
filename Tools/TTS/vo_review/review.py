@@ -64,6 +64,7 @@ class Review:
         self.rows = {}
         self.frame = None
         self.final_index = {}
+        self.staging_index: dict[str, set[Path]] = {}
         self.audio_cache = {}
 
     def reload_dialogues(self):
@@ -83,6 +84,14 @@ class Review:
                 index.setdefault(path.stem.casefold(), []).append(path)
         self.final_index = index
 
+    def reload_staging(self):
+        self.staging_index.clear()
+        self.index_staging(self.staging.rglob("*.wav"))
+
+    def index_staging(self, paths):
+        for path in paths:
+            self.staging_index.setdefault(canonical_stem(path).casefold(), set()).add(path)
+
     def audio(self, path: Path):
         stat = path.stat()
         stamp = stat.st_mtime_ns, stat.st_size
@@ -97,24 +106,17 @@ class Review:
         return next((path for path in matches if path.parent == folder), folder / f"{name}.wav")
 
     def staging_match(self, name: str, folder: Path) -> Path | None:
-        row = self.rows.get(name.casefold())
-        folders = [folder]
-        if row:
-            folders.append(self.staging / row[schema.NPC] / row[schema.SECTION])
-        for candidate in dict.fromkeys(folders):
-            match = self.first_take(candidate.glob("*.wav"), name)
-            if match:
-                return match
-        return self.first_take(self.staging.rglob("*.wav"), name)
-
-    @staticmethod
-    def first_take(paths, name: str) -> Path | None:
         key = name.casefold()
-        return min(
-            (path for path in paths if canonical_stem(path).casefold() == key and path.is_file()),
-            key=lambda path: (str(path.parent).casefold(), sort_key(path)[1]),
-            default=None,
+        row = self.rows.get(key)
+        expected = self.staging / row[schema.NPC] / row[schema.SECTION] if row else None
+        candidates = sorted(
+            self.staging_index.get(key, ()),
+            key=lambda path: (
+                path.parent != folder, path.parent != expected,
+                str(path.parent).casefold(), sort_key(path)[1], path.name.casefold(),
+            ),
         )
+        return next((path for path in candidates if path.is_file()), None)
 
     def rate(self, path: Path, score: int):
         data = path.read_bytes()

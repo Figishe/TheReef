@@ -232,8 +232,10 @@ class App:
         self.describe_focused()
         self.update_approve()
 
-    def refresh(self):
+    def refresh(self, *, reload_staging=True):
         self.review.recover()
+        if reload_staging:
+            self.review.reload_staging()
         self.review.reload_final()
         self.reload_dialogues()
 
@@ -310,6 +312,8 @@ class App:
             (path for path in children if path.suffix.lower() == ".wav" and path.is_file()),
             key=sort_key,
         )
+        if pane is self.left:
+            self.review.index_staging(paths)
         # Update existing items in place to preserve keyboard focus and avoid selection events.
         visible = set(paths)
         for item in pane.table.get_children():
@@ -330,8 +334,7 @@ class App:
 
     def track(self, pane, *, force=False):
         selected = pane.selected()
-        previous = pane.followed_selection
-        if selected and (force or selected != previous):
+        if selected and (force or selected != pane.followed_selection):
             pane.followed_selection = selected
             name = canonical_stem(selected)
             if pane is self.left:
@@ -342,10 +345,7 @@ class App:
                     self.right.table.selection_remove(*self.right.table.selection())
                     self.right.followed_selection = None
             else:
-                if previous and previous.parent == selected.parent:
-                    match = self.review.first_take(self.left.paths.values(), name)
-                else:
-                    match = self.review.staging_match(name, self.left.folder)
+                match = self.review.staging_match(name, self.left.folder)
                 if match:
                     self.follow(self.left, match)
         elif selected is None:
@@ -455,7 +455,7 @@ class App:
         if path:
             self.stop()
             target = self.review.approve(path, self.right.folder)
-            self.refresh()
+            self.refresh(reload_staging=False)
             self.follow(self.right, target)
             self.message.set(f"Утверждено · {target}")
 
@@ -465,7 +465,7 @@ class App:
             self.stop()
             destination = self.review.remove_final(path, return_to_staging=True)
             self.left.folder = destination.parent
-            self.refresh()
+            self.refresh(reload_staging=False)
             self.left.select(destination)
             self.left.table.focus_set()
             self.message.set(f"Возвращено · {destination.name}")
@@ -482,7 +482,7 @@ class App:
             self.paint(pane)
         else:
             self.review.remove_final(path, return_to_staging=False)
-            self.refresh()
+            self.refresh(reload_staging=False)
         items = pane.table.get_children()
         if items:
             pane.select(pane.paths[items[min(index, len(items) - 1)]])
@@ -604,7 +604,9 @@ class App:
             files, error = [], "Процесс генерации завершился"
         self.generating = False
         if files:
-            first = Path(files[0])
+            paths = [Path(file) for file in files]
+            self.review.index_staging(paths)
+            first = paths[0]
             self.left.folder = first.parent
             self.run(self.paint, self.left, first)
         if error:
