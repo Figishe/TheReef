@@ -1429,6 +1429,8 @@ func void DIA_Baron_RivalsNegotiateHeroGuiltyDisagree()
 func void DIA_Baron_RivalsNegotiateHeroGuilty()
 {
 	AI_TurnToNpc(self, hero);
+	AI_TurnToNpc(VagrantLeader, Baron);
+	AI_TurnToNpc(VagrantArcher, Baron);
 	AI_Output(self, other, "DIA_BARON_RIVALS_NEGOTIATE_HERO_GUILTY_00_10"); //Они говорят, ты напал на них. Это правда?
 	TRIA_Next(VagrantArcher);
 	AI_TurnToNpc(self, hero);
