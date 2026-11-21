@@ -103,6 +103,18 @@ func void MIS_Rivals_CancelTemporaryNeutral()
 	Wld_SetGuildAttitude(GIL_ORG, ATT_HOSTILE, GIL_EBR);
 };
 
+func void MIS_Rivals_RestoreGuildAttitudes()
+{
+	if RivalsNegotiationPrepared && (RivalsResult == RIVALS_RESULT_NONE)
+	{
+		MIS_Rivals_SetTemporaryNeutral();
+	}
+	else if RivalsConflict
+	{
+		MIS_Rivals_CancelTemporaryNeutral();
+	}
+};
+
 func void MIS_Rivals_Retire(var C_NPC slf)
 {
 	B_DropWeapon(self);

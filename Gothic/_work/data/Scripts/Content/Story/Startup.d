@@ -127,6 +127,7 @@ func void STARTUP_REEFCOAST ()
 func void INIT_REEFCOAST ()	
 {
 	INIT_GLOBAL();
+	MIS_Rivals_RestoreGuildAttitudes();
 	// Keep the Arrival cave groups from aggroing each other on spawn.
 	Wld_SetGuildAttitude(GIL_MINECRAWLER, ATT_NEUTRAL, GIL_GOBBO);
 	FF_ApplyExt(StoryDebug_ApplyConfiguredCheckpoint, 0, 1);
