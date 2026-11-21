@@ -24,6 +24,7 @@ from review import Review, approval, approval_score, candidate_score, canonical_
 
 
 MODEL_ID = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+MOOD_OVERRIDES = tuple(dict.fromkeys(schema.MOOD_ALIASES.values()))
 
 
 def item_id(path: Path) -> str:
@@ -408,6 +409,8 @@ class App:
                 details.append(f"Субтитр дубля · {subtitle}")
             if metadata.get("text_override"):
                 details.append(f"TTS override · {metadata['text_override']}")
+            if metadata.get("mood_override"):
+                details.append(f"Интонация TTS · {metadata['mood_override']}")
         self.line_label.set("\n".join(details))
 
     def double_click(self, event, pane):
@@ -497,6 +500,8 @@ class App:
             widget.destroy()
         label = {"section": "Секция", "override": "Текст для TTS", "new": "Новый субтитр"}[mode]
         ttk.Label(self.editor, text=label).pack(side="left", padx=(0, 6))
+        metadata = {}
+        mood = None
         if mode == "section":
             field = ttk.Combobox(self.editor, values=sorted(self.review.frame[schema.SECTION].unique()))
             current = self.row_for(selection)
@@ -508,19 +513,37 @@ class App:
             if mode == "override":
                 default = row[schema.LINE_TTS]
                 try:
-                    override = self.review.audio(selection)[2].get("text_override")
+                    metadata = self.review.audio(selection)[2]
                 except (OSError, ValueError):
-                    override = None
+                    pass
+                override = metadata.get("text_override")
                 if isinstance(override, str) and override:
                     default = override
             field.insert(0, default)
         field.pack(side="left", fill="x", expand=True)
-        submit = lambda: self.run(self.start_generation, mode, field.get(), row)
+        if mode == "override":
+            ttk.Label(self.editor, text="Интонация").pack(side="left", padx=6)
+            line_mood = row[schema.MOOD]
+            default_mood = f"Из реплики ({line_mood})"
+            overrides = tuple(value for value in MOOD_OVERRIDES if value != line_mood)
+            mood = ttk.Combobox(
+                self.editor, values=(default_mood, *overrides), state="readonly", width=23
+            )
+            saved_mood = metadata.get("mood_override")
+            mood.set(saved_mood if saved_mood in overrides else default_mood)
+            mood.pack(side="left")
+
+        def submit():
+            mood_override = mood.get() if mood is not None and mood.current() > 0 else None
+            return self.run(self.start_generation, mode, field.get(), row, mood_override)
+
         field.bind("<Return>", lambda _: submit())
+        if mood is not None:
+            mood.bind("<Return>", lambda _: submit())
         ttk.Button(self.editor, text="Сгенерировать", command=submit).pack(side="left", padx=(6, 0))
         field.focus_set()
 
-    def start_generation(self, mode, value=None, opened_row=None):
+    def start_generation(self, mode, value=None, opened_row=None, mood_override=None):
         if self.generating:
             raise ValueError("Генерация уже выполняется")
         attempts, batch = int(self.attempts.get()), int(self.batch.get())
@@ -552,6 +575,9 @@ class App:
             if mode == "override":
                 frame[schema.LINE_TTS] = value
                 frame["text_override"] = value
+                if mood_override is not None:
+                    frame[schema.MOOD] = mood_override
+                    frame["mood_override"] = mood_override
             elif mode == "new":
                 value = value.strip()
                 frame["original_subtitle"] = row[schema.LINE]

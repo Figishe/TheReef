@@ -120,7 +120,7 @@ class TtsInference:
                     "subtitle": row.get(DialogueModel.LINE),
                     "tts_spoken_text": row[DialogueModel.LINE_TTS],
                 }
-                for field in ("text_override", "original_subtitle"):
+                for field in ("text_override", "mood_override", "original_subtitle"):
                     if field in row and pd.notna(row[field]):
                         metadata[field] = row[field]
                 buffer = io.BytesIO()
@@ -225,6 +225,7 @@ class TtsInference:
         if mood_override is not None:
             df_fixed_line = df_fixed_line.copy()
             df_fixed_line[DialogueModel.MOOD] = mood_override
+            df_fixed_line["mood_override"] = mood_override
 
         df_repeated = pd.concat([df_fixed_line] * n_attempts, ignore_index=True)
         self.generate(df_repeated)
