@@ -329,7 +329,8 @@ class App:
 
     def track(self, pane, *, force=False):
         selected = pane.selected()
-        if selected and (force or selected != pane.followed_selection):
+        previous = pane.followed_selection
+        if selected and (force or selected != previous):
             pane.followed_selection = selected
             name = canonical_stem(selected)
             if pane is self.left:
@@ -340,7 +341,10 @@ class App:
                     self.right.table.selection_remove(*self.right.table.selection())
                     self.right.followed_selection = None
             else:
-                match = self.review.staging_match(name, self.left.folder)
+                if previous and previous.parent == selected.parent:
+                    match = self.review.first_take(self.left.paths.values(), name)
+                else:
+                    match = self.review.staging_match(name, self.left.folder)
                 if match:
                     self.follow(self.left, match)
         elif selected is None:
