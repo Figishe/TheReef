@@ -7,10 +7,12 @@ from pathlib import Path
 from queue import Empty
 import re
 import sys
-import time
 import tkinter as tk
 from tkinter import filedialog, ttk
-import winsound
+
+import numpy as np
+import sounddevice as sd
+import soundfile as sf
 
 
 TTS = Path(__file__).resolve().parents[1]
@@ -22,6 +24,7 @@ from review import Review, approval, approval_score, candidate_score, canonical_
 
 
 MODEL_ID = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+PREVIEW_LEAD_IN_SECONDS = 0.75
 
 
 def item_id(path: Path) -> str:
@@ -69,6 +72,7 @@ class Pane(ttk.Frame):
         super().__init__(parent, padding=8)
         self.root = self.folder = root
         self.paths = {}
+        self.followed_selection = None
         self.label = tk.StringVar(value=str(root))
         ttk.Label(self, text=title, font=("Segoe UI", 12, "bold")).pack(anchor="w")
         ttk.Label(self, textvariable=self.label).pack(anchor="w", pady=(4, 6))
@@ -129,7 +133,6 @@ class App:
     def __init__(self, window, review):
         self.window, self.review = window, review
         self.playing = None
-        self.play_until = 0.0
         self.listened = set()
         self.worker = None
         self.generating = False
@@ -141,21 +144,21 @@ class App:
         panes = ttk.Panedwindow(window, orient="horizontal")
         panes.pack(fill="both", expand=True)
         self.left = Pane(panes, review.staging, "Staging", self.navigate)
-        self.right = Pane(panes, review.final, "Финал", self.navigate)
+        self.right = Pane(panes, review.final, "Approved", self.navigate)
+        self.active_pane = self.left
         for pane in (self.left, self.right):
             panes.add(pane, weight=1)
             pane.table.bind("<space>", lambda _, panel=pane: self.run(self.preview, panel))
             pane.table.bind("<Double-1>", lambda event, panel=pane: self.double_click(event, panel))
             pane.table.bind("<Delete>", lambda _, panel=pane: self.run(self.delete, panel))
-            pane.table.bind("<FocusIn>", lambda _, panel=pane: self.run(self.describe, panel))
-        self.left.table.bind("<<TreeviewSelect>>", lambda _: self.run(self.track))
-        self.right.table.bind("<<TreeviewSelect>>", lambda _: self.run(self.describe_focused))
+            pane.table.bind("<FocusIn>", lambda _, panel=pane: self.run(self.activate_pane, panel))
+            pane.table.bind("<<TreeviewSelect>>", lambda _, panel=pane: self.run(self.track, panel))
+            for score in range(1, 6):
+                for key in (str(score), f"<KP_{score}>"):
+                    pane.table.bind(key, lambda _, panel=pane, value=score: self.run(self.rate, panel, value))
         self.left.table.bind("<Return>", lambda _: self.run(self.approve))
         self.left.table.bind("<Right>", lambda _: self.run(self.focus_pane, self.right))
         self.right.table.bind("<Left>", lambda _: self.run(self.focus_pane, self.left))
-        for score in range(1, 6):
-            self.left.table.bind(str(score), lambda _, value=score: self.run(self.rate, value))
-            self.left.table.bind(f"<KP_{score}>", lambda _, value=score: self.run(self.rate, value))
         ttk.Label(window, textvariable=self.line_label, wraplength=850).pack(fill="x", padx=10)
         commands = ttk.Frame(window, padding=8)
         commands.pack(fill="x")
@@ -193,7 +196,7 @@ class App:
     def run(self, action, *args):
         try:
             action(*args)
-        except (OSError, ValueError, RuntimeError, KeyError) as error:
+        except (OSError, ValueError, RuntimeError, KeyError, sd.PortAudioError, sf.SoundFileError) as error:
             self.message.set(str(error))
         return "break"
 
@@ -220,7 +223,13 @@ class App:
                 raise ValueError(f"Выберите папку внутри {pane.root}")
             pane.folder = resolved
             self.paint(pane)
-            if pane is self.right:
+            if pane is self.left:
+                self.review.reload_final()
+                items = pane.table.get_children()
+                if items:
+                    pane.select(pane.paths[items[0]])
+                self.track(pane, force=True)
+            else:
                 self.paint(self.left)
                 self.update_approve()
             pane.table.focus_set()
@@ -295,20 +304,37 @@ class App:
         if selected and pane.selected() != selected:
             pane.select(selected)
 
-    def track(self):
-        selected = self.left.selected()
-        self.describe()
-        if selected is None:
-            self.update_approve()
-            return
-        matches = self.review.final_index.get(canonical_stem(selected).casefold(), [])
-        if matches:
-            self.right.folder = matches[0].parent
-            self.paint(self.right, matches[0])
-        else:
-            self.right.table.selection_remove(*self.right.table.selection())
+    def track(self, pane, *, force=False):
+        selected = pane.selected()
+        if selected and (force or selected != pane.followed_selection):
+            pane.followed_selection = selected
+            name = canonical_stem(selected)
+            if pane is self.left:
+                matches = self.review.final_index.get(name.casefold(), [])
+                if matches:
+                    self.follow(self.right, matches[0])
+                else:
+                    self.right.table.selection_remove(*self.right.table.selection())
+                    self.right.followed_selection = None
+            else:
+                match = self.review.staging_match(name, self.left.folder)
+                if match:
+                    self.follow(self.left, match)
+        elif selected is None:
+            pane.followed_selection = None
+        self.describe_focused()
         self.paint(self.left)
         self.update_approve()
+
+    def follow(self, pane, path):
+        # Treeview delivers programmatic selection events after this callback returns.
+        pane.followed_selection = path
+        pane.folder = path.parent
+        self.paint(pane, path)
+
+    def activate_pane(self, pane):
+        self.active_pane = pane
+        self.describe(pane)
 
     def update_approve(self):
         path = self.left.selected()
@@ -353,33 +379,40 @@ class App:
 
     def stop(self):
         if self.playing:
-            winsound.PlaySound(None, 0)
+            sd.stop()
             self.playing = None
 
     def preview(self, pane):
         path = pane.selected()
         if not path:
             return
-        if path == self.playing and time.monotonic() < self.play_until:
+        if path == self.playing and sd.get_stream().active:
             self.stop()
             self.message.set("Воспроизведение остановлено")
             return
         self.stop()
-        duration, fingerprint, _ = self.review.audio(path)
-        winsound.PlaySound(str(path), winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT)
+        _, fingerprint, _ = self.review.audio(path)
+        samples, sample_rate = sf.read(path, dtype="float32", always_2d=True)
+        # Give the output time to wake up before sending the first speech sample.
+        lead_in = round(sample_rate * PREVIEW_LEAD_IN_SECONDS)
+        preview = np.pad(samples, ((lead_in, 0), (0, 0)))
+        sd.play(preview, sample_rate)
         self.playing = path
-        self.play_until = time.monotonic() + duration
         self.listened.add((path, fingerprint))
         self.paint(self.left)
         self.message.set(f"▶ {path.name}")
 
-    def rate(self, score):
-        path = self.left.selected()
+    def rate(self, pane, score):
+        path = pane.selected()
         if path:
             self.stop()
-            self.review.rate(path, score)
-            self.paint(self.left)
-            self.update_approve()
+            if pane is self.right:
+                self.review.rate_final(path, score)
+                self.reload_dialogues()
+            else:
+                self.review.rate(path, score)
+                self.paint(self.left)
+                self.update_approve()
             self.message.set(f"{path.name} · {score}/5")
 
     def approve(self):
@@ -388,7 +421,7 @@ class App:
             self.stop()
             target = self.review.approve(path, self.right.folder)
             self.refresh()
-            self.right.select(target)
+            self.follow(self.right, target)
             self.message.set(f"Утверждено · {target}")
 
     def unapprove(self):
@@ -422,6 +455,8 @@ class App:
 
     def open_editor(self, mode):
         selection = self.left.selected()
+        if mode == "override":
+            selection = self.active_pane.selected() or selection
         row = self.review.current_row(canonical_stem(selection)) if selection and mode != "section" else None
         if not row and mode != "section":
             raise ValueError("Выберите дубль нужной реплики")
@@ -437,7 +472,16 @@ class App:
                 field.set(current[schema.SECTION])
         else:
             field = ttk.Entry(self.editor)
-            field.insert(0, row[schema.LINE_TTS] if mode == "override" else row[schema.LINE])
+            default = row[schema.LINE]
+            if mode == "override":
+                default = row[schema.LINE_TTS]
+                try:
+                    override = self.review.audio(selection)[2].get("text_override")
+                except (OSError, ValueError):
+                    override = None
+                if isinstance(override, str) and override:
+                    default = override
+            field.insert(0, default)
         field.pack(side="left", fill="x", expand=True)
         submit = lambda: self.run(self.start_generation, mode, field.get(), row)
         field.bind("<Return>", lambda _: submit())

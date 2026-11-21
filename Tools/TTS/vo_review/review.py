@@ -96,11 +96,38 @@ class Review:
         matches = self.final_index.get(name.casefold(), [])
         return next((path for path in matches if path.parent == folder), folder / f"{name}.wav")
 
+    def staging_match(self, name: str, folder: Path) -> Path | None:
+        row = self.rows.get(name.casefold())
+        folders = [folder]
+        if row:
+            folders.append(self.staging / row[schema.NPC] / row[schema.SECTION])
+        for candidate in dict.fromkeys(folders):
+            match = self.first_take(candidate.glob("*.wav"), name)
+            if match:
+                return match
+        return self.first_take(self.staging.rglob("*.wav"), name)
+
+    @staticmethod
+    def first_take(paths, name: str) -> Path | None:
+        key = name.casefold()
+        return min(
+            (path for path in paths if canonical_stem(path).casefold() == key and path.is_file()),
+            key=lambda path: (str(path.parent).casefold(), sort_key(path)[1]),
+            default=None,
+        )
+
     def rate(self, path: Path, score: int):
         data = path.read_bytes()
         _, _, metadata = inspect_wav(data)
         atomic_write(path, with_metadata(data, {**metadata, "rating": score}))
         self.audio_cache.pop(path, None)
+
+    def rate_final(self, path: Path, score: int):
+        row = self.current_row(path.stem)
+        data = path.read_bytes()
+        _, _, metadata = inspect_wav(data)
+        updated = with_metadata(data, {**metadata, "rating": score})
+        self.commit([(path, data, updated), self.markdown_change(row, str(score))])
 
     def recover(self):
         if not self.journal.exists():
