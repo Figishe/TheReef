@@ -156,6 +156,31 @@
         }
     },
     {
+        "label": "TTS Audit and Fix",
+        "type": "process",
+        "command": "${workspaceFolder}/Tools/TTS/.venv/Scripts/python.exe",
+        "args": [
+            "-X",
+            "utf8",
+            "${workspaceFolder}/Tools/TTS/dialogue_sync.py",
+            "audit",
+            "--fix-subtitles",
+            "--script-encoding",
+            "cp1251",
+            "--speech-dir",
+            "C:/Program Files (x86)/Steam/steamapps/common/Gothic/_work/data/SOUND/SPEECH_THEREEF"
+        ],
+        "options": {
+            "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+            "clear": true,
+            "panel": "dedicated",
+            "reveal": "always"
+        }
+    },
+    {
         "label": "build-OU",
         "type": "process",
         "dependsOn": [

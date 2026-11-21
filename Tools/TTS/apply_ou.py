@@ -23,14 +23,18 @@ SCRIPT_TOKENS = re.compile(
 
 
 def load_translations(path: Path) -> dict[str, str]:
+    return parse_translations(path.read_text(encoding="utf-8-sig"), source=str(path))
+
+
+def parse_translations(text: str, *, source: str) -> dict[str, str]:
     translations: dict[str, str] = {}
-    for number, row in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+    for number, row in enumerate(text.splitlines(), 1):
         ou, separator, subtitle = row.partition(",")
         if not separator or not re.fullmatch(OU_ID, ou, re.IGNORECASE) or not subtitle.strip():
-            raise ValueError(f"{path}:{number}: expected OU,subtitle")
+            raise ValueError(f"{source}:{number}: expected OU,subtitle")
         key = ou.upper()
         if key in translations:
-            raise ValueError(f"{path}:{number}: duplicate OU {ou}")
+            raise ValueError(f"{source}:{number}: duplicate OU {ou}")
         translations[key] = subtitle
     return translations
 

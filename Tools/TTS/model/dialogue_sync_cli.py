@@ -9,6 +9,7 @@ import subprocess
 from typing import TextIO
 from uuid import uuid4
 
+from apply_ou import apply_translations, parse_translations
 from model.dialogue_audit import (
     DEFAULT_SCRIPT_ENCODING,
     add_script_location_details,
@@ -235,6 +236,12 @@ def _parser() -> argparse.ArgumentParser:
         )
         if name == "fix":
             command.add_argument("--apply", action="store_true")
+        else:
+            command.add_argument(
+                "--fix-subtitles",
+                action="store_true",
+                help="synchronize AI_Output comments from Markdown before auditing",
+            )
     return parser
 
 
@@ -267,6 +274,15 @@ def main(
     output_path = _resolve_path(root, args.output, Path()) if args.output else None
 
     current = _current_model(root)
+    if args.command == "audit" and args.fix_subtitles:
+        try:
+            translations = parse_translations(current.export_ou_text(), source=str(dialogue_root))
+            apply_translations(
+                translations, scripts_root, script_encoding, script_encoding, dry_run=False
+            )
+        except (OSError, ValueError) as error:
+            parser.exit(1, f"Error: {error}\n")
+
     findings: list[Finding] = []
     changes = DialogueChanges((), (), ())
     try:

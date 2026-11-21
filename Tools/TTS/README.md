@@ -93,6 +93,12 @@ Windows:
 Tools\TTS\.venv\Scripts\python.exe Tools\TTS\dialogue_sync.py audit
 ```
 
+The VS Code task **TTS Audit and Fix** runs `audit --fix-subtitles` for Russian
+scripts (CP1251). It updates matching `AI_Output` comments from the current
+Markdown, then prints the full audit in the task terminal using the Steam Gothic
+`SPEECH_THEREEF` directory. On the command line, set
+`--script-encoding cp1250` for Polish scripts.
+
 The audit builds the current dialogue model and checks three layers:
 
 - **Git baseline (default `HEAD`)**: reports stale non-empty VO approvals when
