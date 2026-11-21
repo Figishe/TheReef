@@ -1,5 +1,6 @@
 var int Cargo_ShipDoorTried;
 var int Cargo_ShipDoorUnblocked;
+var int Cargo_ShipDoorReleased;
 var int Cargo_ChainWinchTried;
 var int Cargo_ChainTryIgnored;
 var int Cargo_CaveDescentPassed;
@@ -258,7 +259,7 @@ func int CARGO_SHIP_DOOR_USE_CONDITION()
         return true;
     };
 
-	if Cargo_ShipDoorUnblocked
+	if Cargo_ShipDoorReleased || Cargo_ShipDoorUnblocked
 	{
 		return true;
 	};
@@ -308,10 +309,17 @@ func void Cargo_RiggerClimbOutDone()
 	Cargo_ShipDoorUnblocked = true;
 };
 
+func void Cargo_ReleaseShipDoor()
+{
+	Cargo_ShipDoorReleased = true;
+	Snd_Play3D(Rigger, "PILLAR_CRASH");
+};
+
 func void ZS_Cargo_RiggerClimbOutAfterTeleport()
 {
+	if Cargo_ShipDoorUnblocked { return; };
 	AI_Output(Rigger, null, "DIA_RIGGER_SHIP_DOOR_UNBLOCKED_00_05"); //Балкой привалило.
-	AI_Function_NS(Rigger, Snd_Play3D, Rigger, "PILLAR_CRASH");
+	AI_Function(Rigger, Cargo_ReleaseShipDoor);
 	AI_Wait(Rigger, 1);
 	AI_AlignToWP(Rigger);
 	AI_UseMob(Rigger, "DOOR", 1);
@@ -938,6 +946,7 @@ func void MIS_Debug_Clear_Cargo()
 	Cargo_WinchFirstlookCameraDone = false;
 	Cargo_ShipDoorTried = false;
 	Cargo_ShipDoorUnblocked = false;
+	Cargo_ShipDoorReleased = false;
 	Cargo_ChainWinchTried = false;
 	Cargo_ChainTryIgnored = false;
 	Cargo_CaveDescentPassed = false;
