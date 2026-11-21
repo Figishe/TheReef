@@ -178,6 +178,15 @@ func void MIS_Rivals_Monitor()
 		MIS_Rivals_SetPermanentHostile();
 	};
 
+	if (RivalsResult == RIVALS_RESULT_CAMP_DEFEAT) && MIS_Rivals_BothDead()
+	&& !Npc_IsDead(Baron) && !Npc_IsDead(hero)
+	&& InfoManager_HasFinished()
+	&& !Npc_IsInState(Baron, ZS_Attack)
+	&& !Npc_IsInState(Baron, ZS_Talk)
+	{
+		B_CheckForImportantInfoNear(Baron, hero);
+	};
+
 	if (RivalsResult == RIVALS_RESULT_NONE)
 	&& (Npc_IsDead(VagrantLeader) || Npc_IsDead(VagrantArcher))
 	{
@@ -1485,7 +1494,7 @@ instance DIA_Baron_RivalsDefeatedEnding (C_INFO)
 
 func int DIA_Baron_RivalsDefeatedEnding_Condition()
 {
-	return (RivalsResult == RIVALS_RESULT_CAMP_DEFEAT)
+	return ((RivalsResult == RIVALS_RESULT_CAMP_DEFEAT) && MIS_Rivals_BothDead())
 		|| (RivalsResult == RIVALS_RESULT_EARLY_DEFEAT_BY_BARON);
 };
 
