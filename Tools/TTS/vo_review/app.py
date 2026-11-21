@@ -9,7 +9,7 @@ import re
 import sys
 import time
 import tkinter as tk
-from tkinter import ttk
+from tkinter import filedialog, ttk
 import winsound
 
 
@@ -75,13 +75,12 @@ class Pane(ttk.Frame):
         navigation = ttk.Frame(self)
         navigation.pack(fill="x", pady=(0, 6))
         ttk.Button(
-            navigation, text="↑ Папка", command=lambda: on_directory(self, self.folder.parent)
+            navigation, text="↑ Папка",
+            command=lambda: on_directory(self, self.folder.parent) if self.folder != self.root else None,
         ).pack(side="left")
-        self.folder_picker = ttk.Combobox(navigation, state="readonly")
-        self.folder_picker.pack(side="left", fill="x", expand=True, padx=(6, 0))
-        self.folder_picker.bind(
-            "<<ComboboxSelected>>", lambda _: on_directory(self, self.folder / self.folder_picker.get())
-        )
+        ttk.Button(
+            navigation, text="Выбрать папку…", command=lambda: self.choose_folder(on_directory)
+        ).pack(side="left", padx=(6, 0))
         table_frame = ttk.Frame(self)
         table_frame.pack(fill="both", expand=True)
         columns = ("file", "duration", "score", "spoken", "status")
@@ -103,6 +102,16 @@ class Pane(ttk.Frame):
         table_frame.columnconfigure(0, weight=1)
         self.table.tag_configure("good", background="#d7eedc", foreground="#183e26")
         self.table.tag_configure("bad", background="#e5e7e9", foreground="#424950")
+        self.table.tag_configure("final_medium", background="#f9edbd", foreground="#594400")
+        self.table.tag_configure("final_low", background="#f6d7d7", foreground="#752629")
+
+    def choose_folder(self, on_directory):
+        selected = filedialog.askdirectory(
+            parent=self.winfo_toplevel(), title="Выбрать папку",
+            initialdir=str(self.folder), mustexist=True,
+        )
+        if selected:
+            on_directory(self, Path(selected))
 
     def selected(self):
         items = self.table.selection()
@@ -141,9 +150,9 @@ class App:
             pane.table.bind("<FocusIn>", lambda _, panel=pane: self.run(self.describe, panel))
         self.left.table.bind("<<TreeviewSelect>>", lambda _: self.run(self.track))
         self.right.table.bind("<<TreeviewSelect>>", lambda _: self.run(self.describe_focused))
-        for key in ("<Return>", "<Right>"):
-            self.left.table.bind(key, lambda _: self.run(self.approve))
-        self.right.table.bind("<Left>", lambda _: self.run(self.unapprove))
+        self.left.table.bind("<Return>", lambda _: self.run(self.approve))
+        self.left.table.bind("<Right>", lambda _: self.run(self.focus_pane, self.right))
+        self.right.table.bind("<Left>", lambda _: self.run(self.focus_pane, self.left))
         for score in range(1, 6):
             self.left.table.bind(str(score), lambda _, value=score: self.run(self.rate, value))
             self.left.table.bind(f"<KP_{score}>", lambda _, value=score: self.run(self.rate, value))
@@ -206,15 +215,23 @@ class App:
 
     def navigate(self, pane, folder):
         def go():
-            if not folder.is_relative_to(pane.root):
-                return
-            pane.folder = folder
+            resolved = folder.resolve()
+            if not resolved.is_relative_to(pane.root):
+                raise ValueError(f"Выберите папку внутри {pane.root}")
+            pane.folder = resolved
             self.paint(pane)
             if pane is self.right:
                 self.paint(self.left)
                 self.update_approve()
             pane.table.focus_set()
         self.run(go)
+
+    def focus_pane(self, pane):
+        pane.table.focus_set()
+        if pane.selected() is None:
+            items = pane.table.get_children()
+            if items:
+                pane.select(pane.paths[items[0]])
 
     def row_for(self, path):
         return self.review.rows.get(canonical_stem(path).casefold()) if path else None
@@ -227,6 +244,14 @@ class App:
         if pane is self.right:
             score = approval(row)
             status = "Approved" if score else ""
+            final_score = approval_score(row)
+            if final_score is not None:
+                if final_score >= 4:
+                    tag = "good"
+                elif final_score >= 3:
+                    tag = "final_medium"
+                else:
+                    tag = "final_low"
         else:
             final = self.review.target(self.right.folder, canonical_stem(path))
             existing = final.is_file()
@@ -245,8 +270,6 @@ class App:
         selected = preferred or pane.selected()
         children = sorted(pane.folder.iterdir(), key=lambda path: path.name.casefold())
         pane.label.set(str(pane.folder))
-        pane.folder_picker["values"] = [path.name for path in children if path.is_dir()]
-        pane.folder_picker.set("")
         paths = sorted(
             (path for path in children if path.suffix.lower() == ".wav" and path.is_file()),
             key=sort_key,
