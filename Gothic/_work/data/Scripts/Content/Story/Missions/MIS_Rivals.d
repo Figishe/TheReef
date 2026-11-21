@@ -1597,7 +1597,7 @@ func void MIS_Debug_Enter_RivalsNegotiation_Conflict()
 
 	MIS_Rivals_StartMonitor();
 	MIS_Rivals_PrepareNegotiation();
-	AI_Teleport(hero, "CAMP_REACHED_BARON");
+	AI_Teleport(hero, "VAGRANT_SHOT_02");
 };
 
 func void MIS_Debug_Enter_RivalsNegotiation_Peaceful()
@@ -1613,7 +1613,7 @@ func void MIS_Debug_Enter_RivalsNegotiation_Peaceful()
 
 	MIS_Rivals_StartMonitor();
 	MIS_Rivals_PrepareNegotiation();
-	AI_Teleport(hero, "CAMP_REACHED_BARON");
+	AI_Teleport(hero, "VAGRANT_SHOT_02");
 };
 
 func void MIS_Debug_Finish_Rivals()
