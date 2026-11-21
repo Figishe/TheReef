@@ -36,17 +36,12 @@ def filter_dialogue_sections(
     min_approved_score: float | None = None,
 ) -> pd.DataFrame:
     if min_approved_score is not None:
-        approvals = df[APPROVED_VO]
-        missing_approval = approvals.isna() | approvals.astype("string").str.strip().eq("")
-        score_text = approvals.astype("string").str.extract(
-            r"^\s*(\d+(?:[.,]\d+)?)",
+        score_text = df[APPROVED_VO].astype("string").str.extract(
+            r"^\s*(\d+)\s*$",
             expand=False,
         )
-        approval_scores = pd.to_numeric(
-            score_text.str.replace(",", "."),
-            errors="coerce",
-        )
-        df = df[missing_approval | approval_scores.lt(min_approved_score)]
+        approval_scores = pd.to_numeric(score_text, errors="coerce")
+        df = df[approval_scores.isna() | approval_scores.lt(min_approved_score)]
     elif skip_approved:
         df = df[df[APPROVED_VO].isna()]
 
