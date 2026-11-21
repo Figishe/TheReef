@@ -198,24 +198,10 @@ func void WorldTime_UpdateAutoFreeze() {
     if (WorldTime_IsAtAutoFreezeTarget())
     {
         WorldTime_LogState("WorldTime_UpdateAutoFreeze target reached");
-        WorldTime_AutoFreezeActive = FALSE;
-
-        // Savegame time loses the boundary minute. Freeze one minute past the target.
-        var int frozenHour; frozenHour = WorldTime_AutoFreezeHour;
-        var int frozenMinute; frozenMinute = WorldTime_AutoFreezeMinute + 1;
-        if (frozenMinute >= 60)
-        {
-            if (frozenHour < 23)
-            {
-                frozenMinute = 0;
-                frozenHour += 1;
-            }
-            else
-            {
-                frozenMinute = 59;
-            };
-        };
-        SetWorldTimeFrozen(frozenHour, frozenMinute);
+        // The clock has reached the target naturally. Wld_SetTime would
+        // reevaluate NPC routines as if time had been changed manually.
+        CancelWorldTimeAutoFreeze();
+        FreezeWorldTime();
     };
 };
 
