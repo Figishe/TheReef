@@ -10,7 +10,6 @@ import sys
 import tkinter as tk
 from tkinter import filedialog, ttk
 
-import numpy as np
 import sounddevice as sd
 import soundfile as sf
 
@@ -20,11 +19,11 @@ sys.path.insert(0, str(TTS))
 
 from model import dialogue_schema as schema
 from model.tts_corrections import apply_tts_corrections, load_tts_corrections
+from preview_audio import PreviewAudio
 from review import Review, approval, approval_score, candidate_score, canonical_stem, sort_key
 
 
 MODEL_ID = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
-PREVIEW_LEAD_IN_SECONDS = 0.75
 
 
 def item_id(path: Path) -> str:
@@ -132,7 +131,7 @@ class Pane(ttk.Frame):
 class App:
     def __init__(self, window, review):
         self.window, self.review = window, review
-        self.playing = None
+        self.audio = PreviewAudio()
         self.listened = set()
         self.worker = None
         self.generating = False
@@ -190,6 +189,7 @@ class App:
         window.bind("<F5>", lambda _: self.run(self.refresh))
         window.bind("<FocusIn>", self.focus_in)
         window.protocol("WM_DELETE_WINDOW", self.close)
+        window.after_idle(self.run, self.audio.open)
         self.run(self.refresh)
         self.left.table.focus_set()
 
@@ -378,26 +378,19 @@ class App:
             return self.run(self.preview, pane)
 
     def stop(self):
-        if self.playing:
-            sd.stop()
-            self.playing = None
+        self.audio.stop()
 
     def preview(self, pane):
         path = pane.selected()
         if not path:
             return
-        if path == self.playing and sd.get_stream().active:
+        if self.audio.is_playing(path):
             self.stop()
             self.message.set("Воспроизведение остановлено")
             return
         self.stop()
         _, fingerprint, _ = self.review.audio(path)
-        samples, sample_rate = sf.read(path, dtype="float32", always_2d=True)
-        # Give the output time to wake up before sending the first speech sample.
-        lead_in = round(sample_rate * PREVIEW_LEAD_IN_SECONDS)
-        preview = np.pad(samples, ((lead_in, 0), (0, 0)))
-        sd.play(preview, sample_rate)
-        self.playing = path
+        self.audio.play(path)
         self.listened.add((path, fingerprint))
         self.paint(self.left)
         self.message.set(f"▶ {path.name}")
@@ -557,7 +550,7 @@ class App:
             self.message.set("Генератор не сохранил WAV. Подробности в консоли.")
 
     def close(self):
-        self.stop()
+        self.run(self.audio.close)
         if self.worker is not None and self.worker.is_alive():
             self.worker.terminate()
         self.window.destroy()

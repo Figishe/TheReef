@@ -5,6 +5,7 @@ torchaudio
 git+https://github.com/rekuenkdr/Qwen3-TTS-streaming.git
 pandas
 numpy
+scipy
 soundfile
 sounddevice
 pytest
