@@ -12,6 +12,7 @@ func void RiggerSelectiveDamage_Activate()
     };
 
     RiggerSelectiveDamage_Active = true;
+    Rigger.aivar[AIV_INSTANT_DEATH] = true;
     Rigger.flags =
         Rigger.flags - (Rigger.flags & NPC_FLAG_UNDYING);
 };
@@ -22,6 +23,7 @@ func void RiggerSelectiveDamage_Deactivate()
 
     if (Hlp_IsValidNpc(Rigger)) && (!Npc_IsDead(Rigger))
     {
+        Rigger.aivar[AIV_INSTANT_DEATH] = false;
         Rigger.flags = Rigger.flags | NPC_FLAG_UNDYING;
     };
 };
