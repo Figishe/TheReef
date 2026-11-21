@@ -150,7 +150,8 @@ func int StoryDebug_ApplyCheckpoint(var string checkpoint)
     else if (Hlp_StrCmp(checkpoint, "ASCENT2"))
     {
         StoryDebug_PrepareHeroForChapter(3);
-        StoryDebug_Goto_Ascent2();
+        StoryDebug_PrepareAscent2();
+        AI_Teleport(hero, "CAMP_REACHED_BARON");
     }
     else if (Hlp_StrCmp(checkpoint, "SHIP_DOOR"))
     {

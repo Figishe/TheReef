@@ -126,7 +126,7 @@ func void StoryDebug_Goto_Foliant()
     MIS_Debug_Enter_Foliant();
 };
 
-func void StoryDebug_Goto_Ascent2()
+func void StoryDebug_PrepareAscent2()
 {
     StoryDebug_FinishChapter(1);
     MIS_Debug_Finish_Detour();
@@ -138,7 +138,7 @@ func void StoryDebug_Goto_Ascent2()
 
 func void StoryDebug_Goto_RivalsNegotiate()
 {
-    StoryDebug_Goto_Ascent2();
+    StoryDebug_PrepareAscent2();
     MIS_Debug_Enter_RivalsNegotiation_Conflict();
 };
 
