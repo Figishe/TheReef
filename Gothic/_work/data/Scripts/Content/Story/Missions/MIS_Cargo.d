@@ -779,11 +779,8 @@ func void DIA_Rigger_ShipDescent_Info()
 	AI_GotoWP(hero, "SHIP_DESCENT_CLIFF_HERO");
 	AI_GotoWP(self, "SHIP_DESCENT_CLIFF_RIGGER");
 	AI_AlignToWP(self);
-	AI_PointAt(self, "SHIP_DESCENT_CAVE_ENTRANCE");
-	AI_Wait(self, 2);
 
 	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_00_05"); //Пещера, кажется, ведет вниз...
-	AI_StopPointAt(self);
 
 	TRIA_Next(Baron);
 	TRIA_Wait();
