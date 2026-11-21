@@ -1,0 +1,522 @@
+"""Launch with Tools/TTS/.venv/Scripts/python.exe Tools/TTS/vo_review/app.py."""
+
+import argparse
+import msvcrt
+import multiprocessing as mp
+from pathlib import Path
+from queue import Empty
+import re
+import sys
+import time
+import tkinter as tk
+from tkinter import ttk
+import winsound
+
+
+TTS = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(TTS))
+
+from model import dialogue_schema as schema
+from model.tts_corrections import apply_tts_corrections, load_tts_corrections
+from review import Review, approval, approval_score, candidate_score, canonical_stem, sort_key
+
+
+MODEL_ID = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+
+
+def item_id(path: Path) -> str:
+    return str(path).casefold().encode("utf-8").hex()
+
+
+def generate(requests, replies, staging):
+    inference = None
+    while True:
+        frame, section, attempts, batch, threshold = requests.get()
+        try:
+            if inference is None:
+                import torch
+                from huggingface_hub import try_to_load_from_cache
+                from qwen_tts import Qwen3TTSModel
+                from model.tts_inference import TtsInference
+
+                cached = try_to_load_from_cache(MODEL_ID, "model.safetensors")
+                model_path = MODEL_ID
+                if isinstance(cached, str):
+                    snapshot = Path(cached).parent
+                    if (snapshot / "speech_tokenizer" / "model.safetensors").is_file():
+                        model_path = str(snapshot)
+                model = Qwen3TTSModel.from_pretrained(
+                    model_path,
+                    device_map="cuda:0",
+                    dtype=torch.bfloat16,
+                )
+                inference = TtsInference(model, str(TTS / "samples"), str(staging))
+            if section:
+                files = inference.generate_sections(
+                    frame, f"^{re.escape(section)}$", n_attempts=attempts,
+                    batch_size=batch, skip_approved=True, min_approved_score=threshold,
+                )
+            else:
+                repeated = frame.loc[frame.index.repeat(attempts)]
+                files = inference.generate(repeated, batch_size=batch)
+            replies.put((files, None))
+        except Exception as error:
+            replies.put(([], str(error)))
+
+
+class Pane(ttk.Frame):
+    def __init__(self, parent, root, title, on_directory):
+        super().__init__(parent, padding=8)
+        self.root = self.folder = root
+        self.paths = {}
+        self.label = tk.StringVar(value=str(root))
+        ttk.Label(self, text=title, font=("Segoe UI", 12, "bold")).pack(anchor="w")
+        ttk.Label(self, textvariable=self.label).pack(anchor="w", pady=(4, 6))
+        navigation = ttk.Frame(self)
+        navigation.pack(fill="x", pady=(0, 6))
+        ttk.Button(
+            navigation, text="↑ Папка", command=lambda: on_directory(self, self.folder.parent)
+        ).pack(side="left")
+        self.folder_picker = ttk.Combobox(navigation, state="readonly")
+        self.folder_picker.pack(side="left", fill="x", expand=True, padx=(6, 0))
+        self.folder_picker.bind(
+            "<<ComboboxSelected>>", lambda _: on_directory(self, self.folder / self.folder_picker.get())
+        )
+        table_frame = ttk.Frame(self)
+        table_frame.pack(fill="both", expand=True)
+        columns = ("file", "duration", "score", "spoken", "status")
+        self.table = ttk.Treeview(table_frame, columns=columns, show="headings", selectmode="browse")
+        for key, label, width in zip(
+            columns,
+            ("Имя файла", "Длина", "Оценка", "TTS spoken text", "Status"),
+            (270, 62, 62, 205, 95),
+        ):
+            self.table.heading(key, text=label)
+            self.table.column(key, width=width, stretch=key in ("file", "spoken"))
+        y_scroll = ttk.Scrollbar(table_frame, orient="vertical", command=self.table.yview)
+        x_scroll = ttk.Scrollbar(table_frame, orient="horizontal", command=self.table.xview)
+        self.table.configure(yscrollcommand=y_scroll.set, xscrollcommand=x_scroll.set)
+        self.table.grid(row=0, column=0, sticky="nsew")
+        y_scroll.grid(row=0, column=1, sticky="ns")
+        x_scroll.grid(row=1, column=0, sticky="ew")
+        table_frame.rowconfigure(0, weight=1)
+        table_frame.columnconfigure(0, weight=1)
+        self.table.tag_configure("good", background="#d7eedc", foreground="#183e26")
+        self.table.tag_configure("bad", background="#e5e7e9", foreground="#424950")
+
+    def selected(self):
+        items = self.table.selection()
+        return self.paths.get(items[0]) if items else None
+
+    def select(self, path):
+        item = item_id(path)
+        if item in self.paths:
+            self.table.selection_set(item)
+            self.table.focus(item)
+            self.table.see(item)
+
+
+class App:
+    def __init__(self, window, review):
+        self.window, self.review = window, review
+        self.playing = None
+        self.play_until = 0.0
+        self.listened = set()
+        self.worker = None
+        self.generating = False
+        self.message = tk.StringVar()
+        self.line_label = tk.StringVar(value="Выберите дубль")
+        window.title("TheReef · VO Review")
+        window.geometry("1450x750")
+        window.minsize(900, 500)
+        panes = ttk.Panedwindow(window, orient="horizontal")
+        panes.pack(fill="both", expand=True)
+        self.left = Pane(panes, review.staging, "Staging", self.navigate)
+        self.right = Pane(panes, review.final, "Финал", self.navigate)
+        for pane in (self.left, self.right):
+            panes.add(pane, weight=1)
+            pane.table.bind("<space>", lambda _, panel=pane: self.run(self.preview, panel))
+            pane.table.bind("<Double-1>", lambda event, panel=pane: self.double_click(event, panel))
+            pane.table.bind("<Delete>", lambda _, panel=pane: self.run(self.delete, panel))
+            pane.table.bind("<FocusIn>", lambda _, panel=pane: self.run(self.describe, panel))
+        self.left.table.bind("<<TreeviewSelect>>", lambda _: self.run(self.track))
+        self.right.table.bind("<<TreeviewSelect>>", lambda _: self.run(self.describe_focused))
+        for key in ("<Return>", "<Right>"):
+            self.left.table.bind(key, lambda _: self.run(self.approve))
+        self.right.table.bind("<Left>", lambda _: self.run(self.unapprove))
+        for score in range(1, 6):
+            self.left.table.bind(str(score), lambda _, value=score: self.run(self.rate, value))
+            self.left.table.bind(f"<KP_{score}>", lambda _, value=score: self.run(self.rate, value))
+        ttk.Label(window, textvariable=self.line_label, wraplength=850).pack(fill="x", padx=10)
+        commands = ttk.Frame(window, padding=8)
+        commands.pack(fill="x")
+        for label, action in (
+            ("Approve", self.approve), ("Вернуть", self.unapprove),
+            ("Ещё дубли", lambda: self.start_generation("normal")),
+            ("TTS override", lambda: self.open_editor("override")),
+            ("Новый текст", lambda: self.open_editor("new")),
+            ("Сгенерировать секцию", lambda: self.open_editor("section")),
+        ):
+            button = ttk.Button(commands, text=label, command=lambda call=action: self.run(call))
+            button.pack(side="left", padx=(0, 6))
+            if action == self.approve:
+                self.approve_button = button
+        for label, default, width in (("Попытки", "4", 4), ("Пакет", "4", 4), ("Мин. VO", "3", 5)):
+            ttk.Label(commands, text=label).pack(side="left", padx=(5, 2))
+            value = ttk.Entry(commands, width=width)
+            value.insert(0, default)
+            value.pack(side="left")
+            if label == "Попытки":
+                self.attempts = value
+            elif label == "Пакет":
+                self.batch = value
+            else:
+                self.threshold = value
+        self.editor = ttk.Frame(window, padding=(8, 0, 8, 5))
+        self.editor.pack(fill="x")
+        ttk.Label(window, textvariable=self.message, wraplength=850, padding=8).pack(fill="x")
+        window.bind("<F5>", lambda _: self.run(self.refresh))
+        window.bind("<FocusIn>", self.focus_in)
+        window.protocol("WM_DELETE_WINDOW", self.close)
+        self.run(self.refresh)
+        self.left.table.focus_set()
+
+    def run(self, action, *args):
+        try:
+            action(*args)
+        except (OSError, ValueError, RuntimeError, KeyError) as error:
+            self.message.set(str(error))
+        return "break"
+
+    def focus_in(self, event):
+        if event.widget is self.window:
+            self.run(self.reload_dialogues)
+
+    def reload_dialogues(self):
+        self.review.reload_dialogues()
+        self.paint(self.left)
+        self.paint(self.right)
+        self.describe_focused()
+        self.update_approve()
+
+    def refresh(self):
+        self.review.recover()
+        self.review.reload_final()
+        self.reload_dialogues()
+
+    def navigate(self, pane, folder):
+        def go():
+            if not folder.is_relative_to(pane.root):
+                return
+            pane.folder = folder
+            self.paint(pane)
+            if pane is self.right:
+                self.paint(self.left)
+                self.update_approve()
+            pane.table.focus_set()
+        self.run(go)
+
+    def row_for(self, path):
+        return self.review.rows.get(canonical_stem(path).casefold()) if path else None
+
+    def display_wav(self, pane, path):
+        duration, fingerprint, metadata = self.review.audio(path)
+        row = self.row_for(path)
+        score = candidate_score(metadata)
+        tag = ""
+        if pane is self.right:
+            score = approval(row)
+            status = "Approved" if score else ""
+        else:
+            final = self.review.target(self.right.folder, canonical_stem(path))
+            existing = final.is_file()
+            final_score = approval_score(row) if existing else None
+            if existing and approval(row) and self.review.audio(final)[1] == fingerprint:
+                status = "Approved"
+            elif score is not None:
+                good = score > 2 and (final_score is None or score >= final_score)
+                status, tag = ("Good Score", "good") if good else ("Bad Score", "bad")
+            else:
+                status = "Listened" if (path, fingerprint) in self.listened else "New"
+        return (path.name, f"{duration:.2f} с", score or "—",
+                metadata.get("tts_spoken_text") or "—", status), tag
+
+    def paint(self, pane, preferred=None):
+        selected = preferred or pane.selected()
+        children = sorted(pane.folder.iterdir(), key=lambda path: path.name.casefold())
+        pane.label.set(str(pane.folder))
+        pane.folder_picker["values"] = [path.name for path in children if path.is_dir()]
+        pane.folder_picker.set("")
+        paths = sorted(
+            (path for path in children if path.suffix.lower() == ".wav" and path.is_file()),
+            key=sort_key,
+        )
+        # Update existing items in place to preserve keyboard focus and avoid selection events.
+        visible = set(paths)
+        for item in pane.table.get_children():
+            if pane.paths[item] not in visible:
+                pane.table.delete(item)
+                del pane.paths[item]
+        for index, path in enumerate(paths):
+            try:
+                values, tag = self.display_wav(pane, path)
+            except (OSError, ValueError):
+                values, tag = (path.name, "—", "—", "—", "Ошибка WAV"), ""
+            item = item_id(path)
+            if item in pane.paths:
+                pane.table.item(item, values=values, tags=(tag,))
+                pane.table.move(item, "", index)
+            else:
+                pane.paths[item] = path
+                pane.table.insert("", index, iid=item, values=values, tags=(tag,))
+        if selected and pane.selected() != selected:
+            pane.select(selected)
+
+    def track(self):
+        selected = self.left.selected()
+        self.describe()
+        if selected is None:
+            self.update_approve()
+            return
+        matches = self.review.final_index.get(canonical_stem(selected).casefold(), [])
+        if matches:
+            self.right.folder = matches[0].parent
+            self.paint(self.right, matches[0])
+        else:
+            self.right.table.selection_remove(*self.right.table.selection())
+        self.paint(self.left)
+        self.update_approve()
+
+    def update_approve(self):
+        path = self.left.selected()
+        row = self.row_for(path)
+        enabled = False
+        if path and row:
+            try:
+                metadata = self.review.audio(path)[2]
+                score = candidate_score(metadata)
+                target = self.review.target(self.right.folder, row[schema.VO_NAME])
+                current = approval_score(row) if target.is_file() else None
+                enabled = score is not None and (current is None or score >= current)
+            except (OSError, ValueError):
+                pass
+        self.approve_button.state(("!disabled" if enabled else "disabled",))
+
+    def describe_focused(self):
+        pane = self.right if self.window.focus_get() is self.right.table else self.left
+        self.describe(pane)
+
+    def describe(self, pane=None):
+        path = (pane or self.left).selected()
+        row = self.row_for(path)
+        details = [f"{row[schema.CHARACTER]} · {row[schema.LINE]}" if row else "Выберите реплику"]
+        if path:
+            try:
+                metadata = self.review.audio(path)[2]
+            except (OSError, ValueError):
+                metadata = {}
+            subtitle = metadata.get("subtitle")
+            if subtitle and (not row or subtitle != row[schema.LINE]):
+                details.append(f"Субтитр дубля · {subtitle}")
+            if metadata.get("text_override"):
+                details.append(f"TTS override · {metadata['text_override']}")
+        self.line_label.set("\n".join(details))
+
+    def double_click(self, event, pane):
+        item = pane.table.identify_row(event.y)
+        if item:
+            pane.table.selection_set(item)
+            return self.run(self.preview, pane)
+
+    def stop(self):
+        if self.playing:
+            winsound.PlaySound(None, 0)
+            self.playing = None
+
+    def preview(self, pane):
+        path = pane.selected()
+        if not path:
+            return
+        if path == self.playing and time.monotonic() < self.play_until:
+            self.stop()
+            self.message.set("Воспроизведение остановлено")
+            return
+        self.stop()
+        duration, fingerprint, _ = self.review.audio(path)
+        winsound.PlaySound(str(path), winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT)
+        self.playing = path
+        self.play_until = time.monotonic() + duration
+        self.listened.add((path, fingerprint))
+        self.paint(self.left)
+        self.message.set(f"▶ {path.name}")
+
+    def rate(self, score):
+        path = self.left.selected()
+        if path:
+            self.stop()
+            self.review.rate(path, score)
+            self.paint(self.left)
+            self.update_approve()
+            self.message.set(f"{path.name} · {score}/5")
+
+    def approve(self):
+        path = self.left.selected()
+        if path:
+            self.stop()
+            target = self.review.approve(path, self.right.folder)
+            self.refresh()
+            self.right.select(target)
+            self.message.set(f"Утверждено · {target}")
+
+    def unapprove(self):
+        path = self.right.selected()
+        if path:
+            self.stop()
+            destination = self.review.remove_final(path, return_to_staging=True)
+            self.left.folder = destination.parent
+            self.refresh()
+            self.left.select(destination)
+            self.left.table.focus_set()
+            self.message.set(f"Возвращено · {destination.name}")
+
+    def delete(self, pane):
+        path = pane.selected()
+        if not path:
+            return
+        index = pane.table.index(item_id(path))
+        self.stop()
+        if pane is self.left:
+            path.unlink()
+            self.review.audio_cache.pop(path, None)
+            self.paint(pane)
+        else:
+            self.review.remove_final(path, return_to_staging=False)
+            self.refresh()
+        items = pane.table.get_children()
+        if items:
+            pane.select(pane.paths[items[min(index, len(items) - 1)]])
+        self.message.set(f"Удалено · {path.name}")
+
+    def open_editor(self, mode):
+        selection = self.left.selected()
+        row = self.review.current_row(canonical_stem(selection)) if selection and mode != "section" else None
+        if not row and mode != "section":
+            raise ValueError("Выберите дубль нужной реплики")
+        self.review.reload_dialogues()
+        for widget in self.editor.winfo_children():
+            widget.destroy()
+        label = {"section": "Секция", "override": "Текст для TTS", "new": "Новый субтитр"}[mode]
+        ttk.Label(self.editor, text=label).pack(side="left", padx=(0, 6))
+        if mode == "section":
+            field = ttk.Combobox(self.editor, values=sorted(self.review.frame[schema.SECTION].unique()))
+            current = self.row_for(selection)
+            if current:
+                field.set(current[schema.SECTION])
+        else:
+            field = ttk.Entry(self.editor)
+            field.insert(0, row[schema.LINE_TTS] if mode == "override" else row[schema.LINE])
+        field.pack(side="left", fill="x", expand=True)
+        submit = lambda: self.run(self.start_generation, mode, field.get(), row)
+        field.bind("<Return>", lambda _: submit())
+        ttk.Button(self.editor, text="Сгенерировать", command=submit).pack(side="left", padx=(6, 0))
+        field.focus_set()
+
+    def start_generation(self, mode, value=None, opened_row=None):
+        if self.generating:
+            raise ValueError("Генерация уже выполняется")
+        attempts, batch = int(self.attempts.get()), int(self.batch.get())
+        threshold_text = self.threshold.get().strip()
+        threshold = float(threshold_text.replace(",", ".")) if threshold_text else None
+        if attempts < 1 or batch < 1 or (threshold is not None and not 1 <= threshold <= 5):
+            raise ValueError("Попытки и размер пакета должны быть положительными, мин. VO — 1–5")
+        section = None
+        if mode == "section":
+            self.review.reload_dialogues()
+            frame = self.review.frame
+            section = value.strip()
+            if section not in set(frame[schema.SECTION]):
+                raise ValueError("Выберите секцию из DialogueModel")
+        else:
+            path = self.left.selected()
+            if not opened_row and not path:
+                raise ValueError("Выберите дубль нужной реплики")
+            name = opened_row[schema.VO_NAME] if opened_row else canonical_stem(path)
+            row = self.review.current_row(name)
+            if opened_row and any(
+                opened_row[key] != row[key]
+                for key in (schema.LINE, schema.LINE_TTS, schema.MOOD, schema.CHARACTER, schema.SOURCE_PATH)
+            ):
+                raise ValueError("Реплика изменилась после открытия поля")
+            frame = self.review.frame.loc[self.review.frame[schema.VO_NAME] == row[schema.VO_NAME]].copy()
+            if mode != "normal" and not value.strip():
+                raise ValueError("Введите текст")
+            if mode == "override":
+                frame[schema.LINE_TTS] = value
+                frame["text_override"] = value
+            elif mode == "new":
+                value = value.strip()
+                frame["original_subtitle"] = row[schema.LINE]
+                frame[schema.LINE] = value
+                frame[schema.LINE_TTS] = apply_tts_corrections(value, load_tts_corrections(self.review.corrections))
+        if self.worker is None or not self.worker.is_alive():
+            self.requests, self.replies = mp.Queue(), mp.Queue()
+            self.worker = mp.Process(
+                target=generate, args=(self.requests, self.replies, self.review.staging), daemon=True
+            )
+            self.worker.start()
+        self.requests.put((frame, section, attempts, batch, threshold))
+        self.generating = True
+        self.message.set("Генерация WAV…")
+        self.window.after(200, self.poll_generation)
+
+    def poll_generation(self):
+        try:
+            files, error = self.replies.get_nowait()
+        except Empty:
+            if self.worker.is_alive():
+                self.window.after(200, self.poll_generation)
+                return
+            files, error = [], "Процесс генерации завершился"
+        self.generating = False
+        if files:
+            first = Path(files[0])
+            self.left.folder = first.parent
+            self.run(self.paint, self.left, first)
+        if error:
+            self.message.set(error)
+        elif files:
+            self.message.set(f"Сгенерировано WAV · {len(files)}")
+        else:
+            self.message.set("Генератор не сохранил WAV. Подробности в консоли.")
+
+    def close(self):
+        self.stop()
+        if self.worker is not None and self.worker.is_alive():
+            self.worker.terminate()
+        self.window.destroy()
+
+
+def main():
+    parser = argparse.ArgumentParser(description="TheReef VO Review")
+    parser.add_argument("--staging", type=Path, default=TTS / "vo")
+    parser.add_argument(
+        "--final", type=Path, default=Path(
+            r"C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\DATA\SOUND\SPEECH_THEREEF"
+        )
+    )
+    parser.add_argument("--story", type=Path, default=TTS.parents[1] / "Obsidian" / "Story")
+    args = parser.parse_args()
+    args.staging.mkdir(parents=True, exist_ok=True)
+    with (args.staging / ".vo-review.lock").open("a+b") as lock:
+        try:
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError:
+            parser.exit(1, "Эта папка staging уже открыта в VO Review.\n")
+        window = tk.Tk()
+        App(window, Review(args.staging, args.final, args.story))
+        window.mainloop()
+
+
+if __name__ == "__main__":
+    mp.freeze_support()
+    main()

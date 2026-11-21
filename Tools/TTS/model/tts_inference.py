@@ -1,5 +1,7 @@
 import os
 import re
+import io
+from pathlib import Path
 
 import torch
 import soundfile as sf
@@ -10,6 +12,7 @@ from tqdm import tqdm
 from model.dialogue_model import DialogueModel, filter_dialogue_sections
 from model.file_utils import get_versioned_file
 from model.audio_postprocessing import SilenceTrimConfig, trim_leading_silence
+from model.vo_wav import atomic_write, with_metadata
 
 import pandas as pd
 import sounddevice as sd
@@ -105,7 +108,6 @@ class TtsInference:
             out_path = os.path.join(out_dir, f"{vo_name}.wav")
 
             try:
-                out_path = get_versioned_file(out_path)
                 audio = wavs[j]
                 if self.trim_silence:
                     audio, _ = trim_leading_silence(
@@ -113,8 +115,25 @@ class TtsInference:
                         sr,
                         self.silence_trim_config,
                     )
-                sf.write(out_path, audio, sr)
-                results.append(out_path)
+                metadata = {
+                    "vo_name": vo_name,
+                    "subtitle": row.get(DialogueModel.LINE),
+                    "tts_spoken_text": row[DialogueModel.LINE_TTS],
+                }
+                for field in ("text_override", "original_subtitle"):
+                    if field in row and pd.notna(row[field]):
+                        metadata[field] = row[field]
+                buffer = io.BytesIO()
+                sf.write(buffer, audio, sr, format="WAV")
+                data = with_metadata(buffer.getvalue(), metadata)
+                while True:
+                    candidate = get_versioned_file(out_path)
+                    try:
+                        atomic_write(Path(candidate), data, replace=False)
+                    except FileExistsError:
+                        continue
+                    results.append(candidate)
+                    break
             except Exception as e:
                 print(f"\n?? Save failed {vo_name}: {e}")
 
@@ -201,6 +220,7 @@ class TtsInference:
         if text_override is not None:
             df_fixed_line = df_fixed_line.copy()
             df_fixed_line[DialogueModel.LINE_TTS] = text_override
+            df_fixed_line["text_override"] = text_override
 
         if mood_override is not None:
             df_fixed_line = df_fixed_line.copy()
@@ -226,9 +246,8 @@ class TtsInference:
         )
         df_repeated = pd.concat([df_sections] * n_attempts, ignore_index=True)
         if batch_size is None:
-            self.generate(df_repeated)
-        else:
-            self.generate(df_repeated, batch_size=batch_size)
+            return self.generate(df_repeated)
+        return self.generate(df_repeated, batch_size=batch_size)
 
     def stream_realtime_voice(self, text, ref_audio=None, ref_text=None, **kwargs):
         samplerate = 24000 

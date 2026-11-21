@@ -47,13 +47,17 @@ def _table_cells(raw: str) -> tuple[list[int], list[str]]:
 
 
 def replace_table_vo_cell(raw: str, value: str) -> str:
+    return replace_table_cell(raw, 2, value)
+
+
+def replace_table_cell(raw: str, index: int, value: str) -> str:
     positions, cells = _table_cells(raw)
-    vo_cell = cells[2]
-    leading_length = len(vo_cell) - len(vo_cell.lstrip())
-    trailing_length = len(vo_cell) - len(vo_cell.rstrip())
-    leading = vo_cell[:leading_length]
-    trailing = vo_cell[len(vo_cell) - trailing_length :] if trailing_length else ""
-    return raw[: positions[2] + 1] + leading + value + trailing + raw[positions[3] :]
+    cell = cells[index]
+    leading_length = len(cell) - len(cell.lstrip())
+    trailing_length = len(cell) - len(cell.rstrip())
+    leading = cell[:leading_length]
+    trailing = cell[len(cell) - trailing_length :] if trailing_length else ""
+    return raw[: positions[index] + 1] + leading + value + trailing + raw[positions[index + 1] :]
 
 
 def _inside_root(root: Path, candidate: Path) -> bool:
