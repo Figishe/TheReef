@@ -47,7 +47,10 @@ func void MIS_Final_FinishCutscene()
 	AI_StopProcessInfos(hero);
 	DiaCAM_Enable();
 	PlayVideo("Credits.bik");
-    //ExitGame();
+    if (!DbgStoryCheckpointApplied)
+    {
+        ExitGame();
+    };
 };
 
 instance DIA_FinalCutscene (C_INFO)

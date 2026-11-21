@@ -183,6 +183,7 @@ func int StoryDebug_ApplyCheckpoint(var string checkpoint)
         return FALSE;
     };
 
+    DbgStoryCheckpointApplied = true;
     return TRUE;
 };
 
