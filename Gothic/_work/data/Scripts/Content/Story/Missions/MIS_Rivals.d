@@ -112,7 +112,7 @@ func void MIS_Rivals_RestoreGuildAttitudes()
 	else if RivalsConflict
 	{
 		MIS_Rivals_CancelTemporaryNeutral();
-	}
+	};
 };
 
 func void MIS_Rivals_Retire(var C_NPC slf)
