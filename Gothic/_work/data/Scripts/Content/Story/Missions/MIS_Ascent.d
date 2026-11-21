@@ -695,11 +695,18 @@ func void DIA_Baron_AscentLevel2LetsGo_Info()
 	
 	AI_Wait(self, 0.3);
 	AI_StopProcessInfos(Baron);
-	AI_Function(self, Ascent2Pre);
+	FF_ApplyOnce(Ascent2Pre);
 };
 
 func void Ascent2Pre()
 {
+	if !InfoManager_HasFinished() { return; };
+	if Npc_IsInState(Baron, ZS_Talk) { return; };
+	if hero.aivar[AIV_INVINCIBLE] || hero.aivar[AIV_IMPORTANT] { return; };
+
+	FF_Remove(Ascent2Pre);
+	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);
+
 	MIS_Ascent_status = MIS_COMPLETED;
 	MIS_Ascent_Level = 2;
 
@@ -711,11 +718,8 @@ func void Ascent2Pre()
 	Npc_ExchangeRoutine(Rigger, "reef_level2");
 	Npc_ExchangeRoutine(Baron, "reef_level2");
 
-	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);
-
 	Rigger.aivar[AIV_INVINCIBLE] = false;
 	Baron.aivar[AIV_INVINCIBLE] = false;
-	hero.aivar[AIV_INVINCIBLE] = false;
 
 	Rigger.senses_range = 400; // @HACK: Rigger prioritizes Harpie perception otherwise
 
@@ -735,6 +739,7 @@ func void Ascent2Post()
 
 func void MIS_Debug_Clear_Ascent()
 {
+	FF_Remove(Ascent2Pre);
 	MIS_Ascent_status = MIS_INACTIVE;
 	MIS_Ascent_Level = 0;
 	AscentWhyFoliantScaryAsked = FALSE;
