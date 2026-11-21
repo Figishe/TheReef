@@ -8,7 +8,7 @@ from queue import Empty
 import re
 import sys
 import tkinter as tk
-from tkinter import filedialog, ttk
+from tkinter import filedialog, font, ttk
 
 import sounddevice as sd
 import soundfile as sf
@@ -87,7 +87,9 @@ class Pane(ttk.Frame):
         table_frame = ttk.Frame(self)
         table_frame.pack(fill="both", expand=True)
         columns = ("file", "duration", "score", "spoken", "status")
-        self.table = ttk.Treeview(table_frame, columns=columns, show="headings", selectmode="browse")
+        self.table = ttk.Treeview(
+            table_frame, columns=columns, show="headings", selectmode="browse", style="Review.Treeview"
+        )
         for key, label, width in zip(
             columns,
             ("Имя файла", "Длина", "Оценка", "TTS spoken text", "Status"),
@@ -140,6 +142,24 @@ class App:
         window.title("TheReef · VO Review")
         window.geometry("1450x750")
         window.minsize(900, 500)
+        style = ttk.Style(window)
+        self.inactive_selection_font = font.Font(
+            root=window, font=style.lookup("Treeview", "font")
+        )
+        self.inactive_selection_font.configure(weight="bold")
+        # Treeview style colors override status tags, so apply selection colors only with focus.
+        colors = {
+            option: [
+                ("focus", *rule) if "selected" in rule[:-1] else rule
+                for rule in style.map("Treeview", option)
+            ]
+            for option in ("background", "foreground")
+        }
+        style.map(
+            "Review.Treeview",
+            font=[("selected", "!focus", str(self.inactive_selection_font))],
+            **colors,
+        )
         panes = ttk.Panedwindow(window, orient="horizontal")
         panes.pack(fill="both", expand=True)
         self.left = Pane(panes, review.staging, "Staging", self.navigate)
@@ -275,6 +295,12 @@ class App:
         return (path.name, f"{duration:.2f} с", score or "—",
                 metadata.get("tts_spoken_text") or "—", status), tag
 
+    def wav_row(self, pane, path):
+        try:
+            return self.display_wav(pane, path)
+        except (OSError, ValueError):
+            return (path.name, "—", "—", "—", "Ошибка WAV"), ""
+
     def paint(self, pane, preferred=None):
         selected = preferred or pane.selected()
         children = sorted(pane.folder.iterdir(), key=lambda path: path.name.casefold())
@@ -290,10 +316,7 @@ class App:
                 pane.table.delete(item)
                 del pane.paths[item]
         for index, path in enumerate(paths):
-            try:
-                values, tag = self.display_wav(pane, path)
-            except (OSError, ValueError):
-                values, tag = (path.name, "—", "—", "—", "Ошибка WAV"), ""
+            values, tag = self.wav_row(pane, path)
             item = item_id(path)
             if item in pane.paths:
                 pane.table.item(item, values=values, tags=(tag,))
@@ -323,14 +346,26 @@ class App:
         elif selected is None:
             pane.followed_selection = None
         self.describe_focused()
-        self.paint(self.left)
         self.update_approve()
 
     def follow(self, pane, path):
         # Treeview delivers programmatic selection events after this callback returns.
         pane.followed_selection = path
+        if pane.folder == path.parent and item_id(path) in pane.paths:
+            if pane.selected() != path:
+                pane.select(path)
+            return
+        if pane is self.right:
+            affected_names = {wav.stem.casefold() for wav in pane.paths.values()}
         pane.folder = path.parent
         self.paint(pane, path)
+        if pane is self.right:
+            # Staging compares each take with its counterpart in the current Approved folder.
+            affected_names.update(wav.stem.casefold() for wav in pane.paths.values())
+            for item, wav in self.left.paths.items():
+                if canonical_stem(wav).casefold() in affected_names:
+                    values, tag = self.wav_row(self.left, wav)
+                    self.left.table.item(item, values=values, tags=(tag,))
 
     def activate_pane(self, pane):
         self.active_pane = pane
