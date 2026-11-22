@@ -15,8 +15,11 @@ import soundfile as sf
 
 
 TTS = Path(__file__).resolve().parents[1]
+REPOSITORY_ROOT = TTS.parents[1]
+sys.path.insert(0, str(REPOSITORY_ROOT))
 sys.path.insert(0, str(TTS))
 
+from Tools.Setup.gothic_installation import gothic_root
 from model import dialogue_schema as schema
 from model.tts_corrections import apply_tts_corrections, load_tts_corrections
 from preview_audio import PreviewAudio
@@ -626,13 +629,14 @@ class App:
 def main():
     parser = argparse.ArgumentParser(description="TheReef VO Review")
     parser.add_argument("--staging", type=Path, default=TTS / "vo")
-    parser.add_argument(
-        "--final", type=Path, default=Path(
-            r"C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\DATA\SOUND\SPEECH_THEREEF"
-        )
-    )
-    parser.add_argument("--story", type=Path, default=TTS.parents[1] / "Obsidian" / "Story")
+    parser.add_argument("--final", type=Path)
+    parser.add_argument("--story", type=Path, default=REPOSITORY_ROOT / "Obsidian" / "Story")
     args = parser.parse_args()
+    if args.final is None:
+        try:
+            args.final = gothic_root(REPOSITORY_ROOT) / "_work" / "DATA" / "SOUND" / "SPEECH_THEREEF"
+        except (ValueError, OSError) as error:
+            parser.error(str(error))
     args.staging.mkdir(parents=True, exist_ok=True)
     with (args.staging / ".vo-review.lock").open("a+b") as lock:
         try:

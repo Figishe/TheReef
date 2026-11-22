@@ -1,9 +1,16 @@
 import bpy
 import os
+from pathlib import Path
+import sys
 
-FBX_PATH = r"C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\DATA\MESHES\TheReef\Level\ReefCoast.fbx"
-OUT_3DS   = r"C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\DATA\MESHES\TheReef\Level\ReefCoast.3ds"
-SPACER_3DS   = r"C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\DATA\MESHES\REEFCOAST.3ds"
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPOSITORY_ROOT))
+from Tools.Setup.gothic_installation import gothic_root
+
+MESHES = gothic_root(REPOSITORY_ROOT) / "_work" / "DATA" / "MESHES"
+FBX_PATH = str(MESHES / "TheReef" / "Level" / "ReefCoast.fbx")
+OUT_3DS = str(MESHES / "TheReef" / "Level" / "ReefCoast.3ds")
+SPACER_3DS = str(MESHES / "REEFCOAST.3ds")
 
 if not os.path.isfile(FBX_PATH):
     raise FileNotFoundError(FBX_PATH)

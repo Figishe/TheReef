@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter()]
-    [string]$SourcePath = "C:\Program Files (x86)\Steam\steamapps\common\Gothic\system\zSPYdefault.log",
+    [string]$SourcePath,
 
     [Parameter()]
     [string]$DestinationDirectory = (Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) "..\..\tmp\zspy-crashes")
@@ -10,6 +10,10 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
+if (!$SourcePath) {
+    $resolver = Join-Path $PSScriptRoot '../../../../Tools/Setup/resolve_gothic_root.ps1'
+    $SourcePath = Join-Path (& $resolver) 'System/zSPYdefault.log'
+}
 $source = Get-Item -LiteralPath $SourcePath
 if ($source.PSIsContainer) {
     throw "zSpy log source is a directory: $SourcePath"
