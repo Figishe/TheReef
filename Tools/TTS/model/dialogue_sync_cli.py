@@ -6,6 +6,7 @@ from io import StringIO
 from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
+import tomllib
 from typing import TextIO
 from uuid import uuid4
 
@@ -245,6 +246,19 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _load_hero_voice_proxies(root: Path) -> dict[tuple[str, str], Path]:
+    config_path = root / "Tools" / "TTS" / "audit_suppressions.toml"
+    if not config_path.is_file():
+        return {}
+    with config_path.open("rb") as config_file:
+        config = tomllib.load(config_file)
+    return {
+        (rule["dialogue"], section): (root / rule["script"]).resolve()
+        for rule in config["hero_voice_proxies"]
+        for section in rule["sections"]
+    }
+
+
 def main(
     argv: Sequence[str] | None = None,
     *,
@@ -259,6 +273,10 @@ def main(
     except LookupError:
         parser.error(f"unknown script encoding: {args.script_encoding}")
     root = Path(repository_root).resolve() if repository_root else _repository_root()
+    try:
+        hero_voice_proxies = _load_hero_voice_proxies(root)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(f"invalid audit_suppressions.toml: {error}")
     vault = root / "Obsidian"
     dialogue_root = vault / "Story" / "Dialogues"
     speech_dir = _resolve_path(
@@ -299,7 +317,14 @@ def main(
         changes = compare_dialogues(baseline.df, current.df)
         findings.extend(changes.findings)
 
-    findings.extend(audit_scripts(current.df, [scripts_root], script_encoding=script_encoding))
+    findings.extend(
+        audit_scripts(
+            current.df,
+            [scripts_root],
+            script_encoding=script_encoding,
+            hero_voice_proxies=hero_voice_proxies,
+        )
+    )
     findings.extend(
         audit_wavs(
             current.df,

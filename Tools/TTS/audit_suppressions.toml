@@ -1,0 +1,21 @@
+# The winch scene plays NPC lines from the player's position at the camera.
+[[hero_voice_proxies]]
+dialogue = "Missions/MIS_Final.md"
+script = "Gothic/_work/data/Scripts/Content/Story/Events/ShipChainWinch.d"
+sections = [
+    "winch_lowered_reaction",
+    "winch_dropped_reaction",
+    "winch_lowered_reaction_r",
+]
+
+# The final cutscene queues Baron and Rigger lines on the player.
+[[hero_voice_proxies]]
+dialogue = "Missions/MIS_Final_OutroCutscene.md"
+script = "Gothic/_work/data/Scripts/Content/Story/Missions/MIS_Final_OutroCutscene.d"
+sections = [
+    "outro_cs_pc_ending_with_rigger",
+    "outro_cs_b_mission_completed",
+    "outro_cs_b_riggers_death",
+    "outro_cs_b_team_alive",
+    "outro_cs_b_ending",
+]
