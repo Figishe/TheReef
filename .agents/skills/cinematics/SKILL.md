@@ -66,7 +66,7 @@ existing video with the same name. Adjust `$game` for a different Gothic install
 
 ```powershell
 $repo = Join-Path (Get-Location).Path 'Gothic\_work\data\Video'
-$game = 'C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\data\Video'
+$game = Join-Path (& Tools/Setup/resolve_gothic_root.ps1) '_work/data/Video'
 Copy-Item -LiteralPath $bik -Destination (Join-Path $repo $name) -ErrorAction Stop
 Copy-Item -LiteralPath $bik -Destination (Join-Path $game $name) -ErrorAction Stop
 ```

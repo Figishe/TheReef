@@ -1,11 +1,14 @@
 [CmdletBinding()]
 param(
-    [string]$Destination = "C:\Program Files (x86)\Steam\steamapps\common\Gothic\system"
+    [string]$Destination
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
+if (!$Destination) {
+    $Destination = Join-Path (& "$PSScriptRoot/resolve_gothic_root.ps1") 'system'
+}
 $repoRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $sourceIni = Join-Path $repoRoot "Gothic/system/TheReef.ini"
 $trailerIni = Join-Path $repoRoot "Gothic/system/TheReef_Trailer.ini"
@@ -59,5 +62,8 @@ foreach ($stage in $stages) {
         )
     }
     [System.IO.File]::WriteAllBytes($output, $encoding.GetBytes($checkpointIni))
+    $testOutput = Join-Path $Destination ("TheReef_test_{0}.ini" -f $stage.ToLowerInvariant())
+    $testIni = [regex]::Replace($checkpointIni, $worldPattern, '${1}TESTREEFCOAST.ZEN')
+    [System.IO.File]::WriteAllBytes($testOutput, $encoding.GetBytes($testIni))
 }
-Write-Host "Copied TheReef.ini and TheReef_Trailer.ini and generated $($stages.Count + 2) checkpoint INIs in $Destination"
+Write-Host "Copied TheReef.ini and TheReef_Trailer.ini and generated $($stages.Count * 2 + 2) debug INIs in $Destination"

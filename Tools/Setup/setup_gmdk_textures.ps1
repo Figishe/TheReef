@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$GothicRoot = "C:\Program Files (x86)\Steam\steamapps\common\Gothic",
+    [string]$GothicRoot,
     [string]$GmdkRoot,
     [switch]$ManualZtex
 )
@@ -56,7 +56,7 @@ function Invoke-GothicZtexButton {
     $invokePattern.Invoke()
 }
 
-$gothicRootPath = [IO.Path]::GetFullPath($GothicRoot)
+$gothicRootPath = & "$PSScriptRoot/resolve_gothic_root.ps1" -GothicRoot $GothicRoot
 if (-not (Test-Path -LiteralPath $gothicRootPath -PathType Container)) {
     throw "Gothic root does not exist: $gothicRootPath"
 }

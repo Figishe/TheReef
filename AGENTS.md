@@ -35,14 +35,15 @@ Read `README.md` if needed, but mostly you don't, user does it by hand.
 
 - Agents must not run `gmbt`, the VS Code `build-OU` task, or
   `build-ou.bat` by default.
-- Current GMBT flow uses `gmbt test --merge=scripts` against the Steam Gothic
-  `_work/DATA` directory. This may recreate or otherwise disturb the `Scripts`
+- Current GMBT flow uses `gmbt test --merge=scripts` against the configured Gothic
+  `_work/DATA` directory. The root comes from `git config --worktree --get thereef.gothicRoot`.
+  This may recreate or otherwise disturb the `Scripts`
   junction that points back into this repository.
 - After script/dialogue edits ask the user to run
   OutputUnits/GMBT manually if needed.
 - If the user explicitly asks an agent to run GMBT, first verify
-  `C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\data\Scripts`
-  is still a junction both before and after the run.
+  `<configured Gothic>\_work\data\Scripts` is a junction to this worktree
+  both before and after the run.
 
 ## Script Conventions To Preserve
 

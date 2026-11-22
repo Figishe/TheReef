@@ -15,7 +15,7 @@ Use `Tools/TTS/.venv/Scripts/python.exe` for TTS project scripts and notebooks. 
 
 - Read `Obsidian/Tech/Формат диалогов.md` before mapping approved Markdown to scripts.
 - Preserve H1/H2 UIDs and the existing ordinal OutputUnit naming scheme.
-- For revised voiced dialogue, run `Tools\TTS\.venv\Scripts\python.exe Tools\TTS\dialogue_sync.py audit --speech-dir "C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\data\SOUND\SPEECH_THEREEF"`; use `--base <ref>` when the pre-edit version is not `HEAD`.
+- For revised voiced dialogue, run `Tools\TTS\.venv\Scripts\python.exe Tools\TTS\dialogue_sync.py audit --speech-dir $(Join-Path (& Tools/Setup/resolve_gothic_root.ps1) '_work/data/Sound/SPEECH_THEREEF')`; use `--base <ref>` when the pre-edit version is not `HEAD`.
 - Review rename mappings for unchanged rows shifted by insertions or reordering. Dry-run the corresponding `dialogue_sync.py fix` command before adding `--apply`.
 - Treat ambiguous duplicates or reorderings as manual work. Never guess mappings or delete WAV files.
 - Rerun the audit after updating Daedalus and generate TTS only for rows whose `VO` is empty.
@@ -64,4 +64,4 @@ Use `Tools/TTS/.venv/Scripts/python.exe` for TTS project scripts and notebooks. 
 - Add or update persistent `Tools/DaedalusMock/tests/integration` coverage only for meaningful behavior, flow, or regression risk. Do not add or expand tests without the user's explicit approval, following the repository test policy.
 - Remove temporary symbol-or-path existence scaffolding before finalizing.
 - Mission and dialogue script changes require `Tools\DaedalusMock\.venv\Scripts\python.exe -m pytest Tools\DaedalusMock\tests\integration -q`.
-- Do not run GMBT, `build-OU`, or `scripts/build-ou.bat` by default. Ask the user to generate OutputUnits manually if needed. If the user explicitly requests GMBT, verify the Steam `Scripts` path is a junction both before and after the run.
+- Do not run GMBT, `build-OU`, or `scripts/build-ou.bat` by default. Ask the user to generate OutputUnits manually if needed. If the user explicitly requests GMBT, verify the selected installation’s `Scripts` path is a junction to the intended worktree both before and after the run.
