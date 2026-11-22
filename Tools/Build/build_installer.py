@@ -13,7 +13,6 @@ from tempfile import TemporaryDirectory
 
 from Tools.Build.build_workshop import (
     COMMON_MOD,
-    DEFAULT_GOTHIC_ROOT,
     DEFAULT_LANGUAGE_VARIANTS,
     SPEECH_MOD,
     BuildConfig,
@@ -22,6 +21,9 @@ from Tools.Build.build_workshop import (
     find_mod_videos,
     render_language_ini,
 )
+
+
+from Tools.Setup.gothic_installation import gothic_root
 
 
 BUILD_DIR = Path(__file__).resolve().parent
@@ -100,7 +102,7 @@ def compile_installer(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", required=True)
-    parser.add_argument("--gothic-root", type=Path, default=DEFAULT_GOTHIC_ROOT)
+    parser.add_argument("--gothic-root", type=Path)
     parser.add_argument("--ru-root", type=Path, default=REPOSITORY_ROOT / "Gothic")
     parser.add_argument("--pl-root", type=Path, default=REPOSITORY_ROOT / ".worktrees/main-pl/Gothic")
     parser.add_argument("--iscc", type=Path)
@@ -110,6 +112,11 @@ def main() -> None:
         help="Use the most recently saved archive set, or import a set from MODVDF_DIR.",
     )
     args = parser.parse_args()
+    if args.gothic_root is None:
+        try:
+            args.gothic_root = gothic_root(REPOSITORY_ROOT)
+        except (ValueError, OSError) as error:
+            parser.error(str(error))
     if not re.fullmatch(r"[0-9][0-9A-Za-z.-]*", args.version):
         parser.error("--version must start with a digit and contain only letters, digits, dots or hyphens")
 

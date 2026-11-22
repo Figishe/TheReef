@@ -10,7 +10,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-DEFAULT_GOTHIC_ROOT = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Gothic")
+from Tools.Setup.gothic_installation import gothic_root, worktree_path
+
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_TITLE = "The Reef Dev"
 DEFAULT_DESCRIPTION = "Private dev build"
 DEFAULT_TAGS = "Standalone"
@@ -49,7 +52,7 @@ DEFAULT_LANGUAGE_VARIANTS = (
 @dataclass(frozen=True)
 class BuildConfig:
     repository_root: Path
-    gothic_root: Path = DEFAULT_GOTHIC_ROOT
+    gothic_root: Path
     staging_root: Path | None = None
     source_ini: Path | None = None
     language_variants: tuple[LanguageVariant, ...] = DEFAULT_LANGUAGE_VARIANTS
@@ -584,7 +587,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     build.add_argument("--dry-run", action="store_true")
 
     upload = subparsers.add_parser("upload", help="Publish or update the staged Workshop item.")
-    upload.add_argument("--uploader", type=Path, default=DEFAULT_GOTHIC_ROOT / "launcher" / "GothicSteamWorkshopUploader.exe")
+    upload.add_argument("--uploader", type=Path)
     upload.add_argument("--content", type=Path, default=Path("Tools/Build/out/workshop/Content"))
     upload.add_argument("--preview", type=Path, required=True)
     upload.add_argument("--languages", type=Path, default=Path("Tools/Build/out/workshop/languages.yaml"))
@@ -598,7 +601,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     deploy = subparsers.add_parser("deploy", help="Build .mod archives and publish or update Workshop in one command.")
     add_build_args(deploy)
     deploy.add_argument("--gothic-vdfs", type=Path, default=None)
-    deploy.add_argument("--uploader", type=Path, default=DEFAULT_GOTHIC_ROOT / "launcher" / "GothicSteamWorkshopUploader.exe")
+    deploy.add_argument("--uploader", type=Path)
     deploy.add_argument("--preview", type=Path, required=True)
     deploy.add_argument("--title", default=DEFAULT_TITLE)
     deploy.add_argument("--description", default=DEFAULT_DESCRIPTION)
@@ -625,8 +628,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 
 def add_build_args(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--repository-root", type=Path, default=Path.cwd())
-    parser.add_argument("--gothic-root", type=Path, default=DEFAULT_GOTHIC_ROOT)
+    parser.add_argument("--repository-root", type=Path, default=REPOSITORY_ROOT)
+    parser.add_argument("--gothic-root", type=Path)
     parser.add_argument("--staging-root", type=Path, default=None)
     parser.add_argument("--source-ini", type=Path, default=None)
     parser.add_argument(
@@ -637,6 +640,14 @@ def add_build_args(parser: argparse.ArgumentParser) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    try:
+        if hasattr(args, "gothic_root") and args.gothic_root is None:
+            args.gothic_root = gothic_root(args.repository_root)
+        if hasattr(args, "uploader") and args.uploader is None:
+            repo = getattr(args, "repository_root", REPOSITORY_ROOT)
+            args.uploader = worktree_path(repo, "thereef.workshopUploader")
+    except (ValueError, OSError) as error:
+        raise SystemExit(str(error)) from error
     if args.command == "prepare":
         result = prepare_workshop_package(
             BuildConfig(

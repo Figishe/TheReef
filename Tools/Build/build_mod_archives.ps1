@@ -1,6 +1,6 @@
 param(
     [string]$RepositoryRoot = (Resolve-Path "$PSScriptRoot\..\..").Path,
-    [string]$GothicRoot = "C:\Program Files (x86)\Steam\steamapps\common\Gothic",
+    [string]$GothicRoot,
     [string]$StagingRoot = (Join-Path $PSScriptRoot "out\workshop"),
     [switch]$DryRun,
     [hashtable]$LanguageGothicRoots = @{}
@@ -17,9 +17,10 @@ $argsList = @(
     "-m", "Tools.Build.build_workshop",
     "build-mods",
     "--repository-root", $RepositoryRoot,
-    "--gothic-root", $GothicRoot,
     "--staging-root", $StagingRoot
 )
+
+if ($GothicRoot) { $argsList += @("--gothic-root", $GothicRoot) }
 
 foreach ($language in $LanguageGothicRoots.Keys) {
     $argsList += @("--language-gothic-root", "$language=$($LanguageGothicRoots[$language])")
