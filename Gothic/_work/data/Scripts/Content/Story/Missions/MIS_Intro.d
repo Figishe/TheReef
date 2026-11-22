@@ -216,16 +216,15 @@ func void DIA_Rigger_Hello_Info()
             AI_ContinueRoutine  (Baron);
             AI_StandUpQuick(Baron);
             AI_Teleport(Baron, "BAY_03");
-            //AI_GotoWP(Baron, "BAY_03");
         };
 
+        AI_TurnToNpc(Baron, hero);
         AI_Output(hero, self, "DIA_RIGGER_RIGGER_HELLO_00_15"); //WêŸle! Wiedzia³em, ¿e to ty.
         AI_Output(self, hero, "DIA_RIGGER_RIGGER_HELLO_01_05"); //No jasne. Wisisz mi przecie¿ za picie. Jak mi oddasz, jak bêdziesz gni³ w lochu? Albo, co gorsza, odp³yniesz do Khorinis.
         AI_Output(self, hero, "DIA_RIGGER_RIGGER_HELLO_02_05"); //£ódŸ wytrzyma, sprawdzi³em. A ty, gotowy?
         AI_Output(hero, self, "DIA_RIGGER_RIGGER_HELLO_03_15"); //Wszystko dzieje siê trochê chaotycznie. Ale chyba nie mam wyboru.
         AI_LogToDiary(TOPIC_GLOBAL, "Mój znajomy Wêze³ te¿ bierze w tym udzia³. Zabra³ liny, wiêc pewnie trzeba bêdzie siê gdzieœ wspinaæ. Jak zwykle. W koñcu to jego specjalnoœæ.");
         AI_WaitTillEnd(Baron, hero);
-        AI_TurnToNpc(Baron, hero);
         AI_Output(Baron, hero, "DIA_RIGGER_RIGGER_HELLO_04_10"); //Doœæ gadania! Spuœæcie ³ódŸ na wodê! Do roboty!
         AI_Wait(hero, 5);
 

@@ -3,10 +3,10 @@ ver 1
 zCArchiverGeneric
 ASCII
 saveGame 0
-date 4.4.2026 23:32:41
+date 21.11.2026 11:43:31
 user efimplotnikov
 END
-objects 4        
+objects 5        
 END
 
 [% zCMaterial 17408 0]
@@ -63,6 +63,22 @@ END
 	color=color:40 47 51 255
 	smoothAngle=float:60
 	texture=string:RFODSEASTORMY.TGA
+	texScale=string:256 256
+	texAniFPS=float:0
+	texAniMapMode=enum:1
+	texAniMapDir=string:0 4.9999999e-005
+	noCollDet=bool:0
+	noLightmap=bool:0
+	lodDontCollapse=bool:0
+	detailObject=string:
+	defaultMapping=rawFloat:2.34375 2.34375 
+[]
+[% zCMaterial 17408 4]
+	name=string:RFODSEASTORMYFAR
+	matGroup=enum:5
+	color=color:6 22 27 255
+	smoothAngle=float:60
+	texture=string:RFODSEASTORMYFAR.TGA
 	texScale=string:256 256
 	texAniFPS=float:0
 	texAniMapMode=enum:1

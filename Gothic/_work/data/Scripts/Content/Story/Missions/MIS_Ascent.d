@@ -849,7 +849,6 @@ func void MIS_Debug_Enter_Ascent2()
 	Npc_ExchangeRoutine(Baron, "camp_observe");
 	Npc_ExchangeRoutine(Rigger, "reef_level1");
 	SetWorldTimeFrozen(TIME_RAIN_END_H, TIME_RAIN_END_M);
-	AI_Teleport(hero, "CAMP_REACHED_BARON");
 	AI_Teleport(Baron, "CAMP_REACHED_BARON");
 	AI_Teleport(Rigger, "REEF_LEVEL1_RIGGER");
 };
