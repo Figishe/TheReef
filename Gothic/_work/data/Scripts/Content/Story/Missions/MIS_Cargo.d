@@ -1,4 +1,5 @@
 var int Cargo_ShipDoorTried;
+var int Cargo_ShipDoorPassedByHeroes;
 var int Cargo_ShipDoorUnblocked;
 var int Cargo_ChainWinchTried;
 var int Cargo_ChainTryIgnored;
@@ -258,7 +259,7 @@ func int CARGO_SHIP_DOOR_USE_CONDITION()
         return true;
     };
 
-	if Cargo_ShipDoorUnblocked
+	if Cargo_ShipDoorUnblocked || Cargo_ShipDoorPassedByHeroes
 	{
 		return true;
 	};
@@ -305,13 +306,20 @@ func void Cargo_RiggerClimbOutDone()
 	Npc_ExchangeRoutine(Baron, "reach_ship_winch");
 	AI_ContinueRoutine(Baron);
 
+	Cargo_ShipDoorPassedByHeroes = true;
+};
+
+func void Cargo_ReleaseShipDoor()
+{
 	Cargo_ShipDoorUnblocked = true;
+	Snd_Play3D(Rigger, "PILLAR_CRASH");
 };
 
 func void ZS_Cargo_RiggerClimbOutAfterTeleport()
 {
+	if Cargo_ShipDoorPassedByHeroes { return; };
 	AI_Output(Rigger, null, "DIA_RIGGER_SHIP_DOOR_UNBLOCKED_00_05"); //Балкой привалило.
-	AI_Function_NS(Rigger, Snd_Play3D, Rigger, "PILLAR_CRASH");
+	AI_Function(Rigger, Cargo_ReleaseShipDoor);
 	AI_Wait(Rigger, 1);
 	AI_AlignToWP(Rigger);
 	AI_UseMob(Rigger, "DOOR", 1);
@@ -326,7 +334,7 @@ func void ZS_Cargo_RiggerClimbOutAfterTeleport()
 
 func void TRIGGER_SHIP_DOOR_PASSED_BY_PC()
 {
-	if Cargo_ShipDoorUnblocked { return; };
+	if Cargo_ShipDoorPassedByHeroes { return; };
 	LogOnscreen("TRIGGER_SHIP_DOOR_PASSED_BY_PC: Door is unblocked");
 	Cargo_RiggerClimbOutDone();
 };
@@ -771,11 +779,8 @@ func void DIA_Rigger_ShipDescent_Info()
 	AI_GotoWP(hero, "SHIP_DESCENT_CLIFF_HERO");
 	AI_GotoWP(self, "SHIP_DESCENT_CLIFF_RIGGER");
 	AI_AlignToWP(self);
-	AI_PointAt(self, "SHIP_DESCENT_CAVE_ENTRANCE");
-	AI_Wait(self, 2);
 
 	AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_CAVE_PLAN_00_05"); //Пещера, кажется, ведет вниз...
-	AI_StopPointAt(self);
 
 	TRIA_Next(Baron);
 	TRIA_Wait();
@@ -879,7 +884,7 @@ func void DIA_Baron_CargoStatus_Info()
 		AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_STATUS_START_01_10"); //Ищем путь вниз, к цепи!
 	} else if Npc_KnowsInfo(hero, DIA_Baron_ChainFirstLook) {
 		AI_Output(self, other, "DIA_BARON_CHAIN_STATUS_B_00_10"); //Проверь лебедку.
-	} else if Cargo_ShipDoorUnblocked {
+	} else if Cargo_ShipDoorPassedByHeroes {
 		AI_Output(self, other, "DIA_BARON_SHIP_STATUS_B_02_10"); //На корму!
 	} else if Npc_KnowsInfo(hero, DIA_Baron_ShipHarpiesDefeated) {
 		AI_Output(self, other, "DIA_BARON_SHIP_STATUS_B_01_10"); //Нужно выбраться на палубу!
@@ -919,7 +924,7 @@ func void DIA_Rigger_CargoStatus_Info()
 		AI_Output(self, other, "DIA_RIGGER_SHIP_DESCENT_STATUS_START_00_05"); //Надо понять, как можно спуститься под корабль.
 	} else if Npc_KnowsInfo(hero, DIA_Baron_ChainFirstLook) {
 		AI_Output(self, other, "DIA_RIGGER_CHAIN_STATUS_R_00_05"); //Крутани лебедку.
-	} else if Cargo_ShipDoorUnblocked {
+	} else if Cargo_ShipDoorPassedByHeroes {
 		AI_Output(self, other, "DIA_RIGGER_SHIP_STATUS_R_02_05"); //Похоже, Барон знает, где именно тот груз.
 	} else if Npc_KnowsInfo(hero, DIA_Baron_ShipHarpiesDefeated) {
 		AI_Output(self, other, "DIA_RIGGER_SHIP_STATUS_R_01_05"); //Жив остался. Уже неплохо. Лезем дальше.
@@ -937,6 +942,7 @@ func void MIS_Debug_Clear_Cargo()
 	Cargo_WinchDeckReached = false;
 	Cargo_WinchFirstlookCameraDone = false;
 	Cargo_ShipDoorTried = false;
+	Cargo_ShipDoorPassedByHeroes = false;
 	Cargo_ShipDoorUnblocked = false;
 	Cargo_ChainWinchTried = false;
 	Cargo_ChainTryIgnored = false;
@@ -983,7 +989,7 @@ func void MIS_Debug_Enter_CargoChain()
 	Kapitel = 3;
 	MIS_Cargo_status = MIS_ACTIVE;
 	Cargo_ShipDoorTried = true;
-	Cargo_ShipDoorUnblocked = true;
+	Cargo_ShipDoorPassedByHeroes = true;
 	Cargo_ShipDoorTried = true;
 	Cargo_WinchDeckReached = false;
 	Cargo_WinchFirstlookCameraDone = false;
@@ -1007,7 +1013,7 @@ func void MIS_Debug_Enter_CargoShipDescent()
 	Kapitel = 3;
 	MIS_Cargo_status = MIS_ACTIVE;
 	Cargo_ShipDoorTried = true;
-	Cargo_ShipDoorUnblocked = true;
+	Cargo_ShipDoorPassedByHeroes = true;
 	Cargo_WinchDeckReached = true;
 	Cargo_WinchFirstlookCameraDone = true;
 	Cargo_ChainWinchTried = true;
@@ -1030,7 +1036,7 @@ func void MIS_Debug_Finish_Cargo()
 {
 	MIS_Cargo_status = MIS_COMPLETED;
 	Cargo_ShipDoorTried = true;
-	Cargo_ShipDoorUnblocked = true;
+	Cargo_ShipDoorPassedByHeroes = true;
 	Cargo_ChainWinchTried = true;
 	Cargo_CaveDescentPassed = true;
 	MIS_Debug_Cargo_ClearHarpies();

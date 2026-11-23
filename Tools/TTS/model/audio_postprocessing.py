@@ -11,6 +11,8 @@ from typing import Literal
 import numpy as np
 import soundfile as sf
 
+from model.vo_wav import inspect_wav, with_metadata
+
 
 @dataclass(frozen=True)
 class SilenceTrimConfig:
@@ -240,6 +242,13 @@ def trim_wav_file(
             subtype=info.subtype,
             endian=info.endian,
         )
+        if info.format in ("WAV", "WAVEX"):
+            try:
+                _, _, metadata = inspect_wav(wav_path.read_bytes())
+            except ValueError:
+                metadata = {}
+            if metadata:
+                temporary_path.write_bytes(with_metadata(temporary_path.read_bytes(), metadata))
         os.chmod(temporary_path, source_mode)
         os.replace(temporary_path, wav_path)
     finally:

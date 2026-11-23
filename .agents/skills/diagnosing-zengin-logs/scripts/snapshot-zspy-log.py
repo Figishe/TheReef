@@ -12,9 +12,6 @@ from pathlib import Path
 import sys
 
 
-WINDOWS_DEFAULT = Path(
-    r"C:\Program Files (x86)\Steam\steamapps\common\Gothic\system\zSPYdefault.log"
-)
 MACOS_DEFAULT = Path("/Volumes/Gothic/system/zspy.log")
 
 
@@ -23,20 +20,32 @@ def repository_root() -> Path:
 
 
 def default_source() -> Path:
-    return WINDOWS_DEFAULT if sys.platform == "win32" else MACOS_DEFAULT
+    if sys.platform != "win32":
+        return MACOS_DEFAULT
+    repository = repository_root()
+    sys.path.insert(0, str(repository))
+    from Tools.Setup.gothic_installation import gothic_root
+
+    return gothic_root(repository) / "system" / "zSPYdefault.log"
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Copy the initial byte range of a live zSpy log and report its identity."
     )
-    parser.add_argument("--source-path", type=Path, default=default_source())
+    parser.add_argument("--source-path", type=Path)
     parser.add_argument(
         "--destination-directory",
         type=Path,
         default=repository_root() / "tmp" / "zspy-crashes",
     )
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.source_path is None:
+        try:
+            args.source_path = default_source()
+        except (ValueError, OSError) as error:
+            parser.error(str(error))
+    return args
 
 
 def iso_utc(timestamp: float) -> str:

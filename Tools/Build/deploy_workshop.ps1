@@ -1,6 +1,7 @@
 param(
     [string]$RepositoryRoot = (Resolve-Path "$PSScriptRoot\..\..").Path,
-    [string]$GothicRoot = "C:\Program Files (x86)\Steam\steamapps\common\Gothic",
+    [string]$GothicRoot,
+    [string]$Uploader,
     [string]$StagingRoot = (Join-Path $PSScriptRoot "out\workshop"),
     [string]$Preview = (Join-Path $PSScriptRoot "preview.jpg"),
     [string]$WorkshopId = "",
@@ -25,7 +26,6 @@ $argsList = @(
     "-m", "Tools.Build.build_workshop",
     "deploy",
     "--repository-root", $RepositoryRoot,
-    "--gothic-root", $GothicRoot,
     "--staging-root", $StagingRoot,
     "--preview", $Preview,
     "--local-workshop-config", $LocalWorkshopConfig,
@@ -33,6 +33,9 @@ $argsList = @(
     "--description", $Description,
     "--tags", $Tags
 )
+
+if ($Uploader) { $argsList += @("--uploader", $Uploader) }
+if ($GothicRoot) { $argsList += @("--gothic-root", $GothicRoot) }
 
 foreach ($language in $LanguageGothicRoots.Keys) {
     $argsList += @("--language-gothic-root", "$language=$($LanguageGothicRoots[$language])")

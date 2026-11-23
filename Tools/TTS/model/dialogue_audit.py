@@ -1,5 +1,6 @@
 import re
 from collections import defaultdict
+from collections.abc import Mapping
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Iterable
@@ -222,6 +223,7 @@ def audit_scripts(
     script_roots: Iterable[str | Path],
     *,
     script_encoding: str = DEFAULT_SCRIPT_ENCODING,
+    hero_voice_proxies: Mapping[tuple[str, str], Path] | None = None,
 ) -> tuple[Finding, ...]:
     _validate_frame(df)
     df = exclude_video_sections(df)
@@ -267,11 +269,13 @@ def audit_scripts(
             )
         expects_hero = str(row["speaker"]).casefold() == "hero"
         # SVM assignments have no speaker argument; the owning NPC selects them.
-        script_uses_hero = (
-            occurrence.speaker.casefold() in {"hero", "other"}
-            if occurrence.speaker is not None else None
-        )
+        script_speaker = occurrence.speaker.casefold() if occurrence.speaker is not None else None
+        script_uses_hero = script_speaker in {"hero", "other"} if script_speaker is not None else None
         if script_uses_hero is not None and expects_hero != script_uses_hero:
+            if script_speaker == "hero" and hero_voice_proxies:
+                proxy_script = hero_voice_proxies.get((dialogue_path, row.get("section")))
+                if proxy_script == Path(occurrence.source_path).resolve():
+                    continue
             expected_speaker = "hero" if expects_hero else f"non-hero ({row['speaker']})"
             findings.append(
                 Finding(

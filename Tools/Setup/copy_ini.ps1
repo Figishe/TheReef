@@ -1,11 +1,14 @@
 [CmdletBinding()]
 param(
-    [string]$Destination = "C:\Program Files (x86)\Steam\steamapps\common\Gothic\system"
+    [string]$Destination
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
+if (!$Destination) {
+    $Destination = Join-Path (& "$PSScriptRoot/resolve_gothic_root.ps1") 'system'
+}
 $repoRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $sourceIni = Join-Path $repoRoot "Gothic/system/TheReef.ini"
 $trailerIni = Join-Path $repoRoot "Gothic/system/TheReef_Trailer.ini"
@@ -40,9 +43,12 @@ New-Item -ItemType Directory -Path $Destination -Force | Out-Null
 Copy-Item -LiteralPath $sourceIni -Destination (Join-Path $Destination "TheReef.ini") -Force
 Copy-Item -LiteralPath $trailerIni -Destination (Join-Path $Destination "TheReef_Trailer.ini") -Force
 
-# Arrival is a fresh start in the template's world, with no story skip.
+# Both fresh starts use the debug template with no story skip.
+$worldPattern = '(?im)^(world=TheReef\\)[^\r\n]+'
 $arrivalIni = $template.Replace('{CHECKPOINT}', '')
 [System.IO.File]::WriteAllBytes((Join-Path $Destination "TheReef_arrival.ini"), $encoding.GetBytes($arrivalIni))
+$criminalIni = [regex]::Replace($arrivalIni, $worldPattern, '${1}REEFINTRO.ZEN')
+[System.IO.File]::WriteAllBytes((Join-Path $Destination "TheReef_intro_criminal.ini"), $encoding.GetBytes($criminalIni))
 
 foreach ($stage in $stages) {
     $output = Join-Path $Destination ("TheReef_{0}.ini" -f $stage.ToLowerInvariant())
@@ -51,10 +57,13 @@ foreach ($stage in $stages) {
         $world = if ($stage.StartsWith('INTRO_')) { 'REEFINTRO.ZEN' } else { 'REEFOUTRO.ZEN' }
         $checkpointIni = [regex]::Replace(
             $checkpointIni,
-            '(?im)^(world=TheReef\\)[^\r\n]+',
+            $worldPattern,
             ('${1}' + $world)
         )
     }
     [System.IO.File]::WriteAllBytes($output, $encoding.GetBytes($checkpointIni))
+    $testOutput = Join-Path $Destination ("TheReef_test_{0}.ini" -f $stage.ToLowerInvariant())
+    $testIni = [regex]::Replace($checkpointIni, $worldPattern, '${1}TESTREEFCOAST.ZEN')
+    [System.IO.File]::WriteAllBytes($testOutput, $encoding.GetBytes($testIni))
 }
-Write-Host "Copied TheReef.ini and TheReef_Trailer.ini and generated $($stages.Count + 1) checkpoint INIs in $Destination"
+Write-Host "Copied TheReef.ini and TheReef_Trailer.ini and generated $($stages.Count * 2 + 2) debug INIs in $Destination"

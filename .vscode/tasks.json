@@ -73,30 +73,33 @@
     },
     {
       "label": "copy-ico",
-      "type": "shell",
-      "command": "copy",
+      "type": "process",
+      "command": "powershell.exe",
       "args": [
-        "${workspaceFolder}/Gothic/system/TheReef.ico",
-        "C:/Program Files (x86)/Steam/steamapps/common/Gothic/system/"
-      ]
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/Tools/Setup/gothic_task.ps1",
+          "-Action",
+          "CopyIcon"
+      ],
+      "problemMatcher": []
     },
     {
       "label": "copy-gmbt-config",
-      "type": "shell",
-      "command": "copy",
+      "type": "process",
+      "command": "powershell.exe",
       "args": [
-        "${workspaceFolder}/Gothic/_work/data/gmbt.yml",
-        "C:/Program Files (x86)/Steam/steamapps/common/Gothic/_work/data"
-      ]
-    },
-    {
-        "label": "fake-src-for-gmbt",
-        "type": "shell",
-        "command": "Copy-Item -Path 'Reef.src' -Destination 'Gothic.src' -Force",
-        "options": {
-            "cwd": "${workspaceFolder}/Gothic/_work/DATA/Scripts/Content"
-        },
-        "problemMatcher": []
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/Tools/Setup/gothic_task.ps1",
+          "-Action",
+          "CopyGmbtConfig"
+      ],
+      "problemMatcher": []
     },
     {
         "label": "test-daedalus-mock",
@@ -156,6 +159,26 @@
         }
     },
     {
+        "label": "TTS Audit and Fix",
+        "type": "process",
+        "command": "powershell.exe",
+        "args": [
+            "-NoProfile",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            "${workspaceFolder}/Tools/Setup/gothic_task.ps1",
+            "-Action",
+            "AuditTts"
+        ],
+        "problemMatcher": [],
+        "presentation": {
+            "clear": true,
+            "panel": "dedicated",
+            "reveal": "always"
+        }
+    },
+    {
         "label": "build-GMBT",
         "type": "process",
         "command": "powershell.exe",
@@ -179,16 +202,14 @@
         ],
         "command": "${workspaceFolder}/Tools/GMBT/src/gmbt/bin/Release/GMBT.exe",
         "args": [
-            "test",
-            "--merge=scripts",
-            "--noreparse",
-            "--code-page=1251",
-            "--world=WORLD.ZEN",
-            "--config=gmbt.yml"
+            "-NoProfile",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            "${workspaceFolder}/Tools/Setup/gothic_task.ps1",
+            "-Action",
+            "BuildOu"
         ],
-        "options": {
-            "cwd": "C:/Program Files (x86)/Steam/steamapps/common/Gothic/_work/DATA"
-        },
         "problemMatcher": []
     },
     {
@@ -206,20 +227,22 @@
     },
     {
         "label": "Run Gothic Starter",
-        "type": "process",
         "dependsOn": [
             "copy-ini",
             "copy-ico",
             "build-OU"
         ],
-        "command": "C:/Program Files (x86)/Steam/steamapps/common/Gothic/System/GothicStarter_mod.exe",
+        "type": "process",
+        "command": "powershell.exe",
         "args": [
-            "-game:TheReef.ini",
-            "-parse"
+            "-NoProfile",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            "${workspaceFolder}/Tools/Setup/gothic_task.ps1",
+            "-Action",
+            "RunStarter"
         ],
-        "options": {
-            "cwd": "C:/Program Files (x86)/Steam/steamapps/common/Gothic/System"
-        },
         "problemMatcher": []
     }
   ]

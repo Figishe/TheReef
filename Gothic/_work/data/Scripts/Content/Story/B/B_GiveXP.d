@@ -35,6 +35,8 @@ func void B_GiveXP (var int add_xp)
 
 func void B_DeathXP(var C_NPC killer)
 {
+	if (Hlp_GetInstanceID(self) == Hlp_GetInstanceID(Rigger)) { return; };
+
 	PrintDebugNpc		(PD_ZS_FRAME,	"B_DeathXP");
 	PrintGlobals		(PD_ZS_CHECK);
 	
@@ -60,6 +62,8 @@ func void B_DeathXP(var C_NPC killer)
 
 func void B_UnconciousXP()
 {
+	if (Hlp_GetInstanceID(self) == Hlp_GetInstanceID(Rigger)) { return; };
+
 	PrintDebugNpc	(PD_ZS_FRAME,	"B_UnconciousXP");
 	PrintGlobals	(PD_ZS_CHECK);
 		

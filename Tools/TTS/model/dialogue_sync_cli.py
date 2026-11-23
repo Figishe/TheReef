@@ -6,9 +6,11 @@ from io import StringIO
 from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
+import tomllib
 from typing import TextIO
 from uuid import uuid4
 
+from apply_ou import apply_translations, parse_translations
 from model.dialogue_audit import (
     DEFAULT_SCRIPT_ENCODING,
     add_script_location_details,
@@ -235,7 +237,26 @@ def _parser() -> argparse.ArgumentParser:
         )
         if name == "fix":
             command.add_argument("--apply", action="store_true")
+        else:
+            command.add_argument(
+                "--fix-subtitles",
+                action="store_true",
+                help="synchronize AI_Output comments from Markdown before auditing",
+            )
     return parser
+
+
+def _load_hero_voice_proxies(root: Path) -> dict[tuple[str, str], Path]:
+    config_path = root / "Tools" / "TTS" / "audit_suppressions.toml"
+    if not config_path.is_file():
+        return {}
+    with config_path.open("rb") as config_file:
+        config = tomllib.load(config_file)
+    return {
+        (rule["dialogue"], section): (root / rule["script"]).resolve()
+        for rule in config["hero_voice_proxies"]
+        for section in rule["sections"]
+    }
 
 
 def main(
@@ -252,6 +273,10 @@ def main(
     except LookupError:
         parser.error(f"unknown script encoding: {args.script_encoding}")
     root = Path(repository_root).resolve() if repository_root else _repository_root()
+    try:
+        hero_voice_proxies = _load_hero_voice_proxies(root)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(f"invalid audit_suppressions.toml: {error}")
     vault = root / "Obsidian"
     dialogue_root = vault / "Story" / "Dialogues"
     speech_dir = _resolve_path(
@@ -267,6 +292,15 @@ def main(
     output_path = _resolve_path(root, args.output, Path()) if args.output else None
 
     current = _current_model(root)
+    if args.command == "audit" and args.fix_subtitles:
+        try:
+            translations = parse_translations(current.export_ou_text(), source=str(dialogue_root))
+            apply_translations(
+                translations, scripts_root, script_encoding, script_encoding, dry_run=False
+            )
+        except (OSError, ValueError) as error:
+            parser.exit(1, f"Error: {error}\n")
+
     findings: list[Finding] = []
     changes = DialogueChanges((), (), ())
     try:
@@ -283,7 +317,14 @@ def main(
         changes = compare_dialogues(baseline.df, current.df)
         findings.extend(changes.findings)
 
-    findings.extend(audit_scripts(current.df, [scripts_root], script_encoding=script_encoding))
+    findings.extend(
+        audit_scripts(
+            current.df,
+            [scripts_root],
+            script_encoding=script_encoding,
+            hero_voice_proxies=hero_voice_proxies,
+        )
+    )
     findings.extend(
         audit_wavs(
             current.df,

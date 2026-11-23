@@ -93,6 +93,12 @@ Windows:
 Tools\TTS\.venv\Scripts\python.exe Tools\TTS\dialogue_sync.py audit
 ```
 
+The VS Code task **TTS Audit and Fix** runs `audit --fix-subtitles` for Russian
+scripts (CP1251). It updates matching `AI_Output` comments from the current
+Markdown, then prints the full audit in the task terminal using the configured Gothic
+`SPEECH_THEREEF` directory. On the command line, set
+`--script-encoding cp1250` for Polish scripts.
+
 The audit builds the current dialogue model and checks three layers:
 
 - **Git baseline (default `HEAD`)**: reports stale non-empty VO approvals when
@@ -139,13 +145,13 @@ Relative override paths are resolved from the repository root. For a linked
 Gothic installation, for example:
 
 ```powershell
-Tools\TTS\.venv\Scripts\python.exe Tools\TTS\dialogue_sync.py audit --base HEAD^ --speech-dir "C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\data\SOUND\SPEECH_THEREEF"
+Tools\TTS\.venv\Scripts\python.exe Tools\TTS\dialogue_sync.py audit --base HEAD^ --speech-dir $(Join-Path (& Tools/Setup/resolve_gothic_root.ps1) '_work/data/Sound/SPEECH_THEREEF')
 ```
 
 To save only selected problem types as CSV:
 
 ```powershell
-Tools\TTS\.venv\Scripts\python.exe Tools\TTS\dialogue_sync.py audit --speech-dir "C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\data\SOUND\SPEECH_THEREEF" --error-type MISSING_APPROVED_WAV --output audit.csv --output-format csv
+Tools\TTS\.venv\Scripts\python.exe Tools\TTS\dialogue_sync.py audit --speech-dir $(Join-Path (& Tools/Setup/resolve_gothic_root.ps1) '_work/data/Sound/SPEECH_THEREEF') --error-type MISSING_APPROVED_WAV --output audit.csv --output-format csv
 ```
 
 `fix` runs the same audit and prints the safe repair plan without modifying

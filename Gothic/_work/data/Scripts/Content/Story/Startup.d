@@ -1,3 +1,20 @@
+func string CC_DiaCAM(var string param)
+{
+    param = STR_Upper(param);
+
+    if (Hlp_StrCmp(param, " ENABLE")) {
+        DiaCAM_Enable();
+        return "Dialogue camera enabled";
+    };
+
+    if (Hlp_StrCmp(param, " DISABLE")) {
+        DiaCAM_Disable();
+        return "Dialogue camera disabled";
+    };
+
+    return ConcatStrings(ConcatStrings("Dialogue camera: ", Debug_GetDiaCAMStatus()), ". Usage: diacam <enable|disable>");
+};
+
 func void INIT_GLOBAL()
 {
 	PrintDebug("INIT_GLOBAL");
@@ -29,6 +46,7 @@ func void INIT_GLOBAL()
 	CC_Register(CC_GotoStory, "goto story", "Apply TheReef story checkpoint");
 	CC_Register(CC_GotoTime, "goto time", "Apply TheReef world time (frozen)");
 	CC_Register(CC_RiggerMoral, "rigger moral", "Change Rigger moral score");
+	CC_Register(CC_DiaCAM, "diacam", "Enable or disable the dialogue camera");
 
     RestoreWorldTimeControl();
 
@@ -109,6 +127,7 @@ func void STARTUP_REEFCOAST ()
 func void INIT_REEFCOAST ()	
 {
 	INIT_GLOBAL();
+	MIS_Rivals_RestoreGuildAttitudes();
 	// Keep the Arrival cave groups from aggroing each other on spawn.
 	Wld_SetGuildAttitude(GIL_MINECRAWLER, ATT_NEUTRAL, GIL_GOBBO);
 	FF_ApplyExt(StoryDebug_ApplyConfiguredCheckpoint, 0, 1);

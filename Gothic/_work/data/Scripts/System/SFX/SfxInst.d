@@ -471,6 +471,11 @@
 				INSTANCE OW_CoastHeavy					(C_SFX_DEF) {file= "coast_heavy.wav";				vol = 60;        	};
 				INSTANCE RF_CoastHeavy					(C_SFX_DEF) {file= "RF_COASTHEAVY.wav";				vol = 60;        	};
 				INSTANCE RF_Seagulls_Massive			(C_SFX_DEF) {file= "RF_SEAGULLS_MASSIVE.wav";		vol = 100;        	};
+				INSTANCE RF_Seagulls_Single           (C_SFX_DEF) {file= "RF_SEAGULLS_SINGLE_A1.wav";	vol = 100;	};
+				INSTANCE RF_Seagulls_Single_A1        (C_SFX_DEF) {file= "RF_SEAGULLS_SINGLE_A2.wav";	vol = 100;	};
+				INSTANCE RF_Seagulls_Single_A2        (C_SFX_DEF) {file= "RF_SEAGULLS_SINGLE_A3.wav";	vol = 100;	};
+				INSTANCE RF_Seagulls_Single_A3        (C_SFX_DEF) {file= "RF_SEAGULLS_SINGLE_A4.wav";	vol = 100;	};
+				INSTANCE RF_Seagulls_Single_A4        (C_SFX_DEF) {file= "RF_SEAGULLS_SINGLE_A5.wav";	vol = 100;	};
 				INSTANCE OW_WFallCave					(C_SFX_DEF) {file= "waterfall_cave.wav";			vol = 50;        	};
 				INSTANCE UnderwaterAmbience   	 		(C_SFX_DEF) {file= "underwater_02.wav";				vol = 60;        	};
 /* Wood: */	

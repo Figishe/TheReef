@@ -1,3 +1,4 @@
+*.lock
 *.dat
 *.vdf
 *.bak
@@ -30,7 +31,7 @@ Gothic.src
 *.csv
 .worktrees/
 Gothic/_work/data/Anims/TheReef/CHARACTERS/*.fbx
-Gothic/_work/data/Scripts/Systen/*
+/Gothic/_work/data/Scripts/Systen
 Gothic/_work/data/Textures/TheReef/Ship/
 tmp/*
 .DS_Store

@@ -1,11 +1,14 @@
 [CmdletBinding()]
 param(
-    [string]$Destination = "C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\tools\data"
+    [string]$Destination
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
+if (!$Destination) {
+    $Destination = Join-Path (& "$PSScriptRoot/resolve_gothic_root.ps1") '_work\tools\data'
+}
 $repoRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $sourceDir = Join-Path $repoRoot "Gothic/_work/Tools/data"
 $files = @("THEREEF.PML", "MATLIB.INI")
