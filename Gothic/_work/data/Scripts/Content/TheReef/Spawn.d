@@ -188,7 +188,6 @@ func void SPAWN_CHAPTER_1_5()
 	Wld_InsertNpc(Scavenger, "DETOUR_PATH_OBA_11");
 	Wld_InsertNpc(Scavenger, "DETOUR_PATH_OBA_11");
 	Wld_InsertNpc(Scavenger, "DETOUR_PATH_OBA_11");
-	Wld_InsertNpc(Scavenger, "DETOUR_PATH_OBA_11");
 
 	Wld_InsertNpc(Waran, "DETOUR_PATH_OBA_16");
 	Wld_InsertNpc(Waran, "DETOUR_PATH_OBA_16");
@@ -215,10 +214,6 @@ func void SPAWN_CHAPTER_1_5()
 
 	Wld_InsertNpc(Snapper, "BARN_MEADOW_034");
 	Wld_InsertNpc(Snapper, "BARN_MEADOW_034");
-
-	Wld_InsertNpc(Snapper, "BARN_MEADOW_025");
-	Wld_InsertNpc(Snapper, "BARN_MEADOW_025");
-	Wld_InsertNpc(Snapper, "BARN_MEADOW_025");
 	Wld_InsertNpc(Snapper, "BARN_MEADOW_025");
 	
 
@@ -423,6 +418,7 @@ func void SPAWN_CHAPTER2()
 
 	Wld_InsertNpc(Scavenger, "FOREST_ABOVE_HERMIT_019");
 	Wld_InsertNpc(Scavenger, "FOREST_ABOVE_HERMIT_019");
+	Wld_InsertNpc(Scavenger, "FOREST_ABOVE_HERMIT_020");
 	Wld_InsertNpc(Scavenger, "FOREST_ABOVE_HERMIT_020");
 	Wld_InsertNpc(Scavenger, "FOREST_ABOVE_HERMIT_020");
 
