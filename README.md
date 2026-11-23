@@ -23,11 +23,12 @@ Toolset used:
 
 ### Build OutputUnits with GMBT
 
-On Windows, install the .NET SDK, the .NET Framework 4.7.2 Developer Pack, and the NuGet CLI. After initializing or updating `Tools/GMBT`, build the pinned revision from the repository root.
+On Windows, run the VS Code task `build-OU` with the GMBT submodule already populated. Its `build-GMBT` dependency downloads a portable .NET SDK, NuGet CLI, and .NET Framework 4.7 reference assemblies into `tmp/gmbt` and builds the local sources in `Tools/GMBT`. The first build needs an internet connection. Later runs reuse the executable until the local build inputs change or the executable is missing.
+
+To prepare the executable without generating OutputUnits, run `build-GMBT` in VS Code or run this command from the repository root.
 
 ```powershell
-nuget restore Tools/GMBT/gmbt.sln
-dotnet msbuild Tools/GMBT/src/gmbt/gmbt.csproj -p:Configuration=Release
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/Setup/build_gmbt.ps1
 ```
 
 The VS Code task `build-OU` runs this executable with `--code-page=1251` for Russian. Use `--code-page=1250` in the Polish checkout's task when its dialogue scripts are Windows-1250. The code page applies both to reading dialogue scripts and writing `OU.CSL`.
