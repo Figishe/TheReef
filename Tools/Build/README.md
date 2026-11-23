@@ -81,7 +81,9 @@ Tools/Build/out/workshop/
     Data/ModVDF/TheReef_scripts_ru.mod
     Data/ModVDF/TheReef_scripts_pl.mod
     System/TheReef_ru.ini
+    System/TheReef_ru.rtf
     System/TheReef_pl.ini
+    System/TheReef_pl.rtf
   languages.yaml
   vm/TheReef_scripts_ru.vm
   vm/TheReef_scripts_pl.vm
@@ -135,6 +137,13 @@ Archive names in `vdf` are separated by two spaces.
 ```ini
 vdf=TheReef_Common.mod  TheReef_scripts_pl.mod  TheReef_Speech_ru.mod
 ```
+
+Keep the GothicStarter descriptions `TheReef_ru.rtf` and `TheReef_pl.rtf`
+in `Gothic/system` on `main`. When the Russian description changes, update
+the Polish translation in the same change. Both packagers copy the RTFs from
+the primary checkout and set `Description=!<symlink>...` in each language's
+INI. The standalone installer installs the selected RTF beside
+`TheReef_Standalone.ini`.
 
 Workshop packages and standalone installers fill `BuildCommit` and `BuildTimestamp`
 under `[THEREEF_DEBUG]` in every generated INI. The commit is the full hash of

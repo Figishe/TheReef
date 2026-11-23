@@ -20,6 +20,7 @@ from Tools.Build.build_workshop import (
     build_mod_archives,
     find_mod_videos,
     render_language_ini,
+    stage_language_description,
 )
 
 
@@ -66,11 +67,17 @@ def compile_installer(
     for variant in DEFAULT_LANGUAGE_VARIANTS:
         script_name = f"TheReef_Standalone_{variant.script_archive.removeprefix('TheReef_')}"
         no_speech_ini = f"{Path(variant.ini_name).stem}_no_speech.ini"
+        suffix = Path(variant.ini_name).with_suffix(".rtf").name.removeprefix("TheReef_")
+        description = stage_language_description(
+            REPOSITORY_ROOT, system_dir, variant, filename=f"TheReef_Standalone_{suffix}",
+        )
         for ini_name, mods in (
             (variant.ini_name, (common_name, script_name, speech_name)),
             (no_speech_ini, (common_name, script_name)),
         ):
-            ini = render_language_ini(source_ini, "  ".join(mods), variant.title, metadata)
+            ini = render_language_ini(
+                source_ini, "  ".join(mods), variant.title, metadata, description=description,
+            )
             (system_dir / ini_name).write_text(
                 ini.replace("Icon=TheReef.ico\n", "Icon=TheReef_Standalone.ico\n"),
                 encoding="cp1251", newline="\r\n",

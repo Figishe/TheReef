@@ -50,6 +50,12 @@ Source: "{#PayloadDir}\System\TheReef_ru.ini"; DestDir: "{app}\System"; DestName
 Source: "{#PayloadDir}\System\TheReef_pl.ini"; DestDir: "{app}\System"; DestName: "TheReef_Standalone.ini"; Flags: ignoreversion; Check: UsePolish and UseSpeech
 Source: "{#PayloadDir}\System\TheReef_ru_no_speech.ini"; DestDir: "{app}\System"; DestName: "TheReef_Standalone.ini"; Flags: ignoreversion; Check: not UsePolish and not UseSpeech
 Source: "{#PayloadDir}\System\TheReef_pl_no_speech.ini"; DestDir: "{app}\System"; DestName: "TheReef_Standalone.ini"; Flags: ignoreversion; Check: UsePolish and not UseSpeech
+#if FileExists(PayloadDir + "\System\TheReef_Standalone_ru.rtf")
+Source: "{#PayloadDir}\System\TheReef_Standalone_ru.rtf"; DestDir: "{app}\System"; Flags: ignoreversion; Check: not UsePolish
+#endif
+#if FileExists(PayloadDir + "\System\TheReef_Standalone_pl.rtf")
+Source: "{#PayloadDir}\System\TheReef_Standalone_pl.rtf"; DestDir: "{app}\System"; Flags: ignoreversion; Check: UsePolish
+#endif
 Source: "{#PayloadDir}\System\TheReef_Standalone.ico"; DestDir: "{app}\System"; Flags: ignoreversion
 Source: "{#PayloadDir}\_work\Data\Video\*"; DestDir: "{app}\_work\Data\Video"; Flags: ignoreversion recursesubdirs
 Source: "{#PayloadDir}\LICENSE.md"; DestDir: "{app}\TheReef"; Flags: ignoreversion

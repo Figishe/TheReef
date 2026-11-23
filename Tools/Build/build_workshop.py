@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -121,7 +122,8 @@ def prepare_workshop_package(config: BuildConfig, metadata: BuildMetadata | None
     system_dir.mkdir(parents=True, exist_ok=True)
     vm_dir.mkdir(parents=True, exist_ok=True)
 
-    source_ini = config.source_ini or repository_root / "Gothic" / "system" / "TheReef.ini"
+    source_system = repository_root / "Gothic" / "system"
+    source_ini = config.source_ini or source_system / "TheReef.ini"
     ini_files: list[Path] = []
     archives = [
         (COMMON_MOD, config.gothic_root, "common"),
@@ -131,8 +133,12 @@ def prepare_workshop_package(config: BuildConfig, metadata: BuildMetadata | None
         mod_name = variant.script_archive
         archives.append((mod_name, config.gothic_root_for(variant), "scripts"))
         generated_ini = system_dir / variant.ini_name
+        description = stage_language_description(repository_root, system_dir, variant)
         generated_ini.write_text(
-            render_language_ini(source_ini, "  ".join((COMMON_MOD, mod_name, SPEECH_MOD)), variant.title, metadata),
+            render_language_ini(
+                source_ini, "  ".join((COMMON_MOD, mod_name, SPEECH_MOD)), variant.title, metadata,
+                description=description,
+            ),
             encoding="cp1251",
             newline="\r\n",
         )
@@ -165,8 +171,21 @@ def prepare_workshop_package(config: BuildConfig, metadata: BuildMetadata | None
     )
 
 
+def stage_language_description(
+    repository_root: Path, system_dir: Path, variant: LanguageVariant, *, filename: str | None = None,
+) -> str | None:
+    source = repository_root / "Gothic" / "system" / Path(variant.ini_name).with_suffix(".rtf")
+    target = system_dir / (filename or source.name)
+    if not source.is_file():
+        target.unlink(missing_ok=True)
+        return None
+    shutil.copyfile(source, target)
+    return f"!<symlink>{target.name}"
+
+
 def render_language_ini(
     source_ini: Path, mod_name: str, title: str, metadata: BuildMetadata | None = None,
+    *, description: str | None = None,
 ) -> str:
     text = read_text_with_fallback(source_ini)
     lines = text.splitlines()
@@ -174,7 +193,10 @@ def render_language_ini(
     in_info = False
     in_files = False
     in_debug = False
-    saw_title = False
+    info_fields = {"title": f"Title={title}"}
+    if description is not None:
+        info_fields["description"] = f"Description={description}"
+    seen_info_fields: set[str] = set()
     saw_vdf = False
     saw_debug = False
     build_fields = []
@@ -185,14 +207,15 @@ def render_language_ini(
         stripped = line.strip()
         section = stripped.lower()
         if section.startswith("[") and section.endswith("]"):
-            if in_info and not saw_title:
-                rendered.append(f"Title={title}")
+            if in_info:
+                rendered.extend(value for key, value in info_fields.items() if key not in seen_info_fields)
             if in_files and not saw_vdf:
                 rendered.append(f"vdf={mod_name}")
             in_info = section == "[info]"
             in_files = section == "[files]"
             in_debug = section == "[thereef_debug]"
-            saw_title = False if in_info else saw_title
+            if in_info:
+                seen_info_fields.clear()
             saw_vdf = False if in_files else saw_vdf
             rendered.append(line)
             if in_debug and not saw_debug:
@@ -200,9 +223,10 @@ def render_language_ini(
                 saw_debug = True
             continue
 
-        if in_info and stripped.lower().startswith("title="):
-            rendered.append(f"Title={title}")
-            saw_title = True
+        key, separator, _ = stripped.lower().partition("=")
+        if in_info and separator and key in info_fields:
+            rendered.append(info_fields[key])
+            seen_info_fields.add(key)
             continue
         if in_files and stripped.lower().startswith("vdf="):
             rendered.append(f"vdf={mod_name}")
@@ -215,8 +239,8 @@ def render_language_ini(
 
         rendered.append(line)
 
-    if in_info and not saw_title:
-        rendered.append(f"Title={title}")
+    if in_info:
+        rendered.extend(value for key, value in info_fields.items() if key not in seen_info_fields)
     if in_files and not saw_vdf:
         rendered.append(f"vdf={mod_name}")
     if build_fields and not saw_debug:
