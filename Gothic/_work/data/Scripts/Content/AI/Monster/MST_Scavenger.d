@@ -12,14 +12,14 @@ PROTOTYPE Mst_Default_Scavenger(C_Npc)
 	attribute	[ATR_STRENGTH]		=	40;
 	attribute	[ATR_DEXTERITY]		=	8;
 	
-	attribute	[ATR_HITPOINTS_MAX]	=	90;
-	attribute	[ATR_HITPOINTS]		=	90;
+	attribute	[ATR_HITPOINTS_MAX]	=	70;
+	attribute	[ATR_HITPOINTS]		=	70;
 
 	attribute	[ATR_MANA_MAX] 		=	0;
 	attribute	[ATR_MANA] 			=	0;
 //---------------------------------------------------------
-	protection	[PROT_BLUNT]		=	20;
-	protection	[PROT_EDGE]			=	20;
+	protection	[PROT_BLUNT]		=	15;
+	protection	[PROT_EDGE]			=	15;
 	protection	[PROT_POINT]		=	10;
 	protection	[PROT_FIRE]			=	0;
 	protection	[PROT_FLY]			=	0;
