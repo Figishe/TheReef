@@ -15,10 +15,11 @@ For the current package, the relevant output is
 newer modification time, recompile the scripts before deploying; otherwise the
 archive may silently contain stale script code.
 
-Example preflight against the Steam `_work/data` tree:
+Packaging defaults to the Gothic directory configured for this worktree.
+Example preflight against its `_work/data` tree:
 
 ```powershell
-$scripts = "C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\data\Scripts"
+$scripts = Join-Path (& Tools\Setup\resolve_gothic_root.ps1) "_work\data\Scripts"
 $dat = Get-Item "$scripts\_compiled\REEF.DAT"
 $newestSource = Get-ChildItem $scripts -Recurse -File -Filter *.d |
   Where-Object FullName -NotLike "*\_compiled\*" |
@@ -31,6 +32,11 @@ $dat, $newestSource | Select-Object FullName, LastWriteTime
 
 The first command must print `True`. The second prints both timestamps for the
 build log or a manual sanity check.
+
+Set the uploader separately with
+`git config --worktree thereef.workshopUploader 'C:/path/to/GothicSteamWorkshopUploader.exe'`
+or pass `-Uploader` to the Workshop wrapper. The uploader can reside in a
+different installation from the compiled inputs.
 
 Dry-run:
 
@@ -75,7 +81,9 @@ Tools/Build/out/workshop/
     Data/ModVDF/TheReef_scripts_ru.mod
     Data/ModVDF/TheReef_scripts_pl.mod
     System/TheReef_ru.ini
+    System/TheReef_ru.rtf
     System/TheReef_pl.ini
+    System/TheReef_pl.rtf
   languages.yaml
   vm/TheReef_scripts_ru.vm
   vm/TheReef_scripts_pl.vm
@@ -83,7 +91,7 @@ Tools/Build/out/workshop/
   vm/TheReef_Speech_ru.vm
 ```
 
-The `.vm` manifest reads compiled files from the Steam Gothic `_work/data`
+The `.vm` manifest reads compiled files from the configured Gothic `_work/data`
 directory and writes the `.mod` archive directly into the Workshop staging
 folder.
 
@@ -129,6 +137,13 @@ Archive names in `vdf` are separated by two spaces.
 ```ini
 vdf=TheReef_Common.mod  TheReef_scripts_pl.mod  TheReef_Speech_ru.mod
 ```
+
+Keep the GothicStarter descriptions `TheReef_ru.rtf` and `TheReef_pl.rtf`
+in `Gothic/system` on `main`. When the Russian description changes, update
+the Polish translation in the same change. Both packagers copy the RTFs from
+the primary checkout and set `Description=!<symlink>...` in each language's
+INI. The standalone installer installs the selected RTF beside
+`TheReef_Standalone.ini`.
 
 Workshop packages and standalone installers fill `BuildCommit` and `BuildTimestamp`
 under `[THEREEF_DEBUG]` in every generated INI. The commit is the full hash of
@@ -187,7 +202,7 @@ Tools\DaedalusMock\.venv\Scripts\python.exe -m Tools.Build.build_installer --ver
 ```
 
 The script uses `Gothic` and `.worktrees/main-pl/Gothic` for RU and PL. Override them
-with `--ru-root` and `--pl-root` if the compiled files are elsewhere. The Steam
+with `--ru-root` and `--pl-root` if the compiled files are elsewhere. The configured
 Gothic tree supplies GothicVDFS, compiled common assets, speech and videos.
 Override it with `--gothic-root`. Use `--iscc` to specify a compiler path.
 

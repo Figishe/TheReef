@@ -23,26 +23,6 @@ This file is a working guide for AI/code agents in this repository.
 - `Gothic/_work/data/Scripts/Content/Story/ZS/` - AI states and routines.
 - `Gothic/_work/data/Scripts/Content/TheReef/` - mod-specific helpers/constants.
 - `Tools/` - local helper scripts and notebooks.
-- `./../OpenGothic/` - OpenGothic sources for engine behavior reference. It is a separate reimplementation; verify ZenGin-specific conclusions against Gothic runtime logs or disassembly.
-- `./../SpacerNET_Union/` - Spacer.NET C++/Union back-end sources for editor hooks and engine integration reference: https://github.com/postm1/SpacerNET_Union.
-- `./../SpacerNET_Interface/` - Spacer.NET C# interface sources for editor UI and back-end communication reference: https://github.com/postm1/SpacerNET_Interface.
-
-## Setup And Build Notes
-
-Read `README.md` if needed, but mostly you don't, user does it by hand.
-
-## GMBT / OutputUnits Safety
-
-- Agents must not run `gmbt`, the VS Code `build-OU` task, or
-  `build-ou.bat` by default.
-- Current GMBT flow uses `gmbt test --merge=scripts` against the Steam Gothic
-  `_work/DATA` directory. This may recreate or otherwise disturb the `Scripts`
-  junction that points back into this repository.
-- After script/dialogue edits ask the user to run
-  OutputUnits/GMBT manually if needed.
-- If the user explicitly asks an agent to run GMBT, first verify
-  `C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\data\Scripts`
-  is still a junction both before and after the run.
 
 ## Script Conventions To Preserve
 
@@ -81,8 +61,7 @@ Read `README.md` if needed, but mostly you don't, user does it by hand.
 - The worktree may contain user changes. Do not revert unrelated edits.
 - Avoid touching generated or external-submodule content unless the task clearly
   requires it.
-- Keep documentation updates concise and evidence-based.
-- When an agent creates a Git commit, the commit subject must start with
+- When a Codex agent creates a Git commit, the commit subject must start with
   `[codex]` so agent-authored commits are easy to identify.
 - Prefer committing agent-authored work with an explicit agent identity, for
   example `git -c user.name="Codex AI" -c user.email="codex@local" commit ...`,

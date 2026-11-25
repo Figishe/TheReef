@@ -1,6 +1,7 @@
 param(
     [string]$RepositoryRoot = (Resolve-Path "$PSScriptRoot\..\..").Path,
-    [string]$GothicRoot = "C:\Program Files (x86)\Steam\steamapps\common\Gothic",
+    [string]$GothicRoot,
+    [string]$Uploader,
     [string]$StagingRoot = (Join-Path $PSScriptRoot "out\workshop"),
     [string]$Preview = (Join-Path $PSScriptRoot "preview.jpg"),
     [string]$WorkshopId = "",
@@ -18,14 +19,15 @@ if (-not (Test-Path -LiteralPath $python)) {
     $python = "python"
 }
 
-$uploader = Join-Path $GothicRoot "launcher\GothicSteamWorkshopUploader.exe"
+if (!$Uploader -and $GothicRoot) {
+    $Uploader = Join-Path $GothicRoot "launcher\GothicSteamWorkshopUploader.exe"
+}
 $content = Join-Path $StagingRoot "Content"
 $languages = Join-Path $StagingRoot "languages.yaml"
 
 $argsList = @(
     "-m", "Tools.Build.build_workshop",
     "upload",
-    "--uploader", $uploader,
     "--content", $content,
     "--preview", $Preview,
     "--languages", $languages,
@@ -33,6 +35,8 @@ $argsList = @(
     "--description", $Description,
     "--tags", $Tags
 )
+
+if ($Uploader) { $argsList += @("--uploader", $Uploader) }
 
 if ($WorkshopId) {
     $argsList += @("--workshop-id", $WorkshopId)

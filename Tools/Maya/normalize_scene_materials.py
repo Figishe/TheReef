@@ -1,13 +1,14 @@
 import os
 import sys
 from collections import defaultdict
+from pathlib import Path
 
 import maya.cmds as cmds
 
 
-TEXTURE_FOLDER = "C:/Program Files (x86)/Steam/steamapps/common/Gothic/_work/DATA/TEXTURES"
-MESH_FOLDER = "C:/Program Files (x86)/Steam/steamapps/common/Gothic/_work/DATA/MESHES"
-MATERIAL_LIBRARY_FOLDER = "C:/Program Files (x86)/Steam/steamapps/common/Gothic/_work/Tools/data"
+TEXTURE_FOLDER = None
+MESH_FOLDER = None
+MATERIAL_LIBRARY_FOLDER = None
 
 # Run once with True, inspect the report, then change to False and run again.
 PREVIEW_ONLY = False
@@ -83,6 +84,26 @@ def _load_name_utils():
 
 
 UTILS = _load_name_utils()
+
+
+def material_folders():
+    if TEXTURE_FOLDER and MESH_FOLDER and MATERIAL_LIBRARY_FOLDER:
+        return TEXTURE_FOLDER, MESH_FOLDER, MATERIAL_LIBRARY_FOLDER
+
+    import material_name_utils
+
+    script_path = globals().get("__file__") or material_name_utils.__file__
+    repository = Path(script_path).resolve().parents[2]
+    if str(repository) not in sys.path:
+        sys.path.insert(0, str(repository))
+    from Tools.Setup.gothic_installation import gothic_root
+
+    work = gothic_root(repository) / "_work"
+    return (
+        TEXTURE_FOLDER or str(work / "DATA" / "TEXTURES"),
+        MESH_FOLDER or str(work / "DATA" / "MESHES"),
+        MATERIAL_LIBRARY_FOLDER or str(work / "Tools" / "data"),
+    )
 
 
 class Reporter:
@@ -722,16 +743,17 @@ def run(preview=True):
     reporter = Reporter(preview)
     print("Scanning Gothic textures and material libraries...")
 
-    texture_paths, sequences, texture_display_names = scan_textures(TEXTURE_FOLDER)
+    texture_folder, mesh_folder, library_folder = material_folders()
+    texture_paths, sequences, texture_display_names = scan_textures(texture_folder)
     material_to_texture, material_display_names = scan_material_libraries(
-        MATERIAL_LIBRARY_FOLDER,
+        library_folder,
         reporter,
     )
     texture_to_materials = UTILS["invert_material_texture_map"](
         material_to_texture,
         material_display_names,
     )
-    mesh_paths = index_meshes(MESH_FOLDER)
+    mesh_paths = index_meshes(mesh_folder)
 
     print(
         "Found {} static texture keys, {} animation sequences, {} PML materials.".format(

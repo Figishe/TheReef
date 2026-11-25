@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -10,7 +11,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-DEFAULT_GOTHIC_ROOT = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Gothic")
+from Tools.Setup.gothic_installation import gothic_root, worktree_path
+
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_TITLE = "The Reef Dev"
 DEFAULT_DESCRIPTION = "Private dev build"
 DEFAULT_TAGS = "Standalone"
@@ -49,7 +53,7 @@ DEFAULT_LANGUAGE_VARIANTS = (
 @dataclass(frozen=True)
 class BuildConfig:
     repository_root: Path
-    gothic_root: Path = DEFAULT_GOTHIC_ROOT
+    gothic_root: Path
     staging_root: Path | None = None
     source_ini: Path | None = None
     language_variants: tuple[LanguageVariant, ...] = DEFAULT_LANGUAGE_VARIANTS
@@ -118,7 +122,8 @@ def prepare_workshop_package(config: BuildConfig, metadata: BuildMetadata | None
     system_dir.mkdir(parents=True, exist_ok=True)
     vm_dir.mkdir(parents=True, exist_ok=True)
 
-    source_ini = config.source_ini or repository_root / "Gothic" / "system" / "TheReef.ini"
+    source_system = repository_root / "Gothic" / "system"
+    source_ini = config.source_ini or source_system / "TheReef.ini"
     ini_files: list[Path] = []
     archives = [
         (COMMON_MOD, config.gothic_root, "common"),
@@ -128,8 +133,12 @@ def prepare_workshop_package(config: BuildConfig, metadata: BuildMetadata | None
         mod_name = variant.script_archive
         archives.append((mod_name, config.gothic_root_for(variant), "scripts"))
         generated_ini = system_dir / variant.ini_name
+        description = stage_language_description(repository_root, system_dir, variant)
         generated_ini.write_text(
-            render_language_ini(source_ini, "  ".join((COMMON_MOD, mod_name, SPEECH_MOD)), variant.title, metadata),
+            render_language_ini(
+                source_ini, "  ".join((COMMON_MOD, mod_name, SPEECH_MOD)), variant.title, metadata,
+                description=description,
+            ),
             encoding="cp1251",
             newline="\r\n",
         )
@@ -162,8 +171,21 @@ def prepare_workshop_package(config: BuildConfig, metadata: BuildMetadata | None
     )
 
 
+def stage_language_description(
+    repository_root: Path, system_dir: Path, variant: LanguageVariant, *, filename: str | None = None,
+) -> str | None:
+    source = repository_root / "Gothic" / "system" / Path(variant.ini_name).with_suffix(".rtf")
+    target = system_dir / (filename or source.name)
+    if not source.is_file():
+        target.unlink(missing_ok=True)
+        return None
+    shutil.copyfile(source, target)
+    return f"!<symlink>{target.name}"
+
+
 def render_language_ini(
     source_ini: Path, mod_name: str, title: str, metadata: BuildMetadata | None = None,
+    *, description: str | None = None,
 ) -> str:
     text = read_text_with_fallback(source_ini)
     lines = text.splitlines()
@@ -171,7 +193,10 @@ def render_language_ini(
     in_info = False
     in_files = False
     in_debug = False
-    saw_title = False
+    info_fields = {"title": f"Title={title}"}
+    if description is not None:
+        info_fields["description"] = f"Description={description}"
+    seen_info_fields: set[str] = set()
     saw_vdf = False
     saw_debug = False
     build_fields = []
@@ -182,14 +207,15 @@ def render_language_ini(
         stripped = line.strip()
         section = stripped.lower()
         if section.startswith("[") and section.endswith("]"):
-            if in_info and not saw_title:
-                rendered.append(f"Title={title}")
+            if in_info:
+                rendered.extend(value for key, value in info_fields.items() if key not in seen_info_fields)
             if in_files and not saw_vdf:
                 rendered.append(f"vdf={mod_name}")
             in_info = section == "[info]"
             in_files = section == "[files]"
             in_debug = section == "[thereef_debug]"
-            saw_title = False if in_info else saw_title
+            if in_info:
+                seen_info_fields.clear()
             saw_vdf = False if in_files else saw_vdf
             rendered.append(line)
             if in_debug and not saw_debug:
@@ -197,9 +223,10 @@ def render_language_ini(
                 saw_debug = True
             continue
 
-        if in_info and stripped.lower().startswith("title="):
-            rendered.append(f"Title={title}")
-            saw_title = True
+        key, separator, _ = stripped.lower().partition("=")
+        if in_info and separator and key in info_fields:
+            rendered.append(info_fields[key])
+            seen_info_fields.add(key)
             continue
         if in_files and stripped.lower().startswith("vdf="):
             rendered.append(f"vdf={mod_name}")
@@ -212,8 +239,8 @@ def render_language_ini(
 
         rendered.append(line)
 
-    if in_info and not saw_title:
-        rendered.append(f"Title={title}")
+    if in_info:
+        rendered.extend(value for key, value in info_fields.items() if key not in seen_info_fields)
     if in_files and not saw_vdf:
         rendered.append(f"vdf={mod_name}")
     if build_fields and not saw_debug:
@@ -584,7 +611,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     build.add_argument("--dry-run", action="store_true")
 
     upload = subparsers.add_parser("upload", help="Publish or update the staged Workshop item.")
-    upload.add_argument("--uploader", type=Path, default=DEFAULT_GOTHIC_ROOT / "launcher" / "GothicSteamWorkshopUploader.exe")
+    upload.add_argument("--uploader", type=Path)
     upload.add_argument("--content", type=Path, default=Path("Tools/Build/out/workshop/Content"))
     upload.add_argument("--preview", type=Path, required=True)
     upload.add_argument("--languages", type=Path, default=Path("Tools/Build/out/workshop/languages.yaml"))
@@ -598,7 +625,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     deploy = subparsers.add_parser("deploy", help="Build .mod archives and publish or update Workshop in one command.")
     add_build_args(deploy)
     deploy.add_argument("--gothic-vdfs", type=Path, default=None)
-    deploy.add_argument("--uploader", type=Path, default=DEFAULT_GOTHIC_ROOT / "launcher" / "GothicSteamWorkshopUploader.exe")
+    deploy.add_argument("--uploader", type=Path)
     deploy.add_argument("--preview", type=Path, required=True)
     deploy.add_argument("--title", default=DEFAULT_TITLE)
     deploy.add_argument("--description", default=DEFAULT_DESCRIPTION)
@@ -625,8 +652,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 
 def add_build_args(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--repository-root", type=Path, default=Path.cwd())
-    parser.add_argument("--gothic-root", type=Path, default=DEFAULT_GOTHIC_ROOT)
+    parser.add_argument("--repository-root", type=Path, default=REPOSITORY_ROOT)
+    parser.add_argument("--gothic-root", type=Path)
     parser.add_argument("--staging-root", type=Path, default=None)
     parser.add_argument("--source-ini", type=Path, default=None)
     parser.add_argument(
@@ -637,6 +664,14 @@ def add_build_args(parser: argparse.ArgumentParser) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    try:
+        if hasattr(args, "gothic_root") and args.gothic_root is None:
+            args.gothic_root = gothic_root(args.repository_root)
+        if hasattr(args, "uploader") and args.uploader is None:
+            repo = getattr(args, "repository_root", REPOSITORY_ROOT)
+            args.uploader = worktree_path(repo, "thereef.workshopUploader")
+    except (ValueError, OSError) as error:
+        raise SystemExit(str(error)) from error
     if args.command == "prepare":
         result = prepare_workshop_package(
             BuildConfig(

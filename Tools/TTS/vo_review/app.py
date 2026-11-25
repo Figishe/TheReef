@@ -15,8 +15,11 @@ import soundfile as sf
 
 
 TTS = Path(__file__).resolve().parents[1]
+REPOSITORY_ROOT = TTS.parents[1]
+sys.path.insert(0, str(REPOSITORY_ROOT))
 sys.path.insert(0, str(TTS))
 
+from Tools.Setup.gothic_installation import gothic_root
 from model import dialogue_schema as schema
 from model.tts_corrections import apply_tts_corrections, load_tts_corrections
 from preview_audio import PreviewAudio
@@ -144,22 +147,34 @@ class App:
         window.geometry("1450x750")
         window.minsize(900, 500)
         style = ttk.Style(window)
-        self.inactive_selection_font = font.Font(
-            root=window, font=style.lookup("Treeview", "font")
-        )
-        self.inactive_selection_font.configure(weight="bold")
-        # Treeview style colors override status tags, so apply selection colors only with focus.
+        self.selection_font = font.Font(root=window, font=style.lookup("Treeview", "font"))
+        self.selection_font.configure(weight="bold")
+        # Remove native selection colors so the status tags supply the row colors.
         colors = {
             option: [
-                ("focus", *rule) if "selected" in rule[:-1] else rule
-                for rule in style.map("Treeview", option)
+                rule for rule in style.map("Treeview", option) if "selected" not in rule[:-1]
             ]
             for option in ("background", "foreground")
         }
-        style.map(
-            "Review.Treeview",
-            font=[("selected", "!focus", str(self.inactive_selection_font))],
-            **colors,
+        style.map("Review.Treeview", font=[("selected", str(self.selection_font))], **colors)
+        # Tk tiles each image slice. Use large tiles to avoid drawing every pixel separately.
+        tile_width, tile_height = 1024, 64
+        self.empty_outline = tk.PhotoImage(master=window, width=tile_width, height=tile_height)
+        self.selection_outline = self.empty_outline.copy()
+        for edge in (
+            (0, 0, tile_width, 1),
+            (0, tile_height - 1, tile_width, tile_height),
+            (0, 1, 1, tile_height - 1),
+            (tile_width - 1, 1, tile_width, tile_height - 1),
+        ):
+            self.selection_outline.put("black", to=edge)
+        style.element_create(
+            "Review.rowOutline", "image", self.empty_outline,
+            ("selected", self.selection_outline), border=1,
+        )
+        style.layout(
+            "Review.Treeview.Row",
+            [*style.layout("Treeview.Row"), ("Review.rowOutline", {"sticky": "nswe"})],
         )
         panes = ttk.Panedwindow(window, orient="horizontal")
         panes.pack(fill="both", expand=True)
@@ -626,13 +641,14 @@ class App:
 def main():
     parser = argparse.ArgumentParser(description="TheReef VO Review")
     parser.add_argument("--staging", type=Path, default=TTS / "vo")
-    parser.add_argument(
-        "--final", type=Path, default=Path(
-            r"C:\Program Files (x86)\Steam\steamapps\common\Gothic\_work\DATA\SOUND\SPEECH_THEREEF"
-        )
-    )
-    parser.add_argument("--story", type=Path, default=TTS.parents[1] / "Obsidian" / "Story")
+    parser.add_argument("--final", type=Path)
+    parser.add_argument("--story", type=Path, default=REPOSITORY_ROOT / "Obsidian" / "Story")
     args = parser.parse_args()
+    if args.final is None:
+        try:
+            args.final = gothic_root(REPOSITORY_ROOT) / "_work" / "DATA" / "SOUND" / "SPEECH_THEREEF"
+        except (ValueError, OSError) as error:
+            parser.error(str(error))
     args.staging.mkdir(parents=True, exist_ok=True)
     with (args.staging / ".vo-review.lock").open("a+b") as lock:
         try:
