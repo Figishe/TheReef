@@ -407,8 +407,7 @@ def build_mod_archives(
 
     validate_referenced_videos(config)
     for variant in config.language_variants:
-        if variant.language != "russian" and variant.language not in config.language_gothic_roots:
-            print(f"{variant.language}: using the default Gothic tree for compiled DAT/OU.")
+        print(f"{variant.language}: compiled DAT/OU from {config.gothic_root_for(variant)}")
     if not dry_run:
         sfx_dat = config.gothic_root / Path(COMPILED_SFX_FILE.replace("\\", "/"))
         if not sfx_dat.is_file():
@@ -662,11 +661,33 @@ def add_build_args(parser: argparse.ArgumentParser) -> None:
     )
 
 
+def polish_gothic_root(repository: Path) -> Path:
+    result = subprocess.run(
+        ["git", "-C", str(repository), "worktree", "list", "--porcelain", "-z"],
+        capture_output=True,
+    )
+    if result.returncode == 0:
+        for entry in result.stdout.decode("utf-8").split("\0\0"):
+            path_field, *fields = entry.split("\0")
+            if path_field.startswith("worktree ") and "branch refs/heads/main-pl" in fields:
+                worktree = Path(path_field.removeprefix("worktree "))
+                try:
+                    return gothic_root(worktree)
+                except ValueError as error:
+                    raise ValueError(f"Polish Gothic root for {worktree}: {error}") from error
+    raise ValueError(
+        "Could not find the main-pl worktree. Check out main-pl in a worktree "
+        "or pass --language-gothic-root polish=PATH."
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     try:
         if hasattr(args, "gothic_root") and args.gothic_root is None:
             args.gothic_root = gothic_root(args.repository_root)
+        if hasattr(args, "language_gothic_roots") and "polish" not in args.language_gothic_roots:
+            args.language_gothic_roots["polish"] = polish_gothic_root(args.repository_root)
         if hasattr(args, "uploader") and args.uploader is None:
             repo = getattr(args, "repository_root", REPOSITORY_ROOT)
             args.uploader = worktree_path(repo, "thereef.workshopUploader")
