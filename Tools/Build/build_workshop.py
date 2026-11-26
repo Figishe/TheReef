@@ -34,6 +34,11 @@ OPTIONAL_SCRIPT_FILE = r"_work\Data\Scripts\_compiled\OUINFO.INF"
 SPEECH_FILES = (r"_work\Data\Sound\SPEECH_THEREEF\*.WAV -r",)
 COMPILED_SFX_FILE = r"_work\Data\Scripts\_compiled\SFX.DAT"
 COMMON_SOUND_DIR = r"_work\Data\Sound\SOUNDS_THEREEF"
+COMMON_REQUIRED_VISUAL_FILES = (
+    r"_work\Data\Scripts\_compiled\PARTICLEFX.DAT",
+    r"_work\Data\Textures\_compiled\WAVE_FOAM_IMPACT-C.TEX",
+    r"_work\Data\Anims\_compiled\RF_HERMIT_WINDCATCHER.MMB",
+)
 
 
 @dataclass(frozen=True)
@@ -335,6 +340,7 @@ def render_vm(
         r"_work\Data\Anims\_compiled\COAST_WAVE*.*",
         r"_work\Data\Anims\_compiled\KARAKA_*.*",
         r"_work\Data\Anims\_compiled\*RIGGER*.*",
+        *COMMON_REQUIRED_VISUAL_FILES,
         COMPILED_SFX_FILE,
         rf"{COMMON_SOUND_DIR}\*.WAV -r",
     ]
@@ -415,6 +421,10 @@ def build_mod_archives(
         sound_dir = config.gothic_root / Path(COMMON_SOUND_DIR.replace("\\", "/"))
         if not sound_dir.is_dir():
             raise FileNotFoundError(f"Common sound directory missing: {sound_dir}")
+        for relative_path in COMMON_REQUIRED_VISUAL_FILES:
+            artifact = config.gothic_root / Path(relative_path.replace("\\", "/"))
+            if not artifact.is_file():
+                raise FileNotFoundError(f"Common visual input missing: {artifact}")
         for root in dict.fromkeys(config.gothic_root_for(variant) for variant in config.language_variants):
             for relative_path in SCRIPT_FILES:
                 artifact = root / Path(relative_path.replace("\\", "/"))
