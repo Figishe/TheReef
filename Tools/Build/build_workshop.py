@@ -34,6 +34,11 @@ OPTIONAL_SCRIPT_FILE = r"_work\Data\Scripts\_compiled\OUINFO.INF"
 SPEECH_FILES = (r"_work\Data\Sound\SPEECH_THEREEF\*.WAV -r",)
 COMPILED_SFX_FILE = r"_work\Data\Scripts\_compiled\SFX.DAT"
 COMMON_SOUND_DIR = r"_work\Data\Sound\SOUNDS_THEREEF"
+COMMON_REQUIRED_VISUAL_FILES = (
+    r"_work\Data\Scripts\_compiled\PARTICLEFX.DAT",
+    r"_work\Data\Textures\_compiled\WAVE_FOAM_IMPACT-C.TEX",
+    r"_work\Data\Anims\_compiled\RF_HERMIT_WINDCATCHER.MMB",
+)
 
 
 @dataclass(frozen=True)
@@ -335,6 +340,7 @@ def render_vm(
         r"_work\Data\Anims\_compiled\COAST_WAVE*.*",
         r"_work\Data\Anims\_compiled\KARAKA_*.*",
         r"_work\Data\Anims\_compiled\*RIGGER*.*",
+        *COMMON_REQUIRED_VISUAL_FILES,
         COMPILED_SFX_FILE,
         rf"{COMMON_SOUND_DIR}\*.WAV -r",
     ]
@@ -407,8 +413,7 @@ def build_mod_archives(
 
     validate_referenced_videos(config)
     for variant in config.language_variants:
-        if variant.language != "russian" and variant.language not in config.language_gothic_roots:
-            print(f"{variant.language}: using the default Gothic tree for compiled DAT/OU.")
+        print(f"{variant.language}: compiled DAT/OU from {config.gothic_root_for(variant)}")
     if not dry_run:
         sfx_dat = config.gothic_root / Path(COMPILED_SFX_FILE.replace("\\", "/"))
         if not sfx_dat.is_file():
@@ -416,6 +421,10 @@ def build_mod_archives(
         sound_dir = config.gothic_root / Path(COMMON_SOUND_DIR.replace("\\", "/"))
         if not sound_dir.is_dir():
             raise FileNotFoundError(f"Common sound directory missing: {sound_dir}")
+        for relative_path in COMMON_REQUIRED_VISUAL_FILES:
+            artifact = config.gothic_root / Path(relative_path.replace("\\", "/"))
+            if not artifact.is_file():
+                raise FileNotFoundError(f"Common visual input missing: {artifact}")
         for root in dict.fromkeys(config.gothic_root_for(variant) for variant in config.language_variants):
             for relative_path in SCRIPT_FILES:
                 artifact = root / Path(relative_path.replace("\\", "/"))
@@ -662,11 +671,33 @@ def add_build_args(parser: argparse.ArgumentParser) -> None:
     )
 
 
+def polish_gothic_root(repository: Path) -> Path:
+    result = subprocess.run(
+        ["git", "-C", str(repository), "worktree", "list", "--porcelain", "-z"],
+        capture_output=True,
+    )
+    if result.returncode == 0:
+        for entry in result.stdout.decode("utf-8").split("\0\0"):
+            path_field, *fields = entry.split("\0")
+            if path_field.startswith("worktree ") and "branch refs/heads/main-pl" in fields:
+                worktree = Path(path_field.removeprefix("worktree "))
+                try:
+                    return gothic_root(worktree)
+                except ValueError as error:
+                    raise ValueError(f"Polish Gothic root for {worktree}: {error}") from error
+    raise ValueError(
+        "Could not find the main-pl worktree. Check out main-pl in a worktree "
+        "or pass --language-gothic-root polish=PATH."
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     try:
         if hasattr(args, "gothic_root") and args.gothic_root is None:
             args.gothic_root = gothic_root(args.repository_root)
+        if hasattr(args, "language_gothic_roots") and "polish" not in args.language_gothic_roots:
+            args.language_gothic_roots["polish"] = polish_gothic_root(args.repository_root)
         if hasattr(args, "uploader") and args.uploader is None:
             repo = getattr(args, "repository_root", REPOSITORY_ROOT)
             args.uploader = worktree_path(repo, "thereef.workshopUploader")

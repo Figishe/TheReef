@@ -4,6 +4,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 import re
 
+from daedalus_mock.zen_archive import read_zen_text
+
 from .models import Waypoint, WorldObject, ZenWorld
 
 
@@ -108,7 +110,7 @@ def _consume_frame(
 def parse_zen(path: str | Path) -> ZenWorld:
     zen_path = Path(path)
     # ASCII field names and numeric values are valid in both cp1251 and UTF-8 ZENs.
-    text = zen_path.read_text(encoding="cp1251")
+    text = read_zen_text(zen_path)
     stack: list[_Frame] = []
     objects: list[WorldObject] = []
     waypoints: list[Waypoint] = []

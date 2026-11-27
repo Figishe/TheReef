@@ -596,7 +596,7 @@ func void UseReefSecrecyOrder()
 	Doc_SetPages(nDocID, 1);
 	Doc_SetPage(nDocID, 0, "LETTERS.TGA", 0);
 	Doc_SetFont(nDocID, -1, "font_15_book.tga");
-	Doc_SetMargins(nDocID, 0, 50, 250, 50, 50, 1);
+	Doc_SetMargins(nDocID, 0, 50, 150, 50, 50, 1);
 
 	Doc_PrintLines(nDocID, 0, ItWrReefSecrecyOrder_HEADER);
 	Doc_PrintLine(nDocID, 0, "");

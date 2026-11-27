@@ -198,6 +198,7 @@ func void MIS_Final_InitOutro()
 func void MIS_Final_StartupOutro()
 {
 	// one time per story
+	Wld_SendTrigger("MOVER_RATLINES");
 	MIS_Final_SpawnOutroCharacters();
 	MIS_Final_SetupOutroChainPosition();
 };

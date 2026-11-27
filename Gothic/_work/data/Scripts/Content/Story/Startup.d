@@ -100,7 +100,7 @@ func void STARTUP_REEFCOAST ()
 	Dist_ReactRoadRockslide = 500;
 	Dist_ReactGoSeekPlanksOnCape = 1500;
 	Dist_ReactGoSeekPlanksInBarn = 1200;
-	Dist_ReactGoSeekPlanksInForest = 1200;
+	Dist_ReactGoSeekPlanksInForest = 3250;
 	Dist_ReactGoSeekPlanksInArrivalBay = 700;
 	Dist_ReactGoSeekPlanksFarAway = 22000;
 	Dist_RiggerFarEnoughFromBaronForPrivate = 7500;
@@ -127,6 +127,11 @@ func void STARTUP_REEFCOAST ()
 func void INIT_REEFCOAST ()	
 {
 	INIT_GLOBAL();
+	// Gothic 1 restores the instance NPC type when loading a save.
+	if MIS_Final_IsBaronFightAllowed()
+	{
+		MIS_Final_InitBaronFight();
+	};
 	MIS_Rivals_RestoreGuildAttitudes();
 	// Keep the Arrival cave groups from aggroing each other on spawn.
 	Wld_SetGuildAttitude(GIL_MINECRAWLER, ATT_NEUTRAL, GIL_GOBBO);

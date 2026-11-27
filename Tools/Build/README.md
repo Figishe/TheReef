@@ -157,8 +157,9 @@ When a world initializes, zSpy logs both values on an info line starting with
 - Each language archive contains `REEF.DAT`, `OU.BIN`, and `OU.CSL`. The packager includes
   `OUINFO.INF` when the language's build tree provides it.
 
-Each language defaults to the compiled files from `-GothicRoot`. Use
-`-LanguageGothicRoots` on either PowerShell wrapper to override individual roots.
+Russian compiled files default to `-GothicRoot`. Polish compiled files default
+to the game configured via `thereef.gothicRoot` in the `main-pl` worktree.
+Use `-LanguageGothicRoots` on either PowerShell wrapper to override individual roots.
 Keys match the language names in `languages.yaml`. Each root must contain
 `_work/data/Scripts` with that language's compiled files.
 
@@ -188,7 +189,7 @@ worktree are not included. Obsidian is a separate submodule and must have its ow
 checkout and PL branch prepared before translation starts.
 
 Compile RU and PL DAT/OU into separate output trees, then package from the primary
-checkout using the two explicit input paths. A branch checkout does not create
+checkout using the configured worktree roots. A branch checkout does not create
 ignored compiled files or redirect existing Gothic junctions. The packager reads
 artifacts and never switches branches. Record both source revisions for a release.
 

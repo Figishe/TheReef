@@ -82,8 +82,8 @@ INSTANCE YoungLurker (Mst_Default_Lurker)
 	fight_tactic					=	FAI_SCAVENGER;
 
 	attribute	[ATR_STRENGTH]		=	20;
-	attribute	[ATR_HITPOINTS_MAX]	=	60;
-	attribute	[ATR_HITPOINTS]		=	60;
+	attribute	[ATR_HITPOINTS_MAX]	=	120;
+	attribute	[ATR_HITPOINTS]		=	120;
 
 	protection	[PROT_BLUNT]		=	20;
 	protection	[PROT_EDGE]			=	20;

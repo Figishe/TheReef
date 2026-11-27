@@ -9,6 +9,7 @@ import re
 from typing import Iterable, Iterator
 
 from daedalus_mock import ast
+from daedalus_mock.zen_archive import read_zen_text
 
 
 class WaynetFormatError(ValueError):
@@ -141,8 +142,8 @@ class Waynet:
     def load_zen(cls, path: Path | str) -> Waynet:
         source = Path(path)
         try:
-            text = source.read_text(encoding="cp1251")
-        except OSError as error:
+            text = read_zen_text(source)
+        except (OSError, ValueError) as error:
             raise WaynetFormatError(
                 f"cannot load waynet {source}: {error}"
             ) from error
