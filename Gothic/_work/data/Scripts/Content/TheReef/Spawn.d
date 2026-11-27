@@ -208,6 +208,9 @@ func void SPAWN_CHAPTER_1_5()
 
 	Wld_InsertNpc(Wolf, "CAVE_UNDER_FOREST_003");
 
+	Wld_InsertNpc(Waran, "FOREST_PATH_TO_BARN_007");
+	Wld_InsertNpc(Waran, "FOREST_PATH_TO_BARN_007");
+
 	Wld_InsertNpc(Bloodfly, "ROCK_ABOVE_ARRIVAL_020");
 	Wld_InsertNpc(Bloodfly, "ROCK_ABOVE_ARRIVAL_020");
 
