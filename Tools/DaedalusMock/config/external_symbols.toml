@@ -27,12 +27,6 @@ fields = [
 ]
 
 [[types]]
-name = "zCMover"
-fields = [
-    { name = "moverState", type = "int" },
-]
-
-[[types]]
 name = "MEMINT_StackPos"
 fields = [
     { name = "position", type = "int" },
@@ -363,10 +357,6 @@ returns = "int"
 [[functions]]
 name = "MEM_PtrToInst"
 returns = "C_NPC"
-
-[[functions]]
-name = "MEM_SearchVobByName"
-returns = "int"
 
 [[functions]]
 name = "MEM_ReadByte"

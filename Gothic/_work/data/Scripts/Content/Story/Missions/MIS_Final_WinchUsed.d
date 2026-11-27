@@ -176,26 +176,9 @@ func void MIS_Final_SetupOutroChainPosition()
 	};
 };
 
-const int MOVER_STATE_CLOSED = 2;
-
-func void MIS_Final_RestoreOutroRatlines()
-{
-    var int moverPtr; moverPtr = MEM_SearchVobByName("MOVER_RATLINES");
-    if !moverPtr { return; };
-
-    // ReefOutro has its own mover. Old saves can still have it closed.
-    var zCMover mover; mover = MEM_PtrToInst(moverPtr);
-    if mover.moverState == MOVER_STATE_CLOSED
-    {
-        LogMessage("MIS_Final_RestoreOutroRatlines: raising the ladder");
-        Wld_SendTrigger("MOVER_RATLINES");
-    };
-};
-
 func void MIS_Final_InitOutro()
 {
     MIS_Final_PrintDebugStatus();
-    MIS_Final_RestoreOutroRatlines();
     if Final_LastCutsceneStarted
     {
         FF_ApplyOnceExtGT(MIS_Final_StartCutsceneCamera, 100, 1);
@@ -215,6 +198,7 @@ func void MIS_Final_InitOutro()
 func void MIS_Final_StartupOutro()
 {
 	// one time per story
+	Wld_SendTrigger("MOVER_RATLINES");
 	MIS_Final_SpawnOutroCharacters();
 	MIS_Final_SetupOutroChainPosition();
 };
