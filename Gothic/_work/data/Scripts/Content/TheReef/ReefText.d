@@ -10,6 +10,7 @@ const string NPC_Baron_NAME     = "Baron";
 const string NPC_Rigger_NAME    = "Wêze³";
 const string NPC_Hermit_NAME    = "Pustelnik";
 const string NPC_Vagrant_NAME   = "W³óczêga";
+const string NPC_Vagrant_Disguised_NAME   = "Myœliwy";
 
 // Diary topics
 

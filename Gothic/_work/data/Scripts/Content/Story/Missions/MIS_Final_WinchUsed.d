@@ -635,6 +635,7 @@ instance DIA_Rigger_OutroAssassinationSuccessCrime (C_INFO)
 func int DIA_Rigger_OutroAssassinationSuccessCrime_Condition()
 {
     if !LoadedToReefOutro { return false; };
+	if !(Npc_IsDead(Baron) || Final_BaronKilledBeforeOutro) { return false; };
 	if Final_LastCutsceneStarted { return false; };
 	if Final_WeatherCalmDownCutsceneActive { return false; };
     return true;

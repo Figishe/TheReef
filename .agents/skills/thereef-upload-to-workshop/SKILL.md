@@ -7,8 +7,9 @@ description: Publish or update TheReef on Steam Workshop. Use for staged uploads
 
 ## Choose the package
 
-- For build and deploy, first load [thereef-build](../thereef-build/SKILL.md) for build inputs, freshness and package checks. Use `Tools\Build\deploy_workshop.ps1` for a combined operation, or run the local build wrapper followed by the upload-only wrapper.
-- For upload-only, use the requested staging directory or `Tools/Build/out/workshop` by default. Check that `Content` and `languages.yaml` are present, that every mapped INI and its referenced archives exist, and that the staged build matches the requested revision and languages.
+- For build and deploy, first load [thereef-build](../thereef-build/SKILL.md) for version selection, build inputs, freshness and package checks. For a release or release candidate, complete and verify the versioned package before uploading it. For a scratch dev deploy, the combined `Tools\Build\deploy_workshop.ps1` wrapper is also available.
+- For a saved release, select the requested version under the primary checkout's `Tools/Build/out/releases/<version>/`. Use VERSION if the user requests the current release. Read `build.json` and pass the saved `workshop/` and preview using `-StagingRoot` and `-Preview`. To publish the same build to another destination, reuse those files and pass the destination's Workshop item ID explicitly. Use the requested staging directory or `Tools/Build/out/workshop` for scratch uploads.
+- Check that `Content` and `languages.yaml` are present, that every mapped INI and its referenced archives exist, and that the staged build matches the requested revision and languages.
 
 ## Upload
 
