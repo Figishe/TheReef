@@ -10,6 +10,10 @@ truth for new release builds. It contains one version, such as `1.0.0-rc1` or
 once per build and use the same value for the installer, the release folder and
 the default Workshop changenote.
 
+New VDF archives carry the comment `The Reef <version>`. Workshop builds read
+`VERSION`, while standalone builds use the supplied installer version.
+Reusing existing archives preserves their original comments.
+
 Keep each completed release in the primary checkout under
 `Tools/Build/out/releases/<version>/`. This directory is ignored by Git and
 stays independent of the Workshop item or Git branch used for publication.

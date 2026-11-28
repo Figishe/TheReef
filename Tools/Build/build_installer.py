@@ -148,6 +148,7 @@ def main() -> None:
                 staging_root=staging,
                 language_gothic_roots={"russian": args.ru_root, "polish": args.pl_root},
                 loose_videos=True,
+                version=args.version,
             )
             content = build_mod_archives(config, metadata=metadata).content_root
         else:

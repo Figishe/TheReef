@@ -64,6 +64,7 @@ class BuildConfig:
     language_variants: tuple[LanguageVariant, ...] = DEFAULT_LANGUAGE_VARIANTS
     language_gothic_roots: dict[str, Path] = field(default_factory=dict)
     loose_videos: bool = False
+    version: str | None = None
 
     def gothic_root_for(self, variant: LanguageVariant) -> Path:
         return self.language_gothic_roots.get(variant.language, self.gothic_root).resolve()
@@ -117,6 +118,14 @@ class LauncherBindingConfig:
 
 def prepare_workshop_package(config: BuildConfig, metadata: BuildMetadata | None = None) -> BuildResult:
     repository_root = config.repository_root.resolve()
+    version = config.version
+    if version is None:
+        version_file = repository_root / "VERSION"
+        if not version_file.is_file():
+            version_file = REPOSITORY_ROOT / "VERSION"
+        version = version_file.read_text(encoding="utf-8-sig").strip()
+    if not re.fullmatch(r"[0-9][0-9A-Za-z.-]*", version):
+        raise ValueError(f"Invalid archive version: {version!r}")
     staging_root = (config.staging_root or repository_root / "Tools" / "Build" / "out" / "workshop").resolve()
     content_root = staging_root / "Content"
     modvdf_dir = content_root / "Data" / "ModVDF"
@@ -161,7 +170,7 @@ def prepare_workshop_package(config: BuildConfig, metadata: BuildMetadata | None
     for mod_name, archive_root, layer in dict.fromkeys(archives):
         vm_path = vm_dir / f"{Path(mod_name).stem}.vm"
         vm_path.write_text(
-            render_vm(archive_root.resolve(), modvdf_dir / mod_name, videos, layer),
+            render_vm(archive_root.resolve(), modvdf_dir / mod_name, videos, layer, version=version),
             encoding="utf-8",
             newline="\r\n",
         )
@@ -314,6 +323,8 @@ def render_vm(
     mod_path: Path,
     videos: tuple[str, ...] = (),
     layer: str = "common",
+    *,
+    version: str,
 ) -> str:
     files = [
         r"_work\Data\Presets\LIGHTPRESETS.ZEN",
@@ -356,7 +367,7 @@ def render_vm(
     body = "\n".join(files)
     return (
         "[BEGINVDF]\n"
-        "Comment=The Reef Steam Workshop dev build\n"
+        f"Comment=The Reef {version}\n"
         f"BaseDir={gothic_root}\n"
         f"VDFName={mod_path}\n"
         "[FILES]\n"
