@@ -23,7 +23,7 @@ switch ($Action) {
     'AuditTts' {
         Push-Location -LiteralPath $repo
         try {
-            & "$repo/Tools/TTS/.venv/Scripts/python.exe" -X utf8 "$repo/Tools/TTS/dialogue_sync.py" audit --fix-subtitles --script-encoding cp1251 --speech-dir "$data/Sound/SPEECH_THEREEF"
+            & "$repo/Tools/TTS/.venv/Scripts/python.exe" -X utf8 "$repo/Tools/TTS/dialogue_sync.py" audit --fix-subtitles --script-encoding cp1250 --speech-dir "$data/Sound/SPEECH_THEREEF"
             exit $LASTEXITCODE
         } finally {
             Pop-Location
@@ -46,7 +46,7 @@ switch ($Action) {
         }
         Push-Location -LiteralPath $data
         try {
-            & $Gmbt test --merge=scripts --noreparse --code-page=1251 --world=WORLD.ZEN --config=gmbt.yml
+            & $Gmbt test --merge=scripts --noreparse --code-page=1250 --world=WORLD.ZEN --config=gmbt.yml
             $gmbtExit = $LASTEXITCODE
         } finally {
             Pop-Location
