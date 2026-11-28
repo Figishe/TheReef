@@ -194,13 +194,10 @@
     {
         "label": "build-OU",
         "type": "process",
-        "dependsOrder": "sequence",
         "dependsOn": [
-            "build-GMBT",
-            "copy-gmbt-config",
-            "fake-src-for-gmbt"
+            "build-GMBT"
         ],
-        "command": "${workspaceFolder}/Tools/GMBT/src/gmbt/bin/Release/GMBT.exe",
+        "command": "powershell.exe",
         "args": [
             "-NoProfile",
             "-ExecutionPolicy",
