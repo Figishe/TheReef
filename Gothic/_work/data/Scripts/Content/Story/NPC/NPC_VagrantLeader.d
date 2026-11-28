@@ -1,7 +1,7 @@
 INSTANCE NPC_VagrantLeader(NPC_DEFAULT)
 {
 	//-------- primary data --------
-	name			= NPC_Vagrant_NAME;
+	name			= NPC_Vagrant_Disguised_NAME;
 	Npctype			= NPCTYPE_ROGUE;
 	guild			= GIL_ORG;
 	level			= 12;
