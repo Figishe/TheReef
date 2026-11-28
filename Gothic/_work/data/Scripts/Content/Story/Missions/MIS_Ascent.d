@@ -457,6 +457,7 @@ func void DIA_Hermit_FoliantHermitComment_Info()
 	AI_ReadFakeBook(self, 1);
 
 	AI_Output(hero, self, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_04_15"); //Ну что там?
+	AI_TurnToNpc(self, hero);
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_05_04"); //Маги написали, маги.
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_06_04"); //Тут из моря достать, там вернуть... В цепи заковать!
 	AI_Output(self, other, "DIA_HERMIT_FOLIANT_HERMIT_COMMENT_07_04"); //То ли правда, то ли одна лишь соль морская.
