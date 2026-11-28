@@ -2,6 +2,80 @@
 
 Minimal staged pipeline for Gothic Workshop builds.
 
+## Release versions and saved packages
+
+The root [VERSION](../../VERSION) file in the primary checkout is the source of
+truth for new release builds. It contains one version, such as `1.0.0-rc1` or
+`1.0.0`. Update it when cutting the next candidate or final release. Read it
+once per build and use the same value for the installer, the release folder and
+the default Workshop changenote.
+
+Keep each completed release in the primary checkout under
+`Tools/Build/out/releases/<version>/`. This directory is ignored by Git and
+stays independent of the Workshop item or Git branch used for publication.
+Keep previous releases when `VERSION` changes. If that version already has a
+completed package, reuse it for publication or assign the changed build a new
+version. The unversioned `out/workshop` and `out/standalone` remain available
+for scratch builds.
+
+```text
+Tools/Build/out/releases/<version>/
+  build.json
+  workshop/
+    Content/
+    languages.yaml
+    preview.jpg
+  standalone/
+    Gothic-TheReef-Setup.exe
+    Gothic-TheReef-Setup.exe.sha256
+```
+
+Before building, compile and verify the language inputs. From the primary
+checkout, use the versioned destination with the existing build commands:
+
+```powershell
+$version = (Get-Content -Raw -LiteralPath VERSION).Trim()
+if ($version -notmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$') {
+    throw "Invalid release version in VERSION"
+}
+$release = Join-Path (Get-Location) "Tools/Build/out/releases/$version"
+if (Test-Path "$release/build.json") {
+    throw "Release already saved: $release"
+}
+$workshop = Join-Path $release 'workshop'
+Tools\Build\build_mod_archives.ps1 -StagingRoot $workshop -DryRun
+```
+
+Run the same Workshop command without `-DryRun` to package the release.
+Copy the selected preview to `workshop/preview.jpg`. Pass the same version
+and the verified language roots to the installer:
+
+```powershell
+$ruRoot = & Tools\Setup\resolve_gothic_root.ps1
+$plRoot = git -C .worktrees/main-pl config --worktree --get thereef.gothicRoot
+Tools\DaedalusMock\.venv\Scripts\python.exe -m Tools.Build.build_installer --version $version --gothic-root $ruRoot --ru-root $ruRoot --pl-root $plRoot --output-dir "$release/standalone"
+```
+
+Once the requested packages pass verification, write `build.json` with
+`version`, `sourceCommits` (full `ru` and `pl` hashes), and the UTC packaging
+timestamps as `packages.workshop.packagedAtUtc` and
+`packages.standalone.packagedAtUtc` for the targets that were built. Record
+any local source changes included in the package. Treat `build.json` as the
+completion record and keep the saved payloads together with it. To add a
+missing target to a saved release, verify that it uses the same source
+revisions and assets, then add its package entry to the record.
+
+To upload a saved release, select the folder by its requested version and
+check `build.json` and the Workshop language mapping. Pass the saved staging
+root and preview to the uploader with the destination item ID. Run once as a
+dry run, then add `-Execute` when publication is authorized:
+
+```powershell
+Tools\Build\upload_workshop.ps1 -StagingRoot "$release/workshop" -Preview "$release/workshop/preview.jpg" -WorkshopId $targetItemId -ChangeNote "Release $version"
+```
+
+Use the saved installer and its checksum for the matching GitHub release.
+
 ## One-command dev deploy
 
 Before this step, compile scripts, OutputUnits, worlds, textures, meshes, and
