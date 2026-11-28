@@ -168,7 +168,7 @@ func void DIA_Rigger_FoolBaron_Info()
 	AI_Output(Rigger, hero, "DIA_RIGGER_FOOL_BARON_05_05"); //Зачем тебе пустые обещания? Думаешь, ему есть до тебя дело? Думаешь, тебя не отправят на рудники, когда ты перестанешь быть нужен?
 
 	Info_ClearChoices(DIA_Rigger_FoolBaron);
-	Info_AddChoice(DIA_Rigger_FoolBaron, "(СОГЛАСИЕ) Может, ты и прав.", DIA_Rigger_FoolBaronAgree);
+	Info_AddChoice(DIA_Rigger_FoolBaron, "(СОГЛАСИЕ) Пожалуй, ты прав.", DIA_Rigger_FoolBaronAgree);
 	Info_AddChoice(DIA_Rigger_FoolBaron, "(НЕЙТРАЛИТЕТ) Я предпочту синицу в руках.", DIA_Rigger_FoolBaronDecline);
 };
 
