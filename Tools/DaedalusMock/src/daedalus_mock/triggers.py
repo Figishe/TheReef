@@ -63,7 +63,7 @@ class TriggerCoordinator:
             else:
                 self._inside.discard(membership)
 
-            if was_inside or not is_inside:
+            if was_inside or not is_inside or not trigger.script_function:
                 continue
             if entity is self._hero:
                 if not trigger.react_to_pc:

@@ -343,9 +343,9 @@ def _zen_script_trigger(
         raise WaynetFormatError(
             f"{source} trigger {name!r} has malformed fields"
         ) from error
-    if not name or not script_function or len(bbox) != 6:
+    if not name or len(bbox) != 6:
         raise WaynetFormatError(
-            f"{source} trigger {name!r} has invalid name, bbox, or script"
+            f"{source} trigger {name!r} has invalid name or bbox"
         )
     return ScriptTrigger(
         name,
