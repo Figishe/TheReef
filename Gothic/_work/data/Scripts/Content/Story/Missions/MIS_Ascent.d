@@ -74,7 +74,7 @@ func int DIA_Rigger_AscentBaseCargo_Condition()
 	if Kapitel < 2 { return false; };
     if (MIS_Ascent_status != MIS_ACTIVE) { return FALSE; };
     if (MIS_Ascent_Level > 0) { return FALSE; };
-	return Npc_GetDistToWP(Rigger, "REEF_LEVEL0_RIGGER") <= Dist_WaypointMid;
+	return Npc_GetDistToWP(Rigger, "REEF_LEVEL0_RIGGER") <= Dist_WaypointFar;
 };
 
 func void DIA_Rigger_AscentBaseCargo_Info()
