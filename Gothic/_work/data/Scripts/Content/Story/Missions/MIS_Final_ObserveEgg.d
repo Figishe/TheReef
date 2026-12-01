@@ -228,7 +228,7 @@ instance DIA_Baron_EggQuestionTransport (C_INFO)
 	information	= DIA_Baron_EggQuestionTransport_Info;
 	permanent	= false;
 	important	= false;
-	description = "Почему его перевозили под водой?";
+	description = "Почему его перевозили за бортом?";
 };
 
 func int DIA_Baron_EggQuestionTransport_Condition()
