@@ -302,6 +302,10 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(BlackGobboMace, "ROAD_FORT_022");
 	Wld_InsertNpc(BlackGobboMace, "ROAD_FORT_022");	
 
+	Wld_InsertNpc(Snapper, "FORT_OBA_TOP_001");	
+	Wld_InsertNpc(Snapper, "FORT_OBA_TOP_005");
+	Wld_InsertNpc(Snapper, "FORT_OBA_TOP_005");
+
 	Wld_InsertNpc(Meatbug, "FORT_012");
 	Wld_InsertNpc(Meatbug, "FORT_012");
 	Wld_InsertNpc(Meatbug, "FORT_012");
