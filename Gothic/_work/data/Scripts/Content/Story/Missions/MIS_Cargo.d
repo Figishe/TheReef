@@ -668,7 +668,7 @@ func void TRIGGER_SHIP_DESCENT()
 
 	LogOnscreen("TRIGGER_SHIP_DESCENT: set Cargo_ChainTryIgnored");
 	Cargo_ChainTryIgnored = true;
-	AI_Output(hero, NULL, "DIA_BARON_CHAIN_BETTER_GO_DOWN_00_15"); //Lepiej sprawdzê, co jest na dole!
+	AI_OutputSVM_Overlay(hero, NULL, "$HeroChainBetterGoDown");
 	MIS_Cargo_StartChainDescent();
 };
 
@@ -745,7 +745,7 @@ func void TRIGGER_SHIP_DESCENT_CAVE_CLIFF()
 	LogOnscreen("TRIGGER_SHIP_DESCENT_CAVE_CLIFF: Passed!");
 	MIS_Cargo_HeroesAdvancedToTheGrotto();
 
-	AI_Output(hero, null, "DIA_RIGGER_SHIP_DESCENT_CAVE_SLOPE_00_15"); //Ciê¿ko bêdzie siê têdy wdrapaæ z powrotem.
+	AI_OutputSVM_Overlay(hero, NULL, "$HeroShipDescentCaveSlope");
 	AI_LogToDiary(TOPIC_CARGO, "Zsun¹³em siê po mokrych ska³ach w jaskini. Nie³atwo bêdzie siê wdrapaæ z powrotem. Mam nadziejê, ¿e jaskinia rzeczywiœcie ma drugie wyjœcie.");
 };
 
@@ -856,7 +856,7 @@ func void DIA_Rigger_ShipDescent_Info()
 instance DIA_Baron_CargoStatus (C_INFO)
 {
 	npc			= NPC_Baron;
-	nr			= 5;
+	nr			= 998;
 	condition	= DIA_Baron_CargoStatus_Condition;
 	information	= DIA_Baron_CargoStatus_Info;
 	permanent	= true;
@@ -897,7 +897,7 @@ func void DIA_Baron_CargoStatus_Info()
 instance DIA_Rigger_CargoStatus (C_INFO)
 {
 	npc			= NPC_Rigger;
-	nr			= 5;
+	nr			= 998;
 	condition	= DIA_Rigger_CargoStatus_Condition;
 	information	= DIA_Rigger_CargoStatus_Info;
 	permanent	= true;

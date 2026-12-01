@@ -10,7 +10,7 @@ var int DetourCampBenchChoiceActive;
 instance DIA_Baron_AboveTheAbyssStatus (C_INFO)
 {
 	npc			= NPC_Baron;
-	nr			= 99;
+	nr			= 998;
 	condition	= DIA_Baron_AboveTheAbyssStatus_Condition;
 	information	= DIA_Baron_AboveTheAbyssStatus_Info;
 	permanent	= TRUE;
@@ -37,7 +37,7 @@ func void DIA_Baron_AboveTheAbyssStatus_Info()
 instance DIA_Rigger_AboveTheAbyssStatus (C_INFO)
 {
 	npc			= NPC_Rigger;
-	nr			= 99;
+	nr			= 998;
 	condition	= DIA_Rigger_AboveTheAbyssStatus_Condition;
 	information	= DIA_Rigger_AboveTheAbyssStatus_Info;
 	permanent	= TRUE;
@@ -269,6 +269,24 @@ func void StartDetourCampSearch()
 	Npc_ExchangeRoutine(Rigger, "detour_return_for_baron");
 };
 
+func void TRIGGER_APPROACH_SHIPWRECK_SCENE()
+{
+	// Failsafe: shipwreck cutscene should not be skipped even if player run away too fast
+
+	if (DetourCampSearchStarted) { return; };
+	if Npc_KnowsInfo(hero, DIA_Rigger_WreckFirstImpression) { return; };
+
+	var int shipwreckDistHero; shipwreckDistHero = Npc_GetDistToWP(hero, "DETOUR_SHIP_OBSERVE_APPROACH");
+	var int shipwreckDistRigger; shipwreckDistRigger = Npc_GetDistToWP(Rigger, "DETOUR_SHIP_OBSERVE_APPROACH");
+	if (shipwreckDistRigger - shipwreckDistHero > PERC_DIST_DIALOG) {
+		LogOnscreen("TRIGGER_APPROACH_SHIPWRECK_SCENE: TP Rigger");
+		Npc_ClearAIQueue(Rigger);
+		AI_Teleport(Rigger, "DETOUR_SHIP_OBSERVE_APPROACH");
+	} else {
+		LogOnscreen("TRIGGER_APPROACH_SHIPWRECK_SCENE: Rigger is close");
+	};
+};
+
 instance DIA_Rigger_WreckFirstImpression (C_INFO)
 {
 	npc			= NPC_Rigger;
@@ -373,7 +391,7 @@ func void TRIGGER_CAMP_FOUND()
 	
 	MIS_Rivals_StartMonitor();
 
-	AI_Output(hero, NULL, "DIA_HERO_CAMP_OBSERVE_00_15"); //Mo¿na siê zatrzymaæ pod tamt¹ wiat¹.
+	AI_OutputSVM_Overlay(hero, NULL, "$HeroCampObserve");
 };
 
 func void TRIGGER_CAMP_FOUND_NEAR()
@@ -393,7 +411,7 @@ func void TRIGGER_CAMP_FOUND_NEAR()
 	DetourCampFound = TRUE;
 	DetourCampBenchWaitCommented = TRUE;
 
-	AI_Output(hero, NULL, "DIA_HERO_CAMP_BENCH_WAIT_00_15"); //Niez³e miejsce na obóz. Mo¿e usi¹dê i poczekam na resztê?
+	AI_OutputSVM_Overlay(hero, NULL, "$HeroCampBenchWait");
 	AI_LogToDiary(TOPIC_GLOBAL, "Wiata przy drodze nadaje siê na obóz. Reszta powinna tu nied³ugo dotrzeæ. Poczekaæ tutaj czy przejœæ siê i obejrzeæ okolicê?");
 };
 
@@ -417,7 +435,7 @@ func void TRIGGER_DETOUR_RAIN()
 
 func void TRIGGER_DETOUR_RAIN_HERO_COMMENT()
 {
-	AI_Output(hero, NULL, "DIA_HERO_STARTS_RAINING_00_15"); // Pogoda siê psuje. Mam nadziejê, ¿e reszta dotar³a ju¿ do obozu.
+	AI_OutputSVM_Overlay(hero, NULL, "$HeroStartsRaining");
 	AI_LogToDiary(TOPIC_GLOBAL, "Pogoda siê psuje. Obejrza³em okolicê. Wiata przy drodze to najlepsze miejsce, ¿eby z³o¿yæ liny i przygotowaæ siê do wspinaczki. Reszta pewnie ju¿ tam dotar³a.");
 };
 

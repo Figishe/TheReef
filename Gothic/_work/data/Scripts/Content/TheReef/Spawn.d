@@ -142,6 +142,10 @@ func void SPAWN_CHAPTER1()
 	Wld_InsertNpc(GreenGobboSword, "ROCK_ABOVE_ARRIVAL_016");
 	Wld_InsertNpc(GreenGobboSword, "ROCK_ABOVE_ARRIVAL_016");
 
+	Wld_InsertNpc(Waran, "ROCK_ABOVE_ARRIVAL_057");
+	Wld_InsertNpc(Waran, "ROCK_ABOVE_ARRIVAL_059");
+	Wld_InsertNpc(Waran, "ROCK_ABOVE_ARRIVAL_042");
+
 	Wld_InsertNpc(Minecrawler, "CAVE_ARRIVA_007");
 	Wld_InsertNpc(Minecrawler, "CAVE_ARRIVA_005");
 	Wld_InsertNpc(Minecrawler, "CAVE_ARRIVA_023");
@@ -242,8 +246,8 @@ func void SPAWN_CHAPTER2()
 	//  ---------------------- DETOUR ----------------------
 
 	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_010");
-	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_010");
-	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_010");
+	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_011");
+	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_011");
 
 	Wld_InsertNpc(Wolf, "DETOUR_WRECK_015");
 	Wld_InsertNpc(Wolf, "DETOUR_WRECK_015");
@@ -301,6 +305,10 @@ func void SPAWN_CHAPTER2()
 	Wld_InsertNpc(BlackGobboMace, "ROAD_FORT_022");
 	Wld_InsertNpc(BlackGobboMace, "ROAD_FORT_022");
 	Wld_InsertNpc(BlackGobboMace, "ROAD_FORT_022");	
+
+	Wld_InsertNpc(Snapper, "FORT_OBA_TOP_001");	
+	Wld_InsertNpc(Snapper, "FORT_OBA_TOP_005");
+	Wld_InsertNpc(Snapper, "FORT_OBA_TOP_005");
 
 	Wld_InsertNpc(Meatbug, "FORT_012");
 	Wld_InsertNpc(Meatbug, "FORT_012");

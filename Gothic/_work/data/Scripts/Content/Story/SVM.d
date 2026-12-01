@@ -265,6 +265,15 @@ CLASS C_SVM
 
 	var string Kurwa;					
 
+	var string HeroCampObserve;
+	var string HeroCampBenchWait;
+	var string HeroStartsRaining;
+	var string HeroBarnPlanksFound;
+	var string HeroCapeGrottoPlanksFoundKnown;
+	var string HeroCapeGrottoPlanksFoundUnknown;
+	var string HeroChainBetterGoDown;
+	var string HeroShipDescentCaveSlope;
+
 	var string FinalSmalltalkFear01;
 	var string FinalSmalltalkFear02;
 	var string FinalSmalltalkFear03;
@@ -833,6 +842,15 @@ INSTANCE SVM_15	(C_SVM)		//	PLAYER	trocken,ernst
 	InvFull					= 	"SVM_15_InvFull"					;// Wiêcej nie dam rady unieœæ.
 
 	Kurwa					=	"DIA_HERO_ROPE_BRIDGE_EARTHQUAKE_00_15"	;//Cholera!
+
+	HeroCampObserve = "DIA_HERO_CAMP_OBSERVE_00_15"; //Mo¿na siê zatrzymaæ pod tamt¹ wiat¹.
+	HeroCampBenchWait = "DIA_HERO_CAMP_BENCH_WAIT_00_15"; //Niez³e miejsce na obóz. Mo¿e usi¹dê i poczekam na resztê?
+	HeroStartsRaining = "DIA_HERO_STARTS_RAINING_00_15"; // Pogoda siê psuje. Mam nadziejê, ¿e reszta dotar³a ju¿ do obozu.
+	HeroBarnPlanksFound = "DIA_HERO_BARN_PLANKS_FOUND_00_15"; //Beczki i skrzynie. Bêd¹ z tego deski.
+	HeroCapeGrottoPlanksFoundKnown = "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_00_15"; //To naprawdê kryjówka pirata! I s¹ tu deski.
+	HeroCapeGrottoPlanksFoundUnknown = "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_01_15"; //S¹ tu deski. Ciekawe, czyja to kryjówka?
+	HeroChainBetterGoDown = "DIA_BARON_CHAIN_BETTER_GO_DOWN_00_15"; //Lepiej sprawdzê, co jest na dole!
+	HeroShipDescentCaveSlope = "DIA_RIGGER_SHIP_DESCENT_CAVE_SLOPE_00_15"; //Ciê¿ko bêdzie siê têdy wdrapaæ z powrotem.
 };
 
 //////////////////////////////////////////

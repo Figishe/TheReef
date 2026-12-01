@@ -83,7 +83,7 @@ func void DIA_Baron_GoHunt_Info()
 instance DIA_Baron_HuntStatus (C_INFO)
 {
 	npc			= NPC_Baron;
-	nr			= 99;
+	nr			= 998;
 	condition	= DIA_Baron_HuntStatus_Condition;
 	information	= DIA_Baron_HuntStatus_Info;
 	permanent	= TRUE;
@@ -114,7 +114,7 @@ func void DIA_Baron_HuntStatus_Info()
 instance DIA_Rigger_HuntStatus (C_INFO)
 {
 	npc			= NPC_Rigger;
-	nr			= 99;
+	nr			= 998;
 	condition	= DIA_Rigger_HuntStatus_Condition;
 	information	= DIA_Rigger_HuntStatus_Info;
 	permanent	= TRUE;

@@ -188,7 +188,7 @@ func void DIA_Rigger_ReachDestroyedBridge_Info()
 instance DIA_Rigger_DestroyedBridgeStatus (C_INFO)
 {
 	npc			= NPC_Rigger;
-	nr			= 99;
+	nr			= 998;
 	condition	= DIA_Rigger_DestroyedBridgeStatus_Condition;
 	information	= DIA_Rigger_DestroyedBridgeStatus_Info;
 	permanent	= TRUE;
@@ -243,7 +243,7 @@ func void DIA_Rigger_DestroyedBridgeStatus_Info()
 instance DIA_Baron_DestroyedBridgeStatus (C_INFO)
 {
 	npc			= NPC_Baron;
-	nr			= 99;
+	nr			= 998;
 	condition	= DIA_Baron_DestroyedBridgeStatus_Condition;
 	information	= DIA_Baron_DestroyedBridgeStatus_Info;
 	permanent	= TRUE;
@@ -361,9 +361,9 @@ func void TRIGGER_GROTTO_PLANKS_FOUND()
 	PlanksFoundInGrotto = TRUE;
 
 	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksOnCape) {
-		AI_Output(hero, self, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_00_15"); //To naprawdê kryjówka pirata! I s¹ tu deski.
+		AI_OutputSVM_Overlay(hero, NULL, "$HeroCapeGrottoPlanksFoundKnown");
 	} else {
-		AI_Output(hero, self, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_01_15"); //S¹ tu deski. Ciekawe, czyja to kryjówka?
+		AI_OutputSVM_Overlay(hero, NULL, "$HeroCapeGrottoPlanksFoundUnknown");
 	};
 	AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Z groty na cyplu mo¿na wzi¹æ deski. Muszê poprosiæ Wêz³a, ¿eby pomóg³ mi je zanieœæ do mostu.");
 
@@ -443,7 +443,7 @@ func void TRIGGER_BARN_PLANKS_FOUND()
 	};
 
 	PlanksFoundInBarn = TRUE;
-	AI_Output(hero, NULL, "DIA_HERO_BARN_PLANKS_FOUND_00_15"); //Beczki i skrzynie. Bêd¹ z tego deski.
+	AI_OutputSVM_Overlay(hero, NULL, "$HeroBarnPlanksFound");
 
 	if (MIS_DestroyedBridge_status == MIS_ACTIVE)
 	{
@@ -838,7 +838,8 @@ func void DIA_Baron_BridgeOvercome_Info()
     AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_05_05"); //A co ja na to poradzê? Przecie¿ to nie ja zawali³em ten most!
 
     TRIA_Next(Baron);
-    AI_TurnToNpc(Baron, other);
+	TRIA_Wait();
+    AI_TurnToNpc(Baron, Rigger);
     AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_06_10"); //Dalej! Przed nami podejœcie.
     AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Dziêki Wêz³owi przeprawiliœmy siê przez w¹wóz i mo¿emy ruszyæ dalej drog¹.");
 
