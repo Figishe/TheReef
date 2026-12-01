@@ -242,8 +242,8 @@ func void SPAWN_CHAPTER2()
 	//  ---------------------- DETOUR ----------------------
 
 	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_010");
-	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_010");
-	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_010");
+	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_011");
+	Wld_InsertNpc(Scavenger, "DETOUR_WRECK_011");
 
 	Wld_InsertNpc(Wolf, "DETOUR_WRECK_015");
 	Wld_InsertNpc(Wolf, "DETOUR_WRECK_015");
