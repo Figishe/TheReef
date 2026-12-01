@@ -142,6 +142,10 @@ func void SPAWN_CHAPTER1()
 	Wld_InsertNpc(GreenGobboSword, "ROCK_ABOVE_ARRIVAL_016");
 	Wld_InsertNpc(GreenGobboSword, "ROCK_ABOVE_ARRIVAL_016");
 
+	Wld_InsertNpc(Waran, "ROCK_ABOVE_ARRIVAL_057");
+	Wld_InsertNpc(Waran, "ROCK_ABOVE_ARRIVAL_059");
+	Wld_InsertNpc(Waran, "ROCK_ABOVE_ARRIVAL_042");
+
 	Wld_InsertNpc(Minecrawler, "CAVE_ARRIVA_007");
 	Wld_InsertNpc(Minecrawler, "CAVE_ARRIVA_005");
 	Wld_InsertNpc(Minecrawler, "CAVE_ARRIVA_023");
