@@ -838,7 +838,8 @@ func void DIA_Baron_BridgeOvercome_Info()
     AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_05_05"); //А что я тут сделаю? Не я же этот мост обвалил!
 
     TRIA_Next(Baron);
-    AI_TurnToNpc(Baron, other);
+	TRIA_Wait();
+    AI_TurnToNpc(Baron, Rigger);
     AI_Output(self, other, "DIA_BARON_BRIDGE_OVERCOME_06_10"); //Идем дальше! Впереди подъем.
     AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Благодаря Канату мы перебрались через ущелье и можем продвигаться дальше по дороге.");
 
