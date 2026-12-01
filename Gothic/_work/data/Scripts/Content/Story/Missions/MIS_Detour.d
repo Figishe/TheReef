@@ -269,6 +269,24 @@ func void StartDetourCampSearch()
 	Npc_ExchangeRoutine(Rigger, "detour_return_for_baron");
 };
 
+func void TRIGGER_APPROACH_SHIPWRECK_SCENE()
+{
+	// Failsafe: shipwreck cutscene should not be skipped even if player run away too fast
+
+	if (DetourCampSearchStarted) { return; };
+	if Npc_KnowsInfo(hero, DIA_Rigger_WreckFirstImpression) { return; };
+
+	var int shipwreckDistHero; shipwreckDistHero = Npc_GetDistToWP(hero, "DETOUR_SHIP_OBSERVE_APPROACH");
+	var int shipwreckDistRigger; shipwreckDistRigger = Npc_GetDistToWP(Rigger, "DETOUR_SHIP_OBSERVE_APPROACH");
+	if (shipwreckDistRigger - shipwreckDistHero > PERC_DIST_DIALOG) {
+		LogOnscreen("TRIGGER_APPROACH_SHIPWRECK_SCENE: TP Rigger");
+		Npc_ClearAIQueue(Rigger);
+		AI_Teleport(Rigger, "DETOUR_SHIP_OBSERVE_APPROACH");
+	} else {
+		LogOnscreen("TRIGGER_APPROACH_SHIPWRECK_SCENE: Rigger is close");
+	};
+};
+
 instance DIA_Rigger_WreckFirstImpression (C_INFO)
 {
 	npc			= NPC_Rigger;
