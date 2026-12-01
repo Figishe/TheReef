@@ -265,6 +265,15 @@ CLASS C_SVM
 
 	var string Kurwa;					
 
+	var string HeroCampObserve;
+	var string HeroCampBenchWait;
+	var string HeroStartsRaining;
+	var string HeroBarnPlanksFound;
+	var string HeroCapeGrottoPlanksFoundKnown;
+	var string HeroCapeGrottoPlanksFoundUnknown;
+	var string HeroChainBetterGoDown;
+	var string HeroShipDescentCaveSlope;
+
 	var string FinalSmalltalkFear01;
 	var string FinalSmalltalkFear02;
 	var string FinalSmalltalkFear03;
@@ -833,6 +842,15 @@ INSTANCE SVM_15	(C_SVM)		//	PLAYER	trocken,ernst
 	InvFull					= 	"SVM_15_InvFull"					;// Я не могу нести еще больше.
 
 	Kurwa					=	"DIA_HERO_ROPE_BRIDGE_EARTHQUAKE_00_15"	;//Черт!
+
+	HeroCampObserve = "DIA_HERO_CAMP_OBSERVE_00_15"; //Можно остановиться под тем навесом.
+	HeroCampBenchWait = "DIA_HERO_CAMP_BENCH_WAIT_00_15"; //Неплохое место для лагеря. Может, посидеть, подождать тут остальных?
+	HeroStartsRaining = "DIA_HERO_STARTS_RAINING_00_15"; // Погода портится. Надеюсь, остальные уже добрались до лагеря.
+	HeroBarnPlanksFound = "DIA_HERO_BARN_PLANKS_FOUND_00_15"; //Бочки и ящики. На доски сгодится.
+	HeroCapeGrottoPlanksFoundKnown = "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_00_15"; //А тут и правда логово пирата! И есть доски.
+	HeroCapeGrottoPlanksFoundUnknown = "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_01_15"; //Тут есть доски. Интересно, чье это логово?
+	HeroChainBetterGoDown = "DIA_BARON_CHAIN_BETTER_GO_DOWN_00_15"; //Лучше посмотрю, что там снизу!
+	HeroShipDescentCaveSlope = "DIA_RIGGER_SHIP_DESCENT_CAVE_SLOPE_00_15"; //Подняться тут назад будет непросто.
 };
 
 //////////////////////////////////////////

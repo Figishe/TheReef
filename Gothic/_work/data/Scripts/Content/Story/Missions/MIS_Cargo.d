@@ -668,7 +668,7 @@ func void TRIGGER_SHIP_DESCENT()
 
 	LogOnscreen("TRIGGER_SHIP_DESCENT: set Cargo_ChainTryIgnored");
 	Cargo_ChainTryIgnored = true;
-	AI_Output(hero, NULL, "DIA_BARON_CHAIN_BETTER_GO_DOWN_00_15"); //Лучше посмотрю, что там снизу!
+	AI_OutputSVM_Overlay(hero, NULL, "$HeroChainBetterGoDown");
 	MIS_Cargo_StartChainDescent();
 };
 
@@ -745,7 +745,7 @@ func void TRIGGER_SHIP_DESCENT_CAVE_CLIFF()
 	LogOnscreen("TRIGGER_SHIP_DESCENT_CAVE_CLIFF: Passed!");
 	MIS_Cargo_HeroesAdvancedToTheGrotto();
 
-	AI_Output(hero, null, "DIA_RIGGER_SHIP_DESCENT_CAVE_SLOPE_00_15"); //Подняться тут назад будет непросто.
+	AI_OutputSVM_Overlay(hero, NULL, "$HeroShipDescentCaveSlope");
 	AI_LogToDiary(TOPIC_CARGO, "Я съехал вниз по мокрым пещерным камням. Обратно так просто не взобраться. Надеюсь, пещера и правда выведет меня с другой стороны.");
 };
 

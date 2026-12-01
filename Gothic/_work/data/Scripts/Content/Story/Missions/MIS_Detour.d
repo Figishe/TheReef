@@ -391,7 +391,7 @@ func void TRIGGER_CAMP_FOUND()
 	
 	MIS_Rivals_StartMonitor();
 
-	AI_Output(hero, NULL, "DIA_HERO_CAMP_OBSERVE_00_15"); //Можно остановиться под тем навесом.
+	AI_OutputSVM_Overlay(hero, NULL, "$HeroCampObserve");
 };
 
 func void TRIGGER_CAMP_FOUND_NEAR()
@@ -411,7 +411,7 @@ func void TRIGGER_CAMP_FOUND_NEAR()
 	DetourCampFound = TRUE;
 	DetourCampBenchWaitCommented = TRUE;
 
-	AI_Output(hero, NULL, "DIA_HERO_CAMP_BENCH_WAIT_00_15"); //Неплохое место для лагеря. Может, посидеть, подождать тут остальных?
+	AI_OutputSVM_Overlay(hero, NULL, "$HeroCampBenchWait");
 	AI_LogToDiary(TOPIC_GLOBAL, "Под навесом у дороги - неплохое место для лагеря. Остальные должны вскоре тоже добраться досюда. Подождать ли их прямо здесь? Или пройтись, осмотреть окрестности?");
 };
 
@@ -435,7 +435,7 @@ func void TRIGGER_DETOUR_RAIN()
 
 func void TRIGGER_DETOUR_RAIN_HERO_COMMENT()
 {
-	AI_Output(hero, NULL, "DIA_HERO_STARTS_RAINING_00_15"); // Погода портится. Надеюсь, остальные уже добрались до лагеря.
+	AI_OutputSVM_Overlay(hero, NULL, "$HeroStartsRaining");
 	AI_LogToDiary(TOPIC_GLOBAL, "Погода портится. Я осмотрел окрестности - навес у дороги это лучшее место, чтобы сложить веревки и подготовиться к восхождению. Думаю, они уже добрались дотуда.");
 };
 

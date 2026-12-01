@@ -361,9 +361,9 @@ func void TRIGGER_GROTTO_PLANKS_FOUND()
 	PlanksFoundInGrotto = TRUE;
 
 	if Npc_KnowsInfo(hero, DIA_Rigger_GoSeekPlanksOnCape) {
-		AI_Output(hero, self, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_00_15"); //А тут и правда логово пирата! И есть доски.
+		AI_OutputSVM_Overlay(hero, NULL, "$HeroCapeGrottoPlanksFoundKnown");
 	} else {
-		AI_Output(hero, self, "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_01_15"); //Тут есть доски. Интересно, чье это логово?
+		AI_OutputSVM_Overlay(hero, NULL, "$HeroCapeGrottoPlanksFoundUnknown");
 	};
 	AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "В гроте на мысу можно взять доски. Надо сказать Канату, чтобы помог отнести их к мосту.");
 
@@ -443,7 +443,7 @@ func void TRIGGER_BARN_PLANKS_FOUND()
 	};
 
 	PlanksFoundInBarn = TRUE;
-	AI_Output(hero, NULL, "DIA_HERO_BARN_PLANKS_FOUND_00_15"); //Бочки и ящики. На доски сгодится.
+	AI_OutputSVM_Overlay(hero, NULL, "$HeroBarnPlanksFound");
 
 	if (MIS_DestroyedBridge_status == MIS_ACTIVE)
 	{
