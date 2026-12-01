@@ -503,7 +503,7 @@ func void DIA_Baron_EggLetsUseWinch_Info()
 instance DIA_Baron_EggStatus (C_INFO)
 {
 	npc			= NPC_Baron;
-	nr			= 1;
+	nr			= 998;
 	condition	= DIA_Baron_EggStatus_Condition;
 	information	= DIA_Baron_EggStatus_Info;
 	permanent	= true;

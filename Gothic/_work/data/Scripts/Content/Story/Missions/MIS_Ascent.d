@@ -93,7 +93,7 @@ func void DIA_Rigger_AscentBaseCargo_Info()
 instance DIA_Rigger_AscentStatusRigger (C_INFO)
 {
 	npc			= NPC_Rigger;
-	nr			= 1;
+	nr			= 998;
 	condition	= DIA_Rigger_AscentStatusRigger_Condition;
 	information	= DIA_Rigger_AscentStatusRigger_Info;
 	permanent	= true;
@@ -134,7 +134,7 @@ func void DIA_Rigger_AscentStatusRigger_Info()
 instance DIA_Baron_AscentStatusMiddleBaron (C_INFO)
 {
 	npc			= NPC_Baron;
-	nr			= 2;
+	nr			= 998;
 	condition	= DIA_Baron_AscentStatusMiddleBaron_Condition;
 	information	= DIA_Baron_AscentStatusMiddleBaron_Info;
 	permanent	= true;

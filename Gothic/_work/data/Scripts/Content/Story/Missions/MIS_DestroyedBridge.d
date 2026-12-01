@@ -188,7 +188,7 @@ func void DIA_Rigger_ReachDestroyedBridge_Info()
 instance DIA_Rigger_DestroyedBridgeStatus (C_INFO)
 {
 	npc			= NPC_Rigger;
-	nr			= 99;
+	nr			= 998;
 	condition	= DIA_Rigger_DestroyedBridgeStatus_Condition;
 	information	= DIA_Rigger_DestroyedBridgeStatus_Info;
 	permanent	= TRUE;
@@ -243,7 +243,7 @@ func void DIA_Rigger_DestroyedBridgeStatus_Info()
 instance DIA_Baron_DestroyedBridgeStatus (C_INFO)
 {
 	npc			= NPC_Baron;
-	nr			= 99;
+	nr			= 998;
 	condition	= DIA_Baron_DestroyedBridgeStatus_Condition;
 	information	= DIA_Baron_DestroyedBridgeStatus_Info;
 	permanent	= TRUE;

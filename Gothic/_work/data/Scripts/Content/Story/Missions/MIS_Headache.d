@@ -90,7 +90,7 @@ func void DIA_Hermit_HerbsStolen_Info()
 instance DIA_Baron_HeadacheStatus (C_INFO)
 {
 	npc			= NPC_Baron;
-	nr			= 99;
+	nr			= 998;
 	condition	= DIA_Baron_HeadacheStatus_Condition;
 	information	= DIA_Baron_HeadacheStatus_Info;
 	permanent	= true;

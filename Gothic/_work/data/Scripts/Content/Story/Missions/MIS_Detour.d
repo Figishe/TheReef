@@ -10,7 +10,7 @@ var int DetourCampBenchChoiceActive;
 instance DIA_Baron_AboveTheAbyssStatus (C_INFO)
 {
 	npc			= NPC_Baron;
-	nr			= 99;
+	nr			= 998;
 	condition	= DIA_Baron_AboveTheAbyssStatus_Condition;
 	information	= DIA_Baron_AboveTheAbyssStatus_Info;
 	permanent	= TRUE;
@@ -37,7 +37,7 @@ func void DIA_Baron_AboveTheAbyssStatus_Info()
 instance DIA_Rigger_AboveTheAbyssStatus (C_INFO)
 {
 	npc			= NPC_Rigger;
-	nr			= 99;
+	nr			= 998;
 	condition	= DIA_Rigger_AboveTheAbyssStatus_Condition;
 	information	= DIA_Rigger_AboveTheAbyssStatus_Info;
 	permanent	= TRUE;

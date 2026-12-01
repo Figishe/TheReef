@@ -147,7 +147,7 @@ func void DIA_Rigger_ArrivalRigger_Info()
 instance DIA_Rigger_ArrivalStatus (C_INFO)
 {
 	npc			= NPC_Rigger;
-	nr			= 99;
+	nr			= 998;
 	condition	= DIA_Rigger_ArrivalStatus_Condition;
 	information	= DIA_Rigger_ArrivalStatus_Info;
 	permanent	= TRUE;
@@ -170,7 +170,7 @@ func void DIA_Rigger_ArrivalStatus_Info()
 instance DIA_Baron_ArrivalStatus (C_INFO)
 {
 	npc			= NPC_Baron;
-	nr			= 99;
+	nr			= 998;
 	condition	= DIA_Baron_ArrivalStatus_Condition;
 	information	= DIA_Baron_ArrivalStatus_Info;
 	permanent	= TRUE;

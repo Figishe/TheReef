@@ -856,7 +856,7 @@ func void DIA_Rigger_ShipDescent_Info()
 instance DIA_Baron_CargoStatus (C_INFO)
 {
 	npc			= NPC_Baron;
-	nr			= 5;
+	nr			= 998;
 	condition	= DIA_Baron_CargoStatus_Condition;
 	information	= DIA_Baron_CargoStatus_Info;
 	permanent	= true;
@@ -897,7 +897,7 @@ func void DIA_Baron_CargoStatus_Info()
 instance DIA_Rigger_CargoStatus (C_INFO)
 {
 	npc			= NPC_Rigger;
-	nr			= 5;
+	nr			= 998;
 	condition	= DIA_Rigger_CargoStatus_Condition;
 	information	= DIA_Rigger_CargoStatus_Info;
 	permanent	= true;
