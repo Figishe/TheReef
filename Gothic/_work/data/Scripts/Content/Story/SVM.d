@@ -269,6 +269,7 @@ CLASS C_SVM
 	var string HeroCampBenchWait;
 	var string HeroStartsRaining;
 	var string HeroBarnPlanksFound;
+	var string HeroObserveRopeBridge;
 	var string HeroCapeGrottoPlanksFoundKnown;
 	var string HeroCapeGrottoPlanksFoundUnknown;
 	var string HeroChainBetterGoDown;
@@ -847,6 +848,7 @@ INSTANCE SVM_15	(C_SVM)		//	PLAYER	trocken,ernst
 	HeroCampBenchWait = "DIA_HERO_CAMP_BENCH_WAIT_00_15"; //Неплохое место для лагеря. Может, посидеть, подождать тут остальных?
 	HeroStartsRaining = "DIA_HERO_STARTS_RAINING_00_15"; // Погода портится. Надеюсь, остальные уже добрались до лагеря.
 	HeroBarnPlanksFound = "DIA_HERO_BARN_PLANKS_FOUND_00_15"; //Бочки и ящики. На доски сгодится.
+	HeroObserveRopeBridge = "DIA_HERO_OBSERVE_ROPE_BRIDGE_00_15"; //Ну вот, пропустил все самое интересное.
 	HeroCapeGrottoPlanksFoundKnown = "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_00_15"; //А тут и правда логово пирата! И есть доски.
 	HeroCapeGrottoPlanksFoundUnknown = "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_01_15"; //Тут есть доски. Интересно, чье это логово?
 	HeroChainBetterGoDown = "DIA_BARON_CHAIN_BETTER_GO_DOWN_00_15"; //Лучше посмотрю, что там снизу!

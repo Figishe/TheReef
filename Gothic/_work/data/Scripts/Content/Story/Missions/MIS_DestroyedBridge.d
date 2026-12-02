@@ -772,15 +772,19 @@ func void B_TriggerBridgeRepairedByRigger()
     BridgeRepaired = true;
 };
 
+func void TRIGGER_OBSERVE_ROPE_BRIDGE_HERO_COMMENT()
+{
+	AI_OutputSVM_Overlay(hero, NULL, "$HeroObserveRopeBridge");
+	AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Пока мы охотились, Канат успел возвести веревочный мост.");
+};
+
 func void TRIGGER_OBSERVE_ROPE_BRIDGE()
 {
 	if (!BridgeRepaired || RopeBridgeObserved) { return; };
 	LogOnscreen("TRIGGER_OBSERVE_ROPE_BRIDGE");
 	Wld_SendTrigger("CAM_ROPE_BRIDGE");
-	AI_Wait(hero, 6);
-	AI_Output(hero, self, "DIA_HERO_OBSERVE_ROPE_BRIDGE_00_15"); //Ну вот, пропустил все самое интересное.
-	AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Пока мы охотились, Канат успел возвести веревочный мост.");
 	RopeBridgeObserved = TRUE;
+	FF_ApplyOnceExtGT(TRIGGER_OBSERVE_ROPE_BRIDGE_HERO_COMMENT, 6000, 1);
 };
 
 instance DIA_Baron_BridgeOvercome (C_INFO)
