@@ -66,11 +66,22 @@ func void DIA_Baron_ReachDestroyedBridge_Info()
 
     Wld_SendTrigger("CAM_DESTROYED_BRIDGE");
 
-    AI_Wait(self, 4);
+	AI_GotoWP(other, "BRIDGE_OBSERVE_HERO");
+	AI_GotoWP(self, "BRIDGE_OBSERVE_BARON");
+	AI_AlignToWP(self);
+
+	TRIA_Next(Rigger);
+	TRIA_Wait();
+	AI_GotoWP(self, "BRIDGE_OBSERVE_RIGGER");
+	AI_AlignToWP(self);
+
+	TRIA_Next(Baron);
+	AI_Wait(self, 3);
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_00_10"); //Черт! Ни метра не пройти по этой дороге.
 
     AI_TurnToNpc(Rigger, Baron);
     TRIA_Next(Rigger);
+	AI_Function(self, DiaCAM_Update);
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_01_05"); //И давно этот мост обвалился?
 
     TRIA_Next(Baron);
@@ -986,6 +997,13 @@ func void MIS_Debug_Finish_DestroyedBridge()
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_GrottoArmorFoundAlone, true);
 };
 
+func void MIS_Debug_Enter_DestroyedBridge_PlaceActors()
+{
+	AI_Teleport(hero, "ARRIVAL_PATH_024");
+	AI_Teleport(Baron, "ARRIVAL_PATH_22");
+	AI_Teleport(Rigger, "ARRIVAL_PATH_22");
+};
+
 func void MIS_Debug_Enter_DestroyedBridge()
 {
     MIS_Debug_PrepareActors();
@@ -993,7 +1011,5 @@ func void MIS_Debug_Enter_DestroyedBridge()
     Rigger.aivar[AIV_PARTYMEMBER] = TRUE;
     Npc_ExchangeRoutine(Baron, "to_bridge");
     Npc_ExchangeRoutine(Rigger, "to_bridge");
-    AI_Teleport(hero, "BRIDGE_OBSERVE_BARON");
-    AI_Teleport(Baron, "BRIDGE_OBSERVE_BARON");
-    AI_Teleport(Rigger, "BRIDGE_OBSERVE_RIGGER");
+	FF_ApplyOnceExtGT(MIS_Debug_Enter_DestroyedBridge_PlaceActors, 500, 1);
 };
