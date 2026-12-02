@@ -269,6 +269,7 @@ CLASS C_SVM
 	var string HeroCampBenchWait;
 	var string HeroStartsRaining;
 	var string HeroBarnPlanksFound;
+	var string HeroObserveRopeBridge;
 	var string HeroCapeGrottoPlanksFoundKnown;
 	var string HeroCapeGrottoPlanksFoundUnknown;
 	var string HeroChainBetterGoDown;
@@ -847,6 +848,7 @@ INSTANCE SVM_15	(C_SVM)		//	PLAYER	trocken,ernst
 	HeroCampBenchWait = "DIA_HERO_CAMP_BENCH_WAIT_00_15"; //Niez³e miejsce na obóz. Mo¿e usi¹dê i poczekam na resztê?
 	HeroStartsRaining = "DIA_HERO_STARTS_RAINING_00_15"; // Pogoda siê psuje. Mam nadziejê, ¿e reszta dotar³a ju¿ do obozu.
 	HeroBarnPlanksFound = "DIA_HERO_BARN_PLANKS_FOUND_00_15"; //Beczki i skrzynie. Bêd¹ z tego deski.
+	HeroObserveRopeBridge = "DIA_HERO_OBSERVE_ROPE_BRIDGE_00_15"; //No proszê, przegapi³em ca³¹ zabawê.
 	HeroCapeGrottoPlanksFoundKnown = "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_00_15"; //To naprawdê kryjówka pirata! I s¹ tu deski.
 	HeroCapeGrottoPlanksFoundUnknown = "DIA_HERO_CAPE_GROTTO_PLANKS_FOUND_01_15"; //S¹ tu deski. Ciekawe, czyja to kryjówka?
 	HeroChainBetterGoDown = "DIA_BARON_CHAIN_BETTER_GO_DOWN_00_15"; //Lepiej sprawdzê, co jest na dole!

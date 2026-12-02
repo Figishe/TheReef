@@ -96,7 +96,7 @@ func void STARTUP_REEFCOAST ()
 	};
 	ArrivedToReefCoast = TRUE;
 
-	Dist_ReactBridgeDestroyed = 350;
+	Dist_ReactBridgeDestroyed = 1000;
 	Dist_ReactRoadRockslide = 500;
 	Dist_ReactGoSeekPlanksOnCape = 1500;
 	Dist_ReactGoSeekPlanksInBarn = 1200;

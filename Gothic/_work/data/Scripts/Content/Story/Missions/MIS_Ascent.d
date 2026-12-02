@@ -520,6 +520,7 @@ instance DIA_Rigger_FoliantQuoteBaron (C_INFO)
 func int DIA_Rigger_FoliantQuoteBaron_Condition()
 {
 	if Final_GrottoTrialogueFinished { return false; };
+	if !C_RiggerFarEnoughFromBaronForPrivate() { return false; };
 	return Npc_KnowsInfo(hero, DIA_Baron_FoliantBaronComment)
 		|| (Npc_HasItems(Baron, ItWrMagicFoliant) > 0);
 };

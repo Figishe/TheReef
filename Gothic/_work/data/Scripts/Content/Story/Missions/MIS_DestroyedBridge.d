@@ -66,11 +66,22 @@ func void DIA_Baron_ReachDestroyedBridge_Info()
 
     Wld_SendTrigger("CAM_DESTROYED_BRIDGE");
 
-    AI_Wait(self, 4);
+	AI_GotoWP(other, "BRIDGE_OBSERVE_HERO");
+	AI_GotoWP(self, "BRIDGE_OBSERVE_BARON");
+	AI_AlignToWP(self);
+
+	TRIA_Next(Rigger);
+	TRIA_Wait();
+	AI_GotoWP(self, "BRIDGE_OBSERVE_RIGGER");
+	AI_AlignToWP(self);
+
+	TRIA_Next(Baron);
+	AI_Wait(self, 3);
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_00_10"); //Cholera! T¹ drog¹ dalej nie przejdziemy.
 
     AI_TurnToNpc(Rigger, Baron);
     TRIA_Next(Rigger);
+	AI_Function(self, DiaCAM_Update);
     AI_Output(self, hero, "DIA_BARON_BRIDGE_DESTROYED_01_05"); //A dawno ten most siê zawali³?
 
     TRIA_Next(Baron);
@@ -772,15 +783,19 @@ func void B_TriggerBridgeRepairedByRigger()
     BridgeRepaired = true;
 };
 
+func void TRIGGER_OBSERVE_ROPE_BRIDGE_HERO_COMMENT()
+{
+	AI_OutputSVM_Overlay(hero, NULL, "$HeroObserveRopeBridge");
+	AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Kiedy byliœmy na polowaniu, Wêze³ zd¹¿y³ zbudowaæ most linowy.");
+};
+
 func void TRIGGER_OBSERVE_ROPE_BRIDGE()
 {
 	if (!BridgeRepaired || RopeBridgeObserved) { return; };
 	LogOnscreen("TRIGGER_OBSERVE_ROPE_BRIDGE");
 	Wld_SendTrigger("CAM_ROPE_BRIDGE");
-	AI_Wait(hero, 6);
-	AI_Output(hero, self, "DIA_HERO_OBSERVE_ROPE_BRIDGE_00_15"); //No proszê, przegapi³em ca³¹ zabawê.
-	AI_LogToDiary(TOPIC_DESTROYED_BRIDGE, "Kiedy byliœmy na polowaniu, Wêze³ zd¹¿y³ zbudowaæ most linowy.");
 	RopeBridgeObserved = TRUE;
+	FF_ApplyOnceExtGT(TRIGGER_OBSERVE_ROPE_BRIDGE_HERO_COMMENT, 6000, 1);
 };
 
 instance DIA_Baron_BridgeOvercome (C_INFO)
@@ -982,6 +997,13 @@ func void MIS_Debug_Finish_DestroyedBridge()
 	MIS_Debug_SetKnowsInfo(DIA_Rigger_GrottoArmorFoundAlone, true);
 };
 
+func void MIS_Debug_Enter_DestroyedBridge_PlaceActors()
+{
+	AI_Teleport(hero, "ARRIVAL_PATH_024");
+	AI_Teleport(Baron, "ARRIVAL_PATH_22");
+	AI_Teleport(Rigger, "ARRIVAL_PATH_22");
+};
+
 func void MIS_Debug_Enter_DestroyedBridge()
 {
     MIS_Debug_PrepareActors();
@@ -989,7 +1011,5 @@ func void MIS_Debug_Enter_DestroyedBridge()
     Rigger.aivar[AIV_PARTYMEMBER] = TRUE;
     Npc_ExchangeRoutine(Baron, "to_bridge");
     Npc_ExchangeRoutine(Rigger, "to_bridge");
-    AI_Teleport(hero, "BRIDGE_OBSERVE_BARON");
-    AI_Teleport(Baron, "BRIDGE_OBSERVE_BARON");
-    AI_Teleport(Rigger, "BRIDGE_OBSERVE_RIGGER");
+	FF_ApplyOnceExtGT(MIS_Debug_Enter_DestroyedBridge_PlaceActors, 500, 1);
 };
