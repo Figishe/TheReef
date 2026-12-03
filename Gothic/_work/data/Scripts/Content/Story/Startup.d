@@ -169,6 +169,7 @@ func void INIT_REEFOUTRO ()
     INIT_GLOBAL();
 	SetWorldTimeFrozen(TIME_CH2_END_H, TIME_CH2_END_M);
 	MIS_Final_InitOutro();
+	MIS_Final_FinishWeatherCalmDownCutscene(); // fix games saved right in the middle of calm down ai queue
 };
 
 func void STARTUP_TESTREEFOUTRO ()	
