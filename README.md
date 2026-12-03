@@ -1,3 +1,16 @@
+**The Reef** is a story mod for Gothic 1 classic, developed by Figishe.
+- up to 3 hours of gameplay
+- 1 hour of dubbed audio (AI)
+- unique new world
+
+## 🎮 How to Play
+
+Navigate to **Releases** and download the latest installer. 
+Also, you can subscribe to The Reef in Steam Workshop.
+
+---
+
+## ⚙️ How to Develop
 
 https://github.com/VaanaCZ/gothic-1-classic-scripts Unified Snowball scripts are used as a base.
 
